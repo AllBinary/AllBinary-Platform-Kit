@@ -1,0 +1,155 @@
+// jpackage org.allbinary.globals
+// jclass Globals extends Object
+// jfield Globals logUtil
+var Globals__sinit: Int64 = 0;
+var Globals__sv_instance: Int64 = 0;
+function Globals__sget_instance(): Int64 {
+    Globals__clinit();
+    return Globals__sv_instance;
+}
+function Globals__sset_instance(v_v: Int64): Int64 {
+    Globals__clinit();
+    Globals__sv_instance = v_v;
+    return v_v;
+}
+function Globals__clinit(): Int64 {
+    if Globals__sinit != 0 {
+        return 0;
+    }
+    Globals__sinit = 1;
+    Object__clinit();
+    Globals__sv_instance = Globals__new_0();
+    return 0;
+}
+function Globals__initFields(v_this: Int64): Int64 {
+    Globals__uset_logUtil(v_this, LogUtil__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function Globals__s_getInstance_0(): Int64 {
+    Globals__clinit();
+    return Globals__sget_instance();
+}
+function Globals__init_0(v_this: Int64): Int64 {
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    Globals__initFields(v_this);
+    return 0;
+}
+function Globals__new_0(): Int64 {
+    Globals__clinit();
+    var v_this: Int64 = jnew(jcid_Globals, jsize_Globals);
+    Globals__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function Globals__m_init_2__pOS(v_this: Int64, p_classLoader: Int64, p_pathString: Int64): Int64 {
+    var l_classLoader: Int64 = p_classLoader;
+    var l_pathString: Int64 = p_pathString;
+    var l_commonStrings: Int64 = CommonStrings__s_getInstance_0();
+    if jexc != 0 {
+        return 0;
+    }
+    var l_appUrlGlobals: Int64 = AppUrlGlobals__new_0();
+    if jexc != 0 {
+        return 0;
+    }
+    jm_setWebappPath_1__hS(l_appUrlGlobals, l_pathString);
+    if jexc != 0 {
+        return 0;
+    }
+    URLGLOBALS__s_init_1__hO(l_appUrlGlobals);
+    if jexc != 0 {
+        return 0;
+    }
+    WebappClassLoaderInfo__s_setLoader_1__hO(l_classLoader);
+    if jexc != 0 {
+        return 0;
+    }
+    var l_stringBuffer: Int64 = StringMaker__new_0();
+    if jexc != 0 {
+        return 0;
+    }
+    jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("Setting Up AllBinary System Configuration Args: ")));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_append_1__hS(l_stringBuffer, l_pathString);
+    if jexc != 0 {
+        return 0;
+    }
+    jm_append_1__hS(l_stringBuffer, jr_str(jr_lit(" ClassLoader: ")));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_append_1__hS(l_stringBuffer, jr_classNameOf(l_classLoader));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_putF_3__hSOS(Globals__uget_logUtil(v_this), jm_toString_0(l_stringBuffer), v_this, jgetf_INIT(l_commonStrings));
+    if jexc != 0 {
+        return 0;
+    }
+    var l_stringValidationUtil: Int64 = StringValidationUtil__s_getInstance_0();
+    if jexc != 0 {
+        return 0;
+    }
+    if jt(jm_isEmpty_1__hS(l_stringValidationUtil, l_pathString)) {
+        jm_delete_2__hII(l_stringBuffer, 0, jm_length_0(l_stringBuffer));
+        if jexc != 0 {
+            return 0;
+        }
+        jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("No Path Provided. Using Process Path: ")));
+        if jexc != 0 {
+            return 0;
+        }
+        jm_append_1__hS(l_stringBuffer, l_pathString);
+        if jexc != 0 {
+            return 0;
+        }
+        jm_append_1__hS(l_stringBuffer, jgetf_SPACE(CommonSeps__s_getInstance_0()));
+        if jexc != 0 {
+            return 0;
+        }
+        jm_append_1__hS(l_stringBuffer, jgetf_EQUALS(CommonSeps__s_getInstance_0()));
+        if jexc != 0 {
+            return 0;
+        }
+        jm_append_1__hS(l_stringBuffer, jgetf_SPACE(CommonSeps__s_getInstance_0()));
+        if jexc != 0 {
+            return 0;
+        }
+        jm_append_1__hS(l_stringBuffer, URLGLOBALS__s_getWebappPath_0());
+        if jexc != 0 {
+            return 0;
+        }
+        jm_putF_3__hSOS(Globals__uget_logUtil(v_this), jm_toString_0(l_stringBuffer), v_this, jgetf_INIT(l_commonStrings));
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    jm_delete_2__hII(l_stringBuffer, 0, jm_length_0(l_stringBuffer));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("Webapp Path Set To: ")));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_append_1__hS(l_stringBuffer, URLGLOBALS__s_getWebappPath_0());
+    if jexc != 0 {
+        return 0;
+    }
+    jm_putF_3__hSOS(Globals__uget_logUtil(v_this), jm_toString_0(l_stringBuffer), v_this, jgetf_INIT(l_commonStrings));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+

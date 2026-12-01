@@ -1,0 +1,969 @@
+// jpackage org.allbinary.graphics.j2me.workarea
+// jclass WorkAreaJPanel extends JPanel implements WorkAreaJPanelInterface MyCanvasEventListener EventListener Runnable
+// jfield WorkAreaJPanel logUtil canvasJPanelList canvasHolderJPanel name selectedFrame propertiesJPanel workAreaJTreeJPanel isPlaying innerJPanel
+var WorkAreaJPanel__sinit: Int64 = 0;
+var WorkAreaJPanel__sv_document: Int64 = 0;
+function WorkAreaJPanel__sget_document(): Int64 {
+    WorkAreaJPanel__clinit();
+    return WorkAreaJPanel__sv_document;
+}
+function WorkAreaJPanel__sset_document(v_v: Int64): Int64 {
+    WorkAreaJPanel__clinit();
+    WorkAreaJPanel__sv_document = v_v;
+    return v_v;
+}
+function WorkAreaJPanel__clinit(): Int64 {
+    if WorkAreaJPanel__sinit != 0 {
+        return 0;
+    }
+    WorkAreaJPanel__sinit = 1;
+    JPanel__clinit();
+    return 0;
+}
+function WorkAreaJPanel__initFields(v_this: Int64): Int64 {
+    WorkAreaJPanel__uset_logUtil(v_this, LogUtil__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    WorkAreaJPanel__uset_isPlaying(v_this, 0);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function WorkAreaJPanel__init_4(v_this: Int64, p_name: Int64, p_dimension: Int64, p_x: Int64, p_y: Int64): Int64 {
+    var l_name: Int64 = p_name;
+    var l_dimension: Int64 = p_dimension;
+    var l_x: Int64 = p_x;
+    var l_y: Int64 = p_y;
+    JPanel__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    WorkAreaJPanel__initFields(v_this);
+    while true {
+        jm_initComponents_0(v_this);
+        if jexc != 0 {
+            break;
+        }
+        WorkAreaJPanel__uset_name(v_this, l_name);
+        jm_initMyComponents_1__hO(v_this, l_dimension);
+        if jexc != 0 {
+            break;
+        }
+        WorkAreaJPanel__uset_workAreaJTreeJPanel(v_this, WorkAreaJTreeJPanel__new_1(WorkAreaJPanel__uget_name(v_this)));
+        if jexc != 0 {
+            break;
+        }
+        var l_canvasJPanel: Int64 = CanvasJPanel__new_4(WorkAreaJPanel__uget_workAreaJTreeJPanel(v_this), jm_getSize_0(v_this), l_x, l_y);
+        if jexc != 0 {
+            break;
+        }
+        jm_add_1__hO(WorkAreaJPanel__uget_canvasJPanelList(v_this), l_canvasJPanel);
+        if jexc != 0 {
+            break;
+        }
+        WorkAreaJPanel__uset_selectedFrame(v_this, 0);
+        jm_set_1__hO(WorkAreaJPanel__uget_propertiesJPanel(v_this), WorkAreaJPanel__uget_workAreaJTreeJPanel(v_this));
+        if jexc != 0 {
+            break;
+        }
+        jm_add_1__hO(WorkAreaJPanel__uget_canvasHolderJPanel(v_this), l_canvasJPanel);
+        if jexc != 0 {
+            break;
+        }
+        break;
+    }
+    if jexc != 0 && jr_catch(jcid_Exception) {
+        var l_e: Int64 = jexc;
+        jexc = 0;
+        jthrow(l_e);
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function WorkAreaJPanel__new_4(p_name: Int64, p_dimension: Int64, p_x: Int64, p_y: Int64): Int64 {
+    WorkAreaJPanel__clinit();
+    var v_this: Int64 = jnew(jcid_WorkAreaJPanel, jsize_WorkAreaJPanel);
+    WorkAreaJPanel__init_4(v_this, p_name, p_dimension, p_x, p_y);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function WorkAreaJPanel__init_2(v_this: Int64, p_workAreaDom: Int64, p_dimension: Int64): Int64 {
+    var l_workAreaDom: Int64 = p_workAreaDom;
+    var l_dimension: Int64 = p_dimension;
+    JPanel__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    WorkAreaJPanel__initFields(v_this);
+    while true {
+        jm_initComponents_0(v_this);
+        if jexc != 0 {
+            break;
+        }
+        WorkAreaJPanel__uset_name(v_this, jm_getName_0(l_workAreaDom));
+        if jexc != 0 {
+            break;
+        }
+        jm_initMyComponents_1__hO(v_this, l_dimension);
+        if jexc != 0 {
+            break;
+        }
+        var l_canvasNodeList: Int64 = jm_getCanvasNodes_0(l_workAreaDom);
+        if jexc != 0 {
+            break;
+        }
+        var l_numberOfFrames: Int64 = jm_size_0(l_canvasNodeList);
+        if jexc != 0 {
+            break;
+        }
+        {
+            var l_index: Int64 = 0;
+            var v_jfirst_N75398: Bool = true;
+            while true {
+                if !v_jfirst_N75398 {
+                    l_index = ji(l_index + 1);
+                }
+                v_jfirst_N75398 = false;
+                if !(l_index < l_numberOfFrames) {
+                    break;
+                }
+                var l_node: Int64 = jm_get_1__hI(l_canvasNodeList, l_index);
+                if jexc != 0 {
+                    break;
+                }
+                var l_canvasJPanel: Int64 = CanvasJPanel__new_3(WorkAreaJPanel__uget_workAreaJTreeJPanel(v_this), jm_getSize_0(v_this), CanvasDom__new_1(l_node));
+                if jexc != 0 {
+                    break;
+                }
+                jm_add_1__hO(WorkAreaJPanel__uget_canvasJPanelList(v_this), l_canvasJPanel);
+                if jexc != 0 {
+                    break;
+                }
+            }
+        }
+        if jexc != 0 {
+            break;
+        }
+        WorkAreaJPanel__uset_selectedFrame(v_this, 0);
+        jm_add_1__hO(WorkAreaJPanel__uget_canvasHolderJPanel(v_this), jm_getCurrentFrame_0(v_this));
+        if jexc != 0 {
+            break;
+        }
+        jm_set_1__hO(WorkAreaJPanel__uget_propertiesJPanel(v_this), WorkAreaJPanel__uget_workAreaJTreeJPanel(v_this));
+        if jexc != 0 {
+            break;
+        }
+        break;
+    }
+    if jexc != 0 && jr_catch(jcid_Exception) {
+        var l_e: Int64 = jexc;
+        jexc = 0;
+        if jt(LOGGING__s_contains_1__hU(LOGGING__sget_LOADINGERROR())) {
+            jm_put_4__hSOSU(WorkAreaJPanel__uget_logUtil(v_this), jr_str(jr_lit("Constructor Error")), v_this, jr_str(jr_lit("WorkAreaJPanel")), l_e);
+            if jexc != 0 {
+                return 0;
+            }
+        }
+        jthrow(l_e);
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function WorkAreaJPanel__new_2(p_workAreaDom: Int64, p_dimension: Int64): Int64 {
+    WorkAreaJPanel__clinit();
+    var v_this: Int64 = jnew(jcid_WorkAreaJPanel, jsize_WorkAreaJPanel);
+    WorkAreaJPanel__init_2(v_this, p_workAreaDom, p_dimension);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function WorkAreaJPanel__m_initMyComponents_1__pO(v_this: Int64, p_dimension: Int64): Int64 {
+    var l_dimension: Int64 = p_dimension;
+    WorkAreaJPanel__uset_workAreaJTreeJPanel(v_this, WorkAreaJTreeJPanel__new_1(WorkAreaJPanel__uget_name(v_this)));
+    if jexc != 0 {
+        return 0;
+    }
+    WorkAreaJPanel__uset_canvasHolderJPanel(v_this, JPanel__new_0());
+    if jexc != 0 {
+        return 0;
+    }
+    jm_setSize_1__hO(WorkAreaJPanel__uget_canvasHolderJPanel(v_this), l_dimension);
+    if jexc != 0 {
+        return 0;
+    }
+    jm_setLayout_1__hO(WorkAreaJPanel__uget_canvasHolderJPanel(v_this), GridLayout__new_2(1, 1));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_setSize_1__hO(v_this, l_dimension);
+    if jexc != 0 {
+        return 0;
+    }
+    WorkAreaJPanel__uset_canvasJPanelList(v_this, LinkedList__new_0());
+    if jexc != 0 {
+        return 0;
+    }
+    var l_gridBagLayout: Int64 = GridBagLayout__new_0();
+    if jexc != 0 {
+        return 0;
+    }
+    var l_gridBagConstraints: Int64 = GridBagConstraints__new_0();
+    if jexc != 0 {
+        return 0;
+    }
+    jm_setLayout_1__hO(WorkAreaJPanel__uget_innerJPanel(v_this), l_gridBagLayout);
+    if jexc != 0 {
+        return 0;
+    }
+    jsetf_gridx(l_gridBagConstraints, 0);
+    jsetf_gridy(l_gridBagConstraints, 0);
+    jsetf_gridwidth(l_gridBagConstraints, 1);
+    jsetf_fill(l_gridBagConstraints, GridBagConstraints__sget_BOTH());
+    jsetf_weightx(l_gridBagConstraints, jd(0.05));
+    jsetf_weighty(l_gridBagConstraints, jd(0.05));
+    var l_toolJPanel: Int64 = ToolJPanel__new_0();
+    if jexc != 0 {
+        return 0;
+    }
+    jm_setConstraints_2__hOO(l_gridBagLayout, l_toolJPanel, l_gridBagConstraints);
+    if jexc != 0 {
+        return 0;
+    }
+    jm_add_1__hO(WorkAreaJPanel__uget_innerJPanel(v_this), l_toolJPanel);
+    if jexc != 0 {
+        return 0;
+    }
+    l_gridBagConstraints = GridBagConstraints__new_0();
+    if jexc != 0 {
+        return 0;
+    }
+    jsetf_gridx(l_gridBagConstraints, 1);
+    jsetf_gridy(l_gridBagConstraints, 0);
+    jsetf_gridwidth(l_gridBagConstraints, 6);
+    jsetf_fill(l_gridBagConstraints, GridBagConstraints__sget_BOTH());
+    jsetf_weightx(l_gridBagConstraints, 1);
+    jsetf_weighty(l_gridBagConstraints, 1);
+    jm_setConstraints_2__hOO(l_gridBagLayout, WorkAreaJPanel__uget_canvasHolderJPanel(v_this), l_gridBagConstraints);
+    if jexc != 0 {
+        return 0;
+    }
+    jm_add_1__hO(WorkAreaJPanel__uget_innerJPanel(v_this), WorkAreaJPanel__uget_canvasHolderJPanel(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    l_gridBagConstraints = GridBagConstraints__new_0();
+    if jexc != 0 {
+        return 0;
+    }
+    jsetf_gridx(l_gridBagConstraints, 8);
+    jsetf_gridy(l_gridBagConstraints, 0);
+    jsetf_gridwidth(l_gridBagConstraints, GridBagConstraints__sget_REMAINDER());
+    jsetf_fill(l_gridBagConstraints, GridBagConstraints__sget_BOTH());
+    jsetf_weightx(l_gridBagConstraints, jd(0.1));
+    jsetf_weighty(l_gridBagConstraints, jd(0.1));
+    WorkAreaJPanel__uset_propertiesJPanel(v_this, PropertiesJPanel__new_0());
+    if jexc != 0 {
+        return 0;
+    }
+    jm_setConstraints_2__hOO(l_gridBagLayout, WorkAreaJPanel__uget_propertiesJPanel(v_this), l_gridBagConstraints);
+    if jexc != 0 {
+        return 0;
+    }
+    jm_add_1__hO(WorkAreaJPanel__uget_innerJPanel(v_this), WorkAreaJPanel__uget_propertiesJPanel(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    MyCanvasEventService__s_addListener_1__hO(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function WorkAreaJPanel__m_getCanvasHashMap_0(v_this: Int64): Int64 {
+    var l_canvasJPanelHashMap: Int64 = jm_createHashMap_0(StdUtil__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    var l_size: Int64 = jm_size_0(WorkAreaJPanel__uget_canvasJPanelList(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    {
+        var l_index: Int64 = 0;
+        var v_jfirst_N77447: Bool = true;
+        while true {
+            if !v_jfirst_N77447 {
+                l_index = ji(l_index + 1);
+            }
+            v_jfirst_N77447 = false;
+            if !(l_index < l_size) {
+                break;
+            }
+            var l_canvasJPanel: Int64 = jm_get_1__hI(WorkAreaJPanel__uget_canvasJPanelList(v_this), l_index);
+            if jexc != 0 {
+                break;
+            }
+            jm_put_2__hUO(l_canvasJPanelHashMap, jm_getTreeNode_0(l_canvasJPanel), Integer__new_1(l_index));
+            if jexc != 0 {
+                break;
+            }
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return l_canvasJPanelHashMap;
+}
+function WorkAreaJPanel__m_play_0(v_this: Int64): Int64 {
+    WorkAreaJPanel__uset_isPlaying(v_this, 1);
+    return 0;
+}
+function WorkAreaJPanel__m_stop_0(v_this: Int64): Int64 {
+    WorkAreaJPanel__uset_isPlaying(v_this, 0);
+    return 0;
+}
+function WorkAreaJPanel__m_isPlaying_0(v_this: Int64): Int64 {
+    return WorkAreaJPanel__uget_isPlaying(v_this);
+}
+function WorkAreaJPanel__m_getName_0(v_this: Int64): Int64 {
+    return WorkAreaJPanel__uget_name(v_this);
+}
+function WorkAreaJPanel__m_setName_1__pS(v_this: Int64, p_value: Int64): Int64 {
+    var l_value: Int64 = p_value;
+    WorkAreaJPanel__uset_name(v_this, l_value);
+    return 0;
+}
+function WorkAreaJPanel__m_disableCanvas_0(v_this: Int64): Int64 {
+    jm_removeAll_0(WorkAreaJPanel__uget_canvasHolderJPanel(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function WorkAreaJPanel__m_enableCanvas_0(v_this: Int64): Int64 {
+    jm_add_1__hO(WorkAreaJPanel__uget_canvasHolderJPanel(v_this), jm_getCurrentFrame_0(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function WorkAreaJPanel__m_deselect_0(v_this: Int64): Int64 {
+    JPanel__m_setVisible_1__hZ(v_this, 0);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function WorkAreaJPanel__m_select_0(v_this: Int64): Int64 {
+    JPanel__m_setVisible_1__hZ(v_this, 1);
+    if jexc != 0 {
+        return 0;
+    }
+    if jm_getComponentCount_0(WorkAreaJPanel__uget_canvasHolderJPanel(v_this)) == 1 {
+        var l_component: Int64 = jm_getComponent_1__hI(WorkAreaJPanel__uget_canvasHolderJPanel(v_this), 0);
+        if jexc != 0 {
+            return 0;
+        }
+        if l_component != 0 {
+            jm_repaint_0(l_component);
+            if jexc != 0 {
+                return 0;
+            }
+        }
+    }
+    return 0;
+}
+function WorkAreaJPanel__m_changeZoom_1__pI(v_this: Int64, p_factor: Int64): Int64 {
+    var l_factor: Int64 = p_factor;
+    var l_size: Int64 = jm_size_0(WorkAreaJPanel__uget_canvasJPanelList(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    {
+        var l_index: Int64 = 0;
+        var v_jfirst_N78385: Bool = true;
+        while true {
+            if !v_jfirst_N78385 {
+                l_index = ji(l_index + 1);
+            }
+            v_jfirst_N78385 = false;
+            if !(l_index < l_size) {
+                break;
+            }
+            var l_canvasJPanel: Int64 = jm_get_1__hI(WorkAreaJPanel__uget_canvasJPanelList(v_this), l_index);
+            if jexc != 0 {
+                break;
+            }
+            jm_setZoom_1__hI(jm_getGrid_0(l_canvasJPanel), ji(jm_getZoom_0(jm_getGrid_0(l_canvasJPanel)) + l_factor));
+            if jexc != 0 {
+                break;
+            }
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function WorkAreaJPanel__m_getCurrentFrame_0(v_this: Int64): Int64 {
+    return jm_get_1__hI(WorkAreaJPanel__uget_canvasJPanelList(v_this), WorkAreaJPanel__uget_selectedFrame(v_this));
+}
+function WorkAreaJPanel__m_initDuplicate_1__pO(v_this: Int64, p_newCanvasJPanel: Int64): Int64 {
+    var l_newCanvasJPanel: Int64 = p_newCanvasJPanel;
+    if l_newCanvasJPanel != 0 {
+        jm_add_1__hO(WorkAreaJPanel__uget_canvasJPanelList(v_this), l_newCanvasJPanel);
+        if jexc != 0 {
+            return 0;
+        }
+        jm_select_1__hI(v_this, ji(jm_size_0(WorkAreaJPanel__uget_canvasJPanelList(v_this)) - 1));
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    return 0;
+}
+function WorkAreaJPanel__m_duplicate_1__pO(v_this: Int64, p_treeNode: Int64): Int64 {
+    var l_treeNode: Int64 = p_treeNode;
+    var l_canvasJPanelHashMap: Int64 = jm_getCanvasHashMap_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    if jt(jm_containsKey_1__hO(l_canvasJPanelHashMap, l_treeNode)) {
+        var l_frameInteger: Int64 = jm_get_1__hO(l_canvasJPanelHashMap, l_treeNode);
+        if jexc != 0 {
+            return 0;
+        }
+        var l_canvasJPanel: Int64 = jm_get_1__hI(WorkAreaJPanel__uget_canvasJPanelList(v_this), jm_intValue_0(l_frameInteger));
+        if jexc != 0 {
+            return 0;
+        }
+        jm_initDuplicate_1__hU(v_this, jm_duplicate_0(l_canvasJPanel));
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    return 0;
+}
+function WorkAreaJPanel__m_autoRotate_2__pII(v_this: Int64, p_increments: Int64, p_totalAngle: Int64): Int64 {
+    var l_increments: Int64 = p_increments;
+    var l_totalAngle: Int64 = p_totalAngle;
+    var l_incrementAngle: Int64 = jidiv(l_totalAngle, l_increments);
+    {
+        var l_index: Int64 = 1;
+        var v_jfirst_N79237: Bool = true;
+        while true {
+            if !v_jfirst_N79237 {
+                l_index = ji(l_index + 1);
+            }
+            v_jfirst_N79237 = false;
+            if !(l_index < l_increments) {
+                break;
+            }
+            var l_canvasJPanel: Int64 = jm_getCurrentFrame_0(v_this);
+            if jexc != 0 {
+                break;
+            }
+            var l_newCanvasJPanel: Int64 = jm_duplicate_0(l_canvasJPanel);
+            if jexc != 0 {
+                break;
+            }
+            jm_setAngle_1__hI(l_newCanvasJPanel, ji(l_incrementAngle * l_index));
+            if jexc != 0 {
+                break;
+            }
+            jm_initDuplicate_1__hO(v_this, l_newCanvasJPanel);
+            if jexc != 0 {
+                break;
+            }
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function WorkAreaJPanel__m_explodeAll_0(v_this: Int64): Int64 {
+    var l_canvasJPanel: Int64 = jm_getCurrentFrame_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    jm_explodeAll_0(l_canvasJPanel);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function WorkAreaJPanel__m_autoExplode_2__pII(v_this: Int64, p_numberOfFrames: Int64, p_explodeType: Int64): Int64 {
+    var l_numberOfFrames: Int64 = p_numberOfFrames;
+    var l_explodeType: Int64 = p_explodeType;
+    {
+        var l_index: Int64 = 1;
+        var v_jfirst_N79638: Bool = true;
+        while true {
+            if !v_jfirst_N79638 {
+                l_index = ji(l_index + 1);
+            }
+            v_jfirst_N79638 = false;
+            if !(l_index < l_numberOfFrames) {
+                break;
+            }
+            var l_canvasJPanel: Int64 = jm_getCurrentFrame_0(v_this);
+            if jexc != 0 {
+                break;
+            }
+            var l_newCanvasJPanel: Int64 = jm_duplicate_0(l_canvasJPanel);
+            if jexc != 0 {
+                break;
+            }
+            jm_explode_2__hII(l_newCanvasJPanel, ji(l_index + 1), l_explodeType);
+            if jexc != 0 {
+                break;
+            }
+            jm_initDuplicate_1__hO(v_this, l_newCanvasJPanel);
+            if jexc != 0 {
+                break;
+            }
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function WorkAreaJPanel__m_autoMirror_0(v_this: Int64): Int64 {
+    var l_canvasJPanel: Int64 = jm_getCurrentFrame_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    var l_newCanvasJPanel: Int64 = jm_duplicate_0(l_canvasJPanel);
+    if jexc != 0 {
+        return 0;
+    }
+    jm_mirror_0(l_newCanvasJPanel);
+    if jexc != 0 {
+        return 0;
+    }
+    jm_initDuplicate_1__hO(v_this, l_newCanvasJPanel);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function WorkAreaJPanel__m_select_1__pI(v_this: Int64, p_index: Int64): Int64 {
+    var l_index: Int64 = p_index;
+    if l_index < jm_size_0(WorkAreaJPanel__uget_canvasJPanelList(v_this)) {
+        var l_canvasJPanel: Int64 = jm_get_1__hI(WorkAreaJPanel__uget_canvasJPanelList(v_this), l_index);
+        if jexc != 0 {
+            return 0;
+        }
+        if l_canvasJPanel != 0 {
+            jm_removeAll_0(WorkAreaJPanel__uget_canvasHolderJPanel(v_this));
+            if jexc != 0 {
+                return 0;
+            }
+            jm_add_1__hO(WorkAreaJPanel__uget_canvasHolderJPanel(v_this), l_canvasJPanel);
+            if jexc != 0 {
+                return 0;
+            }
+            WorkAreaJPanel__uset_selectedFrame(v_this, l_index);
+            jm_changed_0(l_canvasJPanel);
+            if jexc != 0 {
+                return 0;
+            }
+            jm_repaint_0(WorkAreaJPanel__uget_canvasHolderJPanel(v_this));
+            if jexc != 0 {
+                return 0;
+            }
+            jm_repaint_0(l_canvasJPanel);
+            if jexc != 0 {
+                return 0;
+            }
+        }
+    }
+    return 0;
+}
+function WorkAreaJPanel__m_select_1__pO(v_this: Int64, p_treeNode: Int64): Int64 {
+    var l_treeNode: Int64 = p_treeNode;
+    var l_canvasJPanelHashMap: Int64 = jm_getCanvasHashMap_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    var l_frameInteger: Int64 = jm_get_1__hO(l_canvasJPanelHashMap, l_treeNode);
+    if jexc != 0 {
+        return 0;
+    }
+    if l_frameInteger != 0 {
+        jm_select_1__hI(v_this, jm_intValue_0(l_frameInteger));
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    return 0;
+}
+function WorkAreaJPanel__s_getDocument_0(): Int64 {
+    WorkAreaJPanel__clinit();
+    return WorkAreaJPanel__sget_document();
+}
+function WorkAreaJPanel__m_toDocument_0(v_this: Int64): Int64 {
+    WorkAreaJPanel__sset_document(jm_createDocument_0(DomHelper__s_getInstance_0()));
+    if jexc != 0 {
+        return 0;
+    }
+    var l_workAreaNode: Int64 = jm_createElement_1__hS(WorkAreaJPanel__sget_document(), WorkAreaDom__sget_WORKAREA());
+    if jexc != 0 {
+        return 0;
+    }
+    var l_nameNode: Int64 = jm_createElement_1__hS(WorkAreaJPanel__sget_document(), WorkAreaDom__sget_NAME());
+    if jexc != 0 {
+        return 0;
+    }
+    var l_nameTextNode: Int64 = jm_createTextNode_1__hS(WorkAreaJPanel__sget_document(), WorkAreaJPanel__uget_name(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_appendChild_1__hO(l_nameNode, l_nameTextNode);
+    if jexc != 0 {
+        return 0;
+    }
+    var l_framesNode: Int64 = jm_createElement_1__hS(WorkAreaJPanel__sget_document(), WorkAreaDom__sget_FRAMES());
+    if jexc != 0 {
+        return 0;
+    }
+    var l_size: Int64 = jm_size_0(WorkAreaJPanel__uget_canvasJPanelList(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    {
+        var l_index: Int64 = 0;
+        var v_jfirst_N81123: Bool = true;
+        while true {
+            if !v_jfirst_N81123 {
+                l_index = ji(l_index + 1);
+            }
+            v_jfirst_N81123 = false;
+            if !(l_index < l_size) {
+                break;
+            }
+            var l_canvasJPanel: Int64 = jm_get_1__hI(WorkAreaJPanel__uget_canvasJPanelList(v_this), l_index);
+            if jexc != 0 {
+                break;
+            }
+            jm_appendChild_1__hU(l_framesNode, jm_toDom_0(l_canvasJPanel));
+            if jexc != 0 {
+                break;
+            }
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    jm_appendChild_1__hO(l_workAreaNode, l_nameNode);
+    if jexc != 0 {
+        return 0;
+    }
+    jm_appendChild_1__hO(l_workAreaNode, l_framesNode);
+    if jexc != 0 {
+        return 0;
+    }
+    jm_appendChild_1__hO(WorkAreaJPanel__sget_document(), l_workAreaNode);
+    if jexc != 0 {
+        return 0;
+    }
+    return WorkAreaJPanel__uget_document(v_this);
+}
+function WorkAreaJPanel__m_initComponents_0(v_this: Int64): Int64 {
+    WorkAreaJPanel__uset_innerJPanel(v_this, JPanel__new_0());
+    if jexc != 0 {
+        return 0;
+    }
+    WorkAreaJPanel__u_setLayout_1__hO(v_this, GridLayout__new_2(1, 1));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_addKeyListener_1__hO(WorkAreaJPanel__uget_innerJPanel(v_this), WorkAreaJPanel_1__new_1(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    WorkAreaJPanel__u_add_1__hO(v_this, WorkAreaJPanel__uget_innerJPanel(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function WorkAreaJPanel__m_innerJPanelKeyReleased_1__pO(v_this: Int64, p_evt: Int64): Int64 {
+    var l_evt: Int64 = p_evt;
+    jm_setStatus_1__hS(StatusFactory__s_getInstance_0(), jr_str(jr_lit("Key Pressed1")));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function WorkAreaJPanel__m_innerJPanelKeyPressed_1__pO(v_this: Int64, p_evt: Int64): Int64 {
+    var l_evt: Int64 = p_evt;
+    jm_setStatus_1__hS(StatusFactory__s_getInstance_0(), jr_str(jr_lit("Key Pressed2")));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function WorkAreaJPanel__m_innerJPanelKeyTyped_1__pO(v_this: Int64, p_evt: Int64): Int64 {
+    var l_evt: Int64 = p_evt;
+    jm_setStatus_1__hS(StatusFactory__s_getInstance_0(), jr_str(jr_lit("Key Pressed3")));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function WorkAreaJPanel__m_keyPressed_1__pO(v_this: Int64, p_keyEvent: Int64): Int64 {
+    var l_keyEvent: Int64 = p_keyEvent;
+    jm_keyPressed_1__hO(jm_getCurrentFrame_0(v_this), l_keyEvent);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function WorkAreaJPanel__m_keyReleased_1__pO(v_this: Int64, p_keyEvent: Int64): Int64 {
+    var l_keyEvent: Int64 = p_keyEvent;
+    return 0;
+}
+function WorkAreaJPanel__m_keyTyped_1__pO(v_this: Int64, p_keyEvent: Int64): Int64 {
+    var l_keyEvent: Int64 = p_keyEvent;
+    return 0;
+}
+function WorkAreaJPanel__m_delete_1__pO(v_this: Int64, p_evt: Int64): Int64 {
+    var l_evt: Int64 = p_evt;
+    var l_canvasJPanelHashMap: Int64 = jm_getCanvasHashMap_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    if jt(jm_containsKey_1__hU(l_canvasJPanelHashMap, jm_getTreeNode_0(l_evt))) {
+        jm_removeAll_0(WorkAreaJPanel__uget_canvasHolderJPanel(v_this));
+        if jexc != 0 {
+            return 0;
+        }
+        var l_frameInt: Int64 = jm_get_1__hU(l_canvasJPanelHashMap, jm_getTreeNode_0(l_evt));
+        if jexc != 0 {
+            return 0;
+        }
+        jm_removeAt_1(WorkAreaJPanel__uget_canvasJPanelList(v_this), jm_intValue_0(l_frameInt));
+        if jexc != 0 {
+            return 0;
+        }
+        jm_select_1__hI(v_this, jm_intValue_0(l_frameInt));
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    return 0;
+}
+function WorkAreaJPanel__m_duplicate_1__pO(v_this: Int64, p_evt: Int64): Int64 {
+    var l_evt: Int64 = p_evt;
+    jm_duplicate_1__hU(v_this, jm_getTreeNode_0(l_evt));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function WorkAreaJPanel__m_select_1__pO(v_this: Int64, p_evt: Int64): Int64 {
+    var l_evt: Int64 = p_evt;
+    jm_select_1__hU(v_this, jm_getTreeNode_0(l_evt));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_setStatus_1__hS(StatusFactory__s_getInstance_0(), jr_str(jr_lit("Frame Selected")));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function WorkAreaJPanel__m_rotate_1__pO(v_this: Int64, p_evt: Int64): Int64 {
+    var l_evt: Int64 = p_evt;
+    var l_canvasJPanelHashMap: Int64 = jm_getCanvasHashMap_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    var l_treeNode: Int64 = jm_getTreeNode_0(l_evt);
+    if jexc != 0 {
+        return 0;
+    }
+    var l_frameInt: Int64 = jm_get_1__hU(l_canvasJPanelHashMap, jm_getTreeNode_0(l_evt));
+    if jexc != 0 {
+        return 0;
+    }
+    var l_canvasJPanel: Int64 = jm_get_1__hI(WorkAreaJPanel__uget_canvasJPanelList(v_this), jm_intValue_0(l_frameInt));
+    if jexc != 0 {
+        return 0;
+    }
+    if l_canvasJPanel != 0 {
+        jm_addAngle_1__hD(l_canvasJPanel, jm_getAngle_0(l_evt));
+        if jexc != 0 {
+            return 0;
+        }
+        jm_select_1__hI(v_this, jm_intValue_0(l_frameInt));
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    jm_setStatus_1__hS(StatusFactory__s_getInstance_0(), jr_str(jr_lit("Canvas Rotated")));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function WorkAreaJPanel__m_explode_1__pO(v_this: Int64, p_evt: Int64): Int64 {
+    var l_evt: Int64 = p_evt;
+    jm_explodeAll_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function WorkAreaJPanel__m_autoExplode_1__pO(v_this: Int64, p_evt: Int64): Int64 {
+    var l_evt: Int64 = p_evt;
+    jm_autoExplode_2__hII(v_this, 10, 0);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function WorkAreaJPanel__m_center_0(v_this: Int64): Int64 {
+    var l_canvasJPanel: Int64 = jm_getCurrentFrame_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    jm_center_0(l_canvasJPanel);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function WorkAreaJPanel__m_center_1__pO(v_this: Int64, p_evt: Int64): Int64 {
+    var l_evt: Int64 = p_evt;
+    jm_center_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function WorkAreaJPanel__m_run_0(v_this: Int64): Int64 {
+    while true {
+        while jt(1) {
+            if jt(jm_isPlaying_0(v_this)) {
+                var l_size: Int64 = jm_size_0(WorkAreaJPanel__uget_canvasJPanelList(v_this));
+                if jexc != 0 {
+                    break;
+                }
+                {
+                    var l_index: Int64 = 0;
+                    var v_jfirst_N83661: Bool = true;
+                    while true {
+                        if !v_jfirst_N83661 {
+                            l_index = ji(l_index + 1);
+                        }
+                        v_jfirst_N83661 = false;
+                        if !(l_index < l_size) {
+                            break;
+                        }
+                        if jt(jnot(jm_isPlaying_0(v_this))) {
+                            break;
+                        }
+                        jm_select_1__hI(v_this, l_index);
+                        if jexc != 0 {
+                            break;
+                        }
+                        Thread__s_sleep_1__hI(100);
+                        if jexc != 0 {
+                            break;
+                        }
+                    }
+                }
+                if jexc != 0 {
+                    break;
+                }
+            } else {
+                Thread__s_sleep_1__hI(500);
+                if jexc != 0 {
+                    break;
+                }
+            }
+            Thread__s_sleep_1__hI(250);
+            if jexc != 0 {
+                break;
+            }
+        }
+        if jexc != 0 {
+            break;
+        }
+        break;
+    }
+    if jexc != 0 && jr_catch(jcid_Exception) {
+        var l_e: Int64 = jexc;
+        jexc = 0;
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+// jclass WorkAreaJPanel_1 extends KeyAdapter
+// jfield WorkAreaJPanel_1 jouter
+// jouter WorkAreaJPanel_1 WorkAreaJPanel
+function WorkAreaJPanel_1__clinit(): Int64 {
+    return 0;
+}
+function WorkAreaJPanel_1__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function WorkAreaJPanel_1__new_1(p_jouter: Int64): Int64 {
+    var v_this: Int64 = jnew(jcid_WorkAreaJPanel_1, jsize_WorkAreaJPanel_1);
+    WorkAreaJPanel_1__uset_jouter(v_this, p_jouter);
+    KeyAdapter__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    WorkAreaJPanel_1__initFields(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function WorkAreaJPanel_1__m_keyTyped_1__pO(v_this: Int64, p_evt: Int64): Int64 {
+    var l_evt: Int64 = p_evt;
+    WorkAreaJPanel_1__u_innerJPanelKeyTyped_1__hU(v_this, l_evt);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function WorkAreaJPanel_1__m_keyPressed_1__pO(v_this: Int64, p_evt: Int64): Int64 {
+    var l_evt: Int64 = p_evt;
+    WorkAreaJPanel_1__u_innerJPanelKeyPressed_1__hU(v_this, l_evt);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function WorkAreaJPanel_1__m_keyReleased_1__pO(v_this: Int64, p_evt: Int64): Int64 {
+    var l_evt: Int64 = p_evt;
+    WorkAreaJPanel_1__u_innerJPanelKeyReleased_1__hU(v_this, l_evt);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+

@@ -1,0 +1,90 @@
+// jpackage org.allbinary.android.input.api3
+// jclass HideVirtualKeyboardRunnable extends Object implements Runnable
+// jfield HideVirtualKeyboardRunnable logUtil activity
+var HideVirtualKeyboardRunnable__sinit: Int64 = 0;
+function HideVirtualKeyboardRunnable__clinit(): Int64 {
+    if HideVirtualKeyboardRunnable__sinit != 0 {
+        return 0;
+    }
+    HideVirtualKeyboardRunnable__sinit = 1;
+    Object__clinit();
+    return 0;
+}
+function HideVirtualKeyboardRunnable__initFields(v_this: Int64): Int64 {
+    HideVirtualKeyboardRunnable__uset_logUtil(v_this, LogUtil__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function HideVirtualKeyboardRunnable__init_1(v_this: Int64, p_activity: Int64): Int64 {
+    var l_activity: Int64 = p_activity;
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    HideVirtualKeyboardRunnable__initFields(v_this);
+    HideVirtualKeyboardRunnable__uset_activity(v_this, l_activity);
+    return 0;
+}
+function HideVirtualKeyboardRunnable__new_1(p_activity: Int64): Int64 {
+    HideVirtualKeyboardRunnable__clinit();
+    var v_this: Int64 = jnew(jcid_HideVirtualKeyboardRunnable, jsize_HideVirtualKeyboardRunnable);
+    HideVirtualKeyboardRunnable__init_1(v_this, p_activity);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function HideVirtualKeyboardRunnable__m_run_0(v_this: Int64): Int64 {
+    var l_commonStrings: Int64 = CommonStrings__s_getInstance_0();
+    if jexc != 0 {
+        return 0;
+    }
+    while true {
+        var l_inputMethodManager: Int64 = jm_getSystemService_1__hU(HideVirtualKeyboardRunnable__uget_activity(v_this), Context__sget_INPUT_METHOD_SERVICE());
+        if jexc != 0 {
+            break;
+        }
+        var l_viewCompositeInterface: Int64 = HideVirtualKeyboardRunnable__uget_activity(v_this);
+        if l_viewCompositeInterface == 0 {
+            ForcedLogUtil__s_log_2__hSO(jr_str(jr_lit("Activity Null")), v_this);
+            if jexc != 0 {
+                break;
+            }
+        }
+        var l_view: Int64 = jm_getView_0(l_viewCompositeInterface);
+        if jexc != 0 {
+            break;
+        }
+        if jm_getWindowToken_0(l_view) == 0 {
+            jm_putF_3__hSOS(HideVirtualKeyboardRunnable__uget_logUtil(v_this), jr_str(jr_lit("Unable to hide virtual keyboard as window token is null - This usually happens during loading when the view is not attached to a window")), v_this, jgetf_RUN(l_commonStrings));
+            if jexc != 0 {
+                break;
+            }
+            return 0;
+        }
+        var l_token: Int64 = jm_getWindowToken_0(l_view);
+        if jexc != 0 {
+            break;
+        }
+        jm_hideSoftInputFromWindow_2__hOI(l_inputMethodManager, l_token, 0);
+        if jexc != 0 {
+            break;
+        }
+        break;
+    }
+    if jexc != 0 && jr_catch(jcid_Exception) {
+        var l_e: Int64 = jexc;
+        jexc = 0;
+        jm_put_4__hSOSU(HideVirtualKeyboardRunnable__uget_logUtil(v_this), jgetf_EXCEPTION(l_commonStrings), v_this, jgetf_RUN(l_commonStrings), l_e);
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+

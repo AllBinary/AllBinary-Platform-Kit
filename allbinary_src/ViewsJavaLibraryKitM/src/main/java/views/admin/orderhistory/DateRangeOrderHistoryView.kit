@@ -1,0 +1,642 @@
+// jpackage views.admin.orderhistory
+// jclass DateRangeOrderHistoryView extends HttpStoreComponentView implements ValidationComponentInterface DomNodeInterface
+// jfield DateRangeOrderHistoryView logUtil VIEWALLORDERS VIEWORDERSINLASTHOUR VIEWORDERSINLASTDAY VIEWORDERSINLASTWEEK VIEWORDERSINLAST30DAYS request shipped partiallyShipped processing preprocessing cancelled dateType toDate fromDate fromYear fromMonth fromDay fromHour toYear toMonth toDay toHour command ON MAXLEN
+var DateRangeOrderHistoryView__sinit: Int64 = 0;
+function DateRangeOrderHistoryView__clinit(): Int64 {
+    if DateRangeOrderHistoryView__sinit != 0 {
+        return 0;
+    }
+    DateRangeOrderHistoryView__sinit = 1;
+    HttpStoreComponentView__clinit();
+    return 0;
+}
+function DateRangeOrderHistoryView__initFields(v_this: Int64): Int64 {
+    DateRangeOrderHistoryView__uset_logUtil(v_this, LogUtil__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    DateRangeOrderHistoryView__uset_VIEWALLORDERS(v_this, jr_str(jr_lit("View All")));
+    if jexc != 0 {
+        return 0;
+    }
+    DateRangeOrderHistoryView__uset_VIEWORDERSINLASTHOUR(v_this, jr_str(jr_lit("Last Hour")));
+    if jexc != 0 {
+        return 0;
+    }
+    DateRangeOrderHistoryView__uset_VIEWORDERSINLASTDAY(v_this, jr_str(jr_lit("Last Day")));
+    if jexc != 0 {
+        return 0;
+    }
+    DateRangeOrderHistoryView__uset_VIEWORDERSINLASTWEEK(v_this, jr_str(jr_lit("Last Week")));
+    if jexc != 0 {
+        return 0;
+    }
+    DateRangeOrderHistoryView__uset_VIEWORDERSINLAST30DAYS(v_this, jr_str(jr_lit("30 Days")));
+    if jexc != 0 {
+        return 0;
+    }
+    DateRangeOrderHistoryView__uset_ON(v_this, jr_str(jr_lit("on")));
+    if jexc != 0 {
+        return 0;
+    }
+    DateRangeOrderHistoryView__uset_MAXLEN(v_this, 15);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function DateRangeOrderHistoryView__init_1(v_this: Int64, p_transformInfoInterface: Int64): Int64 {
+    var l_transformInfoInterface: Int64 = p_transformInfoInterface;
+    HttpStoreComponentView__init_1(v_this, l_transformInfoInterface);
+    if jexc != 0 {
+        return 0;
+    }
+    DateRangeOrderHistoryView__initFields(v_this);
+    DateRangeOrderHistoryView__uset_request(v_this, jm_getRequest_0(jm_getPageContext_0(v_this)));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_getFormData_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function DateRangeOrderHistoryView__new_1(p_transformInfoInterface: Int64): Int64 {
+    DateRangeOrderHistoryView__clinit();
+    var v_this: Int64 = jnew(jcid_DateRangeOrderHistoryView, jsize_DateRangeOrderHistoryView);
+    DateRangeOrderHistoryView__init_1(v_this, p_transformInfoInterface);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function DateRangeOrderHistoryView__m_getFormData_0(v_this: Int64): Int64 {
+    DateRangeOrderHistoryView__uset_dateType(v_this, jm_getParameter_1__hS(DateRangeOrderHistoryView__uget_request(v_this), OrderHistoryData__sget_DATETYPE()));
+    if jexc != 0 {
+        return 0;
+    }
+    DateRangeOrderHistoryView__uset_preprocessing(v_this, jm_getParameter_1__hS(DateRangeOrderHistoryView__uget_request(v_this), OrderHistoryData__sget_PREPROCESSINGNAME()));
+    if jexc != 0 {
+        return 0;
+    }
+    DateRangeOrderHistoryView__uset_shipped(v_this, jm_getParameter_1__hS(DateRangeOrderHistoryView__uget_request(v_this), OrderHistoryData__sget_SHIPPEDNAME()));
+    if jexc != 0 {
+        return 0;
+    }
+    DateRangeOrderHistoryView__uset_partiallyShipped(v_this, jm_getParameter_1__hS(DateRangeOrderHistoryView__uget_request(v_this), OrderHistoryData__sget_PARTIALLYSHIPPEDNAME()));
+    if jexc != 0 {
+        return 0;
+    }
+    DateRangeOrderHistoryView__uset_processing(v_this, jm_getParameter_1__hS(DateRangeOrderHistoryView__uget_request(v_this), OrderHistoryData__sget_PROCESSINGNAME()));
+    if jexc != 0 {
+        return 0;
+    }
+    DateRangeOrderHistoryView__uset_cancelled(v_this, jm_getParameter_1__hS(DateRangeOrderHistoryView__uget_request(v_this), OrderHistoryData__sget_CANCELLEDNAME()));
+    if jexc != 0 {
+        return 0;
+    }
+    DateRangeOrderHistoryView__uset_fromYear(v_this, jm_getParameter_1__hS(DateRangeOrderHistoryView__uget_request(v_this), OrderHistoryData__sget_FROMYEAR()));
+    if jexc != 0 {
+        return 0;
+    }
+    DateRangeOrderHistoryView__uset_fromMonth(v_this, jm_getParameter_1__hS(DateRangeOrderHistoryView__uget_request(v_this), OrderHistoryData__sget_FROMMONTH()));
+    if jexc != 0 {
+        return 0;
+    }
+    DateRangeOrderHistoryView__uset_fromDay(v_this, jm_getParameter_1__hS(DateRangeOrderHistoryView__uget_request(v_this), OrderHistoryData__sget_FROMDAY()));
+    if jexc != 0 {
+        return 0;
+    }
+    DateRangeOrderHistoryView__uset_fromHour(v_this, jm_getParameter_1__hS(DateRangeOrderHistoryView__uget_request(v_this), OrderHistoryData__sget_FROMHOUR()));
+    if jexc != 0 {
+        return 0;
+    }
+    DateRangeOrderHistoryView__uset_toYear(v_this, jm_getParameter_1__hS(DateRangeOrderHistoryView__uget_request(v_this), OrderHistoryData__sget_TOYEAR()));
+    if jexc != 0 {
+        return 0;
+    }
+    DateRangeOrderHistoryView__uset_toMonth(v_this, jm_getParameter_1__hS(DateRangeOrderHistoryView__uget_request(v_this), OrderHistoryData__sget_TOMONTH()));
+    if jexc != 0 {
+        return 0;
+    }
+    DateRangeOrderHistoryView__uset_toDay(v_this, jm_getParameter_1__hS(DateRangeOrderHistoryView__uget_request(v_this), OrderHistoryData__sget_TODAY()));
+    if jexc != 0 {
+        return 0;
+    }
+    DateRangeOrderHistoryView__uset_toHour(v_this, jm_getParameter_1__hS(DateRangeOrderHistoryView__uget_request(v_this), OrderHistoryData__sget_TOHOUR()));
+    if jexc != 0 {
+        return 0;
+    }
+    DateRangeOrderHistoryView__uset_command(v_this, jm_getParameter_1__hS(DateRangeOrderHistoryView__uget_request(v_this), GLOBALS2__sget_ADMINCOMMAND()));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function DateRangeOrderHistoryView__m_addDomNodeInterfaces_0(v_this: Int64): Int64 {
+    jm_addDomNodeInterface_1__hO(v_this, v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function DateRangeOrderHistoryView__m_view_0(v_this: Int64): Int64 {
+    while true {
+        jm_addDomNodeInterfaces_0(v_this);
+        if jexc != 0 {
+            break;
+        }
+        return HttpStoreComponentView__m_view_0(v_this);
+    }
+    if jexc != 0 && jr_catch(jcid_Exception) {
+        var l_e: Int64 = jexc;
+        jexc = 0;
+        if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_TAGHELPERERROR(LogConfigTypeFactory__s_getInstance_0()))) {
+            jm_put_4__hSOSU(DateRangeOrderHistoryView__uget_logUtil(v_this), jgetf_EXCEPTION(DateRangeOrderHistoryView__uget_commonStrings(v_this)), v_this, jr_str(jr_lit("view()")), l_e);
+            if jexc != 0 {
+                return 0;
+            }
+        }
+        jthrow(l_e);
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function DateRangeOrderHistoryView__m_toXmlNode_1__pO(v_this: Int64, p_document: Int64): Int64 {
+    var l_document: Int64 = p_document;
+    while true {
+        if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()))) {
+            var l_stringBuffer: Int64 = StringMaker__new_0();
+            if jexc != 0 {
+                break;
+            }
+            jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("Attempt to View orders in (fromDate=")));
+            if jexc != 0 {
+                break;
+            }
+            jm_append_1__hS(l_stringBuffer, DateRangeOrderHistoryView__uget_fromDate(v_this));
+            if jexc != 0 {
+                break;
+            }
+            jm_append_1__hS(l_stringBuffer, jr_str(jr_lit(",toDate=")));
+            if jexc != 0 {
+                break;
+            }
+            jm_append_1__hS(l_stringBuffer, DateRangeOrderHistoryView__uget_toDate(v_this));
+            if jexc != 0 {
+                break;
+            }
+            jm_append_1__hS(l_stringBuffer, jr_str(jr_lit(") and status")));
+            if jexc != 0 {
+                break;
+            }
+            jm_putF_3__hSOS(DateRangeOrderHistoryView__uget_logUtil(v_this), jm_toString_0(l_stringBuffer), v_this, jr_str(jr_lit("view")));
+            if jexc != 0 {
+                break;
+            }
+        }
+        var l_node: Int64 = jm_createElement_1__hS(l_document, OrderData__sget_ORDERS());
+        if jexc != 0 {
+            break;
+        }
+        if DateRangeOrderHistoryView__uget_preprocessing(v_this) != 0 && jm_compareTo_1__hS(DateRangeOrderHistoryView__uget_preprocessing(v_this), DateRangeOrderHistoryView__uget_ON(v_this)) == 0 {
+            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()))) {
+                jm_putF_3__hSOS(DateRangeOrderHistoryView__uget_logUtil(v_this), jr_str(jr_lit("Adding Preprocessing Orders")), v_this, jr_str(jr_lit("toXmlNode")));
+                if jexc != 0 {
+                    break;
+                }
+            }
+            var l_orderHistoryVector: Int64 = jm_getOrders_3__hSSS(OrderHistoryEntityFactory__s_getInstance_0(), OrderHistoryData__sget_PREPROCESSING(), DateRangeOrderHistoryView__uget_fromDate(v_this), DateRangeOrderHistoryView__uget_toDate(v_this));
+            if jexc != 0 {
+                break;
+            }
+            var l_size: Int64 = jm_size_0(l_orderHistoryVector);
+            if jexc != 0 {
+                break;
+            }
+            {
+                var l_index: Int64 = 0;
+                var v_jfirst_N77399: Bool = true;
+                while true {
+                    if !v_jfirst_N77399 {
+                        l_index = ji(l_index + 1);
+                    }
+                    v_jfirst_N77399 = false;
+                    if !(l_index < l_size) {
+                        break;
+                    }
+                    var l_orderHistory: Int64 = jm_get_1__hI(l_orderHistoryVector, l_index);
+                    if jexc != 0 {
+                        break;
+                    }
+                    jm_appendChild_1__hU(l_node, jm_toXmlNode_1__hO(l_orderHistory, l_document));
+                    if jexc != 0 {
+                        break;
+                    }
+                }
+            }
+            if jexc != 0 {
+                break;
+            }
+        }
+        if DateRangeOrderHistoryView__uget_shipped(v_this) != 0 && jm_compareTo_1__hS(DateRangeOrderHistoryView__uget_shipped(v_this), DateRangeOrderHistoryView__uget_ON(v_this)) == 0 {
+            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()))) {
+                jm_putF_3__hSOS(DateRangeOrderHistoryView__uget_logUtil(v_this), jr_str(jr_lit("Adding Shipped Orders")), v_this, jr_str(jr_lit("toXmlNode")));
+                if jexc != 0 {
+                    break;
+                }
+            }
+            var l_orderHistoryVector_d1: Int64 = jm_getOrders_3__hSSS(OrderHistoryEntityFactory__s_getInstance_0(), OrderHistoryData__sget_SHIPPED(), DateRangeOrderHistoryView__uget_fromDate(v_this), DateRangeOrderHistoryView__uget_toDate(v_this));
+            if jexc != 0 {
+                break;
+            }
+            var l_size_d1: Int64 = jm_size_0(l_orderHistoryVector_d1);
+            if jexc != 0 {
+                break;
+            }
+            {
+                var l_index_d1: Int64 = 0;
+                var v_jfirst_N77901: Bool = true;
+                while true {
+                    if !v_jfirst_N77901 {
+                        l_index_d1 = ji(l_index_d1 + 1);
+                    }
+                    v_jfirst_N77901 = false;
+                    if !(l_index_d1 < l_size_d1) {
+                        break;
+                    }
+                    var l_orderHistory_d1: Int64 = jm_get_1__hI(l_orderHistoryVector_d1, l_index_d1);
+                    if jexc != 0 {
+                        break;
+                    }
+                    jm_appendChild_1__hU(l_node, jm_toXmlNode_1__hO(l_orderHistory_d1, l_document));
+                    if jexc != 0 {
+                        break;
+                    }
+                }
+            }
+            if jexc != 0 {
+                break;
+            }
+        }
+        if DateRangeOrderHistoryView__uget_partiallyShipped(v_this) != 0 && jm_compareTo_1__hS(DateRangeOrderHistoryView__uget_partiallyShipped(v_this), DateRangeOrderHistoryView__uget_ON(v_this)) == 0 {
+            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()))) {
+                jm_putF_3__hSOS(DateRangeOrderHistoryView__uget_logUtil(v_this), jr_str(jr_lit("Adding Partially Shipped Orders")), v_this, jr_str(jr_lit("toDomNode")));
+                if jexc != 0 {
+                    break;
+                }
+            }
+            var l_orderHistoryVector_d2: Int64 = jm_getOrders_3__hSSS(OrderHistoryEntityFactory__s_getInstance_0(), OrderHistoryData__sget_PARTIALLYSHIPPED(), DateRangeOrderHistoryView__uget_fromDate(v_this), DateRangeOrderHistoryView__uget_toDate(v_this));
+            if jexc != 0 {
+                break;
+            }
+            var l_size_d2: Int64 = jm_size_0(l_orderHistoryVector_d2);
+            if jexc != 0 {
+                break;
+            }
+            {
+                var l_index_d2: Int64 = 0;
+                var v_jfirst_N78399: Bool = true;
+                while true {
+                    if !v_jfirst_N78399 {
+                        l_index_d2 = ji(l_index_d2 + 1);
+                    }
+                    v_jfirst_N78399 = false;
+                    if !(l_index_d2 < l_size_d2) {
+                        break;
+                    }
+                    var l_orderHistory_d2: Int64 = jm_get_1__hI(l_orderHistoryVector_d2, l_index_d2);
+                    if jexc != 0 {
+                        break;
+                    }
+                    jm_appendChild_1__hU(l_node, jm_toXmlNode_1__hO(l_orderHistory_d2, l_document));
+                    if jexc != 0 {
+                        break;
+                    }
+                }
+            }
+            if jexc != 0 {
+                break;
+            }
+        }
+        if DateRangeOrderHistoryView__uget_processing(v_this) != 0 && jm_compareTo_1__hS(DateRangeOrderHistoryView__uget_processing(v_this), DateRangeOrderHistoryView__uget_ON(v_this)) == 0 {
+            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()))) {
+                jm_putF_3__hSOS(DateRangeOrderHistoryView__uget_logUtil(v_this), jr_str(jr_lit("Adding Processing Orders")), v_this, jr_str(jr_lit("toXmlNode")));
+                if jexc != 0 {
+                    break;
+                }
+            }
+            var l_orderHistoryVector_d3: Int64 = jm_getOrders_3__hSSS(OrderHistoryEntityFactory__s_getInstance_0(), OrderHistoryData__sget_PROCESSING(), DateRangeOrderHistoryView__uget_fromDate(v_this), DateRangeOrderHistoryView__uget_toDate(v_this));
+            if jexc != 0 {
+                break;
+            }
+            var l_size_d3: Int64 = jm_size_0(l_orderHistoryVector_d3);
+            if jexc != 0 {
+                break;
+            }
+            {
+                var l_index_d3: Int64 = 0;
+                var v_jfirst_N78897: Bool = true;
+                while true {
+                    if !v_jfirst_N78897 {
+                        l_index_d3 = ji(l_index_d3 + 1);
+                    }
+                    v_jfirst_N78897 = false;
+                    if !(l_index_d3 < l_size_d3) {
+                        break;
+                    }
+                    var l_orderHistory_d3: Int64 = jm_get_1__hI(l_orderHistoryVector_d3, l_index_d3);
+                    if jexc != 0 {
+                        break;
+                    }
+                    jm_appendChild_1__hU(l_node, jm_toXmlNode_1__hO(l_orderHistory_d3, l_document));
+                    if jexc != 0 {
+                        break;
+                    }
+                }
+            }
+            if jexc != 0 {
+                break;
+            }
+        }
+        if DateRangeOrderHistoryView__uget_cancelled(v_this) != 0 && jm_compareTo_1__hS(DateRangeOrderHistoryView__uget_cancelled(v_this), DateRangeOrderHistoryView__uget_ON(v_this)) == 0 {
+            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()))) {
+                jm_putF_3__hSOS(DateRangeOrderHistoryView__uget_logUtil(v_this), jr_str(jr_lit("Adding Cancelled Orders")), v_this, jr_str(jr_lit("view")));
+                if jexc != 0 {
+                    break;
+                }
+            }
+            var l_orderHistoryVector_d4: Int64 = jm_getOrders_3__hSSS(OrderHistoryEntityFactory__s_getInstance_0(), OrderHistoryData__sget_CANCELLED(), DateRangeOrderHistoryView__uget_fromDate(v_this), DateRangeOrderHistoryView__uget_toDate(v_this));
+            if jexc != 0 {
+                break;
+            }
+            var l_size_d4: Int64 = jm_size_0(l_orderHistoryVector_d4);
+            if jexc != 0 {
+                break;
+            }
+            {
+                var l_index_d4: Int64 = 0;
+                var v_jfirst_N79395: Bool = true;
+                while true {
+                    if !v_jfirst_N79395 {
+                        l_index_d4 = ji(l_index_d4 + 1);
+                    }
+                    v_jfirst_N79395 = false;
+                    if !(l_index_d4 < l_size_d4) {
+                        break;
+                    }
+                    var l_orderHistory_d4: Int64 = jm_get_1__hI(l_orderHistoryVector_d4, l_index_d4);
+                    if jexc != 0 {
+                        break;
+                    }
+                    jm_appendChild_1__hU(l_node, jm_toXmlNode_1__hO(l_orderHistory_d4, l_document));
+                    if jexc != 0 {
+                        break;
+                    }
+                }
+            }
+            if jexc != 0 {
+                break;
+            }
+        }
+        jm_appendChild_1__hU(l_node, ModDomHelper__s_createNameValueNodes_3__hOSS(l_document, OrderHistoryData__sget_PREPROCESSINGNAME(), OrderHistoryData__sget_PREPROCESSING()));
+        if jexc != 0 {
+            break;
+        }
+        jm_appendChild_1__hU(l_node, ModDomHelper__s_createNameValueNodes_3__hOSS(l_document, OrderHistoryData__sget_PROCESSINGNAME(), OrderHistoryData__sget_PROCESSING()));
+        if jexc != 0 {
+            break;
+        }
+        jm_appendChild_1__hU(l_node, ModDomHelper__s_createNameValueNodes_3__hOSS(l_document, OrderHistoryData__sget_CANCELLEDNAME(), OrderHistoryData__sget_CANCELLED()));
+        if jexc != 0 {
+            break;
+        }
+        jm_appendChild_1__hU(l_node, ModDomHelper__s_createNameValueNodes_3__hOSS(l_document, OrderHistoryData__sget_PARTIALLYSHIPPEDNAME(), OrderHistoryData__sget_PARTIALLYSHIPPED()));
+        if jexc != 0 {
+            break;
+        }
+        jm_appendChild_1__hU(l_node, ModDomHelper__s_createNameValueNodes_3__hOSS(l_document, OrderHistoryData__sget_SHIPPEDNAME(), OrderHistoryData__sget_SHIPPED()));
+        if jexc != 0 {
+            break;
+        }
+        jm_appendChild_1__hU(l_node, ModDomHelper__s_createNameValueNodes_3__hOSU(l_document, GLOBALS2__sget_VIEWNAME(), GLOBALS2__sget_VIEW()));
+        if jexc != 0 {
+            break;
+        }
+        return l_node;
+    }
+    if jexc != 0 && jr_catch(jcid_Exception) {
+        var l_e: Int64 = jexc;
+        jexc = 0;
+        if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_XSLLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0()))) {
+            jm_put_4__hSOSU(DateRangeOrderHistoryView__uget_logUtil(v_this), jgetf_FAILURE(DateRangeOrderHistoryView__uget_commonStrings(v_this)), v_this, jr_str(jr_lit("toXmlNode")), l_e);
+            if jexc != 0 {
+                return 0;
+            }
+        }
+        return 0;
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function DateRangeOrderHistoryView__m_isValid_0(v_this: Int64): Int64 {
+    while true {
+        var l_isValid: Int64 = 1;
+        if DateRangeOrderHistoryView__uget_dateType(v_this) == 0 || jm_compareTo_1__hS(DateRangeOrderHistoryView__uget_dateType(v_this), OrderHistoryData__sget_TYPELONG()) != 0 && jm_compareTo_1__hS(DateRangeOrderHistoryView__uget_dateType(v_this), OrderHistoryData__sget_TYPECAESAR()) != 0 {
+            l_isValid = 0;
+        }
+        if DateRangeOrderHistoryView__uget_dateType(v_this) != 0 {
+            if jm_compareTo_1__hS(DateRangeOrderHistoryView__uget_dateType(v_this), OrderHistoryData__sget_TYPELONG()) == 0 {
+                var l_calendar: Int64 = Calendar__s_getInstance_0();
+                if jexc != 0 {
+                    break;
+                }
+                var l_currentTime: Int64 = jm_getTimeInMillis_0(l_calendar);
+                if jexc != 0 {
+                    break;
+                }
+                var l_rangeDate: Int64 = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0());
+                if jexc != 0 {
+                    break;
+                }
+                if jm_compareTo_1__hS(DateRangeOrderHistoryView__uget_command(v_this), DateRangeOrderHistoryView__uget_VIEWORDERSINLASTHOUR(v_this)) == 0 {
+                    var l_oneHour: Int64 = jlmul(jlmul(60, 60), 1000);
+                    l_rangeDate = jm_toString_0(Long__new_1(l_oneHour));
+                    if jexc != 0 {
+                        break;
+                    }
+                } else if jm_compareTo_1__hS(DateRangeOrderHistoryView__uget_command(v_this), DateRangeOrderHistoryView__uget_VIEWORDERSINLASTDAY(v_this)) == 0 {
+                    var l_oneDay: Int64 = jlmul(jlmul(jlmul(24, 60), 60), 1000);
+                    l_rangeDate = jm_toString_0(Long__new_1(l_oneDay));
+                    if jexc != 0 {
+                        break;
+                    }
+                } else if jm_compareTo_1__hS(DateRangeOrderHistoryView__uget_command(v_this), DateRangeOrderHistoryView__uget_VIEWORDERSINLASTWEEK(v_this)) == 0 {
+                    var l_oneWeek: Int64 = jlmul(jlmul(jlmul(jlmul(7, 24), 60), 60), 1000);
+                    l_rangeDate = jm_toString_0(Long__new_1(l_oneWeek));
+                    if jexc != 0 {
+                        break;
+                    }
+                } else if jm_compareTo_1__hS(DateRangeOrderHistoryView__uget_command(v_this), DateRangeOrderHistoryView__uget_VIEWORDERSINLAST30DAYS(v_this)) == 0 {
+                    var l_thirtyDays: Int64 = jlmul(jlmul(jlmul(jlmul(30, 24), 60), 60), 1000);
+                    l_rangeDate = jm_toString_0(Long__new_1(l_thirtyDays));
+                    if jexc != 0 {
+                        break;
+                    }
+                } else if jm_compareTo_1__hS(DateRangeOrderHistoryView__uget_command(v_this), DateRangeOrderHistoryView__uget_VIEWALLORDERS(v_this)) == 0 {
+                    l_rangeDate = jm_toString_0(Long__new_1(l_currentTime));
+                    if jexc != 0 {
+                        break;
+                    }
+                }
+                var l_rangeDateLong: Int64 = jm_longValue_0(Long__new_1(l_rangeDate));
+                if jexc != 0 {
+                    break;
+                }
+                DateRangeOrderHistoryView__uset_fromDate(v_this, jm_toString_0(Long__new_1(jlsub(l_currentTime, l_rangeDateLong))));
+                if jexc != 0 {
+                    break;
+                }
+                var l_time: Int64 = jr_newString1(jm_toString_0(Long__new_1(l_currentTime)));
+                if jexc != 0 {
+                    break;
+                }
+                DateRangeOrderHistoryView__uset_toDate(v_this, l_time);
+            } else if jm_compareTo_1__hS(DateRangeOrderHistoryView__uget_dateType(v_this), OrderHistoryData__sget_TYPECAESAR()) == 0 {
+                var l_calendar_d1: Int64 = Calendar__s_getInstance_0();
+                if jexc != 0 {
+                    break;
+                }
+                jm_setCalendar_5__hOSSSS(TimeUtil__s_getInstance_0(), l_calendar_d1, DateRangeOrderHistoryView__uget_fromYear(v_this), DateRangeOrderHistoryView__uget_fromMonth(v_this), DateRangeOrderHistoryView__uget_fromDay(v_this), DateRangeOrderHistoryView__uget_fromHour(v_this));
+                if jexc != 0 {
+                    break;
+                }
+                DateRangeOrderHistoryView__uset_fromDate(v_this, jm_toString_0(Long__new_1(jm_getTimeInMillis_0(l_calendar_d1))));
+                if jexc != 0 {
+                    break;
+                }
+                jm_setCalendar_5__hOSSSS(TimeUtil__s_getInstance_0(), l_calendar_d1, DateRangeOrderHistoryView__uget_toYear(v_this), DateRangeOrderHistoryView__uget_toMonth(v_this), DateRangeOrderHistoryView__uget_toDay(v_this), DateRangeOrderHistoryView__uget_toHour(v_this));
+                if jexc != 0 {
+                    break;
+                }
+                DateRangeOrderHistoryView__uset_toDate(v_this, jm_toString_0(Long__new_1(jm_getTimeInMillis_0(l_calendar_d1))));
+                if jexc != 0 {
+                    break;
+                }
+            }
+            if jt(jm_isEmpty_1__hS(StringValidationUtil__s_getInstance_0(), DateRangeOrderHistoryView__uget_toDate(v_this))) || jm_length_0(DateRangeOrderHistoryView__uget_toDate(v_this)) > DateRangeOrderHistoryView__uget_MAXLEN(v_this) {
+                l_isValid = 0;
+            }
+            if jt(jm_isEmpty_1__hS(StringValidationUtil__s_getInstance_0(), DateRangeOrderHistoryView__uget_fromDate(v_this))) || jm_length_0(DateRangeOrderHistoryView__uget_fromDate(v_this)) > DateRangeOrderHistoryView__uget_MAXLEN(v_this) {
+                l_isValid = 0;
+            }
+        }
+        if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()))) {
+            var l_stringBuffer: Int64 = StringMaker__new_0();
+            if jexc != 0 {
+                break;
+            }
+            jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("Attempt to View orders in (fromDate=")));
+            if jexc != 0 {
+                break;
+            }
+            jm_append_1__hS(l_stringBuffer, DateRangeOrderHistoryView__uget_fromDate(v_this));
+            if jexc != 0 {
+                break;
+            }
+            jm_append_1__hS(l_stringBuffer, jr_str(jr_lit(",toDate=")));
+            if jexc != 0 {
+                break;
+            }
+            jm_append_1__hS(l_stringBuffer, DateRangeOrderHistoryView__uget_toDate(v_this));
+            if jexc != 0 {
+                break;
+            }
+            jm_append_1__hS(l_stringBuffer, jr_str(jr_lit(")")));
+            if jexc != 0 {
+                break;
+            }
+            jm_putF_3__hSOS(DateRangeOrderHistoryView__uget_logUtil(v_this), jm_toString_0(l_stringBuffer), v_this, jgetf_IS_VALID(DateRangeOrderHistoryView__uget_commonStrings(v_this)));
+            if jexc != 0 {
+                break;
+            }
+        }
+        return l_isValid;
+    }
+    if jexc != 0 && jr_catch(jcid_Exception) {
+        var l_e: Int64 = jexc;
+        jexc = 0;
+        if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()))) {
+            jm_put_4__hSOSU(DateRangeOrderHistoryView__uget_logUtil(v_this), jr_str(jr_lit("Exception in validation")), v_this, jgetf_IS_VALID(DateRangeOrderHistoryView__uget_commonStrings(v_this)), l_e);
+            if jexc != 0 {
+                return 0;
+            }
+        }
+        return 0;
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function DateRangeOrderHistoryView__m_toValidationInfoDoc_0(v_this: Int64): Int64 {
+    return 0;
+}
+function DateRangeOrderHistoryView__m_toValidationInfoNode_1__pO(v_this: Int64, p_document: Int64): Int64 {
+    var l_document: Int64 = p_document;
+    return 0;
+}
+function DateRangeOrderHistoryView__m_validationInfo_0(v_this: Int64): Int64 {
+    while true {
+        var l_result: Int64 = StringMaker__new_0();
+        if jexc != 0 {
+            break;
+        }
+        if DateRangeOrderHistoryView__uget_dateType(v_this) == 0 || jm_compareTo_1__hS(DateRangeOrderHistoryView__uget_dateType(v_this), OrderHistoryData__sget_TYPELONG()) != 0 && jm_compareTo_1__hS(DateRangeOrderHistoryView__uget_dateType(v_this), OrderHistoryData__sget_TYPECAESAR()) != 0 {
+            jm_append_1__hS(l_result, jr_str(jr_lit("DATETYPE not recognized")));
+            if jexc != 0 {
+                break;
+            }
+        }
+        if jt(jm_isEmpty_1__hS(StringValidationUtil__s_getInstance_0(), DateRangeOrderHistoryView__uget_toDate(v_this))) || jm_length_0(DateRangeOrderHistoryView__uget_toDate(v_this)) > DateRangeOrderHistoryView__uget_MAXLEN(v_this) {
+            jm_append_1__hS(l_result, jr_str(jr_lit("Invalid To Date")));
+            if jexc != 0 {
+                break;
+            }
+        }
+        if jt(jm_isEmpty_1__hS(StringValidationUtil__s_getInstance_0(), DateRangeOrderHistoryView__uget_fromDate(v_this))) || jm_length_0(DateRangeOrderHistoryView__uget_fromDate(v_this)) > DateRangeOrderHistoryView__uget_MAXLEN(v_this) {
+            jm_append_1__hS(l_result, jr_str(jr_lit("Invalid From Date")));
+            if jexc != 0 {
+                break;
+            }
+        }
+        return jm_toString_0(l_result);
+    }
+    if jexc != 0 && jr_catch(jcid_Exception) {
+        var l_e: Int64 = jexc;
+        jexc = 0;
+        if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0()))) {
+            jm_put_4__hSOSU(DateRangeOrderHistoryView__uget_logUtil(v_this), jr_str(jr_lit("Failed to generate validation error info")), v_this, jr_str(jr_lit("validationInfo()")), l_e);
+            if jexc != 0 {
+                return 0;
+            }
+        }
+        return jr_str(jr_lit("Error Getting Validation Info"));
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function DateRangeOrderHistoryView__m_getTransformInfoInterface_0(v_this: Int64): Int64 {
+    return HttpStoreComponentView__m_getTransformInfoInterface_0(v_this);
+}
+

@@ -1,0 +1,89 @@
+// jpackage org.allbinary.game.paint
+// jclass BasicGameDemoPaintable extends StatePaintable
+// jfield BasicGameDemoPaintable mainDemoStatePaintable ownershipPaintable helpPaintableInterface currentStatePaintable
+var BasicGameDemoPaintable__sinit: Int64 = 0;
+function BasicGameDemoPaintable__clinit(): Int64 {
+    if BasicGameDemoPaintable__sinit != 0 {
+        return 0;
+    }
+    BasicGameDemoPaintable__sinit = 1;
+    StatePaintable__clinit();
+    return 0;
+}
+function BasicGameDemoPaintable__initFields(v_this: Int64): Int64 {
+    BasicGameDemoPaintable__uset_currentStatePaintable(v_this, NullPaintable__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function BasicGameDemoPaintable__init_3(v_this: Int64, p_mainDemoStatePaintable: Int64, p_ownershipPaintable: Int64, p_helpPaintableInterface: Int64): Int64 {
+    var l_mainDemoStatePaintable: Int64 = p_mainDemoStatePaintable;
+    var l_ownershipPaintable: Int64 = p_ownershipPaintable;
+    var l_helpPaintableInterface: Int64 = p_helpPaintableInterface;
+    StatePaintable__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    BasicGameDemoPaintable__initFields(v_this);
+    BasicGameDemoPaintable__uset_mainDemoStatePaintable(v_this, l_mainDemoStatePaintable);
+    jm_setCurrentStatePaintable_1__hU(v_this, NullPaintable__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    BasicGameDemoPaintable__uset_ownershipPaintable(v_this, l_ownershipPaintable);
+    BasicGameDemoPaintable__uset_helpPaintableInterface(v_this, l_helpPaintableInterface);
+    return 0;
+}
+function BasicGameDemoPaintable__new_3(p_mainDemoStatePaintable: Int64, p_ownershipPaintable: Int64, p_helpPaintableInterface: Int64): Int64 {
+    BasicGameDemoPaintable__clinit();
+    var v_this: Int64 = jnew(jcid_BasicGameDemoPaintable, jsize_BasicGameDemoPaintable);
+    BasicGameDemoPaintable__init_3(v_this, p_mainDemoStatePaintable, p_ownershipPaintable, p_helpPaintableInterface);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function BasicGameDemoPaintable__m_setState_1__pI(v_this: Int64, p_state: Int64): Int64 {
+    var l_state: Int64 = p_state;
+    if l_state == 0 {
+        jm_setCurrentStatePaintable_1__hO(v_this, jm_getMainDemoStatePaintable_0(v_this));
+        if jexc != 0 {
+            return 0;
+        }
+    } else if l_state == 1 {
+        jm_setCurrentStatePaintable_1__hO(v_this, BasicGameDemoPaintable__uget_helpPaintableInterface(v_this));
+        if jexc != 0 {
+            return 0;
+        }
+    } else {
+        jm_setCurrentStatePaintable_1__hO(v_this, BasicGameDemoPaintable__uget_ownershipPaintable(v_this));
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    return 0;
+}
+function BasicGameDemoPaintable__m_paint_1__pO(v_this: Int64, p_graphics: Int64): Int64 {
+    var l_graphics: Int64 = p_graphics;
+    jm_paint_1__hO(jm_getCurrentStatePaintable_0(v_this), l_graphics);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function BasicGameDemoPaintable__m_getHelpPaintableInterface_0(v_this: Int64): Int64 {
+    return BasicGameDemoPaintable__uget_helpPaintableInterface(v_this);
+}
+function BasicGameDemoPaintable__m_setCurrentStatePaintable_1__pO(v_this: Int64, p_currentStatePaintable: Int64): Int64 {
+    var l_currentStatePaintable: Int64 = p_currentStatePaintable;
+    BasicGameDemoPaintable__uset_currentStatePaintable(v_this, l_currentStatePaintable);
+    return 0;
+}
+function BasicGameDemoPaintable__m_getCurrentStatePaintable_0(v_this: Int64): Int64 {
+    return BasicGameDemoPaintable__uget_currentStatePaintable(v_this);
+}
+function BasicGameDemoPaintable__m_getMainDemoStatePaintable_0(v_this: Int64): Int64 {
+    return BasicGameDemoPaintable__uget_mainDemoStatePaintable(v_this);
+}
+

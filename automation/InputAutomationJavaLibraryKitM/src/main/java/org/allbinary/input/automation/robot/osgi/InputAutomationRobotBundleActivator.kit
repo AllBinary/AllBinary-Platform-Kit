@@ -1,0 +1,235 @@
+// jpackage org.allbinary.input.automation.robot.osgi
+// jclass InputAutomationRobotBundleActivator extends Object implements BundleActivator
+// jfield InputAutomationRobotBundleActivator logUtil commonStrings inputRobotInterface serviceFactory
+var InputAutomationRobotBundleActivator__sinit: Int64 = 0;
+function InputAutomationRobotBundleActivator__clinit(): Int64 {
+    if InputAutomationRobotBundleActivator__sinit != 0 {
+        return 0;
+    }
+    InputAutomationRobotBundleActivator__sinit = 1;
+    Object__clinit();
+    return 0;
+}
+function InputAutomationRobotBundleActivator__initFields(v_this: Int64): Int64 {
+    InputAutomationRobotBundleActivator__uset_logUtil(v_this, LogUtil__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    InputAutomationRobotBundleActivator__uset_commonStrings(v_this, CommonStrings__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function InputAutomationRobotBundleActivator__init_0(v_this: Int64): Int64 {
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    InputAutomationRobotBundleActivator__initFields(v_this);
+    jm_init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function InputAutomationRobotBundleActivator__new_0(): Int64 {
+    InputAutomationRobotBundleActivator__clinit();
+    var v_this: Int64 = jnew(jcid_InputAutomationRobotBundleActivator, jsize_InputAutomationRobotBundleActivator);
+    InputAutomationRobotBundleActivator__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function InputAutomationRobotBundleActivator__m_init_0(v_this: Int64): Int64 {
+    jthrow(RuntimeException__new_0());
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function InputAutomationRobotBundleActivator__m_registerAsService_1__pO(v_this: Int64, p_bundleContext: Int64): Int64 {
+    var l_bundleContext: Int64 = p_bundleContext;
+    OSGIActivatorUtil__s_registerAsService_3__hOOS(l_bundleContext, InputAutomationRobotBundleActivator__u_getServiceFactory_0(v_this), jm_getName_0(jr_str(jr_lit("InputAutomationRobotServiceInterface"))));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function InputAutomationRobotBundleActivator__m_getInputAutomationRobotChangeListener_1__pO(v_this: Int64, p_context: Int64): Int64 {
+    var l_context: Int64 = p_context;
+    var l_serviceReference: Int64 = jm_getServiceReference_1__hS(l_context, jm_getName_0(jr_str(jr_lit("InputAutomationRobotChangeListener"))));
+    if jexc != 0 {
+        return 0;
+    }
+    if l_serviceReference != 0 {
+        var l_inputAutomationRobotChangeListener: Int64 = jm_getService_1__hO(l_context, l_serviceReference);
+        if jexc != 0 {
+            return 0;
+        }
+        if l_inputAutomationRobotChangeListener == 0 {
+            jthrow(Exception__new_1(jr_str(jr_lit("No Service For ServiceReference"))));
+            if jexc != 0 {
+                return 0;
+            }
+        }
+        return l_inputAutomationRobotChangeListener;
+    } else {
+        jm_putF_3__hSOS(InputAutomationRobotBundleActivator__uget_logUtil(v_this), jr_concat(jr_str(jr_lit("No ServiceReference: ")), jm_getName_0(jr_str(jr_lit("InputAutomationRobotChangeListener")))), v_this, jr_str(jr_lit("getInputAutomationRobotChangeListener")));
+        if jexc != 0 {
+            return 0;
+        }
+        return 0;
+    }
+    return 0;
+}
+function InputAutomationRobotBundleActivator__m_addRobots_1__pO(v_this: Int64, p_context: Int64): Int64 {
+    var l_context: Int64 = p_context;
+    while true {
+        jm_putF_3__hSOS(InputAutomationRobotBundleActivator__uget_logUtil(v_this), jgetf_START(InputAutomationRobotBundleActivator__uget_commonStrings(v_this)), v_this, jr_str(jr_lit("addRobots")));
+        if jexc != 0 {
+            break;
+        }
+        var l_inputAutomationRobotChangeListener: Int64 = jm_getInputAutomationRobotChangeListener_1__hO(v_this, l_context);
+        if jexc != 0 {
+            break;
+        }
+        if l_inputAutomationRobotChangeListener != 0 {
+            {
+                var l_index: Int64 = 0;
+                var v_jfirst_N69417: Bool = true;
+                while true {
+                    if !v_jfirst_N69417 {
+                        l_index = ji(l_index + 1);
+                    }
+                    v_jfirst_N69417 = false;
+                    if !(l_index < jr_alen(jm_getInputRobotInterface_0(v_this))) {
+                        break;
+                    }
+                    var l_inputAutomationRobotChangeEvent: Int64 = InputAutomationRobotUtil__s_getChangeEvent_1__hU(jr_aget(jm_getInputRobotInterface_0(v_this), l_index));
+                    if jexc != 0 {
+                        break;
+                    }
+                    jm_onAdd_1__hO(l_inputAutomationRobotChangeListener, l_inputAutomationRobotChangeEvent);
+                    if jexc != 0 {
+                        break;
+                    }
+                }
+            }
+            if jexc != 0 {
+                break;
+            }
+        }
+        break;
+    }
+    if jexc != 0 && jr_catch(jcid_Exception) {
+        var l_e: Int64 = jexc;
+        jexc = 0;
+        jm_putF_3__hSOS(InputAutomationRobotBundleActivator__uget_logUtil(v_this), jgetf_EXCEPTION(InputAutomationRobotBundleActivator__uget_commonStrings(v_this)), v_this, jr_str(jr_lit("addModules")));
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function InputAutomationRobotBundleActivator__m_removeRobots_1__pO(v_this: Int64, p_context: Int64): Int64 {
+    var l_context: Int64 = p_context;
+    while true {
+        jm_putF_3__hSOS(InputAutomationRobotBundleActivator__uget_logUtil(v_this), jgetf_START(InputAutomationRobotBundleActivator__uget_commonStrings(v_this)), v_this, jr_str(jr_lit("removeRobots")));
+        if jexc != 0 {
+            break;
+        }
+        var l_inputAutomationRobotChangeListener: Int64 = jm_getInputAutomationRobotChangeListener_1__hO(v_this, l_context);
+        if jexc != 0 {
+            break;
+        }
+        if l_inputAutomationRobotChangeListener != 0 {
+            {
+                var l_index: Int64 = 0;
+                var v_jfirst_N69869: Bool = true;
+                while true {
+                    if !v_jfirst_N69869 {
+                        l_index = ji(l_index + 1);
+                    }
+                    v_jfirst_N69869 = false;
+                    if !(l_index < jr_alen(jm_getInputRobotInterface_0(v_this))) {
+                        break;
+                    }
+                    var l_inputAutomationRobotChangeEvent: Int64 = InputAutomationRobotUtil__s_getChangeEvent_1__hU(jr_aget(jm_getInputRobotInterface_0(v_this), l_index));
+                    if jexc != 0 {
+                        break;
+                    }
+                    jm_onRemove_1__hO(l_inputAutomationRobotChangeListener, l_inputAutomationRobotChangeEvent);
+                    if jexc != 0 {
+                        break;
+                    }
+                }
+            }
+            if jexc != 0 {
+                break;
+            }
+        }
+        break;
+    }
+    if jexc != 0 && jr_catch(jcid_Exception) {
+        var l_e: Int64 = jexc;
+        jexc = 0;
+        jm_putF_3__hSOS(InputAutomationRobotBundleActivator__uget_logUtil(v_this), jgetf_EXCEPTION(InputAutomationRobotBundleActivator__uget_commonStrings(v_this)), v_this, jr_str(jr_lit("removeRobots")));
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function InputAutomationRobotBundleActivator__m_start_1__pO(v_this: Int64, p_context: Int64): Int64 {
+    var l_context: Int64 = p_context;
+    jm_putF_3__hSOS(InputAutomationRobotBundleActivator__uget_logUtil(v_this), jgetf_START(InputAutomationRobotBundleActivator__uget_commonStrings(v_this)), v_this, jgetf_START(InputAutomationRobotBundleActivator__uget_commonStrings(v_this)));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_addRobots_1__hO(v_this, l_context);
+    if jexc != 0 {
+        return 0;
+    }
+    jm_registerAsService_1__hO(v_this, l_context);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function InputAutomationRobotBundleActivator__m_stop_1__pO(v_this: Int64, p_context: Int64): Int64 {
+    var l_context: Int64 = p_context;
+    jm_putF_3__hSOS(InputAutomationRobotBundleActivator__uget_logUtil(v_this), jr_str(jr_lit("Stop")), v_this, jgetf_START(InputAutomationRobotBundleActivator__uget_commonStrings(v_this)));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_removeRobots_1__hO(v_this, l_context);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function InputAutomationRobotBundleActivator__m_getServiceFactory_0(v_this: Int64): Int64 {
+    return InputAutomationRobotBundleActivator__uget_serviceFactory(v_this);
+}
+function InputAutomationRobotBundleActivator__m_setServiceFactory_1__pO(v_this: Int64, p_serviceObject: Int64): Int64 {
+    var l_serviceObject: Int64 = p_serviceObject;
+    InputAutomationRobotBundleActivator__uset_serviceFactory(v_this, l_serviceObject);
+    return 0;
+}
+function InputAutomationRobotBundleActivator__m_getInputRobotInterface_0(v_this: Int64): Int64 {
+    return InputAutomationRobotBundleActivator__uget_inputRobotInterface(v_this);
+}
+function InputAutomationRobotBundleActivator__m_setInputRobotInterface_1__pA(v_this: Int64, p_inputRobotInterface: Int64): Int64 {
+    var l_inputRobotInterface: Int64 = p_inputRobotInterface;
+    InputAutomationRobotBundleActivator__uset_inputRobotInterface(v_this, l_inputRobotInterface);
+    return 0;
+}
+

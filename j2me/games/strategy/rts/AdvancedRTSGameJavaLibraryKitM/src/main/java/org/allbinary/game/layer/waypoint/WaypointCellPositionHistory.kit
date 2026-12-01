@@ -1,0 +1,186 @@
+// jpackage org.allbinary.game.layer.waypoint
+// jclass WaypointCellPositionHistory extends Object
+// jfield WaypointCellPositionHistory positionList layerList
+var WaypointCellPositionHistory__sinit: Int64 = 0;
+var WaypointCellPositionHistory__sv_SINGLETON: Int64 = 0;
+function WaypointCellPositionHistory__sget_SINGLETON(): Int64 {
+    WaypointCellPositionHistory__clinit();
+    return WaypointCellPositionHistory__sv_SINGLETON;
+}
+function WaypointCellPositionHistory__sset_SINGLETON(v_v: Int64): Int64 {
+    WaypointCellPositionHistory__clinit();
+    WaypointCellPositionHistory__sv_SINGLETON = v_v;
+    return v_v;
+}
+function WaypointCellPositionHistory__clinit(): Int64 {
+    if WaypointCellPositionHistory__sinit != 0 {
+        return 0;
+    }
+    WaypointCellPositionHistory__sinit = 1;
+    Object__clinit();
+    WaypointCellPositionHistory__sv_SINGLETON = WaypointCellPositionHistory__new_0();
+    return 0;
+}
+function WaypointCellPositionHistory__initFields(v_this: Int64): Int64 {
+    WaypointCellPositionHistory__uset_positionList(v_this, BasicArrayListD__new_0());
+    if jexc != 0 {
+        return 0;
+    }
+    WaypointCellPositionHistory__uset_layerList(v_this, BasicArrayListD__new_0());
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function WaypointCellPositionHistory__init_0(v_this: Int64): Int64 {
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return WaypointCellPositionHistory__initFields(v_this);
+}
+function WaypointCellPositionHistory__new_0(): Int64 {
+    WaypointCellPositionHistory__clinit();
+    var v_this: Int64 = jnew(jcid_WaypointCellPositionHistory, jsize_WaypointCellPositionHistory);
+    WaypointCellPositionHistory__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function WaypointCellPositionHistory__s_getInstance_0(): Int64 {
+    WaypointCellPositionHistory__clinit();
+    return WaypointCellPositionHistory__sget_SINGLETON();
+}
+function WaypointCellPositionHistory__m_add_2__pOO(v_this: Int64, p_cellPosition: Int64, p_layerInterface: Int64): Int64 {
+    var l_cellPosition: Int64 = p_cellPosition;
+    var l_layerInterface: Int64 = p_layerInterface;
+    jm_add_1__hO(WaypointCellPositionHistory__uget_positionList(v_this), l_cellPosition);
+    if jexc != 0 {
+        return 0;
+    }
+    jm_add_1__hO(WaypointCellPositionHistory__uget_layerList(v_this), l_layerInterface);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function WaypointCellPositionHistory__m_addList_2__pOO(v_this: Int64, p_list: Int64, p_layerInterface: Int64): Int64 {
+    var l_list: Int64 = p_list;
+    var l_layerInterface: Int64 = p_layerInterface;
+    {
+        var l_index: Int64 = ji(jm_size_0(l_list) - 1);
+        var v_jfirst_N68961: Bool = true;
+        while true {
+            if !v_jfirst_N68961 {
+                l_index = ji(l_index - 1);
+            }
+            v_jfirst_N68961 = false;
+            if !jk_ge(l_index, 0) {
+                break;
+            }
+            jm_add_2__hOO(v_this, jm_get_1__hI(l_list, l_index), l_layerInterface);
+            if jexc != 0 {
+                break;
+            }
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function WaypointCellPositionHistory__m_remove_1__pO(v_this: Int64, p_cellPosition: Int64): Int64 {
+    var l_cellPosition: Int64 = p_cellPosition;
+    var l_index: Int64 = jm_indexOf_1__hO(WaypointCellPositionHistory__uget_positionList(v_this), l_cellPosition);
+    if jexc != 0 {
+        return 0;
+    }
+    if jk_ge(l_index, 0) {
+        jm_removeAt_1__hI(WaypointCellPositionHistory__uget_positionList(v_this), l_index);
+        if jexc != 0 {
+            return 0;
+        }
+        jm_removeAt_1__hI(WaypointCellPositionHistory__uget_layerList(v_this), l_index);
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    return 0;
+}
+function WaypointCellPositionHistory__m_removeLayer_1__pO(v_this: Int64, p_layerInterface: Int64): Int64 {
+    var l_layerInterface: Int64 = p_layerInterface;
+    var l_index: Int64 = 0;
+    while l_index != (-1) {
+        l_index = jm_indexOf_1__hO(WaypointCellPositionHistory__uget_layerList(v_this), l_layerInterface);
+        if jexc != 0 {
+            break;
+        }
+        if jk_ge(l_index, 0) {
+            jm_removeAt_1__hI(WaypointCellPositionHistory__uget_positionList(v_this), l_index);
+            if jexc != 0 {
+                break;
+            }
+            jm_removeAt_1__hI(WaypointCellPositionHistory__uget_layerList(v_this), l_index);
+            if jexc != 0 {
+                break;
+            }
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function WaypointCellPositionHistory__m_clear_0(v_this: Int64): Int64 {
+    jm_clear_0(WaypointCellPositionHistory__uget_positionList(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_clear_0(WaypointCellPositionHistory__uget_layerList(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function WaypointCellPositionHistory__m_isCellPositionWithDrop_1__pO(v_this: Int64, p_cellPosition: Int64): Int64 {
+    var l_cellPosition: Int64 = p_cellPosition;
+    return jm_contains_1__hO(WaypointCellPositionHistory__uget_positionList(v_this), l_cellPosition);
+}
+function WaypointCellPositionHistory__m_anyCellPositionWithDrop_1__pO(v_this: Int64, p_list: Int64): Int64 {
+    var l_list: Int64 = p_list;
+    {
+        var l_index: Int64 = ji(jm_size_0(l_list) - 1);
+        var v_jfirst_N69772: Bool = true;
+        while true {
+            if !v_jfirst_N69772 {
+                l_index = ji(l_index - 1);
+            }
+            v_jfirst_N69772 = false;
+            if !jk_ge(l_index, 0) {
+                break;
+            }
+            if jt(jm_isCellPositionWithDrop_1__hO(v_this, jm_get_1__hI(l_list, l_index))) {
+                return 1;
+            }
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function WaypointCellPositionHistory__m_getLayerInterface_1__pO(v_this: Int64, p_cellPosition: Int64): Int64 {
+    var l_cellPosition: Int64 = p_cellPosition;
+    var l_index: Int64 = jm_indexOf_1__hO(WaypointCellPositionHistory__uget_positionList(v_this), l_cellPosition);
+    if jexc != 0 {
+        return 0;
+    }
+    if jk_ge(l_index, 0) {
+        return jm_get_1__hI(WaypointCellPositionHistory__uget_layerList(v_this), l_index);
+    } else {
+        return AllBinaryLayer__sget_NULL_ALLBINARY_LAYER();
+    }
+    return 0;
+}
+

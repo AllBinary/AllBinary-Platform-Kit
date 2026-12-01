@@ -1,0 +1,150 @@
+// jpackage org.allbinary.data.tree.dom.document
+// jclass DomDocumentHelper extends Object
+var DomDocumentHelper__sinit: Int64 = 0;
+function DomDocumentHelper__clinit(): Int64 {
+    if DomDocumentHelper__sinit != 0 {
+        return 0;
+    }
+    DomDocumentHelper__sinit = 1;
+    Object__clinit();
+    return 0;
+}
+function DomDocumentHelper__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function DomDocumentHelper__init_0(v_this: Int64): Int64 {
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    DomDocumentHelper__initFields(v_this);
+    return 0;
+}
+function DomDocumentHelper__new_0(): Int64 {
+    DomDocumentHelper__clinit();
+    var v_this: Int64 = jnew(jcid_DomDocumentHelper, jsize_DomDocumentHelper);
+    DomDocumentHelper__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function DomDocumentHelper__s_init_0(): Int64 {
+    DomDocumentHelper__clinit();
+    var l_commonPhoneStrings: Int64 = CommonPhoneStrings__s_getInstance_0();
+    if jexc != 0 {
+        return 0;
+    }
+    System__s_setProperty_2__hSS(jr_str(jr_lit("jdk.xml.maxElementDepth")), jgetf_ZERO(l_commonPhoneStrings));
+    if jexc != 0 {
+        return 0;
+    }
+    System__s_setProperty_2__hSS(jr_str(jr_lit("jdk.xml.xpathExprOpLimit")), jgetf_ZERO(l_commonPhoneStrings));
+    if jexc != 0 {
+        return 0;
+    }
+    System__s_setProperty_2__hSS(jr_str(jr_lit("jdk.xml.xpathTotalOpLimit")), jgetf_ZERO(l_commonPhoneStrings));
+    if jexc != 0 {
+        return 0;
+    }
+    var l_LIMIT: Int64 = jr_str(jr_lit("500000"));
+    System__s_setProperty_2__hSS(jr_str(jr_lit("jdk.xml.maxGeneralEntitySizeLimit")), l_LIMIT);
+    if jexc != 0 {
+        return 0;
+    }
+    System__s_setProperty_2__hSS(jr_str(jr_lit("jdk.xml.totalEntitySizeLimit")), l_LIMIT);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function DomDocumentHelper__s_create_0(): Int64 {
+    DomDocumentHelper__clinit();
+    while true {
+        var l_factory: Int64 = DocumentBuilderFactory__s_newInstance_0();
+        if jexc != 0 {
+            break;
+        }
+        var l_builder: Int64 = jm_newDocumentBuilder_0(l_factory);
+        if jexc != 0 {
+            break;
+        }
+        var l_document: Int64 = jm_newDocument_0(l_builder);
+        if jexc != 0 {
+            break;
+        }
+        return l_document;
+    }
+    if jexc != 0 && jr_catch(jcid_Exception) {
+        var l_e: Int64 = jexc;
+        jexc = 0;
+        return 0;
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function DomDocumentHelper__s_create_1__pO(p_inputStream: Int64): Int64 {
+    DomDocumentHelper__clinit();
+    var l_inputStream: Int64 = p_inputStream;
+    while true {
+        var l_factory: Int64 = DocumentBuilderFactory__s_newInstance_0();
+        if jexc != 0 {
+            break;
+        }
+        var l_builder: Int64 = jm_newDocumentBuilder_0(l_factory);
+        if jexc != 0 {
+            break;
+        }
+        var l_document: Int64 = jm_parse_1__hO(l_builder, l_inputStream);
+        if jexc != 0 {
+            break;
+        }
+        return l_document;
+    }
+    if jexc != 0 && jr_catch(jcid_Exception) {
+        var l_e: Int64 = jexc;
+        jexc = 0;
+        jthrow(l_e);
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function DomDocumentHelper__s_create_1__pS(p_xmlString: Int64): Int64 {
+    DomDocumentHelper__clinit();
+    var l_xmlString: Int64 = p_xmlString;
+    while true {
+        var l_factory: Int64 = DocumentBuilderFactory__s_newInstance_0();
+        if jexc != 0 {
+            break;
+        }
+        var l_builder: Int64 = jm_newDocumentBuilder_0(l_factory);
+        if jexc != 0 {
+            break;
+        }
+        var l_document: Int64 = jm_parse_1__hO(l_builder, StringBufferInputStream__new_1(l_xmlString));
+        if jexc != 0 {
+            break;
+        }
+        return l_document;
+    }
+    if jexc != 0 && jr_catch(jcid_Exception) {
+        var l_e: Int64 = jexc;
+        jexc = 0;
+        jthrow(l_e);
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+

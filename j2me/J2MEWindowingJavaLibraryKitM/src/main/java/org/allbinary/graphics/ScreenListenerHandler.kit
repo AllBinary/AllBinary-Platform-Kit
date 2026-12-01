@@ -1,0 +1,71 @@
+// jpackage org.allbinary.graphics
+// jclass ScreenListenerHandler extends Object
+// jfield ScreenListenerHandler screenListenerInterface
+var ScreenListenerHandler__sinit: Int64 = 0;
+var ScreenListenerHandler__sv_instance: Int64 = 0;
+function ScreenListenerHandler__sget_instance(): Int64 {
+    ScreenListenerHandler__clinit();
+    return ScreenListenerHandler__sv_instance;
+}
+function ScreenListenerHandler__sset_instance(v_v: Int64): Int64 {
+    ScreenListenerHandler__clinit();
+    ScreenListenerHandler__sv_instance = v_v;
+    return v_v;
+}
+function ScreenListenerHandler__clinit(): Int64 {
+    if ScreenListenerHandler__sinit != 0 {
+        return 0;
+    }
+    ScreenListenerHandler__sinit = 1;
+    Object__clinit();
+    ScreenListenerHandler__sv_instance = ScreenListenerHandler__new_0();
+    return 0;
+}
+function ScreenListenerHandler__initFields(v_this: Int64): Int64 {
+    ScreenListenerHandler__uset_screenListenerInterface(v_this, ScreenEmptyListener__new_0());
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function ScreenListenerHandler__init_0(v_this: Int64): Int64 {
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return ScreenListenerHandler__initFields(v_this);
+}
+function ScreenListenerHandler__new_0(): Int64 {
+    ScreenListenerHandler__clinit();
+    var v_this: Int64 = jnew(jcid_ScreenListenerHandler, jsize_ScreenListenerHandler);
+    ScreenListenerHandler__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function ScreenListenerHandler__s_getInstance_0(): Int64 {
+    ScreenListenerHandler__clinit();
+    return ScreenListenerHandler__sget_instance();
+}
+function ScreenListenerHandler__m_setListener_1__pO(v_this: Int64, p_screenListenerInterface: Int64): Int64 {
+    var l_screenListenerInterface: Int64 = p_screenListenerInterface;
+    ScreenListenerHandler__uset_screenListenerInterface(v_this, l_screenListenerInterface);
+    return 0;
+}
+function ScreenListenerHandler__m_fireWithState_1__pZ(v_this: Int64, p_isFullScreen: Int64): Int64 {
+    var l_isFullScreen: Int64 = p_isFullScreen;
+    jm_onFullScreen_1__hZ(ScreenListenerHandler__uget_screenListenerInterface(v_this), l_isFullScreen);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function ScreenListenerHandler__m_fire_0(v_this: Int64): Int64 {
+    jm_onFullScreenDisplay_0(ScreenListenerHandler__uget_screenListenerInterface(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+

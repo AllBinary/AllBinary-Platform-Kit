@@ -1,0 +1,100 @@
+// jpackage org.allbinary.logic.communication.sql
+// jclass AbSqlTableUtil extends Object
+// jfield AbSqlTableUtil TABLE_LABEL stringUtil commonStrings commonSeps sqlStrings
+var AbSqlTableUtil__sinit: Int64 = 0;
+var AbSqlTableUtil__sv_instance: Int64 = 0;
+function AbSqlTableUtil__sget_instance(): Int64 {
+    AbSqlTableUtil__clinit();
+    return AbSqlTableUtil__sv_instance;
+}
+function AbSqlTableUtil__sset_instance(v_v: Int64): Int64 {
+    AbSqlTableUtil__clinit();
+    AbSqlTableUtil__sv_instance = v_v;
+    return v_v;
+}
+function AbSqlTableUtil__clinit(): Int64 {
+    if AbSqlTableUtil__sinit != 0 {
+        return 0;
+    }
+    AbSqlTableUtil__sinit = 1;
+    Object__clinit();
+    AbSqlTableUtil__sv_instance = AbSqlTableUtil__new_0();
+    return 0;
+}
+function AbSqlTableUtil__initFields(v_this: Int64): Int64 {
+    AbSqlTableUtil__uset_TABLE_LABEL(v_this, jr_str(jr_lit("Table: ")));
+    if jexc != 0 {
+        return 0;
+    }
+    AbSqlTableUtil__uset_stringUtil(v_this, StringUtil__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    AbSqlTableUtil__uset_commonStrings(v_this, CommonStrings__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    AbSqlTableUtil__uset_commonSeps(v_this, CommonSeps__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    AbSqlTableUtil__uset_sqlStrings(v_this, SqlStrings__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function AbSqlTableUtil__init_0(v_this: Int64): Int64 {
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return AbSqlTableUtil__initFields(v_this);
+}
+function AbSqlTableUtil__new_0(): Int64 {
+    AbSqlTableUtil__clinit();
+    var v_this: Int64 = jnew(jcid_AbSqlTableUtil, jsize_AbSqlTableUtil);
+    AbSqlTableUtil__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function AbSqlTableUtil__s_getInstance_0(): Int64 {
+    AbSqlTableUtil__clinit();
+    return AbSqlTableUtil__sget_instance();
+}
+function AbSqlTableUtil__m_backupTable_1__pO(v_this: Int64, p_abSqlTable: Int64): Int64 {
+    var l_abSqlTable: Int64 = p_abSqlTable;
+    var l_tableName: Int64 = jm_getTableName_0(l_abSqlTable);
+    if jexc != 0 {
+        return 0;
+    }
+    return jr_concat(jr_concat(AbSqlTableUtil__uget_TABLE_LABEL(v_this), l_tableName), jr_str(jr_lit(" Backup Failed")));
+}
+function AbSqlTableUtil__m_restoreTable_2__pOO(v_this: Int64, p_abSqlTable: Int64, p_portion: Int64): Int64 {
+    var l_abSqlTable: Int64 = p_abSqlTable;
+    var l_portion: Int64 = p_portion;
+    var l_tableName: Int64 = jm_getTableName_0(l_abSqlTable);
+    if jexc != 0 {
+        return 0;
+    }
+    var l_stringBuffer: Int64 = StringMaker__new_0();
+    if jexc != 0 {
+        return 0;
+    }
+    jm_append_1__hS(l_stringBuffer, AbSqlTableUtil__uget_TABLE_LABEL(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_append_1__hS(l_stringBuffer, l_tableName);
+    if jexc != 0 {
+        return 0;
+    }
+    jm_append_1__hS(l_stringBuffer, jr_str(jr_lit(" Restoration Failed")));
+    if jexc != 0 {
+        return 0;
+    }
+    return jm_toString_0(l_stringBuffer);
+}
+

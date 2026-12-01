@@ -1,0 +1,63 @@
+// jpackage org.allbinary.logic.util.event
+// jclass EventStrings extends Object
+// jfield EventStrings PERFORMANCE_MESSAGE TOTAL_LISTENERS LISTENER_LABEL FIRE_EVENT
+var EventStrings__sinit: Int64 = 0;
+var EventStrings__sv_instance: Int64 = 0;
+function EventStrings__sget_instance(): Int64 {
+    EventStrings__clinit();
+    return EventStrings__sv_instance;
+}
+function EventStrings__sset_instance(v_v: Int64): Int64 {
+    EventStrings__clinit();
+    EventStrings__sv_instance = v_v;
+    return v_v;
+}
+function EventStrings__clinit(): Int64 {
+    if EventStrings__sinit != 0 {
+        return 0;
+    }
+    EventStrings__sinit = 1;
+    Object__clinit();
+    EventStrings__sv_instance = EventStrings__new_0();
+    return 0;
+}
+function EventStrings__initFields(v_this: Int64): Int64 {
+    EventStrings__uset_PERFORMANCE_MESSAGE(v_this, jr_str(jr_lit("Use Custom onEvent Methods for needed optimization")));
+    if jexc != 0 {
+        return 0;
+    }
+    EventStrings__uset_TOTAL_LISTENERS(v_this, jr_str(jr_lit("Total Listeners: ")));
+    if jexc != 0 {
+        return 0;
+    }
+    EventStrings__uset_LISTENER_LABEL(v_this, jr_str(jr_lit(" Listener: ")));
+    if jexc != 0 {
+        return 0;
+    }
+    EventStrings__uset_FIRE_EVENT(v_this, jr_str(jr_lit("fireEvent")));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function EventStrings__init_0(v_this: Int64): Int64 {
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return EventStrings__initFields(v_this);
+}
+function EventStrings__new_0(): Int64 {
+    EventStrings__clinit();
+    var v_this: Int64 = jnew(jcid_EventStrings, jsize_EventStrings);
+    EventStrings__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function EventStrings__s_getInstance_0(): Int64 {
+    EventStrings__clinit();
+    return EventStrings__sget_instance();
+}
+

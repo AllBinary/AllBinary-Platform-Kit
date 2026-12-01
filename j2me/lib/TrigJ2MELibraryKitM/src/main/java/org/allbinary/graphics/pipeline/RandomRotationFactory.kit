@@ -1,0 +1,76 @@
+// jpackage org.allbinary.graphics.pipeline
+// jclass RandomRotationFactory extends Object
+// jfield RandomRotationFactory myRandomFactory angleFactory
+var RandomRotationFactory__sinit: Int64 = 0;
+var RandomRotationFactory__sv_instance: Int64 = 0;
+function RandomRotationFactory__sget_instance(): Int64 {
+    RandomRotationFactory__clinit();
+    return RandomRotationFactory__sv_instance;
+}
+function RandomRotationFactory__sset_instance(v_v: Int64): Int64 {
+    RandomRotationFactory__clinit();
+    RandomRotationFactory__sv_instance = v_v;
+    return v_v;
+}
+function RandomRotationFactory__clinit(): Int64 {
+    if RandomRotationFactory__sinit != 0 {
+        return 0;
+    }
+    RandomRotationFactory__sinit = 1;
+    Object__clinit();
+    RandomRotationFactory__sv_instance = RandomRotationFactory__new_0();
+    return 0;
+}
+function RandomRotationFactory__initFields(v_this: Int64): Int64 {
+    RandomRotationFactory__uset_myRandomFactory(v_this, MyRandomFactory__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    RandomRotationFactory__uset_angleFactory(v_this, AngleFactory__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function RandomRotationFactory__init_0(v_this: Int64): Int64 {
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return RandomRotationFactory__initFields(v_this);
+}
+function RandomRotationFactory__new_0(): Int64 {
+    RandomRotationFactory__clinit();
+    var v_this: Int64 = jnew(jcid_RandomRotationFactory, jsize_RandomRotationFactory);
+    RandomRotationFactory__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function RandomRotationFactory__s_getInstance_0(): Int64 {
+    RandomRotationFactory__clinit();
+    return RandomRotationFactory__sget_instance();
+}
+function RandomRotationFactory__m_getInstanceList_2__pOI(v_this: Int64, p_vector: Int64, p_howMuch: Int64): Int64 {
+    var l_vector: Int64 = p_vector;
+    var l_howMuch: Int64 = p_howMuch;
+    var l_graphicsPipe: Int64 = BasicGraphicsPipeline__new_1(l_vector);
+    if jexc != 0 {
+        return 0;
+    }
+    jm_createMatrix_0(l_graphicsPipe);
+    if jexc != 0 {
+        return 0;
+    }
+    jm_rotateToAngle_1__hU(l_graphicsPipe, jm_getAt_1__hI(RandomRotationFactory__uget_angleFactory(v_this), jm_getNextRandomAngle_1__hI(v_this, l_howMuch)));
+    if jexc != 0 {
+        return 0;
+    }
+    return jm_getMatrix_0(l_graphicsPipe);
+}
+function RandomRotationFactory__m_getNextRandomAngle_1__pI(v_this: Int64, p_howMuch: Int64): Int64 {
+    var l_howMuch: Int64 = p_howMuch;
+    return jm_getNextInt_1__hI(RandomRotationFactory__uget_myRandomFactory(v_this), ji(l_howMuch * 10));
+}
+

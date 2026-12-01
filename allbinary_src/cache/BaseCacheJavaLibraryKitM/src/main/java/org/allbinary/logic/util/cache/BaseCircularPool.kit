@@ -1,0 +1,87 @@
+// jpackage org.allbinary.logic.util.cache
+// jclass BaseCircularPool extends Object
+// jfield BaseCircularPool circularIndexUtil OBJECT_ARRAY
+var BaseCircularPool__sinit: Int64 = 0;
+function BaseCircularPool__clinit(): Int64 {
+    if BaseCircularPool__sinit != 0 {
+        return 0;
+    }
+    BaseCircularPool__sinit = 1;
+    Object__clinit();
+    return 0;
+}
+function BaseCircularPool__initFields(v_this: Int64): Int64 {
+    BaseCircularPool__uset_circularIndexUtil(v_this, CircularIndexUtil__sget_NULL_CIRCULAR_INDEX_UTIL());
+    if jexc != 0 {
+        return 0;
+    }
+    BaseCircularPool__uset_OBJECT_ARRAY(v_this, jgetf_NULL_OBJECT_ARRAY(NullUtil__s_getInstance_0()));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function BaseCircularPool__init_0(v_this: Int64): Int64 {
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return BaseCircularPool__initFields(v_this);
+}
+function BaseCircularPool__new_0(): Int64 {
+    BaseCircularPool__clinit();
+    var v_this: Int64 = jnew(jcid_BaseCircularPool, jsize_BaseCircularPool);
+    BaseCircularPool__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function BaseCircularPool__m_getNextInstance_0(v_this: Int64): Int64 {
+    var l_anyType: Int64 = jr_aget(BaseCircularPool__uget_OBJECT_ARRAY(v_this), jm_getIndex_0(BaseCircularPool__uget_circularIndexUtil(v_this)));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_next_0(BaseCircularPool__uget_circularIndexUtil(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    return l_anyType;
+}
+function BaseCircularPool__m_init_1__pO(v_this: Int64, p_allBinaryObjectFactoryInterface: Int64): Int64 {
+    var l_allBinaryObjectFactoryInterface: Int64 = p_allBinaryObjectFactoryInterface;
+    jm_setIndex_1__hI(BaseCircularPool__uget_circularIndexUtil(v_this), 0);
+    if jexc != 0 {
+        return 0;
+    }
+    var l_size: Int64 = jm_getSize_0(BaseCircularPool__uget_circularIndexUtil(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    {
+        var l_index: Int64 = 0;
+        var v_jfirst_N66710: Bool = true;
+        while true {
+            if !v_jfirst_N66710 {
+                l_index = ji(l_index + 1);
+            }
+            v_jfirst_N66710 = false;
+            if !(l_index < l_size) {
+                break;
+            }
+            jr_aset(BaseCircularPool__uget_OBJECT_ARRAY(v_this), l_index, jm_getInstance_0(l_allBinaryObjectFactoryInterface));
+            if jexc != 0 {
+                break;
+            }
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function BaseCircularPool__m_getInstance_1__pI(v_this: Int64, p_index: Int64): Int64 {
+    var l_index: Int64 = p_index;
+    return jr_aget(BaseCircularPool__uget_OBJECT_ARRAY(v_this), l_index);
+}
+

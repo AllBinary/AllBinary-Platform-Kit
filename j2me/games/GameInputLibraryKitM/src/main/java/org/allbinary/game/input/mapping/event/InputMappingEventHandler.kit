@@ -1,0 +1,57 @@
+// jpackage org.allbinary.game.input.mapping.event
+// jclass InputMappingEventHandler extends BasicEventHandler
+var InputMappingEventHandler__sinit: Int64 = 0;
+var InputMappingEventHandler__sv_gameKeyEventHandler: Int64 = 0;
+function InputMappingEventHandler__sget_gameKeyEventHandler(): Int64 {
+    InputMappingEventHandler__clinit();
+    return InputMappingEventHandler__sv_gameKeyEventHandler;
+}
+function InputMappingEventHandler__sset_gameKeyEventHandler(v_v: Int64): Int64 {
+    InputMappingEventHandler__clinit();
+    InputMappingEventHandler__sv_gameKeyEventHandler = v_v;
+    return v_v;
+}
+function InputMappingEventHandler__clinit(): Int64 {
+    if InputMappingEventHandler__sinit != 0 {
+        return 0;
+    }
+    InputMappingEventHandler__sinit = 1;
+    BasicEventHandler__clinit();
+    InputMappingEventHandler__sv_gameKeyEventHandler = InputMappingEventHandler__new_0();
+    return 0;
+}
+function InputMappingEventHandler__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function InputMappingEventHandler__init_0(v_this: Int64): Int64 {
+    BasicEventHandler__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    InputMappingEventHandler__initFields(v_this);
+    return 0;
+}
+function InputMappingEventHandler__new_0(): Int64 {
+    InputMappingEventHandler__clinit();
+    var v_this: Int64 = jnew(jcid_InputMappingEventHandler, jsize_InputMappingEventHandler);
+    InputMappingEventHandler__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function InputMappingEventHandler__s_getInstance_0(): Int64 {
+    InputMappingEventHandler__clinit();
+    return InputMappingEventHandler__sget_gameKeyEventHandler();
+}
+function InputMappingEventHandler__m_process_2__pOO(v_this: Int64, p_eventObject: Int64, p_eventListenerInterface: Int64): Int64 {
+    var l_eventObject: Int64 = p_eventObject;
+    var l_eventListenerInterface: Int64 = p_eventListenerInterface;
+    var l_inputMappingEventListenerInterface: Int64 = l_eventListenerInterface;
+    jm_onInputMappingEvent_1__hO(l_inputMappingEventListenerInterface, l_eventObject);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+

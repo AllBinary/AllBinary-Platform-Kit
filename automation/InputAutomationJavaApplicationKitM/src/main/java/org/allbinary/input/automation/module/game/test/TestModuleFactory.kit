@@ -1,0 +1,53 @@
+// jpackage org.allbinary.input.automation.module.game.test
+// jclass TestModuleFactory extends AbstractInputAutomationFactory
+// jfield TestModuleFactory blankModuleConfigurationJPanel
+var TestModuleFactory__sinit: Int64 = 0;
+var TestModuleFactory__sv_NAME: Int64 = 0;
+function TestModuleFactory__sget_NAME(): Int64 {
+    TestModuleFactory__clinit();
+    return TestModuleFactory__sv_NAME;
+}
+function TestModuleFactory__sset_NAME(v_v: Int64): Int64 {
+    TestModuleFactory__clinit();
+    TestModuleFactory__sv_NAME = v_v;
+    return v_v;
+}
+function TestModuleFactory__clinit(): Int64 {
+    if TestModuleFactory__sinit != 0 {
+        return 0;
+    }
+    TestModuleFactory__sinit = 1;
+    AbstractInputAutomationFactory__clinit();
+    TestModuleFactory__sv_NAME = jr_concat(jr_str(jr_lit("Test New Game")), InputAutomationModuleData__sget_MODULE_NAME_END());
+    return 0;
+}
+function TestModuleFactory__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function TestModuleFactory__init_0(v_this: Int64): Int64 {
+    AbstractInputAutomationFactory__init_2(v_this, TestModuleFactory__uget_NAME(v_this), BlankModuleConfigurationJPanel__new_0());
+    if jexc != 0 {
+        return 0;
+    }
+    TestModuleFactory__initFields(v_this);
+    return 0;
+}
+function TestModuleFactory__new_0(): Int64 {
+    TestModuleFactory__clinit();
+    var v_this: Int64 = jnew(jcid_TestModuleFactory, jsize_TestModuleFactory);
+    TestModuleFactory__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function TestModuleFactory__m_getName_0(v_this: Int64): Int64 {
+    return TestModuleFactory__sget_NAME();
+}
+function TestModuleFactory__m_getConfigurationJPanel_0(v_this: Int64): Int64 {
+    return TestModuleFactory__uget_blankModuleConfigurationJPanel(v_this);
+}
+function TestModuleFactory__m_getInstance_0(v_this: Int64): Int64 {
+    return 0;
+}
+

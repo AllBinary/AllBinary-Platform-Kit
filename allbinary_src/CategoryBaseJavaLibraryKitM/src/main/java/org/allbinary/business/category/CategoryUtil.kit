@@ -1,0 +1,65 @@
+// jpackage org.allbinary.business.category
+// jclass CategoryUtil extends Object
+var CategoryUtil__sinit: Int64 = 0;
+function CategoryUtil__clinit(): Int64 {
+    if CategoryUtil__sinit != 0 {
+        return 0;
+    }
+    CategoryUtil__sinit = 1;
+    Object__clinit();
+    return 0;
+}
+function CategoryUtil__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function CategoryUtil__init_0(v_this: Int64): Int64 {
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    CategoryUtil__initFields(v_this);
+    return 0;
+}
+function CategoryUtil__new_0(): Int64 {
+    CategoryUtil__clinit();
+    var v_this: Int64 = jnew(jcid_CategoryUtil, jsize_CategoryUtil);
+    CategoryUtil__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function CategoryUtil__s_getPathLevel_1__pO(p_categoryPath: Int64): Int64 {
+    CategoryUtil__clinit();
+    var l_categoryPath: Int64 = p_categoryPath;
+    var l_count: Int64 = StringUtils__s_countMatches_2__hSS(jm_toString_0(l_categoryPath), jgetf_SEPARATOR(AbPathData__s_getInstance_0()));
+    if jexc != 0 {
+        return 0;
+    }
+    return l_count;
+}
+function CategoryUtil__s_getNameFromNode_1__pO(p_node: Int64): Int64 {
+    CategoryUtil__clinit();
+    var l_node: Int64 = p_node;
+    var l_attributes: Int64 = jm_getAttributes_0(l_node);
+    if jexc != 0 {
+        return 0;
+    }
+    var l_attrNode: Int64 = jm_getNamedItem_1__hS(l_attributes, jgetf_LABEL(CategoryData__s_getInstance_0()));
+    if jexc != 0 {
+        return 0;
+    }
+    if l_attrNode != 0 {
+        return jm_getValue_0(l_attrNode);
+    } else {
+        var l_labelNode: Int64 = DomSearchHelper__s_getNodeNoThrow_2__hSU(jgetf_LABEL(CategoryData__s_getInstance_0()), jm_getChildNodes_0(l_node));
+        if jexc != 0 {
+            return 0;
+        }
+        if l_labelNode != 0 {
+            return DomNodeHelper__s_getTextNodeValue_1__hO(l_labelNode);
+        }
+    }
+    return jgetf_EMPTY_STRING(StringUtil__s_getInstance_0());
+}
+

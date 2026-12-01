@@ -1,0 +1,362 @@
+// jpackage org.allbinary.business.user.commerce.inventory.item.download
+// jclass DownloadableItem extends Object
+// jfield DownloadableItem id basicItemId enabled system platform specialName version changes licenseFile file size validTime retries
+var DownloadableItem__sinit: Int64 = 0;
+function DownloadableItem__clinit(): Int64 {
+    if DownloadableItem__sinit != 0 {
+        return 0;
+    }
+    DownloadableItem__sinit = 1;
+    Object__clinit();
+    return 0;
+}
+function DownloadableItem__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function DownloadableItem__init_1(v_this: Int64, p_id: Int64): Int64 {
+    var l_id: Int64 = p_id;
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    DownloadableItem__initFields(v_this);
+    var l_EMPTY_STRING: Int64 = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    DownloadableItem__uset_id(v_this, jm_getNext_0(ProductIdGenerator__new_0()));
+    if jexc != 0 {
+        return 0;
+    }
+    DownloadableItem__uset_basicItemId(v_this, l_id);
+    DownloadableItem__uset_enabled(v_this, jgetf_YES(EntryData__s_getInstance_0()));
+    if jexc != 0 {
+        return 0;
+    }
+    DownloadableItem__uset_system(v_this, jr_str(jr_lit("Java")));
+    DownloadableItem__uset_platform(v_this, jr_str(jr_lit("Android")));
+    DownloadableItem__uset_specialName(v_this, l_EMPTY_STRING);
+    DownloadableItem__uset_version(v_this, l_EMPTY_STRING);
+    DownloadableItem__uset_changes(v_this, l_EMPTY_STRING);
+    DownloadableItem__uset_licenseFile(v_this, l_EMPTY_STRING);
+    DownloadableItem__uset_file(v_this, l_EMPTY_STRING);
+    DownloadableItem__uset_size(v_this, Long__s_valueOf_1__hI(0));
+    if jexc != 0 {
+        return 0;
+    }
+    DownloadableItem__uset_validTime(v_this, Long__s_valueOf_1__hI(0));
+    if jexc != 0 {
+        return 0;
+    }
+    DownloadableItem__uset_retries(v_this, l_EMPTY_STRING);
+    return 0;
+}
+function DownloadableItem__new_1(p_id: Int64): Int64 {
+    DownloadableItem__clinit();
+    var v_this: Int64 = jnew(jcid_DownloadableItem, jsize_DownloadableItem);
+    DownloadableItem__init_1(v_this, p_id);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function DownloadableItem__init_b_1(v_this: Int64, p_hashMap: Int64): Int64 {
+    var l_hashMap: Int64 = p_hashMap;
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    DownloadableItem__initFields(v_this);
+    DownloadableItem__uset_id(v_this, jm_get_1__hS(l_hashMap, DownloadItemData__sget_ID()));
+    if jexc != 0 {
+        return 0;
+    }
+    DownloadableItem__uset_basicItemId(v_this, jm_get_1__hS(l_hashMap, jgetf_ID(BasicItemData__s_getInstance_0())));
+    if jexc != 0 {
+        return 0;
+    }
+    DownloadableItem__uset_enabled(v_this, jm_get_1__hS(l_hashMap, jgetf_ENABLE(EntryData__s_getInstance_0())));
+    if jexc != 0 {
+        return 0;
+    }
+    DownloadableItem__uset_system(v_this, jm_get_1__hS(l_hashMap, DownloadItemData__sget_SYSTEM()));
+    if jexc != 0 {
+        return 0;
+    }
+    DownloadableItem__uset_platform(v_this, jm_get_1__hS(l_hashMap, DownloadItemData__sget_PLATFORM()));
+    if jexc != 0 {
+        return 0;
+    }
+    DownloadableItem__uset_specialName(v_this, jm_get_1__hS(l_hashMap, DownloadItemData__sget_SPECIAL_NAME()));
+    if jexc != 0 {
+        return 0;
+    }
+    DownloadableItem__uset_version(v_this, jm_get_1__hS(l_hashMap, DownloadItemData__sget_VERSION()));
+    if jexc != 0 {
+        return 0;
+    }
+    DownloadableItem__uset_changes(v_this, jm_get_1__hS(l_hashMap, DownloadItemData__sget_CHANGES()));
+    if jexc != 0 {
+        return 0;
+    }
+    DownloadableItem__uset_licenseFile(v_this, jm_get_1__hS(l_hashMap, DownloadItemData__sget_LICENSE_FILE()));
+    if jexc != 0 {
+        return 0;
+    }
+    DownloadableItem__uset_file(v_this, jm_get_1__hS(l_hashMap, DownloadItemData__sget_FILE()));
+    if jexc != 0 {
+        return 0;
+    }
+    var l_value: Int64 = jm_get_1__hS(l_hashMap, DownloadItemData__sget_SIZE());
+    if jexc != 0 {
+        return 0;
+    }
+    if jt(jnot(jm_isEmpty_1__hS(StringValidationUtil__s_getInstance_0(), l_value))) {
+        DownloadableItem__uset_size(v_this, Long__s_valueOf_1__hS(l_value));
+        if jexc != 0 {
+            return 0;
+        }
+    } else {
+        DownloadableItem__uset_size(v_this, Long__new_1(0));
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    var l_validTime: Int64 = jm_get_1__hS(l_hashMap, DownloadItemData__sget_VALID_TIME());
+    if jexc != 0 {
+        return 0;
+    }
+    if jt(jnot(jm_isEmpty_1__hS(StringValidationUtil__s_getInstance_0(), l_validTime))) {
+        DownloadableItem__uset_validTime(v_this, Long__s_valueOf_1__hS(l_validTime));
+        if jexc != 0 {
+            return 0;
+        }
+    } else {
+        var l_totalYears: Int64 = jm_get_1__hS(l_hashMap, DownloadItemData__sget_VALID_TIME_YEARS());
+        if jexc != 0 {
+            return 0;
+        }
+        var l_totalMonths: Int64 = jm_get_1__hS(l_hashMap, DownloadItemData__sget_VALID_TIME_MONTHS());
+        if jexc != 0 {
+            return 0;
+        }
+        var l_totalDays: Int64 = jm_get_1__hS(l_hashMap, DownloadItemData__sget_VALID_TIME_DAYS());
+        if jexc != 0 {
+            return 0;
+        }
+        var l_totalHours: Int64 = jm_get_1__hS(l_hashMap, DownloadItemData__sget_VALID_TIME_HOURS());
+        if jexc != 0 {
+            return 0;
+        }
+        var l_totalMinutes: Int64 = jm_get_1__hS(l_hashMap, DownloadItemData__sget_VALID_TIME_MINUTES());
+        if jexc != 0 {
+            return 0;
+        }
+        var l_totalSeconds: Int64 = jm_get_1__hS(l_hashMap, DownloadItemData__sget_VALID_TIME_SECONDS());
+        if jexc != 0 {
+            return 0;
+        }
+        var l_totalTime: Int64 = jm_getTotalTime_6__hSSSSSS(TimeUtil__s_getInstance_0(), l_totalYears, l_totalMonths, l_totalDays, l_totalHours, l_totalMinutes, l_totalSeconds);
+        if jexc != 0 {
+            return 0;
+        }
+        DownloadableItem__uset_validTime(v_this, Long__new_1(l_totalTime));
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    DownloadableItem__uset_retries(v_this, jm_get_1__hS(l_hashMap, DownloadItemData__sget_RETRIES()));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function DownloadableItem__new_b_1(p_hashMap: Int64): Int64 {
+    DownloadableItem__clinit();
+    var v_this: Int64 = jnew(jcid_DownloadableItem, jsize_DownloadableItem);
+    DownloadableItem__init_b_1(v_this, p_hashMap);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function DownloadableItem__m_toVector_0(v_this: Int64): Int64 {
+    var l_calendar: Int64 = Calendar__s_getInstance_0();
+    if jexc != 0 {
+        return 0;
+    }
+    var l_time: Int64 = jm_toString_0(Long__new_1(jm_getTimeInMillis_0(l_calendar)));
+    if jexc != 0 {
+        return 0;
+    }
+    var l_values: Int64 = BasicArrayListD__new_0();
+    if jexc != 0 {
+        return 0;
+    }
+    jm_add_1__hO(l_values, DownloadableItem__u_getId_0(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_add_1__hS(l_values, DownloadableItem__uget_basicItemId(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_add_1__hS(l_values, DownloadableItem__uget_enabled(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_add_1__hO(l_values, jm_getSpecialName_0(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_add_1__hO(l_values, jm_getVersion_0(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_add_1__hO(l_values, jm_getChanges_0(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_add_1__hO(l_values, jm_getSystem_0(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_add_1__hO(l_values, jm_getPlatform_0(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_add_1__hO(l_values, jm_getLicenseFile_0(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_add_1__hO(l_values, jm_getFile_0(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_add_1__hS(l_values, jm_toString_0(jm_getSize_0(v_this)));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_add_1__hS(l_values, jm_toString_0(jm_getValidTime_0(v_this)));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_add_1__hO(l_values, jm_getRetries_0(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_add_1__hS(l_values, l_time);
+    if jexc != 0 {
+        return 0;
+    }
+    jm_add_1__hS(l_values, l_time);
+    if jexc != 0 {
+        return 0;
+    }
+    return l_values;
+}
+function DownloadableItem__m_toHashMap_0(v_this: Int64): Int64 {
+    var l_values: Int64 = jm_createHashMap_0(StdUtil__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    jm_put_2__hSO(l_values, DownloadItemData__sget_ID(), jm_getId_0(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_put_2__hSS(l_values, jgetf_ID(BasicItemData__s_getInstance_0()), DownloadableItem__uget_basicItemId(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_put_2__hSS(l_values, jgetf_ENABLE(EntryData__s_getInstance_0()), DownloadableItem__uget_enabled(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_put_2__hSO(l_values, DownloadItemData__sget_SYSTEM(), jm_getSystem_0(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_put_2__hSO(l_values, DownloadItemData__sget_PLATFORM(), jm_getPlatform_0(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_put_2__hSO(l_values, DownloadItemData__sget_SPECIAL_NAME(), jm_getSpecialName_0(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_put_2__hSO(l_values, DownloadItemData__sget_VERSION(), jm_getVersion_0(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_put_2__hSO(l_values, DownloadItemData__sget_CHANGES(), jm_getChanges_0(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_put_2__hSO(l_values, DownloadItemData__sget_LICENSE_FILE(), jm_getLicenseFile_0(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_put_2__hSO(l_values, DownloadItemData__sget_FILE(), jm_getFile_0(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_put_2__hSS(l_values, DownloadItemData__sget_SIZE(), jm_toString_0(jm_getSize_0(v_this)));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_put_2__hSS(l_values, DownloadItemData__sget_VALID_TIME(), jm_toString_0(jm_getValidTime_0(v_this)));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_put_2__hSO(l_values, DownloadItemData__sget_RETRIES(), jm_getRetries_0(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    var l_calendar: Int64 = Calendar__s_getInstance_0();
+    if jexc != 0 {
+        return 0;
+    }
+    var l_time: Int64 = jr_newString1(jm_toString_0(Long__new_1(jm_getTimeInMillis_0(l_calendar))));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_put_2__hSS(l_values, jgetf_LASTMODIFIED(EntryData__s_getInstance_0()), l_time);
+    if jexc != 0 {
+        return 0;
+    }
+    return l_values;
+}
+function DownloadableItem__m_getId_0(v_this: Int64): Int64 {
+    return DownloadableItem__uget_id(v_this);
+}
+function DownloadableItem__m_getSystem_0(v_this: Int64): Int64 {
+    return DownloadableItem__uget_system(v_this);
+}
+function DownloadableItem__m_getPlatform_0(v_this: Int64): Int64 {
+    return DownloadableItem__uget_platform(v_this);
+}
+function DownloadableItem__m_getSpecialName_0(v_this: Int64): Int64 {
+    return DownloadableItem__uget_specialName(v_this);
+}
+function DownloadableItem__m_getVersion_0(v_this: Int64): Int64 {
+    return DownloadableItem__uget_version(v_this);
+}
+function DownloadableItem__m_getChanges_0(v_this: Int64): Int64 {
+    return DownloadableItem__uget_changes(v_this);
+}
+function DownloadableItem__m_getLicenseFile_0(v_this: Int64): Int64 {
+    return DownloadableItem__uget_licenseFile(v_this);
+}
+function DownloadableItem__m_getFile_0(v_this: Int64): Int64 {
+    return DownloadableItem__uget_file(v_this);
+}
+function DownloadableItem__m_getSize_0(v_this: Int64): Int64 {
+    return DownloadableItem__uget_size(v_this);
+}
+function DownloadableItem__m_getValidTime_0(v_this: Int64): Int64 {
+    return DownloadableItem__uget_validTime(v_this);
+}
+function DownloadableItem__m_getRetries_0(v_this: Int64): Int64 {
+    return DownloadableItem__uget_retries(v_this);
+}
+

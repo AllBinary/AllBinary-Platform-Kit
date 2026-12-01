@@ -1,0 +1,124 @@
+// jpackage org.allbinary.logic.communication.sql
+// jclass AbSqlTable extends AbSqlBasic
+// jfield AbSqlTable logUtil tableName METHOD_CREATED_TABLE METHOD_DROP_TABLE TABLE_CREATION_SUCCESS DROPPED_SUCCESS
+var AbSqlTable__sinit: Int64 = 0;
+function AbSqlTable__clinit(): Int64 {
+    if AbSqlTable__sinit != 0 {
+        return 0;
+    }
+    AbSqlTable__sinit = 1;
+    AbSqlBasic__clinit();
+    return 0;
+}
+function AbSqlTable__initFields(v_this: Int64): Int64 {
+    AbSqlTable__uset_logUtil(v_this, LogUtil__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    AbSqlTable__uset_METHOD_CREATED_TABLE(v_this, jr_str(jr_lit("createTable()")));
+    if jexc != 0 {
+        return 0;
+    }
+    AbSqlTable__uset_METHOD_DROP_TABLE(v_this, jr_str(jr_lit("dropTable()")));
+    if jexc != 0 {
+        return 0;
+    }
+    AbSqlTable__uset_TABLE_CREATION_SUCCESS(v_this, jr_str(jr_lit("Table Creation Successful: ")));
+    if jexc != 0 {
+        return 0;
+    }
+    AbSqlTable__uset_DROPPED_SUCCESS(v_this, jr_str(jr_lit(" Dropped Successfully")));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function AbSqlTable__init_1(v_this: Int64, p_databaseConnectionInfoInterface: Int64): Int64 {
+    var l_databaseConnectionInfoInterface: Int64 = p_databaseConnectionInfoInterface;
+    AbSqlBasic__init_1(v_this, l_databaseConnectionInfoInterface);
+    if jexc != 0 {
+        return 0;
+    }
+    AbSqlTable__initFields(v_this);
+    return 0;
+}
+function AbSqlTable__new_1(p_databaseConnectionInfoInterface: Int64): Int64 {
+    AbSqlTable__clinit();
+    var v_this: Int64 = jnew(jcid_AbSqlTable, jsize_AbSqlTable);
+    AbSqlTable__init_1(v_this, p_databaseConnectionInfoInterface);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function AbSqlTable__m_setTableName_1__pS(v_this: Int64, p_tableName: Int64): Int64 {
+    var l_tableName: Int64 = p_tableName;
+    AbSqlTable__uset_tableName(v_this, l_tableName);
+    return 0;
+}
+function AbSqlTable__m_getTableName_0(v_this: Int64): Int64 {
+    return AbSqlTable__uget_tableName(v_this);
+}
+function AbSqlTable__m_createTable_1__pS(v_this: Int64, p_data: Int64): Int64 {
+    var l_data: Int64 = p_data;
+    while true {
+        jm_executeSQLStatement_1__hS(v_this, l_data);
+        if jexc != 0 {
+            break;
+        }
+        if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0()))) {
+            jm_putF_3__hSOS(AbSqlTable__uget_logUtil(v_this), jr_concat(jr_concat(jr_concat(AbSqlTable__uget_TABLE_CREATION_SUCCESS(v_this), AbSqlTable__uget_tableName(v_this)), jr_str(jr_lit(" with statement: "))), l_data), v_this, AbSqlTable__uget_METHOD_CREATED_TABLE(v_this));
+            if jexc != 0 {
+                break;
+            }
+        }
+        return jr_concat(AbSqlTable__uget_tableName(v_this), jgetf_CREATE_RETURN(AbSqlTable__uget_sqlStrings(v_this)));
+    }
+    if jexc != 0 && jr_catch(jcid_Exception) {
+        var l_e: Int64 = jexc;
+        jexc = 0;
+        if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0()))) {
+            jm_put_4__hSOSU(AbSqlTable__uget_logUtil(v_this), jr_concat(jr_concat(jr_concat(jr_str(jr_lit("Table Creation Failed: ")), AbSqlTable__uget_tableName(v_this)), jr_str(jr_lit(" with statement: "))), l_data), v_this, AbSqlTable__uget_METHOD_CREATED_TABLE(v_this), l_e);
+            if jexc != 0 {
+                return 0;
+            }
+        }
+        return jr_concat(jr_concat(jr_str(jr_lit("Failed to Create ")), AbSqlTable__uget_tableName(v_this)), jr_str(jr_lit(" table.")));
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function AbSqlTable__m_dropTable_0(v_this: Int64): Int64 {
+    var l_sqlStatement: Int64 = jr_concat(jgetf_DROP_TABLE(AbSqlTable__uget_sqlStrings(v_this)), AbSqlTable__uget_tableName(v_this));
+    while true {
+        jm_executeSQLStatement_1__hS(v_this, l_sqlStatement);
+        if jexc != 0 {
+            break;
+        }
+        if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0()))) {
+            jm_putF_3__hSOS(AbSqlTable__uget_logUtil(v_this), jr_concat(jr_strOf(AbSqlTable__uget_SUCCESS_SQL_STATEMENT(v_this)), l_sqlStatement), v_this, AbSqlTable__uget_METHOD_DROP_TABLE(v_this));
+            if jexc != 0 {
+                break;
+            }
+        }
+        return jr_concat(AbSqlTable__uget_tableName(v_this), AbSqlTable__uget_DROPPED_SUCCESS(v_this));
+    }
+    if jexc != 0 && jr_catch(jcid_Exception) {
+        var l_e: Int64 = jexc;
+        jexc = 0;
+        if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0()))) {
+            jm_put_4__hSOSU(AbSqlTable__uget_logUtil(v_this), jr_concat(jr_strOf(AbSqlTable__uget_FAILED_SQL_STATEMENT(v_this)), l_sqlStatement), v_this, AbSqlTable__uget_METHOD_DROP_TABLE(v_this), l_e);
+            if jexc != 0 {
+                return 0;
+            }
+        }
+        return jr_concat(jr_concat(jr_str(jr_lit("Failed to Drop ")), AbSqlTable__uget_tableName(v_this)), jr_str(jr_lit(" table.")));
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+

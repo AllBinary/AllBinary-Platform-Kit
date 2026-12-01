@@ -1,0 +1,128 @@
+// jpackage org.allbinary.logic.visual.transform.template.customizer.includes.globals
+// jclass GlobalsValidation extends Validation implements DomNodeInterface
+// jfield GlobalsValidation logUtil storeFrontInterface
+var GlobalsValidation__sinit: Int64 = 0;
+function GlobalsValidation__clinit(): Int64 {
+    if GlobalsValidation__sinit != 0 {
+        return 0;
+    }
+    GlobalsValidation__sinit = 1;
+    Validation__clinit();
+    return 0;
+}
+function GlobalsValidation__initFields(v_this: Int64): Int64 {
+    GlobalsValidation__uset_logUtil(v_this, LogUtil__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function GlobalsValidation__init_1(v_this: Int64, p_storeName: Int64): Int64 {
+    var l_storeName: Int64 = p_storeName;
+    Validation__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    GlobalsValidation__initFields(v_this);
+    GlobalsValidation__uset_storeFrontInterface(v_this, StoreFrontFactory__s_getInstance_1__hS(l_storeName));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function GlobalsValidation__new_1(p_storeName: Int64): Int64 {
+    GlobalsValidation__clinit();
+    var v_this: Int64 = jnew(jcid_GlobalsValidation, jsize_GlobalsValidation);
+    GlobalsValidation__init_1(v_this, p_storeName);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function GlobalsValidation__init_b_1(v_this: Int64, p_document: Int64): Int64 {
+    var l_document: Int64 = p_document;
+    Validation__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    GlobalsValidation__initFields(v_this);
+    jthrow(Exception__new_1(jgetf_NOT_IMPLEMENTED(CommonStrings__s_getInstance_0())));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function GlobalsValidation__new_b_1(p_document: Int64): Int64 {
+    GlobalsValidation__clinit();
+    var v_this: Int64 = jnew(jcid_GlobalsValidation, jsize_GlobalsValidation);
+    GlobalsValidation__init_b_1(v_this, p_document);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function GlobalsValidation__m_isValid_0(v_this: Int64): Int64 {
+    while true {
+        var l_valid: Int64 = 1;
+        return l_valid;
+    }
+    if jexc != 0 && jr_catch(jcid_Exception) {
+        var l_e: Int64 = jexc;
+        jexc = 0;
+        if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()))) {
+            jm_put_4__hSOSU(GlobalsValidation__uget_logUtil(v_this), jr_str(jr_lit("Failed to validate form")), v_this, jgetf_IS_VALID(GlobalsValidation__uget_commonStrings(v_this)), l_e);
+            if jexc != 0 {
+                return 0;
+            }
+        }
+        return 0;
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function GlobalsValidation__m_validationInfo_0(v_this: Int64): Int64 {
+    while true {
+        var l_stringBuffer: Int64 = StringMaker__new_0();
+        if jexc != 0 {
+            break;
+        }
+        return jm_toString_0(l_stringBuffer);
+    }
+    if jexc != 0 && jr_catch(jcid_Exception) {
+        var l_e: Int64 = jexc;
+        jexc = 0;
+        if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()))) {
+            jm_put_4__hSOSU(GlobalsValidation__uget_logUtil(v_this), jr_str(jr_lit("Failed to generate validation error info")), v_this, jr_str(jr_lit("validationInfo()")), l_e);
+            if jexc != 0 {
+                return 0;
+            }
+        }
+        return jr_str(jr_lit("Error Validating Form"));
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function GlobalsValidation__m_toValidationInfoDoc_0(v_this: Int64): Int64 {
+    return 0;
+}
+function GlobalsValidation__m_toValidationInfoNode_1__pO(v_this: Int64, p_document: Int64): Int64 {
+    var l_document: Int64 = p_document;
+    return 0;
+}
+function GlobalsValidation__m_toXmlNode_1__pO(v_this: Int64, p_document: Int64): Int64 {
+    var l_document: Int64 = p_document;
+    var l_node: Int64 = jm_createElement_1__hS(l_document, GlobalsData__sget_NAME());
+    if jexc != 0 {
+        return 0;
+    }
+    jm_appendChild_1__hU(l_node, jm_toXmlNode_1__hO(StoreFrontView__new_1(GlobalsValidation__uget_storeFrontInterface(v_this)), l_document));
+    if jexc != 0 {
+        return 0;
+    }
+    return l_node;
+}
+

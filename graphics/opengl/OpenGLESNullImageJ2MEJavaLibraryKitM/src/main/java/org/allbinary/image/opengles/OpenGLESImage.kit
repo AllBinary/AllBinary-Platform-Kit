@@ -1,0 +1,116 @@
+// jpackage org.allbinary.image.opengles
+// jclass OpenGLESImage extends Object implements OpenGLSurfaceChangedInterface
+// jfield OpenGLESImage commonStrings textureFactory openGLBitmap openGLESImageProperties
+var OpenGLESImage__sinit: Int64 = 0;
+var OpenGLESImage__sv_NULL_OPENGL_IMAGE: Int64 = 0;
+function OpenGLESImage__sget_NULL_OPENGL_IMAGE(): Int64 {
+    OpenGLESImage__clinit();
+    return OpenGLESImage__sv_NULL_OPENGL_IMAGE;
+}
+function OpenGLESImage__sset_NULL_OPENGL_IMAGE(v_v: Int64): Int64 {
+    OpenGLESImage__clinit();
+    OpenGLESImage__sv_NULL_OPENGL_IMAGE = v_v;
+    return v_v;
+}
+var OpenGLESImage__sv_texture2dList: Int64 = 0;
+function OpenGLESImage__sget_texture2dList(): Int64 {
+    OpenGLESImage__clinit();
+    return OpenGLESImage__sv_texture2dList;
+}
+function OpenGLESImage__sset_texture2dList(v_v: Int64): Int64 {
+    OpenGLESImage__clinit();
+    OpenGLESImage__sv_texture2dList = v_v;
+    return v_v;
+}
+var OpenGLESImage__sv_TYPE: Int64 = 0;
+function OpenGLESImage__sget_TYPE(): Int64 {
+    OpenGLESImage__clinit();
+    return OpenGLESImage__sv_TYPE;
+}
+function OpenGLESImage__sset_TYPE(v_v: Int64): Int64 {
+    OpenGLESImage__clinit();
+    OpenGLESImage__sv_TYPE = v_v;
+    return v_v;
+}
+function OpenGLESImage__clinit(): Int64 {
+    if OpenGLESImage__sinit != 0 {
+        return 0;
+    }
+    OpenGLESImage__sinit = 1;
+    Object__clinit();
+    OpenGLESImage__sv_NULL_OPENGL_IMAGE = OpenGLESImage__new_3(NullImage__sget_NULL_IMAGE(), PlatformBitmapBaseFactory__sget_NULL_PLATFORM_BITMAP_BASE_FACTORY(), PlatformTextureBaseFactory__sget_NULL_PLATFORM_TEXTURE_BASE_FACTORY());
+    OpenGLESImage__sv_texture2dList = BasicArrayListD__new_0();
+    OpenGLESImage__sv_TYPE = 4;
+    return 0;
+}
+function OpenGLESImage__initFields(v_this: Int64): Int64 {
+    OpenGLESImage__uset_commonStrings(v_this, CommonStrings__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    OpenGLESImage__uset_openGLESImageProperties(v_this, OpenGLESImageProperties__new_0());
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function OpenGLESImage__init_3(v_this: Int64, p_image: Int64, p_bitmapFactory: Int64, p_textureFactory: Int64): Int64 {
+    var l_image: Int64 = p_image;
+    var l_bitmapFactory: Int64 = p_bitmapFactory;
+    var l_textureFactory: Int64 = p_textureFactory;
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    OpenGLESImage__initFields(v_this);
+    OpenGLESImage__uset_openGLBitmap(v_this, jm_createBitmap_1__hO(l_bitmapFactory, l_image));
+    if jexc != 0 {
+        return 0;
+    }
+    OpenGLESImage__uset_textureFactory(v_this, l_textureFactory);
+    return 0;
+}
+function OpenGLESImage__new_3(p_image: Int64, p_bitmapFactory: Int64, p_textureFactory: Int64): Int64 {
+    OpenGLESImage__clinit();
+    var v_this: Int64 = jnew(jcid_OpenGLESImage, jsize_OpenGLESImage);
+    OpenGLESImage__init_3(v_this, p_image, p_bitmapFactory, p_textureFactory);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function OpenGLESImage__m_set_1__pO(v_this: Int64, p_gl: Int64): Int64 {
+    var l_gl: Int64 = p_gl;
+    jthrow(Exception__new_1(jgetf_NOT_IMPLEMENTED(OpenGLESImage__uget_commonStrings(v_this))));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function OpenGLESImage__m_initTexture_1__pO(v_this: Int64, p_gl: Int64): Int64 {
+    var l_gl: Int64 = p_gl;
+    return 0;
+}
+function OpenGLESImage__m_drawRegion_9__pOIDDDDIII(v_this: Int64, p_gl: Int64, p_viewHeight: Int64, p_x_src: Int64, p_y_src: Int64, p_width: Int64, p_height: Int64, p_x: Int64, p_y: Int64, p_z: Int64): Int64 {
+    var l_gl: Int64 = p_gl;
+    var l_viewHeight: Int64 = p_viewHeight;
+    var l_x_src: Int64 = p_x_src;
+    var l_y_src: Int64 = p_y_src;
+    var l_width: Int64 = p_width;
+    var l_height: Int64 = p_height;
+    var l_x: Int64 = p_x;
+    var l_y: Int64 = p_y;
+    var l_z: Int64 = p_z;
+    return 0;
+}
+function OpenGLESImage__m_draw_4__pOIII(v_this: Int64, p_gl: Int64, p_x: Int64, p_y: Int64, p_z: Int64): Int64 {
+    var l_gl: Int64 = p_gl;
+    var l_x: Int64 = p_x;
+    var l_y: Int64 = p_y;
+    var l_z: Int64 = p_z;
+    return 0;
+}
+function OpenGLESImage__m_getType_0(v_this: Int64): Int64 {
+    return OpenGLESImage__sget_TYPE();
+}
+

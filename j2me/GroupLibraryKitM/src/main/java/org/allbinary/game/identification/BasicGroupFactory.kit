@@ -1,0 +1,93 @@
+// jpackage org.allbinary.game.identification
+// jclass BasicGroupFactory extends Object
+// jfield BasicGroupFactory NAME NO_SUCH_GROUP GOOD ENEMY ENEMY_ON_LEVEL NONE GOOD_ARRAY ENEMY_ARRAY ENEMY_ON_LEVEL_ARRAY NONE_ARRAY
+var BasicGroupFactory__sinit: Int64 = 0;
+var BasicGroupFactory__sv_instance: Int64 = 0;
+function BasicGroupFactory__sget_instance(): Int64 {
+    BasicGroupFactory__clinit();
+    return BasicGroupFactory__sv_instance;
+}
+function BasicGroupFactory__sset_instance(v_v: Int64): Int64 {
+    BasicGroupFactory__clinit();
+    BasicGroupFactory__sv_instance = v_v;
+    return v_v;
+}
+function BasicGroupFactory__clinit(): Int64 {
+    if BasicGroupFactory__sinit != 0 {
+        return 0;
+    }
+    BasicGroupFactory__sinit = 1;
+    Object__clinit();
+    BasicGroupFactory__sv_instance = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0());
+    return 0;
+}
+function BasicGroupFactory__initFields(v_this: Int64): Int64 {
+    BasicGroupFactory__uset_NAME(v_this, jr_str(jr_lit("GROUP_NAME")));
+    if jexc != 0 {
+        return 0;
+    }
+    BasicGroupFactory__uset_NO_SUCH_GROUP(v_this, jr_str(jr_lit("No Such Group: ")));
+    if jexc != 0 {
+        return 0;
+    }
+    BasicGroupFactory__uset_GOOD(v_this, Group__new_2(jr_str(jr_lit("Good Guys")), jr_i16(0)));
+    if jexc != 0 {
+        return 0;
+    }
+    BasicGroupFactory__uset_ENEMY(v_this, Group__new_2(jr_str(jr_lit("Bad Guys")), jr_i16(1)));
+    if jexc != 0 {
+        return 0;
+    }
+    BasicGroupFactory__uset_ENEMY_ON_LEVEL(v_this, Group__new_2(jr_str(jr_lit("Bad Guys on Level")), jr_i16(2)));
+    if jexc != 0 {
+        return 0;
+    }
+    BasicGroupFactory__uset_NONE(v_this, Group__new_2(jr_str(jr_lit("Not On A Team")), jr_i16(3)));
+    if jexc != 0 {
+        return 0;
+    }
+    BasicGroupFactory__uset_GOOD_ARRAY(v_this, jr_arrayOfStack(jk_bp0(BasicGroupFactory__uget_GOOD(v_this))));
+    if jexc != 0 {
+        return 0;
+    }
+    BasicGroupFactory__uset_ENEMY_ARRAY(v_this, jr_arrayOfStack(jk_bp0(BasicGroupFactory__uget_ENEMY(v_this))));
+    if jexc != 0 {
+        return 0;
+    }
+    BasicGroupFactory__uset_ENEMY_ON_LEVEL_ARRAY(v_this, jr_arrayOfStack(jk_bp0(BasicGroupFactory__uget_ENEMY(v_this)) && jk_bp(BasicGroupFactory__uget_ENEMY_ON_LEVEL(v_this))));
+    if jexc != 0 {
+        return 0;
+    }
+    BasicGroupFactory__uset_NONE_ARRAY(v_this, jr_arrayOfStack(jk_bp0(BasicGroupFactory__uget_NONE(v_this))));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function BasicGroupFactory__init_0(v_this: Int64): Int64 {
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return BasicGroupFactory__initFields(v_this);
+}
+function BasicGroupFactory__new_0(): Int64 {
+    BasicGroupFactory__clinit();
+    var v_this: Int64 = jnew(jcid_BasicGroupFactory, jsize_BasicGroupFactory);
+    BasicGroupFactory__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function BasicGroupFactory__s_getInstance_0(): Int64 {
+    BasicGroupFactory__clinit();
+    if BasicGroupFactory__sget_instance() == jgetf_NULL_OBJECT(NullUtil__s_getInstance_0()) {
+        BasicGroupFactory__sset_instance(BasicGroupFactory__new_0());
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    return BasicGroupFactory__sget_instance();
+}
+

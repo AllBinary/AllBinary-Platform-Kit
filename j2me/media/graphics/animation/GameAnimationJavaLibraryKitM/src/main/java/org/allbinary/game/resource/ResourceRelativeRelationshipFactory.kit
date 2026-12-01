@@ -1,0 +1,97 @@
+// jpackage org.allbinary.game.resource
+// jclass ResourceRelativeRelationshipFactory extends Object implements ResourceRelativeRelationshipFactoryInterface
+// jfield ResourceRelativeRelationshipFactory basicArrayListUtil hashtable initialized
+var ResourceRelativeRelationshipFactory__sinit: Int64 = 0;
+function ResourceRelativeRelationshipFactory__clinit(): Int64 {
+    if ResourceRelativeRelationshipFactory__sinit != 0 {
+        return 0;
+    }
+    ResourceRelativeRelationshipFactory__sinit = 1;
+    Object__clinit();
+    return 0;
+}
+function ResourceRelativeRelationshipFactory__initFields(v_this: Int64): Int64 {
+    ResourceRelativeRelationshipFactory__uset_basicArrayListUtil(v_this, BasicArrayListUtil__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    ResourceRelativeRelationshipFactory__uset_hashtable(v_this, jm_createHashtable_0(StdUtil__s_getInstance_0()));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function ResourceRelativeRelationshipFactory__init_0(v_this: Int64): Int64 {
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return ResourceRelativeRelationshipFactory__initFields(v_this);
+}
+function ResourceRelativeRelationshipFactory__new_0(): Int64 {
+    ResourceRelativeRelationshipFactory__clinit();
+    var v_this: Int64 = jnew(jcid_ResourceRelativeRelationshipFactory, jsize_ResourceRelativeRelationshipFactory);
+    ResourceRelativeRelationshipFactory__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function ResourceRelativeRelationshipFactory__m_init_1__pI(v_this: Int64, p_level: Int64): Int64 {
+    var l_level: Int64 = p_level;
+    jm_setInitialized_1__hZ(v_this, 1);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function ResourceRelativeRelationshipFactory__m_getResourceRelativeRelationshipList_1__pS(v_this: Int64, p_resource: Int64): Int64 {
+    var l_resource: Int64 = p_resource;
+    var l_listCanBeNull: Int64 = jm_get_1__hS(ResourceRelativeRelationshipFactory__uget_hashtable(v_this), l_resource);
+    if jexc != 0 {
+        return 0;
+    }
+    if l_listCanBeNull == 0 {
+        return jm_getImmutableInstance_0(ResourceRelativeRelationshipFactory__uget_basicArrayListUtil(v_this));
+    }
+    return l_listCanBeNull;
+}
+function ResourceRelativeRelationshipFactory__m_addResourceRelativeRelationship_2__pSO(v_this: Int64, p_resource: Int64, p_hardPoint: Int64): Int64 {
+    var l_resource: Int64 = p_resource;
+    var l_hardPoint: Int64 = p_hardPoint;
+    var l_list: Int64 = jm_getResourceRelativeRelationshipList_1__hS(v_this, l_resource);
+    if jexc != 0 {
+        return 0;
+    }
+    if l_list == jm_getImmutableInstance_0(ResourceRelativeRelationshipFactory__uget_basicArrayListUtil(v_this)) {
+        l_list = BasicArrayListD__new_0();
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    jm_add_1__hO(l_list, l_hardPoint);
+    if jexc != 0 {
+        return 0;
+    }
+    jm_put_2__hSO(ResourceRelativeRelationshipFactory__uget_hashtable(v_this), l_resource, l_list);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function ResourceRelativeRelationshipFactory__m_isLoadingLevel_1__pI(v_this: Int64, p_level: Int64): Int64 {
+    var l_level: Int64 = p_level;
+    return 0;
+}
+function ResourceRelativeRelationshipFactory__m_isFeature_0(v_this: Int64): Int64 {
+    return 0;
+}
+function ResourceRelativeRelationshipFactory__m_setInitialized_1__pZ(v_this: Int64, p_initialized: Int64): Int64 {
+    var l_initialized: Int64 = p_initialized;
+    ResourceRelativeRelationshipFactory__uset_initialized(v_this, l_initialized);
+    return 0;
+}
+function ResourceRelativeRelationshipFactory__m_isInitialized_0(v_this: Int64): Int64 {
+    return ResourceRelativeRelationshipFactory__uget_initialized(v_this);
+}
+

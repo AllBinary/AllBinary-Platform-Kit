@@ -1,0 +1,65 @@
+// jpackage org.allbinary.layer
+// jclass AllBinaryLayerCircularPool extends BaseCircularPool
+var AllBinaryLayerCircularPool__sinit: Int64 = 0;
+function AllBinaryLayerCircularPool__clinit(): Int64 {
+    if AllBinaryLayerCircularPool__sinit != 0 {
+        return 0;
+    }
+    AllBinaryLayerCircularPool__sinit = 1;
+    BaseCircularPool__clinit();
+    return 0;
+}
+function AllBinaryLayerCircularPool__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function AllBinaryLayerCircularPool__init_0(v_this: Int64): Int64 {
+    BaseCircularPool__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    AllBinaryLayerCircularPool__initFields(v_this);
+    return 0;
+}
+function AllBinaryLayerCircularPool__new_0(): Int64 {
+    AllBinaryLayerCircularPool__clinit();
+    var v_this: Int64 = jnew(jcid_AllBinaryLayerCircularPool, jsize_AllBinaryLayerCircularPool);
+    AllBinaryLayerCircularPool__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function AllBinaryLayerCircularPool__m_initAllBinaryLayerCircularPool_2__pOI(v_this: Int64, p_allbinaryLayerFactoryInterface: Int64, p_total: Int64): Int64 {
+    var l_allbinaryLayerFactoryInterface: Int64 = p_allbinaryLayerFactoryInterface;
+    var l_total: Int64 = p_total;
+    AllBinaryLayerCircularPool__uset_circularIndexUtil(v_this, CircularIndexUtil__s_createInstance_1__hI(l_total));
+    if jexc != 0 {
+        return 0;
+    }
+    AllBinaryLayerCircularPool__uset_OBJECT_ARRAY(v_this, jr_newArray(l_total));
+    if jexc != 0 {
+        return 0;
+    }
+    {
+        var l_localIndex: Int64 = 0;
+        var v_jfirst_N66933: Bool = true;
+        while true {
+            if !v_jfirst_N66933 {
+                l_localIndex = ji(l_localIndex + 1);
+            }
+            v_jfirst_N66933 = false;
+            if !(l_localIndex < l_total) {
+                break;
+            }
+            jr_aset(AllBinaryLayerCircularPool__uget_OBJECT_ARRAY(v_this), l_localIndex, jm_getInstance_0(l_allbinaryLayerFactoryInterface));
+            if jexc != 0 {
+                break;
+            }
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+

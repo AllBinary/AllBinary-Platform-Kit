@@ -1,0 +1,57 @@
+// jpackage org.allbinary.game.layer
+// jclass FakeLayerManager extends AllBinaryGameLayerManager implements GeographicMapCompositeInterface
+// jfield FakeLayerManager geographicMapInterfaceArray cachedGeographicMapCellTypes
+var FakeLayerManager__sinit: Int64 = 0;
+function FakeLayerManager__clinit(): Int64 {
+    if FakeLayerManager__sinit != 0 {
+        return 0;
+    }
+    FakeLayerManager__sinit = 1;
+    AllBinaryGameLayerManager__clinit();
+    return 0;
+}
+function FakeLayerManager__initFields(v_this: Int64): Int64 {
+    FakeLayerManager__uset_geographicMapInterfaceArray(v_this, BasicGeographicMap__sget_NULL_BASIC_GEOGRAPHIC_MAP_ARRAY());
+    if jexc != 0 {
+        return 0;
+    }
+    FakeLayerManager__uset_cachedGeographicMapCellTypes(v_this, GeographicMapCellType__sget_NULL_GEOGRAPHIC_MAP_CELL_TYPE_ARRAY());
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function FakeLayerManager__init_1(v_this: Int64, p_gameInfo: Int64): Int64 {
+    var l_gameInfo: Int64 = p_gameInfo;
+    AllBinaryGameLayerManager__init_3(v_this, jgetf_BLACK(BasicColorFactory__s_getInstance_0()), jgetf_WHITE(BasicColorFactory__s_getInstance_0()), l_gameInfo);
+    if jexc != 0 {
+        return 0;
+    }
+    FakeLayerManager__initFields(v_this);
+    return 0;
+}
+function FakeLayerManager__new_1(p_gameInfo: Int64): Int64 {
+    FakeLayerManager__clinit();
+    var v_this: Int64 = jnew(jcid_FakeLayerManager, jsize_FakeLayerManager);
+    FakeLayerManager__init_1(v_this, p_gameInfo);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function FakeLayerManager__m_getGeographicMapInterface_0(v_this: Int64): Int64 {
+    return FakeLayerManager__uget_geographicMapInterfaceArray(v_this);
+}
+function FakeLayerManager__m_setGeographicMapInterface_1__pA(v_this: Int64, p_geographicMapInterfaceArray: Int64): Int64 {
+    var l_geographicMapInterfaceArray: Int64 = p_geographicMapInterfaceArray;
+    FakeLayerManager__uset_geographicMapInterfaceArray(v_this, l_geographicMapInterfaceArray);
+    FakeLayerManager__uset_cachedGeographicMapCellTypes(v_this, jr_newArray(jr_alen(FakeLayerManager__uget_geographicMapInterfaceArray(v_this))));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function FakeLayerManager__m_geographicMapCellTypeArray_0(v_this: Int64): Int64 {
+    return FakeLayerManager__uget_cachedGeographicMapCellTypes(v_this);
+}
+

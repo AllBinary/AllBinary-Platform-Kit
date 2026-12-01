@@ -1,0 +1,109 @@
+// jpackage org.allbinary.game.score
+// jclass HighScores extends Object implements HighScoresInterface
+// jfield HighScores orderedHighScoresList name heading columnOneHeading columnTwoHeading
+var HighScores__sinit: Int64 = 0;
+function HighScores__clinit(): Int64 {
+    if HighScores__sinit != 0 {
+        return 0;
+    }
+    HighScores__sinit = 1;
+    Object__clinit();
+    return 0;
+}
+function HighScores__initFields(v_this: Int64): Int64 {
+    HighScores__uset_orderedHighScoresList(v_this, BasicArrayListD__new_0());
+    if jexc != 0 {
+        return 0;
+    }
+    HighScores__uset_columnOneHeading(v_this, jr_str(jr_lit("Name")));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function HighScores__init_3(v_this: Int64, p_name: Int64, p_heading: Int64, p_columnTwoHeading: Int64): Int64 {
+    var l_name: Int64 = p_name;
+    var l_heading: Int64 = p_heading;
+    var l_columnTwoHeading: Int64 = p_columnTwoHeading;
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    HighScores__initFields(v_this);
+    HighScores__uset_name(v_this, l_name);
+    HighScores__uset_heading(v_this, l_heading);
+    HighScores__uset_columnTwoHeading(v_this, l_columnTwoHeading);
+    return 0;
+}
+function HighScores__new_3(p_name: Int64, p_heading: Int64, p_columnTwoHeading: Int64): Int64 {
+    HighScores__clinit();
+    var v_this: Int64 = jnew(jcid_HighScores, jsize_HighScores);
+    HighScores__init_3(v_this, p_name, p_heading, p_columnTwoHeading);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function HighScores__m_setList_1__pO(v_this: Int64, p_orderedHighScoresList: Int64): Int64 {
+    var l_orderedHighScoresList: Int64 = p_orderedHighScoresList;
+    HighScores__uset_orderedHighScoresList(v_this, l_orderedHighScoresList);
+    return 0;
+}
+function HighScores__m_getList_0(v_this: Int64): Int64 {
+    return HighScores__uget_orderedHighScoresList(v_this);
+}
+function HighScores__m_getName_0(v_this: Int64): Int64 {
+    return HighScores__uget_name(v_this);
+}
+function HighScores__m_getTotal_0(v_this: Int64): Int64 {
+    return jm_size_0(jm_getList_0(v_this));
+}
+function HighScores__m_addHighScore_1__pO(v_this: Int64, p_newHighScore: Int64): Int64 {
+    var l_newHighScore: Int64 = p_newHighScore;
+    jm_add_1__hO(HighScores__uget_orderedHighScoresList(v_this), l_newHighScore);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function HighScores__m_getHeading_0(v_this: Int64): Int64 {
+    return HighScores__uget_heading(v_this);
+}
+function HighScores__m_getColumnOneHeading_0(v_this: Int64): Int64 {
+    return HighScores__uget_columnOneHeading(v_this);
+}
+function HighScores__m_getColumnTwoHeading_0(v_this: Int64): Int64 {
+    return HighScores__uget_columnTwoHeading(v_this);
+}
+function HighScores__m_isBestScore_1__pO(v_this: Int64, p_newHighScore: Int64): Int64 {
+    var l_newHighScore: Int64 = p_newHighScore;
+    return 0;
+}
+function HighScores__m_toString_0(v_this: Int64): Int64 {
+    var l_stringBuffer: Int64 = StringMaker__new_0();
+    if jexc != 0 {
+        return 0;
+    }
+    jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("HighScores: ")));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_append_1__hS(l_stringBuffer, HighScores__uget_heading(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_append_1__hS(l_stringBuffer, jgetf_SPACE(CommonSeps__s_getInstance_0()));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_append_1__hS(l_stringBuffer, jgetf_TOTAL_LABEL(CommonLabels__s_getInstance_0()));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_appendint_1__hI(l_stringBuffer, jm_size_0(HighScores__uget_orderedHighScoresList(v_this)));
+    if jexc != 0 {
+        return 0;
+    }
+    return jm_toString_0(l_stringBuffer);
+}
+

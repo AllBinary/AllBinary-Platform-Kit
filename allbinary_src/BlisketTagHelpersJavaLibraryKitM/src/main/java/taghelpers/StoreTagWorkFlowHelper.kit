@@ -1,0 +1,83 @@
+// jpackage taghelpers
+// jclass StoreTagWorkFlowHelper extends TagHelper
+// jfield StoreTagWorkFlowHelper logUtil abeClientInformation storeWorkFlowInterface
+var StoreTagWorkFlowHelper__sinit: Int64 = 0;
+function StoreTagWorkFlowHelper__clinit(): Int64 {
+    if StoreTagWorkFlowHelper__sinit != 0 {
+        return 0;
+    }
+    StoreTagWorkFlowHelper__sinit = 1;
+    TagHelper__clinit();
+    return 0;
+}
+function StoreTagWorkFlowHelper__initFields(v_this: Int64): Int64 {
+    StoreTagWorkFlowHelper__uset_logUtil(v_this, LogUtil__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    StoreTagWorkFlowHelper__uset_abeClientInformation(v_this, ServiceClientInformationInterfaceFactory__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function StoreTagWorkFlowHelper__init_2(v_this: Int64, p_hashMap: Int64, p_pageContext: Int64): Int64 {
+    var l_hashMap: Int64 = p_hashMap;
+    var l_pageContext: Int64 = p_pageContext;
+    TagHelper__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    StoreTagWorkFlowHelper__initFields(v_this);
+    if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_TAGHELPER(LogConfigTypeFactory__s_getInstance_0()))) {
+        jm_putF_3__hSOS(StoreTagWorkFlowHelper__uget_logUtil(v_this), jr_concat(jr_str(jr_lit("Properties: ")), jm_toString_0(l_hashMap)), v_this, jr_str(jr_lit("StoreTagWorkFlowHelper()")));
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    StoreTagWorkFlowHelper__uset_storeWorkFlowInterface(v_this, jm_getInstance_3__hOOO(StoreTagWorkFlowFactory__s_getInstance_0(), StoreTagWorkFlowHelper__uget_abeClientInformation(v_this), l_hashMap, l_pageContext));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function StoreTagWorkFlowHelper__new_2(p_hashMap: Int64, p_pageContext: Int64): Int64 {
+    StoreTagWorkFlowHelper__clinit();
+    var v_this: Int64 = jnew(jcid_StoreTagWorkFlowHelper, jsize_StoreTagWorkFlowHelper);
+    StoreTagWorkFlowHelper__init_2(v_this, p_hashMap, p_pageContext);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function StoreTagWorkFlowHelper__m_process_0(v_this: Int64): Int64 {
+    while true {
+        if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_TAGHELPER(LogConfigTypeFactory__s_getInstance_0()))) {
+            jm_putF_3__hSOS(StoreTagWorkFlowHelper__uget_logUtil(v_this), jr_str(jr_lit("Process")), v_this, jgetf_PROCESS(StoreTagWorkFlowHelper__uget_commonStrings(v_this)));
+            if jexc != 0 {
+                break;
+            }
+        }
+        return jm_process_0(StoreTagWorkFlowHelper__uget_storeWorkFlowInterface(v_this));
+    }
+    if jexc != 0 && jr_catch(jcid_Exception) {
+        var l_e: Int64 = jexc;
+        jexc = 0;
+        var l_error: Int64 = jr_str(jr_lit("Failed to process workflow: "));
+        if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()))) {
+            jm_put_4__hSOSU(StoreTagWorkFlowHelper__uget_logUtil(v_this), jgetf_EXCEPTION(StoreTagWorkFlowHelper__uget_commonStrings(v_this)), v_this, jr_str(jr_lit("view()")), l_e);
+            if jexc != 0 {
+                return 0;
+            }
+        }
+        jthrow(l_e);
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+

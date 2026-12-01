@@ -1,0 +1,77 @@
+// jpackage org.allbinary.input.automation.module
+// jclass AbstractInputAutomationFactory extends InputAutomationModuleFactoryInterface
+// jfield AbstractInputAutomationFactory name jPanel helpSet
+var AbstractInputAutomationFactory__sinit: Int64 = 0;
+function AbstractInputAutomationFactory__clinit(): Int64 {
+    if AbstractInputAutomationFactory__sinit != 0 {
+        return 0;
+    }
+    AbstractInputAutomationFactory__sinit = 1;
+    InputAutomationModuleFactoryInterface__clinit();
+    return 0;
+}
+function AbstractInputAutomationFactory__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function AbstractInputAutomationFactory__init_3(v_this: Int64, p_name: Int64, p_jPanel: Int64, p_helpSet: Int64): Int64 {
+    var l_name: Int64 = p_name;
+    var l_jPanel: Int64 = p_jPanel;
+    var l_helpSet: Int64 = p_helpSet;
+    InputAutomationModuleFactoryInterface__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    AbstractInputAutomationFactory__initFields(v_this);
+    AbstractInputAutomationFactory__uset_name(v_this, l_name);
+    AbstractInputAutomationFactory__uset_jPanel(v_this, l_jPanel);
+    AbstractInputAutomationFactory__uset_helpSet(v_this, l_helpSet);
+    return 0;
+}
+function AbstractInputAutomationFactory__new_3(p_name: Int64, p_jPanel: Int64, p_helpSet: Int64): Int64 {
+    AbstractInputAutomationFactory__clinit();
+    var v_this: Int64 = jnew(jcid_AbstractInputAutomationFactory, jsize_AbstractInputAutomationFactory);
+    AbstractInputAutomationFactory__init_3(v_this, p_name, p_jPanel, p_helpSet);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function AbstractInputAutomationFactory__init_2(v_this: Int64, p_name: Int64, p_jPanel: Int64): Int64 {
+    var l_name: Int64 = p_name;
+    var l_jPanel: Int64 = p_jPanel;
+    InputAutomationModuleFactoryInterface__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    AbstractInputAutomationFactory__initFields(v_this);
+    AbstractInputAutomationFactory__uset_name(v_this, l_name);
+    AbstractInputAutomationFactory__uset_jPanel(v_this, l_jPanel);
+    var l_url: Int64 = jm_getResource_1__hS(jr_classNameOf(v_this), jr_str(jr_lit("/help/Help.hs")));
+    if jexc != 0 {
+        return 0;
+    }
+    AbstractInputAutomationFactory__uset_helpSet(v_this, jm_getHelpSet_1__hO(JavaHelpUtil__s_getInstance_0(), l_url));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function AbstractInputAutomationFactory__new_2(p_name: Int64, p_jPanel: Int64): Int64 {
+    AbstractInputAutomationFactory__clinit();
+    var v_this: Int64 = jnew(jcid_AbstractInputAutomationFactory, jsize_AbstractInputAutomationFactory);
+    AbstractInputAutomationFactory__init_2(v_this, p_name, p_jPanel);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function AbstractInputAutomationFactory__m_getName_0(v_this: Int64): Int64 {
+    return AbstractInputAutomationFactory__uget_name(v_this);
+}
+function AbstractInputAutomationFactory__m_getConfigurationJPanel_0(v_this: Int64): Int64 {
+    return AbstractInputAutomationFactory__uget_jPanel(v_this);
+}
+function AbstractInputAutomationFactory__m_getHelpSet_0(v_this: Int64): Int64 {
+    return AbstractInputAutomationFactory__uget_helpSet(v_this);
+}
+

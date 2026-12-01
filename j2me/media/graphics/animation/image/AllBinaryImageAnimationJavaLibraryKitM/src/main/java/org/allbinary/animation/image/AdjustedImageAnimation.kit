@@ -1,0 +1,80 @@
+// jpackage org.allbinary.animation.image
+// jclass AdjustedImageAnimation extends ImageAnimation
+// jfield AdjustedImageAnimation dx dy
+var AdjustedImageAnimation__sinit: Int64 = 0;
+function AdjustedImageAnimation__clinit(): Int64 {
+    if AdjustedImageAnimation__sinit != 0 {
+        return 0;
+    }
+    AdjustedImageAnimation__sinit = 1;
+    ImageAnimation__clinit();
+    return 0;
+}
+function AdjustedImageAnimation__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function AdjustedImageAnimation__init_4(v_this: Int64, p_image: Int64, p_dx: Int64, p_dy: Int64, p_animationBehavior: Int64): Int64 {
+    var l_image: Int64 = p_image;
+    var l_dx: Int64 = p_dx;
+    var l_dy: Int64 = p_dy;
+    var l_animationBehavior: Int64 = p_animationBehavior;
+    ImageAnimation__init_2(v_this, l_image, l_animationBehavior);
+    if jexc != 0 {
+        return 0;
+    }
+    AdjustedImageAnimation__initFields(v_this);
+    jm_init_2__hII(v_this, l_dx, l_dy);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function AdjustedImageAnimation__new_4(p_image: Int64, p_dx: Int64, p_dy: Int64, p_animationBehavior: Int64): Int64 {
+    AdjustedImageAnimation__clinit();
+    var v_this: Int64 = jnew(jcid_AdjustedImageAnimation, jsize_AdjustedImageAnimation);
+    AdjustedImageAnimation__init_4(v_this, p_image, p_dx, p_dy, p_animationBehavior);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function AdjustedImageAnimation__m_init_2__pII(v_this: Int64, p_dx: Int64, p_dy: Int64): Int64 {
+    var l_dx: Int64 = p_dx;
+    var l_dy: Int64 = p_dy;
+    jm_setDx_1__hI(v_this, l_dx);
+    if jexc != 0 {
+        return 0;
+    }
+    jm_setDy_1__hI(v_this, l_dy);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function AdjustedImageAnimation__m_paintXY_3__pOII(v_this: Int64, p_graphics: Int64, p_x: Int64, p_y: Int64): Int64 {
+    var l_graphics: Int64 = p_graphics;
+    var l_x: Int64 = p_x;
+    var l_y: Int64 = p_y;
+    ImageAnimation__m_paintXY_3__hOII(v_this, l_graphics, ji(l_x + AdjustedImageAnimation__uget_dx(v_this)), ji(l_y + AdjustedImageAnimation__uget_dy(v_this)));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function AdjustedImageAnimation__m_setDx_1__pI(v_this: Int64, p_dx: Int64): Int64 {
+    var l_dx: Int64 = p_dx;
+    AdjustedImageAnimation__uset_dx(v_this, l_dx);
+    return 0;
+}
+function AdjustedImageAnimation__m_getDx_0(v_this: Int64): Int64 {
+    return AdjustedImageAnimation__uget_dx(v_this);
+}
+function AdjustedImageAnimation__m_setDy_1__pI(v_this: Int64, p_dy: Int64): Int64 {
+    var l_dy: Int64 = p_dy;
+    AdjustedImageAnimation__uset_dy(v_this, l_dy);
+    return 0;
+}
+function AdjustedImageAnimation__m_getDy_0(v_this: Int64): Int64 {
+    return AdjustedImageAnimation__uget_dy(v_this);
+}
+

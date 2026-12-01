@@ -1,0 +1,101 @@
+// jpackage org.allbinary.logic.system.security.crypt.jcehelper
+// jclass KeySpecFactory extends Object
+// jfield KeySpecFactory DES DESEDE BLOWFISH
+var KeySpecFactory__sinit: Int64 = 0;
+var KeySpecFactory__sv_instance: Int64 = 0;
+function KeySpecFactory__sget_instance(): Int64 {
+    KeySpecFactory__clinit();
+    return KeySpecFactory__sv_instance;
+}
+function KeySpecFactory__sset_instance(v_v: Int64): Int64 {
+    KeySpecFactory__clinit();
+    KeySpecFactory__sv_instance = v_v;
+    return v_v;
+}
+function KeySpecFactory__clinit(): Int64 {
+    if KeySpecFactory__sinit != 0 {
+        return 0;
+    }
+    KeySpecFactory__sinit = 1;
+    Object__clinit();
+    KeySpecFactory__sv_instance = KeySpecFactory__new_0();
+    return 0;
+}
+function KeySpecFactory__initFields(v_this: Int64): Int64 {
+    KeySpecFactory__uset_DES(v_this, jr_str(jr_lit("DES")));
+    if jexc != 0 {
+        return 0;
+    }
+    KeySpecFactory__uset_DESEDE(v_this, jr_str(jr_lit("DESede")));
+    if jexc != 0 {
+        return 0;
+    }
+    KeySpecFactory__uset_BLOWFISH(v_this, jr_str(jr_lit("Blowfish")));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function KeySpecFactory__s_getInstance_0(): Int64 {
+    KeySpecFactory__clinit();
+    return KeySpecFactory__sget_instance();
+}
+function KeySpecFactory__init_0(v_this: Int64): Int64 {
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    KeySpecFactory__initFields(v_this);
+    return 0;
+}
+function KeySpecFactory__new_0(): Int64 {
+    KeySpecFactory__clinit();
+    var v_this: Int64 = jnew(jcid_KeySpecFactory, jsize_KeySpecFactory);
+    KeySpecFactory__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function KeySpecFactory__m_getInstance_2__pSA(v_this: Int64, p_algorithm: Int64, p_keyData: Int64): Int64 {
+    var l_algorithm: Int64 = p_algorithm;
+    var l_keyData: Int64 = p_keyData;
+    while true {
+        var l_tsUtil: Int64 = TsUtil__s_getInstance_0();
+        if jexc != 0 {
+            break;
+        }
+        if jm_compareTo_2__hSS(l_tsUtil, l_algorithm, KeySpecFactory__uget_DES(v_this)) == 0 {
+            return DESKeySpec__new_1(l_keyData);
+        } else if jm_compareTo_2__hSS(l_tsUtil, l_algorithm, KeySpecFactory__uget_DESEDE(v_this)) == 0 {
+            return DESedeKeySpec__new_1(l_keyData);
+        } else {
+            jthrow(RuntimeException__new_0());
+            if jexc != 0 {
+                break;
+            }
+        }
+        break;
+    }
+    if jexc != 0 && jr_catch(jcid_Exception) {
+        var l_e: Int64 = jexc;
+        jexc = 0;
+        var l_commonStrings: Int64 = CommonStrings__s_getInstance_0();
+        if jexc != 0 {
+            return 0;
+        }
+        PreLogUtil__s_putOE_4__hSOSU(jgetf_EXCEPTION(l_commonStrings), v_this, jgetf_GET_INSTANCE(l_commonStrings), l_e);
+        if jexc != 0 {
+            return 0;
+        }
+        jthrow(RuntimeException__new_0());
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+

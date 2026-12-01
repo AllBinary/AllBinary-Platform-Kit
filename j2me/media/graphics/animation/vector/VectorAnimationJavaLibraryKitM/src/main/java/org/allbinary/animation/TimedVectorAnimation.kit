@@ -1,0 +1,49 @@
+// jpackage org.allbinary.animation
+// jclass TimedVectorAnimation extends VectorAnimation
+// jfield TimedVectorAnimation timeElapsedHelper
+var TimedVectorAnimation__sinit: Int64 = 0;
+function TimedVectorAnimation__clinit(): Int64 {
+    if TimedVectorAnimation__sinit != 0 {
+        return 0;
+    }
+    TimedVectorAnimation__sinit = 1;
+    VectorAnimation__clinit();
+    return 0;
+}
+function TimedVectorAnimation__initFields(v_this: Int64): Int64 {
+    TimedVectorAnimation__uset_timeElapsedHelper(v_this, TimeDelayHelper__new_1(200));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function TimedVectorAnimation__init_3(v_this: Int64, p_currentPoints: Int64, p_basicColor: Int64, p_animationBehavior: Int64): Int64 {
+    var l_currentPoints: Int64 = p_currentPoints;
+    var l_basicColor: Int64 = p_basicColor;
+    var l_animationBehavior: Int64 = p_animationBehavior;
+    VectorAnimation__init_3(v_this, l_currentPoints, l_basicColor, l_animationBehavior);
+    if jexc != 0 {
+        return 0;
+    }
+    TimedVectorAnimation__initFields(v_this);
+    return 0;
+}
+function TimedVectorAnimation__new_3(p_currentPoints: Int64, p_basicColor: Int64, p_animationBehavior: Int64): Int64 {
+    TimedVectorAnimation__clinit();
+    var v_this: Int64 = jnew(jcid_TimedVectorAnimation, jsize_TimedVectorAnimation);
+    TimedVectorAnimation__init_3(v_this, p_currentPoints, p_basicColor, p_animationBehavior);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function TimedVectorAnimation__m_nextFrame_0(v_this: Int64): Int64 {
+    if jt(jm_isTime_1__hL(TimedVectorAnimation__uget_timeElapsedHelper(v_this), jgetf_startTime(GameTickTimeDelayHelperFactory__s_getInstance_0()))) {
+        VectorAnimation__m_nextFrame_0(v_this);
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    return 0;
+}
+

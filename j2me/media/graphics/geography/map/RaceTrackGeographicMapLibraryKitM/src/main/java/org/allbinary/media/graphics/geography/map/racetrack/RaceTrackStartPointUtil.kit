@@ -1,0 +1,51 @@
+// jpackage org.allbinary.media.graphics.geography.map.racetrack
+// jclass RaceTrackStartPointUtil extends Object
+var RaceTrackStartPointUtil__sinit: Int64 = 0;
+function RaceTrackStartPointUtil__clinit(): Int64 {
+    if RaceTrackStartPointUtil__sinit != 0 {
+        return 0;
+    }
+    RaceTrackStartPointUtil__sinit = 1;
+    Object__clinit();
+    return 0;
+}
+function RaceTrackStartPointUtil__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function RaceTrackStartPointUtil__init_0(v_this: Int64): Int64 {
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return RaceTrackStartPointUtil__initFields(v_this);
+}
+function RaceTrackStartPointUtil__new_0(): Int64 {
+    RaceTrackStartPointUtil__clinit();
+    var v_this: Int64 = jnew(jcid_RaceTrackStartPointUtil, jsize_RaceTrackStartPointUtil);
+    RaceTrackStartPointUtil__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function RaceTrackStartPointUtil__s_get_3__pOOI(p_geographicMapInterface: Int64, p_pathFindingInfo: Int64, p_index: Int64): Int64 {
+    RaceTrackStartPointUtil__clinit();
+    var l_geographicMapInterface: Int64 = p_geographicMapInterface;
+    var l_pathFindingInfo: Int64 = p_pathFindingInfo;
+    var l_index: Int64 = p_index;
+    var l_list: Int64 = jm_getStartPathFindingNodeList_0(l_pathFindingInfo);
+    if jexc != 0 {
+        return 0;
+    }
+    var l_startPathFindingNode: Int64 = jm_get_1__hI(l_list, l_index);
+    if jexc != 0 {
+        return 0;
+    }
+    var l_geographicMapCellPosition: Int64 = jgetf_geographicMapCellPosition(l_startPathFindingNode);
+    var l_point: Int64 = jm_getPoint_0(l_geographicMapCellPosition);
+    if jexc != 0 {
+        return 0;
+    }
+    return jm_createXY_2__hII(PointFactory__s_getInstance_0(), jm_getX_0(l_point), ji(jm_getY_0(l_point) + jm_getHalfCellHeight_0(jm_getAllBinaryTiledLayer_0(l_geographicMapInterface))));
+}
+

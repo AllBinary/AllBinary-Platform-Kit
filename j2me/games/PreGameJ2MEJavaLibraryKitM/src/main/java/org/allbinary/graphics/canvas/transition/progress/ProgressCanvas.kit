@@ -1,0 +1,409 @@
+// jpackage org.allbinary.graphics.canvas.transition.progress
+// jclass ProgressCanvas extends RunnableCanvas implements PaintableInterface UpdateMyFontInterface
+// jfield ProgressCanvas hasPainted backgroundBasicColor GAUGE_PAINTABLE maxValue gauge TEXT updateMyFontProcessor myFontProcessor allbinaryMidlet value text background paintable inProgress IN_GAME_PROCESSOR inGameProcessor progressEndListener backgroundLabel START_BACKGROUND ADD_PORTION ADD_EARLY_PORTION
+var ProgressCanvas__sinit: Int64 = 0;
+function ProgressCanvas__clinit(): Int64 {
+    if ProgressCanvas__sinit != 0 {
+        return 0;
+    }
+    ProgressCanvas__sinit = 1;
+    RunnableCanvas__clinit();
+    return 0;
+}
+function ProgressCanvas__initFields(v_this: Int64): Int64 {
+    ProgressCanvas__uset_GAUGE_PAINTABLE(v_this, ProgressPaintable__new_1(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    ProgressCanvas__uset_maxValue(v_this, jd(100.0));
+    if jexc != 0 {
+        return 0;
+    }
+    ProgressCanvas__uset_TEXT(v_this, jgetf_LOADING(ProgressCanvas__uget_commonStrings(v_this)));
+    if jexc != 0 {
+        return 0;
+    }
+    ProgressCanvas__uset_updateMyFontProcessor(v_this, UpdateMyFontProcessor__new_1(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    ProgressCanvas__uset_myFontProcessor(v_this, ProgressCanvas__uget_updateMyFontProcessor(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    ProgressCanvas__uset_allbinaryMidlet(v_this, AllBinaryMidlet__s_getNullInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    ProgressCanvas__uset_text(v_this, ProgressCanvas__uget_TEXT(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    ProgressCanvas__uset_background(v_this, 1);
+    if jexc != 0 {
+        return 0;
+    }
+    ProgressCanvas__uset_paintable(v_this, ProgressCanvas__uget_GAUGE_PAINTABLE(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    ProgressCanvas__uset_inProgress(v_this, 0);
+    if jexc != 0 {
+        return 0;
+    }
+    ProgressCanvas__uset_IN_GAME_PROCESSOR(v_this, ProgressCanvas_1__new_1(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    ProgressCanvas__uset_inGameProcessor(v_this, Processor__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    ProgressCanvas__uset_progressEndListener(v_this, ProgressEndListener__sget_instance());
+    if jexc != 0 {
+        return 0;
+    }
+    ProgressCanvas__uset_backgroundLabel(v_this, jr_str(jr_lit("Background AI Game Loading...")));
+    if jexc != 0 {
+        return 0;
+    }
+    ProgressCanvas__uset_START_BACKGROUND(v_this, jr_str(jr_lit("startBackground")));
+    if jexc != 0 {
+        return 0;
+    }
+    ProgressCanvas__uset_ADD_PORTION(v_this, jr_str(jr_lit("addPortion")));
+    if jexc != 0 {
+        return 0;
+    }
+    ProgressCanvas__uset_ADD_EARLY_PORTION(v_this, jr_str(jr_lit("addEarlyPortion")));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function ProgressCanvas__init_3(v_this: Int64, p_title: Int64, p_backgroundBasicColor: Int64, p_foregroundBasicColor: Int64): Int64 {
+    var l_title: Int64 = p_title;
+    var l_backgroundBasicColor: Int64 = p_backgroundBasicColor;
+    var l_foregroundBasicColor: Int64 = p_foregroundBasicColor;
+    RunnableCanvas__init_3(v_this, NullCommandListener__sget_NULL_COMMAND_LISTENER(), jgetf_EMPTY_CHILD_NAME_LIST(CanvasStrings__s_getInstance_0()), 0);
+    if jexc != 0 {
+        return 0;
+    }
+    ProgressCanvas__initFields(v_this);
+    ProgressCanvas__uset_backgroundBasicColor(v_this, l_backgroundBasicColor);
+    ProgressCanvas__uset_gauge(v_this, ABCustomGaugeItem__new_5(jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()), jr_d2i(ProgressCanvas__uget_maxValue(v_this)), 0, l_backgroundBasicColor, l_foregroundBasicColor));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function ProgressCanvas__new_3(p_title: Int64, p_backgroundBasicColor: Int64, p_foregroundBasicColor: Int64): Int64 {
+    ProgressCanvas__clinit();
+    var v_this: Int64 = jnew(jcid_ProgressCanvas, jsize_ProgressCanvas);
+    ProgressCanvas__init_3(v_this, p_title, p_backgroundBasicColor, p_foregroundBasicColor);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function ProgressCanvas__m_updateMeasurement_1__pO(v_this: Int64, p_graphics: Int64): Int64 {
+    var l_graphics: Int64 = p_graphics;
+    var l_font: Int64 = jm_getFont_0(l_graphics);
+    if jexc != 0 {
+        return 0;
+    }
+    jm_setHeight_1__hI(ProgressCanvas__uget_gauge(v_this), ji(jm_getHeight_0(l_font) + 2));
+    if jexc != 0 {
+        return 0;
+    }
+    ProgressCanvas__uset_myFontProcessor(v_this, MyFontProcessor__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function ProgressCanvas__m_init_1__pO(v_this: Int64, p_gameMidlet: Int64): Int64 {
+    var l_gameMidlet: Int64 = p_gameMidlet;
+    ProgressCanvas__uset_allbinaryMidlet(v_this, l_gameMidlet);
+    return 0;
+}
+function ProgressCanvas__m_update_1__pO(v_this: Int64, p_graphics: Int64): Int64 {
+    var l_graphics: Int64 = p_graphics;
+    return 0;
+}
+function ProgressCanvas__m_initCommands_1__pO(v_this: Int64, p_cmdListener: Int64): Int64 {
+    var l_cmdListener: Int64 = p_cmdListener;
+    return 0;
+}
+function ProgressCanvas__m_getMaxValue_0(v_this: Int64): Int64 {
+    return ProgressCanvas__uget_maxValue(v_this);
+}
+function ProgressCanvas__m_start_0(v_this: Int64): Int64 {
+    jm_putF_3__hSOS(ProgressCanvas__uget_logUtil(v_this), jgetf_START(ProgressCanvas__uget_commonStrings(v_this)), v_this, jgetf_START_METHOD_NAME(ProgressCanvas__uget_commonStrings(v_this)));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_setBackground_1__hZ(v_this, 1);
+    if jexc != 0 {
+        return 0;
+    }
+    jm_setHeight_1__hI(ProgressCanvas__uget_gauge(v_this), 30);
+    if jexc != 0 {
+        return 0;
+    }
+    jm_setLabel_1__hS(ProgressCanvas__uget_gauge(v_this), jgetf_PLEASE_WAIT(ProgressCanvas__uget_commonStrings(v_this)));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_setText_1__hS(v_this, ProgressCanvas__uget_TEXT(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_setValue_1__hI(v_this, 0);
+    if jexc != 0 {
+        return 0;
+    }
+    ProgressCanvas__uset_inGameProcessor(v_this, Processor__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    ProgressCanvas__uset_paintable(v_this, ProgressCanvas__uget_GAUGE_PAINTABLE(v_this));
+    ProgressCanvas__uset_inProgress(v_this, 1);
+    return 0;
+}
+function ProgressCanvas__m_startBackground_1__pZ(v_this: Int64, p_background: Int64): Int64 {
+    var l_background: Int64 = p_background;
+    jm_putF_3__hSOS(ProgressCanvas__uget_logUtil(v_this), jgetf_START(ProgressCanvas__uget_commonStrings(v_this)), v_this, ProgressCanvas__uget_START_BACKGROUND(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_setBackground_1__hZ(v_this, l_background);
+    if jexc != 0 {
+        return 0;
+    }
+    ProgressCanvas__uset_myFontProcessor(v_this, ProgressCanvas__uget_updateMyFontProcessor(v_this));
+    jm_setLabel_1__hS(ProgressCanvas__uget_gauge(v_this), ProgressCanvas__uget_backgroundLabel(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_setText_1__hS(v_this, ProgressCanvas__uget_TEXT(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_setValue_1__hI(v_this, 0);
+    if jexc != 0 {
+        return 0;
+    }
+    ProgressCanvas__uset_inGameProcessor(v_this, Processor__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    ProgressCanvas__uset_paintable(v_this, ProgressCanvas__uget_GAUGE_PAINTABLE(v_this));
+    return 0;
+}
+function ProgressCanvas__m_endActual_0(v_this: Int64): Int64 {
+    jm_commandAction_2__hUU(ProgressCanvas__uget_allbinaryMidlet(v_this), jgetf_SHOW_GAME_CANVAS(GameCommandsFactory__s_getInstance_0()), NullCanvas__sget_NULL_CANVAS());
+    if jexc != 0 {
+        return 0;
+    }
+    ProgressCanvas__uset_inProgress(v_this, 0);
+    jm_inGame_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function ProgressCanvas__m_inGame_0(v_this: Int64): Int64 {
+    jm_onEndEvent_0(ProgressCanvas__uget_progressEndListener(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    ProgressCanvas__uset_inGameProcessor(v_this, ProgressCanvas__uget_IN_GAME_PROCESSOR(v_this));
+    return 0;
+}
+function ProgressCanvas__m_end_0(v_this: Int64): Int64 {
+    jm_putF_3__hSOS(ProgressCanvas__uget_logUtil(v_this), jgetf_START(ProgressCanvas__uget_commonStrings(v_this)), v_this, jgetf_END_METHOD_NAME(ProgressCanvas__uget_commonStrings(v_this)));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_setValue_1__hD(ProgressCanvas__uget_gauge(v_this), jm_getMaxValue_0(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_endActual_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    ProgressCanvas__uset_paintable(v_this, NullPaintable__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function ProgressCanvas__m_endFromInitialLazyLoadingComplete_0(v_this: Int64): Int64 {
+    jm_onEndEvent_0(ProgressCanvas__uget_progressEndListener(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_setValue_1__hD(ProgressCanvas__uget_gauge(v_this), jm_getMaxValue_0(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    ProgressCanvas__uset_inGameProcessor(v_this, ProgressCanvas__uget_IN_GAME_PROCESSOR(v_this));
+    return 0;
+}
+function ProgressCanvas__m_isInGame_0(v_this: Int64): Int64 {
+    if ProgressCanvas__uget_inGameProcessor(v_this) == ProgressCanvas__uget_IN_GAME_PROCESSOR(v_this) {
+        return 1;
+    }
+    return 0;
+}
+function ProgressCanvas__m_endIfPaintedSinceStart_0(v_this: Int64): Int64 {
+    return 0;
+}
+function ProgressCanvas__m_addEarlyPortion_3__pISI(v_this: Int64, p_value: Int64, p_text: Int64, p_index: Int64): Int64 {
+    var l_value: Int64 = p_value;
+    var l_text: Int64 = p_text;
+    var l_index: Int64 = p_index;
+    jm_setText_1__hS(v_this, jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), l_text), jm_toString_0(jm_getAt_1__hI(SmallIntegerSingletonFactory__s_getInstance_0(), l_index)))));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_setValue_1__hU(ProgressCanvas__uget_gauge(v_this), jd2f(jd(jf(jm_getValue_0(ProgressCanvas__uget_gauge(v_this))) + jf(jd2f(jd(jf(jm_getMaxValue_0(v_this)) / jf(jd2f(jl2d(l_value)))))))));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function ProgressCanvas__m_addPortion_3__pISI(v_this: Int64, p_value: Int64, p_text: Int64, p_index: Int64): Int64 {
+    var l_value: Int64 = p_value;
+    var l_text: Int64 = p_text;
+    var l_index: Int64 = p_index;
+    jm_setText_1__hS(v_this, jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), l_text), jm_toString_0(jm_getAt_1__hI(SmallIntegerSingletonFactory__s_getInstance_0(), l_index)))));
+    if jexc != 0 {
+        return 0;
+    }
+    PreLogUtil__s_put_3__hSOS(ProgressCanvas__uget_text(v_this), v_this, ProgressCanvas__uget_ADD_PORTION(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_setValue_1__hU(ProgressCanvas__uget_gauge(v_this), jd2f(jd(jf(jm_getValue_0(ProgressCanvas__uget_gauge(v_this))) + jf(jd2f(jd(jf(jm_getMaxValue_0(v_this)) / jf(jd2f(jl2d(l_value)))))))));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function ProgressCanvas__m_addNormalPortion_2__pIS(v_this: Int64, p_value: Int64, p_text: Int64): Int64 {
+    var l_value: Int64 = p_value;
+    var l_text: Int64 = p_text;
+    if ProgressCanvas__uget_text(v_this) != l_text {
+        PreLogUtil__s_put_3__hSOS(l_text, v_this, ProgressCanvas__uget_ADD_PORTION(v_this));
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    jm_setText_1__hS(v_this, l_text);
+    if jexc != 0 {
+        return 0;
+    }
+    jm_setValue_1__hU(ProgressCanvas__uget_gauge(v_this), jd2f(jd(jf(jm_getValue_0(ProgressCanvas__uget_gauge(v_this))) + jf(jd2f(jd(jf(jm_getMaxValue_0(v_this)) / jf(jd2f(jl2d(l_value)))))))));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function ProgressCanvas__m_setValue_1__pI(v_this: Int64, p_value: Int64): Int64 {
+    var l_value: Int64 = p_value;
+    ProgressCanvas__uset_value(v_this, jd2f(jl2d(l_value)));
+    jm_setValue_1__hD(ProgressCanvas__uget_gauge(v_this), jd2f(jl2d(l_value)));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function ProgressCanvas__m_paint_1__pO(v_this: Int64, p_graphics: Int64): Int64 {
+    var l_graphics: Int64 = p_graphics;
+    jm_paint_1__hO(ProgressCanvas__uget_paintable(v_this), l_graphics);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function ProgressCanvas__m_paint2_1__pO(v_this: Int64, p_graphics: Int64): Int64 {
+    var l_graphics: Int64 = p_graphics;
+    jm_process_1__hO(ProgressCanvas__uget_myFontProcessor(v_this), l_graphics);
+    if jexc != 0 {
+        return 0;
+    }
+    jm_setColor_1__hI(l_graphics, jm_intValue_0(ProgressCanvas__uget_backgroundBasicColor(v_this)));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_fillRect_4__hIIII(l_graphics, 0, 0, jm_getLastWidth_0(ProgressCanvas__uget_displayInfo(v_this)), jm_getLastHeight_0(ProgressCanvas__uget_displayInfo(v_this)));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_paintXY_3__hOII(ProgressCanvas__uget_gauge(v_this), l_graphics, 0, 0);
+    if jexc != 0 {
+        return 0;
+    }
+    ProgressCanvas__uset_hasPainted(v_this, 1);
+    return 0;
+}
+function ProgressCanvas__m_paintThreed_1__pO(v_this: Int64, p_graphics: Int64): Int64 {
+    var l_graphics: Int64 = p_graphics;
+    return 0;
+}
+function ProgressCanvas__m_getValue_0(v_this: Int64): Int64 {
+    return ProgressCanvas__uget_value(v_this);
+}
+function ProgressCanvas__m_setText_1__pS(v_this: Int64, p_text: Int64): Int64 {
+    var l_text: Int64 = p_text;
+    ProgressCanvas__uset_text(v_this, l_text);
+    return 0;
+}
+function ProgressCanvas__m_getText_0(v_this: Int64): Int64 {
+    return ProgressCanvas__uget_text(v_this);
+}
+function ProgressCanvas__m_setBackground_1__pZ(v_this: Int64, p_background: Int64): Int64 {
+    var l_background: Int64 = p_background;
+    ProgressCanvas__uset_background(v_this, l_background);
+    return 0;
+}
+function ProgressCanvas__m_isBackground_0(v_this: Int64): Int64 {
+    return ProgressCanvas__uget_background(v_this);
+}
+// jclass ProgressCanvas_1 extends Processor
+// jfield ProgressCanvas_1 jouter pathFindingThreadPool
+// jouter ProgressCanvas_1 ProgressCanvas
+function ProgressCanvas_1__clinit(): Int64 {
+    return 0;
+}
+function ProgressCanvas_1__initFields(v_this: Int64): Int64 {
+    ProgressCanvas_1__uset_pathFindingThreadPool(v_this, PathFindingThreadPool__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function ProgressCanvas_1__new_1(p_jouter: Int64): Int64 {
+    var v_this: Int64 = jnew(jcid_ProgressCanvas_1, jsize_ProgressCanvas_1);
+    ProgressCanvas_1__uset_jouter(v_this, p_jouter);
+    Processor__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    ProgressCanvas_1__initFields(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function ProgressCanvas_1__m_process_0(v_this: Int64): Int64 {
+    jm_runAPriorityTask_0(ProgressCanvas_1__uget_pathFindingThreadPool(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+

@@ -1,0 +1,69 @@
+// jpackage org.allbinary.media.image.cache
+// jclass BufferedImageCacheable extends Object implements CacheableInterface
+// jfield BufferedImageCacheable key bufferedImage
+var BufferedImageCacheable__sinit: Int64 = 0;
+function BufferedImageCacheable__clinit(): Int64 {
+    if BufferedImageCacheable__sinit != 0 {
+        return 0;
+    }
+    BufferedImageCacheable__sinit = 1;
+    Object__clinit();
+    return 0;
+}
+function BufferedImageCacheable__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function BufferedImageCacheable__init_1(v_this: Int64, p_key: Int64): Int64 {
+    var l_key: Int64 = p_key;
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    BufferedImageCacheable__initFields(v_this);
+    BufferedImageCacheable__uset_key(v_this, l_key);
+    jm_setBufferedImage_1__hO(v_this, BufferedImage__new_3(jm_getWidth_0(l_key), jm_getHeight_0(l_key), jm_getType_0(l_key)));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function BufferedImageCacheable__new_1(p_key: Int64): Int64 {
+    BufferedImageCacheable__clinit();
+    var v_this: Int64 = jnew(jcid_BufferedImageCacheable, jsize_BufferedImageCacheable);
+    BufferedImageCacheable__init_1(v_this, p_key);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function BufferedImageCacheable__m_getKey_0(v_this: Int64): Int64 {
+    return BufferedImageCacheable__uget_key(v_this);
+}
+function BufferedImageCacheable__m_getBufferedImage_0(v_this: Int64): Int64 {
+    return BufferedImageCacheable__uget_bufferedImage(v_this);
+}
+function BufferedImageCacheable__m_setBufferedImage_1__pO(v_this: Int64, p_bufferedImage: Int64): Int64 {
+    var l_bufferedImage: Int64 = p_bufferedImage;
+    BufferedImageCacheable__uset_bufferedImage(v_this, l_bufferedImage);
+    return 0;
+}
+function BufferedImageCacheable__m_toString_0(v_this: Int64): Int64 {
+    var l_stringBuffer: Int64 = StringMaker__new_0();
+    if jexc != 0 {
+        return 0;
+    }
+    jm_append_1__hS(l_stringBuffer, jr_classNameOf(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_append_1__hS(l_stringBuffer, jr_str(jr_lit(" ")));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_append_1__hS(l_stringBuffer, jm_toString_0(jm_getKey_0(v_this)));
+    if jexc != 0 {
+        return 0;
+    }
+    return jm_toString_0(l_stringBuffer);
+}
+

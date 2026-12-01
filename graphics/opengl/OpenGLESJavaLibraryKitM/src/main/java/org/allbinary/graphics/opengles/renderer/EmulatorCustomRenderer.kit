@@ -1,0 +1,87 @@
+// jpackage org.allbinary.graphics.opengles.renderer
+// jclass EmulatorCustomRenderer extends Object
+// jfield EmulatorCustomRenderer logUtil commonStrings renderStrings
+var EmulatorCustomRenderer__sinit: Int64 = 0;
+function EmulatorCustomRenderer__clinit(): Int64 {
+    if EmulatorCustomRenderer__sinit != 0 {
+        return 0;
+    }
+    EmulatorCustomRenderer__sinit = 1;
+    Object__clinit();
+    return 0;
+}
+function EmulatorCustomRenderer__initFields(v_this: Int64): Int64 {
+    EmulatorCustomRenderer__uset_logUtil(v_this, LogUtil__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    EmulatorCustomRenderer__uset_commonStrings(v_this, CommonStrings__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    EmulatorCustomRenderer__uset_renderStrings(v_this, RendererStrings__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function EmulatorCustomRenderer__init_0(v_this: Int64): Int64 {
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return EmulatorCustomRenderer__initFields(v_this);
+}
+function EmulatorCustomRenderer__new_0(): Int64 {
+    EmulatorCustomRenderer__clinit();
+    var v_this: Int64 = jnew(jcid_EmulatorCustomRenderer, jsize_EmulatorCustomRenderer);
+    EmulatorCustomRenderer__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function EmulatorCustomRenderer__m_onSurfaceCreated_2__pOO(v_this: Int64, p_gl: Int64, p_eglConfig: Int64): Int64 {
+    var l_gl: Int64 = p_gl;
+    var l_eglConfig: Int64 = p_eglConfig;
+    jm_putF_3__hSOS(EmulatorCustomRenderer__uget_logUtil(v_this), jgetf_START(EmulatorCustomRenderer__uget_commonStrings(v_this)), v_this, jgetf_ON_SURFACE_CREATED(EmulatorCustomRenderer__uget_renderStrings(v_this)));
+    if jexc != 0 {
+        return 0;
+    }
+    var l_initEmulatorFactory: Int64 = InitEmulatorFactory__s_getInstance_0();
+    if jexc != 0 {
+        return 0;
+    }
+    if jt(jnot(jm_isInitEmulator_0(l_initEmulatorFactory))) {
+        while true {
+            var l_WAIT_FOR_EMULATOR: Int64 = jr_str(jr_lit("Waiting on Emulator Initialization"));
+            while jt(jnot(jm_isInitEmulator_0(l_initEmulatorFactory))) {
+                PreLogUtil__s_put_3__hSOS(l_WAIT_FOR_EMULATOR, v_this, jgetf_ON_SURFACE_CREATED(EmulatorCustomRenderer__uget_renderStrings(v_this)));
+                if jexc != 0 {
+                    break;
+                }
+                Thread__s_sleep_1__hI(180);
+                if jexc != 0 {
+                    break;
+                }
+            }
+            if jexc != 0 {
+                break;
+            }
+            break;
+        }
+        if jexc != 0 && jr_catch(jcid_Exception) {
+            var l_e: Int64 = jexc;
+            jexc = 0;
+            jm_put_4__hSOSU(EmulatorCustomRenderer__uget_logUtil(v_this), jgetf_EXCEPTION(EmulatorCustomRenderer__uget_commonStrings(v_this)), v_this, jgetf_ON_SURFACE_CREATED(EmulatorCustomRenderer__uget_renderStrings(v_this)), l_e);
+            if jexc != 0 {
+                return 0;
+            }
+        }
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    return 0;
+}
+

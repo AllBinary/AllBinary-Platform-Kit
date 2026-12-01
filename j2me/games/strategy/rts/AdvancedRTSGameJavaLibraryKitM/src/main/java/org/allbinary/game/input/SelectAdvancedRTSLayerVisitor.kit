@@ -1,0 +1,84 @@
+// jpackage org.allbinary.game.input
+// jclass SelectAdvancedRTSLayerVisitor extends Visitor
+// jfield SelectAdvancedRTSLayerVisitor selectedRTSLayersPlayerGameInput
+var SelectAdvancedRTSLayerVisitor__sinit: Int64 = 0;
+function SelectAdvancedRTSLayerVisitor__clinit(): Int64 {
+    if SelectAdvancedRTSLayerVisitor__sinit != 0 {
+        return 0;
+    }
+    SelectAdvancedRTSLayerVisitor__sinit = 1;
+    Visitor__clinit();
+    return 0;
+}
+function SelectAdvancedRTSLayerVisitor__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function SelectAdvancedRTSLayerVisitor__init_1(v_this: Int64, p_selectedRTSLayersPlayerGameInput: Int64): Int64 {
+    var l_selectedRTSLayersPlayerGameInput: Int64 = p_selectedRTSLayersPlayerGameInput;
+    Visitor__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    SelectAdvancedRTSLayerVisitor__initFields(v_this);
+    SelectAdvancedRTSLayerVisitor__uset_selectedRTSLayersPlayerGameInput(v_this, l_selectedRTSLayersPlayerGameInput);
+    return 0;
+}
+function SelectAdvancedRTSLayerVisitor__new_1(p_selectedRTSLayersPlayerGameInput: Int64): Int64 {
+    SelectAdvancedRTSLayerVisitor__clinit();
+    var v_this: Int64 = jnew(jcid_SelectAdvancedRTSLayerVisitor, jsize_SelectAdvancedRTSLayerVisitor);
+    SelectAdvancedRTSLayerVisitor__init_1(v_this, p_selectedRTSLayersPlayerGameInput);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function SelectAdvancedRTSLayerVisitor__m_visit_1__pO(v_this: Int64, p_anyType: Int64): Int64 {
+    var l_anyType: Int64 = p_anyType;
+    var l_selectedLayer: Int64 = l_anyType;
+    if l_selectedLayer != CollidableDestroyableDamageableLayer__s_getNullInstance_0() && jm_getType_0(l_selectedLayer) == BuildingLayer__s_getStaticType_0() {
+        var l_rtsGameLayer: Int64 = l_selectedLayer;
+        var l_assignWaypointsUtil: Int64 = AssignWaypointsUtil__s_getInstance_0();
+        if jexc != 0 {
+            return 0;
+        }
+        var l_list: Int64 = jm_getSelectedBasicArrayList_0(SelectAdvancedRTSLayerVisitor__uget_selectedRTSLayersPlayerGameInput(v_this));
+        if jexc != 0 {
+            return 0;
+        }
+        var l_currentRTSLayer: Int64 = 0;
+        var l_unitLayer: Int64 = 0;
+        {
+            var l_index: Int64 = ji(jm_size_0(l_list) - 1);
+            var v_jfirst_N78922: Bool = true;
+            while true {
+                if !v_jfirst_N78922 {
+                    l_index = ji(l_index - 1);
+                }
+                v_jfirst_N78922 = false;
+                if !jk_ge(l_index, 0) {
+                    break;
+                }
+                l_currentRTSLayer = jm_get_1__hI(l_list, l_index);
+                if jexc != 0 {
+                    break;
+                }
+                if jm_getType_0(l_currentRTSLayer) == UnitLayer__s_getStaticType_0() {
+                    l_unitLayer = l_currentRTSLayer;
+                    jm_setParentLayer_1__hO(l_unitLayer, l_rtsGameLayer);
+                    if jexc != 0 {
+                        break;
+                    }
+                    jm_set_2__hOO(l_assignWaypointsUtil, l_unitLayer, l_rtsGameLayer);
+                    if jexc != 0 {
+                        break;
+                    }
+                }
+            }
+        }
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    return jgetf_NULL_OBJECT(NullUtil__s_getInstance_0());
+}
+

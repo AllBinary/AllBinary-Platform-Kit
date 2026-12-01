@@ -1,0 +1,78 @@
+// jpackage org.allbinary.media.image.cache
+// jclass BufferedImageFrameCacheable extends Object implements CacheableInterface
+// jfield BufferedImageFrameCacheable frame bufferedImage
+var BufferedImageFrameCacheable__sinit: Int64 = 0;
+function BufferedImageFrameCacheable__clinit(): Int64 {
+    if BufferedImageFrameCacheable__sinit != 0 {
+        return 0;
+    }
+    BufferedImageFrameCacheable__sinit = 1;
+    Object__clinit();
+    return 0;
+}
+function BufferedImageFrameCacheable__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function BufferedImageFrameCacheable__init_2(v_this: Int64, p_bufferedImage: Int64, p_frame: Int64): Int64 {
+    var l_bufferedImage: Int64 = p_bufferedImage;
+    var l_frame: Int64 = p_frame;
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    BufferedImageFrameCacheable__initFields(v_this);
+    BufferedImageFrameCacheable__uset_frame(v_this, l_frame);
+    jm_setBufferedImage_1__hO(v_this, l_bufferedImage);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function BufferedImageFrameCacheable__new_2(p_bufferedImage: Int64, p_frame: Int64): Int64 {
+    BufferedImageFrameCacheable__clinit();
+    var v_this: Int64 = jnew(jcid_BufferedImageFrameCacheable, jsize_BufferedImageFrameCacheable);
+    BufferedImageFrameCacheable__init_2(v_this, p_bufferedImage, p_frame);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function BufferedImageFrameCacheable__m_getKey_0(v_this: Int64): Int64 {
+    return BufferedImageFrameCacheable__uget_frame(v_this);
+}
+function BufferedImageFrameCacheable__m_getBufferedImage_0(v_this: Int64): Int64 {
+    return BufferedImageFrameCacheable__uget_bufferedImage(v_this);
+}
+function BufferedImageFrameCacheable__m_setBufferedImage_1__pO(v_this: Int64, p_bufferedImage: Int64): Int64 {
+    var l_bufferedImage: Int64 = p_bufferedImage;
+    BufferedImageFrameCacheable__uset_bufferedImage(v_this, l_bufferedImage);
+    return 0;
+}
+function BufferedImageFrameCacheable__m_getFrame_0(v_this: Int64): Int64 {
+    return BufferedImageFrameCacheable__uget_frame(v_this);
+}
+function BufferedImageFrameCacheable__m_setFrame_1__pO(v_this: Int64, p_frame: Int64): Int64 {
+    var l_frame: Int64 = p_frame;
+    BufferedImageFrameCacheable__uset_frame(v_this, l_frame);
+    return 0;
+}
+function BufferedImageFrameCacheable__m_toString_0(v_this: Int64): Int64 {
+    var l_stringBuffer: Int64 = StringMaker__new_0();
+    if jexc != 0 {
+        return 0;
+    }
+    jm_append_1__hS(l_stringBuffer, jr_classNameOf(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_append_1__hS(l_stringBuffer, jr_str(jr_lit(" Frame: ")));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_appendlong_1__hO(l_stringBuffer, jm_getFrame_0(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    return jm_toString_0(l_stringBuffer);
+}
+

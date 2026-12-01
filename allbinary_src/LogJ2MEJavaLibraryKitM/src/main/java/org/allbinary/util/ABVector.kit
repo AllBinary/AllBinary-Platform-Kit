@@ -1,0 +1,31 @@
+// jpackage org.allbinary.util
+// jclass ABVector extends Vector
+var ABVector__sinit: Int64 = 0;
+function ABVector__clinit(): Int64 {
+    if ABVector__sinit != 0 {
+        return 0;
+    }
+    ABVector__sinit = 1;
+    Vector__clinit();
+    return 0;
+}
+function ABVector__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function ABVector__init_0(v_this: Int64): Int64 {
+    Vector__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return ABVector__initFields(v_this);
+}
+function ABVector__new_0(): Int64 {
+    ABVector__clinit();
+    var v_this: Int64 = jnew(jcid_ABVector, jsize_ABVector);
+    ABVector__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+

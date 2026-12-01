@@ -1,0 +1,154 @@
+// jpackage org.allbinary.game.ag.ai.scroller
+// jclass BasePatrolAI extends BasicAI
+// jfield BasePatrolAI maxDistance currentDistance xTotalDistance lastKeyDirection keyDirection
+var BasePatrolAI__sinit: Int64 = 0;
+var BasePatrolAI__sv_MAX_DISTANCE: Int64 = 0;
+function BasePatrolAI__sget_MAX_DISTANCE(): Int64 {
+    BasePatrolAI__clinit();
+    return BasePatrolAI__sv_MAX_DISTANCE;
+}
+function BasePatrolAI__sset_MAX_DISTANCE(v_v: Int64): Int64 {
+    BasePatrolAI__clinit();
+    BasePatrolAI__sv_MAX_DISTANCE = v_v;
+    return v_v;
+}
+var BasePatrolAI__sv_DIRECTION_ARRAY: Int64 = 0;
+function BasePatrolAI__sget_DIRECTION_ARRAY(): Int64 {
+    BasePatrolAI__clinit();
+    return BasePatrolAI__sv_DIRECTION_ARRAY;
+}
+function BasePatrolAI__sset_DIRECTION_ARRAY(v_v: Int64): Int64 {
+    BasePatrolAI__clinit();
+    BasePatrolAI__sv_DIRECTION_ARRAY = v_v;
+    return v_v;
+}
+var BasePatrolAI__sv_FIRING_DISTANCE: Int64 = 0;
+function BasePatrolAI__sget_FIRING_DISTANCE(): Int64 {
+    BasePatrolAI__clinit();
+    return BasePatrolAI__sv_FIRING_DISTANCE;
+}
+function BasePatrolAI__sset_FIRING_DISTANCE(v_v: Int64): Int64 {
+    BasePatrolAI__clinit();
+    BasePatrolAI__sv_FIRING_DISTANCE = v_v;
+    return v_v;
+}
+var BasePatrolAI__sv_SPEED: Int64 = 0;
+function BasePatrolAI__sget_SPEED(): Int64 {
+    BasePatrolAI__clinit();
+    return BasePatrolAI__sv_SPEED;
+}
+function BasePatrolAI__sset_SPEED(v_v: Int64): Int64 {
+    BasePatrolAI__clinit();
+    BasePatrolAI__sv_SPEED = v_v;
+    return v_v;
+}
+function BasePatrolAI__clinit(): Int64 {
+    if BasePatrolAI__sinit != 0 {
+        return 0;
+    }
+    BasePatrolAI__sinit = 1;
+    BasicAI__clinit();
+    BasePatrolAI__sv_MAX_DISTANCE = jm_getAt_1__hI(SmallIntegerSingletonFactory__s_getInstance_0(), 2);
+    BasePatrolAI__sv_DIRECTION_ARRAY = jm_getAt_1__hI(SmallIntegerSingletonFactory__s_getInstance_0(), 3);
+    BasePatrolAI__sv_FIRING_DISTANCE = jm_getAt_1__hI(SmallIntegerSingletonFactory__s_getInstance_0(), 4);
+    BasePatrolAI__sv_SPEED = jm_getAt_1__hI(SmallIntegerSingletonFactory__s_getInstance_0(), 5);
+    return 0;
+}
+function BasePatrolAI__initFields(v_this: Int64): Int64 {
+    BasePatrolAI__uset_lastKeyDirection(v_this, Canvas__sget_RIGHT());
+    if jexc != 0 {
+        return 0;
+    }
+    BasePatrolAI__uset_keyDirection(v_this, Canvas__sget_RIGHT());
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function BasePatrolAI__init_3(v_this: Int64, p_hashtable: Int64, p_ownerLayerInterface: Int64, p_gameInput: Int64): Int64 {
+    var l_hashtable: Int64 = p_hashtable;
+    var l_ownerLayerInterface: Int64 = p_ownerLayerInterface;
+    var l_gameInput: Int64 = p_gameInput;
+    BasicAI__init_2(v_this, l_ownerLayerInterface, l_gameInput);
+    if jexc != 0 {
+        return 0;
+    }
+    BasePatrolAI__initFields(v_this);
+    BasePatrolAI__uset_maxDistance(v_this, jm_get_1__hO(l_hashtable, BasePatrolAI__sget_MAX_DISTANCE()));
+    if jexc != 0 {
+        return 0;
+    }
+    BasePatrolAI__uset_currentDistance(v_this, jm_intValue_0(BasePatrolAI__uget_maxDistance(v_this)));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function BasePatrolAI__new_3(p_hashtable: Int64, p_ownerLayerInterface: Int64, p_gameInput: Int64): Int64 {
+    BasePatrolAI__clinit();
+    var v_this: Int64 = jnew(jcid_BasePatrolAI, jsize_BasePatrolAI);
+    BasePatrolAI__init_3(v_this, p_hashtable, p_ownerLayerInterface, p_gameInput);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function BasePatrolAI__m_update_0(v_this: Int64): Int64 {
+    jm_updateTotalDistance_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    jm_changeDirectionIfReachedPacingAreaMax_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function BasePatrolAI__m_updateTotalDistance_0(v_this: Int64): Int64 {
+    var l_velocityInterfaceCompositeInterface: Int64 = jm_getOwnerLayerInterface_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    var l_velocityProperties: Int64 = jm_getVelocityProperties_0(l_velocityInterfaceCompositeInterface);
+    if jexc != 0 {
+        return 0;
+    }
+    BasePatrolAI__uset_xTotalDistance(v_this, ji(BasePatrolAI__uget_xTotalDistance(v_this) + jm_getScaled_0(jm_getVelocityXBasicDecimalP_0(l_velocityProperties))));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function BasePatrolAI__m_changeDirectionIfReachedPacingAreaMax_0(v_this: Int64): Int64 {
+    var l_mathUtil: Int64 = MathUtil__s_getInstance_0();
+    if jexc != 0 {
+        return 0;
+    }
+    var l_totalDistance: Int64 = jm_abs_1__hI(l_mathUtil, BasePatrolAI__uget_xTotalDistance(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    if l_totalDistance > BasePatrolAI__uget_currentDistance(v_this) {
+        jm_nextDirection_0(v_this);
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    return 0;
+}
+function BasePatrolAI__m_nextDirection_0(v_this: Int64): Int64 {
+    if BasePatrolAI__uget_lastKeyDirection(v_this) == Canvas__sget_LEFT() {
+        BasePatrolAI__uset_keyDirection(v_this, Canvas__sget_RIGHT());
+        BasePatrolAI__uset_lastKeyDirection(v_this, BasePatrolAI__uget_keyDirection(v_this));
+        BasePatrolAI__uset_xTotalDistance(v_this, 0);
+    } else if BasePatrolAI__uget_lastKeyDirection(v_this) == Canvas__sget_RIGHT() {
+        BasePatrolAI__uset_keyDirection(v_this, Canvas__sget_LEFT());
+        BasePatrolAI__uset_lastKeyDirection(v_this, BasePatrolAI__uget_keyDirection(v_this));
+        BasePatrolAI__uset_xTotalDistance(v_this, 0);
+    }
+    return 0;
+}
+function BasePatrolAI__m_disable_0(v_this: Int64): Int64 {
+    return 0;
+}
+

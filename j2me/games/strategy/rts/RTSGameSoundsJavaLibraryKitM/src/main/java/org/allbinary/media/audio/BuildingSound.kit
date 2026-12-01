@@ -1,0 +1,47 @@
+// jpackage org.allbinary.media.audio
+// jclass BuildingSound extends CompositeSound
+var BuildingSound__sinit: Int64 = 0;
+var BuildingSound__sv_soundInterface: Int64 = 0;
+function BuildingSound__sget_soundInterface(): Int64 {
+    BuildingSound__clinit();
+    return BuildingSound__sv_soundInterface;
+}
+function BuildingSound__sset_soundInterface(v_v: Int64): Int64 {
+    BuildingSound__clinit();
+    BuildingSound__sv_soundInterface = v_v;
+    return v_v;
+}
+function BuildingSound__clinit(): Int64 {
+    if BuildingSound__sinit != 0 {
+        return 0;
+    }
+    BuildingSound__sinit = 1;
+    CompositeSound__clinit();
+    BuildingSound__sv_soundInterface = BuildingSound__new_0();
+    return 0;
+}
+function BuildingSound__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function BuildingSound__init_0(v_this: Int64): Int64 {
+    CompositeSound__init_1(v_this, jr_str(jr_lit("resource:/wav/building.wav")));
+    if jexc != 0 {
+        return 0;
+    }
+    BuildingSound__initFields(v_this);
+    return 0;
+}
+function BuildingSound__new_0(): Int64 {
+    BuildingSound__clinit();
+    var v_this: Int64 = jnew(jcid_BuildingSound, jsize_BuildingSound);
+    BuildingSound__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function BuildingSound__s_getInstance_0(): Int64 {
+    BuildingSound__clinit();
+    return BuildingSound__sget_soundInterface();
+}
+

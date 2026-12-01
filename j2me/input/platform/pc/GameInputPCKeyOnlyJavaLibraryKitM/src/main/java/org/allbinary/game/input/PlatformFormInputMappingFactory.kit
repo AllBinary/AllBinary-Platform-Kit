@@ -1,0 +1,117 @@
+// jpackage org.allbinary.game.input
+// jclass PlatformFormInputMappingFactory extends Object
+// jfield PlatformFormInputMappingFactory logUtil inputToGameKeyMapping
+var PlatformFormInputMappingFactory__sinit: Int64 = 0;
+var PlatformFormInputMappingFactory__sv_instance: Int64 = 0;
+function PlatformFormInputMappingFactory__sget_instance(): Int64 {
+    PlatformFormInputMappingFactory__clinit();
+    return PlatformFormInputMappingFactory__sv_instance;
+}
+function PlatformFormInputMappingFactory__sset_instance(v_v: Int64): Int64 {
+    PlatformFormInputMappingFactory__clinit();
+    PlatformFormInputMappingFactory__sv_instance = v_v;
+    return v_v;
+}
+function PlatformFormInputMappingFactory__clinit(): Int64 {
+    if PlatformFormInputMappingFactory__sinit != 0 {
+        return 0;
+    }
+    PlatformFormInputMappingFactory__sinit = 1;
+    Object__clinit();
+    PlatformFormInputMappingFactory__sv_instance = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0());
+    return 0;
+}
+function PlatformFormInputMappingFactory__initFields(v_this: Int64): Int64 {
+    PlatformFormInputMappingFactory__uset_logUtil(v_this, LogUtil__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    PlatformFormInputMappingFactory__uset_inputToGameKeyMapping(v_this, InputToGameKeyMapping__s_getNullInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function PlatformFormInputMappingFactory__init_0(v_this: Int64): Int64 {
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return PlatformFormInputMappingFactory__initFields(v_this);
+}
+function PlatformFormInputMappingFactory__new_0(): Int64 {
+    PlatformFormInputMappingFactory__clinit();
+    var v_this: Int64 = jnew(jcid_PlatformFormInputMappingFactory, jsize_PlatformFormInputMappingFactory);
+    PlatformFormInputMappingFactory__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function PlatformFormInputMappingFactory__s_getInstance_0(): Int64 {
+    PlatformFormInputMappingFactory__clinit();
+    if PlatformFormInputMappingFactory__sget_instance() == jgetf_NULL_OBJECT(NullUtil__s_getInstance_0()) {
+        PlatformFormInputMappingFactory__sset_instance(PlatformFormInputMappingFactory__new_0());
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    return PlatformFormInputMappingFactory__sget_instance();
+}
+function PlatformFormInputMappingFactory__m_getOrCreate_0(v_this: Int64): Int64 {
+    while true {
+        if PlatformFormInputMappingFactory__uget_inputToGameKeyMapping(v_this) == InputToGameKeyMapping__s_getNullInstance_0() {
+            var l_pcKeyFactory: Int64 = PCKeyFactory__s_getInstance_0();
+            if jexc != 0 {
+                break;
+            }
+            var l_inputToGameKeyMapping: Int64 = InputToGameKeyMapping__new_0();
+            if jexc != 0 {
+                break;
+            }
+            var l_gameKeyFactory: Int64 = GameKeyFactory__s_getInstance_0();
+            if jexc != 0 {
+                break;
+            }
+            jm_add_2__hUU(l_inputToGameKeyMapping, jgetf_UP(l_gameKeyFactory), jgetf_DPAD_UP(l_pcKeyFactory));
+            if jexc != 0 {
+                break;
+            }
+            jm_add_2__hUU(l_inputToGameKeyMapping, jgetf_DOWN(l_gameKeyFactory), jgetf_DPAD_DOWN(l_pcKeyFactory));
+            if jexc != 0 {
+                break;
+            }
+            jm_add_2__hUU(l_inputToGameKeyMapping, jgetf_LEFT(l_gameKeyFactory), jgetf_DPAD_LEFT(l_pcKeyFactory));
+            if jexc != 0 {
+                break;
+            }
+            jm_add_2__hUU(l_inputToGameKeyMapping, jgetf_RIGHT(l_gameKeyFactory), jgetf_DPAD_RIGHT(l_pcKeyFactory));
+            if jexc != 0 {
+                break;
+            }
+            jm_add_2__hUU(l_inputToGameKeyMapping, jgetf_KEY_NUM1(l_gameKeyFactory), jgetf_ENTER(l_pcKeyFactory));
+            if jexc != 0 {
+                break;
+            }
+            PlatformFormInputMappingFactory__uset_inputToGameKeyMapping(v_this, l_inputToGameKeyMapping);
+        }
+        break;
+    }
+    if jexc != 0 && jr_catch(jcid_Exception) {
+        var l_e: Int64 = jexc;
+        jexc = 0;
+        var l_commonStrings: Int64 = CommonStrings__s_getInstance_0();
+        if jexc != 0 {
+            return 0;
+        }
+        jm_put_4__hSOSU(PlatformFormInputMappingFactory__uget_logUtil(v_this), jgetf_EXCEPTION(l_commonStrings), v_this, jgetf_GET_INSTANCE(l_commonStrings), l_e);
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return PlatformFormInputMappingFactory__uget_inputToGameKeyMapping(v_this);
+}
+

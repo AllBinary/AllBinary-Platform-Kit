@@ -1,0 +1,82 @@
+// jpackage org.allbinary.game.input
+// jclass PlatformInputMappingFactory extends Object
+// jfield PlatformInputMappingFactory logUtil inputToGameKeyMapping
+var PlatformInputMappingFactory__sinit: Int64 = 0;
+var PlatformInputMappingFactory__sv_instance: Int64 = 0;
+function PlatformInputMappingFactory__sget_instance(): Int64 {
+    PlatformInputMappingFactory__clinit();
+    return PlatformInputMappingFactory__sv_instance;
+}
+function PlatformInputMappingFactory__sset_instance(v_v: Int64): Int64 {
+    PlatformInputMappingFactory__clinit();
+    PlatformInputMappingFactory__sv_instance = v_v;
+    return v_v;
+}
+function PlatformInputMappingFactory__clinit(): Int64 {
+    if PlatformInputMappingFactory__sinit != 0 {
+        return 0;
+    }
+    PlatformInputMappingFactory__sinit = 1;
+    Object__clinit();
+    PlatformInputMappingFactory__sv_instance = PlatformInputMappingFactory__new_0();
+    return 0;
+}
+function PlatformInputMappingFactory__initFields(v_this: Int64): Int64 {
+    PlatformInputMappingFactory__uset_logUtil(v_this, LogUtil__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    PlatformInputMappingFactory__uset_inputToGameKeyMapping(v_this, PersistentInputMapping__s_getNullInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function PlatformInputMappingFactory__init_0(v_this: Int64): Int64 {
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return PlatformInputMappingFactory__initFields(v_this);
+}
+function PlatformInputMappingFactory__new_0(): Int64 {
+    PlatformInputMappingFactory__clinit();
+    var v_this: Int64 = jnew(jcid_PlatformInputMappingFactory, jsize_PlatformInputMappingFactory);
+    PlatformInputMappingFactory__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function PlatformInputMappingFactory__s_getInstance_0(): Int64 {
+    PlatformInputMappingFactory__clinit();
+    return PlatformInputMappingFactory__sget_instance();
+}
+function PlatformInputMappingFactory__m_getPersistentInputMappingInstance_0(v_this: Int64): Int64 {
+    while true {
+        if PlatformInputMappingFactory__uget_inputToGameKeyMapping(v_this) == PersistentInputMapping__s_getNullInstance_0() {
+            PlatformInputMappingFactory__uset_inputToGameKeyMapping(v_this, MotionLaptopGameInputMapping__new_0());
+            if jexc != 0 {
+                break;
+            }
+        }
+        break;
+    }
+    if jexc != 0 && jr_catch(jcid_Exception) {
+        var l_e: Int64 = jexc;
+        jexc = 0;
+        var l_commonStrings: Int64 = CommonStrings__s_getInstance_0();
+        if jexc != 0 {
+            return 0;
+        }
+        jm_put_4__hSOSU(PlatformInputMappingFactory__uget_logUtil(v_this), jgetf_EXCEPTION(l_commonStrings), v_this, jgetf_GET_INSTANCE(l_commonStrings), l_e);
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return PlatformInputMappingFactory__uget_inputToGameKeyMapping(v_this);
+}
+

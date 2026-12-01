@@ -1,0 +1,163 @@
+// jpackage org.allbinary.input.automation.module.game.skill
+// jclass GameSkill extends Object
+// jfield GameSkill gameSkillType extra time vector GAME_SKILL_LABEL EXTRA_LABEL TIME_LABEL
+var GameSkill__sinit: Int64 = 0;
+var GameSkill__sv_hashMap: Int64 = 0;
+function GameSkill__sget_hashMap(): Int64 {
+    GameSkill__clinit();
+    return GameSkill__sv_hashMap;
+}
+function GameSkill__sset_hashMap(v_v: Int64): Int64 {
+    GameSkill__clinit();
+    GameSkill__sv_hashMap = v_v;
+    return v_v;
+}
+function GameSkill__clinit(): Int64 {
+    if GameSkill__sinit != 0 {
+        return 0;
+    }
+    GameSkill__sinit = 1;
+    Object__clinit();
+    GameSkill__sv_hashMap = jm_createHashMap_0(StdUtil__s_getInstance_0());
+    return 0;
+}
+function GameSkill__initFields(v_this: Int64): Int64 {
+    GameSkill__uset_GAME_SKILL_LABEL(v_this, jr_str(jr_lit("GameSkill: ")));
+    if jexc != 0 {
+        return 0;
+    }
+    GameSkill__uset_EXTRA_LABEL(v_this, jr_str(jr_lit("Extra: ")));
+    if jexc != 0 {
+        return 0;
+    }
+    GameSkill__uset_TIME_LABEL(v_this, jr_str(jr_lit("Time: ")));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function GameSkill__init_3(v_this: Int64, p_gameSkillType: Int64, p_extra: Int64, p_time: Int64): Int64 {
+    var l_gameSkillType: Int64 = p_gameSkillType;
+    var l_extra: Int64 = p_extra;
+    var l_time: Int64 = p_time;
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    GameSkill__initFields(v_this);
+    jm_setGameSkillType_1__hO(v_this, l_gameSkillType);
+    if jexc != 0 {
+        return 0;
+    }
+    jm_setExtra_1__hS(v_this, l_extra);
+    if jexc != 0 {
+        return 0;
+    }
+    jm_setTime_1__hI(v_this, l_time);
+    if jexc != 0 {
+        return 0;
+    }
+    GameSkill__uset_vector(v_this, BasicArrayListD__new_0());
+    if jexc != 0 {
+        return 0;
+    }
+    jm_put_2__hSO(GameSkill__sget_hashMap(), jm_toString_0(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), jm_getName_0(jm_getGameSkillType_0(v_this))), jgetf_SPACE(CommonSeps__s_getInstance_0())), l_extra)), v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function GameSkill__new_3(p_gameSkillType: Int64, p_extra: Int64, p_time: Int64): Int64 {
+    GameSkill__clinit();
+    var v_this: Int64 = jnew(jcid_GameSkill, jsize_GameSkill);
+    GameSkill__init_3(v_this, p_gameSkillType, p_extra, p_time);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function GameSkill__m_getGameSkillType_0(v_this: Int64): Int64 {
+    return GameSkill__uget_gameSkillType(v_this);
+}
+function GameSkill__m_setGameSkillType_1__pO(v_this: Int64, p_gameSkillType: Int64): Int64 {
+    var l_gameSkillType: Int64 = p_gameSkillType;
+    GameSkill__uset_gameSkillType(v_this, l_gameSkillType);
+    return 0;
+}
+function GameSkill__m_getExtra_0(v_this: Int64): Int64 {
+    return GameSkill__uget_extra(v_this);
+}
+function GameSkill__m_setExtra_1__pS(v_this: Int64, p_extra: Int64): Int64 {
+    var l_extra: Int64 = p_extra;
+    GameSkill__uset_extra(v_this, l_extra);
+    return 0;
+}
+function GameSkill__m_getTime_0(v_this: Int64): Int64 {
+    return GameSkill__uget_time(v_this);
+}
+function GameSkill__m_setTime_1__pI(v_this: Int64, p_time: Int64): Int64 {
+    var l_time: Int64 = p_time;
+    GameSkill__uset_time(v_this, l_time);
+    return 0;
+}
+function GameSkill__m_addProperty_1__pO(v_this: Int64, p_gameSkillPropertyInterface: Int64): Int64 {
+    var l_gameSkillPropertyInterface: Int64 = p_gameSkillPropertyInterface;
+    jm_add_1__hO(GameSkill__uget_vector(v_this), l_gameSkillPropertyInterface);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function GameSkill__m_getProperties_0(v_this: Int64): Int64 {
+    return GameSkill__uget_vector(v_this);
+}
+function GameSkill__s_getInstance_2__pOS(p_gameSkillType: Int64, p_extra: Int64): Int64 {
+    GameSkill__clinit();
+    var l_gameSkillType: Int64 = p_gameSkillType;
+    var l_extra: Int64 = p_extra;
+    return jm_get_1__hS(GameSkill__sget_hashMap(), jm_toString_0(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), jm_getName_0(l_gameSkillType)), jgetf_SPACE(CommonSeps__s_getInstance_0())), l_extra)));
+}
+function GameSkill__m_toString_0(v_this: Int64): Int64 {
+    var l_commonSeps: Int64 = CommonSeps__s_getInstance_0();
+    if jexc != 0 {
+        return 0;
+    }
+    var l_stringBuffer: Int64 = StringMaker__new_0();
+    if jexc != 0 {
+        return 0;
+    }
+    jm_append_1__hS(l_stringBuffer, GameSkill__uget_GAME_SKILL_LABEL(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_append_1__hS(l_stringBuffer, jm_toString_0(jm_getGameSkillType_0(v_this)));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_append_1__hS(l_stringBuffer, jgetf_SPACE(l_commonSeps));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_append_1__hS(l_stringBuffer, GameSkill__uget_EXTRA_LABEL(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_append_1(l_stringBuffer, jr_strOf(jm_getExtra_0(v_this)));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_append_1__hS(l_stringBuffer, jgetf_SPACE(l_commonSeps));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_append_1__hS(l_stringBuffer, GameSkill__uget_TIME_LABEL(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_appendlong_1__hI(l_stringBuffer, jm_getTime_0(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    return jm_toString_0(l_stringBuffer);
+}
+

@@ -1,0 +1,79 @@
+// jpackage org.allbinary.data.tree.dom
+// jclass AbXslHelper extends Object
+var AbXslHelper__sinit: Int64 = 0;
+var AbXslHelper__sv_instance: Int64 = 0;
+function AbXslHelper__sget_instance(): Int64 {
+    AbXslHelper__clinit();
+    return AbXslHelper__sv_instance;
+}
+function AbXslHelper__sset_instance(v_v: Int64): Int64 {
+    AbXslHelper__clinit();
+    AbXslHelper__sv_instance = v_v;
+    return v_v;
+}
+function AbXslHelper__clinit(): Int64 {
+    if AbXslHelper__sinit != 0 {
+        return 0;
+    }
+    AbXslHelper__sinit = 1;
+    Object__clinit();
+    AbXslHelper__sv_instance = AbXslHelper__new_0();
+    return 0;
+}
+function AbXslHelper__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function AbXslHelper__init_0(v_this: Int64): Int64 {
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return AbXslHelper__initFields(v_this);
+}
+function AbXslHelper__new_0(): Int64 {
+    AbXslHelper__clinit();
+    var v_this: Int64 = jnew(jcid_AbXslHelper, jsize_AbXslHelper);
+    AbXslHelper__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function AbXslHelper__s_getInstance_0(): Int64 {
+    AbXslHelper__clinit();
+    return AbXslHelper__sget_instance();
+}
+function AbXslHelper__m_translate_2__pOO(v_this: Int64, p_xslFile: Int64, p_xmlFile: Int64): Int64 {
+    var l_xslFile: Int64 = p_xslFile;
+    var l_xmlFile: Int64 = p_xmlFile;
+    return jm_translate_2__hSS(v_this, jm_getAbsolutePath_0(l_xslFile), jm_getAbsolutePath_0(l_xmlFile));
+}
+function AbXslHelper__m_translate_2__pOO(v_this: Int64, p_xslPath: Int64, p_xmlPath: Int64): Int64 {
+    var l_xslPath: Int64 = p_xslPath;
+    var l_xmlPath: Int64 = p_xmlPath;
+    return jm_translate_2__hSS(v_this, jm_getPath_0(l_xslPath), jm_getPath_0(l_xmlPath));
+}
+function AbXslHelper__m_translate_2__pSS(v_this: Int64, p_xsltFilePath: Int64, p_xmlFilePath: Int64): Int64 {
+    var l_xsltFilePath: Int64 = p_xsltFilePath;
+    var l_xmlFilePath: Int64 = p_xmlFilePath;
+    while true {
+        var l_outputStream: Int64 = ByteArrayOutputStream__new_0();
+        if jexc != 0 {
+            break;
+        }
+        return jm_toString_0(jm_translate_3__hOOO(XslHelper__s_getInstance_0(), StreamSource__new_1(l_xsltFilePath), StreamSource__new_1(l_xmlFilePath), StreamResult__new_1(l_outputStream)));
+    }
+    if jexc != 0 && jr_catch(jcid_Exception) {
+        var l_e: Int64 = jexc;
+        jexc = 0;
+        jthrow(l_e);
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+

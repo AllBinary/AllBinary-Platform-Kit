@@ -1,0 +1,51 @@
+// jpackage org.allbinary.media.audio
+// jclass NoSound extends Sound
+var NoSound__sinit: Int64 = 0;
+var NoSound__sv_instance: Int64 = 0;
+function NoSound__sget_instance(): Int64 {
+    NoSound__clinit();
+    return NoSound__sv_instance;
+}
+function NoSound__sset_instance(v_v: Int64): Int64 {
+    NoSound__clinit();
+    NoSound__sv_instance = v_v;
+    return v_v;
+}
+function NoSound__clinit(): Int64 {
+    if NoSound__sinit != 0 {
+        return 0;
+    }
+    NoSound__sinit = 1;
+    Sound__clinit();
+    NoSound__sv_instance = NoSound__new_0();
+    return 0;
+}
+function NoSound__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function NoSound__s_getInstance_0(): Int64 {
+    NoSound__clinit();
+    return NoSound__sget_instance();
+}
+function NoSound__init_0(v_this: Int64): Int64 {
+    Sound__init_1(v_this, jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()));
+    if jexc != 0 {
+        return 0;
+    }
+    NoSound__initFields(v_this);
+    jm_setPlayerP_1__hU(v_this, NoPlayer__sget_NO_PLAYER());
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function NoSound__new_0(): Int64 {
+    NoSound__clinit();
+    var v_this: Int64 = jnew(jcid_NoSound, jsize_NoSound);
+    NoSound__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+

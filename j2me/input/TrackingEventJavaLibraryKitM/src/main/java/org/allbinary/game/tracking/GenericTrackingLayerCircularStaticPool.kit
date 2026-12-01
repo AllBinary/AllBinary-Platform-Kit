@@ -1,0 +1,47 @@
+// jpackage org.allbinary.game.tracking
+// jclass GenericTrackingLayerCircularStaticPool extends AllBinaryLayerCircularPool
+var GenericTrackingLayerCircularStaticPool__sinit: Int64 = 0;
+var GenericTrackingLayerCircularStaticPool__sv_SINGLETON: Int64 = 0;
+function GenericTrackingLayerCircularStaticPool__sget_SINGLETON(): Int64 {
+    GenericTrackingLayerCircularStaticPool__clinit();
+    return GenericTrackingLayerCircularStaticPool__sv_SINGLETON;
+}
+function GenericTrackingLayerCircularStaticPool__sset_SINGLETON(v_v: Int64): Int64 {
+    GenericTrackingLayerCircularStaticPool__clinit();
+    GenericTrackingLayerCircularStaticPool__sv_SINGLETON = v_v;
+    return v_v;
+}
+function GenericTrackingLayerCircularStaticPool__clinit(): Int64 {
+    if GenericTrackingLayerCircularStaticPool__sinit != 0 {
+        return 0;
+    }
+    GenericTrackingLayerCircularStaticPool__sinit = 1;
+    AllBinaryLayerCircularPool__clinit();
+    GenericTrackingLayerCircularStaticPool__sv_SINGLETON = GenericTrackingLayerCircularStaticPool__new_0();
+    return 0;
+}
+function GenericTrackingLayerCircularStaticPool__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function GenericTrackingLayerCircularStaticPool__init_0(v_this: Int64): Int64 {
+    AllBinaryLayerCircularPool__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    GenericTrackingLayerCircularStaticPool__initFields(v_this);
+    return 0;
+}
+function GenericTrackingLayerCircularStaticPool__new_0(): Int64 {
+    GenericTrackingLayerCircularStaticPool__clinit();
+    var v_this: Int64 = jnew(jcid_GenericTrackingLayerCircularStaticPool, jsize_GenericTrackingLayerCircularStaticPool);
+    GenericTrackingLayerCircularStaticPool__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function GenericTrackingLayerCircularStaticPool__s_getInstance_0(): Int64 {
+    GenericTrackingLayerCircularStaticPool__clinit();
+    return GenericTrackingLayerCircularStaticPool__sget_SINGLETON();
+}
+

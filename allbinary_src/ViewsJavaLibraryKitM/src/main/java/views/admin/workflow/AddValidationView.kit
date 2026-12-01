@@ -1,0 +1,112 @@
+// jpackage views.admin.workflow
+// jclass AddValidationView extends WorkFlowView implements ValidationComponentInterface
+// jfield AddValidationView logUtil abeClientInformation
+var AddValidationView__sinit: Int64 = 0;
+function AddValidationView__clinit(): Int64 {
+    if AddValidationView__sinit != 0 {
+        return 0;
+    }
+    AddValidationView__sinit = 1;
+    WorkFlowView__clinit();
+    return 0;
+}
+function AddValidationView__initFields(v_this: Int64): Int64 {
+    AddValidationView__uset_logUtil(v_this, LogUtil__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    AddValidationView__uset_abeClientInformation(v_this, ServiceClientInformationInterfaceFactory__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function AddValidationView__init_1(v_this: Int64, p_transformInfoInterface: Int64): Int64 {
+    var l_transformInfoInterface: Int64 = p_transformInfoInterface;
+    WorkFlowView__init_1(v_this, l_transformInfoInterface);
+    if jexc != 0 {
+        return 0;
+    }
+    AddValidationView__initFields(v_this);
+    AddValidationView__uset_workFlowInterface(v_this, jm_getInstance_3__hOUU(NewWorkFlowFactory__s_getInstance_0(), AddValidationView__uget_abeClientInformation(v_this), jm_getPropertiesHashMap_0(v_this), jm_getPageContext_0(v_this)));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function AddValidationView__new_1(p_transformInfoInterface: Int64): Int64 {
+    AddValidationView__clinit();
+    var v_this: Int64 = jnew(jcid_AddValidationView, jsize_AddValidationView);
+    AddValidationView__init_1(v_this, p_transformInfoInterface);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function AddValidationView__m_isValid_0(v_this: Int64): Int64 {
+    while true {
+        return 1;
+    }
+    if jexc != 0 && jr_catch(jcid_Exception) {
+        var l_e: Int64 = jexc;
+        jexc = 0;
+        if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0()))) {
+            jm_put_4__hSOSU(AddValidationView__uget_logUtil(v_this), jr_str(jr_lit("Failed to validate")), v_this, jgetf_IS_VALID(AddValidationView__uget_commonStrings(v_this)), l_e);
+            if jexc != 0 {
+                return 0;
+            }
+        }
+        return 0;
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function AddValidationView__m_validationInfo_0(v_this: Int64): Int64 {
+    while true {
+        var l_stringBuffer: Int64 = StringMaker__new_0();
+        if jexc != 0 {
+            break;
+        }
+        if jm_get_2__hSS(jm_create2_0(WorkFlowEntityFactory__s_getInstance_0()), jm_getName_0(AddValidationView__uget_workFlowInterface(v_this)), jm_getStoreName_0(jm_getTransformInfoInterface_0(v_this))) != 0 {
+            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()))) {
+                jm_putF_3__hSOS(AddValidationView__uget_logUtil(v_this), jr_str(jr_lit("Workflow already exist")), v_this, jr_str(jr_lit("validationInfo()")));
+                if jexc != 0 {
+                    break;
+                }
+            }
+            jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("The WorkFlow name you selected is already in use.<br/>  Please select another Name.<br />")));
+            if jexc != 0 {
+                break;
+            }
+        }
+        return jm_toString_0(l_stringBuffer);
+    }
+    if jexc != 0 && jr_catch(jcid_Exception) {
+        var l_e: Int64 = jexc;
+        jexc = 0;
+        if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0()))) {
+            jm_put_4__hSOSU(AddValidationView__uget_logUtil(v_this), jr_str(jr_lit("Failed to generate validation error info")), v_this, jr_str(jr_lit("validationInfo()")), l_e);
+            if jexc != 0 {
+                return 0;
+            }
+        }
+        return jr_str(jr_lit("Error Getting Validation Info"));
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function AddValidationView__m_toValidationInfoDoc_0(v_this: Int64): Int64 {
+    return 0;
+}
+function AddValidationView__m_toValidationInfoNode_1__pO(v_this: Int64, p_document: Int64): Int64 {
+    var l_document: Int64 = p_document;
+    return 0;
+}
+function AddValidationView__m_getTransformInfoInterface_0(v_this: Int64): Int64 {
+    return WorkFlowView__m_getTransformInfoInterface_0(v_this);
+}
+

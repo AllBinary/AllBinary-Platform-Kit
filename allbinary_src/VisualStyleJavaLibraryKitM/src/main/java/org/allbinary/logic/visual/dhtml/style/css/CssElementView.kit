@@ -1,0 +1,261 @@
+// jpackage org.allbinary.logic.visual.dhtml.style.css
+// jclass CssElementView extends Object implements DomNodeInterface
+// jfield CssElementView logUtil commonStrings TITLE DESCRIPTION value title description cssElementVector cssPropertyVector
+var CssElementView__sinit: Int64 = 0;
+function CssElementView__clinit(): Int64 {
+    if CssElementView__sinit != 0 {
+        return 0;
+    }
+    CssElementView__sinit = 1;
+    Object__clinit();
+    return 0;
+}
+function CssElementView__initFields(v_this: Int64): Int64 {
+    CssElementView__uset_logUtil(v_this, LogUtil__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    CssElementView__uset_commonStrings(v_this, CommonStrings__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    CssElementView__uset_TITLE(v_this, jr_str(jr_lit("title")));
+    if jexc != 0 {
+        return 0;
+    }
+    CssElementView__uset_DESCRIPTION(v_this, jr_str(jr_lit("description")));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function CssElementView__init_0(v_this: Int64): Int64 {
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    CssElementView__initFields(v_this);
+    CssElementView__uset_cssPropertyVector(v_this, BasicArrayListD__new_0());
+    if jexc != 0 {
+        return 0;
+    }
+    var l_stringUtil: Int64 = StringUtil__s_getInstance_0();
+    if jexc != 0 {
+        return 0;
+    }
+    CssElementView__uset_title(v_this, jgetf_EMPTY_STRING(l_stringUtil));
+    CssElementView__uset_description(v_this, jgetf_EMPTY_STRING(l_stringUtil));
+    CssElementView__uset_value(v_this, jgetf_EMPTY_STRING(l_stringUtil));
+    return 0;
+}
+function CssElementView__new_0(): Int64 {
+    CssElementView__clinit();
+    var v_this: Int64 = jnew(jcid_CssElementView, jsize_CssElementView);
+    CssElementView__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function CssElementView__init_1(v_this: Int64, p_node: Int64): Int64 {
+    var l_node: Int64 = p_node;
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    CssElementView__initFields(v_this);
+    while true {
+        var l_valueNode: Int64 = DomSearchHelper__s_getNode_2__hSU(DomData__sget_VALUE(), jm_getChildNodes_0(l_node));
+        if jexc != 0 {
+            break;
+        }
+        CssElementView__uset_value(v_this, DomNodeHelper__s_getTextNodeValue_1__hO(l_valueNode));
+        if jexc != 0 {
+            break;
+        }
+        var l_titleValueNode: Int64 = DomSearchHelper__s_getNodeNoThrow_2__hSU(CssElementView__uget_TITLE(v_this), jm_getChildNodes_0(l_node));
+        if jexc != 0 {
+            break;
+        }
+        if l_titleValueNode != 0 {
+            CssElementView__uset_title(v_this, DomNodeHelper__s_getTextNodeValue_1__hO(l_titleValueNode));
+            if jexc != 0 {
+                break;
+            }
+        } else {
+            var l_stringUtil: Int64 = StringUtil__s_getInstance_0();
+            if jexc != 0 {
+                break;
+            }
+            CssElementView__uset_title(v_this, jgetf_EMPTY_STRING(l_stringUtil));
+        }
+        var l_descriptionValueNode: Int64 = DomSearchHelper__s_getNodeNoThrow_2__hSU(CssElementView__uget_DESCRIPTION(v_this), jm_getChildNodes_0(l_node));
+        if jexc != 0 {
+            break;
+        }
+        if l_descriptionValueNode != 0 {
+            CssElementView__uset_description(v_this, DomNodeHelper__s_getTextNodeValue_1__hO(l_descriptionValueNode));
+            if jexc != 0 {
+                break;
+            }
+        } else {
+            CssElementView__uset_description(v_this, jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()));
+            if jexc != 0 {
+                break;
+            }
+        }
+        if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()))) {
+            jm_putF_3__hSOS(CssElementView__uget_logUtil(v_this), jm_toString_0(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), jr_str(jr_lit("Value: "))), CssElementView__uget_value(v_this)), jr_str(jr_lit("~000ATitle: "))), CssElementView__uget_title(v_this)), jr_str(jr_lit("~000ADescription: "))), CssElementView__uget_description(v_this))), v_this, jgetf_CONSTRUCTOR(CssElementView__uget_commonStrings(v_this)));
+            if jexc != 0 {
+                break;
+            }
+        }
+        var l_cssElementStyleNodeVector: Int64 = DomSearchHelper__s_getAllNodes_2__hSU(jgetf_NAME(CssElementData__s_getInstance_0()), jm_getChildNodes_0(l_node));
+        if jexc != 0 {
+            break;
+        }
+        if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()))) {
+            jm_putF_3__hSOS(CssElementView__uget_logUtil(v_this), jr_concat(jr_str(jr_lit("Child Css Elements: ")), jr_strOfLong(jm_size_0(l_cssElementStyleNodeVector))), v_this, jr_str(jr_lit("CssElementView()")));
+            if jexc != 0 {
+                break;
+            }
+        }
+        CssElementView__uset_cssElementVector(v_this, CssElementsValidationFactory__s_getInstance_1__hO(l_cssElementStyleNodeVector));
+        if jexc != 0 {
+            break;
+        }
+        var l_nodeList: Int64 = jm_getChildNodes_0(l_node);
+        if jexc != 0 {
+            break;
+        }
+        CssElementView__uset_cssPropertyVector(v_this, CssPropertiesValidationFactory__s_getInstance_1__hO(l_nodeList));
+        if jexc != 0 {
+            break;
+        }
+        break;
+    }
+    if jexc != 0 && jr_catch(jcid_Exception) {
+        var l_e: Int64 = jexc;
+        jexc = 0;
+        if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0()))) {
+            jm_put_4__hSOSU(CssElementView__uget_logUtil(v_this), jm_toString_0(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), jr_str(jr_lit("Value: "))), CssElementView__uget_value(v_this)), jr_str(jr_lit("~000ATitle: "))), CssElementView__uget_title(v_this)), jr_str(jr_lit("~000ADescription: "))), CssElementView__uget_description(v_this))), v_this, jgetf_CONSTRUCTOR(CssElementView__uget_commonStrings(v_this)), l_e);
+            if jexc != 0 {
+                return 0;
+            }
+        }
+        jthrow(Exception__new_1(jr_str(jr_lit("CssElementView"))));
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function CssElementView__new_1(p_node: Int64): Int64 {
+    CssElementView__clinit();
+    var v_this: Int64 = jnew(jcid_CssElementView, jsize_CssElementView);
+    CssElementView__init_1(v_this, p_node);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function CssElementView__m_getValue_0(v_this: Int64): Int64 {
+    return CssElementView__uget_value(v_this);
+}
+function CssElementView__m_toHashMap_0(v_this: Int64): Int64 {
+    var l_hashMap: Int64 = jm_createHashMap_0(StdUtil__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    jm_put_2__hSS(l_hashMap, DomData__sget_VALUE(), CssElementView__uget_value(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_put_2__hSS(l_hashMap, CssElementView__uget_TITLE(v_this), CssElementView__uget_title(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_put_2__hSS(l_hashMap, CssElementView__uget_DESCRIPTION(v_this), CssElementView__uget_description(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    return l_hashMap;
+}
+function CssElementView__m_toXmlNode_1__pO(v_this: Int64, p_document: Int64): Int64 {
+    var l_document: Int64 = p_document;
+    var l_hashMap: Int64 = jm_toHashMap_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()))) {
+        jm_putF_3__hSOS(CssElementView__uget_logUtil(v_this), jr_concat(jr_str(jr_lit("CssView HashMap: ")), jm_toString_0(l_hashMap)), v_this, jr_str(jr_lit("toXmlNode")));
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    var l_node: Int64 = ModDomHelper__s_createNodeWithValueNodes_3__hOSO(l_document, jgetf_NAME(CssElementData__s_getInstance_0()), l_hashMap);
+    if jexc != 0 {
+        return 0;
+    }
+    var l_size: Int64 = jm_size_0(CssElementView__uget_cssPropertyVector(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    {
+        var l_index: Int64 = 0;
+        var v_jfirst_N73196: Bool = true;
+        while true {
+            if !v_jfirst_N73196 {
+                l_index = ji(l_index + 1);
+            }
+            v_jfirst_N73196 = false;
+            if !(l_index < l_size) {
+                break;
+            }
+            var l_cssPropertyDomNodeInterface: Int64 = jm_get_1__hI(CssElementView__uget_cssPropertyVector(v_this), l_index);
+            if jexc != 0 {
+                break;
+            }
+            jm_appendChild_1__hU(l_node, jm_toXmlNode_1__hO(l_cssPropertyDomNodeInterface, l_document));
+            if jexc != 0 {
+                break;
+            }
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    var l_size2: Int64 = jm_size_0(CssElementView__uget_cssElementVector(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    {
+        var l_index_d1: Int64 = 0;
+        var v_jfirst_N73438: Bool = true;
+        while true {
+            if !v_jfirst_N73438 {
+                l_index_d1 = ji(l_index_d1 + 1);
+            }
+            v_jfirst_N73438 = false;
+            if !(l_index_d1 < l_size2) {
+                break;
+            }
+            var l_cssElementDomNodeInterface: Int64 = jm_get_1__hI(CssElementView__uget_cssElementVector(v_this), l_index_d1);
+            if jexc != 0 {
+                break;
+            }
+            jm_appendChild_1__hU(l_node, jm_toXmlNode_1__hO(l_cssElementDomNodeInterface, l_document));
+            if jexc != 0 {
+                break;
+            }
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return l_node;
+}
+

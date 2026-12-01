@@ -1,0 +1,67 @@
+// jpackage org.allbinary.logic.io.file
+// jclass FileUnamedUtil extends Object
+// jfield FileUnamedUtil commonSeps
+var FileUnamedUtil__sinit: Int64 = 0;
+var FileUnamedUtil__sv_instance: Int64 = 0;
+function FileUnamedUtil__sget_instance(): Int64 {
+    FileUnamedUtil__clinit();
+    return FileUnamedUtil__sv_instance;
+}
+function FileUnamedUtil__sset_instance(v_v: Int64): Int64 {
+    FileUnamedUtil__clinit();
+    FileUnamedUtil__sv_instance = v_v;
+    return v_v;
+}
+function FileUnamedUtil__clinit(): Int64 {
+    if FileUnamedUtil__sinit != 0 {
+        return 0;
+    }
+    FileUnamedUtil__sinit = 1;
+    Object__clinit();
+    FileUnamedUtil__sv_instance = FileUnamedUtil__new_0();
+    return 0;
+}
+function FileUnamedUtil__initFields(v_this: Int64): Int64 {
+    FileUnamedUtil__uset_commonSeps(v_this, CommonSeps__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function FileUnamedUtil__init_0(v_this: Int64): Int64 {
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return FileUnamedUtil__initFields(v_this);
+}
+function FileUnamedUtil__new_0(): Int64 {
+    FileUnamedUtil__clinit();
+    var v_this: Int64 = jnew(jcid_FileUnamedUtil, jsize_FileUnamedUtil);
+    FileUnamedUtil__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function FileUnamedUtil__s_getInstance_0(): Int64 {
+    FileUnamedUtil__clinit();
+    return FileUnamedUtil__sget_instance();
+}
+function FileUnamedUtil__m_process_1__pS(v_this: Int64, p_string: Int64): Int64 {
+    var l_string: Int64 = p_string;
+    var l_simplifiedString: Int64 = jm_toLowerCase_0(l_string);
+    if jexc != 0 {
+        return 0;
+    }
+    l_simplifiedString = jm_replace_2__hSS(l_simplifiedString, jgetf_SPACE(FileUnamedUtil__uget_commonSeps(v_this)), jgetf_UNDERSCORE(FileUnamedUtil__uget_commonSeps(v_this)));
+    if jexc != 0 {
+        return 0;
+    }
+    l_simplifiedString = jm_replace_2__hSS(l_simplifiedString, jgetf_DASH(FileUnamedUtil__uget_commonSeps(v_this)), jgetf_UNDERSCORE(FileUnamedUtil__uget_commonSeps(v_this)));
+    if jexc != 0 {
+        return 0;
+    }
+    return l_simplifiedString;
+}
+

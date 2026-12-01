@@ -1,0 +1,61 @@
+// jpackage org.allbinary.game.displayable.canvas
+// jclass FormUtil extends Object
+var FormUtil__sinit: Int64 = 0;
+var FormUtil__sv_instance: Int64 = 0;
+function FormUtil__sget_instance(): Int64 {
+    FormUtil__clinit();
+    return FormUtil__sv_instance;
+}
+function FormUtil__sset_instance(v_v: Int64): Int64 {
+    FormUtil__clinit();
+    FormUtil__sv_instance = v_v;
+    return v_v;
+}
+function FormUtil__clinit(): Int64 {
+    if FormUtil__sinit != 0 {
+        return 0;
+    }
+    FormUtil__sinit = 1;
+    Object__clinit();
+    FormUtil__sv_instance = FormUtil__new_0();
+    return 0;
+}
+function FormUtil__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function FormUtil__init_0(v_this: Int64): Int64 {
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return FormUtil__initFields(v_this);
+}
+function FormUtil__new_0(): Int64 {
+    FormUtil__clinit();
+    var v_this: Int64 = jnew(jcid_FormUtil, jsize_FormUtil);
+    FormUtil__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function FormUtil__s_getInstance_0(): Int64 {
+    FormUtil__clinit();
+    return FormUtil__sget_instance();
+}
+function FormUtil__m_createFormRectangle_0(v_this: Int64): Int64 {
+    var l_displayInfo: Int64 = DisplayInfoSingleton__s_getInstance_0();
+    if jexc != 0 {
+        return 0;
+    }
+    var l_pointFactory: Int64 = PointFactory__s_getInstance_0();
+    if jexc != 0 {
+        return 0;
+    }
+    var l_rectangle: Int64 = Rectangle__new_3(jm_createXY_2__hII(l_pointFactory, 30, 10), ji(jm_getLastWidth_0(l_displayInfo) - 30), ji(jm_getLastHeight_0(l_displayInfo) - 35));
+    if jexc != 0 {
+        return 0;
+    }
+    return l_rectangle;
+}
+

@@ -1,0 +1,63 @@
+// jpackage tags
+// jclass PropertiesTag extends CommandTag
+// jfield PropertiesTag logUtil propertiesHashMap
+var PropertiesTag__sinit: Int64 = 0;
+function PropertiesTag__clinit(): Int64 {
+    if PropertiesTag__sinit != 0 {
+        return 0;
+    }
+    PropertiesTag__sinit = 1;
+    CommandTag__clinit();
+    return 0;
+}
+function PropertiesTag__initFields(v_this: Int64): Int64 {
+    PropertiesTag__uset_logUtil(v_this, LogUtil__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function PropertiesTag__init_0(v_this: Int64): Int64 {
+    CommandTag__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    PropertiesTag__initFields(v_this);
+    if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_JSPTAG(LogConfigTypeFactory__s_getInstance_0()))) {
+        jm_putF_3__hSOS(PropertiesTag__uget_logUtil(v_this), jgetf_START(PropertiesTag__uget_commonStrings(v_this)), v_this, jgetf_CONSTRUCTOR(PropertiesTag__uget_commonStrings(v_this)));
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    PropertiesTag__uset_propertiesHashMap(v_this, jm_createHashMap_0(StdUtil__s_getInstance_0()));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function PropertiesTag__new_0(): Int64 {
+    PropertiesTag__clinit();
+    var v_this: Int64 = jnew(jcid_PropertiesTag, jsize_PropertiesTag);
+    PropertiesTag__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function PropertiesTag__m_getPropertiesHashMap_0(v_this: Int64): Int64 {
+    return PropertiesTag__uget_propertiesHashMap(v_this);
+}
+function PropertiesTag__m_doEndTag_0(v_this: Int64): Int64 {
+    if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_JSPTAG(LogConfigTypeFactory__s_getInstance_0()))) {
+        jm_putF_3__hSOS(PropertiesTag__uget_logUtil(v_this), jr_str(jr_lit("Tag Ended")), v_this, jr_str(jr_lit("doEndTag")));
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    PropertiesTag__uset_propertiesHashMap(v_this, jm_createHashMap_0(StdUtil__s_getInstance_0()));
+    if jexc != 0 {
+        return 0;
+    }
+    return PropertiesTag__uget_EVAL_PAGE(v_this);
+}
+

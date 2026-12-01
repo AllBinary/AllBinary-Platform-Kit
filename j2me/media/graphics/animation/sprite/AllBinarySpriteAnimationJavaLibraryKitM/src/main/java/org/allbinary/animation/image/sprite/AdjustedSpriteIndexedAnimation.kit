@@ -1,0 +1,86 @@
+// jpackage org.allbinary.animation.image.sprite
+// jclass AdjustedSpriteIndexedAnimation extends SpriteIndexedAnimation
+// jfield AdjustedSpriteIndexedAnimation dx dy
+var AdjustedSpriteIndexedAnimation__sinit: Int64 = 0;
+function AdjustedSpriteIndexedAnimation__clinit(): Int64 {
+    if AdjustedSpriteIndexedAnimation__sinit != 0 {
+        return 0;
+    }
+    AdjustedSpriteIndexedAnimation__sinit = 1;
+    SpriteIndexedAnimation__clinit();
+    return 0;
+}
+function AdjustedSpriteIndexedAnimation__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function AdjustedSpriteIndexedAnimation__init_6(v_this: Int64, p_sprite: Int64, p_image: Int64, p_basicColorArray: Int64, p_dx: Int64, p_dy: Int64, p_animationBehavior: Int64): Int64 {
+    var l_sprite: Int64 = p_sprite;
+    var l_image: Int64 = p_image;
+    var l_basicColorArray: Int64 = p_basicColorArray;
+    var l_dx: Int64 = p_dx;
+    var l_dy: Int64 = p_dy;
+    var l_animationBehavior: Int64 = p_animationBehavior;
+    SpriteIndexedAnimation__init_4(v_this, l_sprite, l_image, l_basicColorArray, l_animationBehavior);
+    if jexc != 0 {
+        return 0;
+    }
+    AdjustedSpriteIndexedAnimation__initFields(v_this);
+    AdjustedSpriteIndexedAnimation__uset_dx(v_this, l_dx);
+    AdjustedSpriteIndexedAnimation__uset_dy(v_this, l_dy);
+    return 0;
+}
+function AdjustedSpriteIndexedAnimation__new_6(p_sprite: Int64, p_image: Int64, p_basicColorArray: Int64, p_dx: Int64, p_dy: Int64, p_animationBehavior: Int64): Int64 {
+    AdjustedSpriteIndexedAnimation__clinit();
+    var v_this: Int64 = jnew(jcid_AdjustedSpriteIndexedAnimation, jsize_AdjustedSpriteIndexedAnimation);
+    AdjustedSpriteIndexedAnimation__init_6(v_this, p_sprite, p_image, p_basicColorArray, p_dx, p_dy, p_animationBehavior);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function AdjustedSpriteIndexedAnimation__m_paintFrame_4__pOIII(v_this: Int64, p_graphics: Int64, p_frame: Int64, p_x: Int64, p_y: Int64): Int64 {
+    var l_graphics: Int64 = p_graphics;
+    var l_frame: Int64 = p_frame;
+    var l_x: Int64 = p_x;
+    var l_y: Int64 = p_y;
+    jm_setFrame_1__hI(v_this, l_frame);
+    if jexc != 0 {
+        return 0;
+    }
+    jm_setPosition_2__hII(AdjustedSpriteIndexedAnimation__uget_sprite(v_this), ji(l_x + AdjustedSpriteIndexedAnimation__uget_dx(v_this)), ji(l_y + AdjustedSpriteIndexedAnimation__uget_dy(v_this)));
+    if jexc != 0 {
+        return 0;
+    }
+    SpriteIndexedAnimation__m_paint_1__hO(v_this, l_graphics);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function AdjustedSpriteIndexedAnimation__m_paintXY_3__pOII(v_this: Int64, p_g: Int64, p_x: Int64, p_y: Int64): Int64 {
+    var l_g: Int64 = p_g;
+    var l_x: Int64 = p_x;
+    var l_y: Int64 = p_y;
+    jm_setPosition_2__hII(AdjustedSpriteIndexedAnimation__uget_sprite(v_this), ji(l_x + AdjustedSpriteIndexedAnimation__uget_dx(v_this)), ji(l_y + AdjustedSpriteIndexedAnimation__uget_dy(v_this)));
+    if jexc != 0 {
+        return 0;
+    }
+    SpriteIndexedAnimation__m_paint_1__hO(v_this, l_g);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function AdjustedSpriteIndexedAnimation__m_paint_1__pO(v_this: Int64, p_g: Int64): Int64 {
+    var l_g: Int64 = p_g;
+    jm_setPosition_2__hII(AdjustedSpriteIndexedAnimation__uget_sprite(v_this), AdjustedSpriteIndexedAnimation__uget_dx(v_this), AdjustedSpriteIndexedAnimation__uget_dy(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    SpriteIndexedAnimation__m_paint_1__hO(v_this, l_g);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+

@@ -1,0 +1,60 @@
+// jpackage org.allbinary.logic.communication.log.config
+// jclass LogConfigData extends Object
+// jfield LogConfigData NAME DESCRIPTION FILE
+var LogConfigData__sinit: Int64 = 0;
+var LogConfigData__sv_instance: Int64 = 0;
+function LogConfigData__sget_instance(): Int64 {
+    LogConfigData__clinit();
+    return LogConfigData__sv_instance;
+}
+function LogConfigData__sset_instance(v_v: Int64): Int64 {
+    LogConfigData__clinit();
+    LogConfigData__sv_instance = v_v;
+    return v_v;
+}
+function LogConfigData__clinit(): Int64 {
+    if LogConfigData__sinit != 0 {
+        return 0;
+    }
+    LogConfigData__sinit = 1;
+    Object__clinit();
+    LogConfigData__sv_instance = LogConfigData__new_0();
+    return 0;
+}
+function LogConfigData__initFields(v_this: Int64): Int64 {
+    LogConfigData__uset_NAME(v_this, jr_str(jr_lit("LOG_CONFIG_NAME")));
+    if jexc != 0 {
+        return 0;
+    }
+    LogConfigData__uset_DESCRIPTION(v_this, jr_str(jr_lit("LOG_CONFIG_DESCRIPTION")));
+    if jexc != 0 {
+        return 0;
+    }
+    LogConfigData__uset_FILE(v_this, jr_str(jr_lit("LOG_CONFIG_FILE")));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function LogConfigData__s_getInstance_0(): Int64 {
+    LogConfigData__clinit();
+    return LogConfigData__sget_instance();
+}
+function LogConfigData__init_0(v_this: Int64): Int64 {
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    LogConfigData__initFields(v_this);
+    return 0;
+}
+function LogConfigData__new_0(): Int64 {
+    LogConfigData__clinit();
+    var v_this: Int64 = jnew(jcid_LogConfigData, jsize_LogConfigData);
+    LogConfigData__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+

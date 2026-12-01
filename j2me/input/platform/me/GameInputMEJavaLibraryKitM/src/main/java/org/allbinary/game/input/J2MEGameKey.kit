@@ -1,0 +1,65 @@
+// jpackage org.allbinary.game.input
+// jclass J2MEGameKey extends Input
+var J2MEGameKey__sinit: Int64 = 0;
+function J2MEGameKey__clinit(): Int64 {
+    if J2MEGameKey__sinit != 0 {
+        return 0;
+    }
+    J2MEGameKey__sinit = 1;
+    Input__clinit();
+    return 0;
+}
+function J2MEGameKey__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function J2MEGameKey__init_2(v_this: Int64, p_key: Int64, p_keyName: Int64): Int64 {
+    var l_key: Int64 = p_key;
+    var l_keyName: Int64 = p_keyName;
+    Input__init_2(v_this, l_key, l_keyName);
+    if jexc != 0 {
+        return 0;
+    }
+    J2MEGameKey__initFields(v_this);
+    var l_id: Int64 = jm_getId_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    if jk_ge(l_id, 0) {
+        var l_inputFactory: Int64 = InputFactory__s_getInstance_0();
+        if jexc != 0 {
+            return 0;
+        }
+        jm_add_2__hIO(l_inputFactory, l_id, v_this);
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    return 0;
+}
+function J2MEGameKey__new_2(p_key: Int64, p_keyName: Int64): Int64 {
+    J2MEGameKey__clinit();
+    var v_this: Int64 = jnew(jcid_J2MEGameKey, jsize_J2MEGameKey);
+    J2MEGameKey__init_2(v_this, p_key, p_keyName);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function J2MEGameKey__m_toString_0(v_this: Int64): Int64 {
+    return jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), jr_str(jr_lit("J2MEGameKey: "))), Input__m_toString_0(v_this)));
+}
+function J2MEGameKey__s_getString_1__pI(p_keyCode: Int64): Int64 {
+    J2MEGameKey__clinit();
+    var l_keyCode: Int64 = p_keyCode;
+    var l_input: Int64 = jm_getInstanceById_1__hI(InputFactory__s_getInstance_0(), l_keyCode);
+    if jexc != 0 {
+        return 0;
+    }
+    if l_input != 0 {
+        return jm_getName_0(l_input);
+    } else {
+        return jgetf_EMPTY_STRING(StringUtil__s_getInstance_0());
+    }
+    return 0;
+}
+

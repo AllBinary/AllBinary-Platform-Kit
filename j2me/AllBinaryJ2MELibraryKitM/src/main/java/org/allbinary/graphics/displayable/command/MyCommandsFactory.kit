@@ -1,0 +1,68 @@
+// jpackage org.allbinary.graphics.displayable.command
+// jclass MyCommandsFactory extends Object
+// jfield MyCommandsFactory NO_COMMAND GAUGE_CHANGE SET_DISPLAYABLE PAUSE_COMMAND RESUME_COMMAND
+var MyCommandsFactory__sinit: Int64 = 0;
+var MyCommandsFactory__sv_instance: Int64 = 0;
+function MyCommandsFactory__sget_instance(): Int64 {
+    MyCommandsFactory__clinit();
+    return MyCommandsFactory__sv_instance;
+}
+function MyCommandsFactory__sset_instance(v_v: Int64): Int64 {
+    MyCommandsFactory__clinit();
+    MyCommandsFactory__sv_instance = v_v;
+    return v_v;
+}
+function MyCommandsFactory__clinit(): Int64 {
+    if MyCommandsFactory__sinit != 0 {
+        return 0;
+    }
+    MyCommandsFactory__sinit = 1;
+    Object__clinit();
+    MyCommandsFactory__sv_instance = MyCommandsFactory__new_0();
+    return 0;
+}
+function MyCommandsFactory__initFields(v_this: Int64): Int64 {
+    MyCommandsFactory__uset_NO_COMMAND(v_this, Command__new_4(jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()), (-1), (-1)));
+    if jexc != 0 {
+        return 0;
+    }
+    MyCommandsFactory__uset_GAUGE_CHANGE(v_this, Command__new_4(jr_str(jr_lit("GAUGE_CHANGE")), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()), Command__sget_ITEM(), 1));
+    if jexc != 0 {
+        return 0;
+    }
+    MyCommandsFactory__uset_SET_DISPLAYABLE(v_this, Command__new_4(jr_str(jr_lit("Display")), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()), Command__sget_SCREEN(), 2));
+    if jexc != 0 {
+        return 0;
+    }
+    MyCommandsFactory__uset_PAUSE_COMMAND(v_this, Command__new_4(jr_str(jr_lit("Pause")), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()), Command__sget_SCREEN(), 0));
+    if jexc != 0 {
+        return 0;
+    }
+    MyCommandsFactory__uset_RESUME_COMMAND(v_this, Command__new_4(jr_str(jr_lit("Resume")), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()), Command__sget_SCREEN(), 0));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function MyCommandsFactory__s_getInstance_0(): Int64 {
+    MyCommandsFactory__clinit();
+    return MyCommandsFactory__sget_instance();
+}
+function MyCommandsFactory__init_0(v_this: Int64): Int64 {
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    MyCommandsFactory__initFields(v_this);
+    return 0;
+}
+function MyCommandsFactory__new_0(): Int64 {
+    MyCommandsFactory__clinit();
+    var v_this: Int64 = jnew(jcid_MyCommandsFactory, jsize_MyCommandsFactory);
+    MyCommandsFactory__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+

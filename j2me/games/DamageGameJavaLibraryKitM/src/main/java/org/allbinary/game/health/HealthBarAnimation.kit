@@ -1,0 +1,104 @@
+// jpackage org.allbinary.game.health
+// jclass HealthBarAnimation extends Animation
+// jfield HealthBarAnimation basicColorFactory x2 thickness location allbinaryLayer
+var HealthBarAnimation__sinit: Int64 = 0;
+function HealthBarAnimation__clinit(): Int64 {
+    if HealthBarAnimation__sinit != 0 {
+        return 0;
+    }
+    HealthBarAnimation__sinit = 1;
+    Animation__clinit();
+    return 0;
+}
+function HealthBarAnimation__initFields(v_this: Int64): Int64 {
+    HealthBarAnimation__uset_basicColorFactory(v_this, BasicColorFactory__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function HealthBarAnimation__init_2(v_this: Int64, p_layerInterface: Int64, p_location: Int64): Int64 {
+    var l_layerInterface: Int64 = p_layerInterface;
+    var l_location: Int64 = p_location;
+    Animation__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    HealthBarAnimation__initFields(v_this);
+    HealthBarAnimation__uset_allbinaryLayer(v_this, l_layerInterface);
+    HealthBarAnimation__uset_location(v_this, l_location);
+    var l_basicHudFactory: Int64 = BasicHudFactory__s_getInstance_0();
+    if jexc != 0 {
+        return 0;
+    }
+    if HealthBarAnimation__uget_location(v_this) != jgetf_TOPLEFT(l_basicHudFactory) && HealthBarAnimation__uget_location(v_this) != jgetf_BOTTOMLEFT(l_basicHudFactory) {
+        jthrow(Exception__new_1(jr_str(jr_lit("Location Not Valid"))));
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    if jm_getWidth_0(l_layerInterface) > 40 {
+        HealthBarAnimation__uset_thickness(v_this, 3);
+    } else if jm_getWidth_0(l_layerInterface) > 20 {
+        HealthBarAnimation__uset_thickness(v_this, 2);
+    } else {
+        HealthBarAnimation__uset_thickness(v_this, 1);
+    }
+    return 0;
+}
+function HealthBarAnimation__new_2(p_layerInterface: Int64, p_location: Int64): Int64 {
+    HealthBarAnimation__clinit();
+    var v_this: Int64 = jnew(jcid_HealthBarAnimation, jsize_HealthBarAnimation);
+    HealthBarAnimation__init_2(v_this, p_layerInterface, p_location);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function HealthBarAnimation__m_onHealthChange_1__pI(v_this: Int64, p_newX2: Int64): Int64 {
+    var l_newX2: Int64 = p_newX2;
+    HealthBarAnimation__uset_x2(v_this, l_newX2);
+    var l_quarter: Int64 = jishr(jm_getWidth_0(HealthBarAnimation__uget_allbinaryLayer(v_this)), 2);
+    if jexc != 0 {
+        return 0;
+    }
+    if HealthBarAnimation__uget_x2(v_this) > ji(l_quarter * 3) {
+        HealthBarAnimation__uset_basicColor(v_this, jgetf_GREEN(HealthBarAnimation__uget_basicColorFactory(v_this)));
+        HealthBarAnimation__uset_colorP(v_this, jm_intValue_0(HealthBarAnimation__uget_basicColor(v_this)));
+        if jexc != 0 {
+            return 0;
+        }
+    } else if HealthBarAnimation__uget_x2(v_this) > ji(l_quarter * 2) {
+        HealthBarAnimation__uset_basicColor(v_this, jgetf_YELLOW(HealthBarAnimation__uget_basicColorFactory(v_this)));
+        HealthBarAnimation__uset_colorP(v_this, jm_intValue_0(HealthBarAnimation__uget_basicColor(v_this)));
+        if jexc != 0 {
+            return 0;
+        }
+    } else if HealthBarAnimation__uget_x2(v_this) > l_quarter {
+        HealthBarAnimation__uset_basicColor(v_this, jgetf_ORANGE(HealthBarAnimation__uget_basicColorFactory(v_this)));
+        HealthBarAnimation__uset_colorP(v_this, jm_intValue_0(HealthBarAnimation__uget_basicColor(v_this)));
+        if jexc != 0 {
+            return 0;
+        }
+    } else {
+        HealthBarAnimation__uset_basicColor(v_this, jgetf_RED(HealthBarAnimation__uget_basicColorFactory(v_this)));
+        HealthBarAnimation__uset_colorP(v_this, jm_intValue_0(HealthBarAnimation__uget_basicColor(v_this)));
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    return 0;
+}
+function HealthBarAnimation__m_getY_0(v_this: Int64): Int64 {
+    var l_basicHudFactory: Int64 = BasicHudFactory__s_getInstance_0();
+    if jexc != 0 {
+        return 0;
+    }
+    if HealthBarAnimation__uget_location(v_this) == jgetf_TOPLEFT(l_basicHudFactory) {
+        return ji(jm_getY_0(jm_getViewPosition_0(HealthBarAnimation__uget_allbinaryLayer(v_this))) - 4);
+    } else if HealthBarAnimation__uget_location(v_this) == jgetf_BOTTOMLEFT(l_basicHudFactory) {
+        return ji(jm_getY2_0(jm_getViewPosition_0(HealthBarAnimation__uget_allbinaryLayer(v_this))) + 4);
+    }
+    return (-1);
+}
+

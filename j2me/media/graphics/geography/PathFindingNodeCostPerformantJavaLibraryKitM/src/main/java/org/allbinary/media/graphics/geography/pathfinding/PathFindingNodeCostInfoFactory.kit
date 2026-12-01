@@ -1,0 +1,57 @@
+// jpackage org.allbinary.media.graphics.geography.pathfinding
+// jclass PathFindingNodeCostInfoFactory extends PathFindingNodeCostInfoFactoryBase
+var PathFindingNodeCostInfoFactory__sinit: Int64 = 0;
+function PathFindingNodeCostInfoFactory__clinit(): Int64 {
+    if PathFindingNodeCostInfoFactory__sinit != 0 {
+        return 0;
+    }
+    PathFindingNodeCostInfoFactory__sinit = 1;
+    PathFindingNodeCostInfoFactoryBase__clinit();
+    return 0;
+}
+function PathFindingNodeCostInfoFactory__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function PathFindingNodeCostInfoFactory__init_1(v_this: Int64, p_max: Int64): Int64 {
+    var l_max: Int64 = p_max;
+    PathFindingNodeCostInfoFactoryBase__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    PathFindingNodeCostInfoFactory__initFields(v_this);
+    return 0;
+}
+function PathFindingNodeCostInfoFactory__new_1(p_max: Int64): Int64 {
+    PathFindingNodeCostInfoFactory__clinit();
+    var v_this: Int64 = jnew(jcid_PathFindingNodeCostInfoFactory, jsize_PathFindingNodeCostInfoFactory);
+    PathFindingNodeCostInfoFactory__init_1(v_this, p_max);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function PathFindingNodeCostInfoFactory__m_create_5__pOOOLL(v_this: Int64, p_geographicMapInterface: Int64, p_goingToGeographicMapCellPosition: Int64, p_geographicMapCellPosition: Int64, p_costFromStart: Int64, p_costToEnd: Int64): Int64 {
+    var l_geographicMapInterface: Int64 = p_geographicMapInterface;
+    var l_goingToGeographicMapCellPosition: Int64 = p_goingToGeographicMapCellPosition;
+    var l_geographicMapCellPosition: Int64 = p_geographicMapCellPosition;
+    var l_costFromStart: Int64 = p_costFromStart;
+    var l_costToEnd: Int64 = p_costToEnd;
+    return 0;
+}
+function PathFindingNodeCostInfoFactory__m_getTotalCost_3__pOOO(v_this: Int64, p_geographicMapInterface: Int64, p_comingFromGeographicMapCellPosition: Int64, p_geographicMapCellPosition: Int64): Int64 {
+    var l_geographicMapInterface: Int64 = p_geographicMapInterface;
+    var l_comingFromGeographicMapCellPosition: Int64 = p_comingFromGeographicMapCellPosition;
+    var l_geographicMapCellPosition: Int64 = p_geographicMapCellPosition;
+    var l_geographicMapCellType: Int64 = jm_getCellTypeAt_1__hO(l_geographicMapInterface, l_comingFromGeographicMapCellPosition);
+    if jexc != 0 {
+        return 0;
+    }
+    var l_geographicMapCellType2: Int64 = jm_getCellTypeAt_1__hO(l_geographicMapInterface, l_geographicMapCellPosition);
+    if jexc != 0 {
+        return 0;
+    }
+    var l_raceTrackGeographicMapCellType: Int64 = l_geographicMapCellType;
+    var l_raceTrackGeographicMapCellType2: Int64 = l_geographicMapCellType2;
+    return jladd(jm_getTravelCost_0(l_raceTrackGeographicMapCellType), jm_getTravelCost_0(l_raceTrackGeographicMapCellType2));
+}
+

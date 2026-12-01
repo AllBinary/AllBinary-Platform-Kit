@@ -1,0 +1,85 @@
+// jpackage org.allbinary.game.rts.technology
+// jclass SpeedTechnology extends Object implements RTSInterface
+// jfield SpeedTechnology level maxLevel
+var SpeedTechnology__sinit: Int64 = 0;
+function SpeedTechnology__clinit(): Int64 {
+    if SpeedTechnology__sinit != 0 {
+        return 0;
+    }
+    SpeedTechnology__sinit = 1;
+    Object__clinit();
+    return 0;
+}
+function SpeedTechnology__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function SpeedTechnology__init_1(v_this: Int64, p_maxLevel: Int64): Int64 {
+    var l_maxLevel: Int64 = p_maxLevel;
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    SpeedTechnology__initFields(v_this);
+    SpeedTechnology__uset_maxLevel(v_this, l_maxLevel);
+    return 0;
+}
+function SpeedTechnology__new_1(p_maxLevel: Int64): Int64 {
+    SpeedTechnology__clinit();
+    var v_this: Int64 = jnew(jcid_SpeedTechnology, jsize_SpeedTechnology);
+    SpeedTechnology__init_1(v_this, p_maxLevel);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function SpeedTechnology__m_isCompleted_0(v_this: Int64): Int64 {
+    return 0;
+}
+function SpeedTechnology__m_getPercentComplete_0(v_this: Int64): Int64 {
+    return 0;
+}
+function SpeedTechnology__m_getLevel_0(v_this: Int64): Int64 {
+    return SpeedTechnology__uget_level(v_this);
+}
+function SpeedTechnology__m_getMaxLevel_0(v_this: Int64): Int64 {
+    return SpeedTechnology__uget_maxLevel(v_this);
+}
+function SpeedTechnology__m_getCost_0(v_this: Int64): Int64 {
+    return 0;
+}
+function SpeedTechnology__m_downgrade_0(v_this: Int64): Int64 {
+    return 0;
+}
+function SpeedTechnology__m_getDowngradeCost_0(v_this: Int64): Int64 {
+    return 0;
+}
+function SpeedTechnology__m_isDowngradeable_0(v_this: Int64): Int64 {
+    return 0;
+}
+function SpeedTechnology__m_getUpgradeCost_0(v_this: Int64): Int64 {
+    return ji(ji(jm_getLevel_0(v_this) * jm_getLevel_0(v_this)) * 1000);
+}
+function SpeedTechnology__m_isUpgradeable_0(v_this: Int64): Int64 {
+    if jm_getLevel_0(v_this) < jm_getMaxLevel_0(v_this) {
+        return 1;
+    } else {
+        return 0;
+    }
+    return 0;
+}
+function SpeedTechnology__m_upgrade_0(v_this: Int64): Int64 {
+    SpeedTechnology__uset_level(v_this, ji(SpeedTechnology__uget_level(v_this) + 1));
+    var l_unitTechnologySingletonFactory: Int64 = UnitTechnologySingletonFactory__s_getInstance_0();
+    if jexc != 0 {
+        return 0;
+    }
+    jm_setSpeed_1__hI(l_unitTechnologySingletonFactory, ji(jm_getSpeed_0(l_unitTechnologySingletonFactory) + ji(jm_getLevel_0(v_this) * 100)));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function SpeedTechnology__m_isSelfUpgradeable_0(v_this: Int64): Int64 {
+    return 0;
+}
+

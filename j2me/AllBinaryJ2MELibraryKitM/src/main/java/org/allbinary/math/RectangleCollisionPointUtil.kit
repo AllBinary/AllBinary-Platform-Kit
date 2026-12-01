@@ -1,0 +1,102 @@
+// jpackage org.allbinary.math
+// jclass RectangleCollisionPointUtil extends Object
+var RectangleCollisionPointUtil__sinit: Int64 = 0;
+function RectangleCollisionPointUtil__clinit(): Int64 {
+    if RectangleCollisionPointUtil__sinit != 0 {
+        return 0;
+    }
+    RectangleCollisionPointUtil__sinit = 1;
+    Object__clinit();
+    return 0;
+}
+function RectangleCollisionPointUtil__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function RectangleCollisionPointUtil__init_0(v_this: Int64): Int64 {
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    RectangleCollisionPointUtil__initFields(v_this);
+    return 0;
+}
+function RectangleCollisionPointUtil__new_0(): Int64 {
+    RectangleCollisionPointUtil__clinit();
+    var v_this: Int64 = jnew(jcid_RectangleCollisionPointUtil, jsize_RectangleCollisionPointUtil);
+    RectangleCollisionPointUtil__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function RectangleCollisionPointUtil__s_allPointsInside_5__pIIIIO(p_rectX1: Int64, p_rectY1: Int64, p_rectX2: Int64, p_rectY2: Int64, p_list: Int64): Int64 {
+    RectangleCollisionPointUtil__clinit();
+    var l_rectX1: Int64 = p_rectX1;
+    var l_rectY1: Int64 = p_rectY1;
+    var l_rectX2: Int64 = p_rectX2;
+    var l_rectY2: Int64 = p_rectY2;
+    var l_list: Int64 = p_list;
+    var l_rectangleCollisionUtil: Int64 = RectangleCollisionUtil__s_getInstance_0();
+    if jexc != 0 {
+        return 0;
+    }
+    var l_point: Int64 = 0;
+    {
+        var l_index: Int64 = jm_size_0(l_list);
+        var v_jfirst_N66480: Bool = true;
+        while true {
+            v_jfirst_N66480 = false;
+            if !jk_ge(jr_predec(&l_index), 0) {
+                break;
+            }
+            l_point = jr_aget(jgetf_objectArray(l_list), l_index);
+            if jexc != 0 {
+                break;
+            }
+            if jt(jnot(jm_isInside_6__hIIIIII(l_rectangleCollisionUtil, l_rectX1, l_rectY1, l_rectX2, l_rectY2, jm_getX_0(l_point), jm_getY_0(l_point)))) {
+                return 0;
+            }
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 1;
+}
+function RectangleCollisionPointUtil__s_allPointsInsideCell_7__pIIIIOII(p_rectX1: Int64, p_rectY1: Int64, p_rectX2: Int64, p_rectY2: Int64, p_list: Int64, p_xCellSize: Int64, p_yCellSize: Int64): Int64 {
+    RectangleCollisionPointUtil__clinit();
+    var l_rectX1: Int64 = p_rectX1;
+    var l_rectY1: Int64 = p_rectY1;
+    var l_rectX2: Int64 = p_rectX2;
+    var l_rectY2: Int64 = p_rectY2;
+    var l_list: Int64 = p_list;
+    var l_xCellSize: Int64 = p_xCellSize;
+    var l_yCellSize: Int64 = p_yCellSize;
+    var l_rectangleCollisionUtil: Int64 = RectangleCollisionUtil__s_getInstance_0();
+    if jexc != 0 {
+        return 0;
+    }
+    var l_point: Int64 = 0;
+    {
+        var l_index: Int64 = jm_size_0(l_list);
+        var v_jfirst_N66902: Bool = true;
+        while true {
+            v_jfirst_N66902 = false;
+            if !jk_ge(jr_predec(&l_index), 0) {
+                break;
+            }
+            l_point = jr_aget(jgetf_objectArray(l_list), l_index);
+            if jexc != 0 {
+                break;
+            }
+            if jt(jnot(jm_isInside_6__hIIIIII(l_rectangleCollisionUtil, l_rectX1, l_rectY1, l_rectX2, l_rectY2, ji(jm_getX_0(l_point) * l_xCellSize), ji(jm_getY_0(l_point) * l_yCellSize)))) {
+                return 0;
+            }
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 1;
+}
+

@@ -1,0 +1,74 @@
+// jpackage org.allbinary.input.automation.module.generic
+// jclass GenericProfileCaptureWorkerFactory extends Object
+var GenericProfileCaptureWorkerFactory__sinit: Int64 = 0;
+function GenericProfileCaptureWorkerFactory__clinit(): Int64 {
+    if GenericProfileCaptureWorkerFactory__sinit != 0 {
+        return 0;
+    }
+    GenericProfileCaptureWorkerFactory__sinit = 1;
+    Object__clinit();
+    return 0;
+}
+function GenericProfileCaptureWorkerFactory__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function GenericProfileCaptureWorkerFactory__init_0(v_this: Int64): Int64 {
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    GenericProfileCaptureWorkerFactory__initFields(v_this);
+    return 0;
+}
+function GenericProfileCaptureWorkerFactory__new_0(): Int64 {
+    GenericProfileCaptureWorkerFactory__clinit();
+    var v_this: Int64 = jnew(jcid_GenericProfileCaptureWorkerFactory, jsize_GenericProfileCaptureWorkerFactory);
+    GenericProfileCaptureWorkerFactory__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function GenericProfileCaptureWorkerFactory__s_getInstance_1__pO(p_genericProfile: Int64): Int64 {
+    GenericProfileCaptureWorkerFactory__clinit();
+    var l_genericProfile: Int64 = p_genericProfile;
+    var l_vector: Int64 = jm_getGenericProfileDataWorkerTypeVector_0(l_genericProfile);
+    if jexc != 0 {
+        return 0;
+    }
+    var l_size: Int64 = jm_size_0(l_vector);
+    if jexc != 0 {
+        return 0;
+    }
+    {
+        var l_index: Int64 = 0;
+        var v_jfirst_N68048: Bool = true;
+        while true {
+            if !v_jfirst_N68048 {
+                l_index = ji(l_index + 1);
+            }
+            v_jfirst_N68048 = false;
+            if !(l_index < l_size) {
+                break;
+            }
+            var l_genericProfileDataWorkerType: Int64 = jm_get_1__hI(l_vector, l_index);
+            if jexc != 0 {
+                break;
+            }
+            if l_genericProfileDataWorkerType == GenericProfileDataWorkerType__sget_SCREEN_CAPTURE() {
+                return ScreenCaptureImagesWorker__new_0();
+            } else if l_genericProfileDataWorkerType == GenericProfileDataWorkerType__sget_SAVED_CAPTURE() {
+                return SavedCaptureImagesWorker__new_1(l_genericProfileDataWorkerType);
+            }
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    jthrow(Exception__new_1(jr_str(jr_lit("No CaptureWorkerInterface specified in GenericProfile"))));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+

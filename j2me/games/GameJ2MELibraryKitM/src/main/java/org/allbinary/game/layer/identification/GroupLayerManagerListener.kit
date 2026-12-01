@@ -1,0 +1,455 @@
+// jpackage org.allbinary.game.layer.identification
+// jclass GroupLayerManagerListener extends LayerManagerEventListener
+// jfield GroupLayerManagerListener logUtil list
+var GroupLayerManagerListener__sinit: Int64 = 0;
+var GroupLayerManagerListener__sv_SINGLETON: Int64 = 0;
+function GroupLayerManagerListener__sget_SINGLETON(): Int64 {
+    GroupLayerManagerListener__clinit();
+    return GroupLayerManagerListener__sv_SINGLETON;
+}
+function GroupLayerManagerListener__sset_SINGLETON(v_v: Int64): Int64 {
+    GroupLayerManagerListener__clinit();
+    GroupLayerManagerListener__sv_SINGLETON = v_v;
+    return v_v;
+}
+function GroupLayerManagerListener__clinit(): Int64 {
+    if GroupLayerManagerListener__sinit != 0 {
+        return 0;
+    }
+    GroupLayerManagerListener__sinit = 1;
+    LayerManagerEventListener__clinit();
+    GroupLayerManagerListener__sv_SINGLETON = GroupLayerManagerListener__new_0();
+    return 0;
+}
+function GroupLayerManagerListener__initFields(v_this: Int64): Int64 {
+    GroupLayerManagerListener__uset_logUtil(v_this, LogUtil__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    GroupLayerManagerListener__uset_list(v_this, BasicArrayListD__new_0());
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function GroupLayerManagerListener__s_getInstance_0(): Int64 {
+    GroupLayerManagerListener__clinit();
+    return GroupLayerManagerListener__sget_SINGLETON();
+}
+function GroupLayerManagerListener__init_0(v_this: Int64): Int64 {
+    LayerManagerEventListener__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    GroupLayerManagerListener__initFields(v_this);
+    jm_addListener_1__hO(LayerManagerEventHandler__s_getInstance_0(), v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function GroupLayerManagerListener__new_0(): Int64 {
+    GroupLayerManagerListener__clinit();
+    var v_this: Int64 = jnew(jcid_GroupLayerManagerListener, jsize_GroupLayerManagerListener);
+    GroupLayerManagerListener__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function GroupLayerManagerListener__m_clear_0(v_this: Int64): Int64 {
+    var l_groupList: Int64 = 0;
+    var l_size: Int64 = jm_size_0(GroupLayerManagerListener__uget_list(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    {
+        var l_index: Int64 = ji(l_size - 1);
+        var v_jfirst_N71357: Bool = true;
+        while true {
+            if !v_jfirst_N71357 {
+                l_index = ji(l_index - 1);
+            }
+            v_jfirst_N71357 = false;
+            if !jk_ge(l_index, 0) {
+                break;
+            }
+            l_groupList = jr_aget(jgetf_objectArray(GroupLayerManagerListener__uget_list(v_this)), l_index);
+            if jexc != 0 {
+                break;
+            }
+            jm_clear_0(l_groupList);
+            if jexc != 0 {
+                break;
+            }
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function GroupLayerManagerListener__m_getGroupSizeFromInterface_1__pO(v_this: Int64, p_groupInterfaceCompositeInterface: Int64): Int64 {
+    var l_groupInterfaceCompositeInterface: Int64 = p_groupInterfaceCompositeInterface;
+    var l_groupInterfaceArray: Int64 = jm_getGroupInterface_0(l_groupInterfaceCompositeInterface);
+    if jexc != 0 {
+        return 0;
+    }
+    return jm_getGroupSize_1__hO(v_this, jr_aget(l_groupInterfaceArray, 0));
+}
+function GroupLayerManagerListener__m_getGroupSize_1__pO(v_this: Int64, p_groupInterface: Int64): Int64 {
+    var l_groupInterface: Int64 = p_groupInterface;
+    var l_id: Int64 = jm_getGroupId_0(l_groupInterface);
+    if jexc != 0 {
+        return 0;
+    }
+    return jm_getGroupSizeById_1__hI(v_this, l_id);
+}
+function GroupLayerManagerListener__m_getList_1__pO(v_this: Int64, p_groupInterface: Int64): Int64 {
+    var l_groupInterface: Int64 = p_groupInterface;
+    var l_id: Int64 = jm_getGroupId_0(l_groupInterface);
+    if jexc != 0 {
+        return 0;
+    }
+    return jm_getListById_1__hI(v_this, l_id);
+}
+function GroupLayerManagerListener__m_getListById_1__pI(v_this: Int64, p_groupId: Int64): Int64 {
+    var l_groupId: Int64 = p_groupId;
+    var l_groupList: Int64 = jr_aget(jgetf_objectArray(GroupLayerManagerListener__uget_list(v_this)), l_groupId);
+    if jexc != 0 {
+        return 0;
+    }
+    return l_groupList;
+}
+function GroupLayerManagerListener__m_getGroupSizeById_1__pI(v_this: Int64, p_groupId: Int64): Int64 {
+    var l_groupId: Int64 = p_groupId;
+    var l_groupList: Int64 = jr_aget(jgetf_objectArray(GroupLayerManagerListener__uget_list(v_this)), l_groupId);
+    if jexc != 0 {
+        return 0;
+    }
+    var l_size: Int64 = jm_size_0(l_groupList);
+    if jexc != 0 {
+        return 0;
+    }
+    return l_size;
+}
+function GroupLayerManagerListener__m_areAllOtherGroupsEmpty_1__pO(v_this: Int64, p_groupInterface: Int64): Int64 {
+    var l_groupInterface: Int64 = p_groupInterface;
+    var l_id: Int64 = jm_getGroupId_0(l_groupInterface);
+    if jexc != 0 {
+        return 0;
+    }
+    var l_size: Int64 = jm_size_0(GroupLayerManagerListener__uget_list(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    {
+        var l_index: Int64 = ji(l_size - 1);
+        var v_jfirst_N72390: Bool = true;
+        while true {
+            if !v_jfirst_N72390 {
+                l_index = ji(l_index - 1);
+            }
+            v_jfirst_N72390 = false;
+            if !jk_ge(l_index, 0) {
+                break;
+            }
+            if l_id != l_index {
+                var l_groupSize: Int64 = jm_getGroupSizeById_1__hI(v_this, l_index);
+                if jexc != 0 {
+                    break;
+                }
+                if l_groupSize != 0 {
+                    jm_putF_3__hSOS(GroupLayerManagerListener__uget_logUtil(v_this), jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(StringMaker__new_0(), jr_str(jr_lit("Group Size: "))), l_groupSize)), v_this, jr_str(jr_lit("areAllOtherGroupsEmpty")));
+                    if jexc != 0 {
+                        break;
+                    }
+                    return 0;
+                }
+            }
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 1;
+}
+function GroupLayerManagerListener__m_isIdInList_2__pIO(v_this: Int64, p_id: Int64, p_excludeGroupList: Int64): Int64 {
+    var l_id: Int64 = p_id;
+    var l_excludeGroupList: Int64 = p_excludeGroupList;
+    var l_size: Int64 = jm_size_0(l_excludeGroupList);
+    if jexc != 0 {
+        return 0;
+    }
+    var l_groupInterfaceArray: Int64 = 0;
+    var l_groupInterface: Int64 = 0;
+    var l_groupId: Int64 = 0;
+    {
+        var l_index: Int64 = ji(l_size - 1);
+        var v_jfirst_N72862: Bool = true;
+        while true {
+            if !v_jfirst_N72862 {
+                l_index = ji(l_index - 1);
+            }
+            v_jfirst_N72862 = false;
+            if !jk_ge(l_index, 0) {
+                break;
+            }
+            l_groupInterfaceArray = jr_aget(jgetf_objectArray(l_excludeGroupList), l_index);
+            if jexc != 0 {
+                break;
+            }
+            var l_size2: Int64 = jr_alen(l_groupInterfaceArray);
+            {
+                var l_index2: Int64 = 0;
+                var v_jfirst_N72978: Bool = true;
+                while true {
+                    if !v_jfirst_N72978 {
+                        l_index2 = ji(l_index2 + 1);
+                    }
+                    v_jfirst_N72978 = false;
+                    if !(l_index2 < l_size2) {
+                        break;
+                    }
+                    l_groupInterface = jr_aget(l_groupInterfaceArray, l_index2);
+                    if jexc != 0 {
+                        break;
+                    }
+                    l_groupId = jm_getGroupId_0(l_groupInterface);
+                    if jexc != 0 {
+                        break;
+                    }
+                    if l_groupId == l_id {
+                        return 1;
+                    }
+                }
+            }
+            if jexc != 0 {
+                break;
+            }
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function GroupLayerManagerListener__m_areAllOtherGroupsLessThan_2__pOI(v_this: Int64, p_excludeGroupList: Int64, p_maxSize: Int64): Int64 {
+    var l_excludeGroupList: Int64 = p_excludeGroupList;
+    var l_maxSize: Int64 = p_maxSize;
+    var l_size: Int64 = jm_size_0(GroupLayerManagerListener__uget_list(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    {
+        var l_index: Int64 = ji(l_size - 1);
+        var v_jfirst_N73379: Bool = true;
+        while true {
+            if !v_jfirst_N73379 {
+                l_index = ji(l_index - 1);
+            }
+            v_jfirst_N73379 = false;
+            if !jk_ge(l_index, 0) {
+                break;
+            }
+            if jt(jnot(jm_isIdInList_2__hIO(v_this, l_index, l_excludeGroupList))) {
+                var l_groupSize: Int64 = jm_getGroupSizeById_1__hI(v_this, l_index);
+                if jexc != 0 {
+                    break;
+                }
+                if jk_ge(l_groupSize, l_maxSize) {
+                    return 0;
+                }
+            }
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 1;
+}
+function GroupLayerManagerListener__m_init_1__pI(v_this: Int64, p_total: Int64): Int64 {
+    var l_total: Int64 = p_total;
+    while jk_le(jm_size_0(GroupLayerManagerListener__uget_list(v_this)), ji(l_total + 1)) {
+        jm_add_1__hO(GroupLayerManagerListener__uget_list(v_this), BasicArrayListD__new_0());
+        if jexc != 0 {
+            break;
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function GroupLayerManagerListener__m_onEvent_1__pO(v_this: Int64, p_eventObject: Int64): Int64 {
+    var l_eventObject: Int64 = p_eventObject;
+    ForcedLogUtil__s_log_2__hSO(jgetf_PERFORMANCE_MESSAGE(EventStrings__s_getInstance_0()), v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function GroupLayerManagerListener__m_onCreateLayerManagerEvent_1__pO(v_this: Int64, p_layerManagerEvent: Int64): Int64 {
+    var l_layerManagerEvent: Int64 = p_layerManagerEvent;
+    var l_layerInterface: Int64 = jm_getLayerInterface_0(l_layerManagerEvent);
+    if jexc != 0 {
+        return 0;
+    }
+    var l_groupInterfaceArray: Int64 = jm_getGroupInterface_0(l_layerInterface);
+    if jexc != 0 {
+        return 0;
+    }
+    var l_size: Int64 = jr_alen(l_groupInterfaceArray);
+    var l_id: Int64 = 0;
+    var l_groupList: Int64 = 0;
+    {
+        var l_index: Int64 = 0;
+        var v_jfirst_N74131: Bool = true;
+        while true {
+            if !v_jfirst_N74131 {
+                l_index = ji(l_index + 1);
+            }
+            v_jfirst_N74131 = false;
+            if !(l_index < l_size) {
+                break;
+            }
+            l_id = jm_getGroupId_0(jr_aget(l_groupInterfaceArray, l_index));
+            if jexc != 0 {
+                break;
+            }
+            l_groupList = jr_aget(jgetf_objectArray(GroupLayerManagerListener__uget_list(v_this)), l_id);
+            if jexc != 0 {
+                break;
+            }
+            if l_groupList == 0 {
+                jm_putF_3__hSOS(GroupLayerManagerListener__uget_logUtil(v_this), jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(StringMaker__new_0(), jr_str(jr_lit("id: "))), l_id)), v_this, jr_str(jr_lit("onCreateLayerManagerEvent")));
+                if jexc != 0 {
+                    break;
+                }
+            }
+            if jt(jnot(jm_contains_1__hO(l_groupList, l_layerInterface))) {
+                jm_add_1__hO(l_groupList, l_layerInterface);
+                if jexc != 0 {
+                    break;
+                }
+            } else {
+            }
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function GroupLayerManagerListener__m_onDeleteLayerManagerEvent_1__pO(v_this: Int64, p_layerManagerEvent: Int64): Int64 {
+    var l_layerManagerEvent: Int64 = p_layerManagerEvent;
+    var l_layerInterface: Int64 = jm_getLayerInterface_0(l_layerManagerEvent);
+    if jexc != 0 {
+        return 0;
+    }
+    var l_groupInterfaceArray: Int64 = jm_getGroupInterface_0(l_layerInterface);
+    if jexc != 0 {
+        return 0;
+    }
+    var l_size: Int64 = jr_alen(l_groupInterfaceArray);
+    var l_id: Int64 = 0;
+    var l_groupList: Int64 = 0;
+    {
+        var l_index: Int64 = 0;
+        var v_jfirst_N74796: Bool = true;
+        while true {
+            if !v_jfirst_N74796 {
+                l_index = ji(l_index + 1);
+            }
+            v_jfirst_N74796 = false;
+            if !(l_index < l_size) {
+                break;
+            }
+            l_id = jm_getGroupId_0(jr_aget(l_groupInterfaceArray, l_index));
+            if jexc != 0 {
+                break;
+            }
+            l_groupList = jr_aget(jgetf_objectArray(GroupLayerManagerListener__uget_list(v_this)), l_id);
+            if jexc != 0 {
+                break;
+            }
+            jm_remove_1__hO(l_groupList, l_layerInterface);
+            if jexc != 0 {
+                break;
+            }
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function GroupLayerManagerListener__m_log_0(v_this: Int64): Int64 {
+    var l_stringBuffer: Int64 = StringMaker__new_0();
+    if jexc != 0 {
+        return 0;
+    }
+    var l_GROUP: Int64 = jr_str(jr_lit("Group: "));
+    var l_SPACE: Int64 = jgetf_SPACE(CommonSeps__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    var l_TOTAL_LABEL: Int64 = jgetf_TOTAL_LABEL(CommonLabels__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    var l_size: Int64 = jm_size_0(GroupLayerManagerListener__uget_list(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    {
+        var l_index: Int64 = ji(l_size - 1);
+        var v_jfirst_N75334: Bool = true;
+        while true {
+            if !v_jfirst_N75334 {
+                l_index = ji(l_index - 1);
+            }
+            v_jfirst_N75334 = false;
+            if !jk_ge(l_index, 0) {
+                break;
+            }
+            var l_groupList: Int64 = jr_aget(jgetf_objectArray(GroupLayerManagerListener__uget_list(v_this)), l_index);
+            if jexc != 0 {
+                break;
+            }
+            jm_append_1__hS(l_stringBuffer, l_GROUP);
+            if jexc != 0 {
+                break;
+            }
+            jm_appendint_1__hI(l_stringBuffer, l_index);
+            if jexc != 0 {
+                break;
+            }
+            jm_append_1__hS(l_stringBuffer, l_SPACE);
+            if jexc != 0 {
+                break;
+            }
+            jm_append_1__hS(l_stringBuffer, l_TOTAL_LABEL);
+            if jexc != 0 {
+                break;
+            }
+            jm_appendint_1__hI(l_stringBuffer, jm_size_0(l_groupList));
+            if jexc != 0 {
+                break;
+            }
+            jm_append_1__hS(l_stringBuffer, l_SPACE);
+            if jexc != 0 {
+                break;
+            }
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    jm_putF_3__hSOS(GroupLayerManagerListener__uget_logUtil(v_this), jm_toString_0(l_stringBuffer), v_this, jr_str(jr_lit("log")));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+

@@ -1,0 +1,88 @@
+// jpackage admin.taghelpers
+// jclass BasketHelper extends TagHelper
+// jfield BasketHelper logUtil weblisketSession storeFrontInterface propertiesHashMap pageContext MAX
+var BasketHelper__sinit: Int64 = 0;
+function BasketHelper__clinit(): Int64 {
+    if BasketHelper__sinit != 0 {
+        return 0;
+    }
+    BasketHelper__sinit = 1;
+    TagHelper__clinit();
+    return 0;
+}
+function BasketHelper__initFields(v_this: Int64): Int64 {
+    BasketHelper__uset_logUtil(v_this, LogUtil__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    BasketHelper__uset_MAX(v_this, 200);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function BasketHelper__init_2(v_this: Int64, p_hashMap: Int64, p_pageContext: Int64): Int64 {
+    var l_hashMap: Int64 = p_hashMap;
+    var l_pageContext: Int64 = p_pageContext;
+    TagHelper__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    BasketHelper__initFields(v_this);
+    BasketHelper__uset_propertiesHashMap(v_this, l_hashMap);
+    BasketHelper__uset_pageContext(v_this, l_pageContext);
+    var l_storeName: Int64 = jm_get_1__hS(BasketHelper__uget_propertiesHashMap(v_this), jgetf_NAME(StoreFrontData__s_getInstance_0()));
+    if jexc != 0 {
+        return 0;
+    }
+    if l_storeName != 0 {
+        BasketHelper__uset_storeFrontInterface(v_this, StoreFrontFactory__s_getInstance_1__hS(l_storeName));
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    BasketHelper__uset_weblisketSession(v_this, WeblisketSession__new_2(l_hashMap, l_pageContext));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function BasketHelper__new_2(p_hashMap: Int64, p_pageContext: Int64): Int64 {
+    BasketHelper__clinit();
+    var v_this: Int64 = jnew(jcid_BasketHelper, jsize_BasketHelper);
+    BasketHelper__init_2(v_this, p_hashMap, p_pageContext);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function BasketHelper__m_isBasketEmpty_0(v_this: Int64): Int64 {
+    while true {
+        var l_basket: Int64 = jm_getBasket_0(jm_getOrder_0(BasketHelper__uget_weblisketSession(v_this)));
+        if jexc != 0 {
+            break;
+        }
+        if jk_le(jm_intValue_0(jm_getNumberOfItems_0(l_basket)), 0) {
+            return 1;
+        } else {
+            return 0;
+        }
+        break;
+    }
+    if jexc != 0 && jr_catch(jcid_Exception) {
+        var l_e: Int64 = jexc;
+        jexc = 0;
+        if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()))) {
+            jm_put_4__hSOSU(BasketHelper__uget_logUtil(v_this), jgetf_EXCEPTION(BasketHelper__uget_commonStrings(v_this)), v_this, jr_str(jr_lit("isBasketEmpty()")), l_e);
+            if jexc != 0 {
+                return 0;
+            }
+        }
+        return 1;
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+

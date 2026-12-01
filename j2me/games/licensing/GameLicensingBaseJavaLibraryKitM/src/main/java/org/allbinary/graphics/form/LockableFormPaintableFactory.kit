@@ -1,0 +1,39 @@
+// jpackage org.allbinary.graphics.form
+// jclass LockableFormPaintableFactory extends ItemPaintableFactory
+// jfield LockableFormPaintableFactory lockedIndex
+var LockableFormPaintableFactory__sinit: Int64 = 0;
+function LockableFormPaintableFactory__clinit(): Int64 {
+    if LockableFormPaintableFactory__sinit != 0 {
+        return 0;
+    }
+    LockableFormPaintableFactory__sinit = 1;
+    ItemPaintableFactory__clinit();
+    return 0;
+}
+function LockableFormPaintableFactory__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function LockableFormPaintableFactory__init_1(v_this: Int64, p_lockedIndex: Int64): Int64 {
+    var l_lockedIndex: Int64 = p_lockedIndex;
+    ItemPaintableFactory__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    LockableFormPaintableFactory__initFields(v_this);
+    LockableFormPaintableFactory__uset_lockedIndex(v_this, l_lockedIndex);
+    return 0;
+}
+function LockableFormPaintableFactory__new_1(p_lockedIndex: Int64): Int64 {
+    LockableFormPaintableFactory__clinit();
+    var v_this: Int64 = jnew(jcid_LockableFormPaintableFactory, jsize_LockableFormPaintableFactory);
+    LockableFormPaintableFactory__init_1(v_this, p_lockedIndex);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function LockableFormPaintableFactory__m_getInstanceItemPaintable_1__pO(v_this: Int64, p_paintableForm: Int64): Int64 {
+    var l_paintableForm: Int64 = p_paintableForm;
+    return LockablePaintable__new_1(LockableFormPaintableFactory__uget_lockedIndex(v_this));
+}
+

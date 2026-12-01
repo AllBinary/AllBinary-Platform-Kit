@@ -1,0 +1,57 @@
+// jpackage org.allbinary.graphics.displayable.event
+// jclass DisplayChangeEventHandler extends BasicEventHandler
+var DisplayChangeEventHandler__sinit: Int64 = 0;
+var DisplayChangeEventHandler__sv_SINGLETON: Int64 = 0;
+function DisplayChangeEventHandler__sget_SINGLETON(): Int64 {
+    DisplayChangeEventHandler__clinit();
+    return DisplayChangeEventHandler__sv_SINGLETON;
+}
+function DisplayChangeEventHandler__sset_SINGLETON(v_v: Int64): Int64 {
+    DisplayChangeEventHandler__clinit();
+    DisplayChangeEventHandler__sv_SINGLETON = v_v;
+    return v_v;
+}
+function DisplayChangeEventHandler__clinit(): Int64 {
+    if DisplayChangeEventHandler__sinit != 0 {
+        return 0;
+    }
+    DisplayChangeEventHandler__sinit = 1;
+    BasicEventHandler__clinit();
+    DisplayChangeEventHandler__sv_SINGLETON = DisplayChangeEventHandler__new_0();
+    return 0;
+}
+function DisplayChangeEventHandler__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function DisplayChangeEventHandler__s_getInstance_0(): Int64 {
+    DisplayChangeEventHandler__clinit();
+    return DisplayChangeEventHandler__sget_SINGLETON();
+}
+function DisplayChangeEventHandler__init_0(v_this: Int64): Int64 {
+    BasicEventHandler__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    DisplayChangeEventHandler__initFields(v_this);
+    return 0;
+}
+function DisplayChangeEventHandler__new_0(): Int64 {
+    DisplayChangeEventHandler__clinit();
+    var v_this: Int64 = jnew(jcid_DisplayChangeEventHandler, jsize_DisplayChangeEventHandler);
+    DisplayChangeEventHandler__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function DisplayChangeEventHandler__m_process_2__pOO(v_this: Int64, p_eventObject: Int64, p_eventListenerInterface: Int64): Int64 {
+    var l_eventObject: Int64 = p_eventObject;
+    var l_eventListenerInterface: Int64 = p_eventListenerInterface;
+    var l_displayChangeEventListener: Int64 = l_eventListenerInterface;
+    jm_onDisplayChangeEvent_1__hO(l_displayChangeEventListener, l_eventObject);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+

@@ -1,0 +1,115 @@
+// jpackage org.allbinary.media.image
+// jclass ImageArrayRotationUtil extends Object
+// jfield ImageArrayRotationUtil logUtil commonStrings TOTAL_ANGLE
+var ImageArrayRotationUtil__sinit: Int64 = 0;
+var ImageArrayRotationUtil__sv_instance: Int64 = 0;
+function ImageArrayRotationUtil__sget_instance(): Int64 {
+    ImageArrayRotationUtil__clinit();
+    return ImageArrayRotationUtil__sv_instance;
+}
+function ImageArrayRotationUtil__sset_instance(v_v: Int64): Int64 {
+    ImageArrayRotationUtil__clinit();
+    ImageArrayRotationUtil__sv_instance = v_v;
+    return v_v;
+}
+function ImageArrayRotationUtil__clinit(): Int64 {
+    if ImageArrayRotationUtil__sinit != 0 {
+        return 0;
+    }
+    ImageArrayRotationUtil__sinit = 1;
+    Object__clinit();
+    ImageArrayRotationUtil__sv_instance = ImageArrayRotationUtil__new_0();
+    return 0;
+}
+function ImageArrayRotationUtil__initFields(v_this: Int64): Int64 {
+    ImageArrayRotationUtil__uset_logUtil(v_this, LogUtil__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    ImageArrayRotationUtil__uset_commonStrings(v_this, CommonStrings__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    ImageArrayRotationUtil__uset_TOTAL_ANGLE(v_this, jr_str(jr_lit("totalAngle: ")));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function ImageArrayRotationUtil__init_0(v_this: Int64): Int64 {
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return ImageArrayRotationUtil__initFields(v_this);
+}
+function ImageArrayRotationUtil__new_0(): Int64 {
+    ImageArrayRotationUtil__clinit();
+    var v_this: Int64 = jnew(jcid_ImageArrayRotationUtil, jsize_ImageArrayRotationUtil);
+    ImageArrayRotationUtil__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function ImageArrayRotationUtil__s_getInstance_0(): Int64 {
+    ImageArrayRotationUtil__clinit();
+    return ImageArrayRotationUtil__sget_instance();
+}
+function ImageArrayRotationUtil__m_process_3__pOSO(v_this: Int64, p_imageProcessorInput: Int64, p_input: Int64, p_visitor: Int64): Int64 {
+    var l_imageProcessorInput: Int64 = p_imageProcessorInput;
+    var l_input: Int64 = p_input;
+    var l_visitor: Int64 = p_visitor;
+    var l_totalAngle: Int64 = 0;
+    if l_input == jgetf_UP(ImageArrayRotationUtil__uget_commonStrings(v_this)) {
+        l_totalAngle = Integer__s_valueOf_1__hI((-90));
+        if jexc != 0 {
+            return 0;
+        }
+    } else if l_input == jgetf_DOWN(ImageArrayRotationUtil__uget_commonStrings(v_this)) {
+        l_totalAngle = Integer__s_valueOf_1__hI(90);
+        if jexc != 0 {
+            return 0;
+        }
+    } else {
+        l_totalAngle = Integer__s_valueOfString_1(l_input);
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    var l_generatedBufferedImage: Int64 = 0;
+    var l_bufferedImageArray: Int64 = jm_getBufferedImageArray_0(l_imageProcessorInput);
+    if jexc != 0 {
+        return 0;
+    }
+    {
+        var l_index: Int64 = 0;
+        var v_jfirst_N68476: Bool = true;
+        while true {
+            if !v_jfirst_N68476 {
+                l_index = ji(l_index + 1);
+            }
+            v_jfirst_N68476 = false;
+            if !(l_index < jr_alen(l_bufferedImageArray)) {
+                break;
+            }
+            jm_putF_3__hSOS(ImageArrayRotationUtil__uget_logUtil(v_this), jr_concat(ImageArrayRotationUtil__uget_TOTAL_ANGLE(v_this), jr_strOf(l_totalAngle)), v_this, jgetf_RUN(ImageArrayRotationUtil__uget_commonStrings(v_this)));
+            if jexc != 0 {
+                break;
+            }
+            l_generatedBufferedImage = jm_getRotatedImage_2__hOI(ImageJ2SERotationUtil__s_getInstance_0(), jr_aget(l_bufferedImageArray, l_index), jm_intValue_0(l_totalAngle));
+            if jexc != 0 {
+                break;
+            }
+            jm_visit_3__hOSI(l_visitor, l_generatedBufferedImage, l_input, l_index);
+            if jexc != 0 {
+                break;
+            }
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+

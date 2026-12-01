@@ -1,0 +1,94 @@
+// jpackage org.allbinary.game.layer.drop
+// jclass DropLayerProcessor extends BasicLayerProcessor
+var DropLayerProcessor__sinit: Int64 = 0;
+var DropLayerProcessor__sv_LAYER_PROCESSOR: Int64 = 0;
+function DropLayerProcessor__sget_LAYER_PROCESSOR(): Int64 {
+    DropLayerProcessor__clinit();
+    return DropLayerProcessor__sv_LAYER_PROCESSOR;
+}
+function DropLayerProcessor__sset_LAYER_PROCESSOR(v_v: Int64): Int64 {
+    DropLayerProcessor__clinit();
+    DropLayerProcessor__sv_LAYER_PROCESSOR = v_v;
+    return v_v;
+}
+function DropLayerProcessor__clinit(): Int64 {
+    if DropLayerProcessor__sinit != 0 {
+        return 0;
+    }
+    DropLayerProcessor__sinit = 1;
+    BasicLayerProcessor__clinit();
+    DropLayerProcessor__sv_LAYER_PROCESSOR = DropLayerProcessor__new_0();
+    return 0;
+}
+function DropLayerProcessor__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function DropLayerProcessor__init_0(v_this: Int64): Int64 {
+    BasicLayerProcessor__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    DropLayerProcessor__initFields(v_this);
+    return 0;
+}
+function DropLayerProcessor__new_0(): Int64 {
+    DropLayerProcessor__clinit();
+    var v_this: Int64 = jnew(jcid_DropLayerProcessor, jsize_DropLayerProcessor);
+    DropLayerProcessor__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function DropLayerProcessor__s_getInstance_0(): Int64 {
+    DropLayerProcessor__clinit();
+    return DropLayerProcessor__sget_LAYER_PROCESSOR();
+}
+function DropLayerProcessor__m_process_1__pO(v_this: Int64, p_allBinaryLayerManager: Int64): Int64 {
+    var l_allBinaryLayerManager: Int64 = p_allBinaryLayerManager;
+    var l_list: Int64 = jm_getList_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    var l_size: Int64 = jm_size_0(l_list);
+    if jexc != 0 {
+        return 0;
+    }
+    var l_layerInterface: Int64 = 0;
+    var l_dropLayerInterface: Int64 = 0;
+    {
+        var l_index: Int64 = 0;
+        var v_jfirst_N70131: Bool = true;
+        while true {
+            if !v_jfirst_N70131 {
+                l_index = ji(l_index + 1);
+            }
+            v_jfirst_N70131 = false;
+            if !(l_index < l_size) {
+                break;
+            }
+            l_layerInterface = jr_aget(jgetf_objectArray(l_list), l_index);
+            if jexc != 0 {
+                break;
+            }
+            l_dropLayerInterface = l_layerInterface;
+            l_layerInterface = jm_getDroppedLayer_0(l_dropLayerInterface);
+            if jexc != 0 {
+                break;
+            }
+            jm_append_1(l_allBinaryLayerManager, jr_strOf(l_layerInterface));
+            if jexc != 0 {
+                break;
+            }
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    jm_clear_0(l_list);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+

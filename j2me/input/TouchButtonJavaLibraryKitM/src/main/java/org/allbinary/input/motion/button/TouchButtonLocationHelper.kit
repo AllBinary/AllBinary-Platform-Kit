@@ -1,0 +1,132 @@
+// jpackage org.allbinary.input.motion.button
+// jclass TouchButtonLocationHelper extends Object
+// jfield TouchButtonLocationHelper totalColumns totalRows columnsRemainder rowsRemainder columnsRemainderHalf rowsRemainderHalf
+var TouchButtonLocationHelper__sinit: Int64 = 0;
+function TouchButtonLocationHelper__clinit(): Int64 {
+    if TouchButtonLocationHelper__sinit != 0 {
+        return 0;
+    }
+    TouchButtonLocationHelper__sinit = 1;
+    Object__clinit();
+    return 0;
+}
+function TouchButtonLocationHelper__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function TouchButtonLocationHelper__init_0(v_this: Int64): Int64 {
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    TouchButtonLocationHelper__initFields(v_this);
+    var l_buttonSize: Int64 = jgetf_STANDARD_BUTTON_SIZE(CommonButtons__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    var l_displayInfo: Int64 = DisplayInfoSingleton__s_getInstance_0();
+    if jexc != 0 {
+        return 0;
+    }
+    TouchButtonLocationHelper__uset_totalColumns(v_this, Math__s_roundFloat_1(jd2f(jd(jf(jd2f(jl2d(jm_getLastWidth_0(l_displayInfo)))) / jf(jd2f(jl2d(l_buttonSize)))))));
+    if jexc != 0 {
+        return 0;
+    }
+    TouchButtonLocationHelper__uset_totalRows(v_this, Math__s_roundFloat_1(jd2f(jd(jf(jd2f(jl2d(jm_getLastHeight_0(l_displayInfo)))) / jf(jd2f(jl2d(l_buttonSize)))))));
+    if jexc != 0 {
+        return 0;
+    }
+    TouchButtonLocationHelper__uset_columnsRemainder(v_this, jirem(jm_getLastWidth_0(l_displayInfo), l_buttonSize));
+    if jexc != 0 {
+        return 0;
+    }
+    TouchButtonLocationHelper__uset_columnsRemainderHalf(v_this, jishr(TouchButtonLocationHelper__uget_columnsRemainder(v_this), 1));
+    TouchButtonLocationHelper__uset_rowsRemainder(v_this, jirem(jm_getLastHeight_0(l_displayInfo), l_buttonSize));
+    if jexc != 0 {
+        return 0;
+    }
+    TouchButtonLocationHelper__uset_rowsRemainderHalf(v_this, jishr(TouchButtonLocationHelper__uget_rowsRemainder(v_this), 1));
+    return 0;
+}
+function TouchButtonLocationHelper__new_0(): Int64 {
+    TouchButtonLocationHelper__clinit();
+    var v_this: Int64 = jnew(jcid_TouchButtonLocationHelper, jsize_TouchButtonLocationHelper);
+    TouchButtonLocationHelper__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function TouchButtonLocationHelper__m_getTotalColumns_0(v_this: Int64): Int64 {
+    return TouchButtonLocationHelper__uget_totalColumns(v_this);
+}
+function TouchButtonLocationHelper__m_getTotalRows_0(v_this: Int64): Int64 {
+    return TouchButtonLocationHelper__uget_totalRows(v_this);
+}
+function TouchButtonLocationHelper__m_getColumnsRemainder_0(v_this: Int64): Int64 {
+    return TouchButtonLocationHelper__uget_columnsRemainder(v_this);
+}
+function TouchButtonLocationHelper__m_getRowsRemainder_0(v_this: Int64): Int64 {
+    return TouchButtonLocationHelper__uget_rowsRemainder(v_this);
+}
+function TouchButtonLocationHelper__m_getColumnsRemainderHalf_0(v_this: Int64): Int64 {
+    return TouchButtonLocationHelper__uget_columnsRemainderHalf(v_this);
+}
+function TouchButtonLocationHelper__m_getRowsRemainderHalf_0(v_this: Int64): Int64 {
+    return TouchButtonLocationHelper__uget_rowsRemainderHalf(v_this);
+}
+function TouchButtonLocationHelper__m_toString_0(v_this: Int64): Int64 {
+    var l_stringBuffer: Int64 = StringMaker__new_0();
+    if jexc != 0 {
+        return 0;
+    }
+    jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("totalColumns: ")));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_appendint_1__hI(l_stringBuffer, TouchButtonLocationHelper__uget_totalColumns(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_append_1__hS(l_stringBuffer, jr_str(jr_lit(" totalRows: ")));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_appendint_1__hI(l_stringBuffer, TouchButtonLocationHelper__uget_totalRows(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_append_1__hS(l_stringBuffer, jr_str(jr_lit(" columnsRemainder: ")));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_appendint_1__hI(l_stringBuffer, TouchButtonLocationHelper__uget_columnsRemainder(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_append_1__hS(l_stringBuffer, jr_str(jr_lit(" rowsRemainder: ")));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_appendint_1__hI(l_stringBuffer, TouchButtonLocationHelper__uget_rowsRemainder(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_append_1__hS(l_stringBuffer, jr_str(jr_lit(" columnsRemainderHalf: ")));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_appendint_1__hI(l_stringBuffer, TouchButtonLocationHelper__uget_columnsRemainderHalf(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_append_1__hS(l_stringBuffer, jr_str(jr_lit(" rowsRemainderHalf: ")));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_appendint_1__hI(l_stringBuffer, TouchButtonLocationHelper__uget_rowsRemainderHalf(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    return jm_toString_0(l_stringBuffer);
+}
+

@@ -1,0 +1,144 @@
+// jpackage views.admin.payment.gateways
+// jclass PaymentGatewaysView extends HttpStoreComponentView implements DomNodeInterface
+// jfield PaymentGatewaysView logUtil paymentGatewayVector
+var PaymentGatewaysView__sinit: Int64 = 0;
+function PaymentGatewaysView__clinit(): Int64 {
+    if PaymentGatewaysView__sinit != 0 {
+        return 0;
+    }
+    PaymentGatewaysView__sinit = 1;
+    HttpStoreComponentView__clinit();
+    return 0;
+}
+function PaymentGatewaysView__initFields(v_this: Int64): Int64 {
+    PaymentGatewaysView__uset_logUtil(v_this, LogUtil__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function PaymentGatewaysView__init_2(v_this: Int64, p_transformInfoInterface: Int64, p_gatewayVector: Int64): Int64 {
+    var l_transformInfoInterface: Int64 = p_transformInfoInterface;
+    var l_gatewayVector: Int64 = p_gatewayVector;
+    HttpStoreComponentView__init_1(v_this, l_transformInfoInterface);
+    if jexc != 0 {
+        return 0;
+    }
+    PaymentGatewaysView__initFields(v_this);
+    PaymentGatewaysView__uset_paymentGatewayVector(v_this, l_gatewayVector);
+    return 0;
+}
+function PaymentGatewaysView__new_2(p_transformInfoInterface: Int64, p_gatewayVector: Int64): Int64 {
+    PaymentGatewaysView__clinit();
+    var v_this: Int64 = jnew(jcid_PaymentGatewaysView, jsize_PaymentGatewaysView);
+    PaymentGatewaysView__init_2(v_this, p_transformInfoInterface, p_gatewayVector);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function PaymentGatewaysView__m_toXmlNode_1__pO(v_this: Int64, p_document: Int64): Int64 {
+    var l_document: Int64 = p_document;
+    while true {
+        var l_storeName: Int64 = jm_getStoreName_0(jm_getTransformInfoInterface_0(v_this));
+        if jexc != 0 {
+            break;
+        }
+        var l_paymentGatewaysNode: Int64 = jm_createElement_1__hU(l_document, PaymentGatewaysData__sget_NAME());
+        if jexc != 0 {
+            break;
+        }
+        var l_size: Int64 = jm_size_0(PaymentGatewaysView__uget_paymentGatewayVector(v_this));
+        if jexc != 0 {
+            break;
+        }
+        {
+            var l_index: Int64 = 0;
+            var v_jfirst_N71319: Bool = true;
+            while true {
+                if !v_jfirst_N71319 {
+                    l_index = ji(l_index + 1);
+                }
+                v_jfirst_N71319 = false;
+                if !(l_index < l_size) {
+                    break;
+                }
+                var l_paymentType: Int64 = jm_get_1__hI(PaymentGatewaysView__uget_paymentGatewayVector(v_this), l_index);
+                if jexc != 0 {
+                    break;
+                }
+                var l_hashMap: Int64 = jm_toHashMap_0(l_paymentType);
+                if jexc != 0 {
+                    break;
+                }
+                jm_put_2__hSS(l_hashMap, jgetf_DEFAULT(EntryData__s_getInstance_0()), jm_getName_0(jm_getBasicPaymentType_0(jm_getDefault_1__hS(PaymentTypeUtil__s_getInstance_0(), l_storeName))));
+                if jexc != 0 {
+                    break;
+                }
+                var l_paymentGatewayNode: Int64 = ModDomHelper__s_createNodeWithValueNodes_3__hOSO(l_document, jm_toString_0(PaymentGatewayData__sget_NAME()), l_hashMap);
+                if jexc != 0 {
+                    break;
+                }
+                jm_appendChild_1__hO(l_paymentGatewaysNode, l_paymentGatewayNode);
+                if jexc != 0 {
+                    break;
+                }
+            }
+        }
+        if jexc != 0 {
+            break;
+        }
+        return l_paymentGatewaysNode;
+    }
+    if jexc != 0 && jr_catch(jcid_Exception) {
+        var l_e: Int64 = jexc;
+        jexc = 0;
+        if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_XSLLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0()))) {
+            jm_put_4__hSOSU(PaymentGatewaysView__uget_logUtil(v_this), jgetf_FAILURE(PaymentGatewaysView__uget_commonStrings(v_this)), v_this, jr_str(jr_lit("toXmlNode")), l_e);
+            if jexc != 0 {
+                return 0;
+            }
+        }
+        jthrow(l_e);
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function PaymentGatewaysView__m_addDomNodeInterfaces_0(v_this: Int64): Int64 {
+    jm_addDomNodeInterface_1__hO(v_this, v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function PaymentGatewaysView__m_view_0(v_this: Int64): Int64 {
+    while true {
+        jm_addDomNodeInterfaces_0(v_this);
+        if jexc != 0 {
+            break;
+        }
+        return HttpStoreComponentView__m_view_0(v_this);
+    }
+    if jexc != 0 && jr_catch(jcid_Exception) {
+        var l_e: Int64 = jexc;
+        jexc = 0;
+        var l_error: Int64 = jr_str(jr_lit("Failed to view payment gateways"));
+        if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_TAGHELPERERROR(LogConfigTypeFactory__s_getInstance_0()))) {
+            jm_put_4__hSOSU(PaymentGatewaysView__uget_logUtil(v_this), jgetf_EXCEPTION(PaymentGatewaysView__uget_commonStrings(v_this)), v_this, jr_str(jr_lit("view()")), l_e);
+            if jexc != 0 {
+                return 0;
+            }
+        }
+        return l_error;
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+

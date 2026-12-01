@@ -1,0 +1,108 @@
+// jpackage views.generic.advertisement.area
+// jclass AdvertisementAreaView extends HttpStoreComponentView implements DomNodeInterface
+// jfield AdvertisementAreaView logUtil advertisementAreaName
+var AdvertisementAreaView__sinit: Int64 = 0;
+function AdvertisementAreaView__clinit(): Int64 {
+    if AdvertisementAreaView__sinit != 0 {
+        return 0;
+    }
+    AdvertisementAreaView__sinit = 1;
+    HttpStoreComponentView__clinit();
+    return 0;
+}
+function AdvertisementAreaView__initFields(v_this: Int64): Int64 {
+    AdvertisementAreaView__uset_logUtil(v_this, LogUtil__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function AdvertisementAreaView__init_1(v_this: Int64, p_transformInfoInterface: Int64): Int64 {
+    var l_transformInfoInterface: Int64 = p_transformInfoInterface;
+    HttpStoreComponentView__init_1(v_this, l_transformInfoInterface);
+    if jexc != 0 {
+        return 0;
+    }
+    AdvertisementAreaView__initFields(v_this);
+    AdvertisementAreaView__uset_advertisementAreaName(v_this, jm_get_1__hS(jm_getPropertiesHashMap_0(v_this), jgetf_NAME(AdvertisementAreaData__s_getInstance_0())));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function AdvertisementAreaView__new_1(p_transformInfoInterface: Int64): Int64 {
+    AdvertisementAreaView__clinit();
+    var v_this: Int64 = jnew(jcid_AdvertisementAreaView, jsize_AdvertisementAreaView);
+    AdvertisementAreaView__init_1(v_this, p_transformInfoInterface);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function AdvertisementAreaView__m_toXmlNode_1__pO(v_this: Int64, p_document: Int64): Int64 {
+    var l_document: Int64 = p_document;
+    while true {
+        var l_advertisementAreasEntityInterface: Int64 = AdvertisementAreasEntityFactory__s_getInstance_0();
+        if jexc != 0 {
+            break;
+        }
+        var l_advertisementAreaInterface: Int64 = jm_get_2__hSS(l_advertisementAreasEntityInterface, jm_getStoreName_0(jm_getTransformInfoInterface_0(v_this)), AdvertisementAreaView__uget_advertisementAreaName(v_this));
+        if jexc != 0 {
+            break;
+        }
+        return 0;
+    }
+    if jexc != 0 && jr_catch(jcid_Exception) {
+        var l_e: Int64 = jexc;
+        jexc = 0;
+        if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_XSLLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0()))) {
+            jm_put_4__hSOSU(AdvertisementAreaView__uget_logUtil(v_this), jgetf_FAILURE(AdvertisementAreaView__uget_commonStrings(v_this)), v_this, jr_str(jr_lit("toXmlNode")), l_e);
+            if jexc != 0 {
+                return 0;
+            }
+        }
+        jthrow(l_e);
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function AdvertisementAreaView__m_addDomNodeInterfaces_0(v_this: Int64): Int64 {
+    jm_addDomNodeInterface_1__hO(v_this, v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function AdvertisementAreaView__m_view_0(v_this: Int64): Int64 {
+    while true {
+        jm_addDomNodeInterfaces_0(v_this);
+        if jexc != 0 {
+            break;
+        }
+        return HttpStoreComponentView__m_view_0(v_this);
+    }
+    if jexc != 0 && jr_catch(jcid_Exception) {
+        var l_e: Int64 = jexc;
+        jexc = 0;
+        if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_TAGHELPERERROR(LogConfigTypeFactory__s_getInstance_0()))) {
+            jm_put_4__hSOSU(AdvertisementAreaView__uget_logUtil(v_this), jgetf_EXCEPTION(AdvertisementAreaView__uget_commonStrings(v_this)), v_this, jr_str(jr_lit("view()")), l_e);
+            if jexc != 0 {
+                return 0;
+            }
+        }
+        jthrow(l_e);
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+

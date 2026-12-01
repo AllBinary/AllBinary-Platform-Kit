@@ -1,0 +1,58 @@
+// jpackage org.allbinary.game.layer
+// jclass AdvancedRTSLayerUtil extends Object
+var AdvancedRTSLayerUtil__sinit: Int64 = 0;
+var AdvancedRTSLayerUtil__sv_instance: Int64 = 0;
+function AdvancedRTSLayerUtil__sget_instance(): Int64 {
+    AdvancedRTSLayerUtil__clinit();
+    return AdvancedRTSLayerUtil__sv_instance;
+}
+function AdvancedRTSLayerUtil__sset_instance(v_v: Int64): Int64 {
+    AdvancedRTSLayerUtil__clinit();
+    AdvancedRTSLayerUtil__sv_instance = v_v;
+    return v_v;
+}
+function AdvancedRTSLayerUtil__clinit(): Int64 {
+    if AdvancedRTSLayerUtil__sinit != 0 {
+        return 0;
+    }
+    AdvancedRTSLayerUtil__sinit = 1;
+    Object__clinit();
+    AdvancedRTSLayerUtil__sv_instance = AdvancedRTSLayerUtil__new_0();
+    return 0;
+}
+function AdvancedRTSLayerUtil__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function AdvancedRTSLayerUtil__init_0(v_this: Int64): Int64 {
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return AdvancedRTSLayerUtil__initFields(v_this);
+}
+function AdvancedRTSLayerUtil__new_0(): Int64 {
+    AdvancedRTSLayerUtil__clinit();
+    var v_this: Int64 = jnew(jcid_AdvancedRTSLayerUtil, jsize_AdvancedRTSLayerUtil);
+    AdvancedRTSLayerUtil__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function AdvancedRTSLayerUtil__s_getInstance_0(): Int64 {
+    AdvancedRTSLayerUtil__clinit();
+    return AdvancedRTSLayerUtil__sget_instance();
+}
+function AdvancedRTSLayerUtil__m_createFakeRTSLayerHashtable_1__pO(v_this: Int64, p_baseRaceTrackGeographicMap: Int64): Int64 {
+    var l_baseRaceTrackGeographicMap: Int64 = p_baseRaceTrackGeographicMap;
+    var l_hashtable: Int64 = jm_createFakeRTSLayerHashtable_1__hO(RTSLayerUtil__s_getInstance_0(), l_baseRaceTrackGeographicMap);
+    if jexc != 0 {
+        return 0;
+    }
+    jm_put_2__hUU(l_hashtable, WorkWaypoint__sget_ID(), jm_getAt_1__hI(SmallIntegerSingletonFactory__s_getInstance_0(), 50));
+    if jexc != 0 {
+        return 0;
+    }
+    return l_hashtable;
+}
+

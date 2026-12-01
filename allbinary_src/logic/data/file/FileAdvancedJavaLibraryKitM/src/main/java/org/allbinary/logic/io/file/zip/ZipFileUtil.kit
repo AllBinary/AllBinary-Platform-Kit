@@ -1,0 +1,301 @@
+// jpackage org.allbinary.logic.io.file.zip
+// jclass ZipFileUtil extends Object
+// jfield ZipFileUtil logUtil commonStrings
+var ZipFileUtil__sinit: Int64 = 0;
+var ZipFileUtil__sv_instance: Int64 = 0;
+function ZipFileUtil__sget_instance(): Int64 {
+    ZipFileUtil__clinit();
+    return ZipFileUtil__sv_instance;
+}
+function ZipFileUtil__sset_instance(v_v: Int64): Int64 {
+    ZipFileUtil__clinit();
+    ZipFileUtil__sv_instance = v_v;
+    return v_v;
+}
+function ZipFileUtil__clinit(): Int64 {
+    if ZipFileUtil__sinit != 0 {
+        return 0;
+    }
+    ZipFileUtil__sinit = 1;
+    Object__clinit();
+    ZipFileUtil__sv_instance = ZipFileUtil__new_0();
+    return 0;
+}
+function ZipFileUtil__initFields(v_this: Int64): Int64 {
+    ZipFileUtil__uset_logUtil(v_this, LogUtil__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    ZipFileUtil__uset_commonStrings(v_this, CommonStrings__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function ZipFileUtil__init_0(v_this: Int64): Int64 {
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return ZipFileUtil__initFields(v_this);
+}
+function ZipFileUtil__new_0(): Int64 {
+    ZipFileUtil__clinit();
+    var v_this: Int64 = jnew(jcid_ZipFileUtil, jsize_ZipFileUtil);
+    ZipFileUtil__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function ZipFileUtil__s_getInstance_0(): Int64 {
+    ZipFileUtil__clinit();
+    return ZipFileUtil__sget_instance();
+}
+function ZipFileUtil__m_create_2__pSO(v_this: Int64, p_outFilename: Int64, p_fileBasicArrayList: Int64): Int64 {
+    var l_outFilename: Int64 = p_outFilename;
+    var l_fileBasicArrayList: Int64 = p_fileBasicArrayList;
+    while true {
+        var l_zipFile: Int64 = AbFile__s_createAbFile_1__hS(l_outFilename);
+        if jexc != 0 {
+            break;
+        }
+        if jt(jm_exists_0(l_zipFile)) {
+            jm_delete_0(l_zipFile);
+            if jexc != 0 {
+                break;
+            }
+        }
+        jm_createNewFile_0(l_zipFile);
+        if jexc != 0 {
+            break;
+        }
+        var l_outputStream: Int64 = ZipOutputStream__new_1(AbFileOutputStream__s_createFromAbFile_1__hO(l_zipFile));
+        if jexc != 0 {
+            break;
+        }
+        var l_streamUtil: Int64 = StreamUtil__s_getInstance_0();
+        if jexc != 0 {
+            break;
+        }
+        var l_stringBuffer: Int64 = StringMaker__new_0();
+        if jexc != 0 {
+            break;
+        }
+        var l_byteArray: Int64 = jr_newArray(16384);
+        if jexc != 0 {
+            break;
+        }
+        var l_fileInputStream: Int64 = 0;
+        var l_size: Int64 = jm_size_0(l_fileBasicArrayList);
+        if jexc != 0 {
+            break;
+        }
+        var l_current: Int64 = 0;
+        {
+            var l_i: Int64 = 0;
+            var v_jfirst_N72468: Bool = true;
+            while true {
+                if !v_jfirst_N72468 {
+                    l_i = ji(l_i + 1);
+                }
+                v_jfirst_N72468 = false;
+                if !(l_i < l_size) {
+                    break;
+                }
+                var l_file: Int64 = jm_get_1__hI(l_fileBasicArrayList, l_i);
+                if jexc != 0 {
+                    break;
+                }
+                if jt(jm_isDirectory_0(l_file)) {
+                } else if jt(jm_isFile_0(l_file)) {
+                    jm_delete_2__hII(l_stringBuffer, 0, jm_length_0(l_stringBuffer));
+                    if jexc != 0 {
+                        break;
+                    }
+                    jm_appendint_1__hI(l_stringBuffer, l_current);
+                    if jexc != 0 {
+                        break;
+                    }
+                    jm_append_1__hS(l_stringBuffer, jr_str(jr_lit(" Creating Zip File Entry: ")));
+                    if jexc != 0 {
+                        break;
+                    }
+                    jm_append_1__hS(l_stringBuffer, jm_getPath_0(l_file));
+                    if jexc != 0 {
+                        break;
+                    }
+                    jm_putF_3__hSOS(ZipFileUtil__uget_logUtil(v_this), jm_toString_0(l_stringBuffer), v_this, jr_str(jr_lit("create()")));
+                    if jexc != 0 {
+                        break;
+                    }
+                    while true {
+                        l_fileInputStream = AbFileInputStream__s_createFromAbFile_1__hO(l_file);
+                        if jexc != 0 {
+                            break;
+                        }
+                        jm_putNextEntry_1__hO(l_outputStream, ZipEntry__new_1(jm_getPath_0(l_file)));
+                        if jexc != 0 {
+                            break;
+                        }
+                        jm_get_3__hOOA(l_streamUtil, l_fileInputStream, l_outputStream, l_byteArray);
+                        if jexc != 0 {
+                            break;
+                        }
+                        jm_closeEntry_0(l_outputStream);
+                        if jexc != 0 {
+                            break;
+                        }
+                        jm_close_1__hO(l_streamUtil, l_fileInputStream);
+                        if jexc != 0 {
+                            break;
+                        }
+                        break;
+                    }
+                    if jexc != 0 && jr_catch(jcid_Exception) {
+                        var l_e: Int64 = jexc;
+                        jexc = 0;
+                        jm_putF_3__hSOS(ZipFileUtil__uget_logUtil(v_this), jr_concat(jr_str(jr_lit("Skipping File (Probably Local): ")), jm_getPath_0(l_file)), v_this, jr_str(jr_lit("create()")));
+                        if jexc != 0 {
+                            break;
+                        }
+                    }
+                    if jexc != 0 {
+                        break;
+                    }
+                }
+                l_current = ji(l_current + 1);
+            }
+        }
+        if jexc != 0 {
+            break;
+        }
+        jm_close_1__hO(l_streamUtil, l_outputStream);
+        if jexc != 0 {
+            break;
+        }
+        break;
+    }
+    if jexc != 0 && jr_catch(jcid_Exception) {
+        var l_e_d1: Int64 = jexc;
+        jexc = 0;
+        jm_put_4__hSOSU(ZipFileUtil__uget_logUtil(v_this), jgetf_EXCEPTION(ZipFileUtil__uget_commonStrings(v_this)), v_this, jr_str(jr_lit("create")), l_e_d1);
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function ZipFileUtil__m_unzip_3__pSOS(v_this: Int64, p_path: Int64, p_zipFile: Int64, p_fileName: Int64): Int64 {
+    var l_path: Int64 = p_path;
+    var l_zipFile: Int64 = p_zipFile;
+    var l_fileName: Int64 = p_fileName;
+    var l_buffer: Int64 = jr_newArray(16384);
+    if jexc != 0 {
+        return 0;
+    }
+    var l_inputStream: Int64 = 0;
+    while true {
+        l_inputStream = ZipInputStream__new_1(AbFileInputStream__s_createFromAbFile_1__hO(l_zipFile));
+        if jexc != 0 {
+            break;
+        }
+        var l_zipEntry: Int64 = 0;
+        var l_stringBuffer: Int64 = StringMaker__new_0();
+        if jexc != 0 {
+            break;
+        }
+        var l_fileUtil: Int64 = FileUtil__s_getInstance_0();
+        if jexc != 0 {
+            break;
+        }
+        while jasg(&l_zipEntry, jm_getNextEntry_0(l_inputStream)) != 0 {
+            var l_entryName: Int64 = jm_getName_0(l_zipEntry);
+            if jexc != 0 {
+                break;
+            }
+            if jt(jm_isDirectory_0(l_zipEntry)) {
+            } else {
+                var l_entryFile: Int64 = AbFile__s_createAbFile_1__hS(jr_concat(l_path, l_entryName));
+                if jexc != 0 {
+                    break;
+                }
+                jm_delete_2__hII(l_stringBuffer, 0, jm_length_0(l_stringBuffer));
+                if jexc != 0 {
+                    break;
+                }
+                jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("ZipEntry Name: ")));
+                if jexc != 0 {
+                    break;
+                }
+                jm_append_1__hS(l_stringBuffer, l_entryName);
+                if jexc != 0 {
+                    break;
+                }
+                jm_append_1__hS(l_stringBuffer, jr_str(jr_lit(" isFile: ")));
+                if jexc != 0 {
+                    break;
+                }
+                jm_appendboolean_1__hZ(l_stringBuffer, jm_isFile_0(l_entryFile));
+                if jexc != 0 {
+                    break;
+                }
+                jm_append_1__hS(l_stringBuffer, jr_str(jr_lit(" isDirectory: ")));
+                if jexc != 0 {
+                    break;
+                }
+                jm_appendboolean_1__hZ(l_stringBuffer, jm_isDirectory_0(l_entryFile));
+                if jexc != 0 {
+                    break;
+                }
+                jm_append_1__hS(l_stringBuffer, jr_str(jr_lit(" getParent: ")));
+                if jexc != 0 {
+                    break;
+                }
+                jm_append_1__hS(l_stringBuffer, jm_getParent_0(l_entryFile));
+                if jexc != 0 {
+                    break;
+                }
+                jm_putF_3__hSOS(ZipFileUtil__uget_logUtil(v_this), jm_toString_0(l_stringBuffer), v_this, jr_str(jr_lit("unzip")));
+                if jexc != 0 {
+                    break;
+                }
+                var l_dataOutputStream: Int64 = jm_getInstanceForAbFile_1__hO(DataOutputStreamFactory__s_getInstance_0(), l_entryFile);
+                if jexc != 0 {
+                    break;
+                }
+                jm_write_3__hOOA(l_fileUtil, l_inputStream, l_dataOutputStream, l_buffer);
+                if jexc != 0 {
+                    break;
+                }
+            }
+            jm_closeEntry_0(l_inputStream);
+            if jexc != 0 {
+                break;
+            }
+        }
+        if jexc != 0 {
+            break;
+        }
+        break;
+    }
+    {
+        var v_jsave_N73424: Int64 = jexc;
+        jexc = 0;
+        jm_close_1__hO(StreamUtil__s_getInstance_0(), l_inputStream);
+        if jexc != 0 {
+            return 0;
+        }
+        if jexc == 0 {
+            jexc = v_jsave_N73424;
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+

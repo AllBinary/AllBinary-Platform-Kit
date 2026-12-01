@@ -1,0 +1,46 @@
+// jpackage org.allbinary.game.ag.ai
+// jclass KeyPressesAIFactory extends Object implements ArtificialIntelligenceInterfaceFactoryInterface
+var KeyPressesAIFactory__sinit: Int64 = 0;
+function KeyPressesAIFactory__clinit(): Int64 {
+    if KeyPressesAIFactory__sinit != 0 {
+        return 0;
+    }
+    KeyPressesAIFactory__sinit = 1;
+    Object__clinit();
+    return 0;
+}
+function KeyPressesAIFactory__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function KeyPressesAIFactory__init_0(v_this: Int64): Int64 {
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return KeyPressesAIFactory__initFields(v_this);
+}
+function KeyPressesAIFactory__new_0(): Int64 {
+    KeyPressesAIFactory__clinit();
+    var v_this: Int64 = jnew(jcid_KeyPressesAIFactory, jsize_KeyPressesAIFactory);
+    KeyPressesAIFactory__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function KeyPressesAIFactory__m_getInstance_3__pOOO(v_this: Int64, p_hashtable: Int64, p_ownerLayerInterface: Int64, p_gameInput: Int64): Int64 {
+    var l_hashtable: Int64 = p_hashtable;
+    var l_ownerLayerInterface: Int64 = p_ownerLayerInterface;
+    var l_gameInput: Int64 = p_gameInput;
+    var l_isSingleKeyProcessing: Int64 = jm_isSingleKeyProcessing_0(InputFeatureFactory__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    if jt(l_isSingleKeyProcessing) {
+        return KeyPressesAI__new_3(l_hashtable, l_ownerLayerInterface, l_gameInput);
+    } else {
+        return MultiKeyPressesAI__new_3(l_hashtable, l_ownerLayerInterface, l_gameInput);
+    }
+    return 0;
+}
+

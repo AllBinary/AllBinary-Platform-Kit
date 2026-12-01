@@ -1,0 +1,115 @@
+// jpackage org.allbinary.logic.system.hardware
+// jclass SystemHardwareFactory extends Object
+// jfield SystemHardwareFactory logUtil commonStrings hardwareInterface
+var SystemHardwareFactory__sinit: Int64 = 0;
+var SystemHardwareFactory__sv_instance: Int64 = 0;
+function SystemHardwareFactory__sget_instance(): Int64 {
+    SystemHardwareFactory__clinit();
+    return SystemHardwareFactory__sv_instance;
+}
+function SystemHardwareFactory__sset_instance(v_v: Int64): Int64 {
+    SystemHardwareFactory__clinit();
+    SystemHardwareFactory__sv_instance = v_v;
+    return v_v;
+}
+function SystemHardwareFactory__clinit(): Int64 {
+    if SystemHardwareFactory__sinit != 0 {
+        return 0;
+    }
+    SystemHardwareFactory__sinit = 1;
+    Object__clinit();
+    SystemHardwareFactory__sv_instance = SystemHardwareFactory__new_0();
+    return 0;
+}
+function SystemHardwareFactory__initFields(v_this: Int64): Int64 {
+    SystemHardwareFactory__uset_logUtil(v_this, LogUtil__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    SystemHardwareFactory__uset_commonStrings(v_this, CommonStrings__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    SystemHardwareFactory__uset_hardwareInterface(v_this, NoHardware__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function SystemHardwareFactory__s_getInstance_0(): Int64 {
+    SystemHardwareFactory__clinit();
+    return SystemHardwareFactory__sget_instance();
+}
+function SystemHardwareFactory__init_0(v_this: Int64): Int64 {
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    SystemHardwareFactory__initFields(v_this);
+    return 0;
+}
+function SystemHardwareFactory__new_0(): Int64 {
+    SystemHardwareFactory__clinit();
+    var v_this: Int64 = jnew(jcid_SystemHardwareFactory, jsize_SystemHardwareFactory);
+    SystemHardwareFactory__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function SystemHardwareFactory__m_getInstance_1__pO(v_this: Int64, p_operatingSystemInterface: Int64): Int64 {
+    var l_operatingSystemInterface: Int64 = p_operatingSystemInterface;
+    while true {
+        if SystemHardwareFactory__uget_hardwareInterface(v_this) == NoHardware__s_getInstance_0() {
+            SystemHardwareFactory__uset_hardwareInterface(v_this, jm_getInstance_1__hO(HardwareFactory__s_getInstance_0(), l_operatingSystemInterface));
+            if jexc != 0 {
+                break;
+            }
+        }
+        jm_putF_3__hSOS(SystemHardwareFactory__uget_logUtil(v_this), jr_str(jr_lit("Found Hardware")), v_this, jgetf_CONSTRUCTOR(SystemHardwareFactory__uget_commonStrings(v_this)));
+        if jexc != 0 {
+            break;
+        }
+        break;
+    }
+    if jexc != 0 && jr_catch(jcid_Exception) {
+        var l_e: Int64 = jexc;
+        jexc = 0;
+        jm_put_4__hSOSU(SystemHardwareFactory__uget_logUtil(v_this), jgetf_EXCEPTION(SystemHardwareFactory__uget_commonStrings(v_this)), v_this, jgetf_CONSTRUCTOR(SystemHardwareFactory__uget_commonStrings(v_this)), l_e);
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return SystemHardwareFactory__uget_hardwareInterface(v_this);
+}
+function SystemHardwareFactory__s_static_toString_0(): Int64 {
+    SystemHardwareFactory__clinit();
+    var l_systemHardwareFactory: Int64 = SystemHardwareFactory__s_getInstance_0();
+    if jexc != 0 {
+        return 0;
+    }
+    var l_osBuffer: Int64 = StringMaker__new_0();
+    if jexc != 0 {
+        return 0;
+    }
+    jm_append_1__hS(l_osBuffer, jr_str(jr_lit("Hardware Info: ~000A")));
+    if jexc != 0 {
+        return 0;
+    }
+    if jgetf_hardwareInterface(l_systemHardwareFactory) != 0 {
+        jm_append_1__hS(l_osBuffer, jm_toString_0(jgetf_hardwareInterface(l_systemHardwareFactory)));
+        if jexc != 0 {
+            return 0;
+        }
+    } else {
+        jm_append_1__hS(l_osBuffer, jgetf_NULL_STRING(StringUtil__s_getInstance_0()));
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    return jm_toString_0(l_osBuffer);
+}
+

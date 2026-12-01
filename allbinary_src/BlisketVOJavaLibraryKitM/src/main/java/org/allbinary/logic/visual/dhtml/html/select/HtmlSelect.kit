@@ -1,0 +1,241 @@
+// jpackage org.allbinary.logic.visual.dhtml.html.select
+// jclass HtmlSelect extends HtmlTag
+// jfield HtmlSelect END STARTSELECT ENDSELECT SIZE NAME STARTOPTION SELETED ENDOPTION before name after size selected options multiple isMultipleSelect
+var HtmlSelect__sinit: Int64 = 0;
+function HtmlSelect__clinit(): Int64 {
+    if HtmlSelect__sinit != 0 {
+        return 0;
+    }
+    HtmlSelect__sinit = 1;
+    HtmlTag__clinit();
+    return 0;
+}
+function HtmlSelect__initFields(v_this: Int64): Int64 {
+    HtmlSelect__uset_END(v_this, jr_str(jr_lit(">")));
+    if jexc != 0 {
+        return 0;
+    }
+    HtmlSelect__uset_STARTSELECT(v_this, jr_str(jr_lit("<SELECT ")));
+    if jexc != 0 {
+        return 0;
+    }
+    HtmlSelect__uset_ENDSELECT(v_this, jr_str(jr_lit("</SELECT>")));
+    if jexc != 0 {
+        return 0;
+    }
+    HtmlSelect__uset_SIZE(v_this, jr_str(jr_lit("SIZE=~0022")));
+    if jexc != 0 {
+        return 0;
+    }
+    HtmlSelect__uset_NAME(v_this, jr_str(jr_lit("NAME=~0022")));
+    if jexc != 0 {
+        return 0;
+    }
+    HtmlSelect__uset_STARTOPTION(v_this, jr_str(jr_lit("<OPTION")));
+    if jexc != 0 {
+        return 0;
+    }
+    HtmlSelect__uset_SELETED(v_this, jr_str(jr_lit("SELECTED")));
+    if jexc != 0 {
+        return 0;
+    }
+    HtmlSelect__uset_ENDOPTION(v_this, jr_str(jr_lit("</OPTION>")));
+    if jexc != 0 {
+        return 0;
+    }
+    HtmlSelect__uset_multiple(v_this, jr_str(jr_lit("multiple")));
+    if jexc != 0 {
+        return 0;
+    }
+    HtmlSelect__uset_isMultipleSelect(v_this, 0);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function HtmlSelect__init_4(v_this: Int64, p_before: Int64, p_size: Int64, p_name: Int64, p_after: Int64): Int64 {
+    var l_before: Int64 = p_before;
+    var l_size: Int64 = p_size;
+    var l_name: Int64 = p_name;
+    var l_after: Int64 = p_after;
+    HtmlTag__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    HtmlSelect__initFields(v_this);
+    HtmlSelect__uset_before(v_this, l_before);
+    HtmlSelect__uset_size(v_this, l_size);
+    HtmlSelect__uset_name(v_this, l_name);
+    HtmlSelect__uset_after(v_this, l_after);
+    HtmlSelect__uset_options(v_this, BasicArrayListD__new_0());
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function HtmlSelect__new_4(p_before: Int64, p_size: Int64, p_name: Int64, p_after: Int64): Int64 {
+    HtmlSelect__clinit();
+    var v_this: Int64 = jnew(jcid_HtmlSelect, jsize_HtmlSelect);
+    HtmlSelect__init_4(v_this, p_before, p_size, p_name, p_after);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function HtmlSelect__m_addOption_1__pS(v_this: Int64, p_key: Int64): Int64 {
+    var l_key: Int64 = p_key;
+    jm_add_1__hS(HtmlSelect__uget_options(v_this), l_key);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function HtmlSelect__m_addOptions_1__pS(v_this: Int64, p_fileName: Int64): Int64 {
+    var l_fileName: Int64 = p_fileName;
+    while true {
+        var l_lineReader: Int64 = LineReader__new_1(l_fileName);
+        if jexc != 0 {
+            break;
+        }
+        while jt(jm_hasNext_0(l_lineReader)) {
+            var l_option: Int64 = jm_next_0(l_lineReader);
+            if jexc != 0 {
+                break;
+            }
+            jm_addOption_1__hS(v_this, l_option);
+            if jexc != 0 {
+                break;
+            }
+        }
+        if jexc != 0 {
+            break;
+        }
+        break;
+    }
+    if jexc != 0 && jr_catch(jcid_Exception) {
+        var l_e: Int64 = jexc;
+        jexc = 0;
+        jm_addOption_1__hS(v_this, jr_str(jr_lit("Error")));
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function HtmlSelect__m_setSelected_1__pS(v_this: Int64, p_selected: Int64): Int64 {
+    var l_selected: Int64 = p_selected;
+    HtmlSelect__uset_selected(v_this, l_selected);
+    return 0;
+}
+function HtmlSelect__m_isMultiple_0(v_this: Int64): Int64 {
+    return HtmlSelect__uget_isMultipleSelect(v_this);
+}
+function HtmlSelect__m_setMultiple_1__pZ(v_this: Int64, p_value: Int64): Int64 {
+    var l_value: Int64 = p_value;
+    HtmlSelect__uset_isMultipleSelect(v_this, l_value);
+    return 0;
+}
+function HtmlSelect__m_getOptions_0(v_this: Int64): Int64 {
+    var l_stringUtil: Int64 = StringUtil__s_getInstance_0();
+    if jexc != 0 {
+        return 0;
+    }
+    var l_result: Int64 = jgetf_EMPTY_STRING(l_stringUtil);
+    var l_optionsArray: Int64 = jm_toArray_0(HtmlSelect__uget_options(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    var l_optionsSize: Int64 = jr_alen(l_optionsArray);
+    {
+        var l_i: Int64 = 0;
+        var v_jfirst_N70350: Bool = true;
+        while true {
+            if !v_jfirst_N70350 {
+                l_i = ji(l_i + 1);
+            }
+            v_jfirst_N70350 = false;
+            if !(l_i < l_optionsSize) {
+                break;
+            }
+            var l_value: Int64 = jr_aget(l_optionsArray, l_i);
+            if jexc != 0 {
+                break;
+            }
+            if l_value != 0 && jm_compareTo_1__hS(l_value, jgetf_EMPTY_STRING(l_stringUtil)) != 0 {
+                l_result = jr_concat(l_result, HtmlSelect__uget_STARTOPTION(v_this));
+                l_result = jr_concat(l_result, HtmlSelect__uget_END(v_this));
+                l_result = jr_concat(l_result, l_value);
+                l_result = jr_concat(l_result, HtmlSelect__uget_ENDOPTION(v_this));
+            }
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return l_result;
+}
+function HtmlSelect__m_toString_0(v_this: Int64): Int64 {
+    var l_stringUtil: Int64 = StringUtil__s_getInstance_0();
+    if jexc != 0 {
+        return 0;
+    }
+    var l_result: Int64 = jgetf_EMPTY_STRING(l_stringUtil);
+    var l_attributeKeys: Int64 = jm_toArray_0(jm_keySet_0(HtmlSelect__uget_otherAttributes(v_this)));
+    if jexc != 0 {
+        return 0;
+    }
+    var l_attributeSize: Int64 = jr_alen(l_attributeKeys);
+    l_result = HtmlSelect__uget_before(v_this);
+    l_result = jr_concat(l_result, HtmlSelect__uget_STARTSELECT(v_this));
+    l_result = jr_concat(l_result, HtmlSelect__uget_NAME(v_this));
+    l_result = jr_concat(l_result, HtmlSelect__uget_name(v_this));
+    l_result = jr_concat(l_result, jr_str(jr_lit("~0022 ")));
+    l_result = jr_concat(l_result, HtmlSelect__uget_SIZE(v_this));
+    l_result = jr_concat(l_result, HtmlSelect__uget_size(v_this));
+    l_result = jr_concat(l_result, jr_str(jr_lit("~0022 ")));
+    {
+        var l_i: Int64 = 0;
+        var v_jfirst_N71111: Bool = true;
+        while true {
+            if !v_jfirst_N71111 {
+                l_i = ji(l_i + 1);
+            }
+            v_jfirst_N71111 = false;
+            if !(l_i < l_attributeSize) {
+                break;
+            }
+            var l_key: Int64 = jr_aget(l_attributeKeys, l_i);
+            if jexc != 0 {
+                break;
+            }
+            var l_value: Int64 = jm_get_1__hS(HtmlSelect__uget_otherAttributes(v_this), l_key);
+            if jexc != 0 {
+                break;
+            }
+            if l_value != 0 && jm_compareTo_1__hS(l_value, jgetf_EMPTY_STRING(l_stringUtil)) != 0 {
+                l_result = jr_concat(l_result, l_key);
+                l_result = jr_concat(l_result, jr_str(jr_lit("=~0022")));
+                l_result = jr_concat(l_result, l_value);
+                l_result = jr_concat(l_result, jr_str(jr_lit("~0022 ")));
+            }
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    if jt(jm_isMultiple_0(v_this)) {
+        l_result = jr_concat(l_result, jr_concat(jr_concat(jr_str(jr_lit(" ")), HtmlSelect__uget_multiple(v_this)), jr_str(jr_lit(" "))));
+    }
+    l_result = jr_concat(l_result, HtmlSelect__uget_END(v_this));
+    l_result = jr_concat(l_result, jr_strOf(jm_getOptions_0(v_this)));
+    if jexc != 0 {
+        return 0;
+    }
+    l_result = jr_concat(l_result, HtmlSelect__uget_ENDSELECT(v_this));
+    l_result = jr_concat(l_result, HtmlSelect__uget_after(v_this));
+    return l_result;
+}
+

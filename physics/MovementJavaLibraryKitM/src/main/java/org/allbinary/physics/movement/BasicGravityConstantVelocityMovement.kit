@@ -1,0 +1,50 @@
+// jpackage org.allbinary.physics.movement
+// jclass BasicGravityConstantVelocityMovement extends BasicConstantVelocityMovement
+// jfield BasicGravityConstantVelocityMovement gravityUtil
+var BasicGravityConstantVelocityMovement__sinit: Int64 = 0;
+function BasicGravityConstantVelocityMovement__clinit(): Int64 {
+    if BasicGravityConstantVelocityMovement__sinit != 0 {
+        return 0;
+    }
+    BasicGravityConstantVelocityMovement__sinit = 1;
+    BasicConstantVelocityMovement__clinit();
+    return 0;
+}
+function BasicGravityConstantVelocityMovement__initFields(v_this: Int64): Int64 {
+    BasicGravityConstantVelocityMovement__uset_gravityUtil(v_this, GravityUtil__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function BasicGravityConstantVelocityMovement__init_1(v_this: Int64, p_speedBasicDecimal: Int64): Int64 {
+    var l_speedBasicDecimal: Int64 = p_speedBasicDecimal;
+    BasicConstantVelocityMovement__init_2(v_this, l_speedBasicDecimal, VelocityProperties__new_2(ji(jm_getUnscaled_0(l_speedBasicDecimal)), ji(jm_getUnscaled_0(l_speedBasicDecimal))));
+    if jexc != 0 {
+        return 0;
+    }
+    BasicGravityConstantVelocityMovement__initFields(v_this);
+    return 0;
+}
+function BasicGravityConstantVelocityMovement__new_1(p_speedBasicDecimal: Int64): Int64 {
+    BasicGravityConstantVelocityMovement__clinit();
+    var v_this: Int64 = jnew(jcid_BasicGravityConstantVelocityMovement, jsize_BasicGravityConstantVelocityMovement);
+    BasicGravityConstantVelocityMovement__init_1(v_this, p_speedBasicDecimal);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function BasicGravityConstantVelocityMovement__m_process_1__pO(v_this: Int64, p_layer: Int64): Int64 {
+    var l_layer: Int64 = p_layer;
+    BasicConstantVelocityMovement__m_process_1__hO(v_this, l_layer);
+    if jexc != 0 {
+        return 0;
+    }
+    jm_process_2__hUI(BasicGravityConstantVelocityMovement__uget_gravityUtil(v_this), jm_getVelocityProperties_0(v_this), jgetf_GAME_GRAVITY_VELOCITY(BasicGravityConstantVelocityMovement__uget_gravityUtil(v_this)));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+

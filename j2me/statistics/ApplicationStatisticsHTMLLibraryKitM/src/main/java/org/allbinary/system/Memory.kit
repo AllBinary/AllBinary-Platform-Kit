@@ -1,0 +1,35 @@
+// jpackage org.allbinary.system
+// jclass Memory extends Object
+var Memory__sinit: Int64 = 0;
+function Memory__clinit(): Int64 {
+    if Memory__sinit != 0 {
+        return 0;
+    }
+    Memory__sinit = 1;
+    Object__clinit();
+    return 0;
+}
+function Memory__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function Memory__init_0(v_this: Int64): Int64 {
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return Memory__initFields(v_this);
+}
+function Memory__new_0(): Int64 {
+    Memory__clinit();
+    var v_this: Int64 = jnew(jcid_Memory, jsize_Memory);
+    Memory__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function Memory__s_getInfo_0(): Int64 {
+    Memory__clinit();
+    return jgetf_EMPTY_STRING(StringUtil__s_getInstance_0());
+}
+

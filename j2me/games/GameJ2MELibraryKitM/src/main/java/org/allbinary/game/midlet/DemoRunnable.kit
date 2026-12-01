@@ -1,0 +1,96 @@
+// jpackage org.allbinary.game.midlet
+// jclass DemoRunnable extends Object implements Runnable
+// jfield DemoRunnable logUtil commonStrings demoGameMidlet startDemoGameMidletEvent
+var DemoRunnable__sinit: Int64 = 0;
+function DemoRunnable__clinit(): Int64 {
+    if DemoRunnable__sinit != 0 {
+        return 0;
+    }
+    DemoRunnable__sinit = 1;
+    Object__clinit();
+    return 0;
+}
+function DemoRunnable__initFields(v_this: Int64): Int64 {
+    DemoRunnable__uset_logUtil(v_this, LogUtil__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    DemoRunnable__uset_commonStrings(v_this, CommonStrings__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function DemoRunnable__init_1(v_this: Int64, p_demoGameMidlet: Int64): Int64 {
+    var l_demoGameMidlet: Int64 = p_demoGameMidlet;
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    DemoRunnable__initFields(v_this);
+    DemoRunnable__uset_demoGameMidlet(v_this, l_demoGameMidlet);
+    DemoRunnable__uset_startDemoGameMidletEvent(v_this, DemoGameMidletEvent__new_2(DemoRunnable__uget_demoGameMidlet(v_this), jgetf_START_DEMO(DemoGameMidletStateFactory__s_getInstance_0())));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function DemoRunnable__new_1(p_demoGameMidlet: Int64): Int64 {
+    DemoRunnable__clinit();
+    var v_this: Int64 = jnew(jcid_DemoRunnable, jsize_DemoRunnable);
+    DemoRunnable__init_1(v_this, p_demoGameMidlet);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function DemoRunnable__m_run_0(v_this: Int64): Int64 {
+    while true {
+        jm_putF_3__hSOS(DemoRunnable__uget_logUtil(v_this), jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), jgetf_START_LABEL(CommonLabels__s_getInstance_0())), jr_str(jr_lit("GameCanvasRunnableInterface")))), v_this, jgetf_RUN(DemoRunnable__uget_commonStrings(v_this)));
+        if jexc != 0 {
+            break;
+        }
+        jm_commandAction_2__hUU(DemoRunnable__uget_demoGameMidlet(v_this), jgetf_SET_DISPLAYABLE(MyCommandsFactory__s_getInstance_0()), ProgressCanvasFactory__s_getInstance_0());
+        if jexc != 0 {
+            break;
+        }
+        jm_setGameCanvasRunnableInterface_1__hU(DemoRunnable__uget_demoGameMidlet(v_this), jm_createDemoGameCanvasRunnableInterface_0(DemoRunnable__uget_demoGameMidlet(v_this)));
+        if jexc != 0 {
+            break;
+        }
+        jm_demoSetup_0(DemoRunnable__uget_demoGameMidlet(v_this));
+        if jexc != 0 {
+            break;
+        }
+        jm_fireEvent_1__hO(DemoGameMidletEventHandler__s_getInstance_0(), DemoRunnable__uget_startDemoGameMidletEvent(v_this));
+        if jexc != 0 {
+            break;
+        }
+        jm_startGameCanvasRunnableInterface_0(DemoRunnable__uget_demoGameMidlet(v_this));
+        if jexc != 0 {
+            break;
+        }
+        jm_postDemoSetup_0(DemoRunnable__uget_demoGameMidlet(v_this));
+        if jexc != 0 {
+            break;
+        }
+        jm_putF_3__hSOS(DemoRunnable__uget_logUtil(v_this), jgetf_END_RUNNABLE(DemoRunnable__uget_commonStrings(v_this)), v_this, jgetf_RUN(DemoRunnable__uget_commonStrings(v_this)));
+        if jexc != 0 {
+            break;
+        }
+        break;
+    }
+    if jexc != 0 && jr_catch(jcid_Exception) {
+        var l_e: Int64 = jexc;
+        jexc = 0;
+        jm_put_4__hSOSU(DemoRunnable__uget_logUtil(v_this), jgetf_EXCEPTION(DemoRunnable__uget_commonStrings(v_this)), v_this, jgetf_RUN(DemoRunnable__uget_commonStrings(v_this)), l_e);
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+

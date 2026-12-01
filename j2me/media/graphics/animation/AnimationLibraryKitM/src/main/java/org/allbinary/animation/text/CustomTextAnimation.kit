@@ -1,0 +1,132 @@
+// jpackage org.allbinary.animation.text
+// jclass CustomTextAnimation extends TextAnimation implements TextInterface
+// jfield CustomTextAnimation fontDebugFactory fontSize font lastText hasChanged textWidth
+var CustomTextAnimation__sinit: Int64 = 0;
+function CustomTextAnimation__clinit(): Int64 {
+    if CustomTextAnimation__sinit != 0 {
+        return 0;
+    }
+    CustomTextAnimation__sinit = 1;
+    TextAnimation__clinit();
+    return 0;
+}
+function CustomTextAnimation__initFields(v_this: Int64): Int64 {
+    CustomTextAnimation__uset_fontDebugFactory(v_this, FontDebugFactory__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    CustomTextAnimation__uset_lastText(v_this, jgetf_INIT_STRING(StringUtil__s_getInstance_0()));
+    if jexc != 0 {
+        return 0;
+    }
+    CustomTextAnimation__uset_hasChanged(v_this, 1);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function CustomTextAnimation__init_3(v_this: Int64, p_text: Int64, p_fontSize: Int64, p_animationBehavior: Int64): Int64 {
+    var l_text: Int64 = p_text;
+    var l_fontSize: Int64 = p_fontSize;
+    var l_animationBehavior: Int64 = p_animationBehavior;
+    TextAnimation__init_2(v_this, l_text, l_animationBehavior);
+    if jexc != 0 {
+        return 0;
+    }
+    CustomTextAnimation__initFields(v_this);
+    CustomTextAnimation__uset_fontSize(v_this, l_fontSize);
+    CustomTextAnimation__uset_font(v_this, Font__s_getFont_3__hIII(Font__sget_FACE_SYSTEM(), Font__sget_STYLE_PLAIN(), l_fontSize));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function CustomTextAnimation__new_3(p_text: Int64, p_fontSize: Int64, p_animationBehavior: Int64): Int64 {
+    CustomTextAnimation__clinit();
+    var v_this: Int64 = jnew(jcid_CustomTextAnimation, jsize_CustomTextAnimation);
+    CustomTextAnimation__init_3(v_this, p_text, p_fontSize, p_animationBehavior);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function CustomTextAnimation__m_paintXY_3__pOII(v_this: Int64, p_graphics: Int64, p_x: Int64, p_y: Int64): Int64 {
+    var l_graphics: Int64 = p_graphics;
+    var l_x: Int64 = p_x;
+    var l_y: Int64 = p_y;
+    jm_process_1__hO(CustomTextAnimation__uget_myFontProcessor(v_this), l_graphics);
+    if jexc != 0 {
+        return 0;
+    }
+    var l_existingFont: Int64 = jm_getFont_0(l_graphics);
+    if jexc != 0 {
+        return 0;
+    }
+    jm_setFont_2__hOO(CustomTextAnimation__uget_fontDebugFactory(v_this), CustomTextAnimation__uget_font(v_this), l_graphics);
+    if jexc != 0 {
+        return 0;
+    }
+    TextAnimation__m_paintXYNoUpdate_3__hOII(v_this, l_graphics, l_x, l_y);
+    if jexc != 0 {
+        return 0;
+    }
+    jm_setFont_2__hOO(CustomTextAnimation__uget_fontDebugFactory(v_this), l_existingFont, l_graphics);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function CustomTextAnimation__m_setScale_2__pDD(v_this: Int64, p_scaleX: Int64, p_scaleY: Int64): Int64 {
+    var l_scaleX: Int64 = p_scaleX;
+    var l_scaleY: Int64 = p_scaleY;
+    if jf(l_scaleX) != jf(l_scaleY) {
+        jthrow(RuntimeException__new_0());
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    CustomTextAnimation__uset_hasChanged(v_this, 1);
+    CustomTextAnimation__uset_font(v_this, Font__s_getFont_3__hIII(Font__sget_FACE_SYSTEM(), Font__sget_STYLE_PLAIN(), jr_d2i(jd2f(jd(jf(jd2f(jl2d(CustomTextAnimation__uget_fontSize(v_this)))) * jf(l_scaleX))))));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function CustomTextAnimation__m_setTextWithOnMeasure_2__pSO(v_this: Int64, p_text: Int64, p_textChangeListener: Int64): Int64 {
+    var l_text: Int64 = p_text;
+    var l_textChangeListener: Int64 = p_textChangeListener;
+    TextAnimation__m_setTextWithOnMeasure_2__hSO(v_this, l_text, l_textChangeListener);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function CustomTextAnimation__m_setText_1__pS(v_this: Int64, p_text: Int64): Int64 {
+    var l_text: Int64 = p_text;
+    if CustomTextAnimation__uget_lastText(v_this) != l_text {
+        CustomTextAnimation__uset_hasChanged(v_this, 1);
+        CustomTextAnimation__uset_lastText(v_this, l_text);
+        TextAnimation__m_setText_1__hS(v_this, l_text);
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    return 0;
+}
+function CustomTextAnimation__m_getText_0(v_this: Int64): Int64 {
+    return CustomTextAnimation__uget_lastText(v_this);
+}
+function CustomTextAnimation__m_getWidth_0(v_this: Int64): Int64 {
+    if jt(CustomTextAnimation__uget_hasChanged(v_this)) {
+        CustomTextAnimation__uset_textWidth(v_this, jm_stringWidth_1__hU(CustomTextAnimation__uget_font(v_this), jr_aget(CustomTextAnimation__uget_textArrayP(v_this), 0)));
+        if jexc != 0 {
+            return 0;
+        }
+        CustomTextAnimation__uset_hasChanged(v_this, 0);
+    }
+    return CustomTextAnimation__uget_textWidth(v_this);
+}
+function CustomTextAnimation__m_getFontHeight_0(v_this: Int64): Int64 {
+    return jm_getHeight_0(CustomTextAnimation__uget_font(v_this));
+}
+

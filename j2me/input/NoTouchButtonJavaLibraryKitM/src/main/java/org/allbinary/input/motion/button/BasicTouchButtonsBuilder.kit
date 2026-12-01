@@ -1,0 +1,77 @@
+// jpackage org.allbinary.input.motion.button
+// jclass BasicTouchButtonsBuilder extends BaseTouchInput
+// jfield BasicTouchButtonsBuilder logUtil
+var BasicTouchButtonsBuilder__sinit: Int64 = 0;
+var BasicTouchButtonsBuilder__sv_SINGLETON: Int64 = 0;
+function BasicTouchButtonsBuilder__sget_SINGLETON(): Int64 {
+    BasicTouchButtonsBuilder__clinit();
+    return BasicTouchButtonsBuilder__sv_SINGLETON;
+}
+function BasicTouchButtonsBuilder__sset_SINGLETON(v_v: Int64): Int64 {
+    BasicTouchButtonsBuilder__clinit();
+    BasicTouchButtonsBuilder__sv_SINGLETON = v_v;
+    return v_v;
+}
+function BasicTouchButtonsBuilder__clinit(): Int64 {
+    if BasicTouchButtonsBuilder__sinit != 0 {
+        return 0;
+    }
+    BasicTouchButtonsBuilder__sinit = 1;
+    BaseTouchInput__clinit();
+    BasicTouchButtonsBuilder__sv_SINGLETON = BasicTouchButtonsBuilder__new_0();
+    return 0;
+}
+function BasicTouchButtonsBuilder__initFields(v_this: Int64): Int64 {
+    BasicTouchButtonsBuilder__uset_logUtil(v_this, LogUtil__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function BasicTouchButtonsBuilder__init_0(v_this: Int64): Int64 {
+    BaseTouchInput__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return BasicTouchButtonsBuilder__initFields(v_this);
+}
+function BasicTouchButtonsBuilder__new_0(): Int64 {
+    BasicTouchButtonsBuilder__clinit();
+    var v_this: Int64 = jnew(jcid_BasicTouchButtonsBuilder, jsize_BasicTouchButtonsBuilder);
+    BasicTouchButtonsBuilder__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function BasicTouchButtonsBuilder__s_getInstance_0(): Int64 {
+    BasicTouchButtonsBuilder__clinit();
+    return BasicTouchButtonsBuilder__sget_SINGLETON();
+}
+function BasicTouchButtonsBuilder__m_getList_0(v_this: Int64): Int64 {
+    while true {
+        jm_putF_3__hSOS(BasicTouchButtonsBuilder__uget_logUtil(v_this), jgetf_START(BasicTouchButtonsBuilder__uget_commonStrings(v_this)), v_this, jgetf_GET_LIST(BasicTouchButtonsBuilder__uget_commonStrings(v_this)));
+        if jexc != 0 {
+            break;
+        }
+        var l_list: Int64 = BasicArrayListD__new_0();
+        if jexc != 0 {
+            break;
+        }
+        return l_list;
+    }
+    if jexc != 0 && jr_catch(jcid_Exception) {
+        var l_e: Int64 = jexc;
+        jexc = 0;
+        jm_put_4__hSOSU(BasicTouchButtonsBuilder__uget_logUtil(v_this), jgetf_EXCEPTION(BasicTouchButtonsBuilder__uget_commonStrings(v_this)), v_this, jgetf_GET_LIST(BasicTouchButtonsBuilder__uget_commonStrings(v_this)), l_e);
+        if jexc != 0 {
+            return 0;
+        }
+        return jm_getImmutableInstance_0(BasicArrayListUtil__s_getInstance_0());
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+

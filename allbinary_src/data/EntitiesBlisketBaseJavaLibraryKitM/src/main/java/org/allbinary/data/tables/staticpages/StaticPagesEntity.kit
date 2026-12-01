@@ -1,0 +1,137 @@
+// jpackage org.allbinary.data.tables.staticpages
+// jclass StaticPagesEntity extends AbSqlBean implements StaticPagesEntityInterface
+// jfield StaticPagesEntity logUtil basicItemData TABLENAME
+var StaticPagesEntity__sinit: Int64 = 0;
+function StaticPagesEntity__clinit(): Int64 {
+    if StaticPagesEntity__sinit != 0 {
+        return 0;
+    }
+    StaticPagesEntity__sinit = 1;
+    AbSqlBean__clinit();
+    return 0;
+}
+function StaticPagesEntity__initFields(v_this: Int64): Int64 {
+    StaticPagesEntity__uset_logUtil(v_this, LogUtil__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    StaticPagesEntity__uset_basicItemData(v_this, BasicItemData__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    StaticPagesEntity__uset_TABLENAME(v_this, jr_str(jr_lit("staticpages")));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function StaticPagesEntity__init_0(v_this: Int64): Int64 {
+    AbSqlBean__init_1(v_this, StaticPagesDbInitInfo__new_0());
+    if jexc != 0 {
+        return 0;
+    }
+    StaticPagesEntity__initFields(v_this);
+    jm_setTableName_1__hS(v_this, StaticPagesEntity__uget_TABLENAME(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function StaticPagesEntity__new_0(): Int64 {
+    StaticPagesEntity__clinit();
+    var v_this: Int64 = jnew(jcid_StaticPagesEntity, jsize_StaticPagesEntity);
+    StaticPagesEntity__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function StaticPagesEntity__m_insert_1__pO(v_this: Int64, p_values: Int64): Int64 {
+    var l_values: Int64 = p_values;
+    while true {
+        AbSqlBean__m_insert_1__hO(v_this, l_values);
+        if jexc != 0 {
+            break;
+        }
+        if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0()))) {
+            jm_putF_3__hSOU(StaticPagesEntity__uget_logUtil(v_this), jgetf_SUCCESS(StaticPagesEntity__uget_commonStrings(v_this)), v_this, StaticPagesEntity__uget_INSERT(v_this));
+            if jexc != 0 {
+                break;
+            }
+        }
+        break;
+    }
+    if jexc != 0 && jr_catch(jcid_Exception) {
+        var l_e: Int64 = jexc;
+        jexc = 0;
+        if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0()))) {
+            jm_put_4__hSOUU(StaticPagesEntity__uget_logUtil(v_this), jgetf_FAILURE(StaticPagesEntity__uget_commonStrings(v_this)), v_this, StaticPagesEntity__uget_INSERT(v_this), l_e);
+            if jexc != 0 {
+                return 0;
+            }
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function StaticPagesEntity__m_getFile_2__pSS(v_this: Int64, p_store: Int64, p_keywords: Int64): Int64 {
+    var l_store: Int64 = p_store;
+    var l_keywords: Int64 = p_keywords;
+    var l_whereHashMap: Int64 = jm_createHashMap_0(StdUtil__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    jm_put_2__hSS(l_whereHashMap, jgetf_NAME(StoreFrontData__s_getInstance_0()), l_store);
+    if jexc != 0 {
+        return 0;
+    }
+    jm_put_2__hSS(l_whereHashMap, jgetf_KEYWORDS(StaticPagesEntity__uget_basicItemData(v_this)), l_keywords);
+    if jexc != 0 {
+        return 0;
+    }
+    var l_file: Int64 = AbSqlBean__m_getField_2__hOS(v_this, l_whereHashMap, SearchData__sget_PAGE());
+    if jexc != 0 {
+        return 0;
+    }
+    return l_file;
+}
+function StaticPagesEntity__m_delete_1__pS(v_this: Int64, p_keywords: Int64): Int64 {
+    var l_keywords: Int64 = p_keywords;
+    AbSqlBean__m_deleteWhere_2__hSS(v_this, jgetf_KEYWORDS(StaticPagesEntity__uget_basicItemData(v_this)), l_keywords);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function StaticPagesEntity__m_dropTable_0(v_this: Int64): Int64 {
+    var l_returnStr: Int64 = AbSqlBean__m_dropTable_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return l_returnStr;
+}
+function StaticPagesEntity__m_update_1__pO(v_this: Int64, p_updatedValues: Int64): Int64 {
+    var l_updatedValues: Int64 = p_updatedValues;
+    AbSqlBean__m_updateWhere_3__hSOO(v_this, jgetf_KEYWORDS(StaticPagesEntity__uget_basicItemData(v_this)), jm_get_1__hS(l_updatedValues, jgetf_KEYWORDS(StaticPagesEntity__uget_basicItemData(v_this))), l_updatedValues);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function StaticPagesEntity__m_createTableStatement_0(v_this: Int64): Int64 {
+    var l_stringBuffer: Int64 = StringMaker__new_0();
+    if jexc != 0 {
+        return 0;
+    }
+    jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(l_stringBuffer, jgetf_CREATE_TABLE(StaticPagesEntity__uget_sqlStrings(v_this))), StaticPagesEntity__uget_TABLENAME(v_this)), jgetf_START(StaticPagesEntity__uget_sqlStrings(v_this))), jgetf_NAME(StoreFrontData__s_getInstance_0())), jgetf_SIXTY_CHAR_COLUMN_NOT_NULL(StaticPagesEntity__uget_sqlTypeStrings(v_this))), jgetf_KEYWORDS(StaticPagesEntity__uget_basicItemData(v_this))), jgetf_MAX_CHAR_COLUMN_NOT_NULL(StaticPagesEntity__uget_sqlTypeStrings(v_this))), SearchData__sget_PAGE()), jgetf_MAX_CHAR_COLUMN_NOT_NULL(StaticPagesEntity__uget_sqlTypeStrings(v_this))), jgetf_PRIMARY_KEY(StaticPagesEntity__uget_sqlStrings(v_this))), jgetf_NAME(StoreFrontData__s_getInstance_0())), jgetf_COMMA_SEP(CommonSeps__s_getInstance_0())), jgetf_KEYWORDS(StaticPagesEntity__uget_basicItemData(v_this))), jgetf_END(StaticPagesEntity__uget_sqlStrings(v_this)));
+    if jexc != 0 {
+        return 0;
+    }
+    return jm_toString_0(l_stringBuffer);
+}
+function StaticPagesEntity__m_createTable_0(v_this: Int64): Int64 {
+    return AbSqlBean__m_createTable_1__hO(v_this, jm_createTableStatement_0(v_this));
+}
+

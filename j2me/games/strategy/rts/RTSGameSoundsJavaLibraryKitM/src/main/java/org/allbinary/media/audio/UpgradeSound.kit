@@ -1,0 +1,47 @@
+// jpackage org.allbinary.media.audio
+// jclass UpgradeSound extends CompositeSound
+var UpgradeSound__sinit: Int64 = 0;
+var UpgradeSound__sv_soundInterface: Int64 = 0;
+function UpgradeSound__sget_soundInterface(): Int64 {
+    UpgradeSound__clinit();
+    return UpgradeSound__sv_soundInterface;
+}
+function UpgradeSound__sset_soundInterface(v_v: Int64): Int64 {
+    UpgradeSound__clinit();
+    UpgradeSound__sv_soundInterface = v_v;
+    return v_v;
+}
+function UpgradeSound__clinit(): Int64 {
+    if UpgradeSound__sinit != 0 {
+        return 0;
+    }
+    UpgradeSound__sinit = 1;
+    CompositeSound__clinit();
+    UpgradeSound__sv_soundInterface = UpgradeSound__new_0();
+    return 0;
+}
+function UpgradeSound__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function UpgradeSound__init_0(v_this: Int64): Int64 {
+    CompositeSound__init_1(v_this, jr_str(jr_lit("resource:/wav/upgrade.wav")));
+    if jexc != 0 {
+        return 0;
+    }
+    UpgradeSound__initFields(v_this);
+    return 0;
+}
+function UpgradeSound__new_0(): Int64 {
+    UpgradeSound__clinit();
+    var v_this: Int64 = jnew(jcid_UpgradeSound, jsize_UpgradeSound);
+    UpgradeSound__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function UpgradeSound__s_getInstance_0(): Int64 {
+    UpgradeSound__clinit();
+    return UpgradeSound__sget_soundInterface();
+}
+

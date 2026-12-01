@@ -1,0 +1,86 @@
+// jpackage org.allbinary.business.user.role
+// jclass BasicUserRole extends Object implements Serializable
+// jfield BasicUserRole m_int_RoleId role displayValue sessionTimeout sessionInactivityTimeout
+var BasicUserRole__sinit: Int64 = 0;
+function BasicUserRole__clinit(): Int64 {
+    if BasicUserRole__sinit != 0 {
+        return 0;
+    }
+    BasicUserRole__sinit = 1;
+    Object__clinit();
+    return 0;
+}
+function BasicUserRole__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function BasicUserRole__init_4(v_this: Int64, p_aRole: Int64, p_a_int_RoleId: Int64, p_aSessionTimeout: Int64, p_aSessionInactivityTimeout: Int64): Int64 {
+    var l_aRole: Int64 = p_aRole;
+    var l_a_int_RoleId: Int64 = p_a_int_RoleId;
+    var l_aSessionTimeout: Int64 = p_aSessionTimeout;
+    var l_aSessionInactivityTimeout: Int64 = p_aSessionInactivityTimeout;
+    BasicUserRole__init_5(v_this, l_aRole, l_aRole, l_a_int_RoleId, l_aSessionTimeout, l_aSessionInactivityTimeout);
+    return 0;
+}
+function BasicUserRole__new_4(p_aRole: Int64, p_a_int_RoleId: Int64, p_aSessionTimeout: Int64, p_aSessionInactivityTimeout: Int64): Int64 {
+    BasicUserRole__clinit();
+    var v_this: Int64 = jnew(jcid_BasicUserRole, jsize_BasicUserRole);
+    BasicUserRole__init_4(v_this, p_aRole, p_a_int_RoleId, p_aSessionTimeout, p_aSessionInactivityTimeout);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function BasicUserRole__init_5(v_this: Int64, p_aRole: Int64, p_aDisplayValue: Int64, p_a_int_RoleId: Int64, p_aSessionTimeout: Int64, p_aSessionInactivityTimeout: Int64): Int64 {
+    var l_aRole: Int64 = p_aRole;
+    var l_aDisplayValue: Int64 = p_aDisplayValue;
+    var l_a_int_RoleId: Int64 = p_a_int_RoleId;
+    var l_aSessionTimeout: Int64 = p_aSessionTimeout;
+    var l_aSessionInactivityTimeout: Int64 = p_aSessionInactivityTimeout;
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    BasicUserRole__initFields(v_this);
+    BasicUserRole__uset_m_int_RoleId(v_this, l_a_int_RoleId);
+    BasicUserRole__uset_role(v_this, l_aRole);
+    BasicUserRole__uset_displayValue(v_this, l_aDisplayValue);
+    BasicUserRole__uset_sessionTimeout(v_this, l_aSessionTimeout);
+    BasicUserRole__uset_sessionInactivityTimeout(v_this, l_aSessionInactivityTimeout);
+    jm_add_1__hO(jgetf_roleVector(BasicUserRoles__s_getInstance_0()), v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function BasicUserRole__new_5(p_aRole: Int64, p_aDisplayValue: Int64, p_a_int_RoleId: Int64, p_aSessionTimeout: Int64, p_aSessionInactivityTimeout: Int64): Int64 {
+    BasicUserRole__clinit();
+    var v_this: Int64 = jnew(jcid_BasicUserRole, jsize_BasicUserRole);
+    BasicUserRole__init_5(v_this, p_aRole, p_aDisplayValue, p_a_int_RoleId, p_aSessionTimeout, p_aSessionInactivityTimeout);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function BasicUserRole__m_getRoleId_0(v_this: Int64): Int64 {
+    return BasicUserRole__uget_m_int_RoleId(v_this);
+}
+function BasicUserRole__m_getRole_0(v_this: Int64): Int64 {
+    return BasicUserRole__uget_role(v_this);
+}
+function BasicUserRole__m_getSessionTimeout_0(v_this: Int64): Int64 {
+    return BasicUserRole__uget_sessionTimeout(v_this);
+}
+function BasicUserRole__m_getSessionInactivityTimeout_0(v_this: Int64): Int64 {
+    return BasicUserRole__uget_sessionInactivityTimeout(v_this);
+}
+function BasicUserRole__m_equals_1__pO(v_this: Int64, p_basicUserRole: Int64): Int64 {
+    var l_basicUserRole: Int64 = p_basicUserRole;
+    if jm_getRoleId_0(v_this) == jm_getRoleId_0(l_basicUserRole) {
+        return 1;
+    }
+    return 0;
+}
+function BasicUserRole__m_toString_0(v_this: Int64): Int64 {
+    return jm_getRole_0(v_this);
+}
+

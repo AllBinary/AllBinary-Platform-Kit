@@ -1,0 +1,70 @@
+// jpackage org.allbinary.game.layer.geographic.map
+// jclass ImageMiniMapLayer extends MiniMapLayer
+// jfield ImageMiniMapLayer image anchor
+var ImageMiniMapLayer__sinit: Int64 = 0;
+function ImageMiniMapLayer__clinit(): Int64 {
+    if ImageMiniMapLayer__sinit != 0 {
+        return 0;
+    }
+    ImageMiniMapLayer__sinit = 1;
+    MiniMapLayer__clinit();
+    return 0;
+}
+function ImageMiniMapLayer__initFields(v_this: Int64): Int64 {
+    ImageMiniMapLayer__uset_image(v_this, NullImage__sget_NULL_IMAGE());
+    if jexc != 0 {
+        return 0;
+    }
+    ImageMiniMapLayer__uset_anchor(v_this, Anchor__sget_TOP_LEFT());
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function ImageMiniMapLayer__init_2(v_this: Int64, p_geographicMapInterface: Int64, p_viewPosition: Int64): Int64 {
+    var l_geographicMapInterface: Int64 = p_geographicMapInterface;
+    var l_viewPosition: Int64 = p_viewPosition;
+    MiniMapLayer__init_2(v_this, l_geographicMapInterface, l_viewPosition);
+    if jexc != 0 {
+        return 0;
+    }
+    ImageMiniMapLayer__initFields(v_this);
+    return 0;
+}
+function ImageMiniMapLayer__new_2(p_geographicMapInterface: Int64, p_viewPosition: Int64): Int64 {
+    ImageMiniMapLayer__clinit();
+    var v_this: Int64 = jnew(jcid_ImageMiniMapLayer, jsize_ImageMiniMapLayer);
+    ImageMiniMapLayer__init_2(v_this, p_geographicMapInterface, p_viewPosition);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function ImageMiniMapLayer__m_init_0(v_this: Int64): Int64 {
+    var l_aWidth: Int64 = jm_getWidth_0(ImageMiniMapLayer__uget_allBinaryTiledLayer(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    var l_aHeight: Int64 = jm_getHeight_0(ImageMiniMapLayer__uget_allBinaryTiledLayer(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    ImageMiniMapLayer__uset_image(v_this, PaintableToImageUtil__s_getImage_3__hUII(ImageMiniMapLayer__uget_allBinaryTiledLayer(v_this), l_aWidth, l_aHeight));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function ImageMiniMapLayer__m_paint_1__pO(v_this: Int64, p_graphics: Int64): Int64 {
+    var l_graphics: Int64 = p_graphics;
+    jm_drawImage_4__hOUUI(l_graphics, ImageMiniMapLayer__uget_image(v_this), ImageMiniMapLayer__uget_x(v_this), ImageMiniMapLayer__uget_y(v_this), ImageMiniMapLayer__uget_anchor(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_paintDots_1__hO(v_this, l_graphics);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+

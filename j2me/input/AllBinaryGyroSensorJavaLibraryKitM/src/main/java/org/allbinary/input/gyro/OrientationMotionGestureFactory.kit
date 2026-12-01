@@ -1,0 +1,82 @@
+// jpackage org.allbinary.input.gyro
+// jclass OrientationMotionGestureFactory extends Object
+// jfield OrientationMotionGestureFactory LEFT RIGHT UP DOWN ROLL_LEFT ROLL_RIGHT
+var OrientationMotionGestureFactory__sinit: Int64 = 0;
+var OrientationMotionGestureFactory__sv_instance: Int64 = 0;
+function OrientationMotionGestureFactory__sget_instance(): Int64 {
+    OrientationMotionGestureFactory__clinit();
+    return OrientationMotionGestureFactory__sv_instance;
+}
+function OrientationMotionGestureFactory__sset_instance(v_v: Int64): Int64 {
+    OrientationMotionGestureFactory__clinit();
+    OrientationMotionGestureFactory__sv_instance = v_v;
+    return v_v;
+}
+function OrientationMotionGestureFactory__clinit(): Int64 {
+    if OrientationMotionGestureFactory__sinit != 0 {
+        return 0;
+    }
+    OrientationMotionGestureFactory__sinit = 1;
+    Object__clinit();
+    OrientationMotionGestureFactory__sv_instance = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0());
+    return 0;
+}
+function OrientationMotionGestureFactory__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function OrientationMotionGestureFactory__s_getInstance_0(): Int64 {
+    OrientationMotionGestureFactory__clinit();
+    if OrientationMotionGestureFactory__sget_instance() == jgetf_NULL_OBJECT(NullUtil__s_getInstance_0()) {
+        OrientationMotionGestureFactory__sset_instance(OrientationMotionGestureFactory__new_0());
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    return OrientationMotionGestureFactory__sget_instance();
+}
+function OrientationMotionGestureFactory__init_0(v_this: Int64): Int64 {
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    OrientationMotionGestureFactory__initFields(v_this);
+    var l_MAX: Int64 = jgetf_MAX(InputFactory__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    OrientationMotionGestureFactory__uset_LEFT(v_this, MotionGestureInput__new_2(ji(l_MAX - 20), jr_str(jr_lit("Left Orient"))));
+    if jexc != 0 {
+        return 0;
+    }
+    OrientationMotionGestureFactory__uset_RIGHT(v_this, MotionGestureInput__new_2(ji(l_MAX - 21), jr_str(jr_lit("Right Orient"))));
+    if jexc != 0 {
+        return 0;
+    }
+    OrientationMotionGestureFactory__uset_UP(v_this, MotionGestureInput__new_2(ji(l_MAX - 22), jr_str(jr_lit("Up Orient"))));
+    if jexc != 0 {
+        return 0;
+    }
+    OrientationMotionGestureFactory__uset_DOWN(v_this, MotionGestureInput__new_2(ji(l_MAX - 23), jr_str(jr_lit("Down Orient"))));
+    if jexc != 0 {
+        return 0;
+    }
+    OrientationMotionGestureFactory__uset_ROLL_LEFT(v_this, MotionGestureInput__new_2(ji(l_MAX - 24), jr_str(jr_lit("Roll Left"))));
+    if jexc != 0 {
+        return 0;
+    }
+    OrientationMotionGestureFactory__uset_ROLL_RIGHT(v_this, MotionGestureInput__new_2(ji(l_MAX - 25), jr_str(jr_lit("Roll Right"))));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function OrientationMotionGestureFactory__new_0(): Int64 {
+    OrientationMotionGestureFactory__clinit();
+    var v_this: Int64 = jnew(jcid_OrientationMotionGestureFactory, jsize_OrientationMotionGestureFactory);
+    OrientationMotionGestureFactory__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+

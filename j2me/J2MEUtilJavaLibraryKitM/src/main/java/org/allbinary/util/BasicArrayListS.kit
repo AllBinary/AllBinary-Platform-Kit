@@ -1,0 +1,43 @@
+// jpackage org.allbinary.util
+// jclass BasicArrayListS extends BasicArrayList
+var BasicArrayListS__sinit: Int64 = 0;
+function BasicArrayListS__clinit(): Int64 {
+    if BasicArrayListS__sinit != 0 {
+        return 0;
+    }
+    BasicArrayListS__sinit = 1;
+    BasicArrayList__clinit();
+    return 0;
+}
+function BasicArrayListS__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function BasicArrayListS__init_1(v_this: Int64, p_size: Int64): Int64 {
+    var l_size: Int64 = p_size;
+    BasicArrayList__init_1(v_this, jgetf_NULL_OBJECT_ARRAY(NullUtil__s_getInstance_0()));
+    if jexc != 0 {
+        return 0;
+    }
+    BasicArrayListS__initFields(v_this);
+    if l_size < 0 {
+        jthrow(IllegalArgumentException__new_1(jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(StringMaker__new_0(), jr_str(jr_lit("Init Size Exception: "))), l_size))));
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    BasicArrayListS__uset_objectArray(v_this, jr_newArray(l_size));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function BasicArrayListS__new_1(p_size: Int64): Int64 {
+    BasicArrayListS__clinit();
+    var v_this: Int64 = jnew(jcid_BasicArrayListS, jsize_BasicArrayListS);
+    BasicArrayListS__init_1(v_this, p_size);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+

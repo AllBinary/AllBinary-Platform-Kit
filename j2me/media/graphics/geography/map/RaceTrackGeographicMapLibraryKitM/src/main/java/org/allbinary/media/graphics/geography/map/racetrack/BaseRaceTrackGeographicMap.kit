@@ -1,0 +1,138 @@
+// jpackage org.allbinary.media.graphics.geography.map.racetrack
+// jclass BaseRaceTrackGeographicMap extends BasicGeographicMap implements RaceTrackGeographicMapInterface
+// jfield BaseRaceTrackGeographicMap logUtil raceTrackInfo raceTrackData miniGeographicMap
+var BaseRaceTrackGeographicMap__sinit: Int64 = 0;
+function BaseRaceTrackGeographicMap__clinit(): Int64 {
+    if BaseRaceTrackGeographicMap__sinit != 0 {
+        return 0;
+    }
+    BaseRaceTrackGeographicMap__sinit = 1;
+    BasicGeographicMap__clinit();
+    return 0;
+}
+function BaseRaceTrackGeographicMap__initFields(v_this: Int64): Int64 {
+    BaseRaceTrackGeographicMap__uset_logUtil(v_this, LogUtil__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function BaseRaceTrackGeographicMap__init_7(v_this: Int64, p_raceTrackInfo: Int64, p_raceTrackData: Int64, p_tiledLayer: Int64, p_miniGeographicMap: Int64, p_geographicMapCellPositionFactoryInterface: Int64, p_geographicMapCellPositionBaseFactory: Int64, p_geographicMapCellTypeFactory: Int64): Int64 {
+    var l_raceTrackInfo: Int64 = p_raceTrackInfo;
+    var l_raceTrackData: Int64 = p_raceTrackData;
+    var l_tiledLayer: Int64 = p_tiledLayer;
+    var l_miniGeographicMap: Int64 = p_miniGeographicMap;
+    var l_geographicMapCellPositionFactoryInterface: Int64 = p_geographicMapCellPositionFactoryInterface;
+    var l_geographicMapCellPositionBaseFactory: Int64 = p_geographicMapCellPositionBaseFactory;
+    var l_geographicMapCellTypeFactory: Int64 = p_geographicMapCellTypeFactory;
+    BasicGeographicMap__init_9(v_this, jm_getId_0(l_raceTrackInfo), jm_getName_0(l_raceTrackInfo), jm_getCellTypeIdToGeographicMapCellTypeArray_0(l_raceTrackData), l_tiledLayer, jm_getForegroundBasicColor_0(l_raceTrackInfo), jm_getBackgroundBasicColor_0(l_raceTrackInfo), l_geographicMapCellPositionFactoryInterface, l_geographicMapCellPositionBaseFactory, l_geographicMapCellTypeFactory);
+    if jexc != 0 {
+        return 0;
+    }
+    BaseRaceTrackGeographicMap__initFields(v_this);
+    BaseRaceTrackGeographicMap__uset_raceTrackInfo(v_this, l_raceTrackInfo);
+    BaseRaceTrackGeographicMap__uset_raceTrackData(v_this, l_raceTrackData);
+    BaseRaceTrackGeographicMap__uset_miniGeographicMap(v_this, l_miniGeographicMap);
+    var l_miniTiledLayer: Int64 = jm_getAllBinaryTiledLayer_0(BaseRaceTrackGeographicMap__uget_miniGeographicMap(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    if jm_getColumns_0(l_miniTiledLayer) != jm_getColumns_0(jm_getGeographicMapCellPositionFactory_0(v_this)) {
+        var l_error: Int64 = jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(jm_appendint_1__hI(jm_append_1__hS(StringMaker__new_0(), jr_str(jr_lit("RaceTrackMap has incorrect Mini Map columns: "))), jm_getColumns_0(l_miniTiledLayer)), jr_str(jr_lit(" != "))), jm_getColumns_0(jm_getGeographicMapCellPositionFactory_0(v_this))));
+        if jexc != 0 {
+            return 0;
+        }
+        var l_commonStrings: Int64 = CommonStrings__s_getInstance_0();
+        if jexc != 0 {
+            return 0;
+        }
+        jm_putF_3__hSOS(BaseRaceTrackGeographicMap__uget_logUtil(v_this), jgetf_EXCEPTION(l_commonStrings), v_this, jgetf_CONSTRUCTOR(l_commonStrings));
+        if jexc != 0 {
+            return 0;
+        }
+        jthrow(Exception__new_1(l_error));
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    if jm_getRows_0(l_miniTiledLayer) != jm_getRows_0(jm_getGeographicMapCellPositionFactory_0(v_this)) {
+        var l_error_d1: Int64 = jr_str(jr_lit("RaceTrackMap has incorrect Mini Map rows"));
+        var l_commonStrings_d1: Int64 = CommonStrings__s_getInstance_0();
+        if jexc != 0 {
+            return 0;
+        }
+        jm_putF_3__hSOS(BaseRaceTrackGeographicMap__uget_logUtil(v_this), jgetf_EXCEPTION(l_commonStrings_d1), v_this, jgetf_CONSTRUCTOR(l_commonStrings_d1));
+        if jexc != 0 {
+            return 0;
+        }
+        jthrow(Exception__new_1(l_error_d1));
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    return 0;
+}
+function BaseRaceTrackGeographicMap__new_7(p_raceTrackInfo: Int64, p_raceTrackData: Int64, p_tiledLayer: Int64, p_miniGeographicMap: Int64, p_geographicMapCellPositionFactoryInterface: Int64, p_geographicMapCellPositionBaseFactory: Int64, p_geographicMapCellTypeFactory: Int64): Int64 {
+    BaseRaceTrackGeographicMap__clinit();
+    var v_this: Int64 = jnew(jcid_BaseRaceTrackGeographicMap, jsize_BaseRaceTrackGeographicMap);
+    BaseRaceTrackGeographicMap__init_7(v_this, p_raceTrackInfo, p_raceTrackData, p_tiledLayer, p_miniGeographicMap, p_geographicMapCellPositionFactoryInterface, p_geographicMapCellPositionBaseFactory, p_geographicMapCellTypeFactory);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function BaseRaceTrackGeographicMap__m_getRaceTrackInfo_0(v_this: Int64): Int64 {
+    return BaseRaceTrackGeographicMap__uget_raceTrackInfo(v_this);
+}
+function BaseRaceTrackGeographicMap__m_setRaceTrackInfo_1__pO(v_this: Int64, p_aRaceTrackInfo: Int64): Int64 {
+    var l_aRaceTrackInfo: Int64 = p_aRaceTrackInfo;
+    BaseRaceTrackGeographicMap__uset_raceTrackInfo(v_this, l_aRaceTrackInfo);
+    return 0;
+}
+function BaseRaceTrackGeographicMap__m_setMiniBasicGeographicMap_1__pO(v_this: Int64, p_miniBasicGeographicMap: Int64): Int64 {
+    var l_miniBasicGeographicMap: Int64 = p_miniBasicGeographicMap;
+    BaseRaceTrackGeographicMap__uset_miniGeographicMap(v_this, l_miniBasicGeographicMap);
+    return 0;
+}
+function BaseRaceTrackGeographicMap__m_getMiniBasicGeographicMap_0(v_this: Int64): Int64 {
+    return BaseRaceTrackGeographicMap__uget_miniGeographicMap(v_this);
+}
+function BaseRaceTrackGeographicMap__m_getRaceTrackData_0(v_this: Int64): Int64 {
+    return BaseRaceTrackGeographicMap__uget_raceTrackData(v_this);
+}
+function BaseRaceTrackGeographicMap__m_setRaceTrackData_1__pO(v_this: Int64, p_raceTrackData: Int64): Int64 {
+    var l_raceTrackData: Int64 = p_raceTrackData;
+    BaseRaceTrackGeographicMap__uset_raceTrackData(v_this, l_raceTrackData);
+    return 0;
+}
+function BaseRaceTrackGeographicMap__m_getId_0(v_this: Int64): Int64 {
+    return BasicGeographicMap__m_getId_0(v_this);
+}
+function BaseRaceTrackGeographicMap__m_getName_0(v_this: Int64): Int64 {
+    return BasicGeographicMap__m_getName_0(v_this);
+}
+function BaseRaceTrackGeographicMap__m_reset_0(v_this: Int64): Int64 {
+    BasicGeographicMap__m_reset_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function BaseRaceTrackGeographicMap__m_getAllBinaryTiledLayer_0(v_this: Int64): Int64 {
+    return BasicGeographicMap__m_getAllBinaryTiledLayer_0(v_this);
+}
+function BaseRaceTrackGeographicMap__m_getCellTypeFromMapCellTypeInt_1__pI(v_this: Int64, p_cellTypeId: Int64): Int64 {
+    var l_cellTypeId: Int64 = p_cellTypeId;
+    return BasicGeographicMap__m_getCellTypeFromMapCellTypeInt_1__hI(v_this, l_cellTypeId);
+}
+function BaseRaceTrackGeographicMap__m_getCellTypeAt_1__pO(v_this: Int64, p_cellPosition: Int64): Int64 {
+    var l_cellPosition: Int64 = p_cellPosition;
+    return BasicGeographicMap__m_getCellTypeAt_1__hO(v_this, l_cellPosition);
+}
+function BaseRaceTrackGeographicMap__m_getForegroundBasicColor_0(v_this: Int64): Int64 {
+    return BasicGeographicMap__m_getForegroundBasicColor_0(v_this);
+}
+function BaseRaceTrackGeographicMap__m_getBackgroundBasicColor_0(v_this: Int64): Int64 {
+    return BasicGeographicMap__m_getBackgroundBasicColor_0(v_this);
+}
+

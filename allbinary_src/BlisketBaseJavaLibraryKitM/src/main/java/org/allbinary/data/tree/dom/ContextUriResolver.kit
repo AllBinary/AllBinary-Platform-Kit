@@ -1,0 +1,165 @@
+// jpackage org.allbinary.data.tree.dom
+// jclass ContextUriResolver extends Object implements URIResolver
+// jfield ContextUriResolver logUtil uriResolverStrings basicURIResolver
+var ContextUriResolver__sinit: Int64 = 0;
+function ContextUriResolver__clinit(): Int64 {
+    if ContextUriResolver__sinit != 0 {
+        return 0;
+    }
+    ContextUriResolver__sinit = 1;
+    Object__clinit();
+    return 0;
+}
+function ContextUriResolver__initFields(v_this: Int64): Int64 {
+    ContextUriResolver__uset_logUtil(v_this, LogUtil__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    ContextUriResolver__uset_uriResolverStrings(v_this, URIResolverStrings__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function ContextUriResolver__init_1(v_this: Int64, p_basicURIResolver: Int64): Int64 {
+    var l_basicURIResolver: Int64 = p_basicURIResolver;
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    ContextUriResolver__initFields(v_this);
+    ContextUriResolver__uset_basicURIResolver(v_this, l_basicURIResolver);
+    return 0;
+}
+function ContextUriResolver__new_1(p_basicURIResolver: Int64): Int64 {
+    ContextUriResolver__clinit();
+    var v_this: Int64 = jnew(jcid_ContextUriResolver, jsize_ContextUriResolver);
+    ContextUriResolver__init_1(v_this, p_basicURIResolver);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function ContextUriResolver__m_resolve_2__pSS(v_this: Int64, p_href: Int64, p_base: Int64): Int64 {
+    var l_href: Int64 = p_href;
+    var l_base: Int64 = p_base;
+    while true {
+        var l_stringBuffer: Int64 = StringMaker__new_0();
+        if jexc != 0 {
+            break;
+        }
+        jm_append_1__hS(l_stringBuffer, URLGLOBALS__s_getMainPath_0());
+        if jexc != 0 {
+            break;
+        }
+        jm_append_1__hS(l_stringBuffer, jgetf_XSLPATH(FREEBLISKET_PATH_GLOBALS__s_getInstance_0()));
+        if jexc != 0 {
+            break;
+        }
+        jm_append_1__hS(l_stringBuffer, jgetf_INSTALLPATH(FREEBLISKET_PATH_GLOBALS__s_getInstance_0()));
+        if jexc != 0 {
+            break;
+        }
+        jm_append_1__hS(l_stringBuffer, jgetf_SEPARATOR(AbPathData__s_getInstance_0()));
+        if jexc != 0 {
+            break;
+        }
+        jm_append_1__hS(l_stringBuffer, l_href);
+        if jexc != 0 {
+            break;
+        }
+        var l_fileAbPath: Int64 = AbFilePath__new_1(jm_toString_0(l_stringBuffer));
+        if jexc != 0 {
+            break;
+        }
+        if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_XMLLOGGING(LogConfigTypeFactory__s_getInstance_0()))) {
+            jm_delete_2__hII(l_stringBuffer, 0, jm_length_0(l_stringBuffer));
+            if jexc != 0 {
+                break;
+            }
+            jm_append_1__hS(l_stringBuffer, jgetf_ATTEMPT(ContextUriResolver__uget_uriResolverStrings(v_this)));
+            if jexc != 0 {
+                break;
+            }
+            jm_append_1__hS(l_stringBuffer, l_href);
+            if jexc != 0 {
+                break;
+            }
+            jm_append_1__hS(l_stringBuffer, jgetf_BASE(ContextUriResolver__uget_uriResolverStrings(v_this)));
+            if jexc != 0 {
+                break;
+            }
+            jm_append_1__hS(l_stringBuffer, l_base);
+            if jexc != 0 {
+                break;
+            }
+            jm_append_1__hS(l_stringBuffer, jgetf_NEW_PATH(ContextUriResolver__uget_uriResolverStrings(v_this)));
+            if jexc != 0 {
+                break;
+            }
+            jm_append_1__hS(l_stringBuffer, jm_toString_0(l_fileAbPath));
+            if jexc != 0 {
+                break;
+            }
+            jm_append_1__hS(l_stringBuffer, jgetf_NOTE(ContextUriResolver__uget_uriResolverStrings(v_this)));
+            if jexc != 0 {
+                break;
+            }
+            jm_append_1__hS(l_stringBuffer, jgetf_XSLPATH(FREEBLISKET_PATH_GLOBALS__s_getInstance_0()));
+            if jexc != 0 {
+                break;
+            }
+            jm_append_1__hS(l_stringBuffer, jgetf_URL_GLOBAL(ContextUriResolver__uget_uriResolverStrings(v_this)));
+            if jexc != 0 {
+                break;
+            }
+            jm_append_1__hS(l_stringBuffer, jgetf_REQUIRED_EXTENSION(ContextUriResolver__uget_uriResolverStrings(v_this)));
+            if jexc != 0 {
+                break;
+            }
+            jm_append_1__hS(l_stringBuffer, jm_getExtension_0(ContextUriResolver__uget_basicURIResolver(v_this)));
+            if jexc != 0 {
+                break;
+            }
+            jm_putF_3__hSOS(ContextUriResolver__uget_logUtil(v_this), jm_toString_0(l_stringBuffer), v_this, jgetf_RESOLVE(ContextUriResolver__uget_uriResolverStrings(v_this)));
+            if jexc != 0 {
+                break;
+            }
+        }
+        return StreamSource__new_1(jm_getInputStream_1__hO(CryptFileReader__new_2(jgetf_UNCRYPTED_EXTENSION(TransformInfoTemplateData__s_getInstance_0()), jgetf_ENCRYPTED_EXTENSION(TransformInfoTemplateData__s_getInstance_0())), l_fileAbPath));
+    }
+    if jexc != 0 && jr_catch(jcid_TransformerException) {
+        var l_e: Int64 = jexc;
+        jexc = 0;
+        jthrow(l_e);
+        if jexc != 0 {
+            return 0;
+        }
+    } else if jexc != 0 && jr_catch(jcid_Exception) {
+        var l_e_d1: Int64 = jexc;
+        jexc = 0;
+        jthrow(TransformerException__new_1(l_e_d1));
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function ContextUriResolver__m_toString_0(v_this: Int64): Int64 {
+    while true {
+        return jr_concat(jr_concat(URLGLOBALS__s_getMainPath_0(), jgetf_INSTALLPATH(FREEBLISKET_PATH_GLOBALS__s_getInstance_0())), jgetf_IMPORT_URL(ContextUriResolver__uget_uriResolverStrings(v_this)));
+    }
+    if jexc != 0 && jr_catch(jcid_Exception) {
+        var l_e: Int64 = jexc;
+        jexc = 0;
+        return jr_str(jr_lit("ContextUriResolver - Does not work without webapp path should be changed"));
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+

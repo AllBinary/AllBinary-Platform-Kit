@@ -1,0 +1,68 @@
+// jpackage org.allbinary.input.motion.gesture.observer
+// jclass MotionEventFactory extends Object implements AllBinaryEventObjectFactoryInterface
+// jfield MotionEventFactory source id
+var MotionEventFactory__sinit: Int64 = 0;
+var MotionEventFactory__sv_index: Int64 = 0;
+function MotionEventFactory__sget_index(): Int64 {
+    MotionEventFactory__clinit();
+    return MotionEventFactory__sv_index;
+}
+function MotionEventFactory__sset_index(v_v: Int64): Int64 {
+    MotionEventFactory__clinit();
+    MotionEventFactory__sv_index = v_v;
+    return v_v;
+}
+function MotionEventFactory__clinit(): Int64 {
+    if MotionEventFactory__sinit != 0 {
+        return 0;
+    }
+    MotionEventFactory__sinit = 1;
+    Object__clinit();
+    MotionEventFactory__sv_index = 0;
+    return 0;
+}
+function MotionEventFactory__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function MotionEventFactory__init_2(v_this: Int64, p_source: Int64, p_id: Int64): Int64 {
+    var l_source: Int64 = p_source;
+    var l_id: Int64 = p_id;
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    MotionEventFactory__initFields(v_this);
+    MotionEventFactory__uset_source(v_this, l_source);
+    MotionEventFactory__uset_id(v_this, l_id);
+    MotionEventFactory__sset_index(jm_getId_0(jgetf_LAST_MOTION(TouchMotionGestureFactory__s_getInstance_0())));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function MotionEventFactory__new_2(p_source: Int64, p_id: Int64): Int64 {
+    MotionEventFactory__clinit();
+    var v_this: Int64 = jnew(jcid_MotionEventFactory, jsize_MotionEventFactory);
+    MotionEventFactory__init_2(v_this, p_source, p_id);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function MotionEventFactory__m_getInstance_0(v_this: Int64): Int64 {
+    var l_inputFactory: Int64 = InputFactory__s_getInstance_0();
+    if jexc != 0 {
+        return 0;
+    }
+    var l_input: Int64 = jm_getInstanceById_1__hI(l_inputFactory, ji(MotionEventFactory__sset_index(ji(MotionEventFactory__sget_index() + 1)) - 1));
+    if jexc != 0 {
+        return 0;
+    }
+    if l_input == jgetf_NO_INPUT(l_inputFactory) {
+        return MotionGestureEvent__new_3(MotionEventFactory__uget_source(v_this), MotionEventFactory__uget_id(v_this), jgetf_NO_MOTION(TouchMotionGestureFactory__s_getInstance_0()));
+    } else {
+        return MotionGestureEvent__new_3(MotionEventFactory__uget_source(v_this), MotionEventFactory__uget_id(v_this), l_input);
+    }
+    return 0;
+}
+

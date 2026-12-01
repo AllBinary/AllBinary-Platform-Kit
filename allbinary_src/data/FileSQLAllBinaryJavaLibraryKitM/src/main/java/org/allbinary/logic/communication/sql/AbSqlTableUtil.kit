@@ -1,0 +1,627 @@
+// jpackage org.allbinary.logic.communication.sql
+// jclass AbSqlTableUtil extends Object
+// jfield AbSqlTableUtil logUtil EXTENSION END SAVING_BACKUP_PATH FILE_LABEL METHOD_RESTORE_TABLE METHOD_BACKUP_TABLE METHOD_BACKUP_FILE METHOD_GET_OUTPUT_STREAM TABLE_CREATION_SUCCESS DROPPED_SUCCESS SAVING APPENDING TABLE_LABEL BACKUP_SUCCESS ERROR_CREATING TOTAL_LABEL SECTION_LABEL DASH PORTION_RESTORED specialCharArray NEW_LINE stringUtil commonStrings commonSeps sqlStrings
+var AbSqlTableUtil__sinit: Int64 = 0;
+var AbSqlTableUtil__sv_instance: Int64 = 0;
+function AbSqlTableUtil__sget_instance(): Int64 {
+    AbSqlTableUtil__clinit();
+    return AbSqlTableUtil__sv_instance;
+}
+function AbSqlTableUtil__sset_instance(v_v: Int64): Int64 {
+    AbSqlTableUtil__clinit();
+    AbSqlTableUtil__sv_instance = v_v;
+    return v_v;
+}
+function AbSqlTableUtil__clinit(): Int64 {
+    if AbSqlTableUtil__sinit != 0 {
+        return 0;
+    }
+    AbSqlTableUtil__sinit = 1;
+    Object__clinit();
+    AbSqlTableUtil__sv_instance = AbSqlTableUtil__new_0();
+    return 0;
+}
+function AbSqlTableUtil__initFields(v_this: Int64): Int64 {
+    AbSqlTableUtil__uset_logUtil(v_this, LogUtil__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    AbSqlTableUtil__uset_EXTENSION(v_this, jr_str(jr_lit(".adb")));
+    if jexc != 0 {
+        return 0;
+    }
+    AbSqlTableUtil__uset_END(v_this, jr_str(jr_lit("')~000A")));
+    if jexc != 0 {
+        return 0;
+    }
+    AbSqlTableUtil__uset_SAVING_BACKUP_PATH(v_this, jr_str(jr_lit("Saving Backup: Path: ")));
+    if jexc != 0 {
+        return 0;
+    }
+    AbSqlTableUtil__uset_FILE_LABEL(v_this, jr_str(jr_lit(" File: ")));
+    if jexc != 0 {
+        return 0;
+    }
+    AbSqlTableUtil__uset_METHOD_RESTORE_TABLE(v_this, jr_str(jr_lit("restoreTable()")));
+    if jexc != 0 {
+        return 0;
+    }
+    AbSqlTableUtil__uset_METHOD_BACKUP_TABLE(v_this, jr_str(jr_lit("backupTable()")));
+    if jexc != 0 {
+        return 0;
+    }
+    AbSqlTableUtil__uset_METHOD_BACKUP_FILE(v_this, jr_str(jr_lit("backupFile()")));
+    if jexc != 0 {
+        return 0;
+    }
+    AbSqlTableUtil__uset_METHOD_GET_OUTPUT_STREAM(v_this, jr_str(jr_lit("getOutputStream()")));
+    if jexc != 0 {
+        return 0;
+    }
+    AbSqlTableUtil__uset_TABLE_CREATION_SUCCESS(v_this, jr_str(jr_lit("Table Creation Successful: ")));
+    if jexc != 0 {
+        return 0;
+    }
+    AbSqlTableUtil__uset_DROPPED_SUCCESS(v_this, jr_str(jr_lit(" Dropped Successfully")));
+    if jexc != 0 {
+        return 0;
+    }
+    AbSqlTableUtil__uset_SAVING(v_this, jr_str(jr_lit("Saving: ")));
+    if jexc != 0 {
+        return 0;
+    }
+    AbSqlTableUtil__uset_APPENDING(v_this, jr_str(jr_lit("Appending: ")));
+    if jexc != 0 {
+        return 0;
+    }
+    AbSqlTableUtil__uset_TABLE_LABEL(v_this, jr_str(jr_lit("Table: ")));
+    if jexc != 0 {
+        return 0;
+    }
+    AbSqlTableUtil__uset_BACKUP_SUCCESS(v_this, jr_str(jr_lit(" Backup Success")));
+    if jexc != 0 {
+        return 0;
+    }
+    AbSqlTableUtil__uset_ERROR_CREATING(v_this, jr_str(jr_lit("Error Creating: ")));
+    if jexc != 0 {
+        return 0;
+    }
+    AbSqlTableUtil__uset_TOTAL_LABEL(v_this, jr_str(jr_lit(" Total: ")));
+    if jexc != 0 {
+        return 0;
+    }
+    AbSqlTableUtil__uset_SECTION_LABEL(v_this, jr_str(jr_lit(" Section: ")));
+    if jexc != 0 {
+        return 0;
+    }
+    AbSqlTableUtil__uset_DASH(v_this, jr_str(jr_lit(" - ")));
+    if jexc != 0 {
+        return 0;
+    }
+    AbSqlTableUtil__uset_PORTION_RESTORED(v_this, jr_str(jr_lit(" Portion Restored")));
+    if jexc != 0 {
+        return 0;
+    }
+    AbSqlTableUtil__uset_specialCharArray(v_this, jr_arrayOfStack(jk_bp0(10) && jk_bp(12) && jk_bp(13)));
+    if jexc != 0 {
+        return 0;
+    }
+    AbSqlTableUtil__uset_NEW_LINE(v_this, jr_str(jr_lit("~005Cn")));
+    if jexc != 0 {
+        return 0;
+    }
+    AbSqlTableUtil__uset_stringUtil(v_this, StringUtil__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    AbSqlTableUtil__uset_commonStrings(v_this, CommonStrings__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    AbSqlTableUtil__uset_commonSeps(v_this, CommonSeps__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    AbSqlTableUtil__uset_sqlStrings(v_this, SqlStrings__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function AbSqlTableUtil__init_0(v_this: Int64): Int64 {
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return AbSqlTableUtil__initFields(v_this);
+}
+function AbSqlTableUtil__new_0(): Int64 {
+    AbSqlTableUtil__clinit();
+    var v_this: Int64 = jnew(jcid_AbSqlTableUtil, jsize_AbSqlTableUtil);
+    AbSqlTableUtil__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function AbSqlTableUtil__s_getInstance_0(): Int64 {
+    AbSqlTableUtil__clinit();
+    return AbSqlTableUtil__sget_instance();
+}
+function AbSqlTableUtil__m_getOutputStream_2__pSS(v_this: Int64, p_backupPath: Int64, p_tableName: Int64): Int64 {
+    var l_backupPath: Int64 = p_backupPath;
+    var l_tableName: Int64 = p_tableName;
+    while true {
+        var l_fileName: Int64 = jr_concat(l_tableName, AbSqlTableUtil__uget_EXTENSION(v_this));
+        if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0()))) {
+            jm_putF_3__hSOS(AbSqlTableUtil__uget_logUtil(v_this), jr_concat(AbSqlTableUtil__uget_SAVING(v_this), l_tableName), v_this, AbSqlTableUtil__uget_METHOD_GET_OUTPUT_STREAM(v_this));
+            if jexc != 0 {
+                break;
+            }
+        }
+        var l_backupFilePath: Int64 = AbPath__new_2(l_backupPath, l_fileName);
+        if jexc != 0 {
+            break;
+        }
+        var l_backupFile: Int64 = AbFile__s_createAbFile_1__hO(l_backupFilePath);
+        if jexc != 0 {
+            break;
+        }
+        if jt(jm_exists_0(l_backupFile)) {
+            jm_backupFile_3__hOSS(v_this, l_backupFilePath, l_backupPath, l_tableName);
+            if jexc != 0 {
+                break;
+            }
+            jm_delete_0(l_backupFile);
+            if jexc != 0 {
+                break;
+            }
+        }
+        jm_createNewFile_0(l_backupFile);
+        if jexc != 0 {
+            break;
+        }
+        var l_outputStream: Int64 = AbFileOutputStream__new_1(l_backupFile);
+        if jexc != 0 {
+            break;
+        }
+        return l_outputStream;
+    }
+    if jexc != 0 && jr_catch(jcid_Exception) {
+        var l_e: Int64 = jexc;
+        jexc = 0;
+        if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0()))) {
+            jm_put_4__hSOSU(AbSqlTableUtil__uget_logUtil(v_this), jr_str(jr_lit("Create File")), v_this, AbSqlTableUtil__uget_METHOD_GET_OUTPUT_STREAM(v_this), l_e);
+            if jexc != 0 {
+                return 0;
+            }
+        }
+        return 0;
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function AbSqlTableUtil__m_backupFile_3__pOSS(v_this: Int64, p_path: Int64, p_backupPath: Int64, p_tableName: Int64): Int64 {
+    var l_path: Int64 = p_path;
+    var l_backupPath: Int64 = p_backupPath;
+    var l_tableName: Int64 = p_tableName;
+    while true {
+        var l_calendar: Int64 = Calendar__s_getInstance_0();
+        if jexc != 0 {
+            break;
+        }
+        var l_timeLong: Int64 = Long__new_1(jm_getTimeInMillis_0(l_calendar));
+        if jexc != 0 {
+            break;
+        }
+        var l_time: Int64 = jm_toString_0(l_timeLong);
+        if jexc != 0 {
+            break;
+        }
+        var l_stringBuffer: Int64 = StringMaker__new_0();
+        if jexc != 0 {
+            break;
+        }
+        var l_fileName: Int64 = jr_concat(l_tableName, AbSqlTableUtil__uget_EXTENSION(v_this));
+        jm_append_1__hS(l_stringBuffer, l_backupPath);
+        if jexc != 0 {
+            break;
+        }
+        jm_append_1__hS(l_stringBuffer, jgetf_SEPARATOR(AbPathData__s_getInstance_0()));
+        if jexc != 0 {
+            break;
+        }
+        jm_append_1__hS(l_stringBuffer, l_time);
+        if jexc != 0 {
+            break;
+        }
+        var l_backupAbPath: Int64 = AbPath__new_1(jm_toString_0(l_stringBuffer));
+        if jexc != 0 {
+            break;
+        }
+        if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0()))) {
+            jm_delete_2__hII(l_stringBuffer, 0, jm_length_0(l_stringBuffer));
+            if jexc != 0 {
+                break;
+            }
+            jm_append_1__hS(l_stringBuffer, AbSqlTableUtil__uget_SAVING_BACKUP_PATH(v_this));
+            if jexc != 0 {
+                break;
+            }
+            jm_append_1__hS(l_stringBuffer, jm_toFileSystemString_0(l_backupAbPath));
+            if jexc != 0 {
+                break;
+            }
+            jm_append_1__hS(l_stringBuffer, AbSqlTableUtil__uget_FILE_LABEL(v_this));
+            if jexc != 0 {
+                break;
+            }
+            jm_append_1__hS(l_stringBuffer, l_fileName);
+            if jexc != 0 {
+                break;
+            }
+            jm_putF_3__hSOS(AbSqlTableUtil__uget_logUtil(v_this), jm_toString_0(l_stringBuffer), v_this, AbSqlTableUtil__uget_METHOD_BACKUP_FILE(v_this));
+            if jexc != 0 {
+                break;
+            }
+        }
+        Directory__s_create_1__hO(l_backupAbPath);
+        if jexc != 0 {
+            break;
+        }
+        var l_backupFileBak: Int64 = AbFile__s_createAbFile_1__hS(jm_toFileSystemString_0(l_backupAbPath));
+        if jexc != 0 {
+            break;
+        }
+        jm_createNewFile_0(l_backupFileBak);
+        if jexc != 0 {
+            break;
+        }
+        jm_copy_2__hOO(FileUtil__s_getInstance_0(), l_path, l_backupAbPath);
+        if jexc != 0 {
+            break;
+        }
+        return 1;
+    }
+    if jexc != 0 && jr_catch(jcid_Exception) {
+        var l_e: Int64 = jexc;
+        jexc = 0;
+        if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0()))) {
+            jm_put_4__hSOSU(AbSqlTableUtil__uget_logUtil(v_this), jgetf_EXCEPTION(AbSqlTableUtil__uget_commonStrings(v_this)), v_this, AbSqlTableUtil__uget_METHOD_BACKUP_FILE(v_this), l_e);
+            if jexc != 0 {
+                return 0;
+            }
+        }
+        return 0;
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function AbSqlTableUtil__m_convertNewLines_1__pS(v_this: Int64, p_value: Int64): Int64 {
+    var l_value: Int64 = p_value;
+    var l_stringBuffer: Int64 = StringMaker__new_0();
+    if jexc != 0 {
+        return 0;
+    }
+    var l_index: Int64 = 0;
+    var l_lastIndex: Int64 = 0;
+    while l_index < jm_length_0(l_value) {
+        l_index = String__m_indexOfChar_2(l_value, jr_aget(AbSqlTableUtil__uget_specialCharArray(v_this), 0), l_lastIndex);
+        if jexc != 0 {
+            break;
+        }
+        if l_index != (-1) {
+            var l_nextLine: Int64 = jm_substring_2__hII(l_value, l_lastIndex, ji(l_index - 1));
+            if jexc != 0 {
+                break;
+            }
+            jm_append_1__hS(l_stringBuffer, l_nextLine);
+            if jexc != 0 {
+                break;
+            }
+            jm_append_1__hS(l_stringBuffer, AbSqlTableUtil__uget_NEW_LINE(v_this));
+            if jexc != 0 {
+                break;
+            }
+            l_lastIndex = ji(l_index + 1);
+        } else {
+            break;
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    if l_lastIndex < jm_length_0(l_value) {
+        jm_append_1__hS(l_stringBuffer, jm_substring_2__hII(l_value, l_lastIndex, jm_length_0(l_value)));
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    return jm_toString_0(l_stringBuffer);
+}
+function AbSqlTableUtil__m_backupTable_1__pO(v_this: Int64, p_abSqlTable: Int64): Int64 {
+    var l_abSqlTable: Int64 = p_abSqlTable;
+    var l_tableName: Int64 = jm_getTableName_0(l_abSqlTable);
+    if jexc != 0 {
+        return 0;
+    }
+    while true {
+        var l_count: Int64 = 0;
+        var l_sqlStatement: Int64 = jr_concat(jgetf_SELECT_ALL_FROM(AbSqlTableUtil__uget_sqlStrings(v_this)), l_tableName);
+        var l_path: Int64 = jr_concat(URLGLOBALS__s_getMainPath_0(), jgetf_BACKUP_PATH(PATH_GLOBALS__s_getInstance_0()));
+        if jexc != 0 {
+            break;
+        }
+        if jt(jnot(Directory__s_create_1__hO(AbPath__new_1(l_path)))) {
+            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0()))) {
+                jm_putF_3__hSOS(AbSqlTableUtil__uget_logUtil(v_this), jr_concat(AbSqlTableUtil__uget_ERROR_CREATING(v_this), l_path), v_this, AbSqlTableUtil__uget_METHOD_BACKUP_TABLE(v_this));
+                if jexc != 0 {
+                    break;
+                }
+            }
+        }
+        var l_rset: Int64 = jm_executeSQLStatement_1__hS(l_abSqlTable, l_sqlStatement);
+        if jexc != 0 {
+            break;
+        }
+        var l_rsmd: Int64 = jm_getMetaData_0(l_rset);
+        if jexc != 0 {
+            break;
+        }
+        var l_colNum: Int64 = jm_getColumnCount_0(l_rsmd);
+        if jexc != 0 {
+            break;
+        }
+        var l_QUERY_START: Int64 = jm_toString_0(jm_append_1__hU(jm_append_1__hS(jm_append_1__hS(StringBuilder__new_0(), jgetf_INSERT_INTO(AbSqlTableUtil__uget_sqlStrings(v_this))), l_tableName), jgetf_VALUES(AbSqlTableUtil__uget_sqlStrings(v_this))));
+        if jexc != 0 {
+            break;
+        }
+        var l_stringBuffer: Int64 = StringMaker__new_0();
+        if jexc != 0 {
+            break;
+        }
+        var l_outputStream: Int64 = jm_getOutputStream_2__hSS(v_this, l_path, l_tableName);
+        if jexc != 0 {
+            break;
+        }
+        while jt(jm_next_0(l_rset)) {
+            jm_delete_2__hII(l_stringBuffer, 0, jm_length_0(l_stringBuffer));
+            if jexc != 0 {
+                break;
+            }
+            jm_append_1__hS(l_stringBuffer, l_QUERY_START);
+            if jexc != 0 {
+                break;
+            }
+            {
+                var l_i: Int64 = 1;
+                var v_jfirst_N78376: Bool = true;
+                while true {
+                    if !v_jfirst_N78376 {
+                        l_i = ji(l_i + 1);
+                    }
+                    v_jfirst_N78376 = false;
+                    if !(l_i < l_colNum) {
+                        break;
+                    }
+                    var l_value: Int64 = jm_getString_1__hI(l_rset, l_i);
+                    if jexc != 0 {
+                        break;
+                    }
+                    jm_append_1(l_stringBuffer, jr_strOf(jm_convertNewLines_1__hS(v_this, l_value)));
+                    if jexc != 0 {
+                        break;
+                    }
+                    jm_append_1__hS(l_stringBuffer, jgetf_SINGLE_QUOTE_COMMA_SEP(AbSqlTableUtil__uget_sqlStrings(v_this)));
+                    if jexc != 0 {
+                        break;
+                    }
+                }
+            }
+            if jexc != 0 {
+                break;
+            }
+            jm_append_1__hU(l_stringBuffer, jm_getString_1__hI(l_rset, l_colNum));
+            if jexc != 0 {
+                break;
+            }
+            jm_append_1__hS(l_stringBuffer, AbSqlTableUtil__uget_END(v_this));
+            if jexc != 0 {
+                break;
+            }
+            var l_sqlStatementLine: Int64 = jm_toString_0(l_stringBuffer);
+            if jexc != 0 {
+                break;
+            }
+            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0()))) {
+                jm_putF_3__hSOS(AbSqlTableUtil__uget_logUtil(v_this), jr_concat(AbSqlTableUtil__uget_APPENDING(v_this), l_sqlStatementLine), v_this, AbSqlTableUtil__uget_METHOD_BACKUP_TABLE(v_this));
+                if jexc != 0 {
+                    break;
+                }
+            }
+            jm_write_1__hU(l_outputStream, jm_getBytes_0(l_sqlStatementLine));
+            if jexc != 0 {
+                break;
+            }
+        }
+        if jexc != 0 {
+            break;
+        }
+        jm_close_1__hO(StreamUtil__s_getInstance_0(), l_outputStream);
+        if jexc != 0 {
+            break;
+        }
+        return jr_concat(jr_concat(AbSqlTableUtil__uget_TABLE_LABEL(v_this), l_tableName), AbSqlTableUtil__uget_BACKUP_SUCCESS(v_this));
+    }
+    if jexc != 0 && jr_catch(jcid_Exception) {
+        var l_e: Int64 = jexc;
+        jexc = 0;
+        if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0()))) {
+            jm_put_4__hSOSU(AbSqlTableUtil__uget_logUtil(v_this), jr_str(jr_lit("Backup Table Failed~000ASQL Statement")), v_this, AbSqlTableUtil__uget_METHOD_BACKUP_TABLE(v_this), l_e);
+            if jexc != 0 {
+                return 0;
+            }
+        }
+        return jr_concat(jr_concat(AbSqlTableUtil__uget_TABLE_LABEL(v_this), l_tableName), jr_str(jr_lit(" Backup Failed")));
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function AbSqlTableUtil__m_restoreTable_2__pOO(v_this: Int64, p_abSqlTable: Int64, p_portion: Int64): Int64 {
+    var l_abSqlTable: Int64 = p_abSqlTable;
+    var l_portion: Int64 = p_portion;
+    var l_tableName: Int64 = jm_getTableName_0(l_abSqlTable);
+    if jexc != 0 {
+        return 0;
+    }
+    while true {
+        var l_path: Int64 = jr_concat(URLGLOBALS__s_getMainPath_0(), jgetf_BACKUP_PATH(PATH_GLOBALS__s_getInstance_0()));
+        if jexc != 0 {
+            break;
+        }
+        var l_current: Int64 = jm_intValue_0(jm_getCurrent_0(l_portion));
+        if jexc != 0 {
+            break;
+        }
+        if l_current == 0 {
+            if jt(Directory__s_create_1__hO(AbPath__new_1(l_path))) {
+                if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0()))) {
+                    jm_putF_3__hSOS(AbSqlTableUtil__uget_logUtil(v_this), jr_concat(AbSqlTableUtil__uget_ERROR_CREATING(v_this), l_path), v_this, AbSqlTableUtil__uget_METHOD_RESTORE_TABLE(v_this));
+                    if jexc != 0 {
+                        break;
+                    }
+                }
+            }
+        }
+        var l_backupFile: Int64 = AbFile__s_createAbFile_2__hSS(l_path, jr_concat(l_tableName, AbSqlTableUtil__uget_EXTENSION(v_this)));
+        if jexc != 0 {
+            break;
+        }
+        var l_bufferedLineReader: Int64 = BufferedLineReader__new_1(l_backupFile);
+        if jexc != 0 {
+            break;
+        }
+        var l_size: Int64 = jm_getSize_0(l_bufferedLineReader);
+        if jexc != 0 {
+            break;
+        }
+        var l_section: Int64 = jladd(jldiv(l_size, jm_intValue_0(jm_getTotal_0(l_portion))), 1);
+        if jexc != 0 {
+            break;
+        }
+        var l_start: Int64 = jlmul(l_section, l_current);
+        var l_end: Int64 = jladd(l_start, l_section);
+        if l_end > l_size {
+            l_end = l_size;
+        }
+        var l_stringBuffer: Int64 = StringMaker__new_0();
+        if jexc != 0 {
+            break;
+        }
+        jm_append_1__hS(l_stringBuffer, AbSqlTableUtil__uget_TOTAL_LABEL(v_this));
+        if jexc != 0 {
+            break;
+        }
+        jm_append_1(l_stringBuffer, jr_strOfLong(l_size));
+        if jexc != 0 {
+            break;
+        }
+        jm_append_1__hS(l_stringBuffer, AbSqlTableUtil__uget_SECTION_LABEL(v_this));
+        if jexc != 0 {
+            break;
+        }
+        jm_append_1(l_stringBuffer, jr_strOfLong(l_start));
+        if jexc != 0 {
+            break;
+        }
+        jm_append_1__hS(l_stringBuffer, AbSqlTableUtil__uget_DASH(v_this));
+        if jexc != 0 {
+            break;
+        }
+        jm_append_1(l_stringBuffer, jr_strOfLong(l_end));
+        if jexc != 0 {
+            break;
+        }
+        if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0()))) {
+            jm_putF_3__hSOS(AbSqlTableUtil__uget_logUtil(v_this), jm_toString_0(l_stringBuffer), v_this, AbSqlTableUtil__uget_METHOD_RESTORE_TABLE(v_this));
+            if jexc != 0 {
+                break;
+            }
+        }
+        jm_readUpToLines_1__hL(l_bufferedLineReader, l_start);
+        if jexc != 0 {
+            break;
+        }
+        var l_line: Int64 = jgetf_EMPTY_STRING(AbSqlTableUtil__uget_stringUtil(v_this));
+        while jm_getCurrent_0(l_bufferedLineReader) < l_end && jt(jm_ready_0(l_bufferedLineReader)) {
+            l_line = jm_readLine_0(l_bufferedLineReader);
+            if jexc != 0 {
+                break;
+            }
+            if jm_length_0(l_line) > 1 {
+                jm_executeSQLStatement_1__hS(l_abSqlTable, l_line);
+                if jexc != 0 {
+                    break;
+                }
+            }
+        }
+        if jexc != 0 {
+            break;
+        }
+        jm_append_1__hS(l_stringBuffer, jgetf_SPACE(AbSqlTableUtil__uget_commonSeps(v_this)));
+        if jexc != 0 {
+            break;
+        }
+        jm_append_1__hS(l_stringBuffer, AbSqlTableUtil__uget_TABLE_LABEL(v_this));
+        if jexc != 0 {
+            break;
+        }
+        jm_append_1__hS(l_stringBuffer, l_tableName);
+        if jexc != 0 {
+            break;
+        }
+        jm_append_1__hS(l_stringBuffer, AbSqlTableUtil__uget_PORTION_RESTORED(v_this));
+        if jexc != 0 {
+            break;
+        }
+        return jm_toString_0(l_stringBuffer);
+    }
+    if jexc != 0 && jr_catch(jcid_Exception) {
+        var l_e: Int64 = jexc;
+        jexc = 0;
+        if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0()))) {
+            jm_put_4__hSOSU(AbSqlTableUtil__uget_logUtil(v_this), jr_str(jr_lit("Restore Table Failed~000ASQL Statement")), v_this, AbSqlTableUtil__uget_METHOD_RESTORE_TABLE(v_this), l_e);
+            if jexc != 0 {
+                return 0;
+            }
+        }
+        var l_stringBuffer_d1: Int64 = StringMaker__new_0();
+        if jexc != 0 {
+            return 0;
+        }
+        jm_append_1__hS(l_stringBuffer_d1, AbSqlTableUtil__uget_TABLE_LABEL(v_this));
+        if jexc != 0 {
+            return 0;
+        }
+        jm_append_1__hS(l_stringBuffer_d1, l_tableName);
+        if jexc != 0 {
+            return 0;
+        }
+        jm_append_1__hS(l_stringBuffer_d1, jr_str(jr_lit(" Restoration Failed")));
+        if jexc != 0 {
+            return 0;
+        }
+        return jm_toString_0(l_stringBuffer_d1);
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+

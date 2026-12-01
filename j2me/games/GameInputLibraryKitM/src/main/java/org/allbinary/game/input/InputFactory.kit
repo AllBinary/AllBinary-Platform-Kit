@@ -1,0 +1,126 @@
+// jpackage org.allbinary.game.input
+// jclass InputFactory extends Object
+// jfield InputFactory logUtil commonStrings KEY_CODE_LABEL DEVICE_ID_LABEL MAX inputIntegerArray NO_INPUT
+var InputFactory__sinit: Int64 = 0;
+var InputFactory__sv_instance: Int64 = 0;
+function InputFactory__sget_instance(): Int64 {
+    InputFactory__clinit();
+    return InputFactory__sv_instance;
+}
+function InputFactory__sset_instance(v_v: Int64): Int64 {
+    InputFactory__clinit();
+    InputFactory__sv_instance = v_v;
+    return v_v;
+}
+function InputFactory__clinit(): Int64 {
+    if InputFactory__sinit != 0 {
+        return 0;
+    }
+    InputFactory__sinit = 1;
+    Object__clinit();
+    InputFactory__sv_instance = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0());
+    return 0;
+}
+function InputFactory__initFields(v_this: Int64): Int64 {
+    InputFactory__uset_logUtil(v_this, LogUtil__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    InputFactory__uset_commonStrings(v_this, CommonStrings__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    InputFactory__uset_KEY_CODE_LABEL(v_this, jr_str(jr_lit("KeyCode: ")));
+    if jexc != 0 {
+        return 0;
+    }
+    InputFactory__uset_DEVICE_ID_LABEL(v_this, jr_str(jr_lit("DeviceId: ")));
+    if jexc != 0 {
+        return 0;
+    }
+    InputFactory__uset_MAX(v_this, jm_getMin_0(SmallIntegerSingletonFactory__s_getInstance_0()));
+    if jexc != 0 {
+        return 0;
+    }
+    InputFactory__uset_inputIntegerArray(v_this, jr_newArray(InputFactory__uget_MAX(v_this)));
+    if jexc != 0 {
+        return 0;
+    }
+    InputFactory__uset_NO_INPUT(v_this, Input__new_2(0, jgetf_UNKNOWN(InputFactory__uget_commonStrings(v_this))));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function InputFactory__s_getInstance_0(): Int64 {
+    InputFactory__clinit();
+    if InputFactory__sget_instance() == jgetf_NULL_OBJECT(NullUtil__s_getInstance_0()) {
+        InputFactory__sset_instance(InputFactory__new_0());
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    return InputFactory__sget_instance();
+}
+function InputFactory__init_0(v_this: Int64): Int64 {
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    InputFactory__initFields(v_this);
+    var l_size: Int64 = jr_alen(InputFactory__uget_inputIntegerArray(v_this));
+    {
+        var l_index: Int64 = 0;
+        var v_jfirst_N68488: Bool = true;
+        while true {
+            if !v_jfirst_N68488 {
+                l_index = ji(l_index + 1);
+            }
+            v_jfirst_N68488 = false;
+            if !(l_index < l_size) {
+                break;
+            }
+            jr_aset(InputFactory__uget_inputIntegerArray(v_this), l_index, InputFactory__uget_NO_INPUT(v_this));
+            if jexc != 0 {
+                break;
+            }
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function InputFactory__new_0(): Int64 {
+    InputFactory__clinit();
+    var v_this: Int64 = jnew(jcid_InputFactory, jsize_InputFactory);
+    InputFactory__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function InputFactory__m_add_2__pIO(v_this: Int64, p_id: Int64, p_input: Int64): Int64 {
+    var l_id: Int64 = p_id;
+    var l_input: Int64 = p_input;
+    jr_aset(InputFactory__uget_inputIntegerArray(v_this), l_id, l_input);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function InputFactory__m_getInstanceById_1__pI(v_this: Int64, p_id: Int64): Int64 {
+    var l_id: Int64 = p_id;
+    if l_id < 0 {
+        l_id = ji(0 - l_id);
+    }
+    if l_id > jr_alen(InputFactory__uget_inputIntegerArray(v_this)) {
+        jm_putF_3__hSOS(InputFactory__uget_logUtil(v_this), jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(StringMaker__new_0(), jr_str(jr_lit("Warning id: "))), l_id)), v_this, jgetf_GET_INSTANCE(InputFactory__uget_commonStrings(v_this)));
+        if jexc != 0 {
+            return 0;
+        }
+        return InputFactory__uget_NO_INPUT(v_this);
+    }
+    return jr_aget(InputFactory__uget_inputIntegerArray(v_this), l_id);
+}
+

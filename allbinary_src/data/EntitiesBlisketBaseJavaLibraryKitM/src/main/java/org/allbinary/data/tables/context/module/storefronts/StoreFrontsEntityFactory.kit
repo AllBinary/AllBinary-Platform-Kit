@@ -1,0 +1,76 @@
+// jpackage org.allbinary.data.tables.context.module.storefronts
+// jclass StoreFrontsEntityFactory extends Object
+// jfield StoreFrontsEntityFactory logUtil
+var StoreFrontsEntityFactory__sinit: Int64 = 0;
+var StoreFrontsEntityFactory__sv_instance: Int64 = 0;
+function StoreFrontsEntityFactory__sget_instance(): Int64 {
+    StoreFrontsEntityFactory__clinit();
+    return StoreFrontsEntityFactory__sv_instance;
+}
+function StoreFrontsEntityFactory__sset_instance(v_v: Int64): Int64 {
+    StoreFrontsEntityFactory__clinit();
+    StoreFrontsEntityFactory__sv_instance = v_v;
+    return v_v;
+}
+function StoreFrontsEntityFactory__clinit(): Int64 {
+    if StoreFrontsEntityFactory__sinit != 0 {
+        return 0;
+    }
+    StoreFrontsEntityFactory__sinit = 1;
+    Object__clinit();
+    StoreFrontsEntityFactory__sv_instance = StoreFrontsEntityFactory__new_0();
+    return 0;
+}
+function StoreFrontsEntityFactory__initFields(v_this: Int64): Int64 {
+    StoreFrontsEntityFactory__uset_logUtil(v_this, LogUtil__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function StoreFrontsEntityFactory__s_getInstance_0(): Int64 {
+    StoreFrontsEntityFactory__clinit();
+    return StoreFrontsEntityFactory__sget_instance();
+}
+function StoreFrontsEntityFactory__init_0(v_this: Int64): Int64 {
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    StoreFrontsEntityFactory__initFields(v_this);
+    return 0;
+}
+function StoreFrontsEntityFactory__new_0(): Int64 {
+    StoreFrontsEntityFactory__clinit();
+    var v_this: Int64 = jnew(jcid_StoreFrontsEntityFactory, jsize_StoreFrontsEntityFactory);
+    StoreFrontsEntityFactory__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function StoreFrontsEntityFactory__m_getStoreFrontsEntityInstance_0(v_this: Int64): Int64 {
+    while true {
+        return StoreFrontsEntity__new_0();
+    }
+    if jexc != 0 && jr_catch(jcid_Exception) {
+        var l_e: Int64 = jexc;
+        jexc = 0;
+        var l_commonStrings: Int64 = CommonStrings__s_getInstance_0();
+        if jexc != 0 {
+            return 0;
+        }
+        if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_ENTITYFACTORYERROR(LogConfigTypeFactory__s_getInstance_0()))) {
+            jm_put_4__hSOSU(StoreFrontsEntityFactory__uget_logUtil(v_this), jgetf_EXCEPTION(l_commonStrings), v_this, jgetf_GET_INSTANCE(l_commonStrings), l_e);
+            if jexc != 0 {
+                return 0;
+            }
+        }
+        return 0;
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+

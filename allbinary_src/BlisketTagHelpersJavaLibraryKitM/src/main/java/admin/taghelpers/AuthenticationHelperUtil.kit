@@ -1,0 +1,103 @@
+// jpackage admin.taghelpers
+// jclass AuthenticationHelperUtil extends Object
+// jfield AuthenticationHelperUtil logUtil
+var AuthenticationHelperUtil__sinit: Int64 = 0;
+var AuthenticationHelperUtil__sv_instance: Int64 = 0;
+function AuthenticationHelperUtil__sget_instance(): Int64 {
+    AuthenticationHelperUtil__clinit();
+    return AuthenticationHelperUtil__sv_instance;
+}
+function AuthenticationHelperUtil__sset_instance(v_v: Int64): Int64 {
+    AuthenticationHelperUtil__clinit();
+    AuthenticationHelperUtil__sv_instance = v_v;
+    return v_v;
+}
+function AuthenticationHelperUtil__clinit(): Int64 {
+    if AuthenticationHelperUtil__sinit != 0 {
+        return 0;
+    }
+    AuthenticationHelperUtil__sinit = 1;
+    Object__clinit();
+    AuthenticationHelperUtil__sv_instance = AuthenticationHelperUtil__new_0();
+    return 0;
+}
+function AuthenticationHelperUtil__initFields(v_this: Int64): Int64 {
+    AuthenticationHelperUtil__uset_logUtil(v_this, LogUtil__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function AuthenticationHelperUtil__init_0(v_this: Int64): Int64 {
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return AuthenticationHelperUtil__initFields(v_this);
+}
+function AuthenticationHelperUtil__new_0(): Int64 {
+    AuthenticationHelperUtil__clinit();
+    var v_this: Int64 = jnew(jcid_AuthenticationHelperUtil, jsize_AuthenticationHelperUtil);
+    AuthenticationHelperUtil__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function AuthenticationHelperUtil__s_getInstance_0(): Int64 {
+    AuthenticationHelperUtil__clinit();
+    return AuthenticationHelperUtil__sget_instance();
+}
+function AuthenticationHelperUtil__m_isAuthorized_2__pOS(v_this: Int64, p_authenticationHelper: Int64, p_filePath: Int64): Int64 {
+    var l_authenticationHelper: Int64 = p_authenticationHelper;
+    var l_filePath: Int64 = p_filePath;
+    if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0()))) {
+        jm_putF_3__hSOS(AuthenticationHelperUtil__uget_logUtil(v_this), jr_concat(jgetf_START(CommonLabels__s_getInstance_0()), l_filePath), v_this, jr_str(jr_lit("isAuthorized()")));
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    var l_endIndex: Int64 = jm_getLastSeparatorIndex_1__hS(HttpRequestUtil__s_getInstance_0(), l_filePath);
+    if jexc != 0 {
+        return 0;
+    }
+    var l_fullPath: Int64 = AbPath__new_2(jr_concat(URLGLOBALS__s_getWebappPath_0(), jm_substring_2__hII(l_filePath, 0, l_endIndex)), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()));
+    if jexc != 0 {
+        return 0;
+    }
+    var l_downloadFilePermissions: Int64 = HttpFilePermissions__new_1(l_fullPath);
+    if jexc != 0 {
+        return 0;
+    }
+    var l_userRoles: Int64 = jm_getUserRoles_0(l_downloadFilePermissions);
+    if jexc != 0 {
+        return 0;
+    }
+    var l_userRole: Int64 = jm_getRole_0(l_authenticationHelper);
+    if jexc != 0 {
+        return 0;
+    }
+    var l_basicUserRole: Int64 = jm_getBasicUserRole_0(l_userRole);
+    if jexc != 0 {
+        return 0;
+    }
+    if jt(jm_contains_1__hO(l_userRoles, l_basicUserRole)) {
+        if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()))) {
+            jm_putF_3__hSOS(AuthenticationHelperUtil__uget_logUtil(v_this), jr_str(jr_lit("Authorized")), v_this, jr_str(jr_lit("isAuthorized()")));
+            if jexc != 0 {
+                return 0;
+            }
+        }
+        return 1;
+    } else {
+        if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()))) {
+            jm_putF_3__hSOS(AuthenticationHelperUtil__uget_logUtil(v_this), jr_concat(jr_str(jr_lit("Not Authorized: ")), jm_toString_0(l_basicUserRole)), v_this, jr_str(jr_lit("isAuthorized()")));
+            if jexc != 0 {
+                return 0;
+            }
+        }
+        return 0;
+    }
+    return 0;
+}
+

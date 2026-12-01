@@ -1,0 +1,52 @@
+// jpackage org.allbinary.game.input
+// jclass GameInputLayerProcessor extends LayerProcessor
+var GameInputLayerProcessor__sinit: Int64 = 0;
+function GameInputLayerProcessor__clinit(): Int64 {
+    if GameInputLayerProcessor__sinit != 0 {
+        return 0;
+    }
+    GameInputLayerProcessor__sinit = 1;
+    LayerProcessor__clinit();
+    return 0;
+}
+function GameInputLayerProcessor__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function GameInputLayerProcessor__init_0(v_this: Int64): Int64 {
+    LayerProcessor__init_1(v_this, GameInputLayerManager__new_0());
+    if jexc != 0 {
+        return 0;
+    }
+    GameInputLayerProcessor__initFields(v_this);
+    return 0;
+}
+function GameInputLayerProcessor__new_0(): Int64 {
+    GameInputLayerProcessor__clinit();
+    var v_this: Int64 = jnew(jcid_GameInputLayerProcessor, jsize_GameInputLayerProcessor);
+    GameInputLayerProcessor__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function GameInputLayerProcessor__m_processAt_3__pOOI(v_this: Int64, p_allBinaryLayerManager: Int64, p_layerInterface: Int64, p_index: Int64): Int64 {
+    var l_allBinaryLayerManager: Int64 = p_allBinaryLayerManager;
+    var l_layerInterface: Int64 = p_layerInterface;
+    var l_index: Int64 = p_index;
+    var l_gameInputInterface: Int64 = l_layerInterface;
+    jm_processInput_1__hO(l_gameInputInterface, l_allBinaryLayerManager);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function GameInputLayerProcessor__m_isProcessorLayer_1__pO(v_this: Int64, p_layerInterface: Int64): Int64 {
+    var l_layerInterface: Int64 = p_layerInterface;
+    if jt(jm_implmentsGameInputInterface_0(l_layerInterface)) {
+        return 1;
+    } else {
+        return 0;
+    }
+    return 0;
+}
+

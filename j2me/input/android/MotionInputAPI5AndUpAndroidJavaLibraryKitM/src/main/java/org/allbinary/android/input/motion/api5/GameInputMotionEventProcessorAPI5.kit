@@ -1,0 +1,259 @@
+// jpackage org.allbinary.android.input.motion.api5
+// jclass GameInputMotionEventProcessorAPI5 extends BaseGameInputMotionEventProcessor
+// jfield GameInputMotionEventProcessorAPI5 logUtil displayInfo motionRecognizerArray TOTAL_MINUS_ONE
+var GameInputMotionEventProcessorAPI5__sinit: Int64 = 0;
+var GameInputMotionEventProcessorAPI5__sv_instance: Int64 = 0;
+function GameInputMotionEventProcessorAPI5__sget_instance(): Int64 {
+    GameInputMotionEventProcessorAPI5__clinit();
+    return GameInputMotionEventProcessorAPI5__sv_instance;
+}
+function GameInputMotionEventProcessorAPI5__sset_instance(v_v: Int64): Int64 {
+    GameInputMotionEventProcessorAPI5__clinit();
+    GameInputMotionEventProcessorAPI5__sv_instance = v_v;
+    return v_v;
+}
+function GameInputMotionEventProcessorAPI5__clinit(): Int64 {
+    if GameInputMotionEventProcessorAPI5__sinit != 0 {
+        return 0;
+    }
+    GameInputMotionEventProcessorAPI5__sinit = 1;
+    BaseGameInputMotionEventProcessor__clinit();
+    GameInputMotionEventProcessorAPI5__sv_instance = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0());
+    return 0;
+}
+function GameInputMotionEventProcessorAPI5__initFields(v_this: Int64): Int64 {
+    GameInputMotionEventProcessorAPI5__uset_logUtil(v_this, LogUtil__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    GameInputMotionEventProcessorAPI5__uset_displayInfo(v_this, DisplayInfoSingleton__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function GameInputMotionEventProcessorAPI5__s_getInstance_0(): Int64 {
+    GameInputMotionEventProcessorAPI5__clinit();
+    if GameInputMotionEventProcessorAPI5__sget_instance() == jgetf_NULL_OBJECT(NullUtil__s_getInstance_0()) {
+        GameInputMotionEventProcessorAPI5__sset_instance(GameInputMotionEventProcessorAPI5__new_0());
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    return GameInputMotionEventProcessorAPI5__sget_instance();
+}
+function GameInputMotionEventProcessorAPI5__init_0(v_this: Int64): Int64 {
+    BaseGameInputMotionEventProcessor__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    GameInputMotionEventProcessorAPI5__initFields(v_this);
+    var l_size: Int64 = jgetf_MAX_POINTERS(GameInputMotionInfoAPI5__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    GameInputMotionEventProcessorAPI5__uset_motionRecognizerArray(v_this, jr_newArray(l_size));
+    if jexc != 0 {
+        return 0;
+    }
+    GameInputMotionEventProcessorAPI5__uset_TOTAL_MINUS_ONE(v_this, l_size);
+    {
+        var l_index: Int64 = 0;
+        var v_jfirst_N69629: Bool = true;
+        while true {
+            if !v_jfirst_N69629 {
+                l_index = ji(l_index + 1);
+            }
+            v_jfirst_N69629 = false;
+            if !(l_index < l_size) {
+                break;
+            }
+            jr_aset(GameInputMotionEventProcessorAPI5__uget_motionRecognizerArray(v_this), l_index, AllMotionRecognizer__new_0());
+            if jexc != 0 {
+                break;
+            }
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function GameInputMotionEventProcessorAPI5__new_0(): Int64 {
+    GameInputMotionEventProcessorAPI5__clinit();
+    var v_this: Int64 = jnew(jcid_GameInputMotionEventProcessorAPI5, jsize_GameInputMotionEventProcessorAPI5);
+    GameInputMotionEventProcessorAPI5__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function GameInputMotionEventProcessorAPI5__m_isValid_1__pI(v_this: Int64, p_pointerId: Int64): Int64 {
+    var l_pointerId: Int64 = p_pointerId;
+    if l_pointerId > GameInputMotionEventProcessorAPI5__uget_TOTAL_MINUS_ONE(v_this) {
+        var l_message: Int64 = jr_str(jr_lit("Log that the pointer Ids are not what would be expected or Android has more than what I set my stuff to support pointerId: "));
+        ForcedLogUtil__s_log_2__hSO(jr_concat(l_message, jr_strOfLong(l_pointerId)), v_this);
+        if jexc != 0 {
+            return 0;
+        }
+        return 0;
+    } else {
+        return 1;
+    }
+    return 0;
+}
+function GameInputMotionEventProcessorAPI5__m_process_1__pO(v_this: Int64, p_motionEvent: Int64): Int64 {
+    var l_motionEvent: Int64 = p_motionEvent;
+    while true {
+        var l_action: Int64 = jm_getAction_0(l_motionEvent);
+        if jexc != 0 {
+            break;
+        }
+        var l_total: Int64 = jr_alen(GameInputMotionEventProcessorAPI5__uget_motionRecognizerArray(v_this));
+        if l_total > jm_getPointerCount_0(l_motionEvent) {
+            l_total = jm_getPointerCount_0(l_motionEvent);
+            if jexc != 0 {
+                break;
+            }
+        } else {
+            var l_message: Int64 = jr_str(jr_lit("Log that Android has more pointers than I have expected so increase it motionEvent.getPointerCount(): "));
+            ForcedLogUtil__s_log_2__hSO(jr_concat(l_message, jr_strOf(jm_getPointerCount_0(l_motionEvent))), v_this);
+            if jexc != 0 {
+                break;
+            }
+        }
+        var l_totalMinusOne: Int64 = ji(l_total - 1);
+        if l_action == MotionEvent__sget_ACTION_DOWN() {
+            {
+                var l_pointerIndex: Int64 = l_totalMinusOne;
+                var v_jfirst_N71572: Bool = true;
+                while true {
+                    if !v_jfirst_N71572 {
+                        l_pointerIndex = ji(l_pointerIndex - 1);
+                    }
+                    v_jfirst_N71572 = false;
+                    if !jk_ge(l_pointerIndex, 0) {
+                        break;
+                    }
+                    var l_pointerId: Int64 = jm_getPointerId_1__hI(l_motionEvent, l_pointerIndex);
+                    if jexc != 0 {
+                        break;
+                    }
+                    if jt(jm_isValid_1__hI(v_this, l_pointerId)) {
+                        var l_scalableListener: Int64 = jm_getScalableListener_0(GameInputMotionEventProcessorAPI5__uget_displayInfo(v_this));
+                        if jexc != 0 {
+                            break;
+                        }
+                        var l_x: Int64 = ji(jd2f(jd(jf(ji(jm_getX_1__hI(l_motionEvent, l_pointerIndex) - jm_getLeft_0(GameInputMotionEventProcessorAPI5__uget_displayInfo(v_this)))) / jf(jm_getRatio_1__hD(l_scalableListener, jm_getRatio_0(GameInputMotionEventProcessorAPI5__uget_displayInfo(v_this)))))));
+                        if jexc != 0 {
+                            break;
+                        }
+                        var l_y: Int64 = ji(jd2f(jd(jf(ji(jm_getY_1__hI(l_motionEvent, l_pointerIndex) - jm_getTop_0(GameInputMotionEventProcessorAPI5__uget_displayInfo(v_this)))) / jf(jm_getRatio_1__hD(l_scalableListener, jm_getRatio_0(GameInputMotionEventProcessorAPI5__uget_displayInfo(v_this)))))));
+                        if jexc != 0 {
+                            break;
+                        }
+                        jm_processStartMotionEvent_4__hIIUI(jr_aget(GameInputMotionEventProcessorAPI5__uget_motionRecognizerArray(v_this), l_pointerId), l_x, l_y, jm_getDeviceId_0(l_motionEvent), 0);
+                        if jexc != 0 {
+                            break;
+                        }
+                    }
+                }
+            }
+            if jexc != 0 {
+                break;
+            }
+        } else if l_action == MotionEvent__sget_ACTION_UP() || l_action == MotionEvent__sget_ACTION_CANCEL() {
+            {
+                var l_pointerIndex_d1: Int64 = l_totalMinusOne;
+                var v_jfirst_N70985: Bool = true;
+                while true {
+                    if !v_jfirst_N70985 {
+                        l_pointerIndex_d1 = ji(l_pointerIndex_d1 - 1);
+                    }
+                    v_jfirst_N70985 = false;
+                    if !jk_ge(l_pointerIndex_d1, 0) {
+                        break;
+                    }
+                    var l_pointerId_d1: Int64 = jm_getPointerId_1__hI(l_motionEvent, l_pointerIndex_d1);
+                    if jexc != 0 {
+                        break;
+                    }
+                    if jt(jm_isValid_1__hI(v_this, l_pointerId_d1)) {
+                        var l_scalableListener_d1: Int64 = jm_getScalableListener_0(GameInputMotionEventProcessorAPI5__uget_displayInfo(v_this));
+                        if jexc != 0 {
+                            break;
+                        }
+                        var l_x_d1: Int64 = ji(jd2f(jd(jf(ji(jm_getX_1__hI(l_motionEvent, l_pointerIndex_d1) - jm_getLeft_0(GameInputMotionEventProcessorAPI5__uget_displayInfo(v_this)))) / jf(jm_getRatio_1__hD(l_scalableListener_d1, jm_getRatio_0(GameInputMotionEventProcessorAPI5__uget_displayInfo(v_this)))))));
+                        if jexc != 0 {
+                            break;
+                        }
+                        var l_y_d1: Int64 = ji(jd2f(jd(jf(ji(jm_getY_1__hI(l_motionEvent, l_pointerIndex_d1) - jm_getTop_0(GameInputMotionEventProcessorAPI5__uget_displayInfo(v_this)))) / jf(jm_getRatio_1__hD(l_scalableListener_d1, jm_getRatio_0(GameInputMotionEventProcessorAPI5__uget_displayInfo(v_this)))))));
+                        if jexc != 0 {
+                            break;
+                        }
+                        jm_processEndMotionEvent_4__hIIUI(jr_aget(GameInputMotionEventProcessorAPI5__uget_motionRecognizerArray(v_this), l_pointerId_d1), l_x_d1, l_y_d1, jm_getDeviceId_0(l_motionEvent), 0);
+                        if jexc != 0 {
+                            break;
+                        }
+                    }
+                }
+            }
+            if jexc != 0 {
+                break;
+            }
+        } else if l_action == MotionEvent__sget_ACTION_MOVE() {
+            {
+                var l_pointerIndex_d2: Int64 = l_totalMinusOne;
+                var v_jfirst_N70406: Bool = true;
+                while true {
+                    if !v_jfirst_N70406 {
+                        l_pointerIndex_d2 = ji(l_pointerIndex_d2 - 1);
+                    }
+                    v_jfirst_N70406 = false;
+                    if !jk_ge(l_pointerIndex_d2, 0) {
+                        break;
+                    }
+                    var l_pointerId_d2: Int64 = jm_getPointerId_1__hI(l_motionEvent, l_pointerIndex_d2);
+                    if jexc != 0 {
+                        break;
+                    }
+                    if jt(jm_isValid_1__hI(v_this, l_pointerId_d2)) {
+                        var l_scalableListener_d2: Int64 = jm_getScalableListener_0(GameInputMotionEventProcessorAPI5__uget_displayInfo(v_this));
+                        if jexc != 0 {
+                            break;
+                        }
+                        var l_x_d2: Int64 = ji(jd2f(jd(jf(ji(jm_getX_1__hI(l_motionEvent, l_pointerIndex_d2) - jm_getLeft_0(GameInputMotionEventProcessorAPI5__uget_displayInfo(v_this)))) / jf(jm_getRatio_1__hD(l_scalableListener_d2, jm_getRatio_0(GameInputMotionEventProcessorAPI5__uget_displayInfo(v_this)))))));
+                        if jexc != 0 {
+                            break;
+                        }
+                        var l_y_d2: Int64 = ji(jd2f(jd(jf(ji(jm_getY_1__hI(l_motionEvent, l_pointerIndex_d2) - jm_getTop_0(GameInputMotionEventProcessorAPI5__uget_displayInfo(v_this)))) / jf(jm_getRatio_1__hD(l_scalableListener_d2, jm_getRatio_0(GameInputMotionEventProcessorAPI5__uget_displayInfo(v_this)))))));
+                        if jexc != 0 {
+                            break;
+                        }
+                        jm_processDraggedMotionEvent_4__hIIUI(jr_aget(GameInputMotionEventProcessorAPI5__uget_motionRecognizerArray(v_this), l_pointerId_d2), l_x_d2, l_y_d2, jm_getDeviceId_0(l_motionEvent), 0);
+                        if jexc != 0 {
+                            break;
+                        }
+                    }
+                }
+            }
+            if jexc != 0 {
+                break;
+            }
+        }
+        break;
+    }
+    if jexc != 0 && jr_catch(jcid_Exception) {
+        var l_e: Int64 = jexc;
+        jexc = 0;
+        jm_put_4__hSOSU(GameInputMotionEventProcessorAPI5__uget_logUtil(v_this), jgetf_EXCEPTION(GameInputMotionEventProcessorAPI5__uget_commonStrings(v_this)), v_this, jgetf_PROCESS(GameInputMotionEventProcessorAPI5__uget_commonStrings(v_this)), l_e);
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+

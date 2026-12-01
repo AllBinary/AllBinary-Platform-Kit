@@ -1,0 +1,68 @@
+// jpackage org.allbinary.game.ag.ai.sequence
+// jclass ComboSequenceAI extends SequenceAI
+var ComboSequenceAI__sinit: Int64 = 0;
+function ComboSequenceAI__clinit(): Int64 {
+    if ComboSequenceAI__sinit != 0 {
+        return 0;
+    }
+    ComboSequenceAI__sinit = 1;
+    SequenceAI__clinit();
+    return 0;
+}
+function ComboSequenceAI__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function ComboSequenceAI__init_3(v_this: Int64, p_artificialIntelligenceInterface: Int64, p_ownerLayerInterface: Int64, p_gameInput: Int64): Int64 {
+    var l_artificialIntelligenceInterface: Int64 = p_artificialIntelligenceInterface;
+    var l_ownerLayerInterface: Int64 = p_ownerLayerInterface;
+    var l_gameInput: Int64 = p_gameInput;
+    SequenceAI__init_3(v_this, l_artificialIntelligenceInterface, l_ownerLayerInterface, l_gameInput);
+    if jexc != 0 {
+        return 0;
+    }
+    ComboSequenceAI__initFields(v_this);
+    return 0;
+}
+function ComboSequenceAI__new_3(p_artificialIntelligenceInterface: Int64, p_ownerLayerInterface: Int64, p_gameInput: Int64): Int64 {
+    ComboSequenceAI__clinit();
+    var v_this: Int64 = jnew(jcid_ComboSequenceAI, jsize_ComboSequenceAI);
+    ComboSequenceAI__init_3(v_this, p_artificialIntelligenceInterface, p_ownerLayerInterface, p_gameInput);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function ComboSequenceAI__m_processAI_1__pO(v_this: Int64, p_allBinaryLayerManager: Int64): Int64 {
+    var l_allBinaryLayerManager: Int64 = p_allBinaryLayerManager;
+    var l_artificialIntelligenceInterfaceArray: Int64 = jm_getArtificialIntelligenceInterface_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    var l_size: Int64 = jr_alen(l_artificialIntelligenceInterfaceArray);
+    {
+        var l_index: Int64 = 0;
+        var v_jfirst_N70244: Bool = true;
+        while true {
+            if !v_jfirst_N70244 {
+                l_index = ji(l_index + 1);
+            }
+            v_jfirst_N70244 = false;
+            if !(l_index < l_size) {
+                break;
+            }
+            jm_setIndex_1__hI(v_this, l_index);
+            if jexc != 0 {
+                break;
+            }
+            SequenceAI__m_processAI_1__hO(v_this, l_allBinaryLayerManager);
+            if jexc != 0 {
+                break;
+            }
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+

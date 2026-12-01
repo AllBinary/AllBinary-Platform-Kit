@@ -1,0 +1,61 @@
+// jpackage org.allbinary.business.init.db
+// jclass StaticPagesDbInitInfo extends DbInitInfo
+var StaticPagesDbInitInfo__sinit: Int64 = 0;
+var StaticPagesDbInitInfo__sv_INITFILE: Int64 = 0;
+function StaticPagesDbInitInfo__sget_INITFILE(): Int64 {
+    StaticPagesDbInitInfo__clinit();
+    return StaticPagesDbInitInfo__sv_INITFILE;
+}
+function StaticPagesDbInitInfo__sset_INITFILE(v_v: Int64): Int64 {
+    StaticPagesDbInitInfo__clinit();
+    StaticPagesDbInitInfo__sv_INITFILE = v_v;
+    return v_v;
+}
+function StaticPagesDbInitInfo__clinit(): Int64 {
+    if StaticPagesDbInitInfo__sinit != 0 {
+        return 0;
+    }
+    StaticPagesDbInitInfo__sinit = 1;
+    DbInitInfo__clinit();
+    StaticPagesDbInitInfo__sv_INITFILE = jr_str(jr_lit("staticpagesbinitdata.dat"));
+    return 0;
+}
+function StaticPagesDbInitInfo__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function StaticPagesDbInitInfo__init_0(v_this: Int64): Int64 {
+    DbInitInfo__init_2(v_this, StaticPagesDbInitInfo__uget_INITFILE(v_this), 1);
+    if jexc != 0 {
+        return 0;
+    }
+    StaticPagesDbInitInfo__initFields(v_this);
+    return 0;
+}
+function StaticPagesDbInitInfo__new_0(): Int64 {
+    StaticPagesDbInitInfo__clinit();
+    var v_this: Int64 = jnew(jcid_StaticPagesDbInitInfo, jsize_StaticPagesDbInitInfo);
+    StaticPagesDbInitInfo__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function StaticPagesDbInitInfo__init_1(v_this: Int64, p_read: Int64): Int64 {
+    var l_read: Int64 = p_read;
+    DbInitInfo__init_2(v_this, StaticPagesDbInitInfo__uget_INITFILE(v_this), l_read);
+    if jexc != 0 {
+        return 0;
+    }
+    StaticPagesDbInitInfo__initFields(v_this);
+    return 0;
+}
+function StaticPagesDbInitInfo__new_1(p_read: Int64): Int64 {
+    StaticPagesDbInitInfo__clinit();
+    var v_this: Int64 = jnew(jcid_StaticPagesDbInitInfo, jsize_StaticPagesDbInitInfo);
+    StaticPagesDbInitInfo__init_1(v_this, p_read);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+

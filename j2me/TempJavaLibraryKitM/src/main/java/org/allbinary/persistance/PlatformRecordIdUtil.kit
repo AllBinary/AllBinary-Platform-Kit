@@ -1,0 +1,56 @@
+// jpackage org.allbinary.persistance
+// jclass PlatformRecordIdUtil extends Object
+// jfield PlatformRecordIdUtil PLATFORM_SHORT_NAME
+var PlatformRecordIdUtil__sinit: Int64 = 0;
+var PlatformRecordIdUtil__sv_instance: Int64 = 0;
+function PlatformRecordIdUtil__sget_instance(): Int64 {
+    PlatformRecordIdUtil__clinit();
+    return PlatformRecordIdUtil__sv_instance;
+}
+function PlatformRecordIdUtil__sset_instance(v_v: Int64): Int64 {
+    PlatformRecordIdUtil__clinit();
+    PlatformRecordIdUtil__sv_instance = v_v;
+    return v_v;
+}
+function PlatformRecordIdUtil__clinit(): Int64 {
+    if PlatformRecordIdUtil__sinit != 0 {
+        return 0;
+    }
+    PlatformRecordIdUtil__sinit = 1;
+    Object__clinit();
+    PlatformRecordIdUtil__sv_instance = PlatformRecordIdUtil__new_0();
+    return 0;
+}
+function PlatformRecordIdUtil__initFields(v_this: Int64): Int64 {
+    PlatformRecordIdUtil__uset_PLATFORM_SHORT_NAME(v_this, jr_str(jr_lit("AVN")));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function PlatformRecordIdUtil__init_0(v_this: Int64): Int64 {
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return PlatformRecordIdUtil__initFields(v_this);
+}
+function PlatformRecordIdUtil__new_0(): Int64 {
+    PlatformRecordIdUtil__clinit();
+    var v_this: Int64 = jnew(jcid_PlatformRecordIdUtil, jsize_PlatformRecordIdUtil);
+    PlatformRecordIdUtil__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function PlatformRecordIdUtil__s_getInstance_0(): Int64 {
+    PlatformRecordIdUtil__clinit();
+    return PlatformRecordIdUtil__sget_instance();
+}
+function PlatformRecordIdUtil__m_getRecordId_2__pOS(v_this: Int64, p_abeClientInformation: Int64, p_baseRecordId: Int64): Int64 {
+    var l_abeClientInformation: Int64 = p_abeClientInformation;
+    var l_baseRecordId: Int64 = p_baseRecordId;
+    return jm_toString_0(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), jm_toShortString_0(l_abeClientInformation)), jgetf_UNDERSCORE(CommonSeps__s_getInstance_0())), PlatformRecordIdUtil__uget_PLATFORM_SHORT_NAME(v_this)), l_baseRecordId));
+}
+

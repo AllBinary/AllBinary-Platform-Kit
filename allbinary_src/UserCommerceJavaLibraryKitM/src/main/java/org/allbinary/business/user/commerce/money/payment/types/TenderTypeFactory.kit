@@ -1,0 +1,59 @@
+// jpackage org.allbinary.business.user.commerce.money.payment.types
+// jclass TenderTypeFactory extends Object
+// jfield TenderTypeFactory CREDITCARD CHECK ACH
+var TenderTypeFactory__sinit: Int64 = 0;
+var TenderTypeFactory__sv_instance: Int64 = 0;
+function TenderTypeFactory__sget_instance(): Int64 {
+    TenderTypeFactory__clinit();
+    return TenderTypeFactory__sv_instance;
+}
+function TenderTypeFactory__sset_instance(v_v: Int64): Int64 {
+    TenderTypeFactory__clinit();
+    TenderTypeFactory__sv_instance = v_v;
+    return v_v;
+}
+function TenderTypeFactory__clinit(): Int64 {
+    if TenderTypeFactory__sinit != 0 {
+        return 0;
+    }
+    TenderTypeFactory__sinit = 1;
+    Object__clinit();
+    TenderTypeFactory__sv_instance = TenderTypeFactory__new_0();
+    return 0;
+}
+function TenderTypeFactory__initFields(v_this: Int64): Int64 {
+    TenderTypeFactory__uset_CREDITCARD(v_this, TenderType__new_1(jr_str(jr_lit("Credit Card"))));
+    if jexc != 0 {
+        return 0;
+    }
+    TenderTypeFactory__uset_CHECK(v_this, TenderType__new_1(jr_str(jr_lit("Check"))));
+    if jexc != 0 {
+        return 0;
+    }
+    TenderTypeFactory__uset_ACH(v_this, TenderType__new_1(jr_str(jr_lit("Ach"))));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function TenderTypeFactory__init_0(v_this: Int64): Int64 {
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return TenderTypeFactory__initFields(v_this);
+}
+function TenderTypeFactory__new_0(): Int64 {
+    TenderTypeFactory__clinit();
+    var v_this: Int64 = jnew(jcid_TenderTypeFactory, jsize_TenderTypeFactory);
+    TenderTypeFactory__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function TenderTypeFactory__s_getInstance_0(): Int64 {
+    TenderTypeFactory__clinit();
+    return TenderTypeFactory__sget_instance();
+}
+

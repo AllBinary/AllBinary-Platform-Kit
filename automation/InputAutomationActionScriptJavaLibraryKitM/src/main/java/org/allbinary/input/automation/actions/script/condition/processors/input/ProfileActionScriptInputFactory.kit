@@ -1,0 +1,54 @@
+// jpackage org.allbinary.input.automation.actions.script.condition.processors.input
+// jclass ProfileActionScriptInputFactory extends Object
+var ProfileActionScriptInputFactory__sinit: Int64 = 0;
+function ProfileActionScriptInputFactory__clinit(): Int64 {
+    if ProfileActionScriptInputFactory__sinit != 0 {
+        return 0;
+    }
+    ProfileActionScriptInputFactory__sinit = 1;
+    Object__clinit();
+    return 0;
+}
+function ProfileActionScriptInputFactory__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function ProfileActionScriptInputFactory__init_0(v_this: Int64): Int64 {
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    ProfileActionScriptInputFactory__initFields(v_this);
+    return 0;
+}
+function ProfileActionScriptInputFactory__new_0(): Int64 {
+    ProfileActionScriptInputFactory__clinit();
+    var v_this: Int64 = jnew(jcid_ProfileActionScriptInputFactory, jsize_ProfileActionScriptInputFactory);
+    ProfileActionScriptInputFactory__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function ProfileActionScriptInputFactory__s_getInstance_1__pO(p_node: Int64): Int64 {
+    ProfileActionScriptInputFactory__clinit();
+    var l_node: Int64 = p_node;
+    var l_profileActionScriptInputInterface: Int64 = 0;
+    if DomSearchHelper__s_getNodeNoThrow_2__hSU(KeyboardActionScriptInputData__sget_NAME(), jm_getChildNodes_0(l_node)) != 0 {
+        l_profileActionScriptInputInterface = KeyboardActionScriptInput__new_1(l_node);
+        if jexc != 0 {
+            return 0;
+        }
+    } else if DomSearchHelper__s_getNodeNoThrow_2__hSU(MouseActionScriptInputData__sget_NAME(), jm_getChildNodes_0(l_node)) != 0 {
+        l_profileActionScriptInputInterface = MouseActionScriptInput__new_1(l_node);
+        if jexc != 0 {
+            return 0;
+        }
+    } else {
+        jthrow(Exception__new_1(jr_str(jr_lit("No Such ActionScript Input"))));
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    return l_profileActionScriptInputInterface;
+}
+

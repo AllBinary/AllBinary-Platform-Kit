@@ -1,0 +1,123 @@
+// jpackage org.allbinary.logic.java.jar
+// jclass JarUtil extends Object
+// jfield JarUtil jarURL
+var JarUtil__sinit: Int64 = 0;
+function JarUtil__clinit(): Int64 {
+    if JarUtil__sinit != 0 {
+        return 0;
+    }
+    JarUtil__sinit = 1;
+    Object__clinit();
+    return 0;
+}
+function JarUtil__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function JarUtil__init_1(v_this: Int64, p_jarURL: Int64): Int64 {
+    var l_jarURL: Int64 = p_jarURL;
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    JarUtil__initFields(v_this);
+    JarUtil__uset_jarURL(v_this, l_jarURL);
+    return 0;
+}
+function JarUtil__new_1(p_jarURL: Int64): Int64 {
+    JarUtil__clinit();
+    var v_this: Int64 = jnew(jcid_JarUtil, jsize_JarUtil);
+    JarUtil__init_1(v_this, p_jarURL);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function JarUtil__m_show_0(v_this: Int64): Int64 {
+    var l_cache: Int64 = jr_newArray(1024);
+    if jexc != 0 {
+        return 0;
+    }
+    while true {
+        var l_conn: Int64 = jm_openConnection_0(JarUtil__uget_jarURL(v_this));
+        if jexc != 0 {
+            break;
+        }
+        var l_jis: Int64 = JarInputStream__new_1(jm_getInputStream_0(l_conn));
+        if jexc != 0 {
+            break;
+        }
+        while jt(1) {
+            var l_entry: Int64 = jm_getNextJarEntry_0(l_jis);
+            if jexc != 0 {
+                break;
+            }
+            if l_entry != 0 {
+                if jt(jnot(jm_isDirectory_0(l_entry))) {
+                    var l_offset: Int64 = 0;
+                    var l_i: Int64 = 0;
+                    while jasg(&l_i, jm_read_3__hAII(l_jis, l_cache, l_offset, ji(jr_alen(l_cache) - l_offset))) != (-1) {
+                        l_offset = ji(l_offset + l_i);
+                        if jk_ge(l_offset, jr_alen(l_cache)) {
+                            var l_newcache: Int64 = jr_newArray(ji(jr_alen(l_cache) + 1024));
+                            if jexc != 0 {
+                                break;
+                            }
+                            jr_arraycopy(l_cache, 0, l_newcache, 0, jr_alen(l_cache));
+                            if jexc != 0 {
+                                break;
+                            }
+                            l_cache = l_newcache;
+                        }
+                    }
+                    if jexc != 0 {
+                        break;
+                    }
+                    var l_tmp: Int64 = jr_newArray(l_offset);
+                    if jexc != 0 {
+                        break;
+                    }
+                    jr_arraycopy(l_cache, 0, l_tmp, 0, l_offset);
+                    if jexc != 0 {
+                        break;
+                    }
+                    jr_println(jm_getName_0(l_entry));
+                    if jexc != 0 {
+                        break;
+                    }
+                }
+            } else {
+                break;
+            }
+        }
+        if jexc != 0 {
+            break;
+        }
+        break;
+    }
+    if jexc != 0 && jr_catch(jcid_IOException) {
+        var l_ex: Int64 = jexc;
+        jexc = 0;
+        jr_eprintln(jr_strOf(l_ex));
+        if jexc != 0 {
+            return 0;
+        }
+        jm_printStackTrace_0(l_ex);
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function JarUtil__s_main_1__pA(p_args: Int64): Int64 {
+    JarUtil__clinit();
+    var l_args: Int64 = p_args;
+    jm_show_0(JarUtil__new_1(URL__new_1(jr_str(jr_lit("file:///G:/mnt/bc/mydev/working/j2me/MiniSpaceWars/MiniSpaceWars/dist/MiniSpaceWars.jar")))));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+

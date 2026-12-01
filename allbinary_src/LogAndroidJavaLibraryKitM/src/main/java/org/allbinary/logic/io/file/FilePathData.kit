@@ -1,0 +1,59 @@
+// jpackage org.allbinary.logic.io.file
+// jclass FilePathData extends Object
+// jfield FilePathData SEPARATORCHAR PATH_START
+var FilePathData__sinit: Int64 = 0;
+var FilePathData__sv_instance: Int64 = 0;
+function FilePathData__sget_instance(): Int64 {
+    FilePathData__clinit();
+    return FilePathData__sv_instance;
+}
+function FilePathData__sset_instance(v_v: Int64): Int64 {
+    FilePathData__clinit();
+    FilePathData__sv_instance = v_v;
+    return v_v;
+}
+function FilePathData__clinit(): Int64 {
+    if FilePathData__sinit != 0 {
+        return 0;
+    }
+    FilePathData__sinit = 1;
+    Object__clinit();
+    FilePathData__sv_instance = FilePathData__new_0();
+    return 0;
+}
+function FilePathData__initFields(v_this: Int64): Int64 {
+    FilePathData__uset_SEPARATORCHAR(v_this, File__sget_separatorChar());
+    if jexc != 0 {
+        return 0;
+    }
+    FilePathData__uset_PATH_START(v_this, File__sget_separator());
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function FilePathData__s_getInstance_0(): Int64 {
+    FilePathData__clinit();
+    return FilePathData__sget_instance();
+}
+function FilePathData__init_0(v_this: Int64): Int64 {
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    FilePathData__initFields(v_this);
+    if File__sget_separatorChar() == 92 {
+        FilePathData__uset_PATH_START(v_this, jr_concat(File__sget_separator(), File__sget_separator()));
+    }
+    return 0;
+}
+function FilePathData__new_0(): Int64 {
+    FilePathData__clinit();
+    var v_this: Int64 = jnew(jcid_FilePathData, jsize_FilePathData);
+    FilePathData__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+

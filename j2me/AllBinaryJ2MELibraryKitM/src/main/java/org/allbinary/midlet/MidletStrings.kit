@@ -1,0 +1,51 @@
+// jpackage org.allbinary.midlet
+// jclass MidletStrings extends Object
+// jfield MidletStrings COMMAND_ACTION
+var MidletStrings__sinit: Int64 = 0;
+var MidletStrings__sv_instance: Int64 = 0;
+function MidletStrings__sget_instance(): Int64 {
+    MidletStrings__clinit();
+    return MidletStrings__sv_instance;
+}
+function MidletStrings__sset_instance(v_v: Int64): Int64 {
+    MidletStrings__clinit();
+    MidletStrings__sv_instance = v_v;
+    return v_v;
+}
+function MidletStrings__clinit(): Int64 {
+    if MidletStrings__sinit != 0 {
+        return 0;
+    }
+    MidletStrings__sinit = 1;
+    Object__clinit();
+    MidletStrings__sv_instance = MidletStrings__new_0();
+    return 0;
+}
+function MidletStrings__initFields(v_this: Int64): Int64 {
+    MidletStrings__uset_COMMAND_ACTION(v_this, jr_str(jr_lit("commandAction")));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function MidletStrings__init_0(v_this: Int64): Int64 {
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return MidletStrings__initFields(v_this);
+}
+function MidletStrings__new_0(): Int64 {
+    MidletStrings__clinit();
+    var v_this: Int64 = jnew(jcid_MidletStrings, jsize_MidletStrings);
+    MidletStrings__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function MidletStrings__s_getInstance_0(): Int64 {
+    MidletStrings__clinit();
+    return MidletStrings__sget_instance();
+}
+

@@ -1,0 +1,47 @@
+// jpackage org.allbinary.media.audio
+// jclass DowngradeSound extends CompositeSound
+var DowngradeSound__sinit: Int64 = 0;
+var DowngradeSound__sv_soundInterface: Int64 = 0;
+function DowngradeSound__sget_soundInterface(): Int64 {
+    DowngradeSound__clinit();
+    return DowngradeSound__sv_soundInterface;
+}
+function DowngradeSound__sset_soundInterface(v_v: Int64): Int64 {
+    DowngradeSound__clinit();
+    DowngradeSound__sv_soundInterface = v_v;
+    return v_v;
+}
+function DowngradeSound__clinit(): Int64 {
+    if DowngradeSound__sinit != 0 {
+        return 0;
+    }
+    DowngradeSound__sinit = 1;
+    CompositeSound__clinit();
+    DowngradeSound__sv_soundInterface = DowngradeSound__new_0();
+    return 0;
+}
+function DowngradeSound__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function DowngradeSound__init_0(v_this: Int64): Int64 {
+    CompositeSound__init_1(v_this, jr_str(jr_lit("resource:/wav/downgrade.wav")));
+    if jexc != 0 {
+        return 0;
+    }
+    DowngradeSound__initFields(v_this);
+    return 0;
+}
+function DowngradeSound__new_0(): Int64 {
+    DowngradeSound__clinit();
+    var v_this: Int64 = jnew(jcid_DowngradeSound, jsize_DowngradeSound);
+    DowngradeSound__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function DowngradeSound__s_getInstance_0(): Int64 {
+    DowngradeSound__clinit();
+    return DowngradeSound__sget_soundInterface();
+}
+

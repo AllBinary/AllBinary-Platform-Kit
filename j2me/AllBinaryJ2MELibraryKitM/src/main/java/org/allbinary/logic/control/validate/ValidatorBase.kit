@@ -1,0 +1,59 @@
+// jpackage org.allbinary.logic.control.validate
+// jclass ValidatorBase extends Object implements ValidatorBaseInterface
+var ValidatorBase__sinit: Int64 = 0;
+var ValidatorBase__sv_instance: Int64 = 0;
+function ValidatorBase__sget_instance(): Int64 {
+    ValidatorBase__clinit();
+    return ValidatorBase__sv_instance;
+}
+function ValidatorBase__sset_instance(v_v: Int64): Int64 {
+    ValidatorBase__clinit();
+    ValidatorBase__sv_instance = v_v;
+    return v_v;
+}
+function ValidatorBase__clinit(): Int64 {
+    if ValidatorBase__sinit != 0 {
+        return 0;
+    }
+    ValidatorBase__sinit = 1;
+    Object__clinit();
+    ValidatorBase__sv_instance = ValidatorBase__new_0();
+    return 0;
+}
+function ValidatorBase__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function ValidatorBase__s_getInstance_0(): Int64 {
+    ValidatorBase__clinit();
+    return ValidatorBase__sget_instance();
+}
+function ValidatorBase__init_0(v_this: Int64): Int64 {
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    ValidatorBase__initFields(v_this);
+    return 0;
+}
+function ValidatorBase__new_0(): Int64 {
+    ValidatorBase__clinit();
+    var v_this: Int64 = jnew(jcid_ValidatorBase, jsize_ValidatorBase);
+    ValidatorBase__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function ValidatorBase__m_isValid_0(v_this: Int64): Int64 {
+    return jgetf_TRUE(BooleanFactory__s_getInstance_0());
+}
+function ValidatorBase__m_validationInfo_0(v_this: Int64): Int64 {
+    return jgetf_EMPTY_STRING(StringUtil__s_getInstance_0());
+}
+function ValidatorBase__m_toHashtable_0(v_this: Int64): Int64 {
+    return jgetf_NULL_TABLE(StdUtil__s_getInstance_0());
+}
+function ValidatorBase__m_toList_0(v_this: Int64): Int64 {
+    return jm_getImmutableInstance_0(BasicArrayListUtil__s_getInstance_0());
+}
+

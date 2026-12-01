@@ -1,0 +1,60 @@
+// jpackage org.allbinary.business.context
+// jclass AbContext extends Object
+// jfield AbContext logUtil commonStrings propertiesHashMap pageContext
+var AbContext__sinit: Int64 = 0;
+function AbContext__clinit(): Int64 {
+    if AbContext__sinit != 0 {
+        return 0;
+    }
+    AbContext__sinit = 1;
+    Object__clinit();
+    return 0;
+}
+function AbContext__initFields(v_this: Int64): Int64 {
+    AbContext__uset_logUtil(v_this, LogUtil__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    AbContext__uset_commonStrings(v_this, CommonStrings__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function AbContext__init_2(v_this: Int64, p_propertiesHashMap: Int64, p_pageContext: Int64): Int64 {
+    var l_propertiesHashMap: Int64 = p_propertiesHashMap;
+    var l_pageContext: Int64 = p_pageContext;
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    AbContext__initFields(v_this);
+    if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()))) {
+        jm_putF_3__hSOS(AbContext__uget_logUtil(v_this), jr_concat(jr_str(jr_lit("Properties HashMap: ")), jm_toString_0(l_propertiesHashMap)), v_this, jgetf_CONSTRUCTOR(AbContext__uget_commonStrings(v_this)));
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    AbContext__uset_propertiesHashMap(v_this, l_propertiesHashMap);
+    AbContext__uset_pageContext(v_this, l_pageContext);
+    return 0;
+}
+function AbContext__new_2(p_propertiesHashMap: Int64, p_pageContext: Int64): Int64 {
+    AbContext__clinit();
+    var v_this: Int64 = jnew(jcid_AbContext, jsize_AbContext);
+    AbContext__init_2(v_this, p_propertiesHashMap, p_pageContext);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function AbContext__m_getWeblisketSession_0(v_this: Int64): Int64 {
+    return WeblisketSession__new_2(AbContext__uget_propertiesHashMap(v_this), AbContext__uget_pageContext(v_this));
+}
+function AbContext__m_getPageContext_0(v_this: Int64): Int64 {
+    return AbContext__uget_pageContext(v_this);
+}
+function AbContext__m_getPropertiesHashMap_0(v_this: Int64): Int64 {
+    return AbContext__uget_propertiesHashMap(v_this);
+}
+

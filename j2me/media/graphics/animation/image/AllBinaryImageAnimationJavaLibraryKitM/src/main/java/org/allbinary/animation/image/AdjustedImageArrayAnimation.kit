@@ -1,0 +1,80 @@
+// jpackage org.allbinary.animation.image
+// jclass AdjustedImageArrayAnimation extends ImageArrayAnimation
+// jfield AdjustedImageArrayAnimation dx dy
+var AdjustedImageArrayAnimation__sinit: Int64 = 0;
+function AdjustedImageArrayAnimation__clinit(): Int64 {
+    if AdjustedImageArrayAnimation__sinit != 0 {
+        return 0;
+    }
+    AdjustedImageArrayAnimation__sinit = 1;
+    ImageArrayAnimation__clinit();
+    return 0;
+}
+function AdjustedImageArrayAnimation__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function AdjustedImageArrayAnimation__init_4(v_this: Int64, p_imageArray: Int64, p_dx: Int64, p_dy: Int64, p_animationBehavior: Int64): Int64 {
+    var l_imageArray: Int64 = p_imageArray;
+    var l_dx: Int64 = p_dx;
+    var l_dy: Int64 = p_dy;
+    var l_animationBehavior: Int64 = p_animationBehavior;
+    ImageArrayAnimation__init_2(v_this, l_imageArray, l_animationBehavior);
+    if jexc != 0 {
+        return 0;
+    }
+    AdjustedImageArrayAnimation__initFields(v_this);
+    jm_init_2__hII(v_this, l_dx, l_dy);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function AdjustedImageArrayAnimation__new_4(p_imageArray: Int64, p_dx: Int64, p_dy: Int64, p_animationBehavior: Int64): Int64 {
+    AdjustedImageArrayAnimation__clinit();
+    var v_this: Int64 = jnew(jcid_AdjustedImageArrayAnimation, jsize_AdjustedImageArrayAnimation);
+    AdjustedImageArrayAnimation__init_4(v_this, p_imageArray, p_dx, p_dy, p_animationBehavior);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function AdjustedImageArrayAnimation__m_init_2__pII(v_this: Int64, p_dx: Int64, p_dy: Int64): Int64 {
+    var l_dx: Int64 = p_dx;
+    var l_dy: Int64 = p_dy;
+    jm_setDx_1__hI(v_this, l_dx);
+    if jexc != 0 {
+        return 0;
+    }
+    jm_setDy_1__hI(v_this, l_dy);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function AdjustedImageArrayAnimation__m_paintXY_3__pOII(v_this: Int64, p_graphics: Int64, p_x: Int64, p_y: Int64): Int64 {
+    var l_graphics: Int64 = p_graphics;
+    var l_x: Int64 = p_x;
+    var l_y: Int64 = p_y;
+    ImageArrayAnimation__m_paintXY_3__hOII(v_this, l_graphics, ji(l_x + AdjustedImageArrayAnimation__uget_dx(v_this)), ji(l_y + AdjustedImageArrayAnimation__uget_dy(v_this)));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function AdjustedImageArrayAnimation__m_setDx_1__pI(v_this: Int64, p_dx: Int64): Int64 {
+    var l_dx: Int64 = p_dx;
+    AdjustedImageArrayAnimation__uset_dx(v_this, l_dx);
+    return 0;
+}
+function AdjustedImageArrayAnimation__m_getDx_0(v_this: Int64): Int64 {
+    return AdjustedImageArrayAnimation__uget_dx(v_this);
+}
+function AdjustedImageArrayAnimation__m_setDy_1__pI(v_this: Int64, p_dy: Int64): Int64 {
+    var l_dy: Int64 = p_dy;
+    AdjustedImageArrayAnimation__uset_dy(v_this, l_dy);
+    return 0;
+}
+function AdjustedImageArrayAnimation__m_getDy_0(v_this: Int64): Int64 {
+    return AdjustedImageArrayAnimation__uget_dy(v_this);
+}
+

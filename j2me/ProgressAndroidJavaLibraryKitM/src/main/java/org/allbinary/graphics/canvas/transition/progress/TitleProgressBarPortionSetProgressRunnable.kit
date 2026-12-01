@@ -1,0 +1,65 @@
+// jpackage org.allbinary.graphics.canvas.transition.progress
+// jclass TitleProgressBarPortionSetProgressRunnable extends ProgressRunnable
+// jfield TitleProgressBarPortionSetProgressRunnable logUtil
+var TitleProgressBarPortionSetProgressRunnable__sinit: Int64 = 0;
+function TitleProgressBarPortionSetProgressRunnable__clinit(): Int64 {
+    if TitleProgressBarPortionSetProgressRunnable__sinit != 0 {
+        return 0;
+    }
+    TitleProgressBarPortionSetProgressRunnable__sinit = 1;
+    ProgressRunnable__clinit();
+    return 0;
+}
+function TitleProgressBarPortionSetProgressRunnable__initFields(v_this: Int64): Int64 {
+    TitleProgressBarPortionSetProgressRunnable__uset_logUtil(v_this, LogUtil__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function TitleProgressBarPortionSetProgressRunnable__init_2(v_this: Int64, p_midletActivity: Int64, p_progressCanvas: Int64): Int64 {
+    var l_midletActivity: Int64 = p_midletActivity;
+    var l_progressCanvas: Int64 = p_progressCanvas;
+    ProgressRunnable__init_2(v_this, l_midletActivity, l_progressCanvas);
+    if jexc != 0 {
+        return 0;
+    }
+    TitleProgressBarPortionSetProgressRunnable__initFields(v_this);
+    return 0;
+}
+function TitleProgressBarPortionSetProgressRunnable__new_2(p_midletActivity: Int64, p_progressCanvas: Int64): Int64 {
+    TitleProgressBarPortionSetProgressRunnable__clinit();
+    var v_this: Int64 = jnew(jcid_TitleProgressBarPortionSetProgressRunnable, jsize_TitleProgressBarPortionSetProgressRunnable);
+    TitleProgressBarPortionSetProgressRunnable__init_2(v_this, p_midletActivity, p_progressCanvas);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function TitleProgressBarPortionSetProgressRunnable__m_run_0(v_this: Int64): Int64 {
+    while true {
+        var l_progressCanvas: Int64 = TitleProgressBarPortionSetProgressRunnable__uget_progressCanvas(v_this);
+        jm_onSetProgress_2__hIS(TitleProgressBarPortionSetProgressRunnable__uget_midletActivity(v_this), jr_d2i(jd2f(jd(jf(jm_getValue_0(TitleProgressBarPortionSetProgressRunnable__uget_progressCanvas(v_this))) + jf(jd2f(jd(jf(jm_getMaxValue_0(TitleProgressBarPortionSetProgressRunnable__uget_progressCanvas(v_this))) / jf(jd2f(jl2d(jm_getPortion_0(l_progressCanvas)))))))))), jm_getText_0(TitleProgressBarPortionSetProgressRunnable__uget_progressCanvas(v_this)));
+        if jexc != 0 {
+            break;
+        }
+        break;
+    }
+    if jexc != 0 && jr_catch(jcid_Exception) {
+        var l_e: Int64 = jexc;
+        jexc = 0;
+        var l_commonStrings: Int64 = CommonStrings__s_getInstance_0();
+        if jexc != 0 {
+            return 0;
+        }
+        jm_put_4__hSOSU(TitleProgressBarPortionSetProgressRunnable__uget_logUtil(v_this), jgetf_EXCEPTION(l_commonStrings), v_this, jgetf_RUN(l_commonStrings), l_e);
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+

@@ -1,0 +1,147 @@
+// jpackage org.allbinary.logic.communication.log.config
+// jclass LogConfig extends Object
+// jfield LogConfig isEnabled name description path fileName
+var LogConfig__sinit: Int64 = 0;
+function LogConfig__clinit(): Int64 {
+    if LogConfig__sinit != 0 {
+        return 0;
+    }
+    LogConfig__sinit = 1;
+    Object__clinit();
+    return 0;
+}
+function LogConfig__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function LogConfig__init_4(v_this: Int64, p_aName: Int64, p_aDescription: Int64, p_aPath: Int64, p_aFileName: Int64): Int64 {
+    var l_aName: Int64 = p_aName;
+    var l_aDescription: Int64 = p_aDescription;
+    var l_aPath: Int64 = p_aPath;
+    var l_aFileName: Int64 = p_aFileName;
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    LogConfig__initFields(v_this);
+    LogConfig__uset_isEnabled(v_this, 0);
+    LogConfig__uset_name(v_this, l_aName);
+    LogConfig__uset_description(v_this, l_aDescription);
+    LogConfig__uset_path(v_this, l_aPath);
+    LogConfig__uset_fileName(v_this, l_aFileName);
+    return 0;
+}
+function LogConfig__new_4(p_aName: Int64, p_aDescription: Int64, p_aPath: Int64, p_aFileName: Int64): Int64 {
+    LogConfig__clinit();
+    var v_this: Int64 = jnew(jcid_LogConfig, jsize_LogConfig);
+    LogConfig__init_4(v_this, p_aName, p_aDescription, p_aPath, p_aFileName);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function LogConfig__init_1(v_this: Int64, p_node: Int64): Int64 {
+    var l_node: Int64 = p_node;
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    LogConfig__initFields(v_this);
+    var l_enabledValueNode: Int64 = DomSearchHelper__s_getNode_2__hSU(jgetf_ENABLE(EntryData__s_getInstance_0()), jm_getChildNodes_0(l_node));
+    if jexc != 0 {
+        return 0;
+    }
+    var l_isEnabledString: Int64 = DomNodeHelper__s_getTextNodeValue_1__hO(l_enabledValueNode);
+    if jexc != 0 {
+        return 0;
+    }
+    LogConfig__uset_isEnabled(v_this, jm_getFromString_1__hS(BooleanUtil__s_getInstance_0(), l_isEnabledString));
+    if jexc != 0 {
+        return 0;
+    }
+    var l_logConfigData: Int64 = LogConfigData__s_getInstance_0();
+    if jexc != 0 {
+        return 0;
+    }
+    var l_nameValueNode: Int64 = DomSearchHelper__s_getNode_2__hSU(jgetf_NAME(l_logConfigData), jm_getChildNodes_0(l_node));
+    if jexc != 0 {
+        return 0;
+    }
+    LogConfig__uset_name(v_this, DomNodeHelper__s_getTextNodeValue_1__hO(l_nameValueNode));
+    if jexc != 0 {
+        return 0;
+    }
+    var l_descriptionValueNode: Int64 = DomSearchHelper__s_getNode_2__hSU(jgetf_DESCRIPTION(l_logConfigData), jm_getChildNodes_0(l_node));
+    if jexc != 0 {
+        return 0;
+    }
+    LogConfig__uset_description(v_this, DomNodeHelper__s_getTextNodeValue_1__hO(l_descriptionValueNode));
+    if jexc != 0 {
+        return 0;
+    }
+    var l_fileValueNode: Int64 = DomSearchHelper__s_getNode_2__hSU(jgetf_FILE(l_logConfigData), jm_getChildNodes_0(l_node));
+    if jexc != 0 {
+        return 0;
+    }
+    LogConfig__uset_fileName(v_this, DomNodeHelper__s_getTextNodeValue_1__hO(l_fileValueNode));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function LogConfig__new_1(p_node: Int64): Int64 {
+    LogConfig__clinit();
+    var v_this: Int64 = jnew(jcid_LogConfig, jsize_LogConfig);
+    LogConfig__init_1(v_this, p_node);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function LogConfig__m_getName_0(v_this: Int64): Int64 {
+    return LogConfig__uget_name(v_this);
+}
+function LogConfig__m_isEnabled_0(v_this: Int64): Int64 {
+    return LogConfig__uget_isEnabled(v_this);
+}
+function LogConfig__m_enable_0(v_this: Int64): Int64 {
+    LogConfig__uset_isEnabled(v_this, 1);
+    return 0;
+}
+function LogConfig__m_disable_0(v_this: Int64): Int64 {
+    LogConfig__uset_isEnabled(v_this, 0);
+    return 0;
+}
+function LogConfig__m_getDescription_0(v_this: Int64): Int64 {
+    return LogConfig__uget_description(v_this);
+}
+function LogConfig__m_getFileName_0(v_this: Int64): Int64 {
+    return LogConfig__uget_fileName(v_this);
+}
+function LogConfig__m_setName_1__pS(v_this: Int64, p_value: Int64): Int64 {
+    var l_value: Int64 = p_value;
+    LogConfig__uset_name(v_this, l_value);
+    return 0;
+}
+function LogConfig__m_setDescription_1__pS(v_this: Int64, p_value: Int64): Int64 {
+    var l_value: Int64 = p_value;
+    LogConfig__uset_description(v_this, l_value);
+    return 0;
+}
+function LogConfig__m_setPath_1__pS(v_this: Int64, p_value: Int64): Int64 {
+    var l_value: Int64 = p_value;
+    LogConfig__uset_path(v_this, l_value);
+    return 0;
+}
+function LogConfig__m_setFileName_1__pS(v_this: Int64, p_value: Int64): Int64 {
+    var l_value: Int64 = p_value;
+    LogConfig__uset_fileName(v_this, l_value);
+    return 0;
+}
+function LogConfig__m_getTypeVector_0(v_this: Int64): Int64 {
+    var l_logKeyVector: Int64 = BasicArrayListD__new_0();
+    if jexc != 0 {
+        return 0;
+    }
+    return l_logKeyVector;
+}
+

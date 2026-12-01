@@ -1,0 +1,120 @@
+// jpackage org.allbinary.logic.communication.log
+// jclass PreLogUtil extends Object
+var PreLogUtil__sinit: Int64 = 0;
+var PreLogUtil__sv_LOG_SUCCESS: Int64 = 0;
+function PreLogUtil__sget_LOG_SUCCESS(): Int64 {
+    PreLogUtil__clinit();
+    return PreLogUtil__sv_LOG_SUCCESS;
+}
+function PreLogUtil__sset_LOG_SUCCESS(v_v: Int64): Int64 {
+    PreLogUtil__clinit();
+    PreLogUtil__sv_LOG_SUCCESS = v_v;
+    return v_v;
+}
+function PreLogUtil__clinit(): Int64 {
+    if PreLogUtil__sinit != 0 {
+        return 0;
+    }
+    PreLogUtil__sinit = 1;
+    Object__clinit();
+    PreLogUtil__sv_LOG_SUCCESS = jr_str(jr_lit("org.allbinary: "));
+    return 0;
+}
+function PreLogUtil__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function PreLogUtil__init_0(v_this: Int64): Int64 {
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    PreLogUtil__initFields(v_this);
+    return 0;
+}
+function PreLogUtil__new_0(): Int64 {
+    PreLogUtil__clinit();
+    var v_this: Int64 = jnew(jcid_PreLogUtil, jsize_PreLogUtil);
+    PreLogUtil__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function PreLogUtil__s_put_3__pSOS(p_specialMessage: Int64, p_anyType: Int64, p_functionName: Int64): Int64 {
+    PreLogUtil__clinit();
+    var l_specialMessage: Int64 = p_specialMessage;
+    var l_anyType: Int64 = p_anyType;
+    var l_functionName: Int64 = p_functionName;
+    PreLogUtil__s_putOE_4__hSOSU(l_specialMessage, l_anyType, l_functionName, jgetf_NULL_OBJECT(NullUtil__s_getInstance_0()));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function PreLogUtil__s_putOE_4__pSOSO(p_specialMessage: Int64, p_anyType: Int64, p_functionName: Int64, p_exception: Int64): Int64 {
+    PreLogUtil__clinit();
+    var l_specialMessage: Int64 = p_specialMessage;
+    var l_anyType: Int64 = p_anyType;
+    var l_functionName: Int64 = p_functionName;
+    var l_exception: Int64 = p_exception;
+    var l_className: Int64 = jgetf_EMPTY(CommonStrings__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    if jr_classNameOf(l_anyType) != 0 {
+        l_className = jr_newString1(jr_classNameOf(l_anyType));
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    var l_message: Int64 = jm_get_4__hSSSO(LogFormatUtil__s_getInstance_0(), l_className, l_functionName, l_specialMessage, l_exception);
+    if jexc != 0 {
+        return 0;
+    }
+    jr_print(PreLogUtil__sget_LOG_SUCCESS());
+    if jexc != 0 {
+        return 0;
+    }
+    jr_println(l_message);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function PreLogUtil__s_putS_3__pSSS(p_specialMessage: Int64, p_className: Int64, p_functionName: Int64): Int64 {
+    PreLogUtil__clinit();
+    var l_specialMessage: Int64 = p_specialMessage;
+    var l_className: Int64 = p_className;
+    var l_functionName: Int64 = p_functionName;
+    PreLogUtil__s_putSE_4__hSSSU(l_specialMessage, l_className, l_functionName, jgetf_NULL_OBJECT(NullUtil__s_getInstance_0()));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function PreLogUtil__s_putSE_4__pSSSO(p_specialMessage: Int64, p_className: Int64, p_functionName: Int64, p_exception: Int64): Int64 {
+    PreLogUtil__clinit();
+    var l_specialMessage: Int64 = p_specialMessage;
+    var l_className: Int64 = p_className;
+    var l_functionName: Int64 = p_functionName;
+    var l_exception: Int64 = p_exception;
+    var l_message: Int64 = jm_get_4__hSSSO(LogFormatUtil__s_getInstance_0(), l_className, l_functionName, l_specialMessage, l_exception);
+    if jexc != 0 {
+        return 0;
+    }
+    jr_print(PreLogUtil__sget_LOG_SUCCESS());
+    if jexc != 0 {
+        return 0;
+    }
+    jr_println(l_message);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function PreLogUtil__s_getClassName_1__pO(p_anyType: Int64): Int64 {
+    PreLogUtil__clinit();
+    var l_anyType: Int64 = p_anyType;
+    return jr_classNameOf(l_anyType);
+}
+

@@ -1,0 +1,144 @@
+// jpackage org.allbinary.animation.image
+// jclass AllBinaryArrayImageRotationAnimationFactory extends BaseImageAnimationFactory
+// jfield AllBinaryArrayImageRotationAnimationFactory imageArray angleIncrement
+var AllBinaryArrayImageRotationAnimationFactory__sinit: Int64 = 0;
+function AllBinaryArrayImageRotationAnimationFactory__clinit(): Int64 {
+    if AllBinaryArrayImageRotationAnimationFactory__sinit != 0 {
+        return 0;
+    }
+    AllBinaryArrayImageRotationAnimationFactory__sinit = 1;
+    BaseImageAnimationFactory__clinit();
+    return 0;
+}
+function AllBinaryArrayImageRotationAnimationFactory__initFields(v_this: Int64): Int64 {
+    AllBinaryArrayImageRotationAnimationFactory__uset_imageArray(v_this, NullImage__sget_NULL_IMAGE_ARRAY());
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function AllBinaryArrayImageRotationAnimationFactory__s_createFactory_3__pOII(p_image: Int64, p_dx: Int64, p_dy: Int64): Int64 {
+    AllBinaryArrayImageRotationAnimationFactory__clinit();
+    var l_image: Int64 = p_image;
+    var l_dx: Int64 = p_dx;
+    var l_dy: Int64 = p_dy;
+    var l_arrayImageRotationAnimationFactory: Int64 = AllBinaryArrayImageRotationAnimationFactory__new_5(l_image, jm_getWidth_0(l_image), jm_getHeight_0(l_image), jidiv(jgetf_TOTAL_ANGLE(AngleFactory__s_getInstance_0()), jm_getGameControlFidelity_0(GameConfigurationCentral__s_getInstance_0())), AnimationBehaviorFactory__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    jm_initDXY_2__hII(l_arrayImageRotationAnimationFactory, l_dx, l_dy);
+    if jexc != 0 {
+        return 0;
+    }
+    return l_arrayImageRotationAnimationFactory;
+}
+function AllBinaryArrayImageRotationAnimationFactory__s_createFactoryA_4__pOIII(p_image: Int64, p_dx: Int64, p_dy: Int64, p_angleIncrement: Int64): Int64 {
+    AllBinaryArrayImageRotationAnimationFactory__clinit();
+    var l_image: Int64 = p_image;
+    var l_dx: Int64 = p_dx;
+    var l_dy: Int64 = p_dy;
+    var l_angleIncrement: Int64 = p_angleIncrement;
+    var l_arrayImageRotationAnimationFactory: Int64 = AllBinaryArrayImageRotationAnimationFactory__new_5(l_image, jm_getWidth_0(l_image), jm_getHeight_0(l_image), l_angleIncrement, AnimationBehaviorFactory__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    jm_initDXY_2__hII(l_arrayImageRotationAnimationFactory, l_dx, l_dy);
+    if jexc != 0 {
+        return 0;
+    }
+    return l_arrayImageRotationAnimationFactory;
+}
+function AllBinaryArrayImageRotationAnimationFactory__init_5(v_this: Int64, p_image: Int64, p_width: Int64, p_height: Int64, p_angleIncrement: Int64, p_animationBehaviorFactory: Int64): Int64 {
+    var l_image: Int64 = p_image;
+    var l_width: Int64 = p_width;
+    var l_height: Int64 = p_height;
+    var l_angleIncrement: Int64 = p_angleIncrement;
+    var l_animationBehaviorFactory: Int64 = p_animationBehaviorFactory;
+    BaseImageAnimationFactory__init_7(v_this, l_image, PrimitiveIntUtil__s_getArrayInstance_0(), l_width, l_height, 0, 0, l_animationBehaviorFactory);
+    if jexc != 0 {
+        return 0;
+    }
+    AllBinaryArrayImageRotationAnimationFactory__initFields(v_this);
+    AllBinaryArrayImageRotationAnimationFactory__uset_angleIncrement(v_this, l_angleIncrement);
+    jm_init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function AllBinaryArrayImageRotationAnimationFactory__new_5(p_image: Int64, p_width: Int64, p_height: Int64, p_angleIncrement: Int64, p_animationBehaviorFactory: Int64): Int64 {
+    AllBinaryArrayImageRotationAnimationFactory__clinit();
+    var v_this: Int64 = jnew(jcid_AllBinaryArrayImageRotationAnimationFactory, jsize_AllBinaryArrayImageRotationAnimationFactory);
+    AllBinaryArrayImageRotationAnimationFactory__init_5(v_this, p_image, p_width, p_height, p_angleIncrement, p_animationBehaviorFactory);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function AllBinaryArrayImageRotationAnimationFactory__m_init_0(v_this: Int64): Int64 {
+    jm_setImageArray_1__hU(v_this, jm_generate_3__hUII(ImageToRotationImageArrayUtil__s_getInstance_0(), jm_getImage_0(v_this), jm_getAngleIncrement_0(v_this), jgetf_TOTAL_ANGLE(AngleFactory__s_getInstance_0())));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function AllBinaryArrayImageRotationAnimationFactory__m_initDXY_2__pII(v_this: Int64, p_dx: Int64, p_dy: Int64): Int64 {
+    var l_dx: Int64 = p_dx;
+    var l_dy: Int64 = p_dy;
+    jsetf_dx(AllBinaryArrayImageRotationAnimationFactory__uget_animationFactoryInitializationVisitor(v_this), l_dx);
+    jsetf_dy(AllBinaryArrayImageRotationAnimationFactory__uget_animationFactoryInitializationVisitor(v_this), l_dy);
+    jsetf_originalDx(AllBinaryArrayImageRotationAnimationFactory__uget_animationFactoryInitializationVisitor(v_this), l_dx);
+    jsetf_originalDy(AllBinaryArrayImageRotationAnimationFactory__uget_animationFactoryInitializationVisitor(v_this), l_dy);
+    return 0;
+}
+function AllBinaryArrayImageRotationAnimationFactory__m_getInstance_1__pI(v_this: Int64, p_instanceId: Int64): Int64 {
+    var l_instanceId: Int64 = p_instanceId;
+    var l_scaledImageArray: Int64 = jr_newArray(jr_alen(AllBinaryArrayImageRotationAnimationFactory__uget_imageArray(v_this)));
+    if jexc != 0 {
+        return 0;
+    }
+    var l_size: Int64 = jr_alen(l_scaledImageArray);
+    var l_image: Int64 = jm_getImage_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    {
+        var l_index: Int64 = 0;
+        var v_jfirst_N74391: Bool = true;
+        while true {
+            if !v_jfirst_N74391 {
+                l_index = ji(l_index + 1);
+            }
+            v_jfirst_N74391 = false;
+            if !(l_index < l_size) {
+                break;
+            }
+            jr_aset(l_scaledImageArray, l_index, jm_createImage_5__hOIIII(AllBinaryArrayImageRotationAnimationFactory__uget_animationFactoryImageScaleUtil(v_this), l_image, jm_getWidth_0(l_image), jm_getHeight_0(l_image), jgetf_scaleWidth(AllBinaryArrayImageRotationAnimationFactory__uget_scaleProperties(v_this)), jgetf_scaleHeight(AllBinaryArrayImageRotationAnimationFactory__uget_scaleProperties(v_this))));
+            if jexc != 0 {
+                break;
+            }
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    if jgetf_dx(AllBinaryArrayImageRotationAnimationFactory__uget_animationFactoryInitializationVisitor(v_this)) != 0 || jgetf_dy(AllBinaryArrayImageRotationAnimationFactory__uget_animationFactoryInitializationVisitor(v_this)) != 0 {
+        jm_processAdjust_1__hO(AllBinaryArrayImageRotationAnimationFactory__uget_animationFactoryImageScaleUtil(v_this), v_this);
+        if jexc != 0 {
+            return 0;
+        }
+        return AdjustedImageArrayRotationAnimation__new_6(l_scaledImageArray, AngleInfo__s_getInstance_1__hI(jr_i16(jm_getAngleIncrement_0(v_this))), jgetf_TOTAL_ANGLE(AngleFactory__s_getInstance_0()), jgetf_dx(AllBinaryArrayImageRotationAnimationFactory__uget_animationFactoryInitializationVisitor(v_this)), jgetf_dy(AllBinaryArrayImageRotationAnimationFactory__uget_animationFactoryInitializationVisitor(v_this)), jm_getOrCreateInstance_0(AllBinaryArrayImageRotationAnimationFactory__uget_animationBehaviorFactory(v_this)));
+    } else {
+        return ImageArrayRotationAnimation__new_4(l_scaledImageArray, AngleInfo__s_getInstance_1__hI(jr_i16(jm_getAngleIncrement_0(v_this))), jgetf_TOTAL_ANGLE(AngleFactory__s_getInstance_0()), jm_getOrCreateInstance_0(AllBinaryArrayImageRotationAnimationFactory__uget_animationBehaviorFactory(v_this)));
+    }
+    return 0;
+}
+function AllBinaryArrayImageRotationAnimationFactory__m_setImageArray_1__pA(v_this: Int64, p_imageArray: Int64): Int64 {
+    var l_imageArray: Int64 = p_imageArray;
+    AllBinaryArrayImageRotationAnimationFactory__uset_imageArray(v_this, l_imageArray);
+    return 0;
+}
+function AllBinaryArrayImageRotationAnimationFactory__m_getAngleIncrement_0(v_this: Int64): Int64 {
+    return AllBinaryArrayImageRotationAnimationFactory__uget_angleIncrement(v_this);
+}
+

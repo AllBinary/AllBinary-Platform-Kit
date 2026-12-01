@@ -1,0 +1,61 @@
+// jpackage org.allbinary.graphics.pipeline
+// jclass RandomTranslation extends Object
+var RandomTranslation__sinit: Int64 = 0;
+function RandomTranslation__clinit(): Int64 {
+    if RandomTranslation__sinit != 0 {
+        return 0;
+    }
+    RandomTranslation__sinit = 1;
+    Object__clinit();
+    return 0;
+}
+function RandomTranslation__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function RandomTranslation__init_0(v_this: Int64): Int64 {
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return RandomTranslation__initFields(v_this);
+}
+function RandomTranslation__new_0(): Int64 {
+    RandomTranslation__clinit();
+    var v_this: Int64 = jnew(jcid_RandomTranslation, jsize_RandomTranslation);
+    RandomTranslation__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function RandomTranslation__s_getInstance_2__pOI(p_vector: Int64, p_howMuch: Int64): Int64 {
+    RandomTranslation__clinit();
+    var l_vector: Int64 = p_vector;
+    var l_howMuch: Int64 = p_howMuch;
+    var l_myRandomFactory: Int64 = MyRandomFactory__s_getInstance_0();
+    if jexc != 0 {
+        return 0;
+    }
+    var l_x: Int64 = ji(0 - jm_getNextInt_1__hI(l_myRandomFactory, l_howMuch));
+    if jexc != 0 {
+        return 0;
+    }
+    var l_y: Int64 = jm_getNextInt_1__hI(l_myRandomFactory, l_howMuch);
+    if jexc != 0 {
+        return 0;
+    }
+    var l_graphicsPipe: Int64 = BasicGraphicsPipeline__new_1(l_vector);
+    if jexc != 0 {
+        return 0;
+    }
+    jm_createMatrix_0(l_graphicsPipe);
+    if jexc != 0 {
+        return 0;
+    }
+    jm_translate_2__hII(l_graphicsPipe, l_x, l_y);
+    if jexc != 0 {
+        return 0;
+    }
+    return jm_getMatrix_0(l_graphicsPipe);
+}
+

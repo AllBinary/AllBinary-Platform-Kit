@@ -1,0 +1,64 @@
+// jpackage org.allbinary.globals
+// jclass URLGLOBALS extends Object
+var URLGLOBALS__sinit: Int64 = 0;
+var URLGLOBALS__sv_urlGlobalsInterface: Int64 = 0;
+function URLGLOBALS__sget_urlGlobalsInterface(): Int64 {
+    URLGLOBALS__clinit();
+    return URLGLOBALS__sv_urlGlobalsInterface;
+}
+function URLGLOBALS__sset_urlGlobalsInterface(v_v: Int64): Int64 {
+    URLGLOBALS__clinit();
+    URLGLOBALS__sv_urlGlobalsInterface = v_v;
+    return v_v;
+}
+function URLGLOBALS__clinit(): Int64 {
+    if URLGLOBALS__sinit != 0 {
+        return 0;
+    }
+    URLGLOBALS__sinit = 1;
+    Object__clinit();
+    URLGLOBALS__sv_urlGlobalsInterface = AppUrlGlobals__sget_NULL_APP_URL_GLOBALS();
+    return 0;
+}
+function URLGLOBALS__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function URLGLOBALS__init_0(v_this: Int64): Int64 {
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return URLGLOBALS__initFields(v_this);
+}
+function URLGLOBALS__new_0(): Int64 {
+    URLGLOBALS__clinit();
+    var v_this: Int64 = jnew(jcid_URLGLOBALS, jsize_URLGLOBALS);
+    URLGLOBALS__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function URLGLOBALS__s_init_1__pO(p_urlGlobalsInterface: Int64): Int64 {
+    URLGLOBALS__clinit();
+    var l_urlGlobalsInterface: Int64 = p_urlGlobalsInterface;
+    URLGLOBALS__sset_urlGlobalsInterface(l_urlGlobalsInterface);
+    return 0;
+}
+function URLGLOBALS__s_isTestingMode_0(): Int64 {
+    URLGLOBALS__clinit();
+    return jm_isTestingMode_0(URLGLOBALS__sget_urlGlobalsInterface());
+}
+function URLGLOBALS__s_getWebappPath_0(): Int64 {
+    URLGLOBALS__clinit();
+    return jm_getWebappPath_0(URLGLOBALS__sget_urlGlobalsInterface());
+}
+function URLGLOBALS__s_getTestHtmlPath_0(): Int64 {
+    URLGLOBALS__clinit();
+    return jm_getTestHtmlPath_0(URLGLOBALS__sget_urlGlobalsInterface());
+}
+function URLGLOBALS__s_getMainPath_0(): Int64 {
+    URLGLOBALS__clinit();
+    return jm_getMainPath_0(URLGLOBALS__sget_urlGlobalsInterface());
+}
+

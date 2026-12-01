@@ -1,0 +1,131 @@
+// jpackage org.allbinary.logic.visual.transform.info
+// jclass TransformInfoDomNodeView extends TransformInfoDomNode implements DomNodeInterface
+var TransformInfoDomNodeView__sinit: Int64 = 0;
+function TransformInfoDomNodeView__clinit(): Int64 {
+    if TransformInfoDomNodeView__sinit != 0 {
+        return 0;
+    }
+    TransformInfoDomNodeView__sinit = 1;
+    TransformInfoDomNode__clinit();
+    return 0;
+}
+function TransformInfoDomNodeView__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function TransformInfoDomNodeView__init_2(v_this: Int64, p_transformInfoInterface: Int64, p_mapping: Int64): Int64 {
+    var l_transformInfoInterface: Int64 = p_transformInfoInterface;
+    var l_mapping: Int64 = p_mapping;
+    TransformInfoDomNode__init_2(v_this, l_transformInfoInterface, l_mapping);
+    if jexc != 0 {
+        return 0;
+    }
+    TransformInfoDomNodeView__initFields(v_this);
+    return 0;
+}
+function TransformInfoDomNodeView__new_2(p_transformInfoInterface: Int64, p_mapping: Int64): Int64 {
+    TransformInfoDomNodeView__clinit();
+    var v_this: Int64 = jnew(jcid_TransformInfoDomNodeView, jsize_TransformInfoDomNodeView);
+    TransformInfoDomNodeView__init_2(v_this, p_transformInfoInterface, p_mapping);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function TransformInfoDomNodeView__init_1(v_this: Int64, p_transformInfoInterface: Int64): Int64 {
+    var l_transformInfoInterface: Int64 = p_transformInfoInterface;
+    TransformInfoDomNode__init_1(v_this, l_transformInfoInterface);
+    if jexc != 0 {
+        return 0;
+    }
+    TransformInfoDomNodeView__initFields(v_this);
+    return 0;
+}
+function TransformInfoDomNodeView__new_1(p_transformInfoInterface: Int64): Int64 {
+    TransformInfoDomNodeView__clinit();
+    var v_this: Int64 = jnew(jcid_TransformInfoDomNodeView, jsize_TransformInfoDomNodeView);
+    TransformInfoDomNodeView__init_1(v_this, p_transformInfoInterface);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function TransformInfoDomNodeView__init_b_2(v_this: Int64, p_name: Int64, p_mappedName: Int64): Int64 {
+    var l_name: Int64 = p_name;
+    var l_mappedName: Int64 = p_mappedName;
+    TransformInfoDomNode__init_2(v_this, l_name, l_mappedName);
+    if jexc != 0 {
+        return 0;
+    }
+    TransformInfoDomNodeView__initFields(v_this);
+    return 0;
+}
+function TransformInfoDomNodeView__new_b_2(p_name: Int64, p_mappedName: Int64): Int64 {
+    TransformInfoDomNodeView__clinit();
+    var v_this: Int64 = jnew(jcid_TransformInfoDomNodeView, jsize_TransformInfoDomNodeView);
+    TransformInfoDomNodeView__init_b_2(v_this, p_name, p_mappedName);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function TransformInfoDomNodeView__init_b_1(v_this: Int64, p_name: Int64): Int64 {
+    var l_name: Int64 = p_name;
+    TransformInfoDomNode__init_2(v_this, l_name, 0);
+    if jexc != 0 {
+        return 0;
+    }
+    TransformInfoDomNodeView__initFields(v_this);
+    return 0;
+}
+function TransformInfoDomNodeView__new_b_1(p_name: Int64): Int64 {
+    TransformInfoDomNodeView__clinit();
+    var v_this: Int64 = jnew(jcid_TransformInfoDomNodeView, jsize_TransformInfoDomNodeView);
+    TransformInfoDomNodeView__init_b_1(v_this, p_name);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function TransformInfoDomNodeView__m_toXmlNode_1__pO(v_this: Int64, p_document: Int64): Int64 {
+    var l_document: Int64 = p_document;
+    var l_transformInfoData: Int64 = TransformInfoData__s_getInstance_0();
+    if jexc != 0 {
+        return 0;
+    }
+    var l_subViewNode: Int64 = jm_createElement_1__hS(l_document, jgetf_NAME(l_transformInfoData));
+    if jexc != 0 {
+        return 0;
+    }
+    var l_viewNameAttr: Int64 = jm_createAttribute_1__hS(l_document, jgetf_NAME(l_transformInfoData));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_setValue_1__hS(l_viewNameAttr, jm_getName_0(jm_getTransformInfoInterface_0(v_this)));
+    if jexc != 0 {
+        return 0;
+    }
+    var l_componentNodeAttributes: Int64 = jm_getAttributes_0(l_subViewNode);
+    if jexc != 0 {
+        return 0;
+    }
+    jm_setNamedItem_1__hO(l_componentNodeAttributes, l_viewNameAttr);
+    if jexc != 0 {
+        return 0;
+    }
+    if jm_getMappedName_0(v_this) != 0 {
+        var l_mappedNameAttr: Int64 = jm_createAttribute_1__hS(l_document, jgetf_MAPPED(l_transformInfoData));
+        if jexc != 0 {
+            return 0;
+        }
+        jm_setValue_1__hU(l_mappedNameAttr, jm_getMappedName_0(v_this));
+        if jexc != 0 {
+            return 0;
+        }
+        jm_setNamedItem_1__hO(l_componentNodeAttributes, l_mappedNameAttr);
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    return l_subViewNode;
+}
+

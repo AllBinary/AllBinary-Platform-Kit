@@ -1,0 +1,190 @@
+// jpackage org.allbinary.input.automation.log
+// jclass FrameLog extends Object
+// jfield FrameLog frame infoStringBuffer actionsStringBuffer
+var FrameLog__sinit: Int64 = 0;
+var FrameLog__sv_frameBytes: Int64 = 0;
+function FrameLog__sget_frameBytes(): Int64 {
+    FrameLog__clinit();
+    return FrameLog__sv_frameBytes;
+}
+function FrameLog__sset_frameBytes(v_v: Int64): Int64 {
+    FrameLog__clinit();
+    FrameLog__sv_frameBytes = v_v;
+    return v_v;
+}
+var FrameLog__sv_info: Int64 = 0;
+function FrameLog__sget_info(): Int64 {
+    FrameLog__clinit();
+    return FrameLog__sv_info;
+}
+function FrameLog__sset_info(v_v: Int64): Int64 {
+    FrameLog__clinit();
+    FrameLog__sv_info = v_v;
+    return v_v;
+}
+var FrameLog__sv_actions: Int64 = 0;
+function FrameLog__sget_actions(): Int64 {
+    FrameLog__clinit();
+    return FrameLog__sv_actions;
+}
+function FrameLog__sset_actions(v_v: Int64): Int64 {
+    FrameLog__clinit();
+    FrameLog__sv_actions = v_v;
+    return v_v;
+}
+function FrameLog__clinit(): Int64 {
+    if FrameLog__sinit != 0 {
+        return 0;
+    }
+    FrameLog__sinit = 1;
+    Object__clinit();
+    FrameLog__sv_frameBytes = jm_getBytes_0(jr_newString1(jr_str(jr_lit("Frame: "))));
+    FrameLog__sv_info = jm_getBytes_0(jr_newString1(jr_str(jr_lit("Info: ~000A"))));
+    FrameLog__sv_actions = jm_getBytes_0(jr_newString1(jr_str(jr_lit("Actions: ~000A"))));
+    return 0;
+}
+function FrameLog__initFields(v_this: Int64): Int64 {
+    FrameLog__uset_infoStringBuffer(v_this, StringMaker__new_0());
+    if jexc != 0 {
+        return 0;
+    }
+    FrameLog__uset_actionsStringBuffer(v_this, StringMaker__new_0());
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function FrameLog__init_1(v_this: Int64, p_frame: Int64): Int64 {
+    var l_frame: Int64 = p_frame;
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    FrameLog__initFields(v_this);
+    FrameLog__uset_frame(v_this, l_frame);
+    return 0;
+}
+function FrameLog__new_1(p_frame: Int64): Int64 {
+    FrameLog__clinit();
+    var v_this: Int64 = jnew(jcid_FrameLog, jsize_FrameLog);
+    FrameLog__init_1(v_this, p_frame);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function FrameLog__m_addInfo_1__pS(v_this: Int64, p_infoString: Int64): Int64 {
+    var l_infoString: Int64 = p_infoString;
+    jm_append_1__hS(FrameLog__uget_infoStringBuffer(v_this), l_infoString);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function FrameLog__m_addActions_1__pO(v_this: Int64, p_vectorOfStrings: Int64): Int64 {
+    var l_vectorOfStrings: Int64 = p_vectorOfStrings;
+    var l_size: Int64 = jm_size_0(l_vectorOfStrings);
+    if jexc != 0 {
+        return 0;
+    }
+    {
+        var l_index: Int64 = 0;
+        var v_jfirst_N67990: Bool = true;
+        while true {
+            if !v_jfirst_N67990 {
+                l_index = ji(l_index + 1);
+            }
+            v_jfirst_N67990 = false;
+            if !(l_index < l_size) {
+                break;
+            }
+            jm_addAction_1__hO(v_this, jm_get_1__hI(l_vectorOfStrings, l_index));
+            if jexc != 0 {
+                break;
+            }
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function FrameLog__m_addAction_1__pS(v_this: Int64, p_action: Int64): Int64 {
+    var l_action: Int64 = p_action;
+    jm_append_1__hS(FrameLog__uget_actionsStringBuffer(v_this), l_action);
+    if jexc != 0 {
+        return 0;
+    }
+    jm_append_1__hS(FrameLog__uget_actionsStringBuffer(v_this), jgetf_NEW_LINE(CommonSeps__s_getInstance_0()));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function FrameLog__m_write_0(v_this: Int64): Int64 {
+    var l_filePathStringBuffer: Int64 = StringMaker__new_0();
+    if jexc != 0 {
+        return 0;
+    }
+    jm_append_1__hS(l_filePathStringBuffer, ImageOutputData__sget_SAVE_PATH());
+    if jexc != 0 {
+        return 0;
+    }
+    jm_append_1__hS(l_filePathStringBuffer, LongUtil__s_fillIn_1__hS(jm_toString_0(FrameLog__uget_frame(v_this))));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_append_1__hS(l_filePathStringBuffer, jr_str(jr_lit(".txt")));
+    if jexc != 0 {
+        return 0;
+    }
+    var l_filePath: Int64 = jm_toString_0(l_filePathStringBuffer);
+    if jexc != 0 {
+        return 0;
+    }
+    var l_fileOutputStream: Int64 = FileOutputStream__new_1(File__new_1(l_filePath));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_write_1__hA(l_fileOutputStream, FrameLog__sget_frameBytes());
+    if jexc != 0 {
+        return 0;
+    }
+    jm_write_1__hU(l_fileOutputStream, jm_getBytes_0(jm_toString_0(FrameLog__u_getFrame_0(v_this))));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_write_1__hC(l_fileOutputStream, 10);
+    if jexc != 0 {
+        return 0;
+    }
+    jm_write_1__hA(l_fileOutputStream, FrameLog__sget_info());
+    if jexc != 0 {
+        return 0;
+    }
+    jm_write_1__hU(l_fileOutputStream, jm_getBytes_0(jm_toString_0(FrameLog__uget_infoStringBuffer(v_this))));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_write_1__hC(l_fileOutputStream, 10);
+    if jexc != 0 {
+        return 0;
+    }
+    jm_write_1__hA(l_fileOutputStream, FrameLog__sget_actions());
+    if jexc != 0 {
+        return 0;
+    }
+    jm_write_1__hU(l_fileOutputStream, jm_getBytes_0(jm_toString_0(FrameLog__uget_actionsStringBuffer(v_this))));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_close_0(l_fileOutputStream);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function FrameLog__m_getFrame_0(v_this: Int64): Int64 {
+    return FrameLog__uget_frame(v_this);
+}
+

@@ -1,0 +1,63 @@
+// jpackage org.allbinary.game.collision
+// jclass CollisionTypeFactory extends Object
+// jfield CollisionTypeFactory NONE DAMAGE PICKUP COLLISION
+var CollisionTypeFactory__sinit: Int64 = 0;
+var CollisionTypeFactory__sv_SINGLETON: Int64 = 0;
+function CollisionTypeFactory__sget_SINGLETON(): Int64 {
+    CollisionTypeFactory__clinit();
+    return CollisionTypeFactory__sv_SINGLETON;
+}
+function CollisionTypeFactory__sset_SINGLETON(v_v: Int64): Int64 {
+    CollisionTypeFactory__clinit();
+    CollisionTypeFactory__sv_SINGLETON = v_v;
+    return v_v;
+}
+function CollisionTypeFactory__clinit(): Int64 {
+    if CollisionTypeFactory__sinit != 0 {
+        return 0;
+    }
+    CollisionTypeFactory__sinit = 1;
+    Object__clinit();
+    CollisionTypeFactory__sv_SINGLETON = CollisionTypeFactory__new_0();
+    return 0;
+}
+function CollisionTypeFactory__initFields(v_this: Int64): Int64 {
+    CollisionTypeFactory__uset_NONE(v_this, CollisionType__new_1(jr_str(jr_lit("None"))));
+    if jexc != 0 {
+        return 0;
+    }
+    CollisionTypeFactory__uset_DAMAGE(v_this, CollisionType__new_1(jr_str(jr_lit("Damage"))));
+    if jexc != 0 {
+        return 0;
+    }
+    CollisionTypeFactory__uset_PICKUP(v_this, CollisionType__new_1(jr_str(jr_lit("Pickup"))));
+    if jexc != 0 {
+        return 0;
+    }
+    CollisionTypeFactory__uset_COLLISION(v_this, CollisionType__new_1(jr_str(jr_lit("Collision"))));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function CollisionTypeFactory__init_0(v_this: Int64): Int64 {
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return CollisionTypeFactory__initFields(v_this);
+}
+function CollisionTypeFactory__new_0(): Int64 {
+    CollisionTypeFactory__clinit();
+    var v_this: Int64 = jnew(jcid_CollisionTypeFactory, jsize_CollisionTypeFactory);
+    CollisionTypeFactory__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function CollisionTypeFactory__s_getInstance_0(): Int64 {
+    CollisionTypeFactory__clinit();
+    return CollisionTypeFactory__sget_SINGLETON();
+}
+

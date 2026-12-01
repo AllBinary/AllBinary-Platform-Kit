@@ -1,0 +1,325 @@
+// jpackage admin.taghelpers
+// jclass PaymentHelper extends Table
+// jfield PaymentHelper logUtil weblisketSession request value portion
+var PaymentHelper__sinit: Int64 = 0;
+function PaymentHelper__clinit(): Int64 {
+    if PaymentHelper__sinit != 0 {
+        return 0;
+    }
+    PaymentHelper__sinit = 1;
+    Table__clinit();
+    return 0;
+}
+function PaymentHelper__initFields(v_this: Int64): Int64 {
+    PaymentHelper__uset_logUtil(v_this, LogUtil__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function PaymentHelper__init_2(v_this: Int64, p_hashMap: Int64, p_pageContext: Int64): Int64 {
+    var l_hashMap: Int64 = p_hashMap;
+    var l_pageContext: Int64 = p_pageContext;
+    Table__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    PaymentHelper__initFields(v_this);
+    PaymentHelper__uset_request(v_this, jm_getRequest_0(l_pageContext));
+    if jexc != 0 {
+        return 0;
+    }
+    PaymentHelper__uset_weblisketSession(v_this, WeblisketSession__new_2(l_hashMap, l_pageContext));
+    if jexc != 0 {
+        return 0;
+    }
+    PaymentHelper__uset_portion(v_this, Portion__new_1(l_hashMap));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_getFormData_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function PaymentHelper__new_2(p_hashMap: Int64, p_pageContext: Int64): Int64 {
+    PaymentHelper__clinit();
+    var v_this: Int64 = jnew(jcid_PaymentHelper, jsize_PaymentHelper);
+    PaymentHelper__init_2(v_this, p_hashMap, p_pageContext);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function PaymentHelper__m_getFormData_0(v_this: Int64): Int64 {
+    PaymentHelper__uset_value(v_this, jm_getParameter_1__hS(PaymentHelper__uget_request(v_this), jr_str(jr_lit("VALUE"))));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function PaymentHelper__m_insert_0(v_this: Int64): Int64 {
+    while true {
+        var l_success: Int64 = jr_str(jr_lit("Successfully Added Payment"));
+        var l_paymentEntity: Int64 = jm_getPaymentEntityInstance_0(PaymentEntityFactory__s_getInstance_0());
+        if jexc != 0 {
+            break;
+        }
+        var l_paymentInterface: Int64 = PaymentFactory__s_getInstance_1__hO(PaymentHelper__uget_request(v_this));
+        if jexc != 0 {
+            break;
+        }
+        jm_add_2__hSO(l_paymentEntity, jm_getUserName_0(PaymentHelper__uget_weblisketSession(v_this)), l_paymentInterface);
+        if jexc != 0 {
+            break;
+        }
+        jm_setDefault_2__hSO(l_paymentEntity, jm_getUserName_0(PaymentHelper__uget_weblisketSession(v_this)), Integer__new_1(jm_getLastId_1__hS(l_paymentEntity, jm_getUserName_0(PaymentHelper__uget_weblisketSession(v_this)))));
+        if jexc != 0 {
+            break;
+        }
+        if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0()))) {
+            jm_putF_3__hSOS(PaymentHelper__uget_logUtil(v_this), l_success, v_this, jr_str(jr_lit("addPayment()")));
+            if jexc != 0 {
+                break;
+            }
+        }
+        return l_success;
+    }
+    if jexc != 0 && jr_catch(jcid_Exception) {
+        var l_e: Int64 = jexc;
+        jexc = 0;
+        var l_error: Int64 = jr_str(jr_lit("Failed to add Payment"));
+        if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()))) {
+            jm_put_4__hSOSU(PaymentHelper__uget_logUtil(v_this), jgetf_EXCEPTION(PaymentHelper__uget_commonStrings(v_this)), v_this, jr_str(jr_lit("addPayment()")), l_e);
+            if jexc != 0 {
+                return 0;
+            }
+        }
+        return l_error;
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function PaymentHelper__m_select_0(v_this: Int64): Int64 {
+    while true {
+        var l_success: Int64 = jr_str(jr_lit("Successfully Selected Payment"));
+        var l_paymentEntity: Int64 = jm_getPaymentEntityInstance_0(PaymentEntityFactory__s_getInstance_0());
+        if jexc != 0 {
+            break;
+        }
+        jm_setDefault_2__hSO(l_paymentEntity, jm_getUserName_0(PaymentHelper__uget_weblisketSession(v_this)), Integer__new_1(PaymentHelper__uget_value(v_this)));
+        if jexc != 0 {
+            break;
+        }
+        if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0()))) {
+            jm_putF_3__hSOS(PaymentHelper__uget_logUtil(v_this), l_success, v_this, jr_str(jr_lit("selectPayment()")));
+            if jexc != 0 {
+                break;
+            }
+        }
+        return l_success;
+    }
+    if jexc != 0 && jr_catch(jcid_Exception) {
+        var l_e: Int64 = jexc;
+        jexc = 0;
+        var l_error: Int64 = jr_str(jr_lit("Failed to select Payment"));
+        if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()))) {
+            jm_put_4__hSOSU(PaymentHelper__uget_logUtil(v_this), jgetf_EXCEPTION(PaymentHelper__uget_commonStrings(v_this)), v_this, jr_str(jr_lit("selectPayment()")), l_e);
+            if jexc != 0 {
+                return 0;
+            }
+        }
+        return l_error;
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function PaymentHelper__m_delete_0(v_this: Int64): Int64 {
+    while true {
+        var l_success: Int64 = jr_str(jr_lit("Successfully Removed Payment"));
+        var l_paymentEntity: Int64 = jm_getPaymentEntityInstance_0(PaymentEntityFactory__s_getInstance_0());
+        if jexc != 0 {
+            break;
+        }
+        jm_remove_2__hSO(l_paymentEntity, jm_getUserName_0(PaymentHelper__uget_weblisketSession(v_this)), Integer__new_1(PaymentHelper__uget_value(v_this)));
+        if jexc != 0 {
+            break;
+        }
+        var l_paymentInterface: Int64 = jm_getDefault_1__hS(l_paymentEntity, jm_getUserName_0(PaymentHelper__uget_weblisketSession(v_this)));
+        if jexc != 0 {
+            break;
+        }
+        if l_paymentInterface == 0 {
+            jm_setDefault_2__hSO(l_paymentEntity, jm_getUserName_0(PaymentHelper__uget_weblisketSession(v_this)), Integer__new_1(jm_getLastId_1__hS(l_paymentEntity, jm_getUserName_0(PaymentHelper__uget_weblisketSession(v_this)))));
+            if jexc != 0 {
+                break;
+            }
+        }
+        if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0()))) {
+            jm_putF_3__hSOS(PaymentHelper__uget_logUtil(v_this), l_success, v_this, jr_str(jr_lit("removePayment()")));
+            if jexc != 0 {
+                break;
+            }
+        }
+        return l_success;
+    }
+    if jexc != 0 && jr_catch(jcid_Exception) {
+        var l_e: Int64 = jexc;
+        jexc = 0;
+        var l_error: Int64 = jr_str(jr_lit("Failed to remove Payment"));
+        if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()))) {
+            jm_put_4__hSOSU(PaymentHelper__uget_logUtil(v_this), jgetf_EXCEPTION(PaymentHelper__uget_commonStrings(v_this)), v_this, jr_str(jr_lit("removePayment()")), l_e);
+            if jexc != 0 {
+                return 0;
+            }
+        }
+        return l_error;
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function PaymentHelper__m_drop_0(v_this: Int64): Int64 {
+    while true {
+        var l_paymentEntity: Int64 = jm_getPaymentEntityInstance_0(PaymentEntityFactory__s_getInstance_0());
+        if jexc != 0 {
+            break;
+        }
+        var l_success: Int64 = jm_dropTable_0(l_paymentEntity);
+        if jexc != 0 {
+            break;
+        }
+        if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0()))) {
+            jm_putF_3__hSOS(PaymentHelper__uget_logUtil(v_this), l_success, v_this, jgetf_DROP(PaymentHelper__uget_commonStrings(v_this)));
+            if jexc != 0 {
+                break;
+            }
+        }
+        return l_success;
+    }
+    if jexc != 0 && jr_catch(jcid_Exception) {
+        var l_e: Int64 = jexc;
+        jexc = 0;
+        var l_error: Int64 = jr_str(jr_lit("Failed to drop Admin table"));
+        if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()))) {
+            jm_put_4__hSOSU(PaymentHelper__uget_logUtil(v_this), jgetf_EXCEPTION(PaymentHelper__uget_commonStrings(v_this)), v_this, jgetf_DROP(PaymentHelper__uget_commonStrings(v_this)), l_e);
+            if jexc != 0 {
+                return 0;
+            }
+        }
+        return l_error;
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function PaymentHelper__m_create_0(v_this: Int64): Int64 {
+    while true {
+        var l_paymentEntity: Int64 = jm_getPaymentEntityInstance_0(PaymentEntityFactory__s_getInstance_0());
+        if jexc != 0 {
+            break;
+        }
+        var l_success: Int64 = jm_createTable_0(l_paymentEntity);
+        if jexc != 0 {
+            break;
+        }
+        if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0()))) {
+            jm_putF_3__hSOS(PaymentHelper__uget_logUtil(v_this), l_success, v_this, jr_str(jr_lit("create()")));
+            if jexc != 0 {
+                break;
+            }
+        }
+        return l_success;
+    }
+    if jexc != 0 && jr_catch(jcid_Exception) {
+        var l_e: Int64 = jexc;
+        jexc = 0;
+        var l_error: Int64 = jr_str(jr_lit("Failed to create user table"));
+        if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()))) {
+            jm_put_4__hSOSU(PaymentHelper__uget_logUtil(v_this), jgetf_EXCEPTION(PaymentHelper__uget_commonStrings(v_this)), v_this, jr_str(jr_lit("create()")), l_e);
+            if jexc != 0 {
+                return 0;
+            }
+        }
+        return l_error;
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function PaymentHelper__m_restore_0(v_this: Int64): Int64 {
+    while true {
+        var l_success: Int64 = jr_str(jr_lit("Restore Successful"));
+        var l_result: Int64 = jm_restoreTable_2__hUO(AbSqlTableUtil__s_getInstance_0(), jm_getPaymentEntityInstance_0(PaymentEntityFactory__s_getInstance_0()), PaymentHelper__uget_portion(v_this));
+        if jexc != 0 {
+            break;
+        }
+        if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0()))) {
+            jm_putF_3__hSOS(PaymentHelper__uget_logUtil(v_this), l_success, v_this, jr_str(jr_lit("restore()")));
+            if jexc != 0 {
+                break;
+            }
+        }
+        return l_result;
+    }
+    if jexc != 0 && jr_catch(jcid_Exception) {
+        var l_e: Int64 = jexc;
+        jexc = 0;
+        var l_error: Int64 = jr_str(jr_lit("Failed to restore backup"));
+        if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()))) {
+            jm_put_4__hSOSU(PaymentHelper__uget_logUtil(v_this), jgetf_EXCEPTION(PaymentHelper__uget_commonStrings(v_this)), v_this, jr_str(jr_lit("restore()")), l_e);
+            if jexc != 0 {
+                return 0;
+            }
+        }
+        return l_error;
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function PaymentHelper__m_backup_0(v_this: Int64): Int64 {
+    while true {
+        var l_success: Int64 = jr_str(jr_lit("Backup Successful"));
+        var l_result: Int64 = jm_backupTable_1__hU(AbSqlTableUtil__s_getInstance_0(), jm_getPaymentEntityInstance_0(PaymentEntityFactory__s_getInstance_0()));
+        if jexc != 0 {
+            break;
+        }
+        if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0()))) {
+            jm_putF_3__hSOS(PaymentHelper__uget_logUtil(v_this), l_success, v_this, jr_str(jr_lit("backup()")));
+            if jexc != 0 {
+                break;
+            }
+        }
+        return l_result;
+    }
+    if jexc != 0 && jr_catch(jcid_Exception) {
+        var l_e: Int64 = jexc;
+        jexc = 0;
+        var l_error: Int64 = jr_str(jr_lit("Failed to make backup"));
+        if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()))) {
+            jm_put_4__hSOSU(PaymentHelper__uget_logUtil(v_this), jgetf_EXCEPTION(PaymentHelper__uget_commonStrings(v_this)), v_this, jr_str(jr_lit("backup()")), l_e);
+            if jexc != 0 {
+                return 0;
+            }
+        }
+        return l_error;
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function PaymentHelper__m_update_0(v_this: Int64): Int64 {
+    return jgetf_NOT_IMPLEMENTED(PaymentHelper__uget_commonStrings(v_this));
+}
+

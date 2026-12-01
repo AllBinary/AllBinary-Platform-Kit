@@ -1,0 +1,62 @@
+// jpackage org.allbinary.logic.io.file.visitor
+// jclass ExcludeFileExtensionsBooleanFileVisitor extends BooleanFileVisitor
+var ExcludeFileExtensionsBooleanFileVisitor__sinit: Int64 = 0;
+function ExcludeFileExtensionsBooleanFileVisitor__clinit(): Int64 {
+    if ExcludeFileExtensionsBooleanFileVisitor__sinit != 0 {
+        return 0;
+    }
+    ExcludeFileExtensionsBooleanFileVisitor__sinit = 1;
+    BooleanFileVisitor__clinit();
+    return 0;
+}
+function ExcludeFileExtensionsBooleanFileVisitor__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function ExcludeFileExtensionsBooleanFileVisitor__init_1(v_this: Int64, p_filterStringBasicArrayList: Int64): Int64 {
+    var l_filterStringBasicArrayList: Int64 = p_filterStringBasicArrayList;
+    BooleanFileVisitor__init_1(v_this, l_filterStringBasicArrayList);
+    if jexc != 0 {
+        return 0;
+    }
+    ExcludeFileExtensionsBooleanFileVisitor__initFields(v_this);
+    return 0;
+}
+function ExcludeFileExtensionsBooleanFileVisitor__new_1(p_filterStringBasicArrayList: Int64): Int64 {
+    ExcludeFileExtensionsBooleanFileVisitor__clinit();
+    var v_this: Int64 = jnew(jcid_ExcludeFileExtensionsBooleanFileVisitor, jsize_ExcludeFileExtensionsBooleanFileVisitor);
+    ExcludeFileExtensionsBooleanFileVisitor__init_1(v_this, p_filterStringBasicArrayList);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function ExcludeFileExtensionsBooleanFileVisitor__m_visit_1__pO(v_this: Int64, p_file: Int64): Int64 {
+    var l_file: Int64 = p_file;
+    if jm_size_0(jm_getFilterStringBasicArrayList_0(v_this)) == 0 {
+        return 1;
+    }
+    return BooleanFileVisitor__m_visit_1__hO(v_this, l_file);
+}
+function ExcludeFileExtensionsBooleanFileVisitor__m_visit_2__pOS(v_this: Int64, p_file: Int64, p_fileNameString: Int64): Int64 {
+    var l_file: Int64 = p_file;
+    var l_fileNameString: Int64 = p_fileNameString;
+    var l_fileNameAndExtension: Int64 = jm_getPath_0(l_file);
+    if jexc != 0 {
+        return 0;
+    }
+    if jm_length_0(l_fileNameAndExtension) > jm_length_0(l_fileNameString) {
+        var l_startIndex: Int64 = ji(jm_length_0(l_fileNameAndExtension) - jm_length_0(l_fileNameString));
+        if jexc != 0 {
+            return 0;
+        }
+        var l_fileName: Int64 = jm_substring_1__hI(l_fileNameAndExtension, l_startIndex);
+        if jexc != 0 {
+            return 0;
+        }
+        if jm_compareTo_1__hS(l_fileName, l_fileNameString) == 0 {
+            return 0;
+        }
+    }
+    return 1;
+}
+

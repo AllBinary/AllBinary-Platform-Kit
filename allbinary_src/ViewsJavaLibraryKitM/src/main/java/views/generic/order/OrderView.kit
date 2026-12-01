@@ -1,0 +1,138 @@
+// jpackage views.generic.order
+// jclass OrderView extends HttpStoreComponentView implements DomNodeInterface
+// jfield OrderView logUtil request order orderHistory basketReview
+var OrderView__sinit: Int64 = 0;
+function OrderView__clinit(): Int64 {
+    if OrderView__sinit != 0 {
+        return 0;
+    }
+    OrderView__sinit = 1;
+    HttpStoreComponentView__clinit();
+    return 0;
+}
+function OrderView__initFields(v_this: Int64): Int64 {
+    OrderView__uset_logUtil(v_this, LogUtil__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function OrderView__init_1(v_this: Int64, p_transformInfoInterface: Int64): Int64 {
+    var l_transformInfoInterface: Int64 = p_transformInfoInterface;
+    HttpStoreComponentView__init_1(v_this, l_transformInfoInterface);
+    if jexc != 0 {
+        return 0;
+    }
+    OrderView__initFields(v_this);
+    OrderView__uset_request(v_this, jm_getRequest_0(jm_getPageContext_0(v_this)));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_getFormData_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function OrderView__new_1(p_transformInfoInterface: Int64): Int64 {
+    OrderView__clinit();
+    var v_this: Int64 = jnew(jcid_OrderView, jsize_OrderView);
+    OrderView__init_1(v_this, p_transformInfoInterface);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function OrderView__m_getFormData_0(v_this: Int64): Int64 {
+    var l_id: Int64 = jm_getParameter_1__hS(OrderView__uget_request(v_this), OrderData__sget_ID());
+    if jexc != 0 {
+        return 0;
+    }
+    if l_id == 0 {
+        l_id = jm_getId_0(jm_getOrder_0(jm_getWeblisketSession_0(v_this)));
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    OrderView__uset_order(v_this, Order__new_1(Basket__new_0()));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_setId_1__hS(OrderView__uget_order(v_this), l_id);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function OrderView__m_toXmlNode_1__pO(v_this: Int64, p_document: Int64): Int64 {
+    var l_document: Int64 = p_document;
+    while true {
+        var l_orderHistoryNode: Int64 = jm_toXmlNode_1__hO(OrderView__uget_orderHistory(v_this), l_document);
+        if jexc != 0 {
+            break;
+        }
+        var l_node: Int64 = jm_createElement_1__hS(l_document, jm_getPaymentMethod_0(OrderView__uget_orderHistory(v_this)));
+        if jexc != 0 {
+            break;
+        }
+        jm_appendChild_1__hU(l_orderHistoryNode, jm_toXmlNode_1__hO(OrderView__uget_basketReview(v_this), l_document));
+        if jexc != 0 {
+            break;
+        }
+        jm_appendChild_1__hO(l_node, l_orderHistoryNode);
+        if jexc != 0 {
+            break;
+        }
+        return l_node;
+    }
+    if jexc != 0 && jr_catch(jcid_Exception) {
+        var l_e: Int64 = jexc;
+        jexc = 0;
+        if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_XSLLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0()))) {
+            jm_put_4__hSOSU(OrderView__uget_logUtil(v_this), jgetf_FAILURE(OrderView__uget_commonStrings(v_this)), v_this, jr_str(jr_lit("toXmlNode")), l_e);
+            if jexc != 0 {
+                return 0;
+            }
+        }
+        return 0;
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function OrderView__m_addDomNodeInterfaces_0(v_this: Int64): Int64 {
+    jm_addDomNodeInterface_1__hO(v_this, v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function OrderView__m_view_0(v_this: Int64): Int64 {
+    while true {
+        jm_addDomNodeInterfaces_0(v_this);
+        if jexc != 0 {
+            break;
+        }
+        return HttpStoreComponentView__m_view_0(v_this);
+    }
+    if jexc != 0 && jr_catch(jcid_Exception) {
+        var l_e: Int64 = jexc;
+        jexc = 0;
+        if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_TAGHELPERERROR(LogConfigTypeFactory__s_getInstance_0()))) {
+            jm_put_4__hSOSU(OrderView__uget_logUtil(v_this), jgetf_EXCEPTION(OrderView__uget_commonStrings(v_this)), v_this, jr_str(jr_lit("view()")), l_e);
+            if jexc != 0 {
+                return 0;
+            }
+        }
+        jthrow(l_e);
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+

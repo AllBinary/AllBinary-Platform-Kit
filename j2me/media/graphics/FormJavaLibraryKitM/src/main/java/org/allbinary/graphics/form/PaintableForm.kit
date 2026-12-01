@@ -1,0 +1,96 @@
+// jpackage org.allbinary.graphics.form
+// jclass PaintableForm extends ABCustomForm
+// jfield PaintableForm canvasStrings rectangle x y formType
+var PaintableForm__sinit: Int64 = 0;
+var PaintableForm__sv_NULL_PAINTABLE_FORM: Int64 = 0;
+function PaintableForm__sget_NULL_PAINTABLE_FORM(): Int64 {
+    PaintableForm__clinit();
+    return PaintableForm__sv_NULL_PAINTABLE_FORM;
+}
+function PaintableForm__sset_NULL_PAINTABLE_FORM(v_v: Int64): Int64 {
+    PaintableForm__clinit();
+    PaintableForm__sv_NULL_PAINTABLE_FORM = v_v;
+    return v_v;
+}
+function PaintableForm__clinit(): Int64 {
+    if PaintableForm__sinit != 0 {
+        return 0;
+    }
+    PaintableForm__sinit = 1;
+    ABCustomForm__clinit();
+    PaintableForm__sv_NULL_PAINTABLE_FORM = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0());
+    return 0;
+}
+function PaintableForm__initFields(v_this: Int64): Int64 {
+    PaintableForm__uset_canvasStrings(v_this, CanvasStrings__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    PaintableForm__uset_rectangle(v_this, RectangleFactory__sget_SINGLETON());
+    if jexc != 0 {
+        return 0;
+    }
+    PaintableForm__uset_formType(v_this, jgetf_NULL_FORM_TYPE(FormTypeFactory__s_getInstance_0()));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function PaintableForm__s_getNullPaintableForm_0(): Int64 {
+    PaintableForm__clinit();
+    if PaintableForm__sget_NULL_PAINTABLE_FORM() == jgetf_NULL_OBJECT(NullUtil__s_getInstance_0()) {
+        PaintableForm__sset_NULL_PAINTABLE_FORM(PaintableForm__new_4(jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()), jr_newArray(0), jgetf_BLACK(BasicColorFactory__s_getInstance_0()), jgetf_WHITE(BasicColorFactory__s_getInstance_0())));
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    return PaintableForm__sget_NULL_PAINTABLE_FORM();
+}
+function PaintableForm__init_4(v_this: Int64, p_title: Int64, p_items: Int64, p_backgroundBasicColor: Int64, p_foregroundBasicColor: Int64): Int64 {
+    var l_title: Int64 = p_title;
+    var l_items: Int64 = p_items;
+    var l_backgroundBasicColor: Int64 = p_backgroundBasicColor;
+    var l_foregroundBasicColor: Int64 = p_foregroundBasicColor;
+    ABCustomForm__init_4(v_this, l_title, l_items, l_backgroundBasicColor, l_foregroundBasicColor);
+    if jexc != 0 {
+        return 0;
+    }
+    PaintableForm__initFields(v_this);
+    jm_setSelectedIndex_1__hI(v_this, 0);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function PaintableForm__new_4(p_title: Int64, p_items: Int64, p_backgroundBasicColor: Int64, p_foregroundBasicColor: Int64): Int64 {
+    PaintableForm__clinit();
+    var v_this: Int64 = jnew(jcid_PaintableForm, jsize_PaintableForm);
+    PaintableForm__init_4(v_this, p_title, p_items, p_backgroundBasicColor, p_foregroundBasicColor);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function PaintableForm__m_init_2__pOO(v_this: Int64, p_rectangle: Int64, p_formType: Int64): Int64 {
+    var l_rectangle: Int64 = p_rectangle;
+    var l_formType: Int64 = p_formType;
+    PaintableForm__uset_rectangle(v_this, l_rectangle);
+    var l_point: Int64 = jm_getPoint_0(PaintableForm__uget_rectangle(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    PaintableForm__uset_x(v_this, jm_getX_0(l_point));
+    if jexc != 0 {
+        return 0;
+    }
+    PaintableForm__uset_y(v_this, jm_getY_0(l_point));
+    if jexc != 0 {
+        return 0;
+    }
+    PaintableForm__uset_formType(v_this, l_formType);
+    return 0;
+}
+function PaintableForm__m_getWidth_0(v_this: Int64): Int64 {
+    return jm_getWidth_0(PaintableForm__uget_rectangle(v_this));
+}
+

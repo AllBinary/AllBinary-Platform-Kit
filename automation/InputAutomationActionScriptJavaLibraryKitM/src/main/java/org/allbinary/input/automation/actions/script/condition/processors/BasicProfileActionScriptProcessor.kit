@@ -1,0 +1,84 @@
+// jpackage org.allbinary.input.automation.actions.script.condition.processors
+// jclass BasicProfileActionScriptProcessor extends ProfileActionScriptItem implements ProfileActionScriptProcessorInterface
+var BasicProfileActionScriptProcessor__sinit: Int64 = 0;
+function BasicProfileActionScriptProcessor__clinit(): Int64 {
+    if BasicProfileActionScriptProcessor__sinit != 0 {
+        return 0;
+    }
+    BasicProfileActionScriptProcessor__sinit = 1;
+    ProfileActionScriptItem__clinit();
+    return 0;
+}
+function BasicProfileActionScriptProcessor__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function BasicProfileActionScriptProcessor__init_2(v_this: Int64, p_label: Int64, p_node: Int64): Int64 {
+    var l_label: Int64 = p_label;
+    var l_node: Int64 = p_node;
+    ProfileActionScriptItem__init_2(v_this, l_label, l_node);
+    if jexc != 0 {
+        return 0;
+    }
+    BasicProfileActionScriptProcessor__initFields(v_this);
+    return 0;
+}
+function BasicProfileActionScriptProcessor__new_2(p_label: Int64, p_node: Int64): Int64 {
+    BasicProfileActionScriptProcessor__clinit();
+    var v_this: Int64 = jnew(jcid_BasicProfileActionScriptProcessor, jsize_BasicProfileActionScriptProcessor);
+    BasicProfileActionScriptProcessor__init_2(v_this, p_label, p_node);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function BasicProfileActionScriptProcessor__init_1(v_this: Int64, p_label: Int64): Int64 {
+    var l_label: Int64 = p_label;
+    ProfileActionScriptItem__init_1(v_this, l_label);
+    if jexc != 0 {
+        return 0;
+    }
+    BasicProfileActionScriptProcessor__initFields(v_this);
+    return 0;
+}
+function BasicProfileActionScriptProcessor__new_1(p_label: Int64): Int64 {
+    BasicProfileActionScriptProcessor__clinit();
+    var v_this: Int64 = jnew(jcid_BasicProfileActionScriptProcessor, jsize_BasicProfileActionScriptProcessor);
+    BasicProfileActionScriptProcessor__init_1(v_this, p_label);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function BasicProfileActionScriptProcessor__m_actionPerformed_1__pO(v_this: Int64, p_actionEvent: Int64): Int64 {
+    var l_actionEvent: Int64 = p_actionEvent;
+    ProfileActionScriptItem__m_actionPerformed_1__hO(v_this, l_actionEvent);
+    if jexc != 0 {
+        return 0;
+    }
+    if jm_compareTo_1__hU(jm_getActionCommand_0(l_actionEvent), BasicProfileActionScriptProcessor__uget_DELETE(v_this)) == 0 {
+        if jisa(jclass(jm_getParent_0(v_this)), jcid_ProfileActionScriptConditionInterface) {
+            var l_profileActionScriptConditionInterface: Int64 = jm_getParent_0(v_this);
+            if jexc != 0 {
+                return 0;
+            }
+            jm_removeProcessor_1__hO(l_profileActionScriptConditionInterface, v_this);
+            if jexc != 0 {
+                return 0;
+            }
+            jm_updateJTree_0(jm_getJTreeInterface_0(JTreeInterfaceFactory__s_getInstance_0()));
+            if jexc != 0 {
+                return 0;
+            }
+        }
+    }
+    return 0;
+}
+function BasicProfileActionScriptProcessor__m_toXmlNode_1__pO(v_this: Int64, p_document: Int64): Int64 {
+    var l_document: Int64 = p_document;
+    var l_node: Int64 = jm_createElement_1__hS(l_document, GenericProfileActionScriptProcessorData__sget_NAME());
+    if jexc != 0 {
+        return 0;
+    }
+    return l_node;
+}
+

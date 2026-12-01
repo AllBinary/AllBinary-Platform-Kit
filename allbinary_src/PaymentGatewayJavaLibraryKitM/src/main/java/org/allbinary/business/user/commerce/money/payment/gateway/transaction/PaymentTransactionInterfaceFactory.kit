@@ -1,0 +1,103 @@
+// jpackage org.allbinary.business.user.commerce.money.payment.gateway.transaction
+// jclass PaymentTransactionInterfaceFactory extends Object
+// jfield PaymentTransactionInterfaceFactory logUtil
+var PaymentTransactionInterfaceFactory__sinit: Int64 = 0;
+var PaymentTransactionInterfaceFactory__sv_instance: Int64 = 0;
+function PaymentTransactionInterfaceFactory__sget_instance(): Int64 {
+    PaymentTransactionInterfaceFactory__clinit();
+    return PaymentTransactionInterfaceFactory__sv_instance;
+}
+function PaymentTransactionInterfaceFactory__sset_instance(v_v: Int64): Int64 {
+    PaymentTransactionInterfaceFactory__clinit();
+    PaymentTransactionInterfaceFactory__sv_instance = v_v;
+    return v_v;
+}
+function PaymentTransactionInterfaceFactory__clinit(): Int64 {
+    if PaymentTransactionInterfaceFactory__sinit != 0 {
+        return 0;
+    }
+    PaymentTransactionInterfaceFactory__sinit = 1;
+    Object__clinit();
+    PaymentTransactionInterfaceFactory__sv_instance = PaymentTransactionInterfaceFactory__new_0();
+    return 0;
+}
+function PaymentTransactionInterfaceFactory__initFields(v_this: Int64): Int64 {
+    PaymentTransactionInterfaceFactory__uset_logUtil(v_this, LogUtil__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function PaymentTransactionInterfaceFactory__s_getInstance_0(): Int64 {
+    PaymentTransactionInterfaceFactory__clinit();
+    return PaymentTransactionInterfaceFactory__sget_instance();
+}
+function PaymentTransactionInterfaceFactory__init_0(v_this: Int64): Int64 {
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    PaymentTransactionInterfaceFactory__initFields(v_this);
+    return 0;
+}
+function PaymentTransactionInterfaceFactory__new_0(): Int64 {
+    PaymentTransactionInterfaceFactory__clinit();
+    var v_this: Int64 = jnew(jcid_PaymentTransactionInterfaceFactory, jsize_PaymentTransactionInterfaceFactory);
+    PaymentTransactionInterfaceFactory__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function PaymentTransactionInterfaceFactory__m_getInstance_1__pO(v_this: Int64, p_orderReview: Int64): Int64 {
+    var l_orderReview: Int64 = p_orderReview;
+    while true {
+        var l_gatewayName: Int64 = jm_getPaymentMethod_0(l_orderReview);
+        if jexc != 0 {
+            break;
+        }
+        if l_gatewayName != 0 {
+            var l_paymentType: Int64 = jm_get_1__hS(PaymentTypeUtil__s_getInstance_0(), l_gatewayName);
+            if jexc != 0 {
+                break;
+            }
+            var l_paymentTransactionInterfaceFactoryInterface: Int64 = jm_getPaymentTransactionInterfaceFactoryInterface_0(l_paymentType);
+            if jexc != 0 {
+                break;
+            }
+            var l_paymentTransactionInterface: Int64 = jm_getInstance_1__hO(l_paymentTransactionInterfaceFactoryInterface, l_orderReview);
+            if jexc != 0 {
+                break;
+            }
+            return l_paymentTransactionInterface;
+        }
+        jthrow(Exception__new_1(jr_concat(jr_concat(jr_str(jr_lit("Failed to create PaymentTransactionInterface: ")), jr_str(jr_lit("GatewayName is: "))), l_gatewayName)));
+        if jexc != 0 {
+            break;
+        }
+        break;
+    }
+    if jexc != 0 && jr_catch(jcid_Exception) {
+        var l_e: Int64 = jexc;
+        jexc = 0;
+        if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_PAYMENTERROR(LogConfigTypeFactory__s_getInstance_0()))) {
+            var l_commonStrings: Int64 = CommonStrings__s_getInstance_0();
+            if jexc != 0 {
+                return 0;
+            }
+            jm_put_4__hSOSU(PaymentTransactionInterfaceFactory__uget_logUtil(v_this), jr_str(jr_lit("Failed to generate test data")), v_this, jgetf_GET_INSTANCE(l_commonStrings), l_e);
+            if jexc != 0 {
+                return 0;
+            }
+        }
+        jthrow(l_e);
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+

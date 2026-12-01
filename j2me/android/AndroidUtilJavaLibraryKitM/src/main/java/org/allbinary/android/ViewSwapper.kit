@@ -1,0 +1,165 @@
+// jpackage org.allbinary.android
+// jclass ViewSwapper extends Object
+// jfield ViewSwapper rootViewId activity currentMainViewId mainViewArray topViewArray
+var ViewSwapper__sinit: Int64 = 0;
+var ViewSwapper__sv_NULL_VIEW_ARRAY: Int64 = 0;
+function ViewSwapper__sget_NULL_VIEW_ARRAY(): Int64 {
+    ViewSwapper__clinit();
+    return ViewSwapper__sv_NULL_VIEW_ARRAY;
+}
+function ViewSwapper__sset_NULL_VIEW_ARRAY(v_v: Int64): Int64 {
+    ViewSwapper__clinit();
+    ViewSwapper__sv_NULL_VIEW_ARRAY = v_v;
+    return v_v;
+}
+function ViewSwapper__clinit(): Int64 {
+    if ViewSwapper__sinit != 0 {
+        return 0;
+    }
+    ViewSwapper__sinit = 1;
+    Object__clinit();
+    ViewSwapper__sv_NULL_VIEW_ARRAY = jr_newArray(0);
+    return 0;
+}
+function ViewSwapper__initFields(v_this: Int64): Int64 {
+    ViewSwapper__uset_currentMainViewId(v_this, (-1));
+    if jexc != 0 {
+        return 0;
+    }
+    ViewSwapper__uset_mainViewArray(v_this, ViewSwapper__sget_NULL_VIEW_ARRAY());
+    if jexc != 0 {
+        return 0;
+    }
+    ViewSwapper__uset_topViewArray(v_this, ViewSwapper__sget_NULL_VIEW_ARRAY());
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function ViewSwapper__init_2(v_this: Int64, p_activity: Int64, p_rootViewId: Int64): Int64 {
+    var l_activity: Int64 = p_activity;
+    var l_rootViewId: Int64 = p_rootViewId;
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    ViewSwapper__initFields(v_this);
+    ViewSwapper__uset_activity(v_this, l_activity);
+    ViewSwapper__uset_rootViewId(v_this, l_rootViewId);
+    return 0;
+}
+function ViewSwapper__new_2(p_activity: Int64, p_rootViewId: Int64): Int64 {
+    ViewSwapper__clinit();
+    var v_this: Int64 = jnew(jcid_ViewSwapper, jsize_ViewSwapper);
+    ViewSwapper__init_2(v_this, p_activity, p_rootViewId);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function ViewSwapper__m_setMainViews_1__pA(v_this: Int64, p_viewArray: Int64): Int64 {
+    var l_viewArray: Int64 = p_viewArray;
+    ViewSwapper__uset_mainViewArray(v_this, l_viewArray);
+    return 0;
+}
+function ViewSwapper__m_setTopViewArray_1__pA(v_this: Int64, p_topViewArray: Int64): Int64 {
+    var l_topViewArray: Int64 = p_topViewArray;
+    ViewSwapper__uset_topViewArray(v_this, l_topViewArray);
+    return 0;
+}
+function ViewSwapper__m_setMainView_1__pI(v_this: Int64, p_id: Int64): Int64 {
+    var l_id: Int64 = p_id;
+    var l_viewGroup: Int64 = jm_findViewById_1__hI(ViewSwapper__uget_activity(v_this), ViewSwapper__uget_rootViewId(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    if l_id != ViewSwapper__uget_currentMainViewId(v_this) {
+        {
+            var l_index: Int64 = 0;
+            var v_jfirst_N66398: Bool = true;
+            while true {
+                if !v_jfirst_N66398 {
+                    l_index = ji(l_index + 1);
+                }
+                v_jfirst_N66398 = false;
+                if !(l_index < jr_alen(ViewSwapper__uget_topViewArray(v_this))) {
+                    break;
+                }
+                jm_removeView_1__hO(l_viewGroup, jr_aget(ViewSwapper__uget_topViewArray(v_this), l_index));
+                if jexc != 0 {
+                    break;
+                }
+            }
+        }
+        if jexc != 0 {
+            return 0;
+        }
+        {
+            var l_index_d1: Int64 = 0;
+            var v_jfirst_N66529: Bool = true;
+            while true {
+                if !v_jfirst_N66529 {
+                    l_index_d1 = ji(l_index_d1 + 1);
+                }
+                v_jfirst_N66529 = false;
+                if !(l_index_d1 < jr_alen(ViewSwapper__uget_mainViewArray(v_this))) {
+                    break;
+                }
+                if l_id != jm_getId_0(jr_aget(ViewSwapper__uget_mainViewArray(v_this), l_index_d1)) {
+                    jm_removeView_1__hO(l_viewGroup, jr_aget(ViewSwapper__uget_mainViewArray(v_this), l_index_d1));
+                    if jexc != 0 {
+                        break;
+                    }
+                }
+            }
+        }
+        if jexc != 0 {
+            return 0;
+        }
+        {
+            var l_index_d2: Int64 = 0;
+            var v_jfirst_N66715: Bool = true;
+            while true {
+                if !v_jfirst_N66715 {
+                    l_index_d2 = ji(l_index_d2 + 1);
+                }
+                v_jfirst_N66715 = false;
+                if !(l_index_d2 < jr_alen(ViewSwapper__uget_mainViewArray(v_this))) {
+                    break;
+                }
+                if l_id == jm_getId_0(jr_aget(ViewSwapper__uget_mainViewArray(v_this), l_index_d2)) {
+                    jm_addView_1__hO(l_viewGroup, jr_aget(ViewSwapper__uget_mainViewArray(v_this), l_index_d2));
+                    if jexc != 0 {
+                        break;
+                    }
+                    ViewSwapper__uset_currentMainViewId(v_this, l_id);
+                }
+            }
+        }
+        if jexc != 0 {
+            return 0;
+        }
+        {
+            var l_index_d3: Int64 = 0;
+            var v_jfirst_N66929: Bool = true;
+            while true {
+                if !v_jfirst_N66929 {
+                    l_index_d3 = ji(l_index_d3 + 1);
+                }
+                v_jfirst_N66929 = false;
+                if !(l_index_d3 < jr_alen(ViewSwapper__uget_topViewArray(v_this))) {
+                    break;
+                }
+                jm_addView_1__hO(l_viewGroup, jr_aget(ViewSwapper__uget_topViewArray(v_this), l_index_d3));
+                if jexc != 0 {
+                    break;
+                }
+            }
+        }
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    return 0;
+}
+

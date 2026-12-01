@@ -1,0 +1,42 @@
+// jpackage org.allbinary.logic.visual.transform
+// jclass TransformInfoCustomUriTransformer extends BasicTransformer
+var TransformInfoCustomUriTransformer__sinit: Int64 = 0;
+function TransformInfoCustomUriTransformer__clinit(): Int64 {
+    if TransformInfoCustomUriTransformer__sinit != 0 {
+        return 0;
+    }
+    TransformInfoCustomUriTransformer__sinit = 1;
+    BasicTransformer__clinit();
+    return 0;
+}
+function TransformInfoCustomUriTransformer__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function TransformInfoCustomUriTransformer__init_2(v_this: Int64, p_abeClientInformation: Int64, p_transformInfoInterface: Int64): Int64 {
+    var l_abeClientInformation: Int64 = p_abeClientInformation;
+    var l_transformInfoInterface: Int64 = p_transformInfoInterface;
+    BasicTransformer__init_2(v_this, l_abeClientInformation, l_transformInfoInterface);
+    if jexc != 0 {
+        return 0;
+    }
+    TransformInfoCustomUriTransformer__initFields(v_this);
+    var l_transformInfoObjectConfigInterface: Int64 = jm_getInstance_2__hOO(TransformInfoObjectConfigAndManipulatorFactory__s_getInstance_0(), l_abeClientInformation, l_transformInfoInterface);
+    if jexc != 0 {
+        return 0;
+    }
+    jm_setURIResolver_1__hO(v_this, CustomUriResolver__new_2(jm_getImportUriPath_0(l_transformInfoObjectConfigInterface), jm_getURIResolver_0(v_this)));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function TransformInfoCustomUriTransformer__new_2(p_abeClientInformation: Int64, p_transformInfoInterface: Int64): Int64 {
+    TransformInfoCustomUriTransformer__clinit();
+    var v_this: Int64 = jnew(jcid_TransformInfoCustomUriTransformer, jsize_TransformInfoCustomUriTransformer);
+    TransformInfoCustomUriTransformer__init_2(v_this, p_abeClientInformation, p_transformInfoInterface);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+

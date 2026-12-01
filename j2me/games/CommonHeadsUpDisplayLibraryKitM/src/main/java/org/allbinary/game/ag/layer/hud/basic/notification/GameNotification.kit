@@ -1,0 +1,93 @@
+// jpackage org.allbinary.game.ag.layer.hud.basic.notification
+// jclass GameNotification extends Object
+// jfield GameNotification stringList timeList colorList
+var GameNotification__sinit: Int64 = 0;
+var GameNotification__sv_NULL_GAME_NOTIFICATION_EVENT: Int64 = 0;
+function GameNotification__sget_NULL_GAME_NOTIFICATION_EVENT(): Int64 {
+    GameNotification__clinit();
+    return GameNotification__sv_NULL_GAME_NOTIFICATION_EVENT;
+}
+function GameNotification__sset_NULL_GAME_NOTIFICATION_EVENT(v_v: Int64): Int64 {
+    GameNotification__clinit();
+    GameNotification__sv_NULL_GAME_NOTIFICATION_EVENT = v_v;
+    return v_v;
+}
+function GameNotification__clinit(): Int64 {
+    if GameNotification__sinit != 0 {
+        return 0;
+    }
+    GameNotification__sinit = 1;
+    Object__clinit();
+    GameNotification__sv_NULL_GAME_NOTIFICATION_EVENT = GameNotificationEvent__new_5(jgetf_NULL_OBJECT(NullUtil__s_getInstance_0()), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()), Integer__new_1(0), jgetf_RED(BasicColorFactory__s_getInstance_0()), jgetf_FALSE(BooleanFactory__s_getInstance_0()));
+    return 0;
+}
+function GameNotification__initFields(v_this: Int64): Int64 {
+    GameNotification__uset_stringList(v_this, BasicArrayListD__new_0());
+    if jexc != 0 {
+        return 0;
+    }
+    GameNotification__uset_timeList(v_this, BasicArrayListD__new_0());
+    if jexc != 0 {
+        return 0;
+    }
+    GameNotification__uset_colorList(v_this, BasicArrayListD__new_0());
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function GameNotification__init_0(v_this: Int64): Int64 {
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return GameNotification__initFields(v_this);
+}
+function GameNotification__new_0(): Int64 {
+    GameNotification__clinit();
+    var v_this: Int64 = jnew(jcid_GameNotification, jsize_GameNotification);
+    GameNotification__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function GameNotification__m_add_3__pSOO(v_this: Int64, p_string: Int64, p_seconds: Int64, p_basicColor: Int64): Int64 {
+    var l_string: Int64 = p_string;
+    var l_seconds: Int64 = p_seconds;
+    var l_basicColor: Int64 = p_basicColor;
+    if jt(jnot(jm_contains_1__hS(GameNotification__uget_stringList(v_this), l_string))) {
+        jm_add_1__hS(GameNotification__uget_stringList(v_this), l_string);
+        if jexc != 0 {
+            return 0;
+        }
+        jm_add_1__hO(GameNotification__uget_timeList(v_this), l_seconds);
+        if jexc != 0 {
+            return 0;
+        }
+        jm_add_1__hO(GameNotification__uget_colorList(v_this), l_basicColor);
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    return 0;
+}
+function GameNotification__m_clear_0(v_this: Int64): Int64 {
+    jm_clear_0(GameNotification__uget_stringList(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_clear_0(GameNotification__uget_timeList(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_clear_0(GameNotification__uget_colorList(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function GameNotification__m_getSize_0(v_this: Int64): Int64 {
+    return jm_size_0(GameNotification__uget_stringList(v_this));
+}
+

@@ -1,0 +1,214 @@
+// jpackage org.allbinary.input.motion
+// jclass AllMotionRecognizer extends MotionRecognizer
+// jfield AllMotionRecognizer logUtil motionGestureRecognizer touchButtonProcessing touchButtonRecognizer id lastX lastY
+var AllMotionRecognizer__sinit: Int64 = 0;
+var AllMotionRecognizer__sv_index: Int64 = 0;
+function AllMotionRecognizer__sget_index(): Int64 {
+    AllMotionRecognizer__clinit();
+    return AllMotionRecognizer__sv_index;
+}
+function AllMotionRecognizer__sset_index(v_v: Int64): Int64 {
+    AllMotionRecognizer__clinit();
+    AllMotionRecognizer__sv_index = v_v;
+    return v_v;
+}
+var AllMotionRecognizer__sv_pointCircularPool: Int64 = 0;
+function AllMotionRecognizer__sget_pointCircularPool(): Int64 {
+    AllMotionRecognizer__clinit();
+    return AllMotionRecognizer__sv_pointCircularPool;
+}
+function AllMotionRecognizer__sset_pointCircularPool(v_v: Int64): Int64 {
+    AllMotionRecognizer__clinit();
+    AllMotionRecognizer__sv_pointCircularPool = v_v;
+    return v_v;
+}
+function AllMotionRecognizer__clinit(): Int64 {
+    if AllMotionRecognizer__sinit != 0 {
+        return 0;
+    }
+    AllMotionRecognizer__sinit = 1;
+    MotionRecognizer__clinit();
+    AllMotionRecognizer__sv_index = 0;
+    AllMotionRecognizer__sv_pointCircularPool = GPointCircularPool__new_1(40);
+    return 0;
+}
+function AllMotionRecognizer__initFields(v_this: Int64): Int64 {
+    AllMotionRecognizer__uset_logUtil(v_this, LogUtil__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    AllMotionRecognizer__uset_touchButtonProcessing(v_this, 0);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function AllMotionRecognizer__init_0(v_this: Int64): Int64 {
+    MotionRecognizer__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    AllMotionRecognizer__initFields(v_this);
+    AllMotionRecognizer__uset_id(v_this, ji(AllMotionRecognizer__sset_index(ji(AllMotionRecognizer__sget_index() + 1)) - 1));
+    AllMotionRecognizer__uset_motionGestureRecognizer(v_this, MotionGestureRecognizer__new_1(AllMotionRecognizer__uget_id(v_this)));
+    if jexc != 0 {
+        return 0;
+    }
+    AllMotionRecognizer__uset_touchButtonRecognizer(v_this, TouchButtonRecognizer__new_0());
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function AllMotionRecognizer__new_0(): Int64 {
+    AllMotionRecognizer__clinit();
+    var v_this: Int64 = jnew(jcid_AllMotionRecognizer, jsize_AllMotionRecognizer);
+    AllMotionRecognizer__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function AllMotionRecognizer__m_processStartMotionEvent_4__pIIII(v_this: Int64, p_x: Int64, p_y: Int64, p_deviceId: Int64, p_modifiers: Int64): Int64 {
+    var l_x: Int64 = p_x;
+    var l_y: Int64 = p_y;
+    var l_deviceId: Int64 = p_deviceId;
+    var l_modifiers: Int64 = p_modifiers;
+    if jt(jm_pressTouchButtonInput_3__hIII(AllMotionRecognizer__uget_touchButtonRecognizer(v_this), l_x, l_y, l_deviceId)) {
+        AllMotionRecognizer__uset_touchButtonProcessing(v_this, 1);
+    }
+    if jt(jnot(AllMotionRecognizer__uget_touchButtonProcessing(v_this))) {
+        var l_point: Int64 = jm_getNextInstance_0(AllMotionRecognizer__sget_pointCircularPool());
+        if jexc != 0 {
+            return 0;
+        }
+        jm_setX_1__hI(l_point, l_x);
+        if jexc != 0 {
+            return 0;
+        }
+        jm_setY_1__hI(l_point, l_y);
+        if jexc != 0 {
+            return 0;
+        }
+        jm_processPressedMotionEvent_3__hOII(AllMotionRecognizer__uget_motionGestureRecognizer(v_this), l_point, l_deviceId, l_modifiers);
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    return 0;
+}
+function AllMotionRecognizer__m_processEndMotionEvent_4__pIIII(v_this: Int64, p_x: Int64, p_y: Int64, p_deviceId: Int64, p_modifiers: Int64): Int64 {
+    var l_x: Int64 = p_x;
+    var l_y: Int64 = p_y;
+    var l_deviceId: Int64 = p_deviceId;
+    var l_modifiers: Int64 = p_modifiers;
+    if jt(jm_releaseTouchButtonInput_3__hIII(AllMotionRecognizer__uget_touchButtonRecognizer(v_this), l_x, l_y, l_deviceId)) {
+    }
+    if jt(jnot(AllMotionRecognizer__uget_touchButtonProcessing(v_this))) {
+        var l_point: Int64 = jm_getNextInstance_0(AllMotionRecognizer__sget_pointCircularPool());
+        if jexc != 0 {
+            return 0;
+        }
+        jm_setX_1__hI(l_point, l_x);
+        if jexc != 0 {
+            return 0;
+        }
+        jm_setY_1__hI(l_point, l_y);
+        if jexc != 0 {
+            return 0;
+        }
+        jm_processReleasedMotionEvent_3__hOII(AllMotionRecognizer__uget_motionGestureRecognizer(v_this), l_point, l_deviceId, l_modifiers);
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    if jt(AllMotionRecognizer__uget_touchButtonProcessing(v_this)) {
+        AllMotionRecognizer__uset_touchButtonProcessing(v_this, 0);
+    }
+    return 0;
+}
+function AllMotionRecognizer__m_processDraggedMotionEvent_4__pIIII(v_this: Int64, p_x: Int64, p_y: Int64, p_deviceId: Int64, p_modifiers: Int64): Int64 {
+    var l_x: Int64 = p_x;
+    var l_y: Int64 = p_y;
+    var l_deviceId: Int64 = p_deviceId;
+    var l_modifiers: Int64 = p_modifiers;
+    if jt(AllMotionRecognizer__uget_touchButtonProcessing(v_this)) {
+        jm_pressTouchButtonInput_3__hIII(AllMotionRecognizer__uget_touchButtonRecognizer(v_this), l_x, l_y, l_deviceId);
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    if jt(jnot(AllMotionRecognizer__uget_touchButtonProcessing(v_this))) {
+        var l_point: Int64 = jm_getNextInstance_0(AllMotionRecognizer__sget_pointCircularPool());
+        if jexc != 0 {
+            return 0;
+        }
+        jm_setX_1__hI(l_point, l_x);
+        if jexc != 0 {
+            return 0;
+        }
+        jm_setY_1__hI(l_point, l_y);
+        if jexc != 0 {
+            return 0;
+        }
+        jm_processDraggedMotionEvent_3__hOII(AllMotionRecognizer__uget_motionGestureRecognizer(v_this), l_point, l_deviceId, l_modifiers);
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    return 0;
+}
+function AllMotionRecognizer__m_processMovedMotionEvent_4__pIIII(v_this: Int64, p_x: Int64, p_y: Int64, p_deviceId: Int64, p_modifiers: Int64): Int64 {
+    var l_x: Int64 = p_x;
+    var l_y: Int64 = p_y;
+    var l_deviceId: Int64 = p_deviceId;
+    var l_modifiers: Int64 = p_modifiers;
+    if l_x != AllMotionRecognizer__uget_lastX(v_this) || l_y != AllMotionRecognizer__uget_lastY(v_this) {
+        AllMotionRecognizer__uset_lastX(v_this, l_x);
+        AllMotionRecognizer__uset_lastY(v_this, l_y);
+        var l_point: Int64 = jm_getNextInstance_0(AllMotionRecognizer__sget_pointCircularPool());
+        if jexc != 0 {
+            return 0;
+        }
+        jm_setX_1__hI(l_point, l_x);
+        if jexc != 0 {
+            return 0;
+        }
+        jm_setY_1__hI(l_point, l_y);
+        if jexc != 0 {
+            return 0;
+        }
+        jm_processMovedMotionEvent_3__hOII(AllMotionRecognizer__uget_motionGestureRecognizer(v_this), l_point, l_deviceId, l_modifiers);
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    return 0;
+}
+function AllMotionRecognizer__m_processScrolledMotionEvent_4__pIIII(v_this: Int64, p_x: Int64, p_y: Int64, p_deviceId: Int64, p_modifiers: Int64): Int64 {
+    var l_x: Int64 = p_x;
+    var l_y: Int64 = p_y;
+    var l_deviceId: Int64 = p_deviceId;
+    var l_modifiers: Int64 = p_modifiers;
+    var l_point: Int64 = jm_getNextInstance_0(AllMotionRecognizer__sget_pointCircularPool());
+    if jexc != 0 {
+        return 0;
+    }
+    jm_setX_1__hI(l_point, l_x);
+    if jexc != 0 {
+        return 0;
+    }
+    jm_setY_1__hI(l_point, l_y);
+    if jexc != 0 {
+        return 0;
+    }
+    jm_processScrolledMotionEvent_3__hOII(AllMotionRecognizer__uget_motionGestureRecognizer(v_this), l_point, l_deviceId, l_modifiers);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function AllMotionRecognizer__m_getMotionGestureRecognizer_0(v_this: Int64): Int64 {
+    return AllMotionRecognizer__uget_motionGestureRecognizer(v_this);
+}
+

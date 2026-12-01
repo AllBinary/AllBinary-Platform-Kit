@@ -1,0 +1,47 @@
+// jpackage org.allbinary.input.media.image.capture
+// jclass ProcessingFrameIndexFactory extends Object
+var ProcessingFrameIndexFactory__sinit: Int64 = 0;
+var ProcessingFrameIndexFactory__sv_currentFrame: Int64 = 0;
+function ProcessingFrameIndexFactory__sget_currentFrame(): Int64 {
+    ProcessingFrameIndexFactory__clinit();
+    return ProcessingFrameIndexFactory__sv_currentFrame;
+}
+function ProcessingFrameIndexFactory__sset_currentFrame(v_v: Int64): Int64 {
+    ProcessingFrameIndexFactory__clinit();
+    ProcessingFrameIndexFactory__sv_currentFrame = v_v;
+    return v_v;
+}
+function ProcessingFrameIndexFactory__clinit(): Int64 {
+    if ProcessingFrameIndexFactory__sinit != 0 {
+        return 0;
+    }
+    ProcessingFrameIndexFactory__sinit = 1;
+    Object__clinit();
+    ProcessingFrameIndexFactory__sv_currentFrame = 0;
+    return 0;
+}
+function ProcessingFrameIndexFactory__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function ProcessingFrameIndexFactory__init_0(v_this: Int64): Int64 {
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    ProcessingFrameIndexFactory__initFields(v_this);
+    return 0;
+}
+function ProcessingFrameIndexFactory__new_0(): Int64 {
+    ProcessingFrameIndexFactory__clinit();
+    var v_this: Int64 = jnew(jcid_ProcessingFrameIndexFactory, jsize_ProcessingFrameIndexFactory);
+    ProcessingFrameIndexFactory__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function ProcessingFrameIndexFactory__s_next_0(): Int64 {
+    ProcessingFrameIndexFactory__clinit();
+    return jlsub(ProcessingFrameIndexFactory__sset_currentFrame(jladd(ProcessingFrameIndexFactory__sget_currentFrame(), 1)), 1);
+}
+

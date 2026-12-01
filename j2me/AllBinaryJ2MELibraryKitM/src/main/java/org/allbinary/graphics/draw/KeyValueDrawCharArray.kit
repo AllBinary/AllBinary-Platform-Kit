@@ -1,0 +1,82 @@
+// jpackage org.allbinary.graphics.draw
+// jclass KeyValueDrawCharArray extends Object implements UpdateMyFontInterface
+// jfield KeyValueDrawCharArray myFontProcessor LABEL labelX valueX value len
+var KeyValueDrawCharArray__sinit: Int64 = 0;
+function KeyValueDrawCharArray__clinit(): Int64 {
+    if KeyValueDrawCharArray__sinit != 0 {
+        return 0;
+    }
+    KeyValueDrawCharArray__sinit = 1;
+    Object__clinit();
+    return 0;
+}
+function KeyValueDrawCharArray__initFields(v_this: Int64): Int64 {
+    KeyValueDrawCharArray__uset_myFontProcessor(v_this, UpdateMyFontProcessor__new_1(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    KeyValueDrawCharArray__uset_value(v_this, jm_getZeroCharArray_0(CharArrayFactory__s_getInstance_0()));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function KeyValueDrawCharArray__init_2(v_this: Int64, p_label: Int64, p_x: Int64): Int64 {
+    var l_label: Int64 = p_label;
+    var l_x: Int64 = p_x;
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    KeyValueDrawCharArray__initFields(v_this);
+    KeyValueDrawCharArray__uset_LABEL(v_this, l_label);
+    KeyValueDrawCharArray__uset_labelX(v_this, l_x);
+    return 0;
+}
+function KeyValueDrawCharArray__new_2(p_label: Int64, p_x: Int64): Int64 {
+    KeyValueDrawCharArray__clinit();
+    var v_this: Int64 = jnew(jcid_KeyValueDrawCharArray, jsize_KeyValueDrawCharArray);
+    KeyValueDrawCharArray__init_2(v_this, p_label, p_x);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function KeyValueDrawCharArray__m_updateMeasurement_1__pO(v_this: Int64, p_graphics: Int64): Int64 {
+    var l_graphics: Int64 = p_graphics;
+    var l_labelWidth: Int64 = ji(jm_stringWidth_1__hS(jm_getFont_0(l_graphics), KeyValueDrawCharArray__uget_LABEL(v_this)) - jm_length_0(KeyValueDrawCharArray__uget_LABEL(v_this)));
+    if jexc != 0 {
+        return 0;
+    }
+    KeyValueDrawCharArray__uset_valueX(v_this, ji(l_labelWidth + KeyValueDrawCharArray__uget_labelX(v_this)));
+    KeyValueDrawCharArray__uset_myFontProcessor(v_this, MyFontProcessor__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function KeyValueDrawCharArray__m_paint_2__pOI(v_this: Int64, p_graphics: Int64, p_y: Int64): Int64 {
+    var l_graphics: Int64 = p_graphics;
+    var l_y: Int64 = p_y;
+    jm_process_1__hO(KeyValueDrawCharArray__uget_myFontProcessor(v_this), l_graphics);
+    if jexc != 0 {
+        return 0;
+    }
+    jm_drawString_4__hSIII(l_graphics, KeyValueDrawCharArray__uget_LABEL(v_this), KeyValueDrawCharArray__uget_labelX(v_this), l_y, 0);
+    if jexc != 0 {
+        return 0;
+    }
+    jm_drawChars_6__hAIIIII(l_graphics, KeyValueDrawCharArray__uget_value(v_this), 0, KeyValueDrawCharArray__uget_len(v_this), KeyValueDrawCharArray__uget_valueX(v_this), l_y, 0);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function KeyValueDrawCharArray__m_update_2__pAI(v_this: Int64, p_value: Int64, p_len: Int64): Int64 {
+    var l_value: Int64 = p_value;
+    var l_len: Int64 = p_len;
+    KeyValueDrawCharArray__uset_value(v_this, l_value);
+    KeyValueDrawCharArray__uset_len(v_this, l_len);
+    return 0;
+}
+

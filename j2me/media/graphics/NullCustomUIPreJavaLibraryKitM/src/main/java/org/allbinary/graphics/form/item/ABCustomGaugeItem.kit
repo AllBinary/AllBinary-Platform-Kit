@@ -1,0 +1,48 @@
+// jpackage org.allbinary.graphics.form.item
+// jclass ABCustomGaugeItem extends ABCustomItem
+var ABCustomGaugeItem__sinit: Int64 = 0;
+var ABCustomGaugeItem__sv_NULL_GAUGE_ITEM: Int64 = 0;
+function ABCustomGaugeItem__sget_NULL_GAUGE_ITEM(): Int64 {
+    ABCustomGaugeItem__clinit();
+    return ABCustomGaugeItem__sv_NULL_GAUGE_ITEM;
+}
+function ABCustomGaugeItem__sset_NULL_GAUGE_ITEM(v_v: Int64): Int64 {
+    ABCustomGaugeItem__clinit();
+    ABCustomGaugeItem__sv_NULL_GAUGE_ITEM = v_v;
+    return v_v;
+}
+function ABCustomGaugeItem__clinit(): Int64 {
+    if ABCustomGaugeItem__sinit != 0 {
+        return 0;
+    }
+    ABCustomGaugeItem__sinit = 1;
+    ABCustomItem__clinit();
+    ABCustomGaugeItem__sv_NULL_GAUGE_ITEM = ABCustomGaugeItem__new_5(jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()), 1, 0, jgetf_BLACK(BasicColorFactory__s_getInstance_0()), jgetf_WHITE(BasicColorFactory__s_getInstance_0()));
+    return 0;
+}
+function ABCustomGaugeItem__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function ABCustomGaugeItem__init_5(v_this: Int64, p_label: Int64, p_maxValue: Int64, p_initialValue: Int64, p_backgroundBasicColor: Int64, p_foregroundBasicColor: Int64): Int64 {
+    var l_label: Int64 = p_label;
+    var l_maxValue: Int64 = p_maxValue;
+    var l_initialValue: Int64 = p_initialValue;
+    var l_backgroundBasicColor: Int64 = p_backgroundBasicColor;
+    var l_foregroundBasicColor: Int64 = p_foregroundBasicColor;
+    ABCustomItem__init_3(v_this, l_label, l_backgroundBasicColor, l_foregroundBasicColor);
+    if jexc != 0 {
+        return 0;
+    }
+    ABCustomGaugeItem__initFields(v_this);
+    return 0;
+}
+function ABCustomGaugeItem__new_5(p_label: Int64, p_maxValue: Int64, p_initialValue: Int64, p_backgroundBasicColor: Int64, p_foregroundBasicColor: Int64): Int64 {
+    ABCustomGaugeItem__clinit();
+    var v_this: Int64 = jnew(jcid_ABCustomGaugeItem, jsize_ABCustomGaugeItem);
+    ABCustomGaugeItem__init_5(v_this, p_label, p_maxValue, p_initialValue, p_backgroundBasicColor, p_foregroundBasicColor);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+

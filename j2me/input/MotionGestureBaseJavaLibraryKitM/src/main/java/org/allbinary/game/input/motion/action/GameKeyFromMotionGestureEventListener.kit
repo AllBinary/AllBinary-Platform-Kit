@@ -1,0 +1,90 @@
+// jpackage org.allbinary.game.input.motion.action
+// jclass GameKeyFromMotionGestureEventListener extends CompleteMotionGestureInputEventListener
+// jfield GameKeyFromMotionGestureEventListener logUtil previousGameKeyEvent
+var GameKeyFromMotionGestureEventListener__sinit: Int64 = 0;
+function GameKeyFromMotionGestureEventListener__clinit(): Int64 {
+    if GameKeyFromMotionGestureEventListener__sinit != 0 {
+        return 0;
+    }
+    GameKeyFromMotionGestureEventListener__sinit = 1;
+    CompleteMotionGestureInputEventListener__clinit();
+    return 0;
+}
+function GameKeyFromMotionGestureEventListener__initFields(v_this: Int64): Int64 {
+    GameKeyFromMotionGestureEventListener__uset_logUtil(v_this, LogUtil__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    GameKeyFromMotionGestureEventListener__uset_previousGameKeyEvent(v_this, GameKeyEvent__sget_NONE());
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function GameKeyFromMotionGestureEventListener__init_0(v_this: Int64): Int64 {
+    CompleteMotionGestureInputEventListener__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return GameKeyFromMotionGestureEventListener__initFields(v_this);
+}
+function GameKeyFromMotionGestureEventListener__new_0(): Int64 {
+    GameKeyFromMotionGestureEventListener__clinit();
+    var v_this: Int64 = jnew(jcid_GameKeyFromMotionGestureEventListener, jsize_GameKeyFromMotionGestureEventListener);
+    GameKeyFromMotionGestureEventListener__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function GameKeyFromMotionGestureEventListener__m_onEvent_1__pO(v_this: Int64, p_eventObject: Int64): Int64 {
+    var l_eventObject: Int64 = p_eventObject;
+    ForcedLogUtil__s_log_2__hSO(jgetf_PERFORMANCE_MESSAGE(EventStrings__s_getInstance_0()), v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function GameKeyFromMotionGestureEventListener__m_onCompleteMotionGestureInputEvent_1__pO(v_this: Int64, p_completeMotionGestureInputEvent: Int64): Int64 {
+    var l_completeMotionGestureInputEvent: Int64 = p_completeMotionGestureInputEvent;
+    while true {
+        var l_gameKeyCompleteMotionGestureInputEvent: Int64 = l_completeMotionGestureInputEvent;
+        var l_gameKeyEvent: Int64 = jm_getGameKeyEvent_0(l_gameKeyCompleteMotionGestureInputEvent);
+        if jexc != 0 {
+            break;
+        }
+        if l_gameKeyEvent != GameKeyFromMotionGestureEventListener__uget_previousGameKeyEvent(v_this) {
+            if GameKeyFromMotionGestureEventListener__uget_previousGameKeyEvent(v_this) != GameKeyEvent__sget_NONE() {
+                jm_fireEvent_1__hO(UpGameKeyEventHandler__s_getInstance_0(), GameKeyFromMotionGestureEventListener__uget_previousGameKeyEvent(v_this));
+                if jexc != 0 {
+                    break;
+                }
+            }
+            GameKeyFromMotionGestureEventListener__uset_previousGameKeyEvent(v_this, l_gameKeyEvent);
+            if l_gameKeyEvent != 0 && l_gameKeyEvent != GameKeyEvent__sget_NONE() {
+                jm_fireEvent_1__hO(DownGameKeyEventHandler__s_getInstance_0(), l_gameKeyEvent);
+                if jexc != 0 {
+                    break;
+                }
+            }
+        }
+        break;
+    }
+    if jexc != 0 && jr_catch(jcid_Exception) {
+        var l_e: Int64 = jexc;
+        jexc = 0;
+        var l_commonStrings: Int64 = CommonStrings__s_getInstance_0();
+        if jexc != 0 {
+            return 0;
+        }
+        jm_put_4__hSOSU(GameKeyFromMotionGestureEventListener__uget_logUtil(v_this), jgetf_EXCEPTION(l_commonStrings), v_this, jr_str(jr_lit("onCompleteMotionGestureInputEvent")), l_e);
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+

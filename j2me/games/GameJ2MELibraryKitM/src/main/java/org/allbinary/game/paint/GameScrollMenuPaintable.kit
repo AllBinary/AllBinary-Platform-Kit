@@ -1,0 +1,112 @@
+// jpackage org.allbinary.game.paint
+// jclass GameScrollMenuPaintable extends BasicGameDemoPaintable implements ColorChangeListener
+var GameScrollMenuPaintable__sinit: Int64 = 0;
+function GameScrollMenuPaintable__clinit(): Int64 {
+    if GameScrollMenuPaintable__sinit != 0 {
+        return 0;
+    }
+    GameScrollMenuPaintable__sinit = 1;
+    BasicGameDemoPaintable__clinit();
+    return 0;
+}
+function GameScrollMenuPaintable__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function GameScrollMenuPaintable__init_4(v_this: Int64, p_mainDemoStatePaintable: Int64, p_ownershipPaintable: Int64, p_helpPaintableInterface: Int64, p_basicColor: Int64): Int64 {
+    var l_mainDemoStatePaintable: Int64 = p_mainDemoStatePaintable;
+    var l_ownershipPaintable: Int64 = p_ownershipPaintable;
+    var l_helpPaintableInterface: Int64 = p_helpPaintableInterface;
+    var l_basicColor: Int64 = p_basicColor;
+    BasicGameDemoPaintable__init_3(v_this, l_mainDemoStatePaintable, l_ownershipPaintable, l_helpPaintableInterface);
+    if jexc != 0 {
+        return 0;
+    }
+    GameScrollMenuPaintable__initFields(v_this);
+    jm_setColor_1__hO(v_this, l_basicColor);
+    if jexc != 0 {
+        return 0;
+    }
+    jm_addListenerInterface_1__hO(ColorChangeEventHandler__s_getInstance_0(), v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function GameScrollMenuPaintable__new_4(p_mainDemoStatePaintable: Int64, p_ownershipPaintable: Int64, p_helpPaintableInterface: Int64, p_basicColor: Int64): Int64 {
+    GameScrollMenuPaintable__clinit();
+    var v_this: Int64 = jnew(jcid_GameScrollMenuPaintable, jsize_GameScrollMenuPaintable);
+    GameScrollMenuPaintable__init_4(v_this, p_mainDemoStatePaintable, p_ownershipPaintable, p_helpPaintableInterface, p_basicColor);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function GameScrollMenuPaintable__m_setState_1__pI(v_this: Int64, p_state: Int64): Int64 {
+    var l_state: Int64 = p_state;
+    jm_setCurrentStatePaintable_1__hU(v_this, jm_getMainDemoStatePaintable_0(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function GameScrollMenuPaintable__m_onEvent_1__pO(v_this: Int64, p_eventObject: Int64): Int64 {
+    var l_eventObject: Int64 = p_eventObject;
+    return 0;
+}
+function GameScrollMenuPaintable__m_setColor_1__pO(v_this: Int64, p_basicColor: Int64): Int64 {
+    var l_basicColor: Int64 = p_basicColor;
+    var l_mainGameDemoStatePaintable: Int64 = jm_getMainDemoStatePaintable_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    var l_formPaintable: Int64 = jm_getMenuPaintableInterface_0(l_mainGameDemoStatePaintable);
+    if jexc != 0 {
+        return 0;
+    }
+    var l_scrollSelectionForm: Int64 = jm_getForm_0(l_formPaintable);
+    if jexc != 0 {
+        return 0;
+    }
+    jm_setBasicColorP_1__hO(jm_getOwnershipPaintableInterface_0(l_mainGameDemoStatePaintable), l_basicColor);
+    if jexc != 0 {
+        return 0;
+    }
+    jm_setButtonBasicColor_1__hO(l_scrollSelectionForm, l_basicColor);
+    if jexc != 0 {
+        return 0;
+    }
+    var l_item: Int64 = 0;
+    var l_stringComponent: Int64 = 0;
+    {
+        var l_index: Int64 = ji(jm_size_0(l_scrollSelectionForm) - 1);
+        var v_jfirst_N74560: Bool = true;
+        while true {
+            if !v_jfirst_N74560 {
+                l_index = ji(l_index - 1);
+            }
+            v_jfirst_N74560 = false;
+            if !jk_ge(l_index, 0) {
+                break;
+            }
+            l_item = jm_get_1__hI(l_scrollSelectionForm, l_index);
+            if jexc != 0 {
+                break;
+            }
+            l_stringComponent = jm_getLabelStringComponent_0(l_item);
+            if jexc != 0 {
+                break;
+            }
+            if l_stringComponent != 0 {
+                jm_setForegroundBasicColor_1__hO(l_stringComponent, l_basicColor);
+                if jexc != 0 {
+                    break;
+                }
+            }
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+

@@ -1,0 +1,99 @@
+// jpackage org.allbinary.animation.caption
+// jclass CaptionAnimationHelper extends CaptionAnimationHelperBase
+// jfield CaptionAnimationHelper timeHelper textAnimation captionAnimation animation
+var CaptionAnimationHelper__sinit: Int64 = 0;
+function CaptionAnimationHelper__clinit(): Int64 {
+    if CaptionAnimationHelper__sinit != 0 {
+        return 0;
+    }
+    CaptionAnimationHelper__sinit = 1;
+    CaptionAnimationHelperBase__clinit();
+    return 0;
+}
+function CaptionAnimationHelper__initFields(v_this: Int64): Int64 {
+    CaptionAnimationHelper__uset_timeHelper(v_this, TimeDelayHelper__new_1(620));
+    if jexc != 0 {
+        return 0;
+    }
+    CaptionAnimationHelper__uset_textAnimation(v_this, TextAnimation__new_2(jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()), AnimationBehavior__s_getInstance_0()));
+    if jexc != 0 {
+        return 0;
+    }
+    CaptionAnimationHelper__uset_animation(v_this, jm_getInstance_1__hI(NullAnimationFactory__s_getFactoryInstance_0(), 0));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function CaptionAnimationHelper__init_5(v_this: Int64, p_captionAnimation: Int64, p_captionDx: Int64, p_captionDy: Int64, p_dx: Int64, p_dy: Int64): Int64 {
+    var l_captionAnimation: Int64 = p_captionAnimation;
+    var l_captionDx: Int64 = p_captionDx;
+    var l_captionDy: Int64 = p_captionDy;
+    var l_dx: Int64 = p_dx;
+    var l_dy: Int64 = p_dy;
+    CaptionAnimationHelperBase__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    CaptionAnimationHelper__initFields(v_this);
+    CaptionAnimationHelper__uset_captionAnimation(v_this, CaptionAnimation__new_6(l_captionAnimation, CaptionAnimationHelper__uget_textAnimation(v_this), l_captionDx, l_captionDy, l_dx, l_dy));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function CaptionAnimationHelper__new_5(p_captionAnimation: Int64, p_captionDx: Int64, p_captionDy: Int64, p_dx: Int64, p_dy: Int64): Int64 {
+    CaptionAnimationHelper__clinit();
+    var v_this: Int64 = jnew(jcid_CaptionAnimationHelper, jsize_CaptionAnimationHelper);
+    CaptionAnimationHelper__init_5(v_this, p_captionAnimation, p_captionDx, p_captionDy, p_dx, p_dy);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function CaptionAnimationHelper__m_isShowing_0(v_this: Int64): Int64 {
+    if CaptionAnimationHelper__uget_animation(v_this) == CaptionAnimationHelper__uget_captionAnimation(v_this) {
+        return 1;
+    } else {
+        return 0;
+    }
+    return 0;
+}
+function CaptionAnimationHelper__m_tick_0(v_this: Int64): Int64 {
+    if jt(jm_isTime_1__hL(CaptionAnimationHelper__uget_timeHelper(v_this), jgetf_startTime(GameTickTimeDelayHelperFactory__s_getInstance_0()))) {
+        CaptionAnimationHelper__uset_animation(v_this, jm_getInstance_1__hI(NullAnimationFactory__s_getFactoryInstance_0(), 0));
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    return 0;
+}
+function CaptionAnimationHelper__m_update_2__pSO(v_this: Int64, p_message: Int64, p_basicColor: Int64): Int64 {
+    var l_message: Int64 = p_message;
+    var l_basicColor: Int64 = p_basicColor;
+    jm_setBasicColorP_1__hO(CaptionAnimationHelper__uget_textAnimation(v_this), l_basicColor);
+    if jexc != 0 {
+        return 0;
+    }
+    jm_setText_1__hS(CaptionAnimationHelper__uget_textAnimation(v_this), l_message);
+    if jexc != 0 {
+        return 0;
+    }
+    CaptionAnimationHelper__uset_animation(v_this, CaptionAnimationHelper__uget_captionAnimation(v_this));
+    jm_setStartTimeTNT_0(CaptionAnimationHelper__uget_timeHelper(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function CaptionAnimationHelper__m_paintXY_3__pOII(v_this: Int64, p_graphics: Int64, p_x: Int64, p_y: Int64): Int64 {
+    var l_graphics: Int64 = p_graphics;
+    var l_x: Int64 = p_x;
+    var l_y: Int64 = p_y;
+    jm_paintXY_3__hOII(CaptionAnimationHelper__uget_animation(v_this), l_graphics, l_x, l_y);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+

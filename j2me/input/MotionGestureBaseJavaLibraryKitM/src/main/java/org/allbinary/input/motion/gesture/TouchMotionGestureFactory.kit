@@ -1,0 +1,114 @@
+// jpackage org.allbinary.input.motion.gesture
+// jclass TouchMotionGestureFactory extends Object
+// jfield TouchMotionGestureFactory LEFT RIGHT UP DOWN PRESSED RELEASED DIAGONAL_DOWN_RIGHT DIAGONAL_DOWN_LEFT DIAGONAL_UP_RIGHT DIAGONAL_UP_LEFT SCROLL_UP SCROLL_DOWN NO_MOTION LAST_MOTION
+var TouchMotionGestureFactory__sinit: Int64 = 0;
+var TouchMotionGestureFactory__sv_instance: Int64 = 0;
+function TouchMotionGestureFactory__sget_instance(): Int64 {
+    TouchMotionGestureFactory__clinit();
+    return TouchMotionGestureFactory__sv_instance;
+}
+function TouchMotionGestureFactory__sset_instance(v_v: Int64): Int64 {
+    TouchMotionGestureFactory__clinit();
+    TouchMotionGestureFactory__sv_instance = v_v;
+    return v_v;
+}
+function TouchMotionGestureFactory__clinit(): Int64 {
+    if TouchMotionGestureFactory__sinit != 0 {
+        return 0;
+    }
+    TouchMotionGestureFactory__sinit = 1;
+    Object__clinit();
+    TouchMotionGestureFactory__sv_instance = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0());
+    return 0;
+}
+function TouchMotionGestureFactory__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function TouchMotionGestureFactory__s_getInstance_0(): Int64 {
+    TouchMotionGestureFactory__clinit();
+    if TouchMotionGestureFactory__sget_instance() == jgetf_NULL_OBJECT(NullUtil__s_getInstance_0()) {
+        TouchMotionGestureFactory__sset_instance(TouchMotionGestureFactory__new_0());
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    return TouchMotionGestureFactory__sget_instance();
+}
+function TouchMotionGestureFactory__init_0(v_this: Int64): Int64 {
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    TouchMotionGestureFactory__initFields(v_this);
+    var l_MAX: Int64 = jgetf_MAX(InputFactory__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    TouchMotionGestureFactory__uset_LEFT(v_this, MotionGestureInput__new_2(ji(l_MAX - 3), jr_str(jr_lit("Left Touch"))));
+    if jexc != 0 {
+        return 0;
+    }
+    TouchMotionGestureFactory__uset_RIGHT(v_this, MotionGestureInput__new_2(ji(l_MAX - 4), jr_str(jr_lit("Right Touch"))));
+    if jexc != 0 {
+        return 0;
+    }
+    TouchMotionGestureFactory__uset_UP(v_this, MotionGestureInput__new_2(ji(l_MAX - 5), jr_str(jr_lit("Up Touch"))));
+    if jexc != 0 {
+        return 0;
+    }
+    TouchMotionGestureFactory__uset_DOWN(v_this, MotionGestureInput__new_2(ji(l_MAX - 6), jr_str(jr_lit("Down Touch"))));
+    if jexc != 0 {
+        return 0;
+    }
+    TouchMotionGestureFactory__uset_PRESSED(v_this, MotionGestureInput__new_2(ji(l_MAX - 7), jr_str(jr_lit("Screen Press"))));
+    if jexc != 0 {
+        return 0;
+    }
+    TouchMotionGestureFactory__uset_RELEASED(v_this, MotionGestureInput__new_2(ji(l_MAX - 8), jr_str(jr_lit("Released"))));
+    if jexc != 0 {
+        return 0;
+    }
+    TouchMotionGestureFactory__uset_DIAGONAL_DOWN_RIGHT(v_this, MotionGestureInput__new_2(ji(l_MAX - 9), jr_str(jr_lit("Diagonal Dn R"))));
+    if jexc != 0 {
+        return 0;
+    }
+    TouchMotionGestureFactory__uset_DIAGONAL_DOWN_LEFT(v_this, MotionGestureInput__new_2(ji(l_MAX - 10), jr_str(jr_lit("Diagonal Dn L"))));
+    if jexc != 0 {
+        return 0;
+    }
+    TouchMotionGestureFactory__uset_DIAGONAL_UP_RIGHT(v_this, MotionGestureInput__new_2(ji(l_MAX - 11), jr_str(jr_lit("Diagonal Up R"))));
+    if jexc != 0 {
+        return 0;
+    }
+    TouchMotionGestureFactory__uset_DIAGONAL_UP_LEFT(v_this, MotionGestureInput__new_2(ji(l_MAX - 12), jr_str(jr_lit("Diagonal Up L"))));
+    if jexc != 0 {
+        return 0;
+    }
+    TouchMotionGestureFactory__uset_SCROLL_UP(v_this, MotionGestureInput__new_2(ji(l_MAX - 13), jr_str(jr_lit("Scroll Up"))));
+    if jexc != 0 {
+        return 0;
+    }
+    TouchMotionGestureFactory__uset_SCROLL_DOWN(v_this, MotionGestureInput__new_2(ji(l_MAX - 14), jr_str(jr_lit("Scroll Down"))));
+    if jexc != 0 {
+        return 0;
+    }
+    TouchMotionGestureFactory__uset_NO_MOTION(v_this, MotionGestureInput__new_2(ji(l_MAX - 2), jr_str(jr_lit("No Motion"))));
+    if jexc != 0 {
+        return 0;
+    }
+    TouchMotionGestureFactory__uset_LAST_MOTION(v_this, MotionGestureInput__new_2(ji(l_MAX - 19), jr_str(jr_lit("Last Motion"))));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function TouchMotionGestureFactory__new_0(): Int64 {
+    TouchMotionGestureFactory__clinit();
+    var v_this: Int64 = jnew(jcid_TouchMotionGestureFactory, jsize_TouchMotionGestureFactory);
+    TouchMotionGestureFactory__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+

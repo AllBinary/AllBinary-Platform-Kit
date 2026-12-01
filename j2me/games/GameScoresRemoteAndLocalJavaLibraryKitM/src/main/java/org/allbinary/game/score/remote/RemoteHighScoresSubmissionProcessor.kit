@@ -1,0 +1,123 @@
+// jpackage org.allbinary.game.score.remote
+// jclass RemoteHighScoresSubmissionProcessor extends Object implements RemoteHighScoresSubmissionProcessorInterface
+// jfield RemoteHighScoresSubmissionProcessor logUtil commonStrings noCrypt
+var RemoteHighScoresSubmissionProcessor__sinit: Int64 = 0;
+function RemoteHighScoresSubmissionProcessor__clinit(): Int64 {
+    if RemoteHighScoresSubmissionProcessor__sinit != 0 {
+        return 0;
+    }
+    RemoteHighScoresSubmissionProcessor__sinit = 1;
+    Object__clinit();
+    return 0;
+}
+function RemoteHighScoresSubmissionProcessor__initFields(v_this: Int64): Int64 {
+    RemoteHighScoresSubmissionProcessor__uset_logUtil(v_this, LogUtil__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    RemoteHighScoresSubmissionProcessor__uset_commonStrings(v_this, CommonStrings__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    RemoteHighScoresSubmissionProcessor__uset_noCrypt(v_this, NoCrypt__new_0());
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function RemoteHighScoresSubmissionProcessor__init_0(v_this: Int64): Int64 {
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    RemoteHighScoresSubmissionProcessor__initFields(v_this);
+    return 0;
+}
+function RemoteHighScoresSubmissionProcessor__new_0(): Int64 {
+    RemoteHighScoresSubmissionProcessor__clinit();
+    var v_this: Int64 = jnew(jcid_RemoteHighScoresSubmissionProcessor, jsize_RemoteHighScoresSubmissionProcessor);
+    RemoteHighScoresSubmissionProcessor__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function RemoteHighScoresSubmissionProcessor__m_process_3__pOOO(v_this: Int64, p_remoteHighScores: Int64, p_abeClientInformation: Int64, p_highScore: Int64): Int64 {
+    var l_remoteHighScores: Int64 = p_remoteHighScores;
+    var l_abeClientInformation: Int64 = p_abeClientInformation;
+    var l_highScore: Int64 = p_highScore;
+    while true {
+        jm_putF_3__hSOS(RemoteHighScoresSubmissionProcessor__uget_logUtil(v_this), jr_str(jr_lit("Begin Remote HighScores Submission")), v_this, jgetf_PROCESS(RemoteHighScoresSubmissionProcessor__uget_commonStrings(v_this)));
+        if jexc != 0 {
+            break;
+        }
+        var l_gameInfoData: Int64 = GameInfoData__s_getInstance_0();
+        if jexc != 0 {
+            break;
+        }
+        var l_hashtable: Int64 = jm_toHashtable_0(l_abeClientInformation);
+        if jexc != 0 {
+            break;
+        }
+        jm_putAll_2__hUO(HashtableUtil__s_getInstance_0(), jm_toHashtable_0(jm_getGameInfo_0(l_highScore)), l_hashtable);
+        if jexc != 0 {
+            break;
+        }
+        jm_put_2__hSS(l_hashtable, jgetf_CUSTOMER_USER_NAME(RemoteHighScoresData__s_getInstance_0()), jr_str(jr_lit("None")));
+        if jexc != 0 {
+            break;
+        }
+        jm_put_2__hSS(l_hashtable, jgetf_DISPLAY_NAME(RemoteHighScoresData__s_getInstance_0()), jm_getName_0(l_highScore));
+        if jexc != 0 {
+            break;
+        }
+        jm_put_2__hSS(l_hashtable, jgetf_SOFTWARE_INFORMATION(l_gameInfoData), jm_toString_0(jm_getSoftwareInformation_0(l_remoteHighScores)));
+        if jexc != 0 {
+            break;
+        }
+        jm_put_2__hSS(l_hashtable, jgetf_ASCENDING(l_remoteHighScores), jm_toString_0(jm_getAscending_0(l_remoteHighScores)));
+        if jexc != 0 {
+            break;
+        }
+        var l_displayInfoSingleton: Int64 = DisplayInfoSingleton__s_getInstance_0();
+        if jexc != 0 {
+            break;
+        }
+        jm_put_2__hUS(l_hashtable, jgetf_ORIENTATION(l_displayInfoSingleton), jm_toStringb_1__hZ(BooleanFactory__s_getInstance_0(), jm_isPortrait_0(l_displayInfoSingleton)));
+        if jexc != 0 {
+            break;
+        }
+        jm_put_2__hSS(l_hashtable, jgetf_GAME_CONFIGURATION(RemoteHighScoresData__s_getInstance_0()), jm_toString_0(GameConfigurationCentral__s_getInstance_0()));
+        if jexc != 0 {
+            break;
+        }
+        jm_put_2__hSS(l_hashtable, jgetf_SCORE(RemoteHighScoresData__s_getInstance_0()), jr_strOfLong(jm_getScore_0(l_highScore)));
+        if jexc != 0 {
+            break;
+        }
+        if jt(XmlRpcAbeClient__sget_isOnline()) {
+            var l_resultHashtable: Int64 = jm_get_2__hOO(XmlRpcRemoteHighScoresClient__new_3(l_abeClientInformation, jr_str(jr_lit("highscoresubmissionservicessl.php")), jr_str(jr_lit("HighScoreSubmissionService.process"))), l_hashtable, RemoteHighScoresSubmissionProcessor__uget_noCrypt(v_this));
+            if jexc != 0 {
+                break;
+            }
+            jm_update_1__hO(l_remoteHighScores, l_resultHashtable);
+            if jexc != 0 {
+                break;
+            }
+        }
+        break;
+    }
+    if jexc != 0 && jr_catch(jcid_Exception) {
+        var l_e: Int64 = jexc;
+        jexc = 0;
+        jm_put_4__hSOSU(RemoteHighScoresSubmissionProcessor__uget_logUtil(v_this), jgetf_EXCEPTION(RemoteHighScoresSubmissionProcessor__uget_commonStrings(v_this)), v_this, jgetf_PROCESS(RemoteHighScoresSubmissionProcessor__uget_commonStrings(v_this)), l_e);
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+

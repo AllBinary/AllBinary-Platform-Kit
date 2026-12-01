@@ -1,0 +1,80 @@
+// jpackage org.allbinary.animation.image
+// jclass ImageArrayRotationAnimation extends ImageArrayBaseRotationAnimation
+// jfield ImageArrayRotationAnimation expectedTotalFrames
+var ImageArrayRotationAnimation__sinit: Int64 = 0;
+function ImageArrayRotationAnimation__clinit(): Int64 {
+    if ImageArrayRotationAnimation__sinit != 0 {
+        return 0;
+    }
+    ImageArrayRotationAnimation__sinit = 1;
+    ImageArrayBaseRotationAnimation__clinit();
+    return 0;
+}
+function ImageArrayRotationAnimation__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function ImageArrayRotationAnimation__s_createAnimation_2__pOO(p_anyType: Int64, p_animationBehavior: Int64): Int64 {
+    ImageArrayRotationAnimation__clinit();
+    var l_anyType: Int64 = p_anyType;
+    var l_animationBehavior: Int64 = p_animationBehavior;
+    var l_imageRotationAnimationInfo: Int64 = l_anyType;
+    return ImageArrayRotationAnimation__new_4(jm_getImageArray_0(l_imageRotationAnimationInfo), jm_getAngleInfoP_0(l_imageRotationAnimationInfo), jm_getTotalAngle_0(l_imageRotationAnimationInfo), l_animationBehavior);
+}
+function ImageArrayRotationAnimation__init_4(v_this: Int64, p_imageArray: Int64, p_angleInfo: Int64, p_totalAngle: Int64, p_animationBehavior: Int64): Int64 {
+    var l_imageArray: Int64 = p_imageArray;
+    var l_angleInfo: Int64 = p_angleInfo;
+    var l_totalAngle: Int64 = p_totalAngle;
+    var l_animationBehavior: Int64 = p_animationBehavior;
+    ImageArrayBaseRotationAnimation__init_3(v_this, l_imageArray, l_angleInfo, l_animationBehavior);
+    if jexc != 0 {
+        return 0;
+    }
+    ImageArrayRotationAnimation__initFields(v_this);
+    jm_initImageArray_3__hAOI(v_this, l_imageArray, l_angleInfo, l_totalAngle);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function ImageArrayRotationAnimation__new_4(p_imageArray: Int64, p_angleInfo: Int64, p_totalAngle: Int64, p_animationBehavior: Int64): Int64 {
+    ImageArrayRotationAnimation__clinit();
+    var v_this: Int64 = jnew(jcid_ImageArrayRotationAnimation, jsize_ImageArrayRotationAnimation);
+    ImageArrayRotationAnimation__init_4(v_this, p_imageArray, p_angleInfo, p_totalAngle, p_animationBehavior);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function ImageArrayRotationAnimation__m_initImageArray_3__pAOI(v_this: Int64, p_imageArray: Int64, p_angleInfo: Int64, p_totalAngle: Int64): Int64 {
+    var l_imageArray: Int64 = p_imageArray;
+    var l_angleInfo: Int64 = p_angleInfo;
+    var l_totalAngle: Int64 = p_totalAngle;
+    ImageArrayRotationAnimation__uset_expectedTotalFrames(v_this, jidiv(l_totalAngle, jm_getAngleIncrement_0(jm_getAngleIncrementInfo_0(ImageArrayRotationAnimation__uget_angleInfo(v_this)))));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_adjustAngle_1__hI(ImageArrayRotationAnimation__uget_angleInfo(v_this), 0);
+    if jexc != 0 {
+        return 0;
+    }
+    if ImageArrayRotationAnimation__uget_expectedTotalFrames(v_this) != jm_getSize_0(v_this) {
+        jthrow(Exception__new_1(jr_str(jr_lit("Wrong Number of Frames"))));
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    return 0;
+}
+function ImageArrayRotationAnimation__m_setImageArray_1__pA(v_this: Int64, p_imageArray: Int64): Int64 {
+    var l_imageArray: Int64 = p_imageArray;
+    ImageArrayBaseRotationAnimation__m_setImageArray_1__hA(v_this, l_imageArray);
+    if jexc != 0 {
+        return 0;
+    }
+    jm_adjustAngle_1__hI(ImageArrayRotationAnimation__uget_angleInfo(v_this), 0);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+

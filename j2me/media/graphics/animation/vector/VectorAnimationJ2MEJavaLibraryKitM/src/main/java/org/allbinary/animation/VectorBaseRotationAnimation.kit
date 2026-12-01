@@ -1,0 +1,174 @@
+// jpackage org.allbinary.animation
+// jclass VectorBaseRotationAnimation extends RotationAnimation implements VectorAnimationInterface
+// jfield VectorBaseRotationAnimation currentPoints
+var VectorBaseRotationAnimation__sinit: Int64 = 0;
+function VectorBaseRotationAnimation__clinit(): Int64 {
+    if VectorBaseRotationAnimation__sinit != 0 {
+        return 0;
+    }
+    VectorBaseRotationAnimation__sinit = 1;
+    RotationAnimation__clinit();
+    return 0;
+}
+function VectorBaseRotationAnimation__initFields(v_this: Int64): Int64 {
+    VectorBaseRotationAnimation__uset_currentPoints(v_this, jgetf_NULL_INT_ARRAY_ARRAY_ARRAY(NullUtil__s_getInstance_0()));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function VectorBaseRotationAnimation__init_4(v_this: Int64, p_angleInfo: Int64, p_currentPoints: Int64, p_basicColor: Int64, p_animationBehavior: Int64): Int64 {
+    var l_angleInfo: Int64 = p_angleInfo;
+    var l_currentPoints: Int64 = p_currentPoints;
+    var l_basicColor: Int64 = p_basicColor;
+    var l_animationBehavior: Int64 = p_animationBehavior;
+    RotationAnimation__init_3(v_this, l_angleInfo, CircularIndexUtil__s_createInstance_1__hI(jidiv(360, jm_getAngleIncrement_0(jm_getAngleIncrementInfo_0(l_angleInfo)))), l_animationBehavior);
+    if jexc != 0 {
+        return 0;
+    }
+    VectorBaseRotationAnimation__initFields(v_this);
+    jm_setPoints_1__hA(v_this, l_currentPoints);
+    if jexc != 0 {
+        return 0;
+    }
+    jm_setBasicColorP_1__hO(v_this, l_basicColor);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function VectorBaseRotationAnimation__new_4(p_angleInfo: Int64, p_currentPoints: Int64, p_basicColor: Int64, p_animationBehavior: Int64): Int64 {
+    VectorBaseRotationAnimation__clinit();
+    var v_this: Int64 = jnew(jcid_VectorBaseRotationAnimation, jsize_VectorBaseRotationAnimation);
+    VectorBaseRotationAnimation__init_4(v_this, p_angleInfo, p_currentPoints, p_basicColor, p_animationBehavior);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function VectorBaseRotationAnimation__m_getAnimationSize_0(v_this: Int64): Int64 {
+    return jm_getSize_0(v_this);
+}
+function VectorBaseRotationAnimation__m_getFrame_0(v_this: Int64): Int64 {
+    return jm_getIndex_0(VectorBaseRotationAnimation__uget_circularIndexUtil(v_this));
+}
+function VectorBaseRotationAnimation__m_setFrame_1__pI(v_this: Int64, p_index: Int64): Int64 {
+    var l_index: Int64 = p_index;
+    jm_setIndex_1__hI(VectorBaseRotationAnimation__uget_circularIndexUtil(v_this), l_index);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function VectorBaseRotationAnimation__m_nextFrame_0(v_this: Int64): Int64 {
+    jm_next_0(VectorBaseRotationAnimation__uget_circularIndexUtil(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function VectorBaseRotationAnimation__m_previousFrame_0(v_this: Int64): Int64 {
+    jm_previous_0(VectorBaseRotationAnimation__uget_circularIndexUtil(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function VectorBaseRotationAnimation__m_getSize_0(v_this: Int64): Int64 {
+    return jr_alen(VectorBaseRotationAnimation__uget_currentPoints(v_this));
+}
+function VectorBaseRotationAnimation__m_setSequence_1__pA(v_this: Int64, p_sequence: Int64): Int64 {
+    var l_sequence: Int64 = p_sequence;
+    return 0;
+}
+function VectorBaseRotationAnimation__m_getSequence_0(v_this: Int64): Int64 {
+    return PrimitiveIntUtil__s_getArrayInstance_0();
+}
+function VectorBaseRotationAnimation__m_paintXY_3__pOII(v_this: Int64, p_graphics: Int64, p_x: Int64, p_y: Int64): Int64 {
+    var l_graphics: Int64 = p_graphics;
+    var l_x: Int64 = p_x;
+    var l_y: Int64 = p_y;
+    jm_setBasicColorP_2__hOU(VectorBaseRotationAnimation__uget_basicSetColorUtil(v_this), l_graphics, VectorBaseRotationAnimation__uget_basicColor(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    while true {
+        var l_nextPointX: Int64 = 0;
+        var l_nextPointY: Int64 = 0;
+        var l_nextPoint: Int64 = 0;
+        var l_point: Int64 = 0;
+        var l_currentPointsFrame: Int64 = jr_aget(VectorBaseRotationAnimation__uget_currentPoints(v_this), jm_getIndex_0(VectorBaseRotationAnimation__uget_circularIndexUtil(v_this)));
+        if jexc != 0 {
+            break;
+        }
+        var l_size: Int64 = jr_alen(l_currentPointsFrame);
+        var l_index: Int64 = ji(l_size - 2);
+        while jk_ge(jr_predec(&l_index), 0) {
+            l_nextPoint = jr_aget(l_currentPointsFrame, l_index);
+            if jexc != 0 {
+                break;
+            }
+            l_point = jr_aget(l_currentPointsFrame, ji(l_index + 1));
+            if jexc != 0 {
+                break;
+            }
+            l_nextPointX = jr_aget(l_nextPoint, 0);
+            if jexc != 0 {
+                break;
+            }
+            l_nextPointY = jr_aget(l_nextPoint, 1);
+            if jexc != 0 {
+                break;
+            }
+            if l_nextPointX != 1000 {
+                jm_drawLine_4__hIIII(l_graphics, ji(jr_aget(l_point, 0) + l_x), ji(jr_aget(l_point, 1) + l_y), ji(l_nextPointX + l_x), ji(l_nextPointY + l_y));
+                if jexc != 0 {
+                    break;
+                }
+            } else {
+                l_index = ji(l_index - 1);
+            }
+        }
+        if jexc != 0 {
+            break;
+        }
+        break;
+    }
+    if jexc != 0 && jr_catch(jcid_Exception) {
+        var l_e: Int64 = jexc;
+        jexc = 0;
+        jm_put_4__hSOSU(VectorBaseRotationAnimation__uget_logUtil(v_this), jgetf_EXCEPTION(VectorBaseRotationAnimation__uget_commonStrings(v_this)), v_this, jr_str(jr_lit("paintVectors")), l_e);
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function VectorBaseRotationAnimation__m_getPoints_1__pI(v_this: Int64, p_frame: Int64): Int64 {
+    var l_frame: Int64 = p_frame;
+    return jr_aget(VectorBaseRotationAnimation__uget_currentPoints(v_this), l_frame);
+}
+function VectorBaseRotationAnimation__m_setPoints_1__pA(v_this: Int64, p_currentPoints: Int64): Int64 {
+    var l_currentPoints: Int64 = p_currentPoints;
+    VectorBaseRotationAnimation__uset_currentPoints(v_this, l_currentPoints);
+    VectorBaseRotationAnimation__uset_circularIndexUtil(v_this, CircularIndexUtil__s_createInstance_1__hI(jr_alen(VectorBaseRotationAnimation__uget_currentPoints(v_this))));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function VectorBaseRotationAnimation__m_getBasicColorP_0(v_this: Int64): Int64 {
+    return RotationAnimation__m_getBasicColorP_0(v_this);
+}
+function VectorBaseRotationAnimation__m_setBasicColorP_1__pO(v_this: Int64, p_basicColor: Int64): Int64 {
+    var l_basicColor: Int64 = p_basicColor;
+    RotationAnimation__m_setBasicColorP_1__hO(v_this, l_basicColor);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+

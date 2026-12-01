@@ -1,0 +1,59 @@
+// jpackage org.allbinary.game.score
+// jclass HighScoreCommands extends Object
+// jfield HighScoreCommands DISPLAY PERSONAL WORLD
+var HighScoreCommands__sinit: Int64 = 0;
+var HighScoreCommands__sv_instance: Int64 = 0;
+function HighScoreCommands__sget_instance(): Int64 {
+    HighScoreCommands__clinit();
+    return HighScoreCommands__sv_instance;
+}
+function HighScoreCommands__sset_instance(v_v: Int64): Int64 {
+    HighScoreCommands__clinit();
+    HighScoreCommands__sv_instance = v_v;
+    return v_v;
+}
+function HighScoreCommands__clinit(): Int64 {
+    if HighScoreCommands__sinit != 0 {
+        return 0;
+    }
+    HighScoreCommands__sinit = 1;
+    Object__clinit();
+    HighScoreCommands__sv_instance = HighScoreCommands__new_0();
+    return 0;
+}
+function HighScoreCommands__initFields(v_this: Int64): Int64 {
+    HighScoreCommands__uset_DISPLAY(v_this, Command__new_4(jr_str(jr_lit("Scores")), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()), Command__sget_SCREEN(), 1));
+    if jexc != 0 {
+        return 0;
+    }
+    HighScoreCommands__uset_PERSONAL(v_this, Command__new_4(jr_str(jr_lit("Personal")), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()), Command__sget_SCREEN(), 1));
+    if jexc != 0 {
+        return 0;
+    }
+    HighScoreCommands__uset_WORLD(v_this, Command__new_4(jr_str(jr_lit("World")), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()), Command__sget_SCREEN(), 1));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function HighScoreCommands__init_0(v_this: Int64): Int64 {
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return HighScoreCommands__initFields(v_this);
+}
+function HighScoreCommands__new_0(): Int64 {
+    HighScoreCommands__clinit();
+    var v_this: Int64 = jnew(jcid_HighScoreCommands, jsize_HighScoreCommands);
+    HighScoreCommands__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function HighScoreCommands__s_getInstance_0(): Int64 {
+    HighScoreCommands__clinit();
+    return HighScoreCommands__sget_instance();
+}
+

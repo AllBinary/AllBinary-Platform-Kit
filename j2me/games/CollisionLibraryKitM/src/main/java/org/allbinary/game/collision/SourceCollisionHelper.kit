@@ -1,0 +1,40 @@
+// jpackage org.allbinary.game.collision
+// jclass SourceCollisionHelper extends CollisionHelper
+var SourceCollisionHelper__sinit: Int64 = 0;
+function SourceCollisionHelper__clinit(): Int64 {
+    if SourceCollisionHelper__sinit != 0 {
+        return 0;
+    }
+    SourceCollisionHelper__sinit = 1;
+    CollisionHelper__clinit();
+    return 0;
+}
+function SourceCollisionHelper__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function SourceCollisionHelper__init_1(v_this: Int64, p_layerInterface: Int64): Int64 {
+    var l_layerInterface: Int64 = p_layerInterface;
+    CollisionHelper__init_1(v_this, l_layerInterface);
+    if jexc != 0 {
+        return 0;
+    }
+    SourceCollisionHelper__initFields(v_this);
+    return 0;
+}
+function SourceCollisionHelper__new_1(p_layerInterface: Int64): Int64 {
+    SourceCollisionHelper__clinit();
+    var v_this: Int64 = jnew(jcid_SourceCollisionHelper, jsize_SourceCollisionHelper);
+    SourceCollisionHelper__init_1(v_this, p_layerInterface);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function SourceCollisionHelper__m_isCollidable_1__pO(v_this: Int64, p_layerInterface: Int64): Int64 {
+    var l_layerInterface: Int64 = p_layerInterface;
+    if SourceCollisionHelper__uget_sourceLayerInterface(v_this) != l_layerInterface {
+        return 1;
+    }
+    return 0;
+}
+

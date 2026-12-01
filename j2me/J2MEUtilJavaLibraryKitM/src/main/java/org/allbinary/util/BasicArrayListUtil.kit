@@ -1,0 +1,220 @@
+// jpackage org.allbinary.util
+// jclass BasicArrayListUtil extends Object
+// jfield BasicArrayListUtil NULL_ARRAY_OF_ARRAY myRandomFactory immutableInstance
+var BasicArrayListUtil__sinit: Int64 = 0;
+var BasicArrayListUtil__sv_instance: Int64 = 0;
+function BasicArrayListUtil__sget_instance(): Int64 {
+    BasicArrayListUtil__clinit();
+    return BasicArrayListUtil__sv_instance;
+}
+function BasicArrayListUtil__sset_instance(v_v: Int64): Int64 {
+    BasicArrayListUtil__clinit();
+    BasicArrayListUtil__sv_instance = v_v;
+    return v_v;
+}
+function BasicArrayListUtil__clinit(): Int64 {
+    if BasicArrayListUtil__sinit != 0 {
+        return 0;
+    }
+    BasicArrayListUtil__sinit = 1;
+    Object__clinit();
+    BasicArrayListUtil__sv_instance = BasicArrayListUtil__new_0();
+    return 0;
+}
+function BasicArrayListUtil__initFields(v_this: Int64): Int64 {
+    BasicArrayListUtil__uset_NULL_ARRAY_OF_ARRAY(v_this, jr_newArray2(0, 0));
+    if jexc != 0 {
+        return 0;
+    }
+    BasicArrayListUtil__uset_myRandomFactory(v_this, MyRandomFactory__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    BasicArrayListUtil__uset_immutableInstance(v_this, ImmutableBasicArrayList__new_2(jr_str(jr_lit("Immutable")), 0));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function BasicArrayListUtil__init_0(v_this: Int64): Int64 {
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return BasicArrayListUtil__initFields(v_this);
+}
+function BasicArrayListUtil__new_0(): Int64 {
+    BasicArrayListUtil__clinit();
+    var v_this: Int64 = jnew(jcid_BasicArrayListUtil, jsize_BasicArrayListUtil);
+    BasicArrayListUtil__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function BasicArrayListUtil__s_getInstance_0(): Int64 {
+    BasicArrayListUtil__clinit();
+    return BasicArrayListUtil__sget_instance();
+}
+function BasicArrayListUtil__m_getRandom_1__pO(v_this: Int64, p_list: Int64): Int64 {
+    var l_list: Int64 = p_list;
+    var l_i_random: Int64 = jm_getRandomIndex_1__hO(v_this, l_list);
+    if jexc != 0 {
+        return 0;
+    }
+    return jr_aget(jgetf_objectArray(l_list), l_i_random);
+}
+function BasicArrayListUtil__m_getRandomIndex_1__pO(v_this: Int64, p_list: Int64): Int64 {
+    var l_list: Int64 = p_list;
+    return jm_getAbsoluteNextInt_1__hI(BasicArrayListUtil__uget_myRandomFactory(v_this), jm_size_0(l_list));
+}
+function BasicArrayListUtil__m_reverse_1__pO(v_this: Int64, p_list: Int64): Int64 {
+    var l_list: Int64 = p_list;
+    var l_lastMinusOneIndex: Int64 = ji(jm_size_0(l_list) - 2);
+    if jexc != 0 {
+        return 0;
+    }
+    var l_temp: Int64 = 0;
+    var l_size: Int64 = jidiv(l_lastMinusOneIndex, 2);
+    var l_secondSwapIndex: Int64 = 0;
+    {
+        var l_index: Int64 = 0;
+        var v_jfirst_N68128: Bool = true;
+        while true {
+            if !v_jfirst_N68128 {
+                l_index = ji(l_index + 1);
+            }
+            v_jfirst_N68128 = false;
+            if !jk_le(l_index, l_size) {
+                break;
+            }
+            l_secondSwapIndex = ji(l_lastMinusOneIndex - l_index);
+            l_temp = jm_removeAt_1__hI(l_list, l_index);
+            if jexc != 0 {
+                break;
+            }
+            jm_addAt_2__hIU(l_list, l_index, jm_removeAt_1__hI(l_list, l_secondSwapIndex));
+            if jexc != 0 {
+                break;
+            }
+            jm_addAt_2__hIO(l_list, ji(l_secondSwapIndex + 1), l_temp);
+            if jexc != 0 {
+                break;
+            }
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function BasicArrayListUtil__m_log_1__pO(v_this: Int64, p_list: Int64): Int64 {
+    var l_list: Int64 = p_list;
+    var l_S_LABEL: Int64 = jr_str(jr_lit(" s: "));
+    var l_size: Int64 = jm_size_0(l_list);
+    if jexc != 0 {
+        return 0;
+    }
+    var l_stringBuffer: Int64 = StringMaker__new_0();
+    if jexc != 0 {
+        return 0;
+    }
+    jm_append_1__hS(l_stringBuffer, jgetf_TOTAL_LABEL(CommonLabels__s_getInstance_0()));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_appendint_1__hI(l_stringBuffer, l_size);
+    if jexc != 0 {
+        return 0;
+    }
+    {
+        var l_index: Int64 = ji(l_size - 1);
+        var v_jfirst_N68654: Bool = true;
+        while true {
+            if !v_jfirst_N68654 {
+                l_index = ji(l_index - 1);
+            }
+            v_jfirst_N68654 = false;
+            if !jk_ge(l_index, 0) {
+                break;
+            }
+            var l_usedList: Int64 = jr_aget(jgetf_objectArray(l_list), l_index);
+            if jexc != 0 {
+                break;
+            }
+            jm_append_1__hS(l_stringBuffer, l_S_LABEL);
+            if jexc != 0 {
+                break;
+            }
+            jm_appendint_1__hI(l_stringBuffer, jm_size_0(l_usedList));
+            if jexc != 0 {
+                break;
+            }
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return jm_toString_0(l_stringBuffer);
+}
+function BasicArrayListUtil__m_getImmutableInstance_0(v_this: Int64): Int64 {
+    return BasicArrayListUtil__uget_immutableInstance(v_this);
+}
+function BasicArrayListUtil__s_main_1__pA(p_args: Int64): Int64 {
+    BasicArrayListUtil__clinit();
+    var l_args: Int64 = p_args;
+    var l_commonPhoneStrings: Int64 = CommonPhoneStrings__s_getInstance_0();
+    if jexc != 0 {
+        return 0;
+    }
+    var l_list: Int64 = BasicArrayListD__new_0();
+    if jexc != 0 {
+        return 0;
+    }
+    jm_add_1__hS(l_list, jgetf_ONE(l_commonPhoneStrings));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_add_1__hS(l_list, jgetf_TWO(l_commonPhoneStrings));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_add_1__hS(l_list, jgetf_THREE(l_commonPhoneStrings));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_add_1__hS(l_list, jgetf_FOUR(l_commonPhoneStrings));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_add_1__hS(l_list, jgetf_FIVE(l_commonPhoneStrings));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_add_1__hS(l_list, jgetf_SIX(l_commonPhoneStrings));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_add_1__hS(l_list, jgetf_SEVEN(l_commonPhoneStrings));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_add_1__hS(l_list, jgetf_EIGHT(l_commonPhoneStrings));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_add_1__hS(l_list, jgetf_NINE(l_commonPhoneStrings));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_reverse_1__hO(BasicArrayListUtil__s_getInstance_0(), l_list);
+    if jexc != 0 {
+        return 0;
+    }
+    jr_println(jm_toString_0(l_list));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+

@@ -1,0 +1,88 @@
+// jpackage org.allbinary.logic.control.search
+// jclass SearchRequest extends AbContext
+// jfield SearchRequest xslFile pageName contentType searchParams storeFront
+var SearchRequest__sinit: Int64 = 0;
+function SearchRequest__clinit(): Int64 {
+    if SearchRequest__sinit != 0 {
+        return 0;
+    }
+    SearchRequest__sinit = 1;
+    AbContext__clinit();
+    return 0;
+}
+function SearchRequest__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function SearchRequest__init_6(v_this: Int64, p_storeFront: Int64, p_searchParams: Int64, p_xslFile: Int64, p_contentType: Int64, p_propertiesHashMap: Int64, p_pageContext: Int64): Int64 {
+    var l_storeFront: Int64 = p_storeFront;
+    var l_searchParams: Int64 = p_searchParams;
+    var l_xslFile: Int64 = p_xslFile;
+    var l_contentType: Int64 = p_contentType;
+    var l_propertiesHashMap: Int64 = p_propertiesHashMap;
+    var l_pageContext: Int64 = p_pageContext;
+    AbContext__init_2(v_this, l_propertiesHashMap, l_pageContext);
+    if jexc != 0 {
+        return 0;
+    }
+    SearchRequest__initFields(v_this);
+    SearchRequest__uset_storeFront(v_this, l_storeFront);
+    SearchRequest__uset_searchParams(v_this, l_searchParams);
+    SearchRequest__uset_xslFile(v_this, l_xslFile);
+    SearchRequest__uset_pageName(v_this, SearchRequest__uget_pageName(v_this));
+    SearchRequest__uset_contentType(v_this, l_contentType);
+    return 0;
+}
+function SearchRequest__new_6(p_storeFront: Int64, p_searchParams: Int64, p_xslFile: Int64, p_contentType: Int64, p_propertiesHashMap: Int64, p_pageContext: Int64): Int64 {
+    SearchRequest__clinit();
+    var v_this: Int64 = jnew(jcid_SearchRequest, jsize_SearchRequest);
+    SearchRequest__init_6(v_this, p_storeFront, p_searchParams, p_xslFile, p_contentType, p_propertiesHashMap, p_pageContext);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function SearchRequest__m_setStoreFront_1__pO(v_this: Int64, p_storeFront: Int64): Int64 {
+    var l_storeFront: Int64 = p_storeFront;
+    SearchRequest__uset_storeFront(v_this, l_storeFront);
+    return 0;
+}
+function SearchRequest__m_setParams_1__pO(v_this: Int64, p_searchParams: Int64): Int64 {
+    var l_searchParams: Int64 = p_searchParams;
+    SearchRequest__uset_searchParams(v_this, l_searchParams);
+    return 0;
+}
+function SearchRequest__m_setXslFile_1__pS(v_this: Int64, p_value: Int64): Int64 {
+    var l_value: Int64 = p_value;
+    SearchRequest__uset_xslFile(v_this, l_value);
+    return 0;
+}
+function SearchRequest__m_setFileBaseName_1__pS(v_this: Int64, p_value: Int64): Int64 {
+    var l_value: Int64 = p_value;
+    SearchRequest__uset_pageName(v_this, l_value);
+    return 0;
+}
+function SearchRequest__m_setContentType_1__pS(v_this: Int64, p_value: Int64): Int64 {
+    var l_value: Int64 = p_value;
+    SearchRequest__uset_contentType(v_this, l_value);
+    return 0;
+}
+function SearchRequest__m_getStoreFront_0(v_this: Int64): Int64 {
+    return SearchRequest__uget_storeFront(v_this);
+}
+function SearchRequest__m_getParams_0(v_this: Int64): Int64 {
+    return SearchRequest__uget_searchParams(v_this);
+}
+function SearchRequest__m_getXslFile_0(v_this: Int64): Int64 {
+    return SearchRequest__uget_xslFile(v_this);
+}
+function SearchRequest__m_getFileBaseName_0(v_this: Int64): Int64 {
+    return SearchRequest__uget_pageName(v_this);
+}
+function SearchRequest__m_getContentType_0(v_this: Int64): Int64 {
+    return SearchRequest__uget_contentType(v_this);
+}
+function SearchRequest__m_getFileBaseNameNode_1__pO(v_this: Int64, p_document: Int64): Int64 {
+    var l_document: Int64 = p_document;
+    return ModDomHelper__s_createNameValueNodes_3__hOSO(l_document, SearchData__sget_FILENAME(), jm_getFileBaseName_0(v_this));
+}
+

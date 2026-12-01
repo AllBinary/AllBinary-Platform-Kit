@@ -1,0 +1,275 @@
+// jpackage org.allbinary.logic.math
+// jclass SmallIntegerSingletonFactory extends Object
+// jfield SmallIntegerSingletonFactory NEGATIVE_MAX POSITIVE_MAX INTEGER_ARRAY STRING_ARRAY MIN lastMin lastNegativeMin
+var SmallIntegerSingletonFactory__sinit: Int64 = 0;
+var SmallIntegerSingletonFactory__sv_instance: Int64 = 0;
+function SmallIntegerSingletonFactory__sget_instance(): Int64 {
+    SmallIntegerSingletonFactory__clinit();
+    return SmallIntegerSingletonFactory__sv_instance;
+}
+function SmallIntegerSingletonFactory__sset_instance(v_v: Int64): Int64 {
+    SmallIntegerSingletonFactory__clinit();
+    SmallIntegerSingletonFactory__sv_instance = v_v;
+    return v_v;
+}
+function SmallIntegerSingletonFactory__clinit(): Int64 {
+    if SmallIntegerSingletonFactory__sinit != 0 {
+        return 0;
+    }
+    SmallIntegerSingletonFactory__sinit = 1;
+    Object__clinit();
+    SmallIntegerSingletonFactory__sv_instance = SmallIntegerSingletonFactory__new_0();
+    return 0;
+}
+function SmallIntegerSingletonFactory__initFields(v_this: Int64): Int64 {
+    SmallIntegerSingletonFactory__uset_NEGATIVE_MAX(v_this, 500);
+    if jexc != 0 {
+        return 0;
+    }
+    SmallIntegerSingletonFactory__uset_POSITIVE_MAX(v_this, 721);
+    if jexc != 0 {
+        return 0;
+    }
+    SmallIntegerSingletonFactory__uset_INTEGER_ARRAY(v_this, jr_newArray(ji(SmallIntegerSingletonFactory__uget_NEGATIVE_MAX(v_this) + SmallIntegerSingletonFactory__uget_POSITIVE_MAX(v_this))));
+    if jexc != 0 {
+        return 0;
+    }
+    SmallIntegerSingletonFactory__uset_STRING_ARRAY(v_this, jr_newArray(ji(SmallIntegerSingletonFactory__uget_NEGATIVE_MAX(v_this) + SmallIntegerSingletonFactory__uget_POSITIVE_MAX(v_this))));
+    if jexc != 0 {
+        return 0;
+    }
+    SmallIntegerSingletonFactory__uset_MIN(v_this, 0);
+    if jexc != 0 {
+        return 0;
+    }
+    SmallIntegerSingletonFactory__uset_lastMin(v_this, 0);
+    if jexc != 0 {
+        return 0;
+    }
+    SmallIntegerSingletonFactory__uset_lastNegativeMin(v_this, 0);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function SmallIntegerSingletonFactory__s_getInstance_0(): Int64 {
+    SmallIntegerSingletonFactory__clinit();
+    return SmallIntegerSingletonFactory__sget_instance();
+}
+function SmallIntegerSingletonFactory__m_getMin_0(v_this: Int64): Int64 {
+    var l_minAllowed: Int64 = jm_getMinAllowed_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    if jk_le(SmallIntegerSingletonFactory__uget_MIN(v_this), l_minAllowed) {
+        if jt(J2MEUtil__s_isJ2ME_0()) {
+        } else if jt(AndroidUtil__s_isAndroid_0()) {
+            var l_logUtil: Int64 = LogUtil__s_getInstance_0();
+            if jexc != 0 {
+                return 0;
+            }
+            jm_putF_3__hSOS(l_logUtil, jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(StringMaker__new_0(), jr_str(jr_lit("Android InputFactory was initialized before GameMidlet: "))), SmallIntegerSingletonFactory__uget_MIN(v_this))), v_this, jr_str(jr_lit("getMin")));
+            if jexc != 0 {
+                return 0;
+            }
+            jm_initWithRange_2__hII(v_this, 657, 6);
+            if jexc != 0 {
+                return 0;
+            }
+        } else {
+            var l_logUtil_d1: Int64 = LogUtil__s_getInstance_0();
+            if jexc != 0 {
+                return 0;
+            }
+            jm_putF_3__hSOS(l_logUtil_d1, jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(StringMaker__new_0(), jr_str(jr_lit("InputFactory was initialized before GameMidlet or KeyFactoryInitializer - Currently this is occurs on JS build by TouchMotionGestureFactory constructor: "))), SmallIntegerSingletonFactory__uget_MIN(v_this))), v_this, jr_str(jr_lit("getMin")));
+            if jexc != 0 {
+                return 0;
+            }
+            jm_initWithRange_2__hII(v_this, 720, 6);
+            if jexc != 0 {
+                return 0;
+            }
+        }
+    }
+    if jk_le(SmallIntegerSingletonFactory__uget_MIN(v_this), l_minAllowed) {
+        var l_logUtil_d2: Int64 = LogUtil__s_getInstance_0();
+        if jexc != 0 {
+            return 0;
+        }
+        jm_put_4__hSOSO(l_logUtil_d2, jr_str(jr_lit("This means you loaded the InputFactory before determining the platform input size requirements.")), v_this, jr_str(jr_lit("getMin")), Exception__new_0());
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    return SmallIntegerSingletonFactory__uget_MIN(v_this);
+}
+function SmallIntegerSingletonFactory__m_getMinAllowed_0(v_this: Int64): Int64 {
+    if jt(J2MEUtil__s_isJ2ME_0()) {
+        return 0;
+    } else {
+        if jt(AndroidUtil__s_isAndroid_0()) {
+            return 257;
+        } else {
+            return 23;
+        }
+    }
+    return 0;
+}
+function SmallIntegerSingletonFactory__m_initWithRange_2__pII(v_this: Int64, p_value: Int64, p_negativeValue: Int64): Int64 {
+    var l_value: Int64 = p_value;
+    var l_negativeValue: Int64 = p_negativeValue;
+    {
+        var l_index: Int64 = ji(l_value - 1);
+        var v_jfirst_N68466: Bool = true;
+        while true {
+            if !v_jfirst_N68466 {
+                l_index = ji(l_index - 1);
+            }
+            v_jfirst_N68466 = false;
+            if !jk_ge(l_index, SmallIntegerSingletonFactory__uget_lastMin(v_this)) {
+                break;
+            }
+            jr_aset(SmallIntegerSingletonFactory__uget_INTEGER_ARRAY(v_this), ji(l_index + SmallIntegerSingletonFactory__uget_NEGATIVE_MAX(v_this)), Integer__new_1(l_index));
+            if jexc != 0 {
+                break;
+            }
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    {
+        var l_index_d1: Int64 = ji(l_negativeValue - 1);
+        var v_jfirst_N68627: Bool = true;
+        while true {
+            if !v_jfirst_N68627 {
+                l_index_d1 = ji(l_index_d1 - 1);
+            }
+            v_jfirst_N68627 = false;
+            if !jk_ge(l_index_d1, SmallIntegerSingletonFactory__uget_lastNegativeMin(v_this)) {
+                break;
+            }
+            jr_aset(SmallIntegerSingletonFactory__uget_INTEGER_ARRAY(v_this), l_index_d1, Integer__new_1(ji(0 - l_index_d1)));
+            if jexc != 0 {
+                break;
+            }
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    if SmallIntegerSingletonFactory__uget_lastMin(v_this) < l_value {
+        SmallIntegerSingletonFactory__uset_lastMin(v_this, l_value);
+        SmallIntegerSingletonFactory__uset_MIN(v_this, l_value);
+    }
+    if SmallIntegerSingletonFactory__uget_lastNegativeMin(v_this) < l_negativeValue {
+        SmallIntegerSingletonFactory__uset_lastNegativeMin(v_this, l_negativeValue);
+    }
+    return 0;
+}
+function SmallIntegerSingletonFactory__m_init_0(v_this: Int64): Int64 {
+    if SmallIntegerSingletonFactory__uget_lastMin(v_this) < SmallIntegerSingletonFactory__uget_POSITIVE_MAX(v_this) || SmallIntegerSingletonFactory__uget_lastNegativeMin(v_this) < SmallIntegerSingletonFactory__uget_NEGATIVE_MAX(v_this) {
+        {
+            var l_index: Int64 = ji(SmallIntegerSingletonFactory__uget_POSITIVE_MAX(v_this) - 1);
+            var v_jfirst_N69052: Bool = true;
+            while true {
+                if !v_jfirst_N69052 {
+                    l_index = ji(l_index - 1);
+                }
+                v_jfirst_N69052 = false;
+                if !jk_ge(l_index, SmallIntegerSingletonFactory__uget_lastMin(v_this)) {
+                    break;
+                }
+                jr_aset(SmallIntegerSingletonFactory__uget_INTEGER_ARRAY(v_this), ji(l_index + SmallIntegerSingletonFactory__uget_NEGATIVE_MAX(v_this)), Integer__new_1(l_index));
+                if jexc != 0 {
+                    break;
+                }
+            }
+        }
+        if jexc != 0 {
+            return 0;
+        }
+        {
+            var l_index_d1: Int64 = ji(SmallIntegerSingletonFactory__uget_NEGATIVE_MAX(v_this) - 1);
+            var v_jfirst_N69216: Bool = true;
+            while true {
+                if !v_jfirst_N69216 {
+                    l_index_d1 = ji(l_index_d1 - 1);
+                }
+                v_jfirst_N69216 = false;
+                if !jk_ge(l_index_d1, SmallIntegerSingletonFactory__uget_lastNegativeMin(v_this)) {
+                    break;
+                }
+                jr_aset(SmallIntegerSingletonFactory__uget_INTEGER_ARRAY(v_this), l_index_d1, Integer__new_1(ji(0 - l_index_d1)));
+                if jexc != 0 {
+                    break;
+                }
+            }
+        }
+        if jexc != 0 {
+            return 0;
+        }
+        SmallIntegerSingletonFactory__uset_lastMin(v_this, SmallIntegerSingletonFactory__uget_POSITIVE_MAX(v_this));
+        SmallIntegerSingletonFactory__uset_MIN(v_this, SmallIntegerSingletonFactory__uget_lastMin(v_this));
+        SmallIntegerSingletonFactory__uset_lastNegativeMin(v_this, SmallIntegerSingletonFactory__uget_NEGATIVE_MAX(v_this));
+    }
+    return 0;
+}
+function SmallIntegerSingletonFactory__init_0(v_this: Int64): Int64 {
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    SmallIntegerSingletonFactory__initFields(v_this);
+    jm_initWithRange_2__hII(v_this, 23, 0);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function SmallIntegerSingletonFactory__new_0(): Int64 {
+    SmallIntegerSingletonFactory__clinit();
+    var v_this: Int64 = jnew(jcid_SmallIntegerSingletonFactory, jsize_SmallIntegerSingletonFactory);
+    SmallIntegerSingletonFactory__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function SmallIntegerSingletonFactory__m_getAt_1__pI(v_this: Int64, p_index: Int64): Int64 {
+    var l_index: Int64 = p_index;
+    return jr_aget(SmallIntegerSingletonFactory__uget_INTEGER_ARRAY(v_this), ji(l_index + SmallIntegerSingletonFactory__uget_NEGATIVE_MAX(v_this)));
+}
+function SmallIntegerSingletonFactory__m_getAtNoThrow_1__pI(v_this: Int64, p_index: Int64): Int64 {
+    var l_index: Int64 = p_index;
+    if ji(l_index + SmallIntegerSingletonFactory__uget_NEGATIVE_MAX(v_this)) > ji(jr_alen(SmallIntegerSingletonFactory__uget_INTEGER_ARRAY(v_this)) - 1) {
+        return jr_aget(SmallIntegerSingletonFactory__uget_INTEGER_ARRAY(v_this), ji((-1) + SmallIntegerSingletonFactory__uget_NEGATIVE_MAX(v_this)));
+    }
+    return jr_aget(SmallIntegerSingletonFactory__uget_INTEGER_ARRAY(v_this), ji(l_index + SmallIntegerSingletonFactory__uget_NEGATIVE_MAX(v_this)));
+}
+function SmallIntegerSingletonFactory__m_createInstance_1__pI(v_this: Int64, p_index: Int64): Int64 {
+    var l_index: Int64 = p_index;
+    var l_integer: Int64 = jm_getAt_1__hI(v_this, l_index);
+    if jexc != 0 {
+        return 0;
+    }
+    if l_integer == 0 {
+        l_integer = Integer__new_1(l_index);
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    return l_integer;
+}
+function SmallIntegerSingletonFactory__m_getString_1__pI(v_this: Int64, p_index: Int64): Int64 {
+    var l_index: Int64 = p_index;
+    var l_i: Int64 = ji(l_index + SmallIntegerSingletonFactory__uget_NEGATIVE_MAX(v_this));
+    if jr_aget(SmallIntegerSingletonFactory__uget_STRING_ARRAY(v_this), l_i) == 0 {
+        jr_aset(SmallIntegerSingletonFactory__uget_STRING_ARRAY(v_this), l_i, jm_toString_0(jr_aget(SmallIntegerSingletonFactory__uget_INTEGER_ARRAY(v_this), l_i)));
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    return jr_aget(SmallIntegerSingletonFactory__uget_STRING_ARRAY(v_this), l_i);
+}
+

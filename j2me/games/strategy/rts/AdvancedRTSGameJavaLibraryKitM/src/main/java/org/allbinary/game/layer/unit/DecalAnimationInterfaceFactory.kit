@@ -1,0 +1,63 @@
+// jpackage org.allbinary.game.layer.unit
+// jclass DecalAnimationInterfaceFactory extends Object
+var DecalAnimationInterfaceFactory__sinit: Int64 = 0;
+var DecalAnimationInterfaceFactory__sv_instance: Int64 = 0;
+function DecalAnimationInterfaceFactory__sget_instance(): Int64 {
+    DecalAnimationInterfaceFactory__clinit();
+    return DecalAnimationInterfaceFactory__sv_instance;
+}
+function DecalAnimationInterfaceFactory__sset_instance(v_v: Int64): Int64 {
+    DecalAnimationInterfaceFactory__clinit();
+    DecalAnimationInterfaceFactory__sv_instance = v_v;
+    return v_v;
+}
+function DecalAnimationInterfaceFactory__clinit(): Int64 {
+    if DecalAnimationInterfaceFactory__sinit != 0 {
+        return 0;
+    }
+    DecalAnimationInterfaceFactory__sinit = 1;
+    Object__clinit();
+    DecalAnimationInterfaceFactory__sv_instance = DecalAnimationInterfaceFactory__new_0();
+    return 0;
+}
+function DecalAnimationInterfaceFactory__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function DecalAnimationInterfaceFactory__init_0(v_this: Int64): Int64 {
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return DecalAnimationInterfaceFactory__initFields(v_this);
+}
+function DecalAnimationInterfaceFactory__new_0(): Int64 {
+    DecalAnimationInterfaceFactory__clinit();
+    var v_this: Int64 = jnew(jcid_DecalAnimationInterfaceFactory, jsize_DecalAnimationInterfaceFactory);
+    DecalAnimationInterfaceFactory__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function DecalAnimationInterfaceFactory__s_getInstance_0(): Int64 {
+    DecalAnimationInterfaceFactory__clinit();
+    return DecalAnimationInterfaceFactory__sget_instance();
+}
+function DecalAnimationInterfaceFactory__m_getAnimationFactory_2__pOO(v_this: Int64, p_basicGameResources: Int64, p_basicColor: Int64): Int64 {
+    var l_basicGameResources: Int64 = p_basicGameResources;
+    var l_basicColor: Int64 = p_basicColor;
+    var l_animationInterfaceFactoryInterface: Int64 = 0;
+    if l_basicColor == jgetf_RED(BasicColorFactory__s_getInstance_0()) {
+        l_animationInterfaceFactoryInterface = jm_get_1__hS(FeaturedAnimationInterfaceFactoryInterfaceFactory__s_getInstance_0(), jgetf_RESOURCE(l_basicGameResources));
+        if jexc != 0 {
+            return 0;
+        }
+    } else {
+        l_animationInterfaceFactoryInterface = NullRotationAnimationFactory__s_getFactoryInstance_0();
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    return l_animationInterfaceFactoryInterface;
+}
+

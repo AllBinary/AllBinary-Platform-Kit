@@ -1,0 +1,42 @@
+// jpackage org.allbinary.game.configuration.event
+// jclass GameFeatureEvent extends AllBinaryEventObject
+// jfield GameFeatureEvent whatChanged
+var GameFeatureEvent__sinit: Int64 = 0;
+function GameFeatureEvent__clinit(): Int64 {
+    if GameFeatureEvent__sinit != 0 {
+        return 0;
+    }
+    GameFeatureEvent__sinit = 1;
+    AllBinaryEventObject__clinit();
+    return 0;
+}
+function GameFeatureEvent__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function GameFeatureEvent__init_2(v_this: Int64, p_anyType: Int64, p_whatChanged: Int64): Int64 {
+    var l_anyType: Int64 = p_anyType;
+    var l_whatChanged: Int64 = p_whatChanged;
+    AllBinaryEventObject__init_1(v_this, l_anyType);
+    if jexc != 0 {
+        return 0;
+    }
+    GameFeatureEvent__initFields(v_this);
+    GameFeatureEvent__uset_whatChanged(v_this, l_whatChanged);
+    return 0;
+}
+function GameFeatureEvent__new_2(p_anyType: Int64, p_whatChanged: Int64): Int64 {
+    GameFeatureEvent__clinit();
+    var v_this: Int64 = jnew(jcid_GameFeatureEvent, jsize_GameFeatureEvent);
+    GameFeatureEvent__init_2(v_this, p_anyType, p_whatChanged);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function GameFeatureEvent__m_getWhatChanged_0(v_this: Int64): Int64 {
+    return GameFeatureEvent__uget_whatChanged(v_this);
+}
+function GameFeatureEvent__m_getGameOption_0(v_this: Int64): Int64 {
+    return jm_getSource_0(v_this);
+}
+

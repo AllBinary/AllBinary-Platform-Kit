@@ -1,0 +1,87 @@
+// jpackage org.allbinary.game.ag.layer.weapon.mine
+// jclass MineCountedPickedUpLayerInterfaceFactory extends CountedPickedUpLayerInterfaceFactory
+// jfield MineCountedPickedUpLayerInterfaceFactory weaponLayerCircularStaticPool weaponProperties smallIntegerSingletonFactory
+var MineCountedPickedUpLayerInterfaceFactory__sinit: Int64 = 0;
+var MineCountedPickedUpLayerInterfaceFactory__sv_pickedUpLayerInterfaceFactoryInterface: Int64 = 0;
+function MineCountedPickedUpLayerInterfaceFactory__sget_pickedUpLayerInterfaceFactoryInterface(): Int64 {
+    MineCountedPickedUpLayerInterfaceFactory__clinit();
+    return MineCountedPickedUpLayerInterfaceFactory__sv_pickedUpLayerInterfaceFactoryInterface;
+}
+function MineCountedPickedUpLayerInterfaceFactory__sset_pickedUpLayerInterfaceFactoryInterface(v_v: Int64): Int64 {
+    MineCountedPickedUpLayerInterfaceFactory__clinit();
+    MineCountedPickedUpLayerInterfaceFactory__sv_pickedUpLayerInterfaceFactoryInterface = v_v;
+    return v_v;
+}
+function MineCountedPickedUpLayerInterfaceFactory__clinit(): Int64 {
+    if MineCountedPickedUpLayerInterfaceFactory__sinit != 0 {
+        return 0;
+    }
+    MineCountedPickedUpLayerInterfaceFactory__sinit = 1;
+    CountedPickedUpLayerInterfaceFactory__clinit();
+    MineCountedPickedUpLayerInterfaceFactory__sv_pickedUpLayerInterfaceFactoryInterface = CountedPickedUpLayerInterfaceFactory__sget_NULL_COUNTED_PICKUP_LAYER_FACTORY();
+    return 0;
+}
+function MineCountedPickedUpLayerInterfaceFactory__initFields(v_this: Int64): Int64 {
+    MineCountedPickedUpLayerInterfaceFactory__uset_weaponLayerCircularStaticPool(v_this, MineLayerCircularStaticPool__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    MineCountedPickedUpLayerInterfaceFactory__uset_weaponProperties(v_this, WeaponProperties__new_5((-1), (-1), 0, 8000, jr_i16(10)));
+    if jexc != 0 {
+        return 0;
+    }
+    MineCountedPickedUpLayerInterfaceFactory__uset_smallIntegerSingletonFactory(v_this, SmallIntegerSingletonFactory__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function MineCountedPickedUpLayerInterfaceFactory__s_init_0(): Int64 {
+    MineCountedPickedUpLayerInterfaceFactory__clinit();
+    MineCountedPickedUpLayerInterfaceFactory__sset_pickedUpLayerInterfaceFactoryInterface(MineCountedPickedUpLayerInterfaceFactory__new_0());
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function MineCountedPickedUpLayerInterfaceFactory__init_0(v_this: Int64): Int64 {
+    CountedPickedUpLayerInterfaceFactory__init_3(v_this, jgetf_MINE(PickedUpLayerTypeFactory__s_getInstance_0()), IconLayerFactory__s_getInstance_3__hUII(jm_getInstance_1__hI(jm_get_1__hS(FeaturedAnimationInterfaceFactoryInterfaceFactory__s_getInstance_0(), jgetf_DROP_ICON_RESOURCE(MineWeaponResources__s_getInstance_0())), 0), 10, 10), jm_getInstance_1__hI(jm_get_1__hS(FeaturedAnimationInterfaceFactoryInterfaceFactory__s_getInstance_0(), jgetf_DROP_RESOURCE(MineWeaponResources__s_getInstance_0())), 0));
+    if jexc != 0 {
+        return 0;
+    }
+    MineCountedPickedUpLayerInterfaceFactory__initFields(v_this);
+    return 0;
+}
+function MineCountedPickedUpLayerInterfaceFactory__new_0(): Int64 {
+    MineCountedPickedUpLayerInterfaceFactory__clinit();
+    var v_this: Int64 = jnew(jcid_MineCountedPickedUpLayerInterfaceFactory, jsize_MineCountedPickedUpLayerInterfaceFactory);
+    MineCountedPickedUpLayerInterfaceFactory__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function MineCountedPickedUpLayerInterfaceFactory__s_getInstance_0(): Int64 {
+    MineCountedPickedUpLayerInterfaceFactory__clinit();
+    return MineCountedPickedUpLayerInterfaceFactory__sget_pickedUpLayerInterfaceFactoryInterface();
+}
+function MineCountedPickedUpLayerInterfaceFactory__m_getTotal_0(v_this: Int64): Int64 {
+    return 3;
+}
+function MineCountedPickedUpLayerInterfaceFactory__m_getNextInstance_4__pOIII(v_this: Int64, p_hashtable: Int64, p_x: Int64, p_y: Int64, p_z: Int64): Int64 {
+    var l_hashtable: Int64 = p_hashtable;
+    var l_x: Int64 = p_x;
+    var l_y: Int64 = p_y;
+    var l_z: Int64 = p_z;
+    var l_sourceLayerInterface: Int64 = jm_get_1__hO(l_hashtable, jm_getAt_1__hI(MineCountedPickedUpLayerInterfaceFactory__uget_smallIntegerSingletonFactory(v_this), 0));
+    if jexc != 0 {
+        return 0;
+    }
+    var l_angle: Int64 = jm_get_1__hO(l_hashtable, jm_getAt_1__hI(MineCountedPickedUpLayerInterfaceFactory__uget_smallIntegerSingletonFactory(v_this), 1));
+    if jexc != 0 {
+        return 0;
+    }
+    var l_scoreableInterface: Int64 = l_sourceLayerInterface;
+    return jm_getInstanceWeaponLayer_8__hOIIIIIOO(MineCountedPickedUpLayerInterfaceFactory__uget_weaponLayerCircularStaticPool(v_this), l_sourceLayerInterface, l_x, l_y, l_z, jm_intValue_0(l_angle), 0, MineCountedPickedUpLayerInterfaceFactory__uget_weaponProperties(v_this), l_scoreableInterface);
+}
+

@@ -1,0 +1,62 @@
+// jpackage views.admin.inventory.listings
+// jclass ProductListingFactory extends Object
+var ProductListingFactory__sinit: Int64 = 0;
+function ProductListingFactory__clinit(): Int64 {
+    if ProductListingFactory__sinit != 0 {
+        return 0;
+    }
+    ProductListingFactory__sinit = 1;
+    Object__clinit();
+    return 0;
+}
+function ProductListingFactory__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function ProductListingFactory__init_0(v_this: Int64): Int64 {
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    ProductListingFactory__initFields(v_this);
+    return 0;
+}
+function ProductListingFactory__new_0(): Int64 {
+    ProductListingFactory__clinit();
+    var v_this: Int64 = jnew(jcid_ProductListingFactory, jsize_ProductListingFactory);
+    ProductListingFactory__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function ProductListingFactory__s_getInstance_1__pO(p_searchRequest: Int64): Int64 {
+    ProductListingFactory__clinit();
+    var l_searchRequest: Int64 = p_searchRequest;
+    var l_logUtil: Int64 = LogUtil__s_getInstance_0();
+    if jexc != 0 {
+        return 0;
+    }
+    while true {
+        return ProductListing__new_1(l_searchRequest);
+    }
+    if jexc != 0 && jr_catch(jcid_Exception) {
+        var l_e: Int64 = jexc;
+        jexc = 0;
+        if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_FACTORYERROR(LogConfigTypeFactory__s_getInstance_0()))) {
+            var l_commonStrings: Int64 = CommonStrings__s_getInstance_0();
+            if jexc != 0 {
+                return 0;
+            }
+            jm_put_4__hSSSU(l_logUtil, jgetf_EXCEPTION(l_commonStrings), jr_str(jr_lit("ProductListingFactory")), jgetf_GET_INSTANCE(l_commonStrings), l_e);
+            if jexc != 0 {
+                return 0;
+            }
+        }
+        return 0;
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+

@@ -1,0 +1,76 @@
+// jpackage org.allbinary.logic.system.os
+// jclass SystemProperties extends Object
+// jfield SystemProperties OS_NAME OS_ARCH OS_VERSION
+var SystemProperties__sinit: Int64 = 0;
+var SystemProperties__sv_instance: Int64 = 0;
+function SystemProperties__sget_instance(): Int64 {
+    SystemProperties__clinit();
+    return SystemProperties__sv_instance;
+}
+function SystemProperties__sset_instance(v_v: Int64): Int64 {
+    SystemProperties__clinit();
+    SystemProperties__sv_instance = v_v;
+    return v_v;
+}
+function SystemProperties__clinit(): Int64 {
+    if SystemProperties__sinit != 0 {
+        return 0;
+    }
+    SystemProperties__sinit = 1;
+    Object__clinit();
+    SystemProperties__sv_instance = SystemProperties__new_0();
+    return 0;
+}
+function SystemProperties__initFields(v_this: Int64): Int64 {
+    SystemProperties__uset_OS_NAME(v_this, jr_str(jr_lit("os.name")));
+    if jexc != 0 {
+        return 0;
+    }
+    SystemProperties__uset_OS_ARCH(v_this, jr_str(jr_lit("os.arch")));
+    if jexc != 0 {
+        return 0;
+    }
+    SystemProperties__uset_OS_VERSION(v_this, jr_str(jr_lit("os.version")));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function SystemProperties__s_getInstance_0(): Int64 {
+    SystemProperties__clinit();
+    return SystemProperties__sget_instance();
+}
+function SystemProperties__init_0(v_this: Int64): Int64 {
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    SystemProperties__initFields(v_this);
+    return 0;
+}
+function SystemProperties__new_0(): Int64 {
+    SystemProperties__clinit();
+    var v_this: Int64 = jnew(jcid_SystemProperties, jsize_SystemProperties);
+    SystemProperties__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function SystemProperties__m_getName_0(v_this: Int64): Int64 {
+    return SystemProperties__uget_OS_NAME(v_this);
+}
+function SystemProperties__m_getArch_0(v_this: Int64): Int64 {
+    return SystemProperties__uget_OS_ARCH(v_this);
+}
+function SystemProperties__m_getVersion_0(v_this: Int64): Int64 {
+    return SystemProperties__uget_OS_VERSION(v_this);
+}
+function SystemProperties__m_getUserHomePath_0(v_this: Int64): Int64 {
+    jthrow(RuntimeException__new_0());
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+

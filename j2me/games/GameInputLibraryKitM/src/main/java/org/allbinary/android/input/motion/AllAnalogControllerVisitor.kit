@@ -1,0 +1,65 @@
+// jpackage org.allbinary.android.input.motion
+// jclass AllAnalogControllerVisitor extends AnalogControllerVisitor
+var AllAnalogControllerVisitor__sinit: Int64 = 0;
+function AllAnalogControllerVisitor__clinit(): Int64 {
+    if AllAnalogControllerVisitor__sinit != 0 {
+        return 0;
+    }
+    AllAnalogControllerVisitor__sinit = 1;
+    AnalogControllerVisitor__clinit();
+    return 0;
+}
+function AllAnalogControllerVisitor__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function AllAnalogControllerVisitor__init_0(v_this: Int64): Int64 {
+    AnalogControllerVisitor__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return AllAnalogControllerVisitor__initFields(v_this);
+}
+function AllAnalogControllerVisitor__new_0(): Int64 {
+    AllAnalogControllerVisitor__clinit();
+    var v_this: Int64 = jnew(jcid_AllAnalogControllerVisitor, jsize_AllAnalogControllerVisitor);
+    AllAnalogControllerVisitor__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function AllAnalogControllerVisitor__m_process_2__pOO(v_this: Int64, p_allbinaryLayerManager: Int64, p_analogLocationInputProcessor: Int64): Int64 {
+    var l_allbinaryLayerManager: Int64 = p_allbinaryLayerManager;
+    var l_analogLocationInputProcessor: Int64 = p_analogLocationInputProcessor;
+    var l_analogLocationInputList: Int64 = jm_getList_0(AnalogLocationInputFactory__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    var l_analogLocationInput: Int64 = 0;
+    {
+        var l_index: Int64 = ji(jm_size_0(l_analogLocationInputList) - 1);
+        var v_jfirst_N68345: Bool = true;
+        while true {
+            if !v_jfirst_N68345 {
+                l_index = ji(l_index - 1);
+            }
+            v_jfirst_N68345 = false;
+            if !jk_ge(l_index, 0) {
+                break;
+            }
+            l_analogLocationInput = jm_get_1__hI(l_analogLocationInputList, l_index);
+            if jexc != 0 {
+                break;
+            }
+            jm_process_2__hOO(l_analogLocationInputProcessor, l_allbinaryLayerManager, l_analogLocationInput);
+            if jexc != 0 {
+                break;
+            }
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+

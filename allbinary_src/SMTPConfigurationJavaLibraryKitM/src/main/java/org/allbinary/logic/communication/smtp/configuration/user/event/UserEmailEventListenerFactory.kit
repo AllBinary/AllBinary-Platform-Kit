@@ -1,0 +1,55 @@
+// jpackage org.allbinary.logic.communication.smtp.configuration.user.event
+// jclass UserEmailEventListenerFactory extends Object
+var UserEmailEventListenerFactory__sinit: Int64 = 0;
+function UserEmailEventListenerFactory__clinit(): Int64 {
+    if UserEmailEventListenerFactory__sinit != 0 {
+        return 0;
+    }
+    UserEmailEventListenerFactory__sinit = 1;
+    Object__clinit();
+    return 0;
+}
+function UserEmailEventListenerFactory__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function UserEmailEventListenerFactory__init_0(v_this: Int64): Int64 {
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    UserEmailEventListenerFactory__initFields(v_this);
+    return 0;
+}
+function UserEmailEventListenerFactory__new_0(): Int64 {
+    UserEmailEventListenerFactory__clinit();
+    var v_this: Int64 = jnew(jcid_UserEmailEventListenerFactory, jsize_UserEmailEventListenerFactory);
+    UserEmailEventListenerFactory__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function UserEmailEventListenerFactory__s_getInstance_3__pOOO(p_abeClientInformation: Int64, p_userEmailEventConfigurationInterface: Int64, p_userInterface: Int64): Int64 {
+    UserEmailEventListenerFactory__clinit();
+    var l_abeClientInformation: Int64 = p_abeClientInformation;
+    var l_userEmailEventConfigurationInterface: Int64 = p_userEmailEventConfigurationInterface;
+    var l_userInterface: Int64 = p_userInterface;
+    var l_params: Int64 = jr_newArray(1);
+    if jexc != 0 {
+        return 0;
+    }
+    var l_classes: Int64 = jr_newArray(1);
+    if jexc != 0 {
+        return 0;
+    }
+    jr_aset(l_classes, 0, jr_str(jr_lit("UserInterface")));
+    if jexc != 0 {
+        return 0;
+    }
+    jr_aset(l_params, 0, l_userInterface);
+    if jexc != 0 {
+        return 0;
+    }
+    return jm_getInstance_4__hOSAA(AbeFactory__s_getInstance_0(), l_abeClientInformation, jm_getEventListenerClassPath_0(l_userEmailEventConfigurationInterface), l_classes, l_params);
+}
+

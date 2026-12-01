@@ -1,0 +1,73 @@
+// jpackage org.allbinary.layer
+// jclass BasicLayerProcessor extends Object
+// jfield BasicLayerProcessor logUtil list
+var BasicLayerProcessor__sinit: Int64 = 0;
+var BasicLayerProcessor__sv_NULL_LAYER_PROCESSOR: Int64 = 0;
+function BasicLayerProcessor__sget_NULL_LAYER_PROCESSOR(): Int64 {
+    BasicLayerProcessor__clinit();
+    return BasicLayerProcessor__sv_NULL_LAYER_PROCESSOR;
+}
+function BasicLayerProcessor__sset_NULL_LAYER_PROCESSOR(v_v: Int64): Int64 {
+    BasicLayerProcessor__clinit();
+    BasicLayerProcessor__sv_NULL_LAYER_PROCESSOR = v_v;
+    return v_v;
+}
+function BasicLayerProcessor__clinit(): Int64 {
+    if BasicLayerProcessor__sinit != 0 {
+        return 0;
+    }
+    BasicLayerProcessor__sinit = 1;
+    Object__clinit();
+    BasicLayerProcessor__sv_NULL_LAYER_PROCESSOR = BasicLayerProcessor__new_0();
+    return 0;
+}
+function BasicLayerProcessor__initFields(v_this: Int64): Int64 {
+    BasicLayerProcessor__uset_logUtil(v_this, LogUtil__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    BasicLayerProcessor__uset_list(v_this, BasicArrayListD__new_0());
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function BasicLayerProcessor__init_0(v_this: Int64): Int64 {
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    BasicLayerProcessor__initFields(v_this);
+    return 0;
+}
+function BasicLayerProcessor__new_0(): Int64 {
+    BasicLayerProcessor__clinit();
+    var v_this: Int64 = jnew(jcid_BasicLayerProcessor, jsize_BasicLayerProcessor);
+    BasicLayerProcessor__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function BasicLayerProcessor__m_add_1__pO(v_this: Int64, p_layerInterface: Int64): Int64 {
+    var l_layerInterface: Int64 = p_layerInterface;
+    if jt(jnot(jm_contains_1__hO(BasicLayerProcessor__uget_list(v_this), l_layerInterface))) {
+        jm_add_1__hO(BasicLayerProcessor__uget_list(v_this), l_layerInterface);
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    return 0;
+}
+function BasicLayerProcessor__m_process_1__pO(v_this: Int64, p_allBinaryLayerManager: Int64): Int64 {
+    var l_allBinaryLayerManager: Int64 = p_allBinaryLayerManager;
+    jthrow(Exception__new_1(jgetf_NOT_IMPLEMENTED(CommonStrings__s_getInstance_0())));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function BasicLayerProcessor__m_getList_0(v_this: Int64): Int64 {
+    return BasicLayerProcessor__uget_list(v_this);
+}
+

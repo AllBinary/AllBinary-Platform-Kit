@@ -1,0 +1,143 @@
+// jpackage org.allbinary.media.audio
+// jclass PlayerQueue extends Object
+// jfield PlayerQueue commonStrings list max
+var PlayerQueue__sinit: Int64 = 0;
+var PlayerQueue__sv_TOTAL: Int64 = 0;
+function PlayerQueue__sget_TOTAL(): Int64 {
+    PlayerQueue__clinit();
+    return PlayerQueue__sv_TOTAL;
+}
+function PlayerQueue__sset_TOTAL(v_v: Int64): Int64 {
+    PlayerQueue__clinit();
+    PlayerQueue__sv_TOTAL = v_v;
+    return v_v;
+}
+function PlayerQueue__clinit(): Int64 {
+    if PlayerQueue__sinit != 0 {
+        return 0;
+    }
+    PlayerQueue__sinit = 1;
+    Object__clinit();
+    PlayerQueue__sv_TOTAL = jr_str(jr_lit("Sounds In Queue: "));
+    return 0;
+}
+function PlayerQueue__initFields(v_this: Int64): Int64 {
+    PlayerQueue__uset_commonStrings(v_this, CommonStrings__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    PlayerQueue__uset_list(v_this, BasicArrayListD__new_0());
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function PlayerQueue__init_1(v_this: Int64, p_max: Int64): Int64 {
+    var l_max: Int64 = p_max;
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    PlayerQueue__initFields(v_this);
+    PlayerQueue__uset_max(v_this, l_max);
+    return 0;
+}
+function PlayerQueue__new_1(p_max: Int64): Int64 {
+    PlayerQueue__clinit();
+    var v_this: Int64 = jnew(jcid_PlayerQueue, jsize_PlayerQueue);
+    PlayerQueue__init_1(v_this, p_max);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function PlayerQueue__m_add_1__pO(v_this: Int64, p_sound: Int64): Int64 {
+    var l_sound: Int64 = p_sound;
+    while true {
+        if jt(jnot(jm_contains_1__hO(PlayerQueue__uget_list(v_this), l_sound))) {
+            jm_add_1__hO(PlayerQueue__uget_list(v_this), l_sound);
+            if jexc != 0 {
+                break;
+            }
+        }
+        break;
+    }
+    if jexc != 0 && jr_catch(jcid_Exception) {
+        var l_e: Int64 = jexc;
+        jexc = 0;
+        PreLogUtil__s_put_3__hSOS(jgetf_EXCEPTION(PlayerQueue__uget_commonStrings(v_this)), v_this, jgetf_ADD(PlayerQueue__uget_commonStrings(v_this)));
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function PlayerQueue__m_process_0(v_this: Int64): Int64 {
+    var l_sound: Int64 = NoSound__s_getInstance_0();
+    if jexc != 0 {
+        return 0;
+    }
+    while true {
+        var l_played: Int64 = 0;
+        if jm_size_0(PlayerQueue__uget_list(v_this)) > 0 {
+            l_sound = jm_removeAt_1__hI(PlayerQueue__uget_list(v_this), 0);
+            if jexc != 0 {
+                break;
+            }
+            if l_sound != 0 {
+                jm_start_0(jm_getPlayerP_0(l_sound));
+                if jexc != 0 {
+                    break;
+                }
+            }
+            while jm_size_0(PlayerQueue__uget_list(v_this)) > PlayerQueue__uget_max(v_this) {
+                jm_removeAt_1__hI(PlayerQueue__uget_list(v_this), 0);
+                if jexc != 0 {
+                    break;
+                }
+            }
+            if jexc != 0 {
+                break;
+            }
+            l_played = 1;
+        }
+        return l_played;
+    }
+    if jexc != 0 && jr_catch(jcid_Exception) {
+        var l_e: Int64 = jexc;
+        jexc = 0;
+        var l_resource: Int64 = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0());
+        if jexc != 0 {
+            return 0;
+        }
+        if l_sound != 0 {
+            l_resource = jm_getResource_0(l_sound);
+            if jexc != 0 {
+                return 0;
+            }
+        }
+        PreLogUtil__s_put_3__hSOS(jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), jgetf_EXCEPTION_LABEL(PlayerQueue__uget_commonStrings(v_this))), l_resource)), v_this, jgetf_PROCESS(PlayerQueue__uget_commonStrings(v_this)));
+        if jexc != 0 {
+            return 0;
+        }
+        return 0;
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function PlayerQueue__m_clear_0(v_this: Int64): Int64 {
+    jm_clear_0(PlayerQueue__uget_list(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function PlayerQueue__m_toString_0(v_this: Int64): Int64 {
+    return jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(StringMaker__new_0(), PlayerQueue__sget_TOTAL()), jm_size_0(PlayerQueue__uget_list(v_this))));
+}
+

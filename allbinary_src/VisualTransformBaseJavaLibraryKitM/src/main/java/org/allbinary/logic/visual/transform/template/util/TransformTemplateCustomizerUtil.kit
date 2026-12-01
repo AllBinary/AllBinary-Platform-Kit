@@ -1,0 +1,142 @@
+// jpackage org.allbinary.logic.visual.transform.template.util
+// jclass TransformTemplateCustomizerUtil extends Object
+// jfield TransformTemplateCustomizerUtil logUtil CUSTOMIZER_NAME BODY_VIEWNAMEKEY TITLE_VIEWNAMEKEY GLOBALS_NEW GLOBALS_INSERT GLOBALS_DELETE GLOBALS_EDIT GLOBALS_UPDATE
+var TransformTemplateCustomizerUtil__sinit: Int64 = 0;
+var TransformTemplateCustomizerUtil__sv_instance: Int64 = 0;
+function TransformTemplateCustomizerUtil__sget_instance(): Int64 {
+    TransformTemplateCustomizerUtil__clinit();
+    return TransformTemplateCustomizerUtil__sv_instance;
+}
+function TransformTemplateCustomizerUtil__sset_instance(v_v: Int64): Int64 {
+    TransformTemplateCustomizerUtil__clinit();
+    TransformTemplateCustomizerUtil__sv_instance = v_v;
+    return v_v;
+}
+function TransformTemplateCustomizerUtil__clinit(): Int64 {
+    if TransformTemplateCustomizerUtil__sinit != 0 {
+        return 0;
+    }
+    TransformTemplateCustomizerUtil__sinit = 1;
+    Object__clinit();
+    TransformTemplateCustomizerUtil__sv_instance = TransformTemplateCustomizerUtil__new_0();
+    return 0;
+}
+function TransformTemplateCustomizerUtil__initFields(v_this: Int64): Int64 {
+    TransformTemplateCustomizerUtil__uset_logUtil(v_this, LogUtil__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function TransformTemplateCustomizerUtil__s_getInstance_0(): Int64 {
+    TransformTemplateCustomizerUtil__clinit();
+    return TransformTemplateCustomizerUtil__sget_instance();
+}
+function TransformTemplateCustomizerUtil__init_0(v_this: Int64): Int64 {
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    TransformTemplateCustomizerUtil__initFields(v_this);
+    var l_commonStrings: Int64 = CommonStrings__s_getInstance_0();
+    if jexc != 0 {
+        return 0;
+    }
+    var l_SPACE: Int64 = jgetf_SPACE(CommonSeps__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    TransformTemplateCustomizerUtil__uset_CUSTOMIZER_NAME(v_this, jr_concat(l_SPACE, CustomizerTransformInfoData__sget_NAME()));
+    TransformTemplateCustomizerUtil__uset_BODY_VIEWNAMEKEY(v_this, jr_concat(l_SPACE, jgetf_VIEWNAMEKEY(BodyData__s_getInstance_0())));
+    if jexc != 0 {
+        return 0;
+    }
+    TransformTemplateCustomizerUtil__uset_TITLE_VIEWNAMEKEY(v_this, jr_concat(l_SPACE, jgetf_VIEWNAMEKEY(TitleData__s_getInstance_0())));
+    if jexc != 0 {
+        return 0;
+    }
+    TransformTemplateCustomizerUtil__uset_GLOBALS_NEW(v_this, jr_concat(GLOBALS2__sget_NEW(), l_SPACE));
+    TransformTemplateCustomizerUtil__uset_GLOBALS_INSERT(v_this, jr_concat(jgetf_INSERT(l_commonStrings), l_SPACE));
+    TransformTemplateCustomizerUtil__uset_GLOBALS_DELETE(v_this, jr_concat(jgetf_DELETE(l_commonStrings), l_SPACE));
+    TransformTemplateCustomizerUtil__uset_GLOBALS_EDIT(v_this, jr_concat(GLOBALS2__sget_EDIT(), l_SPACE));
+    TransformTemplateCustomizerUtil__uset_GLOBALS_UPDATE(v_this, jr_concat(jgetf_UPDATE(l_commonStrings), l_SPACE));
+    return 0;
+}
+function TransformTemplateCustomizerUtil__new_0(): Int64 {
+    TransformTemplateCustomizerUtil__clinit();
+    var v_this: Int64 = jnew(jcid_TransformTemplateCustomizerUtil, jsize_TransformTemplateCustomizerUtil);
+    TransformTemplateCustomizerUtil__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function TransformTemplateCustomizerUtil__m_getPageNameHack_2__pSS(v_this: Int64, p_viewName: Int64, p_storeName: Int64): Int64 {
+    var l_viewName: Int64 = p_viewName;
+    var l_storeName: Int64 = p_storeName;
+    var l_SPACE: Int64 = jgetf_SPACE(CommonSeps__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    var l_ONE_EMPTY_STRING_ARRAY: Int64 = jgetf_ONE_EMPTY_STRING_ARRAY(StringUtil__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    var l_hashMap: Int64 = jm_createHashMap_0(StdUtil__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    jm_put_2__hAA(l_hashMap, jr_arrayOfStack(jk_bp0(jr_concat(l_viewName, l_SPACE))), l_ONE_EMPTY_STRING_ARRAY);
+    if jexc != 0 {
+        return 0;
+    }
+    jm_put_2__hAA(l_hashMap, jr_arrayOfStack(jk_bp0(jr_concat(l_storeName, l_SPACE))), l_ONE_EMPTY_STRING_ARRAY);
+    if jexc != 0 {
+        return 0;
+    }
+    jm_put_2__hAA(l_hashMap, jr_arrayOfStack(jk_bp0(TransformTemplateCustomizerUtil__uget_CUSTOMIZER_NAME(v_this))), l_ONE_EMPTY_STRING_ARRAY);
+    if jexc != 0 {
+        return 0;
+    }
+    jm_put_2__hAA(l_hashMap, jr_arrayOfStack(jk_bp0(TransformTemplateCustomizerUtil__uget_BODY_VIEWNAMEKEY(v_this))), l_ONE_EMPTY_STRING_ARRAY);
+    if jexc != 0 {
+        return 0;
+    }
+    jm_put_2__hAA(l_hashMap, jr_arrayOfStack(jk_bp0(TransformTemplateCustomizerUtil__uget_TITLE_VIEWNAMEKEY(v_this))), l_ONE_EMPTY_STRING_ARRAY);
+    if jexc != 0 {
+        return 0;
+    }
+    jm_put_2__hAA(l_hashMap, jr_arrayOfStack(jk_bp0(TransformTemplateCustomizerUtil__uget_GLOBALS_NEW(v_this))), l_ONE_EMPTY_STRING_ARRAY);
+    if jexc != 0 {
+        return 0;
+    }
+    jm_put_2__hAA(l_hashMap, jr_arrayOfStack(jk_bp0(TransformTemplateCustomizerUtil__uget_GLOBALS_INSERT(v_this))), l_ONE_EMPTY_STRING_ARRAY);
+    if jexc != 0 {
+        return 0;
+    }
+    jm_put_2__hAA(l_hashMap, jr_arrayOfStack(jk_bp0(TransformTemplateCustomizerUtil__uget_GLOBALS_DELETE(v_this))), l_ONE_EMPTY_STRING_ARRAY);
+    if jexc != 0 {
+        return 0;
+    }
+    jm_put_2__hAA(l_hashMap, jr_arrayOfStack(jk_bp0(TransformTemplateCustomizerUtil__uget_GLOBALS_EDIT(v_this))), l_ONE_EMPTY_STRING_ARRAY);
+    if jexc != 0 {
+        return 0;
+    }
+    jm_put_2__hAA(l_hashMap, jr_arrayOfStack(jk_bp0(TransformTemplateCustomizerUtil__uget_GLOBALS_UPDATE(v_this))), l_ONE_EMPTY_STRING_ARRAY);
+    if jexc != 0 {
+        return 0;
+    }
+    var l_replace: Int64 = 0;
+    var l_rootViewName: Int64 = jm_all_1__hS(l_replace, l_viewName);
+    if jexc != 0 {
+        return 0;
+    }
+    if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()))) {
+        jm_putF_3__hSOS(TransformTemplateCustomizerUtil__uget_logUtil(v_this), jr_concat(jr_str(jr_lit("RootViewName for ObjectConfig: ")), l_rootViewName), v_this, jr_str(jr_lit("getPageNameHack")));
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    return l_rootViewName;
+}
+

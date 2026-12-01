@@ -1,0 +1,36 @@
+// jpackage org.allbinary.game.collision
+// jclass CollidableAlwaysPickupNeverCollideBehavior extends CollidableNeverCollideBehavior
+var CollidableAlwaysPickupNeverCollideBehavior__sinit: Int64 = 0;
+function CollidableAlwaysPickupNeverCollideBehavior__clinit(): Int64 {
+    if CollidableAlwaysPickupNeverCollideBehavior__sinit != 0 {
+        return 0;
+    }
+    CollidableAlwaysPickupNeverCollideBehavior__sinit = 1;
+    CollidableNeverCollideBehavior__clinit();
+    return 0;
+}
+function CollidableAlwaysPickupNeverCollideBehavior__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function CollidableAlwaysPickupNeverCollideBehavior__init_0(v_this: Int64): Int64 {
+    CollidableNeverCollideBehavior__init_1(v_this, 1);
+    if jexc != 0 {
+        return 0;
+    }
+    CollidableAlwaysPickupNeverCollideBehavior__initFields(v_this);
+    return 0;
+}
+function CollidableAlwaysPickupNeverCollideBehavior__new_0(): Int64 {
+    CollidableAlwaysPickupNeverCollideBehavior__clinit();
+    var v_this: Int64 = jnew(jcid_CollidableAlwaysPickupNeverCollideBehavior, jsize_CollidableAlwaysPickupNeverCollideBehavior);
+    CollidableAlwaysPickupNeverCollideBehavior__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function CollidableAlwaysPickupNeverCollideBehavior__m_getCollisionTypeWith_1__pO(v_this: Int64, p_layerInterface: Int64): Int64 {
+    var l_layerInterface: Int64 = p_layerInterface;
+    return jgetf_PICKUP(CollisionTypeFactory__s_getInstance_0());
+}
+

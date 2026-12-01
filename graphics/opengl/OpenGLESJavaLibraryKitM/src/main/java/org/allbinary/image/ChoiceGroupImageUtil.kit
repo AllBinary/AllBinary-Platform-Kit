@@ -1,0 +1,186 @@
+// jpackage org.allbinary.image
+// jclass ChoiceGroupImageUtil extends Object
+var ChoiceGroupImageUtil__sinit: Int64 = 0;
+var ChoiceGroupImageUtil__sv_instance: Int64 = 0;
+function ChoiceGroupImageUtil__sget_instance(): Int64 {
+    ChoiceGroupImageUtil__clinit();
+    return ChoiceGroupImageUtil__sv_instance;
+}
+function ChoiceGroupImageUtil__sset_instance(v_v: Int64): Int64 {
+    ChoiceGroupImageUtil__clinit();
+    ChoiceGroupImageUtil__sv_instance = v_v;
+    return v_v;
+}
+function ChoiceGroupImageUtil__clinit(): Int64 {
+    if ChoiceGroupImageUtil__sinit != 0 {
+        return 0;
+    }
+    ChoiceGroupImageUtil__sinit = 1;
+    Object__clinit();
+    ChoiceGroupImageUtil__sv_instance = ChoiceGroupImageUtil__new_0();
+    return 0;
+}
+function ChoiceGroupImageUtil__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function ChoiceGroupImageUtil__init_0(v_this: Int64): Int64 {
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return ChoiceGroupImageUtil__initFields(v_this);
+}
+function ChoiceGroupImageUtil__new_0(): Int64 {
+    ChoiceGroupImageUtil__clinit();
+    var v_this: Int64 = jnew(jcid_ChoiceGroupImageUtil, jsize_ChoiceGroupImageUtil);
+    ChoiceGroupImageUtil__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function ChoiceGroupImageUtil__s_getInstance_0(): Int64 {
+    ChoiceGroupImageUtil__clinit();
+    return ChoiceGroupImageUtil__sget_instance();
+}
+function ChoiceGroupImageUtil__m_init_0(v_this: Int64): Int64 {
+    var l_features: Int64 = Features__s_getInstance_0();
+    if jexc != 0 {
+        return 0;
+    }
+    var l_choiceGroupFactory: Int64 = ChoiceGroupImageFactory__s_getInstance_0();
+    if jexc != 0 {
+        return 0;
+    }
+    var l_imageArray: Int64 = jm_getImageArray_0(l_choiceGroupFactory);
+    if jexc != 0 {
+        return 0;
+    }
+    if jt(jm_isDefault_1__hU(l_features, jgetf_OPENGL(OpenGLFeatureFactory__s_getInstance_0()))) {
+        var l_preResourceImageUtil: Int64 = PreResourceImageUtil__s_getInstance_0();
+        if jexc != 0 {
+            return 0;
+        }
+        var l_size: Int64 = jr_alen(l_imageArray);
+        {
+            var l_index: Int64 = 0;
+            var v_jfirst_N71876: Bool = true;
+            while true {
+                if !v_jfirst_N71876 {
+                    l_index = ji(l_index + 1);
+                }
+                v_jfirst_N71876 = false;
+                if !(l_index < l_size) {
+                    break;
+                }
+                jr_aset(l_imageArray, l_index, jm_encapsulate_1__hO(l_preResourceImageUtil, jr_aget(l_imageArray, l_index)));
+                if jexc != 0 {
+                    break;
+                }
+            }
+        }
+        if jexc != 0 {
+            return 0;
+        }
+        jm_init_1__hA(l_choiceGroupFactory, l_imageArray);
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    return 0;
+}
+function ChoiceGroupImageUtil__m_update_1__pO(v_this: Int64, p_gl: Int64): Int64 {
+    var l_gl: Int64 = p_gl;
+    var l_features: Int64 = Features__s_getInstance_0();
+    if jexc != 0 {
+        return 0;
+    }
+    var l_choiceGroupFactory: Int64 = ChoiceGroupImageFactory__s_getInstance_0();
+    if jexc != 0 {
+        return 0;
+    }
+    var l_imageArray: Int64 = jm_getImageArray_0(l_choiceGroupFactory);
+    if jexc != 0 {
+        return 0;
+    }
+    if jt(jm_isDefault_1__hU(l_features, jgetf_OPENGL(OpenGLFeatureFactory__s_getInstance_0()))) {
+        var l_preResourceImageUtil: Int64 = PreResourceImageUtil__s_getInstance_0();
+        if jexc != 0 {
+            return 0;
+        }
+        var l_size: Int64 = jr_alen(l_imageArray);
+        {
+            var l_index: Int64 = 0;
+            var v_jfirst_N72379: Bool = true;
+            while true {
+                if !v_jfirst_N72379 {
+                    l_index = ji(l_index + 1);
+                }
+                v_jfirst_N72379 = false;
+                if !(l_index < l_size) {
+                    break;
+                }
+                jm_updateGL_2__hOO(l_preResourceImageUtil, l_gl, jr_aget(l_imageArray, l_index));
+                if jexc != 0 {
+                    break;
+                }
+            }
+        }
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    jm_init_1__hA(l_choiceGroupFactory, l_imageArray);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function ChoiceGroupImageUtil__m_update_1__pO(v_this: Int64, p_graphics: Int64): Int64 {
+    var l_graphics: Int64 = p_graphics;
+    var l_features: Int64 = Features__s_getInstance_0();
+    if jexc != 0 {
+        return 0;
+    }
+    var l_choiceGroupFactory: Int64 = ChoiceGroupImageFactory__s_getInstance_0();
+    if jexc != 0 {
+        return 0;
+    }
+    var l_imageArray: Int64 = jm_getImageArray_0(l_choiceGroupFactory);
+    if jexc != 0 {
+        return 0;
+    }
+    if jt(jm_isDefault_1__hU(l_features, jgetf_OPENGL(OpenGLFeatureFactory__s_getInstance_0()))) {
+        var l_preResourceImageUtil: Int64 = PreResourceImageUtil__s_getInstance_0();
+        if jexc != 0 {
+            return 0;
+        }
+        var l_size: Int64 = jr_alen(l_imageArray);
+        {
+            var l_index: Int64 = 0;
+            var v_jfirst_N72885: Bool = true;
+            while true {
+                if !v_jfirst_N72885 {
+                    l_index = ji(l_index + 1);
+                }
+                v_jfirst_N72885 = false;
+                if !(l_index < l_size) {
+                    break;
+                }
+                jm_update_2__hOO(l_preResourceImageUtil, l_graphics, jr_aget(l_imageArray, l_index));
+                if jexc != 0 {
+                    break;
+                }
+            }
+        }
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    jm_init_1__hA(l_choiceGroupFactory, l_imageArray);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+

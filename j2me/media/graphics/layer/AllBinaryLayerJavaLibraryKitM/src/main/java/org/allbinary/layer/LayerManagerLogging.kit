@@ -1,0 +1,247 @@
+// jpackage org.allbinary.layer
+// jclass LayerManagerLogging extends LayerManagerLoggingBase
+// jfield LayerManagerLogging logUtil stringBuilder APPEND APPEND_ _AT_ ATTEMPT_REMOVE_ REMOVE_ REMOVE DID_NOT_REMOVE CLEAR
+var LayerManagerLogging__sinit: Int64 = 0;
+var LayerManagerLogging__sv_instance: Int64 = 0;
+function LayerManagerLogging__sget_instance(): Int64 {
+    LayerManagerLogging__clinit();
+    return LayerManagerLogging__sv_instance;
+}
+function LayerManagerLogging__sset_instance(v_v: Int64): Int64 {
+    LayerManagerLogging__clinit();
+    LayerManagerLogging__sv_instance = v_v;
+    return v_v;
+}
+var LayerManagerLogging__sv_removeFailed: Int64 = 0;
+function LayerManagerLogging__sget_removeFailed(): Int64 {
+    LayerManagerLogging__clinit();
+    return LayerManagerLogging__sv_removeFailed;
+}
+function LayerManagerLogging__sset_removeFailed(v_v: Int64): Int64 {
+    LayerManagerLogging__clinit();
+    LayerManagerLogging__sv_removeFailed = v_v;
+    return v_v;
+}
+function LayerManagerLogging__clinit(): Int64 {
+    if LayerManagerLogging__sinit != 0 {
+        return 0;
+    }
+    LayerManagerLogging__sinit = 1;
+    LayerManagerLoggingBase__clinit();
+    LayerManagerLogging__sv_instance = LayerManagerLogging__new_0();
+    LayerManagerLogging__sv_removeFailed = 0;
+    return 0;
+}
+function LayerManagerLogging__initFields(v_this: Int64): Int64 {
+    LayerManagerLogging__uset_logUtil(v_this, LogUtil__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    LayerManagerLogging__uset_stringBuilder(v_this, StringMaker__new_0());
+    if jexc != 0 {
+        return 0;
+    }
+    LayerManagerLogging__uset_APPEND(v_this, jr_str(jr_lit("append")));
+    if jexc != 0 {
+        return 0;
+    }
+    LayerManagerLogging__uset_APPEND_(v_this, jr_str(jr_lit(" append: ")));
+    if jexc != 0 {
+        return 0;
+    }
+    LayerManagerLogging__uset__AT_(v_this, jr_str(jr_lit(" at: ")));
+    if jexc != 0 {
+        return 0;
+    }
+    LayerManagerLogging__uset_ATTEMPT_REMOVE_(v_this, jr_str(jr_lit(" Remove Attempt: ")));
+    if jexc != 0 {
+        return 0;
+    }
+    LayerManagerLogging__uset_REMOVE_(v_this, jr_str(jr_lit(" Remove: ")));
+    if jexc != 0 {
+        return 0;
+    }
+    LayerManagerLogging__uset_REMOVE(v_this, jr_str(jr_lit("remove")));
+    if jexc != 0 {
+        return 0;
+    }
+    LayerManagerLogging__uset_DID_NOT_REMOVE(v_this, jr_str(jr_lit(" Did not remove: ")));
+    if jexc != 0 {
+        return 0;
+    }
+    LayerManagerLogging__uset_CLEAR(v_this, jr_str(jr_lit(" Clear List")));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function LayerManagerLogging__init_0(v_this: Int64): Int64 {
+    LayerManagerLoggingBase__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return LayerManagerLogging__initFields(v_this);
+}
+function LayerManagerLogging__new_0(): Int64 {
+    LayerManagerLogging__clinit();
+    var v_this: Int64 = jnew(jcid_LayerManagerLogging, jsize_LayerManagerLogging);
+    LayerManagerLogging__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function LayerManagerLogging__s_getInstance_0(): Int64 {
+    LayerManagerLogging__clinit();
+    return LayerManagerLogging__sget_instance();
+}
+function LayerManagerLogging__m_append_1__pO(v_this: Int64, p_layerInterface: Int64): Int64 {
+    var l_layerInterface: Int64 = p_layerInterface;
+    jm_delete_2__hII(LayerManagerLogging__uget_stringBuilder(v_this), 0, jm_length_0(LayerManagerLogging__uget_stringBuilder(v_this)));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_putF_3__hSOS(LayerManagerLogging__uget_logUtil(v_this), jm_toString_0(jm_append_1__hS(jm_append_1__hS(jm_appendint_1__hI(LayerManagerLogging__uget_stringBuilder(v_this), jm_hashCode_1__hO(TsUtil__s_getInstance_0(), v_this)), LayerManagerLogging__uget_APPEND_(v_this)), jm_getName_0(l_layerInterface))), v_this, LayerManagerLogging__uget_APPEND(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function LayerManagerLogging__m_appendAt_2__pOI(v_this: Int64, p_layerInterface: Int64, p_index: Int64): Int64 {
+    var l_layerInterface: Int64 = p_layerInterface;
+    var l_index: Int64 = p_index;
+    jm_delete_2__hII(LayerManagerLogging__uget_stringBuilder(v_this), 0, jm_length_0(LayerManagerLogging__uget_stringBuilder(v_this)));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_putF_3__hSOS(LayerManagerLogging__uget_logUtil(v_this), jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_appendint_1__hI(LayerManagerLogging__uget_stringBuilder(v_this), jm_hashCode_1__hO(TsUtil__s_getInstance_0(), v_this)), LayerManagerLogging__uget_APPEND_(v_this)), jm_getName_0(l_layerInterface)), LayerManagerLogging__uget__AT_(v_this)), l_index)), v_this, LayerManagerLogging__uget_APPEND(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function LayerManagerLogging__m_remove_1__pO(v_this: Int64, p_layerInterface: Int64): Int64 {
+    var l_layerInterface: Int64 = p_layerInterface;
+    if l_layerInterface == 0 {
+        jm_delete_2__hII(LayerManagerLogging__uget_stringBuilder(v_this), 0, jm_length_0(LayerManagerLogging__uget_stringBuilder(v_this)));
+        if jexc != 0 {
+            return 0;
+        }
+        jm_putF_3__hSOS(LayerManagerLogging__uget_logUtil(v_this), jm_toString_0(jm_append_1__hS(jm_append_1__hS(jm_appendint_1__hI(LayerManagerLogging__uget_stringBuilder(v_this), jm_hashCode_1__hO(TsUtil__s_getInstance_0(), v_this)), LayerManagerLogging__uget_ATTEMPT_REMOVE_(v_this)), jm_toString_1__hO(StringUtil__s_getInstance_0(), l_layerInterface))), v_this, LayerManagerLogging__uget_REMOVE(v_this));
+        if jexc != 0 {
+            return 0;
+        }
+    } else {
+        jm_delete_2__hII(LayerManagerLogging__uget_stringBuilder(v_this), 0, jm_length_0(LayerManagerLogging__uget_stringBuilder(v_this)));
+        if jexc != 0 {
+            return 0;
+        }
+        jm_putF_3__hSOS(LayerManagerLogging__uget_logUtil(v_this), jm_toString_0(jm_append_1__hS(jm_append_1__hS(jm_appendint_1__hI(LayerManagerLogging__uget_stringBuilder(v_this), jm_hashCode_1__hO(TsUtil__s_getInstance_0(), v_this)), LayerManagerLogging__uget_ATTEMPT_REMOVE_(v_this)), jm_getName_0(l_layerInterface))), v_this, LayerManagerLogging__uget_REMOVE(v_this));
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    return 0;
+}
+function LayerManagerLogging__m_removeResult_3__pOOZ(v_this: Int64, p_layerManager: Int64, p_layerInterface: Int64, p_result: Int64): Int64 {
+    var l_layerManager: Int64 = p_layerManager;
+    var l_layerInterface: Int64 = p_layerInterface;
+    var l_result: Int64 = p_result;
+    if l_layerInterface == 0 {
+        jm_delete_2__hII(LayerManagerLogging__uget_stringBuilder(v_this), 0, jm_length_0(LayerManagerLogging__uget_stringBuilder(v_this)));
+        if jexc != 0 {
+            return 0;
+        }
+        jm_putF_3__hSOS(LayerManagerLogging__uget_logUtil(v_this), jm_toString_0(jm_append_1__hS(jm_append_1__hS(jm_appendint_1__hI(LayerManagerLogging__uget_stringBuilder(v_this), jm_hashCode_1__hO(TsUtil__s_getInstance_0(), v_this)), LayerManagerLogging__uget_REMOVE_(v_this)), jm_toString_1__hO(StringUtil__s_getInstance_0(), l_layerInterface))), v_this, LayerManagerLogging__uget_REMOVE(v_this));
+        if jexc != 0 {
+            return 0;
+        }
+    } else if jt(l_result) {
+        if jt(LayerManagerLogging__sget_removeFailed()) {
+            jm_delete_2__hII(LayerManagerLogging__uget_stringBuilder(v_this), 0, jm_length_0(LayerManagerLogging__uget_stringBuilder(v_this)));
+            if jexc != 0 {
+                return 0;
+            }
+            jm_putF_3__hSOS(LayerManagerLogging__uget_logUtil(v_this), jm_toString_0(jm_append_1__hS(jm_append_1__hS(jm_appendint_1__hI(LayerManagerLogging__uget_stringBuilder(v_this), jm_hashCode_1__hO(TsUtil__s_getInstance_0(), v_this)), LayerManagerLogging__uget_REMOVE_(v_this)), jm_getName_0(l_layerInterface))), v_this, LayerManagerLogging__uget_REMOVE(v_this));
+            if jexc != 0 {
+                return 0;
+            }
+        }
+    } else {
+        jm_delete_2__hII(LayerManagerLogging__uget_stringBuilder(v_this), 0, jm_length_0(LayerManagerLogging__uget_stringBuilder(v_this)));
+        if jexc != 0 {
+            return 0;
+        }
+        jm_putF_3__hSOS(LayerManagerLogging__uget_logUtil(v_this), jm_toString_0(jm_append_1__hS(jm_append_1__hS(jm_appendint_1__hI(LayerManagerLogging__uget_stringBuilder(v_this), jm_hashCode_1__hO(TsUtil__s_getInstance_0(), v_this)), LayerManagerLogging__uget_DID_NOT_REMOVE(v_this)), jm_getName_0(l_layerInterface))), v_this, LayerManagerLogging__uget_REMOVE(v_this));
+        if jexc != 0 {
+            return 0;
+        }
+        LayerManagerLogging__sset_removeFailed(1);
+    }
+    return 0;
+}
+function LayerManagerLogging__m_log_1__pO(v_this: Int64, p_layerManager: Int64): Int64 {
+    var l_layerManager: Int64 = p_layerManager;
+    jm_delete_2__hII(LayerManagerLogging__uget_stringBuilder(v_this), 0, jm_length_0(LayerManagerLogging__uget_stringBuilder(v_this)));
+    if jexc != 0 {
+        return 0;
+    }
+    var l_size: Int64 = jm_getSize_0(l_layerManager);
+    if jexc != 0 {
+        return 0;
+    }
+    var l_commonSeps: Int64 = CommonSeps__s_getInstance_0();
+    if jexc != 0 {
+        return 0;
+    }
+    jm_append_1__hS(jm_append_1__hS(LayerManagerLogging__uget_stringBuilder(v_this), Integer__s_toHexString_1__hI(jm_hashCode_1__hO(TsUtil__s_getInstance_0(), l_layerManager))), jgetf_COLON_SEP(l_commonSeps));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_append_1__hS(jm_appendint_1__hI(LayerManagerLogging__uget_stringBuilder(v_this), l_size), jgetf_COLON_SEP(l_commonSeps));
+    if jexc != 0 {
+        return 0;
+    }
+    var l_allBinaryLayer: Int64 = 0;
+    {
+        var l_index: Int64 = 0;
+        var v_jfirst_N72931: Bool = true;
+        while true {
+            if !v_jfirst_N72931 {
+                l_index = ji(l_index + 1);
+            }
+            v_jfirst_N72931 = false;
+            if !(l_index < l_size) {
+                break;
+            }
+            l_allBinaryLayer = jm_getLayerAt_1__hI(l_layerManager, l_index);
+            if jexc != 0 {
+                break;
+            }
+            jm_append_1__hS(jm_append_1__hS(LayerManagerLogging__uget_stringBuilder(v_this), jm_getName_0(l_allBinaryLayer)), jgetf_COMMA(l_commonSeps));
+            if jexc != 0 {
+                break;
+            }
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    jm_putF_3__hSOS(LayerManagerLogging__uget_logUtil(v_this), jm_toString_0(LayerManagerLogging__uget_stringBuilder(v_this)), v_this, LayerManagerLogging__uget_REMOVE(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function LayerManagerLogging__m_clear_0(v_this: Int64): Int64 {
+    jm_delete_2__hII(LayerManagerLogging__uget_stringBuilder(v_this), 0, jm_length_0(LayerManagerLogging__uget_stringBuilder(v_this)));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_putF_3__hSOS(LayerManagerLogging__uget_logUtil(v_this), jm_toString_0(jm_append_1__hS(jm_appendint_1__hI(LayerManagerLogging__uget_stringBuilder(v_this), jm_hashCode_1__hO(TsUtil__s_getInstance_0(), v_this)), LayerManagerLogging__uget_CLEAR(v_this))), v_this, LayerManagerLogging__uget_CLEAR(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+

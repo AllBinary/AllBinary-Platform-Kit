@@ -1,0 +1,71 @@
+// jpackage org.allbinary.input.gyro
+// jclass SensorGameUpdateProcessor extends Object
+// jfield SensorGameUpdateProcessor inputSensor
+var SensorGameUpdateProcessor__sinit: Int64 = 0;
+function SensorGameUpdateProcessor__clinit(): Int64 {
+    if SensorGameUpdateProcessor__sinit != 0 {
+        return 0;
+    }
+    SensorGameUpdateProcessor__sinit = 1;
+    Object__clinit();
+    return 0;
+}
+function SensorGameUpdateProcessor__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function SensorGameUpdateProcessor__init_0(v_this: Int64): Int64 {
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return SensorGameUpdateProcessor__initFields(v_this);
+}
+function SensorGameUpdateProcessor__new_0(): Int64 {
+    SensorGameUpdateProcessor__clinit();
+    var v_this: Int64 = jnew(jcid_SensorGameUpdateProcessor, jsize_SensorGameUpdateProcessor);
+    SensorGameUpdateProcessor__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function SensorGameUpdateProcessor__m_setInputSensor_1__pO(v_this: Int64, p_inputSensor: Int64): Int64 {
+    var l_inputSensor: Int64 = p_inputSensor;
+    SensorGameUpdateProcessor__uset_inputSensor(v_this, l_inputSensor);
+    return 0;
+}
+function SensorGameUpdateProcessor__m_getInputSensor_0(v_this: Int64): Int64 {
+    return SensorGameUpdateProcessor__uget_inputSensor(v_this);
+}
+function SensorGameUpdateProcessor__m_process_1__pO(v_this: Int64, p_anyType: Int64): Int64 {
+    var l_anyType: Int64 = p_anyType;
+    return 0;
+}
+function SensorGameUpdateProcessor__m_sendNotifications_1__pO(v_this: Int64, p_anyType: Int64): Int64 {
+    var l_anyType: Int64 = p_anyType;
+    return 0;
+}
+function SensorGameUpdateProcessor__m_isAnySensor_0(v_this: Int64): Int64 {
+    if SensorGameUpdateProcessor__uget_inputSensor(v_this) == NoAllBinarySensor__s_getInstance_0() {
+        return 0;
+    } else {
+        return 1;
+    }
+    return 0;
+}
+function SensorGameUpdateProcessor__m_setNoSensors_0(v_this: Int64): Int64 {
+    jm_setCompleteMotionGestureInputEventListener_1__hU(GyroSensorFactory__s_getInstance_0(), NoCompleteMotionGestureInputEventListener__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    jm_setCompleteMotionGestureInputEventListener_1__hU(AccelerometerSensorFactory__s_getInstance_0(), NoCompleteMotionGestureInputEventListener__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    jm_setInputSensor_1__hU(v_this, NoAllBinarySensor__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+

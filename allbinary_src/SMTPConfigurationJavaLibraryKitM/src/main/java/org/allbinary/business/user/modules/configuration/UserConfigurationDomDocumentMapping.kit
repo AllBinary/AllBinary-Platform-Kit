@@ -1,0 +1,53 @@
+// jpackage org.allbinary.business.user.modules.configuration
+// jclass UserConfigurationDomDocumentMapping extends Object implements DomDocumentMappingInterface
+// jfield UserConfigurationDomDocumentMapping userConfigurationInterface
+var UserConfigurationDomDocumentMapping__sinit: Int64 = 0;
+function UserConfigurationDomDocumentMapping__clinit(): Int64 {
+    if UserConfigurationDomDocumentMapping__sinit != 0 {
+        return 0;
+    }
+    UserConfigurationDomDocumentMapping__sinit = 1;
+    Object__clinit();
+    return 0;
+}
+function UserConfigurationDomDocumentMapping__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function UserConfigurationDomDocumentMapping__init_1(v_this: Int64, p_userConfigurationInterface: Int64): Int64 {
+    var l_userConfigurationInterface: Int64 = p_userConfigurationInterface;
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    UserConfigurationDomDocumentMapping__initFields(v_this);
+    UserConfigurationDomDocumentMapping__uset_userConfigurationInterface(v_this, l_userConfigurationInterface);
+    return 0;
+}
+function UserConfigurationDomDocumentMapping__new_1(p_userConfigurationInterface: Int64): Int64 {
+    UserConfigurationDomDocumentMapping__clinit();
+    var v_this: Int64 = jnew(jcid_UserConfigurationDomDocumentMapping, jsize_UserConfigurationDomDocumentMapping);
+    UserConfigurationDomDocumentMapping__init_1(v_this, p_userConfigurationInterface);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function UserConfigurationDomDocumentMapping__m_toXmlDoc_0(v_this: Int64): Int64 {
+    var l_document: Int64 = DomDocumentHelper__s_create_0();
+    if jexc != 0 {
+        return 0;
+    }
+    var l_node: Int64 = jm_toXmlNode_1__hO(UserConfigurationView__new_1(UserConfigurationDomDocumentMapping__uget_userConfigurationInterface(v_this)), l_document);
+    if jexc != 0 {
+        return 0;
+    }
+    jm_appendChild_1__hO(l_document, l_node);
+    if jexc != 0 {
+        return 0;
+    }
+    return l_document;
+}
+function UserConfigurationDomDocumentMapping__m_toDomDocumentString_0(v_this: Int64): Int64 {
+    return XmlDocumentHelper__s_toString_1__hO(jm_toXmlDoc_0(v_this));
+}
+

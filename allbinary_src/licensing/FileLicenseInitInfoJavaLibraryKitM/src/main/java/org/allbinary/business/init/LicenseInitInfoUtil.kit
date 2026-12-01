@@ -1,0 +1,287 @@
+// jpackage org.allbinary.business.init
+// jclass LicenseInitInfoUtil extends Object
+// jfield LicenseInitInfoUtil logUtil stringUtil INITFILENAME ABOUT PRIVACY_POLICY filePath
+var LicenseInitInfoUtil__sinit: Int64 = 0;
+var LicenseInitInfoUtil__sv_instance: Int64 = 0;
+function LicenseInitInfoUtil__sget_instance(): Int64 {
+    LicenseInitInfoUtil__clinit();
+    return LicenseInitInfoUtil__sv_instance;
+}
+function LicenseInitInfoUtil__sset_instance(v_v: Int64): Int64 {
+    LicenseInitInfoUtil__clinit();
+    LicenseInitInfoUtil__sv_instance = v_v;
+    return v_v;
+}
+function LicenseInitInfoUtil__clinit(): Int64 {
+    if LicenseInitInfoUtil__sinit != 0 {
+        return 0;
+    }
+    LicenseInitInfoUtil__sinit = 1;
+    Object__clinit();
+    LicenseInitInfoUtil__sv_instance = LicenseInitInfoUtil__new_0();
+    return 0;
+}
+function LicenseInitInfoUtil__initFields(v_this: Int64): Int64 {
+    LicenseInitInfoUtil__uset_logUtil(v_this, LogUtil__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    LicenseInitInfoUtil__uset_stringUtil(v_this, StringUtil__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    LicenseInitInfoUtil__uset_INITFILENAME(v_this, jr_str(jr_lit("licenseinitdata.dat")));
+    if jexc != 0 {
+        return 0;
+    }
+    LicenseInitInfoUtil__uset_ABOUT(v_this, jr_str(jr_lit("about")));
+    if jexc != 0 {
+        return 0;
+    }
+    LicenseInitInfoUtil__uset_PRIVACY_POLICY(v_this, jr_str(jr_lit("privacy_policy")));
+    if jexc != 0 {
+        return 0;
+    }
+    LicenseInitInfoUtil__uset_filePath(v_this, jgetf_EMPTY_STRING(LicenseInitInfoUtil__uget_stringUtil(v_this)));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function LicenseInitInfoUtil__init_0(v_this: Int64): Int64 {
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return LicenseInitInfoUtil__initFields(v_this);
+}
+function LicenseInitInfoUtil__new_0(): Int64 {
+    LicenseInitInfoUtil__clinit();
+    var v_this: Int64 = jnew(jcid_LicenseInitInfoUtil, jsize_LicenseInitInfoUtil);
+    LicenseInitInfoUtil__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function LicenseInitInfoUtil__s_getInstance_0(): Int64 {
+    LicenseInitInfoUtil__clinit();
+    return LicenseInitInfoUtil__sget_instance();
+}
+function LicenseInitInfoUtil__m_setFilePath_1__pS(v_this: Int64, p_filePath: Int64): Int64 {
+    var l_filePath: Int64 = p_filePath;
+    LicenseInitInfoUtil__uset_filePath(v_this, l_filePath);
+    return 0;
+}
+function LicenseInitInfoUtil__m_write_1__pO(v_this: Int64, p_initData: Int64): Int64 {
+    var l_initData: Int64 = p_initData;
+    if LicenseInitInfoUtil__uget_filePath(v_this) == jgetf_EMPTY_STRING(LicenseInitInfoUtil__uget_stringUtil(v_this)) {
+        LicenseInitInfoUtil__uset_filePath(v_this, jr_concat(URLGLOBALS__s_getMainPath_0(), jgetf_INIT_PATH(PATH_GLOBALS__s_getInstance_0())));
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    while true {
+        var l_tsUtil: Int64 = TsUtil__s_getInstance_0();
+        if jexc != 0 {
+            break;
+        }
+        var l_dataOutputStream: Int64 = jm_getInstance_2__hSS(DataOutputStreamFactory__s_getInstance_0(), LicenseInitInfoUtil__uget_filePath(v_this), LicenseInitInfoUtil__uget_INITFILENAME(v_this));
+        if jexc != 0 {
+            break;
+        }
+        var l_licenseIdCrypted: Int64 = jm_getByteArray_1__hU(l_tsUtil, jm_encrypt_1__hS(WeakCrypt__new_1(1), jm_getLicenseId_0(l_initData)));
+        if jexc != 0 {
+            break;
+        }
+        jm_writeUTF_1__hS(l_dataOutputStream, DatabaseEncoder__s_encode_1__hA(l_licenseIdCrypted));
+        if jexc != 0 {
+            break;
+        }
+        var l_numberOfLicenseServers: Int64 = jm_getNumberOfServers_0(l_initData);
+        if jexc != 0 {
+            break;
+        }
+        jm_writeInt_1__hI(l_dataOutputStream, l_numberOfLicenseServers);
+        if jexc != 0 {
+            break;
+        }
+        var l_licenseServerCrypted: Int64 = 0;
+        {
+            var l_index: Int64 = 0;
+            var v_jfirst_N71528: Bool = true;
+            while true {
+                if !v_jfirst_N71528 {
+                    l_index = ji(l_index + 1);
+                }
+                v_jfirst_N71528 = false;
+                if !(l_index < l_numberOfLicenseServers) {
+                    break;
+                }
+                l_licenseServerCrypted = jm_getByteArray_1__hU(l_tsUtil, jm_encrypt_1__hS(WeakCrypt__new_1(3), jm_getServer_1__hI(l_initData, l_index)));
+                if jexc != 0 {
+                    break;
+                }
+                jm_writeUTF_1__hS(l_dataOutputStream, DatabaseEncoder__s_encode_1__hA(l_licenseServerCrypted));
+                if jexc != 0 {
+                    break;
+                }
+            }
+        }
+        if jexc != 0 {
+            break;
+        }
+        break;
+    }
+    if jexc != 0 && jr_catch(jcid_Exception) {
+        var l_e: Int64 = jexc;
+        jexc = 0;
+        jm_put_4__hSOSU(LicenseInitInfoUtil__uget_logUtil(v_this), jr_concat(jr_str(jr_lit("Command Failed: ")), LicenseInitInfoUtil__uget_INITFILENAME(v_this)), v_this, jr_str(jr_lit("write")), l_e);
+        if jexc != 0 {
+            return 0;
+        }
+        jm_delete_2__hSS(FileStreamFactory__s_getInstance_0(), LicenseInitInfoUtil__uget_filePath(v_this), LicenseInitInfoUtil__uget_INITFILENAME(v_this));
+        if jexc != 0 {
+            return 0;
+        }
+        jthrow(l_e);
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function LicenseInitInfoUtil__m_read_0(v_this: Int64): Int64 {
+    return jm_readAgain_1__hI(v_this, 0);
+}
+function LicenseInitInfoUtil__m_readAgain_1__pI(v_this: Int64, p_initializeCounter: Int64): Int64 {
+    var l_initializeCounter: Int64 = p_initializeCounter;
+    var l_METHOD_NAME: Int64 = jr_str(jr_lit("readAgain"));
+    if LicenseInitInfoUtil__uget_filePath(v_this) == jgetf_EMPTY_STRING(LicenseInitInfoUtil__uget_stringUtil(v_this)) {
+        LicenseInitInfoUtil__uset_filePath(v_this, jr_concat(URLGLOBALS__s_getMainPath_0(), jgetf_INIT_PATH(PATH_GLOBALS__s_getInstance_0())));
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    while true {
+        jm_putF_3__hSOS(LicenseInitInfoUtil__uget_logUtil(v_this), jr_concat(jr_str(jr_lit("LicenseInitInfo File: ")), LicenseInitInfoUtil__uget_INITFILENAME(v_this)), v_this, l_METHOD_NAME);
+        if jexc != 0 {
+            break;
+        }
+        var l_fileStreamFactory: Int64 = FileStreamFactory__s_getInstance_0();
+        if jexc != 0 {
+            break;
+        }
+        var l_iFile: Int64 = jm_getFileInputStreamInstance_2__hSS(l_fileStreamFactory, LicenseInitInfoUtil__uget_filePath(v_this), LicenseInitInfoUtil__uget_INITFILENAME(v_this));
+        if jexc != 0 {
+            break;
+        }
+        if l_iFile != 0 {
+            var l_iData: Int64 = AbDataInputStream__new_1(l_iFile);
+            if jexc != 0 {
+                break;
+            }
+            var l_initInfo: Int64 = LicenseInitInfo__new_0();
+            if jexc != 0 {
+                break;
+            }
+            var l_decodedByteArray: Int64 = DatabaseEncoder__s_decode_1__hS(jm_readUTF_0(l_iData));
+            if jexc != 0 {
+                break;
+            }
+            var l_licenseIdDecoded: Int64 = jr_newString1(l_decodedByteArray);
+            if jexc != 0 {
+                break;
+            }
+            jm_setLicenseId_1__hU(l_initInfo, jm_decrypt_1__hS(WeakCrypt__new_1(1), l_licenseIdDecoded));
+            if jexc != 0 {
+                break;
+            }
+            var l_numberOfLicenseServers: Int64 = jm_readInt_0(l_iData);
+            if jexc != 0 {
+                break;
+            }
+            var l_NEXT_FILE: Int64 = jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), jgetf_NEXT(CommonLabels__s_getInstance_0())), jr_str(jr_lit(" License Server From File: "))));
+            if jexc != 0 {
+                break;
+            }
+            var l_licenseServerDecoded: Int64 = 0;
+            {
+                var l_index: Int64 = 0;
+                var v_jfirst_N72911: Bool = true;
+                while true {
+                    if !v_jfirst_N72911 {
+                        l_index = ji(l_index + 1);
+                    }
+                    v_jfirst_N72911 = false;
+                    if !(l_index < l_numberOfLicenseServers) {
+                        break;
+                    }
+                    l_decodedByteArray = DatabaseEncoder__s_decode_1__hS(jm_readUTF_0(l_iData));
+                    if jexc != 0 {
+                        break;
+                    }
+                    l_licenseServerDecoded = jr_newString1(l_decodedByteArray);
+                    if jexc != 0 {
+                        break;
+                    }
+                    jm_setServer_2__hUI(l_initInfo, jm_decrypt_1__hS(WeakCrypt__new_1(3), l_licenseServerDecoded), l_index);
+                    if jexc != 0 {
+                        break;
+                    }
+                    jm_putF_3__hSOS(LicenseInitInfoUtil__uget_logUtil(v_this), jr_concat(l_NEXT_FILE, jm_getServer_1__hI(l_initInfo, l_index)), v_this, l_METHOD_NAME);
+                    if jexc != 0 {
+                        break;
+                    }
+                }
+            }
+            if jexc != 0 {
+                break;
+            }
+            return l_initInfo;
+        } else {
+            jthrow(Exception__new_1(jr_concat(jr_str(jr_lit("Could Not Load License InitInfo: ")), LicenseInitInfoUtil__uget_INITFILENAME(v_this))));
+            if jexc != 0 {
+                break;
+            }
+        }
+        break;
+    }
+    if jexc != 0 && jr_catch(jcid_Exception) {
+        var l_e: Int64 = jexc;
+        jexc = 0;
+        while true {
+            jm_put_4__hSOSU(LicenseInitInfoUtil__uget_logUtil(v_this), jr_concat(jr_str(jr_lit("Command Failed: ")), LicenseInitInfoUtil__uget_INITFILENAME(v_this)), v_this, l_METHOD_NAME, l_e);
+            if jexc != 0 {
+                break;
+            }
+            break;
+        }
+        if jexc != 0 && jr_catch(jcid_Exception) {
+            var l_e2: Int64 = jexc;
+            jexc = 0;
+            jm_put_4__hSOSU(LicenseInitInfoUtil__uget_logUtil(v_this), jr_concat(jr_str(jr_lit("LicenseInitInfo Read Retry: ")), LicenseInitInfoUtil__uget_INITFILENAME(v_this)), v_this, jr_str(jr_lit("readAgain()")), l_e2);
+            if jexc != 0 {
+                return 0;
+            }
+        }
+        if jexc != 0 {
+            return 0;
+        }
+        jthrow(Exception__new_1(jr_concat(jr_str(jr_lit("LicenseInitInfo Read Error: ")), LicenseInitInfoUtil__uget_INITFILENAME(v_this))));
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function LicenseInitInfoUtil__m_getFilePath_0(v_this: Int64): Int64 {
+    return LicenseInitInfoUtil__uget_filePath(v_this);
+}
+

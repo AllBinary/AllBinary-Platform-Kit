@@ -1,0 +1,92 @@
+// jpackage org.allbinary.layer
+// jclass LayerProcessor extends Object implements LayerProcessorInterface
+// jfield LayerProcessor commonStrings layerManager
+var LayerProcessor__sinit: Int64 = 0;
+function LayerProcessor__clinit(): Int64 {
+    if LayerProcessor__sinit != 0 {
+        return 0;
+    }
+    LayerProcessor__sinit = 1;
+    Object__clinit();
+    return 0;
+}
+function LayerProcessor__initFields(v_this: Int64): Int64 {
+    LayerProcessor__uset_commonStrings(v_this, CommonStrings__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function LayerProcessor__init_1(v_this: Int64, p_layerManager: Int64): Int64 {
+    var l_layerManager: Int64 = p_layerManager;
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    LayerProcessor__initFields(v_this);
+    LayerProcessor__uset_layerManager(v_this, l_layerManager);
+    return 0;
+}
+function LayerProcessor__new_1(p_layerManager: Int64): Int64 {
+    LayerProcessor__clinit();
+    var v_this: Int64 = jnew(jcid_LayerProcessor, jsize_LayerProcessor);
+    LayerProcessor__init_1(v_this, p_layerManager);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function LayerProcessor__m_processAt_3__pOOI(v_this: Int64, p_allBinaryLayerManager: Int64, p_layerInterface: Int64, p_index: Int64): Int64 {
+    var l_allBinaryLayerManager: Int64 = p_allBinaryLayerManager;
+    var l_layerInterface: Int64 = p_layerInterface;
+    var l_index: Int64 = p_index;
+    jthrow(Exception__new_1(jgetf_NOT_IMPLEMENTED(LayerProcessor__uget_commonStrings(v_this))));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function LayerProcessor__m_isProcessorLayer_1__pO(v_this: Int64, p_layerInterface: Int64): Int64 {
+    var l_layerInterface: Int64 = p_layerInterface;
+    jthrow(Exception__new_1(jgetf_NOT_IMPLEMENTED(LayerProcessor__uget_commonStrings(v_this))));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function LayerProcessor__m_getLayerManager_0(v_this: Int64): Int64 {
+    return LayerProcessor__uget_layerManager(v_this);
+}
+function LayerProcessor__m_process_1__pO(v_this: Int64, p_allBinaryLayerManager: Int64): Int64 {
+    var l_allBinaryLayerManager: Int64 = p_allBinaryLayerManager;
+    var l_layerManager: Int64 = jm_getLayerManager_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    var l_size: Int64 = jm_getSize_0(l_layerManager);
+    if jexc != 0 {
+        return 0;
+    }
+    {
+        var l_index: Int64 = 0;
+        var v_jfirst_N69925: Bool = true;
+        while true {
+            if !v_jfirst_N69925 {
+                l_index = ji(l_index + 1);
+            }
+            v_jfirst_N69925 = false;
+            if !(l_index < l_size) {
+                break;
+            }
+            jm_processAt_3__hOOI(v_this, l_allBinaryLayerManager, jm_getLayerAt_1__hI(l_layerManager, l_index), l_index);
+            if jexc != 0 {
+                break;
+            }
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+

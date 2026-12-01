@@ -1,0 +1,54 @@
+// jpackage org.allbinary.input.gyro
+// jclass GyroSensorFactory extends Object
+var GyroSensorFactory__sinit: Int64 = 0;
+var GyroSensorFactory__sv_allBinaryGyroSensor: Int64 = 0;
+function GyroSensorFactory__sget_allBinaryGyroSensor(): Int64 {
+    GyroSensorFactory__clinit();
+    return GyroSensorFactory__sv_allBinaryGyroSensor;
+}
+function GyroSensorFactory__sset_allBinaryGyroSensor(v_v: Int64): Int64 {
+    GyroSensorFactory__clinit();
+    GyroSensorFactory__sv_allBinaryGyroSensor = v_v;
+    return v_v;
+}
+function GyroSensorFactory__clinit(): Int64 {
+    if GyroSensorFactory__sinit != 0 {
+        return 0;
+    }
+    GyroSensorFactory__sinit = 1;
+    Object__clinit();
+    GyroSensorFactory__sv_allBinaryGyroSensor = AllBinaryOrientationSensor__sget_NULL_ALLBINARY_ORIENTATION_SENSOR();
+    return 0;
+}
+function GyroSensorFactory__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function GyroSensorFactory__init_0(v_this: Int64): Int64 {
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return GyroSensorFactory__initFields(v_this);
+}
+function GyroSensorFactory__new_0(): Int64 {
+    GyroSensorFactory__clinit();
+    var v_this: Int64 = jnew(jcid_GyroSensorFactory, jsize_GyroSensorFactory);
+    GyroSensorFactory__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function GyroSensorFactory__s_init_0(): Int64 {
+    GyroSensorFactory__clinit();
+    GyroSensorFactory__sset_allBinaryGyroSensor(NoGyroSensor__new_0());
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function GyroSensorFactory__s_getInstance_0(): Int64 {
+    GyroSensorFactory__clinit();
+    return GyroSensorFactory__sget_allBinaryGyroSensor();
+}
+

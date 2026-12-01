@@ -1,0 +1,82 @@
+// jpackage org.allbinary.game.ag.life
+// jclass HealthIncludingLifeBar extends Paintable implements HealthListenerInterface
+// jfield HealthIncludingLifeBar animationInterface life healthInterface allbinaryLayer
+var HealthIncludingLifeBar__sinit: Int64 = 0;
+function HealthIncludingLifeBar__clinit(): Int64 {
+    if HealthIncludingLifeBar__sinit != 0 {
+        return 0;
+    }
+    HealthIncludingLifeBar__sinit = 1;
+    Paintable__clinit();
+    return 0;
+}
+function HealthIncludingLifeBar__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function HealthIncludingLifeBar__s_createHealthIncludingLifeBar_5__pOOOII(p_layerInterface: Int64, p_life: Int64, p_healthInterface: Int64, p_location: Int64, p_direction: Int64): Int64 {
+    HealthIncludingLifeBar__clinit();
+    var l_layerInterface: Int64 = p_layerInterface;
+    var l_life: Int64 = p_life;
+    var l_healthInterface: Int64 = p_healthInterface;
+    var l_location: Int64 = p_location;
+    var l_direction: Int64 = p_direction;
+    return HealthIncludingLifeBar__new_5(l_layerInterface, l_life, l_healthInterface, HealthBarTwodAnimation__new_2(l_layerInterface, l_location), l_direction);
+}
+function HealthIncludingLifeBar__init_5(v_this: Int64, p_layerInterface: Int64, p_life: Int64, p_healthInterface: Int64, p_animationInterface: Int64, p_direction: Int64): Int64 {
+    var l_layerInterface: Int64 = p_layerInterface;
+    var l_life: Int64 = p_life;
+    var l_healthInterface: Int64 = p_healthInterface;
+    var l_animationInterface: Int64 = p_animationInterface;
+    var l_direction: Int64 = p_direction;
+    Paintable__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    HealthIncludingLifeBar__initFields(v_this);
+    HealthIncludingLifeBar__uset_allbinaryLayer(v_this, l_layerInterface);
+    HealthIncludingLifeBar__uset_animationInterface(v_this, l_animationInterface);
+    HealthIncludingLifeBar__uset_life(v_this, l_life);
+    HealthIncludingLifeBar__uset_healthInterface(v_this, l_healthInterface);
+    jm_addListener_1__hO(HealthIncludingLifeBar__uget_healthInterface(v_this), v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    jm_onHealthChange_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function HealthIncludingLifeBar__new_5(p_layerInterface: Int64, p_life: Int64, p_healthInterface: Int64, p_animationInterface: Int64, p_direction: Int64): Int64 {
+    HealthIncludingLifeBar__clinit();
+    var v_this: Int64 = jnew(jcid_HealthIncludingLifeBar, jsize_HealthIncludingLifeBar);
+    HealthIncludingLifeBar__init_5(v_this, p_layerInterface, p_life, p_healthInterface, p_animationInterface, p_direction);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function HealthIncludingLifeBar__m_onHealthChange_0(v_this: Int64): Int64 {
+    jm_onHealthChange_1__hI(HealthIncludingLifeBar__uget_animationInterface(v_this), jidiv(ji(ji(jm_getHealth_0(HealthIncludingLifeBar__uget_healthInterface(v_this)) + ji(jm_getMaxHealth_0(HealthIncludingLifeBar__uget_healthInterface(v_this)) * jm_get_0(HealthIncludingLifeBar__uget_life(v_this)))) * jm_getWidth_0(HealthIncludingLifeBar__uget_allbinaryLayer(v_this))), ji(jm_getMaxHealth_0(HealthIncludingLifeBar__uget_healthInterface(v_this)) + ji(jm_getMaxHealth_0(HealthIncludingLifeBar__uget_healthInterface(v_this)) * jm_getStartLives_0(HealthIncludingLifeBar__uget_life(v_this))))));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function HealthIncludingLifeBar__m_paint_1__pO(v_this: Int64, p_graphics: Int64): Int64 {
+    var l_graphics: Int64 = p_graphics;
+    jm_paintXY_3__hOII(HealthIncludingLifeBar__uget_animationInterface(v_this), l_graphics, 0, 0);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function HealthIncludingLifeBar__m_paintThreed_1__pO(v_this: Int64, p_graphics: Int64): Int64 {
+    var l_graphics: Int64 = p_graphics;
+    jm_paintThreedXYZ_4__hOIII(HealthIncludingLifeBar__uget_animationInterface(v_this), l_graphics, 0, 0, 0);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+

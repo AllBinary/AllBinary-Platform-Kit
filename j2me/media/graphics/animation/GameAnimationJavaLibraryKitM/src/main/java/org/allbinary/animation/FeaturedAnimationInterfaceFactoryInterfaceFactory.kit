@@ -1,0 +1,323 @@
+// jpackage org.allbinary.animation
+// jclass FeaturedAnimationInterfaceFactoryInterfaceFactory extends FeaturedResourceFactory
+var FeaturedAnimationInterfaceFactoryInterfaceFactory__sinit: Int64 = 0;
+var FeaturedAnimationInterfaceFactoryInterfaceFactory__sv_INSTANCE: Int64 = 0;
+function FeaturedAnimationInterfaceFactoryInterfaceFactory__sget_INSTANCE(): Int64 {
+    FeaturedAnimationInterfaceFactoryInterfaceFactory__clinit();
+    return FeaturedAnimationInterfaceFactoryInterfaceFactory__sv_INSTANCE;
+}
+function FeaturedAnimationInterfaceFactoryInterfaceFactory__sset_INSTANCE(v_v: Int64): Int64 {
+    FeaturedAnimationInterfaceFactoryInterfaceFactory__clinit();
+    FeaturedAnimationInterfaceFactoryInterfaceFactory__sv_INSTANCE = v_v;
+    return v_v;
+}
+function FeaturedAnimationInterfaceFactoryInterfaceFactory__clinit(): Int64 {
+    if FeaturedAnimationInterfaceFactoryInterfaceFactory__sinit != 0 {
+        return 0;
+    }
+    FeaturedAnimationInterfaceFactoryInterfaceFactory__sinit = 1;
+    FeaturedResourceFactory__clinit();
+    FeaturedAnimationInterfaceFactoryInterfaceFactory__sv_INSTANCE = FeaturedAnimationInterfaceFactoryInterfaceFactory__new_0();
+    return 0;
+}
+function FeaturedAnimationInterfaceFactoryInterfaceFactory__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function FeaturedAnimationInterfaceFactoryInterfaceFactory__init_0(v_this: Int64): Int64 {
+    FeaturedResourceFactory__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    FeaturedAnimationInterfaceFactoryInterfaceFactory__initFields(v_this);
+    return 0;
+}
+function FeaturedAnimationInterfaceFactoryInterfaceFactory__new_0(): Int64 {
+    FeaturedAnimationInterfaceFactoryInterfaceFactory__clinit();
+    var v_this: Int64 = jnew(jcid_FeaturedAnimationInterfaceFactoryInterfaceFactory, jsize_FeaturedAnimationInterfaceFactoryInterfaceFactory);
+    FeaturedAnimationInterfaceFactoryInterfaceFactory__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function FeaturedAnimationInterfaceFactoryInterfaceFactory__s_getInstance_0(): Int64 {
+    FeaturedAnimationInterfaceFactoryInterfaceFactory__clinit();
+    return FeaturedAnimationInterfaceFactoryInterfaceFactory__sget_INSTANCE();
+}
+function FeaturedAnimationInterfaceFactoryInterfaceFactory__m_getRectangle_1__pS(v_this: Int64, p_resource: Int64): Int64 {
+    var l_resource: Int64 = p_resource;
+    return jm_getRectangleXY_3__hSII(v_this, l_resource, 0, 0);
+}
+function FeaturedAnimationInterfaceFactoryInterfaceFactory__m_getRectangleXY_3__pSII(v_this: Int64, p_resource: Int64, p_x: Int64, p_y: Int64): Int64 {
+    var l_resource: Int64 = p_resource;
+    var l_x: Int64 = p_x;
+    var l_y: Int64 = p_y;
+    var l_pointFactory: Int64 = PointFactory__s_getInstance_0();
+    if jexc != 0 {
+        return 0;
+    }
+    var l_list: Int64 = jm_getList_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    var l_scale: Int64 = jm_intValue_0(jm_getValue_0(jgetf_SCALE(GameConfigurationCentral__s_getInstance_0())));
+    if jexc != 0 {
+        return 0;
+    }
+    var l_size: Int64 = jm_size_0(jm_getList_0(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    {
+        var l_index: Int64 = 0;
+        var v_jfirst_N69182: Bool = true;
+        while true {
+            if !v_jfirst_N69182 {
+                l_index = ji(l_index + 1);
+            }
+            v_jfirst_N69182 = false;
+            if !(l_index < l_size) {
+                break;
+            }
+            var l_featureInterface: Int64 = jr_aget(jgetf_objectArray(l_list), l_index);
+            if jexc != 0 {
+                break;
+            }
+            if jt(jm_isFeature_0(l_featureInterface)) {
+                var l_rectangle: Int64 = jm_getRectangle_1__hS(l_featureInterface, l_resource);
+                if jexc != 0 {
+                    break;
+                }
+                if l_rectangle != RectangleFactory__sget_SINGLETON() {
+                    return Rectangle__new_3(jm_createXY_2__hII(l_pointFactory, l_x, l_y), jishr(ji(jm_getWidth_0(l_rectangle) * l_scale), 1), jishr(ji(jm_getHeight_0(l_rectangle) * l_scale), 1));
+                }
+            }
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    jthrow(Exception__new_1(jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), jr_str(jr_lit("No rectangle available for current feature selection or Resource: "))), l_resource))));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function FeaturedAnimationInterfaceFactoryInterfaceFactory__m_getProcedural_1__pS(v_this: Int64, p_resource: Int64): Int64 {
+    var l_resource: Int64 = p_resource;
+    return jm_getBasicAnimationInterfaceFactoryInstance_1__hS(v_this, l_resource);
+}
+function FeaturedAnimationInterfaceFactoryInterfaceFactory__m_get_1__pS(v_this: Int64, p_resource: Int64): Int64 {
+    var l_resource: Int64 = p_resource;
+    return jm_getBasicAnimationInterfaceFactoryInstance_1__hS(v_this, l_resource);
+}
+function FeaturedAnimationInterfaceFactoryInterfaceFactory__m_getBasicAnimationInterfaceFactoryInstance_1__pS(v_this: Int64, p_resource: Int64): Int64 {
+    var l_resource: Int64 = p_resource;
+    var l_list: Int64 = jm_getList_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    var l_resourceTypeAvailableList: Int64 = BasicArrayListD__new_0();
+    if jexc != 0 {
+        return 0;
+    }
+    var l_size: Int64 = jm_size_0(jm_getList_0(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    var l_featureInterface: Int64 = 0;
+    var l_animationInterfaceFactoryInterface: Int64 = 0;
+    {
+        var l_index: Int64 = 0;
+        var v_jfirst_N70174: Bool = true;
+        while true {
+            if !v_jfirst_N70174 {
+                l_index = ji(l_index + 1);
+            }
+            v_jfirst_N70174 = false;
+            if !(l_index < l_size) {
+                break;
+            }
+            l_featureInterface = jr_aget(jgetf_objectArray(l_list), l_index);
+            if jexc != 0 {
+                break;
+            }
+            if jt(jm_isFeature_0(l_featureInterface)) {
+                jm_add_1__hO(l_resourceTypeAvailableList, l_featureInterface);
+                if jexc != 0 {
+                    break;
+                }
+                l_animationInterfaceFactoryInterface = jm_getBasicAnimationInterfaceFactoryInstance_1__hS(l_featureInterface, l_resource);
+                if jexc != 0 {
+                    break;
+                }
+                if l_animationInterfaceFactoryInterface != NullAnimationFactory__sget_NULL_NOT_FOR_USE_ANIMATION_FACTORY() {
+                    return l_animationInterfaceFactoryInterface;
+                }
+            }
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    if jm_size_0(l_resourceTypeAvailableList) > 0 {
+        var l_NO_ANIMATION_AVAILABLE_FROM: Int64 = jr_str(jr_lit("No animation available from: "));
+        var l_FOR_FACTORIES: Int64 = jr_str(jr_lit(" factories: "));
+        var l_FOR_RESOURCE: Int64 = jr_str(jr_lit(" for Resource: "));
+        var l_HAS_KEY: Int64 = jr_str(jr_lit(" has: "));
+        var l_RESOURCES_LABEL: Int64 = jr_str(jr_lit(" resources "));
+        var l_stringBuffer: Int64 = StringMaker__new_0();
+        if jexc != 0 {
+            return 0;
+        }
+        jm_append_1__hS(l_stringBuffer, l_NO_ANIMATION_AVAILABLE_FROM);
+        if jexc != 0 {
+            return 0;
+        }
+        jm_appendint_1__hI(l_stringBuffer, jm_size_0(l_resourceTypeAvailableList));
+        if jexc != 0 {
+            return 0;
+        }
+        jm_append_1__hS(l_stringBuffer, jgetf_FORWARD_SLASH(CommonSeps__s_getInstance_0()));
+        if jexc != 0 {
+            return 0;
+        }
+        jm_appendint_1__hI(l_stringBuffer, l_size);
+        if jexc != 0 {
+            return 0;
+        }
+        jm_append_1__hS(l_stringBuffer, l_FOR_FACTORIES);
+        if jexc != 0 {
+            return 0;
+        }
+        var l_size2: Int64 = jm_size_0(l_resourceTypeAvailableList);
+        if jexc != 0 {
+            return 0;
+        }
+        {
+            var l_index_d1: Int64 = 0;
+            var v_jfirst_N71419: Bool = true;
+            while true {
+                if !v_jfirst_N71419 {
+                    l_index_d1 = ji(l_index_d1 + 1);
+                }
+                v_jfirst_N71419 = false;
+                if !(l_index_d1 < l_size2) {
+                    break;
+                }
+                jm_append_1__hS(l_stringBuffer, jm_toString_0(jm_get_1__hI(l_resourceTypeAvailableList, l_index_d1)));
+                if jexc != 0 {
+                    break;
+                }
+                jm_append_1__hS(l_stringBuffer, jgetf_COMMA_SEP(CommonSeps__s_getInstance_0()));
+                if jexc != 0 {
+                    break;
+                }
+            }
+        }
+        if jexc != 0 {
+            return 0;
+        }
+        jm_append_1__hS(l_stringBuffer, l_FOR_RESOURCE);
+        if jexc != 0 {
+            return 0;
+        }
+        jm_append_1__hS(l_stringBuffer, l_resource);
+        if jexc != 0 {
+            return 0;
+        }
+        {
+            var l_index_d2: Int64 = 0;
+            var v_jfirst_N71660: Bool = true;
+            while true {
+                if !v_jfirst_N71660 {
+                    l_index_d2 = ji(l_index_d2 + 1);
+                }
+                v_jfirst_N71660 = false;
+                if !(l_index_d2 < l_size) {
+                    break;
+                }
+                jm_append_1__hS(l_stringBuffer, jgetf_NEW_LINE(CommonSeps__s_getInstance_0()));
+                if jexc != 0 {
+                    break;
+                }
+                l_featureInterface = jr_aget(jgetf_objectArray(l_list), l_index_d2);
+                if jexc != 0 {
+                    break;
+                }
+                if jt(jm_isFeature_0(l_featureInterface)) {
+                    jm_append_1__hS(l_stringBuffer, jm_toString_1__hO(StringUtil__s_getInstance_0(), l_featureInterface));
+                    if jexc != 0 {
+                        break;
+                    }
+                    jm_append_1__hS(l_stringBuffer, l_HAS_KEY);
+                    if jexc != 0 {
+                        break;
+                    }
+                    jm_appendint_1__hI(l_stringBuffer, jm_size_0(jm_getHashtable_0(l_featureInterface)));
+                    if jexc != 0 {
+                        break;
+                    }
+                    jm_append_1__hS(l_stringBuffer, l_RESOURCES_LABEL);
+                    if jexc != 0 {
+                        break;
+                    }
+                }
+            }
+        }
+        if jexc != 0 {
+            return 0;
+        }
+        jthrow(Exception__new_1(jm_toString_0(l_stringBuffer)));
+        if jexc != 0 {
+            return 0;
+        }
+    } else {
+        var l_stringBuffer_d1: Int64 = StringMaker__new_0();
+        if jexc != 0 {
+            return 0;
+        }
+        {
+            var l_index_d3: Int64 = 0;
+            var v_jfirst_N70538: Bool = true;
+            while true {
+                if !v_jfirst_N70538 {
+                    l_index_d3 = ji(l_index_d3 + 1);
+                }
+                v_jfirst_N70538 = false;
+                if !(l_index_d3 < l_size) {
+                    break;
+                }
+                l_featureInterface = jr_aget(jgetf_objectArray(l_list), l_index_d3);
+                if jexc != 0 {
+                    break;
+                }
+                jm_append_1__hS(l_stringBuffer_d1, jm_toString_0(l_featureInterface));
+                if jexc != 0 {
+                    break;
+                }
+                jm_append_1__hS(l_stringBuffer_d1, jgetf_SPACE(CommonSeps__s_getInstance_0()));
+                if jexc != 0 {
+                    break;
+                }
+            }
+        }
+        if jexc != 0 {
+            return 0;
+        }
+        var l_result: Int64 = jm_toString_0(l_stringBuffer_d1);
+        if jexc != 0 {
+            return 0;
+        }
+        jm_delete_2__hII(l_stringBuffer_d1, 0, jm_length_0(l_stringBuffer_d1));
+        if jexc != 0 {
+            return 0;
+        }
+        jthrow(Exception__new_1(jm_toString_0(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(l_stringBuffer_d1, jr_str(jr_lit("No feature resource type available for Resource: "))), l_resource), jr_str(jr_lit(" Resource Factories Available: "))), l_result))));
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    return 0;
+}
+

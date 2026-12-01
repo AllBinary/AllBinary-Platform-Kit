@@ -1,0 +1,60 @@
+// jpackage org.allbinary.media.graphics.geography.map
+// jclass MultiGeographicMapBehavior extends Object
+var MultiGeographicMapBehavior__sinit: Int64 = 0;
+function MultiGeographicMapBehavior__clinit(): Int64 {
+    if MultiGeographicMapBehavior__sinit != 0 {
+        return 0;
+    }
+    MultiGeographicMapBehavior__sinit = 1;
+    Object__clinit();
+    return 0;
+}
+function MultiGeographicMapBehavior__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function MultiGeographicMapBehavior__init_0(v_this: Int64): Int64 {
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return MultiGeographicMapBehavior__initFields(v_this);
+}
+function MultiGeographicMapBehavior__new_0(): Int64 {
+    MultiGeographicMapBehavior__clinit();
+    var v_this: Int64 = jnew(jcid_MultiGeographicMapBehavior, jsize_MultiGeographicMapBehavior);
+    MultiGeographicMapBehavior__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function MultiGeographicMapBehavior__m_getCellTypeAt_3__pAAO(v_this: Int64, p_geographicMapInterfaceArray: Int64, p_geographicMapCellTypeArray: Int64, p_geographicMapCellPosition: Int64): Int64 {
+    var l_geographicMapInterfaceArray: Int64 = p_geographicMapInterfaceArray;
+    var l_geographicMapCellTypeArray: Int64 = p_geographicMapCellTypeArray;
+    var l_geographicMapCellPosition: Int64 = p_geographicMapCellPosition;
+    var l_size: Int64 = jr_alen(l_geographicMapInterfaceArray);
+    var l_cellType: Int64 = GeographicMapCellType__sget_NULL_GEOGRAPHIC_MAP_CELL_TYPE();
+    {
+        var l_index: Int64 = l_size;
+        var v_jfirst_N68073: Bool = true;
+        while true {
+            v_jfirst_N68073 = false;
+            if !jk_ge(jr_predec(&l_index), 0) {
+                break;
+            }
+            l_cellType = jm_getCellTypeAt_1__hO(jr_aget(l_geographicMapInterfaceArray, l_index), l_geographicMapCellPosition);
+            if jexc != 0 {
+                break;
+            }
+            jr_aset(l_geographicMapCellTypeArray, l_index, l_cellType);
+            if jexc != 0 {
+                break;
+            }
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return l_geographicMapCellTypeArray;
+}
+

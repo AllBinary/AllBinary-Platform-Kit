@@ -1,0 +1,337 @@
+// jpackage org.allbinary.logic.io.file
+// jclass FileListFetcher extends Object
+// jfield FileListFetcher subDirectory
+var FileListFetcher__sinit: Int64 = 0;
+var FileListFetcher__sv_instance: Int64 = 0;
+function FileListFetcher__sget_instance(): Int64 {
+    FileListFetcher__clinit();
+    return FileListFetcher__sv_instance;
+}
+function FileListFetcher__sset_instance(v_v: Int64): Int64 {
+    FileListFetcher__clinit();
+    FileListFetcher__sv_instance = v_v;
+    return v_v;
+}
+function FileListFetcher__clinit(): Int64 {
+    if FileListFetcher__sinit != 0 {
+        return 0;
+    }
+    FileListFetcher__sinit = 1;
+    Object__clinit();
+    FileListFetcher__sv_instance = FileListFetcher__new_0();
+    return 0;
+}
+function FileListFetcher__initFields(v_this: Int64): Int64 {
+    FileListFetcher__uset_subDirectory(v_this, SubDirectory__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function FileListFetcher__init_0(v_this: Int64): Int64 {
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return FileListFetcher__initFields(v_this);
+}
+function FileListFetcher__new_0(): Int64 {
+    FileListFetcher__clinit();
+    var v_this: Int64 = jnew(jcid_FileListFetcher, jsize_FileListFetcher);
+    FileListFetcher__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function FileListFetcher__s_getInstance_0(): Int64 {
+    FileListFetcher__clinit();
+    return FileListFetcher__sget_instance();
+}
+function FileListFetcher__m_getFiles_1__pS(v_this: Int64, p_path: Int64): Int64 {
+    var l_path: Int64 = p_path;
+    while true {
+        var l_files: Int64 = jm_search_1__hU(FileListFetcher__uget_subDirectory(v_this), AbFile__s_createAbFile_1__hS(l_path));
+        if jexc != 0 {
+            break;
+        }
+        return l_files;
+    }
+    if jexc != 0 && jr_catch(jcid_Exception) {
+        var l_e: Int64 = jexc;
+        jexc = 0;
+        jm_printStackTrace_0(l_e);
+        if jexc != 0 {
+            return 0;
+        }
+        jr_println(jr_concat(jr_concat(jr_concat(jr_str(jr_lit("Error: ")), jr_strOf(l_e)), jr_str(jr_lit("~000AMsg: "))), jm_getMessage_0(l_e)));
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function FileListFetcher__m_getFiles_2__pSA(v_this: Int64, p_path: Int64, p_includeExtensions: Int64): Int64 {
+    var l_path: Int64 = p_path;
+    var l_includeExtensions: Int64 = p_includeExtensions;
+    while true {
+        var l_includeExtensionBasicArrayList: Int64 = BasicArrayListD__new_0();
+        if jexc != 0 {
+            break;
+        }
+        var l_size: Int64 = jr_alen(l_includeExtensions);
+        {
+            var l_index: Int64 = 0;
+            var v_jfirst_N69323: Bool = true;
+            while true {
+                if !v_jfirst_N69323 {
+                    l_index = ji(l_index + 1);
+                }
+                v_jfirst_N69323 = false;
+                if !(l_index < l_size) {
+                    break;
+                }
+                jm_add_1__hS(l_includeExtensionBasicArrayList, jr_aget(l_includeExtensions, l_index));
+                if jexc != 0 {
+                    break;
+                }
+            }
+        }
+        if jexc != 0 {
+            break;
+        }
+        var l_visitorFileFilter: Int64 = VisitorFileFilter__new_1(DirectoryOrIncludeFileExtensionBooleanFileVisitor__new_1(l_includeExtensionBasicArrayList));
+        if jexc != 0 {
+            break;
+        }
+        var l_files: Int64 = jm_search_2__hOU(FileListFetcher__uget_subDirectory(v_this), l_visitorFileFilter, AbFile__s_createAbFile_1__hS(l_path));
+        if jexc != 0 {
+            break;
+        }
+        return l_files;
+    }
+    if jexc != 0 && jr_catch(jcid_Exception) {
+        var l_e: Int64 = jexc;
+        jexc = 0;
+        jm_printStackTrace_0(l_e);
+        if jexc != 0 {
+            return 0;
+        }
+        jr_println(jr_concat(jr_concat(jr_concat(jr_str(jr_lit("Error: ")), jr_strOf(l_e)), jr_str(jr_lit("~000AMsg: "))), jm_getMessage_0(l_e)));
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function FileListFetcher__m_getFiles_2__pSS(v_this: Int64, p_path: Int64, p_includeExtension: Int64): Int64 {
+    var l_path: Int64 = p_path;
+    var l_includeExtension: Int64 = p_includeExtension;
+    while true {
+        var l_includeExtensionBasicArrayList: Int64 = BasicArrayListD__new_0();
+        if jexc != 0 {
+            break;
+        }
+        jm_add_1__hS(l_includeExtensionBasicArrayList, l_includeExtension);
+        if jexc != 0 {
+            break;
+        }
+        var l_visitorFileFilter: Int64 = VisitorFileFilter__new_1(DirectoryOrIncludeFileExtensionBooleanFileVisitor__new_1(l_includeExtensionBasicArrayList));
+        if jexc != 0 {
+            break;
+        }
+        var l_files: Int64 = jm_search_2__hOU(FileListFetcher__uget_subDirectory(v_this), l_visitorFileFilter, AbFile__s_createAbFile_1__hS(l_path));
+        if jexc != 0 {
+            break;
+        }
+        return l_files;
+    }
+    if jexc != 0 && jr_catch(jcid_Exception) {
+        var l_e: Int64 = jexc;
+        jexc = 0;
+        jm_printStackTrace_0(l_e);
+        if jexc != 0 {
+            return 0;
+        }
+        jr_println(jr_concat(jr_concat(jr_concat(jr_str(jr_lit("Error: ")), jr_strOf(l_e)), jr_str(jr_lit("~000AMsg: "))), jm_getMessage_0(l_e)));
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function FileListFetcher__m_getFiles_3__pSSS(v_this: Int64, p_path: Int64, p_pathIncludes: Int64, p_includeExtension: Int64): Int64 {
+    var l_path: Int64 = p_path;
+    var l_pathIncludes: Int64 = p_pathIncludes;
+    var l_includeExtension: Int64 = p_includeExtension;
+    while true {
+        var l_includeExtensionBasicArrayList: Int64 = BasicArrayListD__new_0();
+        if jexc != 0 {
+            break;
+        }
+        jm_add_1__hS(l_includeExtensionBasicArrayList, l_includeExtension);
+        if jexc != 0 {
+            break;
+        }
+        var l_visitorFileFilter: Int64 = VisitorFileFilter__new_1(DirectoryOrIncludeFileExtensionBooleanFileVisitor__new_2(l_includeExtensionBasicArrayList, l_pathIncludes));
+        if jexc != 0 {
+            break;
+        }
+        var l_files: Int64 = jm_search_2__hOU(FileListFetcher__uget_subDirectory(v_this), l_visitorFileFilter, AbFile__s_createAbFile_1__hS(l_path));
+        if jexc != 0 {
+            break;
+        }
+        return l_files;
+    }
+    if jexc != 0 && jr_catch(jcid_Exception) {
+        var l_e: Int64 = jexc;
+        jexc = 0;
+        jm_printStackTrace_0(l_e);
+        if jexc != 0 {
+            return 0;
+        }
+        jr_println(jr_concat(jr_concat(jr_concat(jr_str(jr_lit("Error: ")), jr_strOf(l_e)), jr_str(jr_lit("~000AMsg: "))), jm_getMessage_0(l_e)));
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function FileListFetcher__m_getTrackedFiles_2__pSA(v_this: Int64, p_path: Int64, p_includeExtensions: Int64): Int64 {
+    var l_path: Int64 = p_path;
+    var l_includeExtensions: Int64 = p_includeExtensions;
+    while true {
+        var l_includeExtensionBasicArrayList: Int64 = BasicArrayListD__new_0();
+        if jexc != 0 {
+            break;
+        }
+        var l_size: Int64 = jr_alen(l_includeExtensions);
+        {
+            var l_index: Int64 = 0;
+            var v_jfirst_N70932: Bool = true;
+            while true {
+                if !v_jfirst_N70932 {
+                    l_index = ji(l_index + 1);
+                }
+                v_jfirst_N70932 = false;
+                if !(l_index < l_size) {
+                    break;
+                }
+                jm_add_1__hS(l_includeExtensionBasicArrayList, jr_aget(l_includeExtensions, l_index));
+                if jexc != 0 {
+                    break;
+                }
+            }
+        }
+        if jexc != 0 {
+            break;
+        }
+        var l_visitorFileFilter: Int64 = VisitorFileFilter__new_1(DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor__new_1(l_includeExtensionBasicArrayList));
+        if jexc != 0 {
+            break;
+        }
+        var l_files: Int64 = jm_search_2__hOU(FileListFetcher__uget_subDirectory(v_this), l_visitorFileFilter, AbFile__s_createAbFile_1__hS(l_path));
+        if jexc != 0 {
+            break;
+        }
+        return l_files;
+    }
+    if jexc != 0 && jr_catch(jcid_Exception) {
+        var l_e: Int64 = jexc;
+        jexc = 0;
+        jm_printStackTrace_0(l_e);
+        if jexc != 0 {
+            return 0;
+        }
+        jr_println(jr_concat(jr_concat(jr_concat(jr_str(jr_lit("Error: ")), jr_strOf(l_e)), jr_str(jr_lit("~000AMsg: "))), jm_getMessage_0(l_e)));
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function FileListFetcher__m_getTrackedFiles_2__pSS(v_this: Int64, p_path: Int64, p_includeExtension: Int64): Int64 {
+    var l_path: Int64 = p_path;
+    var l_includeExtension: Int64 = p_includeExtension;
+    while true {
+        var l_includeExtensionBasicArrayList: Int64 = BasicArrayListD__new_0();
+        if jexc != 0 {
+            break;
+        }
+        jm_add_1__hS(l_includeExtensionBasicArrayList, l_includeExtension);
+        if jexc != 0 {
+            break;
+        }
+        var l_visitorFileFilter: Int64 = VisitorFileFilter__new_1(DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor__new_1(l_includeExtensionBasicArrayList));
+        if jexc != 0 {
+            break;
+        }
+        var l_files: Int64 = jm_search_2__hOU(FileListFetcher__uget_subDirectory(v_this), l_visitorFileFilter, AbFile__s_createAbFile_1__hS(l_path));
+        if jexc != 0 {
+            break;
+        }
+        return l_files;
+    }
+    if jexc != 0 && jr_catch(jcid_Exception) {
+        var l_e: Int64 = jexc;
+        jexc = 0;
+        jm_printStackTrace_0(l_e);
+        if jexc != 0 {
+            return 0;
+        }
+        jr_println(jr_concat(jr_concat(jr_concat(jr_str(jr_lit("Error: ")), jr_strOf(l_e)), jr_str(jr_lit("~000AMsg: "))), jm_getMessage_0(l_e)));
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function FileListFetcher__m_getDirectories_1__pS(v_this: Int64, p_path: Int64): Int64 {
+    var l_path: Int64 = p_path;
+    while true {
+        var l_visitorFileFilter: Int64 = VisitorFileFilter__new_1(DirectoryBooleanFileVisitor__new_0());
+        if jexc != 0 {
+            break;
+        }
+        var l_files: Int64 = jm_search_2__hOU(FileListFetcher__uget_subDirectory(v_this), l_visitorFileFilter, AbFile__s_createAbFile_1__hS(l_path));
+        if jexc != 0 {
+            break;
+        }
+        return l_files;
+    }
+    if jexc != 0 && jr_catch(jcid_Exception) {
+        var l_e: Int64 = jexc;
+        jexc = 0;
+        jm_printStackTrace_0(l_e);
+        if jexc != 0 {
+            return 0;
+        }
+        jr_println(jr_concat(jr_concat(jr_concat(jr_str(jr_lit("Error: ")), jr_strOf(l_e)), jr_str(jr_lit("~000AMsg: "))), jm_getMessage_0(l_e)));
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+

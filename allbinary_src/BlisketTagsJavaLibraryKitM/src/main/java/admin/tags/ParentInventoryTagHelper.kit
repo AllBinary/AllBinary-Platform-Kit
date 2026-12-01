@@ -1,0 +1,86 @@
+// jpackage admin.tags
+// jclass ParentInventoryTagHelper extends Object
+var ParentInventoryTagHelper__sinit: Int64 = 0;
+var ParentInventoryTagHelper__sv_instance: Int64 = 0;
+function ParentInventoryTagHelper__sget_instance(): Int64 {
+    ParentInventoryTagHelper__clinit();
+    return ParentInventoryTagHelper__sv_instance;
+}
+function ParentInventoryTagHelper__sset_instance(v_v: Int64): Int64 {
+    ParentInventoryTagHelper__clinit();
+    ParentInventoryTagHelper__sv_instance = v_v;
+    return v_v;
+}
+function ParentInventoryTagHelper__clinit(): Int64 {
+    if ParentInventoryTagHelper__sinit != 0 {
+        return 0;
+    }
+    ParentInventoryTagHelper__sinit = 1;
+    Object__clinit();
+    ParentInventoryTagHelper__sv_instance = ParentInventoryTagHelper__new_0();
+    return 0;
+}
+function ParentInventoryTagHelper__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function ParentInventoryTagHelper__init_0(v_this: Int64): Int64 {
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return ParentInventoryTagHelper__initFields(v_this);
+}
+function ParentInventoryTagHelper__new_0(): Int64 {
+    ParentInventoryTagHelper__clinit();
+    var v_this: Int64 = jnew(jcid_ParentInventoryTagHelper, jsize_ParentInventoryTagHelper);
+    ParentInventoryTagHelper__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function ParentInventoryTagHelper__s_getInstance_0(): Int64 {
+    ParentInventoryTagHelper__clinit();
+    return ParentInventoryTagHelper__sget_instance();
+}
+function ParentInventoryTagHelper__m_isValid_2__pOO(v_this: Int64, p_tagClass: Int64, p_parentTag: Int64): Int64 {
+    var l_tagClass: Int64 = p_tagClass;
+    var l_parentTag: Int64 = p_parentTag;
+    if l_parentTag == 0 {
+        jthrow(Exception__new_1(jr_str(jr_lit("Must have parent tag."))));
+        if jexc != 0 {
+            return 0;
+        }
+    } else if jt(jnot(jb(jisa(jclass(l_parentTag), jcid_HelperTag)))) {
+        var l_stringBuffer: Int64 = StringMaker__new_0();
+        if jexc != 0 {
+            return 0;
+        }
+        jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("Must have at least a ")));
+        if jexc != 0 {
+            return 0;
+        }
+        jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("tags.HelperTag")));
+        if jexc != 0 {
+            return 0;
+        }
+        jm_append_1__hS(l_stringBuffer, jr_str(jr_lit(" as parent")));
+        if jexc != 0 {
+            return 0;
+        }
+        jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("and not: ")));
+        if jexc != 0 {
+            return 0;
+        }
+        jm_append_1__hS(l_stringBuffer, jr_classNameOf(l_parentTag));
+        if jexc != 0 {
+            return 0;
+        }
+        jthrow(Exception__new_1(jm_toString_0(l_stringBuffer)));
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    return 0;
+}
+

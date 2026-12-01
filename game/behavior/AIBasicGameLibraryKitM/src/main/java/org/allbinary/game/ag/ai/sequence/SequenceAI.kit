@@ -1,0 +1,103 @@
+// jpackage org.allbinary.game.ag.ai.sequence
+// jclass SequenceAI extends ArrayAI
+// jfield SequenceAI index
+var SequenceAI__sinit: Int64 = 0;
+var SequenceAI__sv_SEQUENCE_AI: Int64 = 0;
+function SequenceAI__sget_SEQUENCE_AI(): Int64 {
+    SequenceAI__clinit();
+    return SequenceAI__sv_SEQUENCE_AI;
+}
+function SequenceAI__sset_SEQUENCE_AI(v_v: Int64): Int64 {
+    SequenceAI__clinit();
+    SequenceAI__sv_SEQUENCE_AI = v_v;
+    return v_v;
+}
+function SequenceAI__clinit(): Int64 {
+    if SequenceAI__sinit != 0 {
+        return 0;
+    }
+    SequenceAI__sinit = 1;
+    ArrayAI__clinit();
+    SequenceAI__sv_SEQUENCE_AI = jr_str(jr_lit("Sequence AI"));
+    return 0;
+}
+function SequenceAI__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function SequenceAI__init_3(v_this: Int64, p_artificialIntelligenceInterfaceArray: Int64, p_ownerLayerInterface: Int64, p_gameInput: Int64): Int64 {
+    var l_artificialIntelligenceInterfaceArray: Int64 = p_artificialIntelligenceInterfaceArray;
+    var l_ownerLayerInterface: Int64 = p_ownerLayerInterface;
+    var l_gameInput: Int64 = p_gameInput;
+    ArrayAI__init_3(v_this, l_artificialIntelligenceInterfaceArray, l_ownerLayerInterface, l_gameInput);
+    if jexc != 0 {
+        return 0;
+    }
+    SequenceAI__initFields(v_this);
+    return 0;
+}
+function SequenceAI__new_3(p_artificialIntelligenceInterfaceArray: Int64, p_ownerLayerInterface: Int64, p_gameInput: Int64): Int64 {
+    SequenceAI__clinit();
+    var v_this: Int64 = jnew(jcid_SequenceAI, jsize_SequenceAI);
+    SequenceAI__init_3(v_this, p_artificialIntelligenceInterfaceArray, p_ownerLayerInterface, p_gameInput);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function SequenceAI__m_processAI_1__pO(v_this: Int64, p_allBinaryLayerManager: Int64): Int64 {
+    var l_allBinaryLayerManager: Int64 = p_allBinaryLayerManager;
+    jm_processAI_1__hO(jr_aget(jm_getArtificialIntelligenceInterface_0(v_this), SequenceAI__uget_index(v_this)), l_allBinaryLayerManager);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function SequenceAI__m_next_0(v_this: Int64): Int64 {
+    SequenceAI__uset_index(v_this, ji(SequenceAI__uget_index(v_this) + 1));
+    var l_artificialIntelligenceInterface: Int64 = jm_getSelectedArtificialIntelligenceInterface_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    if jm_getId_0(l_artificialIntelligenceInterface) == ArtificialIntelligence__sget_AI_ID() {
+        var l_artificialIntelligenceTransitionInterface: Int64 = l_artificialIntelligenceInterface;
+        jm_transition_0(l_artificialIntelligenceTransitionInterface);
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    return 0;
+}
+function SequenceAI__m_getIndex_0(v_this: Int64): Int64 {
+    return SequenceAI__uget_index(v_this);
+}
+function SequenceAI__m_setIndex_1__pI(v_this: Int64, p_index: Int64): Int64 {
+    var l_index: Int64 = p_index;
+    SequenceAI__uset_index(v_this, l_index);
+    return 0;
+}
+function SequenceAI__m_getSelectedArtificialIntelligenceInterface_0(v_this: Int64): Int64 {
+    return jr_aget(jm_getArtificialIntelligenceInterface_0(v_this), SequenceAI__uget_index(v_this));
+}
+function SequenceAI__m_getName_0(v_this: Int64): Int64 {
+    return SequenceAI__sget_SEQUENCE_AI();
+}
+function SequenceAI__m_toString_0(v_this: Int64): Int64 {
+    var l_stringBuffer: Int64 = StringMaker__new_0();
+    if jexc != 0 {
+        return 0;
+    }
+    jm_append_1__hS(l_stringBuffer, ArrayAI__m_toString_0(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_append_1__hS(l_stringBuffer, jr_str(jr_lit(" Selected AI: ")));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_append_1__hS(l_stringBuffer, jm_toString_1__hO(StringUtil__s_getInstance_0(), jm_getSelectedArtificialIntelligenceInterface_0(v_this)));
+    if jexc != 0 {
+        return 0;
+    }
+    return jm_toString_0(l_stringBuffer);
+}
+

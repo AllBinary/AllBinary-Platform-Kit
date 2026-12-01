@@ -1,0 +1,78 @@
+// jpackage org.allbinary.input.accelerometer
+// jclass AccelerometerSensorFactory extends Object
+var AccelerometerSensorFactory__sinit: Int64 = 0;
+var AccelerometerSensorFactory__sv_allBinaryAccelerometerSensor: Int64 = 0;
+function AccelerometerSensorFactory__sget_allBinaryAccelerometerSensor(): Int64 {
+    AccelerometerSensorFactory__clinit();
+    return AccelerometerSensorFactory__sv_allBinaryAccelerometerSensor;
+}
+function AccelerometerSensorFactory__sset_allBinaryAccelerometerSensor(v_v: Int64): Int64 {
+    AccelerometerSensorFactory__clinit();
+    AccelerometerSensorFactory__sv_allBinaryAccelerometerSensor = v_v;
+    return v_v;
+}
+function AccelerometerSensorFactory__clinit(): Int64 {
+    if AccelerometerSensorFactory__sinit != 0 {
+        return 0;
+    }
+    AccelerometerSensorFactory__sinit = 1;
+    Object__clinit();
+    return 0;
+}
+function AccelerometerSensorFactory__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function AccelerometerSensorFactory__init_0(v_this: Int64): Int64 {
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return AccelerometerSensorFactory__initFields(v_this);
+}
+function AccelerometerSensorFactory__new_0(): Int64 {
+    AccelerometerSensorFactory__clinit();
+    var v_this: Int64 = jnew(jcid_AccelerometerSensorFactory, jsize_AccelerometerSensorFactory);
+    AccelerometerSensorFactory__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function AccelerometerSensorFactory__s_init_0(): Int64 {
+    AccelerometerSensorFactory__clinit();
+    var l_features: Int64 = Features__s_getInstance_0();
+    if jexc != 0 {
+        return 0;
+    }
+    var l_sensorFeatureFactory: Int64 = SensorFeatureFactory__s_getInstance_0();
+    if jexc != 0 {
+        return 0;
+    }
+    if jt(jm_isFeature_1__hU(l_features, jgetf_ORIENTATION_SENSORS(l_sensorFeatureFactory))) {
+        jthrow(Exception__new_1(jr_str(jr_lit("No Orientation Sensors"))));
+        if jexc != 0 {
+            return 0;
+        }
+    } else if jt(jm_isFeature_1__hU(l_features, jgetf_SIMULATED_ORIENTATION_SENSORS(l_sensorFeatureFactory))) {
+        jthrow(Exception__new_1(jr_str(jr_lit("No Simulation Sensors"))));
+        if jexc != 0 {
+            return 0;
+        }
+    } else if jt(jm_isFeature_1__hU(l_features, jgetf_NO_ORIENTATION(l_sensorFeatureFactory))) {
+        AccelerometerSensorFactory__sset_allBinaryAccelerometerSensor(NoAccelerometerSensor__new_0());
+        if jexc != 0 {
+            return 0;
+        }
+    } else {
+        jthrow(Exception__new_1(jr_str(jr_lit("Not Such SensorFeature"))));
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    return 0;
+}
+function AccelerometerSensorFactory__s_getInstance_0(): Int64 {
+    AccelerometerSensorFactory__clinit();
+    return AccelerometerSensorFactory__sget_allBinaryAccelerometerSensor();
+}
+

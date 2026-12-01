@@ -1,0 +1,64 @@
+// jpackage org.allbinary.graphics.form.item
+// jclass SelectableTextItem extends ABTextItem
+var SelectableTextItem__sinit: Int64 = 0;
+function SelectableTextItem__clinit(): Int64 {
+    if SelectableTextItem__sinit != 0 {
+        return 0;
+    }
+    SelectableTextItem__sinit = 1;
+    ABTextItem__clinit();
+    return 0;
+}
+function SelectableTextItem__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function SelectableTextItem__init_5(v_this: Int64, p_label: Int64, p_layout: Int64, p_altText: Int64, p_backgroundBasicColor: Int64, p_foregroundBasicColor: Int64): Int64 {
+    var l_label: Int64 = p_label;
+    var l_layout: Int64 = p_layout;
+    var l_altText: Int64 = p_altText;
+    var l_backgroundBasicColor: Int64 = p_backgroundBasicColor;
+    var l_foregroundBasicColor: Int64 = p_foregroundBasicColor;
+    ABTextItem__init_5(v_this, l_label, l_layout, l_altText, l_backgroundBasicColor, l_foregroundBasicColor);
+    if jexc != 0 {
+        return 0;
+    }
+    SelectableTextItem__initFields(v_this);
+    return 0;
+}
+function SelectableTextItem__new_5(p_label: Int64, p_layout: Int64, p_altText: Int64, p_backgroundBasicColor: Int64, p_foregroundBasicColor: Int64): Int64 {
+    SelectableTextItem__clinit();
+    var v_this: Int64 = jnew(jcid_SelectableTextItem, jsize_SelectableTextItem);
+    SelectableTextItem__init_5(v_this, p_label, p_layout, p_altText, p_backgroundBasicColor, p_foregroundBasicColor);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function SelectableTextItem__m_isFocusable_0(v_this: Int64): Int64 {
+    return 1;
+}
+function SelectableTextItem__m_paintXY_3__pOII(v_this: Int64, p_graphics: Int64, p_x: Int64, p_y: Int64): Int64 {
+    var l_graphics: Int64 = p_graphics;
+    var l_x: Int64 = p_x;
+    var l_y: Int64 = p_y;
+    jm_process_1__hO(SelectableTextItem__uget_myFontProcessor(v_this), l_graphics);
+    if jexc != 0 {
+        return 0;
+    }
+    var l_stringComponent: Int64 = jm_getLabelStringComponent_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    if l_stringComponent != 0 {
+        jm_setColor_1__hI(l_graphics, jm_intValue_0(jm_getForegroundBasicColor_0(l_stringComponent)));
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    jm_drawString_4__hUIII(l_graphics, jm_getLabel_0(v_this), ji(l_x + 2), l_y, 0);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+

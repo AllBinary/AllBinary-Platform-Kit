@@ -1,0 +1,61 @@
+// jpackage org.allbinary.game.input.form
+// jclass AdvancedRTSGameLayerPositionFinder extends Object implements LayerPositionFinderInterface
+var AdvancedRTSGameLayerPositionFinder__sinit: Int64 = 0;
+var AdvancedRTSGameLayerPositionFinder__sv_instance: Int64 = 0;
+function AdvancedRTSGameLayerPositionFinder__sget_instance(): Int64 {
+    AdvancedRTSGameLayerPositionFinder__clinit();
+    return AdvancedRTSGameLayerPositionFinder__sv_instance;
+}
+function AdvancedRTSGameLayerPositionFinder__sset_instance(v_v: Int64): Int64 {
+    AdvancedRTSGameLayerPositionFinder__clinit();
+    AdvancedRTSGameLayerPositionFinder__sv_instance = v_v;
+    return v_v;
+}
+function AdvancedRTSGameLayerPositionFinder__clinit(): Int64 {
+    if AdvancedRTSGameLayerPositionFinder__sinit != 0 {
+        return 0;
+    }
+    AdvancedRTSGameLayerPositionFinder__sinit = 1;
+    Object__clinit();
+    AdvancedRTSGameLayerPositionFinder__sv_instance = AdvancedRTSGameLayerPositionFinder__new_0();
+    return 0;
+}
+function AdvancedRTSGameLayerPositionFinder__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function AdvancedRTSGameLayerPositionFinder__s_getInstance_0(): Int64 {
+    AdvancedRTSGameLayerPositionFinder__clinit();
+    return AdvancedRTSGameLayerPositionFinder__sget_instance();
+}
+function AdvancedRTSGameLayerPositionFinder__init_0(v_this: Int64): Int64 {
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    AdvancedRTSGameLayerPositionFinder__initFields(v_this);
+    return 0;
+}
+function AdvancedRTSGameLayerPositionFinder__new_0(): Int64 {
+    AdvancedRTSGameLayerPositionFinder__clinit();
+    var v_this: Int64 = jnew(jcid_AdvancedRTSGameLayerPositionFinder, jsize_AdvancedRTSGameLayerPositionFinder);
+    AdvancedRTSGameLayerPositionFinder__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function AdvancedRTSGameLayerPositionFinder__m_getLayerInterface_1__pO(v_this: Int64, p_geographicMapCellPosition: Int64): Int64 {
+    var l_geographicMapCellPosition: Int64 = p_geographicMapCellPosition;
+    var l_layerInterface: Int64 = jm_getLayerInterface_1__hO(DropCellPositionHistory__s_getInstance_0(), l_geographicMapCellPosition);
+    if jexc != 0 {
+        return 0;
+    }
+    if l_layerInterface == AllBinaryLayer__sget_NULL_ALLBINARY_LAYER() {
+        l_layerInterface = jm_getLayerInterface_1__hO(WaypointCellPositionHistory__s_getInstance_0(), l_geographicMapCellPosition);
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    return l_layerInterface;
+}
+

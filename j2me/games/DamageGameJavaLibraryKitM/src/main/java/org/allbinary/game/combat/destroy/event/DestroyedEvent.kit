@@ -1,0 +1,89 @@
+// jpackage org.allbinary.game.combat.destroy.event
+// jclass DestroyedEvent extends AllBinaryEventObject
+// jfield DestroyedEvent allBinaryGameCanvas allBinaryLayerInterface
+var DestroyedEvent__sinit: Int64 = 0;
+function DestroyedEvent__clinit(): Int64 {
+    if DestroyedEvent__sinit != 0 {
+        return 0;
+    }
+    DestroyedEvent__sinit = 1;
+    AllBinaryEventObject__clinit();
+    return 0;
+}
+function DestroyedEvent__initFields(v_this: Int64): Int64 {
+    DestroyedEvent__uset_allBinaryGameCanvas(v_this, NullGameCanvas__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    DestroyedEvent__uset_allBinaryLayerInterface(v_this, AllBinaryLayer__sget_NULL_ALLBINARY_LAYER());
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function DestroyedEvent__init_1(v_this: Int64, p_combatGameCanvas: Int64): Int64 {
+    var l_combatGameCanvas: Int64 = p_combatGameCanvas;
+    AllBinaryEventObject__init_1(v_this, DestroyedEventHandler__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    DestroyedEvent__initFields(v_this);
+    jm_setAllBinaryGameCanvas_1__hO(v_this, l_combatGameCanvas);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function DestroyedEvent__new_1(p_combatGameCanvas: Int64): Int64 {
+    DestroyedEvent__clinit();
+    var v_this: Int64 = jnew(jcid_DestroyedEvent, jsize_DestroyedEvent);
+    DestroyedEvent__init_1(v_this, p_combatGameCanvas);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function DestroyedEvent__m_getAllBinaryGameCanvas_0(v_this: Int64): Int64 {
+    return DestroyedEvent__uget_allBinaryGameCanvas(v_this);
+}
+function DestroyedEvent__m_getLayerInterface_0(v_this: Int64): Int64 {
+    return DestroyedEvent__uget_allBinaryLayerInterface(v_this);
+}
+function DestroyedEvent__m_setAllBinaryGameCanvas_1__pO(v_this: Int64, p_allBinaryGameCanvas: Int64): Int64 {
+    var l_allBinaryGameCanvas: Int64 = p_allBinaryGameCanvas;
+    DestroyedEvent__uset_allBinaryGameCanvas(v_this, l_allBinaryGameCanvas);
+    return 0;
+}
+function DestroyedEvent__m_setLayerInterfaceForCircularStaticPool_1__pO(v_this: Int64, p_allBinaryLayerInterface: Int64): Int64 {
+    var l_allBinaryLayerInterface: Int64 = p_allBinaryLayerInterface;
+    DestroyedEvent__uset_allBinaryLayerInterface(v_this, l_allBinaryLayerInterface);
+    return 0;
+}
+function DestroyedEvent__m_toString_0(v_this: Int64): Int64 {
+    var l_stringBuffer: Int64 = StringMaker__new_0();
+    if jexc != 0 {
+        return 0;
+    }
+    jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("DestroyedEvent: ~000A")));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("AllBinaryLayerInterface: ")));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_append_1__hS(l_stringBuffer, jm_toString_0(DestroyedEvent__uget_allBinaryLayerInterface(v_this)));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("~000AAllBinaryGameCanvas: ")));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_append_1__hS(l_stringBuffer, jm_toString_1__hO(StringUtil__s_getInstance_0(), jm_getAllBinaryGameCanvas_0(v_this)));
+    if jexc != 0 {
+        return 0;
+    }
+    return jm_toString_0(l_stringBuffer);
+}
+

@@ -1,0 +1,116 @@
+// jpackage org.allbinary.game.layer
+// jclass TiledLayerUtil extends Object
+var TiledLayerUtil__sinit: Int64 = 0;
+var TiledLayerUtil__sv_instance: Int64 = 0;
+function TiledLayerUtil__sget_instance(): Int64 {
+    TiledLayerUtil__clinit();
+    return TiledLayerUtil__sv_instance;
+}
+function TiledLayerUtil__sset_instance(v_v: Int64): Int64 {
+    TiledLayerUtil__clinit();
+    TiledLayerUtil__sv_instance = v_v;
+    return v_v;
+}
+function TiledLayerUtil__clinit(): Int64 {
+    if TiledLayerUtil__sinit != 0 {
+        return 0;
+    }
+    TiledLayerUtil__sinit = 1;
+    Object__clinit();
+    TiledLayerUtil__sv_instance = TiledLayerUtil__new_0();
+    return 0;
+}
+function TiledLayerUtil__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function TiledLayerUtil__init_0(v_this: Int64): Int64 {
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return TiledLayerUtil__initFields(v_this);
+}
+function TiledLayerUtil__new_0(): Int64 {
+    TiledLayerUtil__clinit();
+    var v_this: Int64 = jnew(jcid_TiledLayerUtil, jsize_TiledLayerUtil);
+    TiledLayerUtil__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function TiledLayerUtil__s_getInstance_0(): Int64 {
+    TiledLayerUtil__clinit();
+    return TiledLayerUtil__sget_instance();
+}
+function TiledLayerUtil__m_keepOnBorderdMapX_4__pOIII(v_this: Int64, p_terrainTiledLayer: Int64, p_x: Int64, p_width: Int64, p_mapBorderBufferWidth: Int64): Int64 {
+    var l_terrainTiledLayer: Int64 = p_terrainTiledLayer;
+    var l_x: Int64 = p_x;
+    var l_width: Int64 = p_width;
+    var l_mapBorderBufferWidth: Int64 = p_mapBorderBufferWidth;
+    var l_newX: Int64 = l_x;
+    var l_maxRight: Int64 = ji(ji(jm_getWidth_0(l_terrainTiledLayer) - l_width) - l_mapBorderBufferWidth);
+    if jexc != 0 {
+        return 0;
+    }
+    if ji(l_x + l_width) > l_maxRight {
+        l_newX = l_maxRight;
+    }
+    if l_x < l_mapBorderBufferWidth {
+        l_newX = l_mapBorderBufferWidth;
+    }
+    return l_newX;
+}
+function TiledLayerUtil__m_keepOnBorderdMapY_4__pOIII(v_this: Int64, p_terrainTiledLayer: Int64, p_y: Int64, p_height: Int64, p_mapBorderBufferHeight: Int64): Int64 {
+    var l_terrainTiledLayer: Int64 = p_terrainTiledLayer;
+    var l_y: Int64 = p_y;
+    var l_height: Int64 = p_height;
+    var l_mapBorderBufferHeight: Int64 = p_mapBorderBufferHeight;
+    var l_newY: Int64 = l_y;
+    var l_maxBottom: Int64 = ji(ji(jm_getHeight_0(l_terrainTiledLayer) - l_height) - l_mapBorderBufferHeight);
+    if jexc != 0 {
+        return 0;
+    }
+    if ji(l_y + l_height) > l_maxBottom {
+        l_newY = l_maxBottom;
+    }
+    if l_y < l_mapBorderBufferHeight {
+        l_newY = l_mapBorderBufferHeight;
+    }
+    return l_newY;
+}
+function TiledLayerUtil__m_keepOnMapX_3__pOII(v_this: Int64, p_terrainTiledLayer: Int64, p_x: Int64, p_width: Int64): Int64 {
+    var l_terrainTiledLayer: Int64 = p_terrainTiledLayer;
+    var l_x: Int64 = p_x;
+    var l_width: Int64 = p_width;
+    var l_newX: Int64 = l_x;
+    var l_maxRight: Int64 = ji(jm_getWidth_0(l_terrainTiledLayer) - l_width);
+    if jexc != 0 {
+        return 0;
+    }
+    if jk_ge(l_x, l_maxRight) {
+        l_newX = l_maxRight;
+    }
+    if l_x < 0 {
+        l_newX = 0;
+    }
+    return l_newX;
+}
+function TiledLayerUtil__m_keepOnMapY_3__pOII(v_this: Int64, p_terrainTiledLayer: Int64, p_y: Int64, p_height: Int64): Int64 {
+    var l_terrainTiledLayer: Int64 = p_terrainTiledLayer;
+    var l_y: Int64 = p_y;
+    var l_height: Int64 = p_height;
+    var l_newY: Int64 = l_y;
+    var l_maxBottom: Int64 = ji(jm_getHeight_0(l_terrainTiledLayer) - l_height);
+    if jexc != 0 {
+        return 0;
+    }
+    if jk_ge(l_y, l_maxBottom) {
+        l_newY = l_maxBottom;
+    }
+    if l_y < 0 {
+        l_newY = 0;
+    }
+    return l_newY;
+}
+

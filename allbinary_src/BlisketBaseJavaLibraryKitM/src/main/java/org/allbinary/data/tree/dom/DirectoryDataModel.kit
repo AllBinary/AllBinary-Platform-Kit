@@ -1,0 +1,116 @@
+// jpackage org.allbinary.data.tree.dom
+// jclass DirectoryDataModel extends Object implements DomNodeInterface TransformInterface
+// jfield DirectoryDataModel fileBasicArrayList transformDocumentInterface NO_TYPE
+var DirectoryDataModel__sinit: Int64 = 0;
+function DirectoryDataModel__clinit(): Int64 {
+    if DirectoryDataModel__sinit != 0 {
+        return 0;
+    }
+    DirectoryDataModel__sinit = 1;
+    Object__clinit();
+    return 0;
+}
+function DirectoryDataModel__initFields(v_this: Int64): Int64 {
+    DirectoryDataModel__uset_NO_TYPE(v_this, 0);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function DirectoryDataModel__init_1(v_this: Int64, p_file: Int64): Int64 {
+    var l_file: Int64 = p_file;
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    DirectoryDataModel__initFields(v_this);
+    DirectoryDataModel__uset_fileBasicArrayList(v_this, jm_search_1__hO(Directory__s_getInstance_0(), l_file));
+    if jexc != 0 {
+        return 0;
+    }
+    DirectoryDataModel__uset_transformDocumentInterface(v_this, TransformDocumentFactory__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function DirectoryDataModel__new_1(p_file: Int64): Int64 {
+    DirectoryDataModel__clinit();
+    var v_this: Int64 = jnew(jcid_DirectoryDataModel, jsize_DirectoryDataModel);
+    DirectoryDataModel__init_1(v_this, p_file);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function DirectoryDataModel__m_getTypeId_0(v_this: Int64): Int64 {
+    return DirectoryDataModel__uget_NO_TYPE(v_this);
+}
+function DirectoryDataModel__m_getTransformInfoInterface_0(v_this: Int64): Int64 {
+    return 0;
+}
+function DirectoryDataModel__m_setTransformDocumentInterface_1__pO(v_this: Int64, p_transformDocumentInterface: Int64): Int64 {
+    var l_transformDocumentInterface: Int64 = p_transformDocumentInterface;
+    DirectoryDataModel__uset_transformDocumentInterface(v_this, l_transformDocumentInterface);
+    return 0;
+}
+function DirectoryDataModel__m_getTransformDocumentInterface_0(v_this: Int64): Int64 {
+    return DirectoryDataModel__uget_transformDocumentInterface(v_this);
+}
+function DirectoryDataModel__m_toXmlNode_1__pO(v_this: Int64, p_document: Int64): Int64 {
+    var l_document: Int64 = p_document;
+    var l_dirNode: Int64 = jm_createElement_1__hS(l_document, jr_str(jr_lit("dir")));
+    if jexc != 0 {
+        return 0;
+    }
+    var l_size: Int64 = jm_size_0(DirectoryDataModel__uget_fileBasicArrayList(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    var l_nextFile: Int64 = 0;
+    var l_fileNode: Int64 = 0;
+    {
+        var l_index: Int64 = 0;
+        var v_jfirst_N69687: Bool = true;
+        while true {
+            if !v_jfirst_N69687 {
+                l_index = ji(l_index + 1);
+            }
+            v_jfirst_N69687 = false;
+            if !(l_index < l_size) {
+                break;
+            }
+            l_nextFile = jm_get_1__hI(DirectoryDataModel__uget_fileBasicArrayList(v_this), l_index);
+            if jexc != 0 {
+                break;
+            }
+            l_fileNode = jm_toXmlNode_1__hO(FileDomDataModel__new_1(l_nextFile), l_document);
+            if jexc != 0 {
+                break;
+            }
+            jm_appendChild_1__hO(l_dirNode, l_fileNode);
+            if jexc != 0 {
+                break;
+            }
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return l_dirNode;
+}
+function DirectoryDataModel__m_toXmlDoc_0(v_this: Int64): Int64 {
+    return jm_getDoc_0(jm_getTransformDocumentInterface_0(v_this));
+}
+function DirectoryDataModel__m_view_0(v_this: Int64): Int64 {
+    var l_node: Int64 = jm_toXmlNode_1__hU(v_this, jm_getDoc_0(jm_getTransformDocumentInterface_0(v_this)));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_appendChild_1__hO(jm_getBaseNode_0(jm_getTransformDocumentInterface_0(v_this)), l_node);
+    if jexc != 0 {
+        return 0;
+    }
+    return XmlDocumentHelper__s_toString_1__hU(jm_getDoc_0(jm_getTransformDocumentInterface_0(v_this)));
+}
+

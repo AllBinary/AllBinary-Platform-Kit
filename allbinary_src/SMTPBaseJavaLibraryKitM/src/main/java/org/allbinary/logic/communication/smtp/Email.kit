@@ -1,0 +1,556 @@
+// jpackage org.allbinary.logic.communication.smtp
+// jclass Email extends Object implements EmailInterface
+// jfield Email logUtil commonStrings msg properties bs isDebug
+var Email__sinit: Int64 = 0;
+var Email__sv_DEBUG: Int64 = 0;
+function Email__sget_DEBUG(): Int64 {
+    Email__clinit();
+    return Email__sv_DEBUG;
+}
+function Email__sset_DEBUG(v_v: Int64): Int64 {
+    Email__clinit();
+    Email__sv_DEBUG = v_v;
+    return v_v;
+}
+var Email__sv_SMTP_HOST: Int64 = 0;
+function Email__sget_SMTP_HOST(): Int64 {
+    Email__clinit();
+    return Email__sv_SMTP_HOST;
+}
+function Email__sset_SMTP_HOST(v_v: Int64): Int64 {
+    Email__clinit();
+    Email__sv_SMTP_HOST = v_v;
+    return v_v;
+}
+var Email__sv_SMTP_PORT: Int64 = 0;
+function Email__sget_SMTP_PORT(): Int64 {
+    Email__clinit();
+    return Email__sv_SMTP_PORT;
+}
+function Email__sset_SMTP_PORT(v_v: Int64): Int64 {
+    Email__clinit();
+    Email__sv_SMTP_PORT = v_v;
+    return v_v;
+}
+var Email__sv_SMTP_USER: Int64 = 0;
+function Email__sget_SMTP_USER(): Int64 {
+    Email__clinit();
+    return Email__sv_SMTP_USER;
+}
+function Email__sset_SMTP_USER(v_v: Int64): Int64 {
+    Email__clinit();
+    Email__sv_SMTP_USER = v_v;
+    return v_v;
+}
+var Email__sv_SMTP_RETURN_ADDRESS: Int64 = 0;
+function Email__sget_SMTP_RETURN_ADDRESS(): Int64 {
+    Email__clinit();
+    return Email__sv_SMTP_RETURN_ADDRESS;
+}
+function Email__sset_SMTP_RETURN_ADDRESS(v_v: Int64): Int64 {
+    Email__clinit();
+    Email__sv_SMTP_RETURN_ADDRESS = v_v;
+    return v_v;
+}
+var Email__sv_SMTP_LOCAL_HOST: Int64 = 0;
+function Email__sget_SMTP_LOCAL_HOST(): Int64 {
+    Email__clinit();
+    return Email__sv_SMTP_LOCAL_HOST;
+}
+function Email__sset_SMTP_LOCAL_HOST(v_v: Int64): Int64 {
+    Email__clinit();
+    Email__sv_SMTP_LOCAL_HOST = v_v;
+    return v_v;
+}
+function Email__clinit(): Int64 {
+    if Email__sinit != 0 {
+        return 0;
+    }
+    Email__sinit = 1;
+    Object__clinit();
+    Email__sv_DEBUG = jr_str(jr_lit("mail.debug"));
+    Email__sv_SMTP_HOST = jr_str(jr_lit("mail.smtp.host"));
+    Email__sv_SMTP_PORT = jr_str(jr_lit("mail.smtp.port"));
+    Email__sv_SMTP_USER = jr_str(jr_lit("mail.smtp.user"));
+    Email__sv_SMTP_RETURN_ADDRESS = jr_str(jr_lit("mail.from"));
+    Email__sv_SMTP_LOCAL_HOST = jr_str(jr_lit("mail.smtp.localhost"));
+    return 0;
+}
+function Email__initFields(v_this: Int64): Int64 {
+    Email__uset_logUtil(v_this, LogUtil__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    Email__uset_commonStrings(v_this, CommonStrings__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function Email__init_7(v_this: Int64, p_from: Int64, p_to: Int64, p_subject: Int64, p_server: Int64, p_textBody: Int64, p_htmlAttachment: Int64, p_contentBase: Int64): Int64 {
+    var l_from: Int64 = p_from;
+    var l_to: Int64 = p_to;
+    var l_subject: Int64 = p_subject;
+    var l_server: Int64 = p_server;
+    var l_textBody: Int64 = p_textBody;
+    var l_htmlAttachment: Int64 = p_htmlAttachment;
+    var l_contentBase: Int64 = p_contentBase;
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    Email__initFields(v_this);
+    Email__uset_isDebug(v_this, 0);
+    jm_init_7__hSSSSSSS(v_this, l_from, l_to, l_subject, l_server, l_textBody, l_htmlAttachment, l_contentBase);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function Email__new_7(p_from: Int64, p_to: Int64, p_subject: Int64, p_server: Int64, p_textBody: Int64, p_htmlAttachment: Int64, p_contentBase: Int64): Int64 {
+    Email__clinit();
+    var v_this: Int64 = jnew(jcid_Email, jsize_Email);
+    Email__init_7(v_this, p_from, p_to, p_subject, p_server, p_textBody, p_htmlAttachment, p_contentBase);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function Email__init_8(v_this: Int64, p_from: Int64, p_to: Int64, p_subject: Int64, p_server: Int64, p_textBody: Int64, p_htmlAttachment: Int64, p_contentBase: Int64, p_isDebug: Int64): Int64 {
+    var l_from: Int64 = p_from;
+    var l_to: Int64 = p_to;
+    var l_subject: Int64 = p_subject;
+    var l_server: Int64 = p_server;
+    var l_textBody: Int64 = p_textBody;
+    var l_htmlAttachment: Int64 = p_htmlAttachment;
+    var l_contentBase: Int64 = p_contentBase;
+    var l_isDebug: Int64 = p_isDebug;
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    Email__initFields(v_this);
+    Email__uset_isDebug(v_this, l_isDebug);
+    jm_init_7__hSSSSSSS(v_this, l_from, l_to, l_subject, l_server, l_textBody, l_htmlAttachment, l_contentBase);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function Email__new_8(p_from: Int64, p_to: Int64, p_subject: Int64, p_server: Int64, p_textBody: Int64, p_htmlAttachment: Int64, p_contentBase: Int64, p_isDebug: Int64): Int64 {
+    Email__clinit();
+    var v_this: Int64 = jnew(jcid_Email, jsize_Email);
+    Email__init_8(v_this, p_from, p_to, p_subject, p_server, p_textBody, p_htmlAttachment, p_contentBase, p_isDebug);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function Email__m_init_7__pSSSSSSS(v_this: Int64, p_from: Int64, p_to: Int64, p_subject: Int64, p_server: Int64, p_textBody: Int64, p_htmlAttachment: Int64, p_contentBase: Int64): Int64 {
+    var l_from: Int64 = p_from;
+    var l_to: Int64 = p_to;
+    var l_subject: Int64 = p_subject;
+    var l_server: Int64 = p_server;
+    var l_textBody: Int64 = p_textBody;
+    var l_htmlAttachment: Int64 = p_htmlAttachment;
+    var l_contentBase: Int64 = p_contentBase;
+    while true {
+        var l_stringValidationUtil: Int64 = StringValidationUtil__s_getInstance_0();
+        if jexc != 0 {
+            break;
+        }
+        var l_mimeBodyParts: Int64 = jr_newArray((if jt(jnot(jm_isEmpty_1__hS(l_stringValidationUtil, l_htmlAttachment))) then 2 else 1));
+        if jexc != 0 {
+            break;
+        }
+        jr_aset(l_mimeBodyParts, 0, MimeBodyPart__new_0());
+        if jexc != 0 {
+            break;
+        }
+        jm_setText_1__hS(jr_aget(l_mimeBodyParts, 0), l_textBody);
+        if jexc != 0 {
+            break;
+        }
+        if jt(jnot(jm_isEmpty_1__hS(l_stringValidationUtil, l_htmlAttachment))) {
+            var l_internetHeaders: Int64 = InternetHeaders__new_0();
+            if jexc != 0 {
+                break;
+            }
+            jm_addHeader_2__hSS(l_internetHeaders, jr_str(jr_lit("Content-Type")), jr_str(jr_lit("text/html")));
+            if jexc != 0 {
+                break;
+            }
+            if jt(jnot(jm_isEmpty_1__hS(l_stringValidationUtil, l_contentBase))) {
+                jm_addHeader_2__hSS(l_internetHeaders, jr_str(jr_lit("Content-Base")), l_contentBase);
+                if jexc != 0 {
+                    break;
+                }
+            }
+            jr_aset(l_mimeBodyParts, 1, MimeBodyPart__new_2(l_internetHeaders, jm_getBytes_0(l_htmlAttachment)));
+            if jexc != 0 {
+                break;
+            }
+        }
+        jm_init_8__hSOAAAASA(v_this, l_server, 0, jr_arrayOfStack(jk_bp0(InternetAddress__new_1(l_from))), jr_arrayOfStack(jk_bp0(InternetAddress__new_1(l_to))), 0, 0, l_subject, l_mimeBodyParts);
+        if jexc != 0 {
+            break;
+        }
+        break;
+    }
+    if jexc != 0 && jr_catch(jcid_Exception) {
+        var l_e: Int64 = jexc;
+        jexc = 0;
+        if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_EMAILLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0()))) {
+            var l_commonStrings: Int64 = CommonStrings__s_getInstance_0();
+            if jexc != 0 {
+                return 0;
+            }
+            jm_put_4__hSOSU(Email__uget_logUtil(v_this), jgetf_EXCEPTION(l_commonStrings), v_this, jr_str(jr_lit("emailConstructor")), l_e);
+            if jexc != 0 {
+                return 0;
+            }
+        }
+        jthrow(l_e);
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function Email__m_init_8__pSOAAAASA(v_this: Int64, p_server: Int64, p_authenticator: Int64, p_addresses_from: Int64, p_addresses_to: Int64, p_addresses_cc: Int64, p_addresses_bcc: Int64, p_subject: Int64, p_mimeBodyParts: Int64): Int64 {
+    var l_server: Int64 = p_server;
+    var l_authenticator: Int64 = p_authenticator;
+    var l_addresses_from: Int64 = p_addresses_from;
+    var l_addresses_to: Int64 = p_addresses_to;
+    var l_addresses_cc: Int64 = p_addresses_cc;
+    var l_addresses_bcc: Int64 = p_addresses_bcc;
+    var l_subject: Int64 = p_subject;
+    var l_mimeBodyParts: Int64 = p_mimeBodyParts;
+    Email__uset_properties(v_this, Properties__new_0());
+    if jexc != 0 {
+        return 0;
+    }
+    jm_put_2__hSS(Email__uget_properties(v_this), Email__sget_SMTP_HOST(), l_server);
+    if jexc != 0 {
+        return 0;
+    }
+    while true {
+        var l_hostName: Int64 = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0());
+        if jexc != 0 {
+            break;
+        }
+        if jt(jm_isEmpty_1__hS(StringValidationUtil__s_getInstance_0(), l_hostName)) {
+            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_EMAILLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0()))) {
+                jm_putF_3__hSOS(Email__uget_logUtil(v_this), jr_str(jr_lit("Unable to get HostName so using fake")), v_this, jr_str(jr_lit("init()")));
+                if jexc != 0 {
+                    break;
+                }
+            }
+            jm_put_2__hSS(Email__uget_properties(v_this), Email__sget_SMTP_LOCAL_HOST(), jr_str(jr_lit("FakeHostName")));
+            if jexc != 0 {
+                break;
+            }
+        }
+        break;
+    }
+    if jexc != 0 && jr_catch(jcid_Exception) {
+        var l_e: Int64 = jexc;
+        jexc = 0;
+        if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_EMAILLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0()))) {
+            jm_put_4__hSOSU(Email__uget_logUtil(v_this), jr_str(jr_lit("Continuing on Exception: Unable to get HostName")), v_this, jr_str(jr_lit("init()")), l_e);
+            if jexc != 0 {
+                return 0;
+            }
+        }
+        jm_put_2__hSS(Email__uget_properties(v_this), Email__sget_SMTP_LOCAL_HOST(), jr_str(jr_lit("FakeHostName")));
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    if jt(Email__uget_isDebug(v_this)) {
+        jm_put_2__hSS(Email__uget_properties(v_this), Email__sget_DEBUG(), jr_str(jr_lit("true")));
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    var l_session: Int64 = Session__s_getInstance_2__hOO(Email__uget_properties(v_this), l_authenticator);
+    if jexc != 0 {
+        return 0;
+    }
+    if jt(Email__uget_isDebug(v_this)) {
+        jm_setDebug_1__hZ(l_session, 1);
+        if jexc != 0 {
+            return 0;
+        }
+        Email__uset_bs(v_this, ByteArrayOutputStream__new_0());
+        if jexc != 0 {
+            return 0;
+        }
+        var l_printStream: Int64 = PrintStream__new_1(Email__uget_bs(v_this));
+        if jexc != 0 {
+            return 0;
+        }
+        jm_setDebugOut_1__hO(l_session, l_printStream);
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    Email__uset_msg(v_this, MimeMessage__new_1(l_session));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_addFrom_1__hA(Email__uget_msg(v_this), l_addresses_from);
+    if jexc != 0 {
+        return 0;
+    }
+    jm_setRecipients_2__hSA(Email__uget_msg(v_this), jgetf_TO(Message__sget_RecipientType()), l_addresses_to);
+    if jexc != 0 {
+        return 0;
+    }
+    jm_setRecipients_2__hSA(Email__uget_msg(v_this), jgetf_CC(Message__sget_RecipientType()), l_addresses_cc);
+    if jexc != 0 {
+        return 0;
+    }
+    jm_setRecipients_2__hSA(Email__uget_msg(v_this), jgetf_BCC(Message__sget_RecipientType()), l_addresses_bcc);
+    if jexc != 0 {
+        return 0;
+    }
+    jm_setSubject_1__hS(Email__uget_msg(v_this), l_subject);
+    if jexc != 0 {
+        return 0;
+    }
+    var l_mimeMultipart: Int64 = MimeMultipart__new_0();
+    if jexc != 0 {
+        return 0;
+    }
+    {
+        var l_i: Int64 = 0;
+        var v_jfirst_N76035: Bool = true;
+        while true {
+            if !v_jfirst_N76035 {
+                l_i = ji(l_i + 1);
+            }
+            v_jfirst_N76035 = false;
+            if !(l_i < jr_alen(l_mimeBodyParts)) {
+                break;
+            }
+            jm_addBodyPart_1__hO(l_mimeMultipart, jr_aget(l_mimeBodyParts, l_i));
+            if jexc != 0 {
+                break;
+            }
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    jm_setContent_1__hO(Email__uget_msg(v_this), l_mimeMultipart);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function Email__m_getMimeMessage_0(v_this: Int64): Int64 {
+    return Email__uget_msg(v_this);
+}
+function Email__m_getDebugInfo_0(v_this: Int64): Int64 {
+    if jt(Email__uget_isDebug(v_this)) {
+        return jr_concat(jr_str(jr_lit("More Logging Before This To Standard Out: ")), jr_strOf(jr_newString1(jm_toString_0(Email__uget_bs(v_this)))));
+    } else {
+        return jr_str(jr_lit("Debugging Is Off"));
+    }
+    return 0;
+}
+function Email__m_log_0(v_this: Int64): Int64 {
+    return jr_concat(jr_str(jr_lit("~000AHashMap: ")), jm_toString_0(jm_toHashMap_0(v_this)));
+}
+function Email__m_toHashMap_0(v_this: Int64): Int64 {
+    while true {
+        var l_hashMap: Int64 = jm_createHashMap_0(StdUtil__s_getInstance_0());
+        if jexc != 0 {
+            break;
+        }
+        jm_put_2__hSO(l_hashMap, EmailData__sget_SERVER(), jm_get_1__hS(Email__uget_properties(v_this), Email__sget_SMTP_HOST()));
+        if jexc != 0 {
+            break;
+        }
+        var l_addresses: Int64 = jm_getFrom_0(Email__uget_msg(v_this));
+        if jexc != 0 {
+            break;
+        }
+        if l_addresses != 0 {
+            {
+                var l_index: Int64 = 0;
+                var v_jfirst_N76853: Bool = true;
+                while true {
+                    if !v_jfirst_N76853 {
+                        l_index = ji(l_index + 1);
+                    }
+                    v_jfirst_N76853 = false;
+                    if !(l_index < jr_alen(l_addresses)) {
+                        break;
+                    }
+                    jm_put_2__hSS(l_hashMap, EmailData__sget_FROM(), jm_toString_0(jr_aget(l_addresses, l_index)));
+                    if jexc != 0 {
+                        break;
+                    }
+                }
+            }
+            if jexc != 0 {
+                break;
+            }
+        }
+        l_addresses = jm_getRecipients_1__hS(Email__uget_msg(v_this), jgetf_TO(Message__sget_RecipientType()));
+        if jexc != 0 {
+            break;
+        }
+        if l_addresses != 0 {
+            {
+                var l_index_d1: Int64 = 0;
+                var v_jfirst_N77092: Bool = true;
+                while true {
+                    if !v_jfirst_N77092 {
+                        l_index_d1 = ji(l_index_d1 + 1);
+                    }
+                    v_jfirst_N77092 = false;
+                    if !(l_index_d1 < jr_alen(l_addresses)) {
+                        break;
+                    }
+                    jm_put_2__hSS(l_hashMap, EmailData__sget_TO(), jm_toString_0(jr_aget(l_addresses, l_index_d1)));
+                    if jexc != 0 {
+                        break;
+                    }
+                }
+            }
+            if jexc != 0 {
+                break;
+            }
+        }
+        l_addresses = jm_getRecipients_1__hS(Email__uget_msg(v_this), jgetf_CC(Message__sget_RecipientType()));
+        if jexc != 0 {
+            break;
+        }
+        if l_addresses != 0 {
+            {
+                var l_index_d2: Int64 = 0;
+                var v_jfirst_N77331: Bool = true;
+                while true {
+                    if !v_jfirst_N77331 {
+                        l_index_d2 = ji(l_index_d2 + 1);
+                    }
+                    v_jfirst_N77331 = false;
+                    if !(l_index_d2 < jr_alen(l_addresses)) {
+                        break;
+                    }
+                    jm_put_2__hSS(l_hashMap, EmailData__sget_CC(), jm_toString_0(jr_aget(l_addresses, l_index_d2)));
+                    if jexc != 0 {
+                        break;
+                    }
+                }
+            }
+            if jexc != 0 {
+                break;
+            }
+        }
+        l_addresses = jm_getRecipients_1__hS(Email__uget_msg(v_this), jgetf_BCC(Message__sget_RecipientType()));
+        if jexc != 0 {
+            break;
+        }
+        if l_addresses != 0 {
+            {
+                var l_index_d3: Int64 = 0;
+                var v_jfirst_N77570: Bool = true;
+                while true {
+                    if !v_jfirst_N77570 {
+                        l_index_d3 = ji(l_index_d3 + 1);
+                    }
+                    v_jfirst_N77570 = false;
+                    if !(l_index_d3 < jr_alen(l_addresses)) {
+                        break;
+                    }
+                    jm_put_2__hSS(l_hashMap, EmailData__sget_BCC(), jm_toString_0(jr_aget(l_addresses, l_index_d3)));
+                    if jexc != 0 {
+                        break;
+                    }
+                }
+            }
+            if jexc != 0 {
+                break;
+            }
+        }
+        jm_put_2__hSU(l_hashMap, EmailData__sget_SUBJECT(), jm_getSubject_0(Email__uget_msg(v_this)));
+        if jexc != 0 {
+            break;
+        }
+        var l_mimeMultipart: Int64 = jm_getContent_0(Email__uget_msg(v_this));
+        if jexc != 0 {
+            break;
+        }
+        if l_mimeMultipart != 0 {
+            {
+                var l_index_d4: Int64 = 0;
+                var v_jfirst_N77859: Bool = true;
+                while true {
+                    if !v_jfirst_N77859 {
+                        l_index_d4 = ji(l_index_d4 + 1);
+                    }
+                    v_jfirst_N77859 = false;
+                    if !(l_index_d4 < jm_getCount_0(l_mimeMultipart)) {
+                        break;
+                    }
+                    var l_content: Int64 = jm_getContent_0(jm_getBodyPart_1__hI(l_mimeMultipart, l_index_d4));
+                    if jexc != 0 {
+                        break;
+                    }
+                    jm_put_2__hSS(l_hashMap, EmailData__sget_CONTENT(), l_content);
+                    if jexc != 0 {
+                        break;
+                    }
+                }
+            }
+            if jexc != 0 {
+                break;
+            }
+        }
+        return l_hashMap;
+    }
+    if jexc != 0 && jr_catch(jcid_Exception) {
+        var l_e: Int64 = jexc;
+        jexc = 0;
+        if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_EMAILLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0()))) {
+            jm_put_4__hSOSU(Email__uget_logUtil(v_this), jgetf_EXCEPTION(Email__uget_commonStrings(v_this)), v_this, jr_str(jr_lit("toHashMap()")), l_e);
+            if jexc != 0 {
+                return 0;
+            }
+        }
+        jthrow(l_e);
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function Email__m_toXmlNode_1__pO(v_this: Int64, p_document: Int64): Int64 {
+    var l_document: Int64 = p_document;
+    var l_node: Int64 = ModDomHelper__s_createNameValueNodes_3__hOSO(l_document, EmailData__sget_NAME(), jm_toHashMap_0(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    return l_node;
+}
+function Email__m_toXmlDoc_0(v_this: Int64): Int64 {
+    jthrow(Exception__new_1(jgetf_NOT_IMPLEMENTED(CommonStrings__s_getInstance_0())));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+

@@ -1,0 +1,51 @@
+// jpackage org.allbinary.logic.communication.smtp.event.modules.log
+// jclass LogUserEmailEventListenerModule extends Object implements UserEmailEventListenerInterface
+// jfield LogUserEmailEventListenerModule logUtil
+var LogUserEmailEventListenerModule__sinit: Int64 = 0;
+function LogUserEmailEventListenerModule__clinit(): Int64 {
+    if LogUserEmailEventListenerModule__sinit != 0 {
+        return 0;
+    }
+    LogUserEmailEventListenerModule__sinit = 1;
+    Object__clinit();
+    return 0;
+}
+function LogUserEmailEventListenerModule__initFields(v_this: Int64): Int64 {
+    LogUserEmailEventListenerModule__uset_logUtil(v_this, LogUtil__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function LogUserEmailEventListenerModule__init_0(v_this: Int64): Int64 {
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    LogUserEmailEventListenerModule__initFields(v_this);
+    return 0;
+}
+function LogUserEmailEventListenerModule__new_0(): Int64 {
+    LogUserEmailEventListenerModule__clinit();
+    var v_this: Int64 = jnew(jcid_LogUserEmailEventListenerModule, jsize_LogUserEmailEventListenerModule);
+    LogUserEmailEventListenerModule__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function LogUserEmailEventListenerModule__m_onEmailSendRequest_1__pO(v_this: Int64, p_userEmailInfoEvent: Int64): Int64 {
+    var l_userEmailInfoEvent: Int64 = p_userEmailInfoEvent;
+    if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_EMAILLOGGING(LogConfigTypeFactory__s_getInstance_0()))) {
+        var l_message: Int64 = jr_concat(jr_str(jr_lit("Logging EmailEvent - Temporary Listener for debugging.~000A~000A")), jm_toString_0(l_userEmailInfoEvent));
+        if jexc != 0 {
+            return 0;
+        }
+        jm_putF_3__hSOS(LogUserEmailEventListenerModule__uget_logUtil(v_this), l_message, v_this, jr_str(jr_lit("onEmailSendRequest")));
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    return 0;
+}
+

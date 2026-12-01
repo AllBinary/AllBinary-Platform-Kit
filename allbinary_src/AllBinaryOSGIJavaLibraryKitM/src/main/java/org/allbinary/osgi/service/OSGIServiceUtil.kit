@@ -1,0 +1,104 @@
+// jpackage org.allbinary.osgi.service
+// jclass OSGIServiceUtil extends Object
+// jfield OSGIServiceUtil logUtil
+var OSGIServiceUtil__sinit: Int64 = 0;
+var OSGIServiceUtil__sv_instance: Int64 = 0;
+function OSGIServiceUtil__sget_instance(): Int64 {
+    OSGIServiceUtil__clinit();
+    return OSGIServiceUtil__sv_instance;
+}
+function OSGIServiceUtil__sset_instance(v_v: Int64): Int64 {
+    OSGIServiceUtil__clinit();
+    OSGIServiceUtil__sv_instance = v_v;
+    return v_v;
+}
+function OSGIServiceUtil__clinit(): Int64 {
+    if OSGIServiceUtil__sinit != 0 {
+        return 0;
+    }
+    OSGIServiceUtil__sinit = 1;
+    Object__clinit();
+    OSGIServiceUtil__sv_instance = OSGIServiceUtil__new_0();
+    return 0;
+}
+function OSGIServiceUtil__initFields(v_this: Int64): Int64 {
+    OSGIServiceUtil__uset_logUtil(v_this, LogUtil__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function OSGIServiceUtil__s_getInstance_0(): Int64 {
+    OSGIServiceUtil__clinit();
+    return OSGIServiceUtil__sget_instance();
+}
+function OSGIServiceUtil__init_0(v_this: Int64): Int64 {
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    OSGIServiceUtil__initFields(v_this);
+    return 0;
+}
+function OSGIServiceUtil__new_0(): Int64 {
+    OSGIServiceUtil__clinit();
+    var v_this: Int64 = jnew(jcid_OSGIServiceUtil, jsize_OSGIServiceUtil);
+    OSGIServiceUtil__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function OSGIServiceUtil__m_getServicesObjectVector_2__pOA(v_this: Int64, p_bundleContext: Int64, p_serviceReferences: Int64): Int64 {
+    var l_bundleContext: Int64 = p_bundleContext;
+    var l_serviceReferences: Int64 = p_serviceReferences;
+    var l_vector: Int64 = BasicArrayListD__new_0();
+    if jexc != 0 {
+        return 0;
+    }
+    if l_serviceReferences != 0 {
+        var l_size: Int64 = jr_alen(l_serviceReferences);
+        jm_putF_3__hSOS(OSGIServiceUtil__uget_logUtil(v_this), jr_concat(jr_str(jr_lit("Service References: ")), jr_strOfLong(l_size)), v_this, jr_str(jr_lit("getServicesObjectVector")));
+        if jexc != 0 {
+            return 0;
+        }
+        {
+            var l_index: Int64 = 0;
+            var v_jfirst_N68816: Bool = true;
+            while true {
+                if !v_jfirst_N68816 {
+                    l_index = ji(l_index + 1);
+                }
+                v_jfirst_N68816 = false;
+                if !(l_index < l_size) {
+                    break;
+                }
+                var l_serviceReference: Int64 = jr_aget(l_serviceReferences, l_index);
+                if jexc != 0 {
+                    break;
+                }
+                if l_serviceReference != 0 {
+                    var l_osgiServiceInterface: Int64 = jm_getService_1__hO(l_bundleContext, l_serviceReference);
+                    if jexc != 0 {
+                        break;
+                    }
+                    if l_osgiServiceInterface == 0 {
+                        jthrow(Exception__new_1(jr_str(jr_lit("No Service For Reference"))));
+                        if jexc != 0 {
+                            break;
+                        }
+                    }
+                    jm_add_1__hO(l_vector, l_osgiServiceInterface);
+                    if jexc != 0 {
+                        break;
+                    }
+                }
+            }
+        }
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    return l_vector;
+}
+

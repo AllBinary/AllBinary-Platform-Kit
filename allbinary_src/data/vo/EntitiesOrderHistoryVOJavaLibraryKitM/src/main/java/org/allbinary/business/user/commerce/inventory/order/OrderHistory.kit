@@ -1,0 +1,463 @@
+// jpackage org.allbinary.business.user.commerce.inventory.order
+// jclass OrderHistory extends Order implements OrderHistoryInterface
+// jfield OrderHistory userName shippingAddress billingAddress payment shipDate orderDate transDate cancelDate status subTotal shippingCost taxes total
+var OrderHistory__sinit: Int64 = 0;
+function OrderHistory__clinit(): Int64 {
+    if OrderHistory__sinit != 0 {
+        return 0;
+    }
+    OrderHistory__sinit = 1;
+    Order__clinit();
+    return 0;
+}
+function OrderHistory__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function OrderHistory__init_1(v_this: Int64, p_basketInterface: Int64): Int64 {
+    var l_basketInterface: Int64 = p_basketInterface;
+    Order__init_1(v_this, l_basketInterface);
+    if jexc != 0 {
+        return 0;
+    }
+    OrderHistory__initFields(v_this);
+    return 0;
+}
+function OrderHistory__new_1(p_basketInterface: Int64): Int64 {
+    OrderHistory__clinit();
+    var v_this: Int64 = jnew(jcid_OrderHistory, jsize_OrderHistory);
+    OrderHistory__init_1(v_this, p_basketInterface);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function OrderHistory__init_2(v_this: Int64, p_basketInterface: Int64, p_orderHistory: Int64): Int64 {
+    var l_basketInterface: Int64 = p_basketInterface;
+    var l_orderHistory: Int64 = p_orderHistory;
+    Order__init_6(v_this, jm_getStoreName_0(l_orderHistory), l_basketInterface, jm_getId_0(l_orderHistory), jm_getShippingMethod_0(l_orderHistory), jm_getSpecial_0(l_orderHistory), jm_getPaymentMethod_0(l_orderHistory));
+    if jexc != 0 {
+        return 0;
+    }
+    OrderHistory__initFields(v_this);
+    OrderHistory__uset_userName(v_this, jm_getUserName_0(l_orderHistory));
+    if jexc != 0 {
+        return 0;
+    }
+    OrderHistory__uset_shippingAddress(v_this, jm_getShippingAddress_0(l_orderHistory));
+    if jexc != 0 {
+        return 0;
+    }
+    OrderHistory__uset_billingAddress(v_this, jm_getBillingAddress_0(l_orderHistory));
+    if jexc != 0 {
+        return 0;
+    }
+    OrderHistory__uset_payment(v_this, jm_getPaymentInfo_0(l_orderHistory));
+    if jexc != 0 {
+        return 0;
+    }
+    OrderHistory__uset_shipDate(v_this, jm_getShipDate_0(l_orderHistory));
+    if jexc != 0 {
+        return 0;
+    }
+    OrderHistory__uset_orderDate(v_this, jm_getOrderDate_0(l_orderHistory));
+    if jexc != 0 {
+        return 0;
+    }
+    OrderHistory__uset_transDate(v_this, jm_getTransDate_0(l_orderHistory));
+    if jexc != 0 {
+        return 0;
+    }
+    OrderHistory__uset_cancelDate(v_this, jm_getCancelDate_0(l_orderHistory));
+    if jexc != 0 {
+        return 0;
+    }
+    OrderHistory__uset_status(v_this, jm_getStatus_0(l_orderHistory));
+    if jexc != 0 {
+        return 0;
+    }
+    OrderHistory__uset_subTotal(v_this, jm_getSubTotal_0(l_orderHistory));
+    if jexc != 0 {
+        return 0;
+    }
+    OrderHistory__uset_shippingCost(v_this, jm_getShippingCost_0(l_orderHistory));
+    if jexc != 0 {
+        return 0;
+    }
+    OrderHistory__uset_taxes(v_this, jm_getTaxes_0(l_orderHistory));
+    if jexc != 0 {
+        return 0;
+    }
+    OrderHistory__uset_total(v_this, jm_getTotal_0(l_orderHistory));
+    if jexc != 0 {
+        return 0;
+    }
+    Order__m_setUserComments_1__hO(v_this, jm_getUserComments_0(l_orderHistory));
+    if jexc != 0 {
+        return 0;
+    }
+    Order__m_setUserCancelComments_1__hO(v_this, jm_getUserCancelComments_0(l_orderHistory));
+    if jexc != 0 {
+        return 0;
+    }
+    Order__m_setStoreComments_1__hO(v_this, jm_getStoreComments_0(l_orderHistory));
+    if jexc != 0 {
+        return 0;
+    }
+    Order__m_setStoreCancelComments_1__hO(v_this, jm_getStoreCancelComments_0(l_orderHistory));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function OrderHistory__new_2(p_basketInterface: Int64, p_orderHistory: Int64): Int64 {
+    OrderHistory__clinit();
+    var v_this: Int64 = jnew(jcid_OrderHistory, jsize_OrderHistory);
+    OrderHistory__init_2(v_this, p_basketInterface, p_orderHistory);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function OrderHistory__init_b_2(v_this: Int64, p_basketInterface: Int64, p_orderHistoryHashMap: Int64): Int64 {
+    var l_basketInterface: Int64 = p_basketInterface;
+    var l_orderHistoryHashMap: Int64 = p_orderHistoryHashMap;
+    Order__init_6(v_this, jm_get_1__hS(l_orderHistoryHashMap, jgetf_NAME(StoreFrontData__s_getInstance_0())), l_basketInterface, jm_get_1__hS(l_orderHistoryHashMap, OrderData__sget_ID()), jm_get_1__hS(l_orderHistoryHashMap, ShippingMethodData__sget_NAME()), jm_get_1__hS(l_orderHistoryHashMap, jgetf_SPECIAL(EntryData__s_getInstance_0())), jm_get_1__hS(l_orderHistoryHashMap, PaymentData__sget_METHOD()));
+    if jexc != 0 {
+        return 0;
+    }
+    OrderHistory__initFields(v_this);
+    OrderHistory__uset_shippingAddress(v_this, StreetAddress__new_6(jm_get_1__hS(l_orderHistoryHashMap, ShippingAddressData__sget_NAME()), jm_get_1__hS(l_orderHistoryHashMap, ShippingAddressData__sget_STREET()), jm_get_1__hS(l_orderHistoryHashMap, ShippingAddressData__sget_CITY()), jm_get_1__hS(l_orderHistoryHashMap, ShippingAddressData__sget_STATE()), jm_get_1__hS(l_orderHistoryHashMap, ShippingAddressData__sget_CODE()), jm_get_1__hS(l_orderHistoryHashMap, ShippingAddressData__sget_COUNTRY())));
+    if jexc != 0 {
+        return 0;
+    }
+    OrderHistory__uset_billingAddress(v_this, StreetAddress__new_6(jm_get_1__hS(l_orderHistoryHashMap, BillingAddressData__sget_NAME()), jm_get_1__hS(l_orderHistoryHashMap, BillingAddressData__sget_STREET()), jm_get_1__hS(l_orderHistoryHashMap, BillingAddressData__sget_CITY()), jm_get_1__hS(l_orderHistoryHashMap, BillingAddressData__sget_STATE()), jm_get_1__hS(l_orderHistoryHashMap, BillingAddressData__sget_CODE()), jm_get_1__hS(l_orderHistoryHashMap, BillingAddressData__sget_COUNTRY())));
+    if jexc != 0 {
+        return 0;
+    }
+    OrderHistory__uset_payment(v_this, Payment__new_1(l_orderHistoryHashMap));
+    if jexc != 0 {
+        return 0;
+    }
+    OrderHistory__uset_userName(v_this, jm_get_1__hS(l_orderHistoryHashMap, UserData__sget_USERNAME()));
+    if jexc != 0 {
+        return 0;
+    }
+    OrderHistory__uset_orderDate(v_this, jm_get_1__hS(l_orderHistoryHashMap, OrderHistoryData__sget_ORDERDATE()));
+    if jexc != 0 {
+        return 0;
+    }
+    OrderHistory__uset_shipDate(v_this, jm_get_1__hS(l_orderHistoryHashMap, OrderHistoryData__sget_SHIPPEDDATE()));
+    if jexc != 0 {
+        return 0;
+    }
+    OrderHistory__uset_transDate(v_this, jm_get_1__hS(l_orderHistoryHashMap, OrderHistoryData__sget_TRANSDATE()));
+    if jexc != 0 {
+        return 0;
+    }
+    OrderHistory__uset_cancelDate(v_this, jm_get_1__hS(l_orderHistoryHashMap, OrderHistoryData__sget_CANCELDATE()));
+    if jexc != 0 {
+        return 0;
+    }
+    OrderHistory__uset_status(v_this, jm_get_1__hS(l_orderHistoryHashMap, OrderHistoryData__sget_STATUS()));
+    if jexc != 0 {
+        return 0;
+    }
+    OrderHistory__uset_subTotal(v_this, Money__new_1(jm_get_1__hS(l_orderHistoryHashMap, OrderHistoryData__sget_SUBTOTAL())));
+    if jexc != 0 {
+        return 0;
+    }
+    OrderHistory__uset_total(v_this, Money__new_1(jm_get_1__hS(l_orderHistoryHashMap, OrderHistoryData__sget_TOTAL())));
+    if jexc != 0 {
+        return 0;
+    }
+    OrderHistory__uset_shippingCost(v_this, Money__new_1(jm_get_1__hS(l_orderHistoryHashMap, OrderHistoryData__sget_SHIPPINGCOST())));
+    if jexc != 0 {
+        return 0;
+    }
+    OrderHistory__uset_taxes(v_this, Money__new_1(jm_get_1__hS(l_orderHistoryHashMap, OrderHistoryData__sget_TAX())));
+    if jexc != 0 {
+        return 0;
+    }
+    Order__m_setUserComments_1__hO(v_this, jm_get_1__hS(l_orderHistoryHashMap, OrderData__sget_CUSTOMERCOMMENT()));
+    if jexc != 0 {
+        return 0;
+    }
+    Order__m_setUserCancelComments_1__hO(v_this, jm_get_1__hS(l_orderHistoryHashMap, OrderData__sget_CUSTOMERCANCELCOMMENT()));
+    if jexc != 0 {
+        return 0;
+    }
+    Order__m_setStoreComments_1__hO(v_this, jm_get_1__hS(l_orderHistoryHashMap, OrderData__sget_STORECOMMENT()));
+    if jexc != 0 {
+        return 0;
+    }
+    Order__m_setStoreCancelComments_1__hO(v_this, jm_get_1__hS(l_orderHistoryHashMap, OrderData__sget_STORECANCELCOMMENT()));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function OrderHistory__new_b_2(p_basketInterface: Int64, p_orderHistoryHashMap: Int64): Int64 {
+    OrderHistory__clinit();
+    var v_this: Int64 = jnew(jcid_OrderHistory, jsize_OrderHistory);
+    OrderHistory__init_b_2(v_this, p_basketInterface, p_orderHistoryHashMap);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function OrderHistory__m_setUserName_1__pS(v_this: Int64, p_value: Int64): Int64 {
+    var l_value: Int64 = p_value;
+    OrderHistory__uset_userName(v_this, l_value);
+    return 0;
+}
+function OrderHistory__m_setDefaultShippingAddress_1__pO(v_this: Int64, p_shippingAddress: Int64): Int64 {
+    var l_shippingAddress: Int64 = p_shippingAddress;
+    OrderHistory__uset_shippingAddress(v_this, l_shippingAddress);
+    return 0;
+}
+function OrderHistory__m_setBillingAddress_1__pO(v_this: Int64, p_billingAddress: Int64): Int64 {
+    var l_billingAddress: Int64 = p_billingAddress;
+    OrderHistory__uset_billingAddress(v_this, l_billingAddress);
+    return 0;
+}
+function OrderHistory__m_setPaymentInfo_1__pO(v_this: Int64, p_payment: Int64): Int64 {
+    var l_payment: Int64 = p_payment;
+    OrderHistory__uset_payment(v_this, l_payment);
+    return 0;
+}
+function OrderHistory__m_setShipDate_1__pS(v_this: Int64, p_value: Int64): Int64 {
+    var l_value: Int64 = p_value;
+    OrderHistory__uset_shipDate(v_this, l_value);
+    return 0;
+}
+function OrderHistory__m_setOrderDate_1__pS(v_this: Int64, p_value: Int64): Int64 {
+    var l_value: Int64 = p_value;
+    OrderHistory__uset_orderDate(v_this, l_value);
+    return 0;
+}
+function OrderHistory__m_setTransDate_1__pS(v_this: Int64, p_value: Int64): Int64 {
+    var l_value: Int64 = p_value;
+    OrderHistory__uset_transDate(v_this, l_value);
+    return 0;
+}
+function OrderHistory__m_setCancelDate_1__pS(v_this: Int64, p_value: Int64): Int64 {
+    var l_value: Int64 = p_value;
+    OrderHistory__uset_cancelDate(v_this, l_value);
+    return 0;
+}
+function OrderHistory__m_setStatus_1__pS(v_this: Int64, p_value: Int64): Int64 {
+    var l_value: Int64 = p_value;
+    OrderHistory__uset_status(v_this, l_value);
+    return 0;
+}
+function OrderHistory__m_setSubTotal_1__pO(v_this: Int64, p_value: Int64): Int64 {
+    var l_value: Int64 = p_value;
+    OrderHistory__uset_subTotal(v_this, l_value);
+    return 0;
+}
+function OrderHistory__m_setShippingCost_1__pO(v_this: Int64, p_value: Int64): Int64 {
+    var l_value: Int64 = p_value;
+    OrderHistory__uset_shippingCost(v_this, l_value);
+    return 0;
+}
+function OrderHistory__m_setTaxes_1__pO(v_this: Int64, p_value: Int64): Int64 {
+    var l_value: Int64 = p_value;
+    OrderHistory__uset_taxes(v_this, l_value);
+    return 0;
+}
+function OrderHistory__m_setTotal_1__pO(v_this: Int64, p_value: Int64): Int64 {
+    var l_value: Int64 = p_value;
+    OrderHistory__uset_total(v_this, l_value);
+    return 0;
+}
+function OrderHistory__m_getUserName_0(v_this: Int64): Int64 {
+    return OrderHistory__uget_userName(v_this);
+}
+function OrderHistory__m_getShippingAddress_0(v_this: Int64): Int64 {
+    return OrderHistory__uget_shippingAddress(v_this);
+}
+function OrderHistory__m_getBillingAddress_0(v_this: Int64): Int64 {
+    return OrderHistory__uget_billingAddress(v_this);
+}
+function OrderHistory__m_getPaymentInfo_0(v_this: Int64): Int64 {
+    return OrderHistory__uget_payment(v_this);
+}
+function OrderHistory__m_getShipDate_0(v_this: Int64): Int64 {
+    return OrderHistory__uget_shipDate(v_this);
+}
+function OrderHistory__m_getOrderDate_0(v_this: Int64): Int64 {
+    return OrderHistory__uget_orderDate(v_this);
+}
+function OrderHistory__m_getTransDate_0(v_this: Int64): Int64 {
+    return OrderHistory__uget_transDate(v_this);
+}
+function OrderHistory__m_getCancelDate_0(v_this: Int64): Int64 {
+    return OrderHistory__uget_cancelDate(v_this);
+}
+function OrderHistory__m_getStatus_0(v_this: Int64): Int64 {
+    return OrderHistory__uget_status(v_this);
+}
+function OrderHistory__m_getSubTotal_0(v_this: Int64): Int64 {
+    return OrderHistory__uget_subTotal(v_this);
+}
+function OrderHistory__m_getShippingCost_0(v_this: Int64): Int64 {
+    return OrderHistory__uget_shippingCost(v_this);
+}
+function OrderHistory__m_getTaxes_0(v_this: Int64): Int64 {
+    return OrderHistory__uget_taxes(v_this);
+}
+function OrderHistory__m_getTotal_0(v_this: Int64): Int64 {
+    return OrderHistory__uget_total(v_this);
+}
+function OrderHistory__m_toHashMap_0(v_this: Int64): Int64 {
+    var l_hashMap: Int64 = jm_createHashMap_0(StdUtil__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    jm_put_2__hSS(l_hashMap, UserData__sget_USERNAME(), OrderHistory__uget_userName(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_put_2__hSS(l_hashMap, OrderHistoryData__sget_ORDERDATE(), OrderHistory__uget_orderDate(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_put_2__hSS(l_hashMap, OrderHistoryData__sget_SHIPPEDDATE(), OrderHistory__uget_shipDate(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_put_2__hSS(l_hashMap, OrderHistoryData__sget_TRANSDATE(), OrderHistory__uget_transDate(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_put_2__hSS(l_hashMap, OrderHistoryData__sget_CANCELDATE(), OrderHistory__uget_cancelDate(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_put_2__hSS(l_hashMap, OrderHistoryData__sget_ORDERDATEFORMATTED(), jm_toString_0(Date__new_1(jm_longValue_0(Long__new_1(OrderHistory__uget_orderDate(v_this))))));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_put_2__hSS(l_hashMap, OrderHistoryData__sget_SHIPPEDDATEFORMATTED(), jm_toString_0(Date__new_1(jm_longValue_0(Long__new_1(OrderHistory__uget_shipDate(v_this))))));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_put_2__hSS(l_hashMap, OrderHistoryData__sget_TRANSDATEFORMATTED(), jm_toString_0(Date__new_1(jm_longValue_0(Long__new_1(OrderHistory__uget_transDate(v_this))))));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_put_2__hSS(l_hashMap, OrderHistoryData__sget_CANCELDATEFORMATTED(), jm_toString_0(Date__new_1(jm_longValue_0(Long__new_1(OrderHistory__uget_cancelDate(v_this))))));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_put_2__hSS(l_hashMap, OrderHistoryData__sget_STATUS(), OrderHistory__uget_status(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_put_2__hSS(l_hashMap, OrderHistoryData__sget_SUBTOTAL(), jm_toString_0(OrderHistory__uget_subTotal(v_this)));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_put_2__hSS(l_hashMap, OrderHistoryData__sget_TOTAL(), jm_toString_0(OrderHistory__uget_total(v_this)));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_put_2__hSS(l_hashMap, OrderHistoryData__sget_SHIPPINGCOST(), jm_toString_0(OrderHistory__uget_shippingCost(v_this)));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_put_2__hSS(l_hashMap, OrderHistoryData__sget_TAX(), jm_toString_0(OrderHistory__uget_taxes(v_this)));
+    if jexc != 0 {
+        return 0;
+    }
+    return l_hashMap;
+}
+function OrderHistory__m_toXmlNode_1__pO(v_this: Int64, p_document: Int64): Int64 {
+    var l_document: Int64 = p_document;
+    var l_hashMap: Int64 = jm_toHashMap_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    var l_keySet: Int64 = jm_keySet_0(l_hashMap);
+    if jexc != 0 {
+        return 0;
+    }
+    var l_keyArray: Int64 = jm_toArray_0(l_keySet);
+    if jexc != 0 {
+        return 0;
+    }
+    var l_size: Int64 = jr_alen(l_keyArray);
+    var l_node: Int64 = jm_createElement_1__hS(l_document, OrderHistoryData__sget_ORDERHISTORY());
+    if jexc != 0 {
+        return 0;
+    }
+    jm_appendChild_1__hU(l_node, Order__m_toXmlNode_1__hO(v_this, l_document));
+    if jexc != 0 {
+        return 0;
+    }
+    var l_billingAddressNode: Int64 = jm_createElement_1__hS(l_document, BillingAddressData__sget_BILLINGADDRESS());
+    if jexc != 0 {
+        return 0;
+    }
+    jm_appendChild_1__hU(l_billingAddressNode, jm_toXmlNode_1__hO(OrderHistory__uget_billingAddress(v_this), l_document));
+    if jexc != 0 {
+        return 0;
+    }
+    var l_shippingAddressNode: Int64 = jm_createElement_1__hS(l_document, ShippingAddressData__sget_SHIPPINGADDRESS());
+    if jexc != 0 {
+        return 0;
+    }
+    jm_appendChild_1__hU(l_shippingAddressNode, jm_toXmlNode_1__hO(OrderHistory__uget_shippingAddress(v_this), l_document));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_appendChild_1__hO(l_node, l_billingAddressNode);
+    if jexc != 0 {
+        return 0;
+    }
+    jm_appendChild_1__hO(l_node, l_shippingAddressNode);
+    if jexc != 0 {
+        return 0;
+    }
+    jm_appendChild_1__hU(l_node, jm_toXmlNode_1__hO(OrderHistory__uget_payment(v_this), l_document));
+    if jexc != 0 {
+        return 0;
+    }
+    {
+        var l_i: Int64 = 0;
+        var v_jfirst_N77759: Bool = true;
+        while true {
+            if !v_jfirst_N77759 {
+                l_i = ji(l_i + 1);
+            }
+            v_jfirst_N77759 = false;
+            if !(l_i < l_size) {
+                break;
+            }
+            var l_name: Int64 = jr_aget(l_keyArray, l_i);
+            if jexc != 0 {
+                break;
+            }
+            var l_value: Int64 = jm_get_1__hS(l_hashMap, l_name);
+            if jexc != 0 {
+                break;
+            }
+            l_value = jm_getNonNull_1__hS(StringUtil__s_getInstance_0(), l_value);
+            if jexc != 0 {
+                break;
+            }
+            jm_appendChild_1__hU(l_node, ModDomHelper__s_createNameValueNodes_3__hOSS(l_document, l_name, l_value));
+            if jexc != 0 {
+                break;
+            }
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return l_node;
+}
+function OrderHistory__m_getPaymentMethod_0(v_this: Int64): Int64 {
+    return Order__m_getPaymentMethod_0(v_this);
+}
+

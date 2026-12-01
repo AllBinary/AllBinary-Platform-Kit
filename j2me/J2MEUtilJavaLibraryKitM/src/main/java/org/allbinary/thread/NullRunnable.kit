@@ -1,0 +1,47 @@
+// jpackage org.allbinary.thread
+// jclass NullRunnable extends ARunnable
+var NullRunnable__sinit: Int64 = 0;
+var NullRunnable__sv_instance: Int64 = 0;
+function NullRunnable__sget_instance(): Int64 {
+    NullRunnable__clinit();
+    return NullRunnable__sv_instance;
+}
+function NullRunnable__sset_instance(v_v: Int64): Int64 {
+    NullRunnable__clinit();
+    NullRunnable__sv_instance = v_v;
+    return v_v;
+}
+function NullRunnable__clinit(): Int64 {
+    if NullRunnable__sinit != 0 {
+        return 0;
+    }
+    NullRunnable__sinit = 1;
+    ARunnable__clinit();
+    NullRunnable__sv_instance = NullRunnable__new_0();
+    return 0;
+}
+function NullRunnable__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function NullRunnable__s_getInstance_0(): Int64 {
+    NullRunnable__clinit();
+    return NullRunnable__sget_instance();
+}
+function NullRunnable__init_0(v_this: Int64): Int64 {
+    ARunnable__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    NullRunnable__initFields(v_this);
+    return 0;
+}
+function NullRunnable__new_0(): Int64 {
+    NullRunnable__clinit();
+    var v_this: Int64 = jnew(jcid_NullRunnable, jsize_NullRunnable);
+    NullRunnable__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+

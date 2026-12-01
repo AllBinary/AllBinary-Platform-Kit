@@ -1,0 +1,68 @@
+// jpackage org.allbinary.logic.system.security.licensing
+// jclass LicenseTypeFactory extends Object
+// jfield LicenseTypeFactory UNKNOWN DEMO NORMAL
+var LicenseTypeFactory__sinit: Int64 = 0;
+var LicenseTypeFactory__sv_instance: Int64 = 0;
+function LicenseTypeFactory__sget_instance(): Int64 {
+    LicenseTypeFactory__clinit();
+    return LicenseTypeFactory__sv_instance;
+}
+function LicenseTypeFactory__sset_instance(v_v: Int64): Int64 {
+    LicenseTypeFactory__clinit();
+    LicenseTypeFactory__sv_instance = v_v;
+    return v_v;
+}
+function LicenseTypeFactory__clinit(): Int64 {
+    if LicenseTypeFactory__sinit != 0 {
+        return 0;
+    }
+    LicenseTypeFactory__sinit = 1;
+    Object__clinit();
+    LicenseTypeFactory__sv_instance = LicenseTypeFactory__new_0();
+    return 0;
+}
+function LicenseTypeFactory__initFields(v_this: Int64): Int64 {
+    LicenseTypeFactory__uset_UNKNOWN(v_this, LicenseType__new_1(jgetf_UNKNOWN(CommonStrings__s_getInstance_0())));
+    if jexc != 0 {
+        return 0;
+    }
+    LicenseTypeFactory__uset_DEMO(v_this, LicenseType__new_1(jr_str(jr_lit("Demo"))));
+    if jexc != 0 {
+        return 0;
+    }
+    LicenseTypeFactory__uset_NORMAL(v_this, LicenseType__new_1(jr_str(jr_lit("Normal"))));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function LicenseTypeFactory__init_0(v_this: Int64): Int64 {
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return LicenseTypeFactory__initFields(v_this);
+}
+function LicenseTypeFactory__new_0(): Int64 {
+    LicenseTypeFactory__clinit();
+    var v_this: Int64 = jnew(jcid_LicenseTypeFactory, jsize_LicenseTypeFactory);
+    LicenseTypeFactory__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function LicenseTypeFactory__s_getInstance_0(): Int64 {
+    LicenseTypeFactory__clinit();
+    return LicenseTypeFactory__sget_instance();
+}
+function LicenseTypeFactory__m_getInstance_1__pS(v_this: Int64, p_name: Int64): Int64 {
+    var l_name: Int64 = p_name;
+    if jm_compareTo_1__hS(jm_getName_0(LicenseTypeFactory__uget_DEMO(v_this)), l_name) == 0 {
+        return LicenseTypeFactory__uget_DEMO(v_this);
+    } else if jm_compareTo_1__hS(jm_getName_0(LicenseTypeFactory__uget_NORMAL(v_this)), l_name) == 0 {
+        return LicenseTypeFactory__uget_NORMAL(v_this);
+    }
+    return LicenseTypeFactory__uget_UNKNOWN(v_this);
+}
+

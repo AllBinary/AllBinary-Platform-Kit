@@ -1,0 +1,40 @@
+// jpackage org.allbinary.animation
+// jclass IndexedAnimationBehaviorFactory extends AnimationBehaviorFactory
+// jfield IndexedAnimationBehaviorFactory frameDelayTime loopTotal
+var IndexedAnimationBehaviorFactory__sinit: Int64 = 0;
+function IndexedAnimationBehaviorFactory__clinit(): Int64 {
+    if IndexedAnimationBehaviorFactory__sinit != 0 {
+        return 0;
+    }
+    IndexedAnimationBehaviorFactory__sinit = 1;
+    AnimationBehaviorFactory__clinit();
+    return 0;
+}
+function IndexedAnimationBehaviorFactory__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function IndexedAnimationBehaviorFactory__init_2(v_this: Int64, p_loopTotal: Int64, p_frameDelayTime: Int64): Int64 {
+    var l_loopTotal: Int64 = p_loopTotal;
+    var l_frameDelayTime: Int64 = p_frameDelayTime;
+    AnimationBehaviorFactory__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    IndexedAnimationBehaviorFactory__initFields(v_this);
+    IndexedAnimationBehaviorFactory__uset_loopTotal(v_this, l_loopTotal);
+    IndexedAnimationBehaviorFactory__uset_frameDelayTime(v_this, l_frameDelayTime);
+    return 0;
+}
+function IndexedAnimationBehaviorFactory__new_2(p_loopTotal: Int64, p_frameDelayTime: Int64): Int64 {
+    IndexedAnimationBehaviorFactory__clinit();
+    var v_this: Int64 = jnew(jcid_IndexedAnimationBehaviorFactory, jsize_IndexedAnimationBehaviorFactory);
+    IndexedAnimationBehaviorFactory__init_2(v_this, p_loopTotal, p_frameDelayTime);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function IndexedAnimationBehaviorFactory__m_getOrCreateInstance_0(v_this: Int64): Int64 {
+    return IndexedAnimationBehavior__new_2(IndexedAnimationBehaviorFactory__uget_loopTotal(v_this), IndexedAnimationBehaviorFactory__uget_frameDelayTime(v_this));
+}
+

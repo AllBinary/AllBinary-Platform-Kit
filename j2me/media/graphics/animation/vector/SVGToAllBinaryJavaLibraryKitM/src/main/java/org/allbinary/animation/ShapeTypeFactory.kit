@@ -1,0 +1,76 @@
+// jpackage org.allbinary.animation
+// jclass ShapeTypeFactory extends Object
+// jfield ShapeTypeFactory KEY_LINE KEY_CIRCLE KEY_RECTANGLE KEY_RECT LINE CIRCLE RECTANGLE
+var ShapeTypeFactory__sinit: Int64 = 0;
+var ShapeTypeFactory__sv_instance: Int64 = 0;
+function ShapeTypeFactory__sget_instance(): Int64 {
+    ShapeTypeFactory__clinit();
+    return ShapeTypeFactory__sv_instance;
+}
+function ShapeTypeFactory__sset_instance(v_v: Int64): Int64 {
+    ShapeTypeFactory__clinit();
+    ShapeTypeFactory__sv_instance = v_v;
+    return v_v;
+}
+function ShapeTypeFactory__clinit(): Int64 {
+    if ShapeTypeFactory__sinit != 0 {
+        return 0;
+    }
+    ShapeTypeFactory__sinit = 1;
+    Object__clinit();
+    ShapeTypeFactory__sv_instance = ShapeTypeFactory__new_0();
+    return 0;
+}
+function ShapeTypeFactory__initFields(v_this: Int64): Int64 {
+    ShapeTypeFactory__uset_KEY_LINE(v_this, jr_str(jr_lit("line")));
+    if jexc != 0 {
+        return 0;
+    }
+    ShapeTypeFactory__uset_KEY_CIRCLE(v_this, jr_str(jr_lit("circle")));
+    if jexc != 0 {
+        return 0;
+    }
+    ShapeTypeFactory__uset_KEY_RECTANGLE(v_this, jr_str(jr_lit("rectangle")));
+    if jexc != 0 {
+        return 0;
+    }
+    ShapeTypeFactory__uset_KEY_RECT(v_this, jr_str(jr_lit("rect")));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function ShapeTypeFactory__s_getInstance_0(): Int64 {
+    ShapeTypeFactory__clinit();
+    return ShapeTypeFactory__sget_instance();
+}
+function ShapeTypeFactory__init_0(v_this: Int64): Int64 {
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    ShapeTypeFactory__initFields(v_this);
+    ShapeTypeFactory__uset_LINE(v_this, ShapeType__new_1(ShapeTypeFactory__uget_KEY_LINE(v_this)));
+    if jexc != 0 {
+        return 0;
+    }
+    ShapeTypeFactory__uset_CIRCLE(v_this, ShapeType__new_1(ShapeTypeFactory__uget_KEY_CIRCLE(v_this)));
+    if jexc != 0 {
+        return 0;
+    }
+    ShapeTypeFactory__uset_RECTANGLE(v_this, ShapeType__new_1(ShapeTypeFactory__uget_KEY_RECTANGLE(v_this)));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function ShapeTypeFactory__new_0(): Int64 {
+    ShapeTypeFactory__clinit();
+    var v_this: Int64 = jnew(jcid_ShapeTypeFactory, jsize_ShapeTypeFactory);
+    ShapeTypeFactory__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+

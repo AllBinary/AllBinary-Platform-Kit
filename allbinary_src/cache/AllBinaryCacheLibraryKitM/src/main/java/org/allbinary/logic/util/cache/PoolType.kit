@@ -1,0 +1,42 @@
+// jpackage org.allbinary.logic.util.cache
+// jclass PoolType extends Object
+// jfield PoolType cacheType
+var PoolType__sinit: Int64 = 0;
+function PoolType__clinit(): Int64 {
+    if PoolType__sinit != 0 {
+        return 0;
+    }
+    PoolType__sinit = 1;
+    Object__clinit();
+    return 0;
+}
+function PoolType__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function PoolType__init_1(v_this: Int64, p_cacheType: Int64): Int64 {
+    var l_cacheType: Int64 = p_cacheType;
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    PoolType__initFields(v_this);
+    PoolType__uset_cacheType(v_this, l_cacheType);
+    return 0;
+}
+function PoolType__new_1(p_cacheType: Int64): Int64 {
+    PoolType__clinit();
+    var v_this: Int64 = jnew(jcid_PoolType, jsize_PoolType);
+    PoolType__init_1(v_this, p_cacheType);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function PoolType__m_getCacheType_0(v_this: Int64): Int64 {
+    return PoolType__uget_cacheType(v_this);
+}
+function PoolType__m_toString_0(v_this: Int64): Int64 {
+    var l_POOL_TYPE: Int64 = jr_str(jr_lit("PoolType: "));
+    return jr_concat(l_POOL_TYPE, jm_toString_0(jm_getCacheType_0(v_this)));
+}
+

@@ -1,0 +1,95 @@
+// jpackage org.allbinary.media.graphics.geography.map.racetrack
+// jclass RaceTracksPathPrinter extends Object
+var RaceTracksPathPrinter__sinit: Int64 = 0;
+function RaceTracksPathPrinter__clinit(): Int64 {
+    if RaceTracksPathPrinter__sinit != 0 {
+        return 0;
+    }
+    RaceTracksPathPrinter__sinit = 1;
+    Object__clinit();
+    return 0;
+}
+function RaceTracksPathPrinter__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function RaceTracksPathPrinter__init_0(v_this: Int64): Int64 {
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return RaceTracksPathPrinter__initFields(v_this);
+}
+function RaceTracksPathPrinter__new_0(): Int64 {
+    RaceTracksPathPrinter__clinit();
+    var v_this: Int64 = jnew(jcid_RaceTracksPathPrinter, jsize_RaceTracksPathPrinter);
+    RaceTracksPathPrinter__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function RaceTracksPathPrinter__m_printPath_1__pO(v_this: Int64, p_list: Int64): Int64 {
+    var l_list: Int64 = p_list;
+    var l_size: Int64 = jm_size_0(l_list);
+    if jexc != 0 {
+        return 0;
+    }
+    {
+        var l_index: Int64 = 0;
+        var v_jfirst_N67053: Bool = true;
+        while true {
+            if !v_jfirst_N67053 {
+                l_index = ji(l_index + 1);
+            }
+            v_jfirst_N67053 = false;
+            if !(l_index < l_size) {
+                break;
+            }
+            var l_anyType: Int64 = jm_get_1__hI(l_list, l_index);
+            if jexc != 0 {
+                break;
+            }
+            PreLogUtil__s_put_3__hSOS(jm_toString_0(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), jr_str(jr_lit("pathList.add(cellPositionFactory.getInstance"))), jm_toString_0(l_anyType)), jr_str(jr_lit(");")))), v_this, jr_str(jr_lit("printPath")));
+            if jexc != 0 {
+                break;
+            }
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function RaceTracksPathPrinter__m_printPaths_1__pO(v_this: Int64, p_list: Int64): Int64 {
+    var l_list: Int64 = p_list;
+    var l_size: Int64 = jm_size_0(l_list);
+    if jexc != 0 {
+        return 0;
+    }
+    {
+        var l_index: Int64 = 0;
+        var v_jfirst_N67383: Bool = true;
+        while true {
+            if !v_jfirst_N67383 {
+                l_index = ji(l_index + 1);
+            }
+            v_jfirst_N67383 = false;
+            if !(l_index < l_size) {
+                break;
+            }
+            jr_println(jm_toString_0(jm_append_1__hS(jm_appendint_1__hI(jm_append_1__hS(StringMaker__new_0(), jr_str(jr_lit(" Path "))), l_index), jgetf_COLON_SEP(CommonLabels__s_getInstance_0()))));
+            if jexc != 0 {
+                break;
+            }
+            jm_printPath_1__hO(v_this, jm_get_1__hI(l_list, l_index));
+            if jexc != 0 {
+                break;
+            }
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+

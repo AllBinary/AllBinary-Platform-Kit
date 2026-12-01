@@ -1,0 +1,85 @@
+// jpackage org.allbinary.content
+// jclass NotificationUtil extends Object
+// jfield NotificationUtil notificationManager
+var NotificationUtil__sinit: Int64 = 0;
+var NotificationUtil__sv_SINGLETON: Int64 = 0;
+function NotificationUtil__sget_SINGLETON(): Int64 {
+    NotificationUtil__clinit();
+    return NotificationUtil__sv_SINGLETON;
+}
+function NotificationUtil__sset_SINGLETON(v_v: Int64): Int64 {
+    NotificationUtil__clinit();
+    NotificationUtil__sv_SINGLETON = v_v;
+    return v_v;
+}
+function NotificationUtil__clinit(): Int64 {
+    if NotificationUtil__sinit != 0 {
+        return 0;
+    }
+    NotificationUtil__sinit = 1;
+    Object__clinit();
+    NotificationUtil__sv_SINGLETON = NotificationUtil__new_0();
+    return 0;
+}
+function NotificationUtil__initFields(v_this: Int64): Int64 {
+    NotificationUtil__uset_notificationManager(v_this, jm_getSystemService_1__hU(jm_getContext_0(ResourceUtil__s_getInstance_0()), Context__sget_NOTIFICATION_SERVICE()));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function NotificationUtil__init_0(v_this: Int64): Int64 {
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return NotificationUtil__initFields(v_this);
+}
+function NotificationUtil__new_0(): Int64 {
+    NotificationUtil__clinit();
+    var v_this: Int64 = jnew(jcid_NotificationUtil, jsize_NotificationUtil);
+    NotificationUtil__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function NotificationUtil__s_getInstance_0(): Int64 {
+    NotificationUtil__clinit();
+    return NotificationUtil__sget_SINGLETON();
+}
+function NotificationUtil__m_notify_3__pOSS(v_this: Int64, p_command: Int64, p_resource: Int64, p_message: Int64): Int64 {
+    var l_command: Int64 = p_command;
+    var l_resource: Int64 = p_resource;
+    var l_message: Int64 = p_message;
+    var l_context: Int64 = jm_getContext_0(ResourceUtil__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    var l_intent: Int64 = jm_getIntent_1__hO(CommandUriAction__s_getInstance_0(), l_command);
+    if jexc != 0 {
+        return 0;
+    }
+    var l_integer: Int64 = jm_getResourceId_1__hS(ResourceUtil__s_getInstance_0(), l_resource);
+    if jexc != 0 {
+        return 0;
+    }
+    var l_notification: Int64 = Notification__new_3(jm_intValue_0(l_integer), l_message, System__s_currentTimeMillis_0());
+    if jexc != 0 {
+        return 0;
+    }
+    var l_pendingIntent: Int64 = PendingIntent__s_getActivity_4__hOIOI(l_context, 0, l_intent, 0);
+    if jexc != 0 {
+        return 0;
+    }
+    jm_setLatestEventInfo_4__hOSSO(l_notification, l_context, jm_getLabel_0(l_command), l_message, l_pendingIntent);
+    if jexc != 0 {
+        return 0;
+    }
+    jm_notify_2__hIO(NotificationUtil__uget_notificationManager(v_this), jm_hashCode_1__hO(TsUtil__s_getInstance_0(), l_command), l_notification);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+

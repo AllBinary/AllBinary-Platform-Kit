@@ -1,0 +1,132 @@
+// jpackage org.allbinary.logic.system.security.crypt
+// jclass WeakCrypt extends Object
+// jfield WeakCrypt tsUtil abCrypt
+var WeakCrypt__sinit: Int64 = 0;
+var WeakCrypt__sv_keys: Int64 = 0;
+function WeakCrypt__sget_keys(): Int64 {
+    WeakCrypt__clinit();
+    return WeakCrypt__sv_keys;
+}
+function WeakCrypt__sset_keys(v_v: Int64): Int64 {
+    WeakCrypt__clinit();
+    WeakCrypt__sv_keys = v_v;
+    return v_v;
+}
+var WeakCrypt__sv_KEYMAX: Int64 = 0;
+function WeakCrypt__sget_KEYMAX(): Int64 {
+    WeakCrypt__clinit();
+    return WeakCrypt__sv_KEYMAX;
+}
+function WeakCrypt__sset_KEYMAX(v_v: Int64): Int64 {
+    WeakCrypt__clinit();
+    WeakCrypt__sv_KEYMAX = v_v;
+    return v_v;
+}
+function WeakCrypt__clinit(): Int64 {
+    if WeakCrypt__sinit != 0 {
+        return 0;
+    }
+    WeakCrypt__sinit = 1;
+    Object__clinit();
+    WeakCrypt__sv_keys = jr_arrayOfStack(jk_bp0(jr_str(jr_lit("qwres6qewrupoi1132790jfahleavi89398"))) && jk_bp(jr_str(jr_lit("143uk32lngf8675gt1tv9214uvt924ut9u9"))) && jk_bp(jr_str(jr_lit("12kvjlvlkv11445v12951v512v9m51295v1"))) && jk_bp(jr_str(jr_lit("gampipoiupg4g43y5u238tu2485u20u0932"))) && jk_bp(jr_str(jr_lit("a93u5uu02s2d2g3259u4395u409u093u9vu"))) && jk_bp(jr_str(jr_lit("nlkxzj90je3mln9l8l89qjf0j3v50j23r9j"))) && jk_bp(jr_str(jr_lit("2lk5fn5j23nr8f0233vq35n23jn58vhy843"))) && jk_bp(jr_str(jr_lit("9q24334m598t092tkn2iv0982456n425j9g"))) && jk_bp(jr_str(jr_lit("5m9uvmt9436243m5v34g09d43i52ki35g99"))) && jk_bp(jr_str(jr_lit("n123lr1iubiu2br32lv32rbu23b32ub2rlb"))) && jk_bp(jr_str(jr_lit("va0u0iovji2ojpvj2oij22poiu4ov2uv28v"))) && jk_bp(jr_str(jr_lit("bkk80gn2v9uc902340ut209pcup0u09utc9"))) && jk_bp(jr_str(jr_lit("mn32m32neee23c42fn32nf3mf2n3fn2m3fm"))) && jk_bp(jr_str(jr_lit("zcxpozo3423voizupovsijevnv3n33o33n3"))) && jk_bp(jr_str(jr_lit("v0345324thv93h03893893vh893v8h3vhzz"))) && jk_bp(jr_str(jr_lit("v8na898v8wyef9ty39yv98yaw39yeeyf8ye"))) && jk_bp(jr_str(jr_lit("45zd36d34jg09434hfshp8uj9sy8s7cyr78"))) && jk_bp(jr_str(jr_lit("b098yy0908vdvh983b2lb327980a76s5e5e"))) && jk_bp(jr_str(jr_lit("v90y9v9p8y3r98pagsdgsagyr6y3985yhfh"))) && jk_bp(jr_str(jr_lit("vblkzhhzp8yvzi8u4t9856456zy3rv8a388"))) && jk_bp(jr_str(jr_lit("da7696023rgf28dssfa98asd879hg32hewe"))) && jk_bp(jr_str(jr_lit("afo7d6ffkjb3jr3i34gb24ytuvu3jr3uryf"))) && jk_bp(jr_str(jr_lit("4gijvqo8vq984hv984hj5j3511h832hf833"))));
+    WeakCrypt__sv_KEYMAX = jr_alen(WeakCrypt__sget_keys());
+    return 0;
+}
+function WeakCrypt__initFields(v_this: Int64): Int64 {
+    WeakCrypt__uset_tsUtil(v_this, TsUtil__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    WeakCrypt__uset_abCrypt(v_this, AbCrypt__new_1(jgetf_DES(KeySpecFactory__s_getInstance_0())));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function WeakCrypt__init_1(v_this: Int64, p_key: Int64): Int64 {
+    var l_key: Int64 = p_key;
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    WeakCrypt__initFields(v_this);
+    while true {
+        jm_init_1__hU(WeakCrypt__uget_abCrypt(v_this), jr_aget(WeakCrypt__sget_keys(), l_key));
+        if jexc != 0 {
+            break;
+        }
+        break;
+    }
+    if jexc != 0 && jr_catch(jcid_Exception) {
+        var l_e: Int64 = jexc;
+        jexc = 0;
+        var l_commonStrings: Int64 = CommonStrings__s_getInstance_0();
+        if jexc != 0 {
+            return 0;
+        }
+        PreLogUtil__s_putOE_4__hSOSU(jgetf_EXCEPTION(l_commonStrings), v_this, jr_str(jr_lit("SuperCrypt(key)")), l_e);
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function WeakCrypt__new_1(p_key: Int64): Int64 {
+    WeakCrypt__clinit();
+    var v_this: Int64 = jnew(jcid_WeakCrypt, jsize_WeakCrypt);
+    WeakCrypt__init_1(v_this, p_key);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function WeakCrypt__m_encrypt_1__pS(v_this: Int64, p_value: Int64): Int64 {
+    var l_value: Int64 = p_value;
+    while true {
+        var l_crypted: Int64 = jm_encrypt_1__hU(WeakCrypt__uget_abCrypt(v_this), jm_getByteArray_1__hS(WeakCrypt__uget_tsUtil(v_this), l_value));
+        if jexc != 0 {
+            break;
+        }
+        return DatabaseEncoder__s_encode_1__hA(l_crypted);
+    }
+    if jexc != 0 && jr_catch(jcid_Exception) {
+        var l_e: Int64 = jexc;
+        jexc = 0;
+        PreLogUtil__s_putOE_4__hSOSU(jr_str(jr_lit("Encrypt Failed")), v_this, jr_str(jr_lit("encrypt")), l_e);
+        if jexc != 0 {
+            return 0;
+        }
+        return jgetf_EMPTY_STRING(StringUtil__s_getInstance_0());
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function WeakCrypt__m_decrypt_1__pS(v_this: Int64, p_value: Int64): Int64 {
+    var l_value: Int64 = p_value;
+    while true {
+        var l_decrypted: Int64 = jm_decrypt_1__hU(WeakCrypt__uget_abCrypt(v_this), DatabaseEncoder__s_decode_1__hS(l_value));
+        if jexc != 0 {
+            break;
+        }
+        return jr_newString1(l_decrypted);
+    }
+    if jexc != 0 && jr_catch(jcid_Exception) {
+        var l_e: Int64 = jexc;
+        jexc = 0;
+        PreLogUtil__s_putOE_4__hSOSU(jr_str(jr_lit("decrypt Failed")), v_this, jr_str(jr_lit("decrypt")), l_e);
+        if jexc != 0 {
+            return 0;
+        }
+        return jgetf_EMPTY_STRING(StringUtil__s_getInstance_0());
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+

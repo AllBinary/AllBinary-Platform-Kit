@@ -1,0 +1,86 @@
+// jpackage org.allbinary.media.audio
+// jclass PlayerStateUtil extends Object
+// jfield PlayerStateUtil commonStrings UNREALIZED REALIZED PREFETCHED STARTED CLOSED
+var PlayerStateUtil__sinit: Int64 = 0;
+var PlayerStateUtil__sv_instance: Int64 = 0;
+function PlayerStateUtil__sget_instance(): Int64 {
+    PlayerStateUtil__clinit();
+    return PlayerStateUtil__sv_instance;
+}
+function PlayerStateUtil__sset_instance(v_v: Int64): Int64 {
+    PlayerStateUtil__clinit();
+    PlayerStateUtil__sv_instance = v_v;
+    return v_v;
+}
+function PlayerStateUtil__clinit(): Int64 {
+    if PlayerStateUtil__sinit != 0 {
+        return 0;
+    }
+    PlayerStateUtil__sinit = 1;
+    Object__clinit();
+    PlayerStateUtil__sv_instance = PlayerStateUtil__new_0();
+    return 0;
+}
+function PlayerStateUtil__initFields(v_this: Int64): Int64 {
+    PlayerStateUtil__uset_commonStrings(v_this, CommonStrings__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    PlayerStateUtil__uset_UNREALIZED(v_this, jr_str(jr_lit("UNREALIZED")));
+    if jexc != 0 {
+        return 0;
+    }
+    PlayerStateUtil__uset_REALIZED(v_this, jr_str(jr_lit("REALIZED")));
+    if jexc != 0 {
+        return 0;
+    }
+    PlayerStateUtil__uset_PREFETCHED(v_this, jr_str(jr_lit("PREFETCHED")));
+    if jexc != 0 {
+        return 0;
+    }
+    PlayerStateUtil__uset_STARTED(v_this, jr_str(jr_lit("STARTED")));
+    if jexc != 0 {
+        return 0;
+    }
+    PlayerStateUtil__uset_CLOSED(v_this, jr_str(jr_lit("CLOSED")));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function PlayerStateUtil__init_0(v_this: Int64): Int64 {
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return PlayerStateUtil__initFields(v_this);
+}
+function PlayerStateUtil__new_0(): Int64 {
+    PlayerStateUtil__clinit();
+    var v_this: Int64 = jnew(jcid_PlayerStateUtil, jsize_PlayerStateUtil);
+    PlayerStateUtil__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function PlayerStateUtil__s_getInstance_0(): Int64 {
+    PlayerStateUtil__clinit();
+    return PlayerStateUtil__sget_instance();
+}
+function PlayerStateUtil__m_convert_1__pI(v_this: Int64, p_state: Int64): Int64 {
+    var l_state: Int64 = p_state;
+    if l_state == Player__sget_UNREALIZED() {
+        return PlayerStateUtil__uget_UNREALIZED(v_this);
+    } else if l_state == Player__sget_REALIZED() {
+        return PlayerStateUtil__uget_REALIZED(v_this);
+    } else if l_state == Player__sget_PREFETCHED() {
+        return PlayerStateUtil__uget_PREFETCHED(v_this);
+    } else if l_state == Player__sget_STARTED() {
+        return PlayerStateUtil__uget_STARTED(v_this);
+    } else if l_state == Player__sget_CLOSED() {
+        return PlayerStateUtil__uget_CLOSED(v_this);
+    }
+    return jgetf_UNKNOWN(PlayerStateUtil__uget_commonStrings(v_this));
+}
+

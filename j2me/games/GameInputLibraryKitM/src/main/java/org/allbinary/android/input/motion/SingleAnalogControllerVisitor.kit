@@ -1,0 +1,48 @@
+// jpackage org.allbinary.android.input.motion
+// jclass SingleAnalogControllerVisitor extends AnalogControllerVisitor
+// jfield SingleAnalogControllerVisitor playerInputId
+var SingleAnalogControllerVisitor__sinit: Int64 = 0;
+function SingleAnalogControllerVisitor__clinit(): Int64 {
+    if SingleAnalogControllerVisitor__sinit != 0 {
+        return 0;
+    }
+    SingleAnalogControllerVisitor__sinit = 1;
+    AnalogControllerVisitor__clinit();
+    return 0;
+}
+function SingleAnalogControllerVisitor__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function SingleAnalogControllerVisitor__init_1(v_this: Int64, p_playerInputId: Int64): Int64 {
+    var l_playerInputId: Int64 = p_playerInputId;
+    AnalogControllerVisitor__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    SingleAnalogControllerVisitor__initFields(v_this);
+    SingleAnalogControllerVisitor__uset_playerInputId(v_this, l_playerInputId);
+    return 0;
+}
+function SingleAnalogControllerVisitor__new_1(p_playerInputId: Int64): Int64 {
+    SingleAnalogControllerVisitor__clinit();
+    var v_this: Int64 = jnew(jcid_SingleAnalogControllerVisitor, jsize_SingleAnalogControllerVisitor);
+    SingleAnalogControllerVisitor__init_1(v_this, p_playerInputId);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function SingleAnalogControllerVisitor__m_process_2__pOO(v_this: Int64, p_allbinaryLayerManager: Int64, p_analogLocationInputProcessor: Int64): Int64 {
+    var l_allbinaryLayerManager: Int64 = p_allbinaryLayerManager;
+    var l_analogLocationInputProcessor: Int64 = p_analogLocationInputProcessor;
+    var l_analogLocationInput: Int64 = jm_getInstanceForPlayer_1__hI(AnalogLocationInputFactory__s_getInstance_0(), SingleAnalogControllerVisitor__uget_playerInputId(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_process_2__hOO(l_analogLocationInputProcessor, l_allbinaryLayerManager, l_analogLocationInput);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+

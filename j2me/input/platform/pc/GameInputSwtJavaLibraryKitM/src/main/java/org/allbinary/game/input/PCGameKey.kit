@@ -1,0 +1,61 @@
+// jpackage org.allbinary.game.input
+// jclass PCGameKey extends Input
+var PCGameKey__sinit: Int64 = 0;
+function PCGameKey__clinit(): Int64 {
+    if PCGameKey__sinit != 0 {
+        return 0;
+    }
+    PCGameKey__sinit = 1;
+    Input__clinit();
+    return 0;
+}
+function PCGameKey__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function PCGameKey__init_2(v_this: Int64, p_keyCode: Int64, p_name: Int64): Int64 {
+    var l_keyCode: Int64 = p_keyCode;
+    var l_name: Int64 = p_name;
+    Input__init_2(v_this, l_keyCode, l_name);
+    if jexc != 0 {
+        return 0;
+    }
+    PCGameKey__initFields(v_this);
+    var l_id: Int64 = jm_getId_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    if jk_ge(l_id, 0) {
+        jm_add_2__hIO(InputFactory__s_getInstance_0(), l_id, v_this);
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    return 0;
+}
+function PCGameKey__new_2(p_keyCode: Int64, p_name: Int64): Int64 {
+    PCGameKey__clinit();
+    var v_this: Int64 = jnew(jcid_PCGameKey, jsize_PCGameKey);
+    PCGameKey__init_2(v_this, p_keyCode, p_name);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function PCGameKey__m_toString_0(v_this: Int64): Int64 {
+    return jr_concat(jr_str(jr_lit("PCGameKey: ")), Input__m_toString_0(v_this));
+}
+function PCGameKey__s_getString_1__pI(p_keyCode: Int64): Int64 {
+    PCGameKey__clinit();
+    var l_keyCode: Int64 = p_keyCode;
+    var l_input: Int64 = jm_getInstanceById_1__hI(InputFactory__s_getInstance_0(), l_keyCode);
+    if jexc != 0 {
+        return 0;
+    }
+    if l_input != 0 {
+        return jm_getName_0(l_input);
+    } else {
+        return jgetf_EMPTY_STRING(StringUtil__s_getInstance_0());
+    }
+    return 0;
+}
+

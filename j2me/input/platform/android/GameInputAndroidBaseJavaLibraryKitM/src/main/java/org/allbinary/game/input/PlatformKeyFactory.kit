@@ -1,0 +1,93 @@
+// jpackage org.allbinary.game.input
+// jclass PlatformKeyFactory extends Object
+// jfield PlatformKeyFactory androidKeyFactory
+var PlatformKeyFactory__sinit: Int64 = 0;
+var PlatformKeyFactory__sv_instance: Int64 = 0;
+function PlatformKeyFactory__sget_instance(): Int64 {
+    PlatformKeyFactory__clinit();
+    return PlatformKeyFactory__sv_instance;
+}
+function PlatformKeyFactory__sset_instance(v_v: Int64): Int64 {
+    PlatformKeyFactory__clinit();
+    PlatformKeyFactory__sv_instance = v_v;
+    return v_v;
+}
+function PlatformKeyFactory__clinit(): Int64 {
+    if PlatformKeyFactory__sinit != 0 {
+        return 0;
+    }
+    PlatformKeyFactory__sinit = 1;
+    Object__clinit();
+    PlatformKeyFactory__sv_instance = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0());
+    return 0;
+}
+function PlatformKeyFactory__initFields(v_this: Int64): Int64 {
+    PlatformKeyFactory__uset_androidKeyFactory(v_this, ActivityFractureControllerUtilFactory__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function PlatformKeyFactory__init_0(v_this: Int64): Int64 {
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return PlatformKeyFactory__initFields(v_this);
+}
+function PlatformKeyFactory__new_0(): Int64 {
+    PlatformKeyFactory__clinit();
+    var v_this: Int64 = jnew(jcid_PlatformKeyFactory, jsize_PlatformKeyFactory);
+    PlatformKeyFactory__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function PlatformKeyFactory__s_getInstance_0(): Int64 {
+    PlatformKeyFactory__clinit();
+    if PlatformKeyFactory__sget_instance() == jgetf_NULL_OBJECT(NullUtil__s_getInstance_0()) {
+        PlatformKeyFactory__sset_instance(PlatformKeyFactory__new_0());
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    return PlatformKeyFactory__sget_instance();
+}
+function PlatformKeyFactory__m_getString_1__pI(v_this: Int64, p_keyCode: Int64): Int64 {
+    var l_keyCode: Int64 = p_keyCode;
+    return AndroidGameKey__s_getString_1__hI(l_keyCode);
+}
+function PlatformKeyFactory__m_isSubmission_1__pO(v_this: Int64, p_input: Int64): Int64 {
+    var l_input: Int64 = p_input;
+    return jm_isSubmission_1__hO(PlatformKeyFactory__uget_androidKeyFactory(v_this), l_input);
+}
+function PlatformKeyFactory__m_isDelete_1__pO(v_this: Int64, p_input: Int64): Int64 {
+    var l_input: Int64 = p_input;
+    return jm_isDelete_1__hO(PlatformKeyFactory__uget_androidKeyFactory(v_this), l_input);
+}
+function PlatformKeyFactory__m_isBackSpace_1__pO(v_this: Int64, p_input: Int64): Int64 {
+    var l_input: Int64 = p_input;
+    return jm_isBackSpace_1__hO(PlatformKeyFactory__uget_androidKeyFactory(v_this), l_input);
+}
+function PlatformKeyFactory__m_isLeft_1__pO(v_this: Int64, p_input: Int64): Int64 {
+    var l_input: Int64 = p_input;
+    return jm_isLeft_1__hO(PlatformKeyFactory__uget_androidKeyFactory(v_this), l_input);
+}
+function PlatformKeyFactory__m_isRight_1__pO(v_this: Int64, p_input: Int64): Int64 {
+    var l_input: Int64 = p_input;
+    return jm_isRight_1__hO(PlatformKeyFactory__uget_androidKeyFactory(v_this), l_input);
+}
+function PlatformKeyFactory__m_isUp_1__pO(v_this: Int64, p_input: Int64): Int64 {
+    var l_input: Int64 = p_input;
+    return jm_isUp_1__hO(PlatformKeyFactory__uget_androidKeyFactory(v_this), l_input);
+}
+function PlatformKeyFactory__m_isDown_1__pO(v_this: Int64, p_input: Int64): Int64 {
+    var l_input: Int64 = p_input;
+    return jm_isDown_1__hO(PlatformKeyFactory__uget_androidKeyFactory(v_this), l_input);
+}
+function PlatformKeyFactory__m_isEnter_1__pO(v_this: Int64, p_input: Int64): Int64 {
+    var l_input: Int64 = p_input;
+    return jm_isEnter_1__hO(PlatformKeyFactory__uget_androidKeyFactory(v_this), l_input);
+}
+

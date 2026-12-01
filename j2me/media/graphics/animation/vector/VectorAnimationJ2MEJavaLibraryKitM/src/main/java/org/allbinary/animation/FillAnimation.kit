@@ -1,0 +1,115 @@
+// jpackage org.allbinary.animation
+// jclass FillAnimation extends IndexedAnimation
+// jfield FillAnimation pixelBuffer width height
+var FillAnimation__sinit: Int64 = 0;
+function FillAnimation__clinit(): Int64 {
+    if FillAnimation__sinit != 0 {
+        return 0;
+    }
+    FillAnimation__sinit = 1;
+    IndexedAnimation__clinit();
+    return 0;
+}
+function FillAnimation__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function FillAnimation__init_4(v_this: Int64, p_pixelBuffer: Int64, p_width: Int64, p_height: Int64, p_animationBehavior: Int64): Int64 {
+    var l_pixelBuffer: Int64 = p_pixelBuffer;
+    var l_width: Int64 = p_width;
+    var l_height: Int64 = p_height;
+    var l_animationBehavior: Int64 = p_animationBehavior;
+    IndexedAnimation__init_1(v_this, l_animationBehavior);
+    if jexc != 0 {
+        return 0;
+    }
+    FillAnimation__initFields(v_this);
+    FillAnimation__uset_width(v_this, 100);
+    FillAnimation__uset_height(v_this, 100);
+    FillAnimation__uset_pixelBuffer(v_this, l_pixelBuffer);
+    return 0;
+}
+function FillAnimation__new_4(p_pixelBuffer: Int64, p_width: Int64, p_height: Int64, p_animationBehavior: Int64): Int64 {
+    FillAnimation__clinit();
+    var v_this: Int64 = jnew(jcid_FillAnimation, jsize_FillAnimation);
+    FillAnimation__init_4(v_this, p_pixelBuffer, p_width, p_height, p_animationBehavior);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function FillAnimation__m_setBasicColorP_1__pO(v_this: Int64, p_basicColor: Int64): Int64 {
+    var l_basicColor: Int64 = p_basicColor;
+    var l_changed: Int64 = 0;
+    if jm_getBasicColorP_0(v_this) == 0 || jm_intValue_0(jm_getBasicColorP_0(v_this)) != jm_intValue_0(l_basicColor) {
+        l_changed = 1;
+    }
+    IndexedAnimation__m_setBasicColorP_1__hO(v_this, l_basicColor);
+    if jexc != 0 {
+        return 0;
+    }
+    if jt(l_changed) {
+        jm_updateModifiers_0(v_this);
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    return 0;
+}
+function FillAnimation__m_changeBasicColor_1__pO(v_this: Int64, p_basicColor: Int64): Int64 {
+    var l_basicColor: Int64 = p_basicColor;
+    var l_changed: Int64 = 0;
+    if jm_getChangeBasicColor_0(v_this) == 0 || jm_intValue_0(jm_getChangeBasicColor_0(v_this)) != jm_intValue_0(l_basicColor) {
+        l_changed = 1;
+    }
+    IndexedAnimation__m_changeBasicColor_1__hO(v_this, l_basicColor);
+    if jexc != 0 {
+        return 0;
+    }
+    if jt(l_changed) {
+        jm_updateModifiers_0(v_this);
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    return 0;
+}
+function FillAnimation__m_setAlpha_1__pI(v_this: Int64, p_alpha: Int64): Int64 {
+    var l_alpha: Int64 = p_alpha;
+    var l_changed: Int64 = 0;
+    if FillAnimation__uget_alphaP(v_this) != l_alpha {
+        l_changed = 1;
+    }
+    IndexedAnimation__m_setAlpha_1__hI(v_this, l_alpha);
+    if jexc != 0 {
+        return 0;
+    }
+    if jt(l_changed) {
+        jm_updateModifiers_0(v_this);
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    return 0;
+}
+function FillAnimation__m_setScale_2__pDD(v_this: Int64, p_scaleX: Int64, p_scaleY: Int64): Int64 {
+    var l_scaleX: Int64 = p_scaleX;
+    var l_scaleY: Int64 = p_scaleY;
+    return 0;
+}
+function FillAnimation__m_setMaxScale_2__pDD(v_this: Int64, p_maxScaleX: Int64, p_maxScaleY: Int64): Int64 {
+    var l_maxScaleX: Int64 = p_maxScaleX;
+    var l_maxScaleY: Int64 = p_maxScaleY;
+    return 0;
+}
+function FillAnimation__m_updateModifiers_0(v_this: Int64): Int64 {
+    return 0;
+}
+function FillAnimation__m_paint_1__pO(v_this: Int64, p_g: Int64): Int64 {
+    var l_g: Int64 = p_g;
+    jm_drawRGB_8__hAIIIIIIZ(l_g, FillAnimation__uget_pixelBuffer(v_this), 0, FillAnimation__uget_width(v_this), 0, 0, FillAnimation__uget_width(v_this), FillAnimation__uget_height(v_this), 1);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+

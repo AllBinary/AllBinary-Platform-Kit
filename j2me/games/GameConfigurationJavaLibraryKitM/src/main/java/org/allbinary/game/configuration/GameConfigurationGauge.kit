@@ -1,0 +1,33 @@
+// jpackage org.allbinary.game.configuration
+// jclass GameConfigurationGauge extends Gauge
+var GameConfigurationGauge__sinit: Int64 = 0;
+function GameConfigurationGauge__clinit(): Int64 {
+    if GameConfigurationGauge__sinit != 0 {
+        return 0;
+    }
+    GameConfigurationGauge__sinit = 1;
+    Gauge__clinit();
+    return 0;
+}
+function GameConfigurationGauge__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function GameConfigurationGauge__init_1(v_this: Int64, p_gameConfiguration: Int64): Int64 {
+    var l_gameConfiguration: Int64 = p_gameConfiguration;
+    Gauge__init_4(v_this, jm_getName_0(l_gameConfiguration), jm_booleanValue_0(jm_isModifiable_0(l_gameConfiguration)), ji(jm_intValue_0(jm_getMaxValue_0(l_gameConfiguration)) - jm_intValue_0(jm_getMinValue_0(l_gameConfiguration))), ji(jm_intValue_0(jm_getValue_0(l_gameConfiguration)) - jm_intValue_0(jm_getMinValue_0(l_gameConfiguration))));
+    if jexc != 0 {
+        return 0;
+    }
+    GameConfigurationGauge__initFields(v_this);
+    return 0;
+}
+function GameConfigurationGauge__new_1(p_gameConfiguration: Int64): Int64 {
+    GameConfigurationGauge__clinit();
+    var v_this: Int64 = jnew(jcid_GameConfigurationGauge, jsize_GameConfigurationGauge);
+    GameConfigurationGauge__init_1(v_this, p_gameConfiguration);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+

@@ -1,0 +1,109 @@
+// jpackage org.allbinary.logic.system.loader
+// jclass NativeLibraryHelperWrapper extends Object
+// jfield NativeLibraryHelperWrapper libraryName loader anyType
+var NativeLibraryHelperWrapper__sinit: Int64 = 0;
+function NativeLibraryHelperWrapper__clinit(): Int64 {
+    if NativeLibraryHelperWrapper__sinit != 0 {
+        return 0;
+    }
+    NativeLibraryHelperWrapper__sinit = 1;
+    Object__clinit();
+    return 0;
+}
+function NativeLibraryHelperWrapper__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function NativeLibraryHelperWrapper__init_1(v_this: Int64, p_libraryName: Int64): Int64 {
+    var l_libraryName: Int64 = p_libraryName;
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    NativeLibraryHelperWrapper__initFields(v_this);
+    jm_setLibraryName_1__hS(v_this, l_libraryName);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function NativeLibraryHelperWrapper__new_1(p_libraryName: Int64): Int64 {
+    NativeLibraryHelperWrapper__clinit();
+    var v_this: Int64 = jnew(jcid_NativeLibraryHelperWrapper, jsize_NativeLibraryHelperWrapper);
+    NativeLibraryHelperWrapper__init_1(v_this, p_libraryName);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function NativeLibraryHelperWrapper__m_load_0(v_this: Int64): Int64 {
+    var l_params: Int64 = jr_newArray(1);
+    if jexc != 0 {
+        return 0;
+    }
+    jr_aset(l_params, 0, jm_getLibraryName_0(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    var l_classes: Int64 = jr_newArray(1);
+    if jexc != 0 {
+        return 0;
+    }
+    jr_aset(l_classes, 0, jr_classNameOf(jm_getLibraryName_0(v_this)));
+    if jexc != 0 {
+        return 0;
+    }
+    NativeLibraryHelperWrapper__uset_loader(v_this, NativeLibraryClassLoader__new_1(jm_getClassLoader_0(jr_classNameOf(v_this))));
+    if jexc != 0 {
+        return 0;
+    }
+    var l_myClass: Int64 = jm_loadClass_1__hS(NativeLibraryHelperWrapper__uget_loader(v_this), jr_str(jr_lit("dynamic.NativeLibraryHelper")));
+    if jexc != 0 {
+        return 0;
+    }
+    var l_constructor: Int64 = jm_getConstructor_1__hA(l_myClass, l_classes);
+    if jexc != 0 {
+        return 0;
+    }
+    NativeLibraryHelperWrapper__uset_anyType(v_this, jm_newInstance_1__hA(l_constructor, l_params));
+    if jexc != 0 {
+        return 0;
+    }
+    var l_commonStrings: Int64 = CommonStrings__s_getInstance_0();
+    if jexc != 0 {
+        return 0;
+    }
+    var l_method: Int64 = jm_getMethod_2__hSN(jr_classNameOf(NativeLibraryHelperWrapper__uget_anyType(v_this)), jgetf_LOAD(l_commonStrings), 0);
+    if jexc != 0 {
+        return 0;
+    }
+    jm_invoke_2__hON(l_method, NativeLibraryHelperWrapper__uget_anyType(v_this), 0);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function NativeLibraryHelperWrapper__m_unload_0(v_this: Int64): Int64 {
+    NativeLibraryHelperWrapper__uset_anyType(v_this, 0);
+    NativeLibraryHelperWrapper__uset_loader(v_this, 0);
+    System__s_gc_0();
+    if jexc != 0 {
+        return 0;
+    }
+    System__s_gc_0();
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function NativeLibraryHelperWrapper__m_toString_0(v_this: Int64): Int64 {
+    return jr_concat(jr_str(jr_lit("Library: ")), jr_strOf(jm_getLibraryName_0(v_this)));
+}
+function NativeLibraryHelperWrapper__m_getLibraryName_0(v_this: Int64): Int64 {
+    return NativeLibraryHelperWrapper__uget_libraryName(v_this);
+}
+function NativeLibraryHelperWrapper__m_setLibraryName_1__pS(v_this: Int64, p_libraryName: Int64): Int64 {
+    var l_libraryName: Int64 = p_libraryName;
+    NativeLibraryHelperWrapper__uset_libraryName(v_this, l_libraryName);
+    return 0;
+}
+

@@ -1,0 +1,66 @@
+// jpackage org.allbinary.game
+// jclass BasicGameInfoFactory extends Object
+// jfield BasicGameInfoFactory currentReleaseIndex currentDestroyIndex total
+var BasicGameInfoFactory__sinit: Int64 = 0;
+var BasicGameInfoFactory__sv_SINGLETON: Int64 = 0;
+function BasicGameInfoFactory__sget_SINGLETON(): Int64 {
+    BasicGameInfoFactory__clinit();
+    return BasicGameInfoFactory__sv_SINGLETON;
+}
+function BasicGameInfoFactory__sset_SINGLETON(v_v: Int64): Int64 {
+    BasicGameInfoFactory__clinit();
+    BasicGameInfoFactory__sv_SINGLETON = v_v;
+    return v_v;
+}
+function BasicGameInfoFactory__clinit(): Int64 {
+    if BasicGameInfoFactory__sinit != 0 {
+        return 0;
+    }
+    BasicGameInfoFactory__sinit = 1;
+    Object__clinit();
+    BasicGameInfoFactory__sv_SINGLETON = BasicGameInfoFactory__new_0();
+    return 0;
+}
+function BasicGameInfoFactory__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function BasicGameInfoFactory__s_getInstance_0(): Int64 {
+    BasicGameInfoFactory__clinit();
+    return BasicGameInfoFactory__sget_SINGLETON();
+}
+function BasicGameInfoFactory__init_0(v_this: Int64): Int64 {
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    BasicGameInfoFactory__initFields(v_this);
+    return 0;
+}
+function BasicGameInfoFactory__new_0(): Int64 {
+    BasicGameInfoFactory__clinit();
+    var v_this: Int64 = jnew(jcid_BasicGameInfoFactory, jsize_BasicGameInfoFactory);
+    BasicGameInfoFactory__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function BasicGameInfoFactory__m_init_1__pI(v_this: Int64, p_total: Int64): Int64 {
+    var l_total: Int64 = p_total;
+    BasicGameInfoFactory__uset_currentReleaseIndex(v_this, 0);
+    BasicGameInfoFactory__uset_currentDestroyIndex(v_this, 0);
+    BasicGameInfoFactory__uset_total(v_this, l_total);
+    return 0;
+}
+function BasicGameInfoFactory__m_isPeaked_0(v_this: Int64): Int64 {
+    if jk_ge(BasicGameInfoFactory__uget_currentDestroyIndex(v_this), BasicGameInfoFactory__uget_total(v_this)) {
+        return 1;
+    } else {
+        return 0;
+    }
+    return 0;
+}
+function BasicGameInfoFactory__m_howManyLeft_0(v_this: Int64): Int64 {
+    return ji(BasicGameInfoFactory__uget_total(v_this) - BasicGameInfoFactory__uget_currentDestroyIndex(v_this));
+}
+

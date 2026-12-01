@@ -1,0 +1,88 @@
+// jpackage org.allbinary.graphics.form.item.validation
+// jclass TextItemUserIdentifierVisitor extends Visitor
+// jfield TextItemUserIdentifierVisitor logUtil
+var TextItemUserIdentifierVisitor__sinit: Int64 = 0;
+function TextItemUserIdentifierVisitor__clinit(): Int64 {
+    if TextItemUserIdentifierVisitor__sinit != 0 {
+        return 0;
+    }
+    TextItemUserIdentifierVisitor__sinit = 1;
+    Visitor__clinit();
+    return 0;
+}
+function TextItemUserIdentifierVisitor__initFields(v_this: Int64): Int64 {
+    TextItemUserIdentifierVisitor__uset_logUtil(v_this, LogUtil__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function TextItemUserIdentifierVisitor__init_0(v_this: Int64): Int64 {
+    Visitor__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    TextItemUserIdentifierVisitor__initFields(v_this);
+    return 0;
+}
+function TextItemUserIdentifierVisitor__new_0(): Int64 {
+    TextItemUserIdentifierVisitor__clinit();
+    var v_this: Int64 = jnew(jcid_TextItemUserIdentifierVisitor, jsize_TextItemUserIdentifierVisitor);
+    TextItemUserIdentifierVisitor__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function TextItemUserIdentifierVisitor__m_visit_1__pO(v_this: Int64, p_anyType: Int64): Int64 {
+    var l_anyType: Int64 = p_anyType;
+    var l_value: Int64 = l_anyType;
+    if jm_length_0(l_value) < 2 {
+        var l_charValue: Int64 = jm_charAt_1__hI(l_value, 0);
+        if jexc != 0 {
+            return 0;
+        }
+        var l_stringValidationUtil: Int64 = StringValidationUtil__s_getInstance_0();
+        if jexc != 0 {
+            return 0;
+        }
+        if jt(jm_isNumber_1__hS(l_stringValidationUtil, l_value)) {
+            return jgetf_TRUE(BooleanFactory__s_getInstance_0());
+        } else if jt(jm_isLetter_1__hC(v_this, l_charValue)) {
+            return jgetf_TRUE(BooleanFactory__s_getInstance_0());
+        } else {
+            while true {
+                jm_fireError_1__hS(TextNotificationUtil__s_getInstance_0(), jr_str(jr_lit("Only Letters & Numbers Allowed")));
+                if jexc != 0 {
+                    break;
+                }
+                break;
+            }
+            if jexc != 0 && jr_catch(jcid_Exception) {
+                var l_e: Int64 = jexc;
+                jexc = 0;
+                var l_commonStrings: Int64 = CommonStrings__s_getInstance_0();
+                if jexc != 0 {
+                    return 0;
+                }
+                jm_put_4__hSOSU(TextItemUserIdentifierVisitor__uget_logUtil(v_this), jgetf_EXCEPTION(l_commonStrings), v_this, jgetf_VISIT(l_commonStrings), l_e);
+                if jexc != 0 {
+                    return 0;
+                }
+            }
+            if jexc != 0 {
+                return 0;
+            }
+            return jgetf_FALSE(BooleanFactory__s_getInstance_0());
+        }
+    } else {
+        return jgetf_FALSE(BooleanFactory__s_getInstance_0());
+    }
+    return 0;
+}
+function TextItemUserIdentifierVisitor__m_isLetter_1__pC(v_this: Int64, p_charValue: Int64): Int64 {
+    var l_charValue: Int64 = p_charValue;
+    var l_value: Int64 = l_charValue;
+    return jb(l_value > 64 && l_value < 91 || l_value > 96 && l_value < 123);
+}
+

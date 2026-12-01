@@ -1,0 +1,60 @@
+// jpackage org.allbinary.android.input.motion
+// jclass BaseGameInputMotionEventProcessor extends MotionEventProcessor
+// jfield BaseGameInputMotionEventProcessor commonStrings gameMotionGestureListener
+var BaseGameInputMotionEventProcessor__sinit: Int64 = 0;
+function BaseGameInputMotionEventProcessor__clinit(): Int64 {
+    if BaseGameInputMotionEventProcessor__sinit != 0 {
+        return 0;
+    }
+    BaseGameInputMotionEventProcessor__sinit = 1;
+    MotionEventProcessor__clinit();
+    return 0;
+}
+function BaseGameInputMotionEventProcessor__initFields(v_this: Int64): Int64 {
+    BaseGameInputMotionEventProcessor__uset_commonStrings(v_this, CommonStrings__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function BaseGameInputMotionEventProcessor__init_0(v_this: Int64): Int64 {
+    MotionEventProcessor__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    BaseGameInputMotionEventProcessor__initFields(v_this);
+    BaseGameInputMotionEventProcessor__uset_gameMotionGestureListener(v_this, GameMotionGestureListener__new_1(MotionGestureReceiveInterfaceFactory__s_getInstance_0()));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_addListener_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function BaseGameInputMotionEventProcessor__new_0(): Int64 {
+    BaseGameInputMotionEventProcessor__clinit();
+    var v_this: Int64 = jnew(jcid_BaseGameInputMotionEventProcessor, jsize_BaseGameInputMotionEventProcessor);
+    BaseGameInputMotionEventProcessor__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function BaseGameInputMotionEventProcessor__m_process_1__pO(v_this: Int64, p_motionEvent: Int64): Int64 {
+    var l_motionEvent: Int64 = p_motionEvent;
+    return 0;
+}
+function BaseGameInputMotionEventProcessor__m_addListener_0(v_this: Int64): Int64 {
+    var l_motionGesturesHandler: Int64 = BasicMotionGesturesHandler__s_getInstance_0();
+    if jexc != 0 {
+        return 0;
+    }
+    jm_addListenerInterface_1__hO(l_motionGesturesHandler, BaseGameInputMotionEventProcessor__uget_gameMotionGestureListener(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+

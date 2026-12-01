@@ -1,0 +1,279 @@
+// jpackage org.allbinary.business.init
+// jclass InstallerInfo extends Object
+// jfield InstallerInfo logUtil
+var InstallerInfo__sinit: Int64 = 0;
+var InstallerInfo__sv_instance: Int64 = 0;
+function InstallerInfo__sget_instance(): Int64 {
+    InstallerInfo__clinit();
+    return InstallerInfo__sv_instance;
+}
+function InstallerInfo__sset_instance(v_v: Int64): Int64 {
+    InstallerInfo__clinit();
+    InstallerInfo__sv_instance = v_v;
+    return v_v;
+}
+var InstallerInfo__sv_INITFILENAME: Int64 = 0;
+function InstallerInfo__sget_INITFILENAME(): Int64 {
+    InstallerInfo__clinit();
+    return InstallerInfo__sv_INITFILENAME;
+}
+function InstallerInfo__sset_INITFILENAME(v_v: Int64): Int64 {
+    InstallerInfo__clinit();
+    InstallerInfo__sv_INITFILENAME = v_v;
+    return v_v;
+}
+var InstallerInfo__sv_PACKAGE: Int64 = 0;
+function InstallerInfo__sget_PACKAGE(): Int64 {
+    InstallerInfo__clinit();
+    return InstallerInfo__sv_PACKAGE;
+}
+function InstallerInfo__sset_PACKAGE(v_v: Int64): Int64 {
+    InstallerInfo__clinit();
+    InstallerInfo__sv_PACKAGE = v_v;
+    return v_v;
+}
+var InstallerInfo__sv_userName: Int64 = 0;
+function InstallerInfo__sget_userName(): Int64 {
+    InstallerInfo__clinit();
+    return InstallerInfo__sv_userName;
+}
+function InstallerInfo__sset_userName(v_v: Int64): Int64 {
+    InstallerInfo__clinit();
+    InstallerInfo__sv_userName = v_v;
+    return v_v;
+}
+var InstallerInfo__sv_password: Int64 = 0;
+function InstallerInfo__sget_password(): Int64 {
+    InstallerInfo__clinit();
+    return InstallerInfo__sv_password;
+}
+function InstallerInfo__sset_password(v_v: Int64): Int64 {
+    InstallerInfo__clinit();
+    InstallerInfo__sv_password = v_v;
+    return v_v;
+}
+var InstallerInfo__sv_hasRead: Int64 = 0;
+function InstallerInfo__sget_hasRead(): Int64 {
+    InstallerInfo__clinit();
+    return InstallerInfo__sv_hasRead;
+}
+function InstallerInfo__sset_hasRead(v_v: Int64): Int64 {
+    InstallerInfo__clinit();
+    InstallerInfo__sv_hasRead = v_v;
+    return v_v;
+}
+function InstallerInfo__clinit(): Int64 {
+    if InstallerInfo__sinit != 0 {
+        return 0;
+    }
+    InstallerInfo__sinit = 1;
+    Object__clinit();
+    InstallerInfo__sv_instance = InstallerInfo__new_0();
+    InstallerInfo__sv_INITFILENAME = jr_str(jr_lit("installerdata.dat"));
+    InstallerInfo__sv_PACKAGE = jgetf_INIT_PATH(PATH_GLOBALS__s_getInstance_0());
+    InstallerInfo__sv_userName = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0());
+    InstallerInfo__sv_password = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0());
+    InstallerInfo__sv_hasRead = 0;
+    return 0;
+}
+function InstallerInfo__initFields(v_this: Int64): Int64 {
+    InstallerInfo__uset_logUtil(v_this, LogUtil__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function InstallerInfo__init_0(v_this: Int64): Int64 {
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    InstallerInfo__initFields(v_this);
+    return 0;
+}
+function InstallerInfo__new_0(): Int64 {
+    InstallerInfo__clinit();
+    var v_this: Int64 = jnew(jcid_InstallerInfo, jsize_InstallerInfo);
+    InstallerInfo__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function InstallerInfo__m_write_0(v_this: Int64): Int64 {
+    var l_FILEABPATH: Int64 = AbPath__new_2(jr_concat(URLGLOBALS__s_getMainPath_0(), InstallerInfo__sget_PACKAGE()), InstallerInfo__sget_INITFILENAME());
+    if jexc != 0 {
+        return 0;
+    }
+    while true {
+        var l_newFile: Int64 = AbFile__s_createAbFileFromAbPath_1__hO(l_FILEABPATH);
+        if jexc != 0 {
+            break;
+        }
+        jm_createNewFile_0(l_newFile);
+        if jexc != 0 {
+            break;
+        }
+        var l_dataOutputStream: Int64 = jm_getInstanceForAbFile_1__hO(DataOutputStreamFactory__s_getInstance_0(), l_newFile);
+        if jexc != 0 {
+            break;
+        }
+        var l_cryptedUserName: Int64 = jm_getBytes_0(jm_encrypt_1__hO(WeakCrypt__new_1(1), jm_getUserName_0(v_this)));
+        if jexc != 0 {
+            break;
+        }
+        var l_cryptedPassword: Int64 = jm_getBytes_0(jm_encrypt_1__hO(WeakCrypt__new_1(2), jm_getPassword_0(v_this)));
+        if jexc != 0 {
+            break;
+        }
+        jm_writeUTF_1__hS(l_dataOutputStream, DatabaseEncoder__s_encode_1__hA(l_cryptedUserName));
+        if jexc != 0 {
+            break;
+        }
+        jm_writeUTF_1__hS(l_dataOutputStream, DatabaseEncoder__s_encode_1__hA(l_cryptedPassword));
+        if jexc != 0 {
+            break;
+        }
+        InstallerInfo__sset_hasRead(0);
+        break;
+    }
+    if jexc != 0 && jr_catch(jcid_Exception) {
+        var l_e: Int64 = jexc;
+        jexc = 0;
+        if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_PRELOADERERROR(LogConfigTypeFactory__s_getInstance_0()))) {
+            jm_putF_3__hSOS(InstallerInfo__uget_logUtil(v_this), jr_str(jr_lit("Failed")), v_this, jr_str(jr_lit("write")));
+            if jexc != 0 {
+                return 0;
+            }
+        }
+        jthrow(l_e);
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function InstallerInfo__m_read_0(v_this: Int64): Int64 {
+    var l_FILEABPATH: Int64 = AbPath__new_2(jr_concat(URLGLOBALS__s_getMainPath_0(), InstallerInfo__sget_PACKAGE()), InstallerInfo__sget_INITFILENAME());
+    if jexc != 0 {
+        return 0;
+    }
+    while true {
+        var l_file: Int64 = AbFile__s_createAbFileFromAbPath_1__hO(l_FILEABPATH);
+        if jexc != 0 {
+            break;
+        }
+        if jt(jm_isFile_0(l_file)) {
+            var l_iFile: Int64 = AbFileLocalInputStream__new_1(l_file);
+            if jexc != 0 {
+                break;
+            }
+            var l_iData: Int64 = AbDataInputStream__new_1(l_iFile);
+            if jexc != 0 {
+                break;
+            }
+            var l_decryptedUserName: Int64 = jr_newString1(DatabaseEncoder__s_decode_1__hS(jm_readUTF_0(l_iData)));
+            if jexc != 0 {
+                break;
+            }
+            var l_decryptedPassword: Int64 = jr_newString1(DatabaseEncoder__s_decode_1__hS(jm_readUTF_0(l_iData)));
+            if jexc != 0 {
+                break;
+            }
+            jm_setUserName_1__hU(v_this, jm_decrypt_1__hS(WeakCrypt__new_1(1), l_decryptedUserName));
+            if jexc != 0 {
+                break;
+            }
+            jm_setPassword_1__hU(v_this, jm_decrypt_1__hS(WeakCrypt__new_1(2), l_decryptedPassword));
+            if jexc != 0 {
+                break;
+            }
+        } else {
+            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_PRELOADER(LogConfigTypeFactory__s_getInstance_0()))) {
+                jm_putF_3__hSOS(InstallerInfo__uget_logUtil(v_this), jr_concat(jr_str(jr_lit("Not a File - Failed Loading: ")), jm_toString_0(l_FILEABPATH)), v_this, jr_str(jr_lit("read")));
+                if jexc != 0 {
+                    break;
+                }
+            }
+        }
+        break;
+    }
+    if jexc != 0 && jr_catch(jcid_Exception) {
+        var l_e: Int64 = jexc;
+        jexc = 0;
+        if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_PRELOADERERROR(LogConfigTypeFactory__s_getInstance_0()))) {
+            jm_putF_3__hSOS(InstallerInfo__uget_logUtil(v_this), jr_str(jr_lit("Failed")), v_this, jr_str(jr_lit("read")));
+            if jexc != 0 {
+                return 0;
+            }
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function InstallerInfo__s_setHasRead_1__pZ(p_value: Int64): Int64 {
+    InstallerInfo__clinit();
+    var l_value: Int64 = p_value;
+    InstallerInfo__sset_hasRead(l_value);
+    return 0;
+}
+function InstallerInfo__m_setUserName_1__pS(v_this: Int64, p_userName: Int64): Int64 {
+    var l_userName: Int64 = p_userName;
+    InstallerInfo__sset_userName(l_userName);
+    return 0;
+}
+function InstallerInfo__m_setPassword_1__pS(v_this: Int64, p_password: Int64): Int64 {
+    var l_password: Int64 = p_password;
+    InstallerInfo__sset_password(l_password);
+    return 0;
+}
+function InstallerInfo__m_updateIfNeeded_0(v_this: Int64): Int64 {
+    if jt(jnot(InstallerInfo__sget_hasRead())) {
+        InstallerInfo__sset_hasRead(1);
+        jm_read_0(v_this);
+        if jexc != 0 {
+            return 0;
+        }
+        if InstallerInfo__sget_userName() == 0 || InstallerInfo__sget_password() == 0 {
+            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_PRELOADER(LogConfigTypeFactory__s_getInstance_0()))) {
+                jm_putF_3__hSOS(InstallerInfo__uget_logUtil(v_this), jr_str(jr_lit("Failed")), v_this, jr_str(jr_lit("updateIfNeeded")));
+                if jexc != 0 {
+                    return 0;
+                }
+            }
+        }
+    }
+    return 0;
+}
+function InstallerInfo__m_getUserName_0(v_this: Int64): Int64 {
+    jm_updateIfNeeded_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return InstallerInfo__sget_userName();
+}
+function InstallerInfo__m_getPassword_0(v_this: Int64): Int64 {
+    jm_updateIfNeeded_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return InstallerInfo__sget_password();
+}
+function InstallerInfo__m_isValid_2__pSS(v_this: Int64, p_userName: Int64, p_password: Int64): Int64 {
+    var l_userName: Int64 = p_userName;
+    var l_password: Int64 = p_password;
+    jm_updateIfNeeded_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    if InstallerInfo__uget_userName(v_this) != 0 && jm_compareTo_1__hS(InstallerInfo__uget_userName(v_this), l_userName) == 0 && InstallerInfo__uget_password(v_this) != 0 && jm_compareTo_1__hS(InstallerInfo__uget_password(v_this), l_password) == 0 {
+        return 1;
+    }
+    return 0;
+}
+

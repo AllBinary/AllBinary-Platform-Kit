@@ -1,0 +1,42 @@
+// jpackage org.allbinary.animation.compound
+// jclass AutoCompoundRotationAnimationInterfaceFactory extends CompoundAnimationInterfaceFactory
+var AutoCompoundRotationAnimationInterfaceFactory__sinit: Int64 = 0;
+function AutoCompoundRotationAnimationInterfaceFactory__clinit(): Int64 {
+    if AutoCompoundRotationAnimationInterfaceFactory__sinit != 0 {
+        return 0;
+    }
+    AutoCompoundRotationAnimationInterfaceFactory__sinit = 1;
+    CompoundAnimationInterfaceFactory__clinit();
+    return 0;
+}
+function AutoCompoundRotationAnimationInterfaceFactory__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function AutoCompoundRotationAnimationInterfaceFactory__init_2(v_this: Int64, p_basicAnimationInterfaceFactoryInterfaceArray: Int64, p_animationBehaviorFactory: Int64): Int64 {
+    var l_basicAnimationInterfaceFactoryInterfaceArray: Int64 = p_basicAnimationInterfaceFactoryInterfaceArray;
+    var l_animationBehaviorFactory: Int64 = p_animationBehaviorFactory;
+    CompoundAnimationInterfaceFactory__init_2(v_this, l_basicAnimationInterfaceFactoryInterfaceArray, l_animationBehaviorFactory);
+    if jexc != 0 {
+        return 0;
+    }
+    AutoCompoundRotationAnimationInterfaceFactory__initFields(v_this);
+    return 0;
+}
+function AutoCompoundRotationAnimationInterfaceFactory__new_2(p_basicAnimationInterfaceFactoryInterfaceArray: Int64, p_animationBehaviorFactory: Int64): Int64 {
+    AutoCompoundRotationAnimationInterfaceFactory__clinit();
+    var v_this: Int64 = jnew(jcid_AutoCompoundRotationAnimationInterfaceFactory, jsize_AutoCompoundRotationAnimationInterfaceFactory);
+    AutoCompoundRotationAnimationInterfaceFactory__init_2(v_this, p_basicAnimationInterfaceFactoryInterfaceArray, p_animationBehaviorFactory);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function AutoCompoundRotationAnimationInterfaceFactory__m_createArray_1__pI(v_this: Int64, p_size: Int64): Int64 {
+    var l_size: Int64 = p_size;
+    return jr_newArray(l_size);
+}
+function AutoCompoundRotationAnimationInterfaceFactory__m_createAnimation_1__pA(v_this: Int64, p_animationInterfaceArray: Int64): Int64 {
+    var l_animationInterfaceArray: Int64 = p_animationInterfaceArray;
+    return AutoCompoundRotationAnimation__new_2(l_animationInterfaceArray, jm_getOrCreateInstance_0(AutoCompoundRotationAnimationInterfaceFactory__uget_animationBehaviorFactory(v_this)));
+}
+

@@ -1,0 +1,157 @@
+// jpackage org.allbinary.logic.visual.transform.template.customizer.includes.meta
+// jclass MetaValidation extends Validation implements DomNodeInterface
+// jfield MetaValidation logUtil label name httpEquiv content
+var MetaValidation__sinit: Int64 = 0;
+function MetaValidation__clinit(): Int64 {
+    if MetaValidation__sinit != 0 {
+        return 0;
+    }
+    MetaValidation__sinit = 1;
+    Validation__clinit();
+    return 0;
+}
+function MetaValidation__initFields(v_this: Int64): Int64 {
+    MetaValidation__uset_logUtil(v_this, LogUtil__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function MetaValidation__init_4(v_this: Int64, p_htmlMetaAttributeData: Int64, p_label: Int64, p_attributeValue: Int64, p_contentValue: Int64): Int64 {
+    var l_htmlMetaAttributeData: Int64 = p_htmlMetaAttributeData;
+    var l_label: Int64 = p_label;
+    var l_attributeValue: Int64 = p_attributeValue;
+    var l_contentValue: Int64 = p_contentValue;
+    Validation__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    MetaValidation__initFields(v_this);
+    MetaValidation__uset_label(v_this, l_label);
+    if jt(jm_equals_1__hU(l_htmlMetaAttributeData, jgetf_HTTP_EQUIV(HtmlMetaAttributeDataFactory__s_getInstance_0()))) {
+        MetaValidation__uset_httpEquiv(v_this, l_attributeValue);
+    } else if jt(jm_equals_1__hU(l_htmlMetaAttributeData, jgetf_NAME(HtmlMetaAttributeDataFactory__s_getInstance_0()))) {
+        MetaValidation__uset_name(v_this, l_attributeValue);
+    }
+    MetaValidation__uset_content(v_this, l_contentValue);
+    return 0;
+}
+function MetaValidation__new_4(p_htmlMetaAttributeData: Int64, p_label: Int64, p_attributeValue: Int64, p_contentValue: Int64): Int64 {
+    MetaValidation__clinit();
+    var v_this: Int64 = jnew(jcid_MetaValidation, jsize_MetaValidation);
+    MetaValidation__init_4(v_this, p_htmlMetaAttributeData, p_label, p_attributeValue, p_contentValue);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function MetaValidation__init_1(v_this: Int64, p_document: Int64): Int64 {
+    var l_document: Int64 = p_document;
+    Validation__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    MetaValidation__initFields(v_this);
+    jthrow(Exception__new_1(jgetf_NOT_IMPLEMENTED(CommonStrings__s_getInstance_0())));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function MetaValidation__new_1(p_document: Int64): Int64 {
+    MetaValidation__clinit();
+    var v_this: Int64 = jnew(jcid_MetaValidation, jsize_MetaValidation);
+    MetaValidation__init_1(v_this, p_document);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function MetaValidation__m_isValid_0(v_this: Int64): Int64 {
+    while true {
+        var l_valid: Int64 = 1;
+        return l_valid;
+    }
+    if jexc != 0 && jr_catch(jcid_Exception) {
+        var l_e: Int64 = jexc;
+        jexc = 0;
+        if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()))) {
+            jm_put_4__hSOSU(MetaValidation__uget_logUtil(v_this), jr_str(jr_lit("Failed to validate form")), v_this, jgetf_IS_VALID(MetaValidation__uget_commonStrings(v_this)), l_e);
+            if jexc != 0 {
+                return 0;
+            }
+        }
+        return 0;
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function MetaValidation__m_validationInfo_0(v_this: Int64): Int64 {
+    while true {
+        var l_stringBuffer: Int64 = StringMaker__new_0();
+        if jexc != 0 {
+            break;
+        }
+        return jm_toString_0(l_stringBuffer);
+    }
+    if jexc != 0 && jr_catch(jcid_Exception) {
+        var l_e: Int64 = jexc;
+        jexc = 0;
+        if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()))) {
+            jm_put_4__hSOSU(MetaValidation__uget_logUtil(v_this), jr_str(jr_lit("Failed to generate validation error info")), v_this, jr_str(jr_lit("validationInfo()")), l_e);
+            if jexc != 0 {
+                return 0;
+            }
+        }
+        return jr_str(jr_lit("Error Validating Form"));
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function MetaValidation__m_toValidationInfoDoc_0(v_this: Int64): Int64 {
+    return 0;
+}
+function MetaValidation__m_toValidationInfoNode_1__pO(v_this: Int64, p_document: Int64): Int64 {
+    var l_document: Int64 = p_document;
+    return 0;
+}
+function MetaValidation__m_toHashMap_0(v_this: Int64): Int64 {
+    var l_hashMap: Int64 = jm_createHashMap_0(StdUtil__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    var l_htmlMetaAttributeDataFactory: Int64 = HtmlMetaAttributeDataFactory__s_getInstance_0();
+    if jexc != 0 {
+        return 0;
+    }
+    jm_put_2__hSS(l_hashMap, jm_toString_0(jgetf_LABEL(HtmlMetaData__s_getInstance_0())), MetaValidation__uget_label(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_put_2__hSS(l_hashMap, jm_toString_0(jgetf_NAME(l_htmlMetaAttributeDataFactory)), MetaValidation__uget_name(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_put_2__hSS(l_hashMap, jm_toString_0(jgetf_HTTP_EQUIV(l_htmlMetaAttributeDataFactory)), MetaValidation__uget_httpEquiv(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_put_2__hSS(l_hashMap, jm_toString_0(jgetf_CONTENT(l_htmlMetaAttributeDataFactory)), MetaValidation__uget_content(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    return l_hashMap;
+}
+function MetaValidation__m_toXmlNode_1__pO(v_this: Int64, p_document: Int64): Int64 {
+    var l_document: Int64 = p_document;
+    var l_node: Int64 = ModDomHelper__s_createNameValueNodes_3__hOSO(l_document, jm_toString_0(jgetf_NAME(HtmlMetaData__s_getInstance_0())), jm_toHashMap_0(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    return l_node;
+}
+

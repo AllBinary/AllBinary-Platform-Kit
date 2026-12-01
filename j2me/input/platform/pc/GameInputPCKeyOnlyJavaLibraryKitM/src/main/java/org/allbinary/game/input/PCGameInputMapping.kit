@@ -1,0 +1,71 @@
+// jpackage org.allbinary.game.input
+// jclass PCGameInputMapping extends PersistentInputMapping
+var PCGameInputMapping__sinit: Int64 = 0;
+function PCGameInputMapping__clinit(): Int64 {
+    if PCGameInputMapping__sinit != 0 {
+        return 0;
+    }
+    PCGameInputMapping__sinit = 1;
+    PersistentInputMapping__clinit();
+    return 0;
+}
+function PCGameInputMapping__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function PCGameInputMapping__init_0(v_this: Int64): Int64 {
+    PersistentInputMapping__init_1(v_this, jgetf_SAVED_INPUT_CONFIGURATION_RECORD_ID(GamePersistanceStrings__s_getInstance_0()));
+    if jexc != 0 {
+        return 0;
+    }
+    PCGameInputMapping__initFields(v_this);
+    return 0;
+}
+function PCGameInputMapping__new_0(): Int64 {
+    PCGameInputMapping__clinit();
+    var v_this: Int64 = jnew(jcid_PCGameInputMapping, jsize_PCGameInputMapping);
+    PCGameInputMapping__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function PCGameInputMapping__m_init_1__pO(v_this: Int64, p_abeClientInformation: Int64): Int64 {
+    var l_abeClientInformation: Int64 = p_abeClientInformation;
+    jm_putF_3__hSOS(PCGameInputMapping__uget_logUtil(v_this), jgetf_START(PCGameInputMapping__uget_commonStrings(v_this)), v_this, jgetf_INIT(PCGameInputMapping__uget_commonStrings(v_this)));
+    if jexc != 0 {
+        return 0;
+    }
+    PCKeyFactory__s_getInstance_0();
+    if jexc != 0 {
+        return 0;
+    }
+    PersistentInputMapping__m_init_1__hO(v_this, l_abeClientInformation);
+    if jexc != 0 {
+        return 0;
+    }
+    if jm_getTotalMapped_0(v_this) == 0 || jt(jm_isDefaultNew_0(v_this)) {
+        jm_addMapping_1__hU(jm_getInputMapping_0(v_this), jm_getDefault_0(v_this));
+        if jexc != 0 {
+            return 0;
+        }
+        jm_save_1__hO(v_this, l_abeClientInformation);
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    return 0;
+}
+function PCGameInputMapping__m_isDelete_1__pO(v_this: Int64, p_input: Int64): Int64 {
+    var l_input: Int64 = p_input;
+    if l_input == jgetf_DEL(PCKeyFactory__s_getInstance_0()) {
+        return 1;
+    } else {
+        return 0;
+    }
+    return 0;
+}
+function PCGameInputMapping__m_isSystemInput_1__pO(v_this: Int64, p_input: Int64): Int64 {
+    var l_input: Int64 = p_input;
+    return 0;
+}
+

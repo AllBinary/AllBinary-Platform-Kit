@@ -1,0 +1,183 @@
+// jpackage org.allbinary.media.image.comparison
+// jclass ChangedPixelsUtil extends Object
+var ChangedPixelsUtil__sinit: Int64 = 0;
+var ChangedPixelsUtil__sv_START_X: Int64 = 0;
+function ChangedPixelsUtil__sget_START_X(): Int64 {
+    ChangedPixelsUtil__clinit();
+    return ChangedPixelsUtil__sv_START_X;
+}
+function ChangedPixelsUtil__sset_START_X(v_v: Int64): Int64 {
+    ChangedPixelsUtil__clinit();
+    ChangedPixelsUtil__sv_START_X = v_v;
+    return v_v;
+}
+var ChangedPixelsUtil__sv_START_Y: Int64 = 0;
+function ChangedPixelsUtil__sget_START_Y(): Int64 {
+    ChangedPixelsUtil__clinit();
+    return ChangedPixelsUtil__sv_START_Y;
+}
+function ChangedPixelsUtil__sset_START_Y(v_v: Int64): Int64 {
+    ChangedPixelsUtil__clinit();
+    ChangedPixelsUtil__sv_START_Y = v_v;
+    return v_v;
+}
+var ChangedPixelsUtil__sv_OFFSET: Int64 = 0;
+function ChangedPixelsUtil__sget_OFFSET(): Int64 {
+    ChangedPixelsUtil__clinit();
+    return ChangedPixelsUtil__sv_OFFSET;
+}
+function ChangedPixelsUtil__sset_OFFSET(v_v: Int64): Int64 {
+    ChangedPixelsUtil__clinit();
+    ChangedPixelsUtil__sv_OFFSET = v_v;
+    return v_v;
+}
+var ChangedPixelsUtil__sv_SCAN_SIZE: Int64 = 0;
+function ChangedPixelsUtil__sget_SCAN_SIZE(): Int64 {
+    ChangedPixelsUtil__clinit();
+    return ChangedPixelsUtil__sv_SCAN_SIZE;
+}
+function ChangedPixelsUtil__sset_SCAN_SIZE(v_v: Int64): Int64 {
+    ChangedPixelsUtil__clinit();
+    ChangedPixelsUtil__sv_SCAN_SIZE = v_v;
+    return v_v;
+}
+var ChangedPixelsUtil__sv_CLEAR_INT_ARRAY: Int64 = 0;
+function ChangedPixelsUtil__sget_CLEAR_INT_ARRAY(): Int64 {
+    ChangedPixelsUtil__clinit();
+    return ChangedPixelsUtil__sv_CLEAR_INT_ARRAY;
+}
+function ChangedPixelsUtil__sset_CLEAR_INT_ARRAY(v_v: Int64): Int64 {
+    ChangedPixelsUtil__clinit();
+    ChangedPixelsUtil__sv_CLEAR_INT_ARRAY = v_v;
+    return v_v;
+}
+function ChangedPixelsUtil__clinit(): Int64 {
+    if ChangedPixelsUtil__sinit != 0 {
+        return 0;
+    }
+    ChangedPixelsUtil__sinit = 1;
+    Object__clinit();
+    ChangedPixelsUtil__sv_START_X = 0;
+    ChangedPixelsUtil__sv_START_Y = 0;
+    ChangedPixelsUtil__sv_OFFSET = 0;
+    ChangedPixelsUtil__sv_SCAN_SIZE = 0;
+    ChangedPixelsUtil__sv_CLEAR_INT_ARRAY = jr_newArray(ji(2880000));
+    return 0;
+}
+function ChangedPixelsUtil__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function ChangedPixelsUtil__init_0(v_this: Int64): Int64 {
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    ChangedPixelsUtil__initFields(v_this);
+    return 0;
+}
+function ChangedPixelsUtil__new_0(): Int64 {
+    ChangedPixelsUtil__clinit();
+    var v_this: Int64 = jnew(jcid_ChangedPixelsUtil, jsize_ChangedPixelsUtil);
+    ChangedPixelsUtil__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function ChangedPixelsUtil__s_generateBufferedImageChacheables_1__pO(p_imageComparisonInfo: Int64): Int64 {
+    ChangedPixelsUtil__clinit();
+    var l_imageComparisonInfo: Int64 = p_imageComparisonInfo;
+    var l_bufferedImageCacheables: Int64 = 0;
+    var l_originalBufferedImage: Int64 = jr_aget(jm_getBufferedImages_0(l_imageComparisonInfo), 0);
+    if jexc != 0 {
+        return 0;
+    }
+    l_bufferedImageCacheables = jr_newArray(2);
+    if jexc != 0 {
+        return 0;
+    }
+    var l_bufferedImageInfo: Int64 = BufferedImageInfoFactory__s_getInstance_3__hIII(jgetf_imageWidth(l_imageComparisonInfo), jgetf_imageHeight(l_imageComparisonInfo), jm_getType_0(l_originalBufferedImage));
+    if jexc != 0 {
+        return 0;
+    }
+    var l_poolInterface: Int64 = BufferedImagePoolSingleton__s_getInstance_0();
+    if jexc != 0 {
+        return 0;
+    }
+    {
+        var l_index: Int64 = 0;
+        var v_jfirst_N68472: Bool = true;
+        while true {
+            if !v_jfirst_N68472 {
+                l_index = ji(l_index + 1);
+            }
+            v_jfirst_N68472 = false;
+            if !(l_index < jr_alen(l_bufferedImageCacheables)) {
+                break;
+            }
+            var l_bufferedImageCacheable: Int64 = jm_remove_1__hO(l_poolInterface, l_bufferedImageInfo);
+            if jexc != 0 {
+                break;
+            }
+            jr_aset(l_bufferedImageCacheables, l_index, l_bufferedImageCacheable);
+            if jexc != 0 {
+                break;
+            }
+            jm_setRGB_7__hIIIIAII(jm_getBufferedImage_0(jr_aget(l_bufferedImageCacheables, l_index)), ChangedPixelsUtil__sget_START_X(), ChangedPixelsUtil__sget_START_Y(), jm_getWidth_0(l_bufferedImageInfo), jm_getHeight_0(l_bufferedImageInfo), ChangedPixelsUtil__sget_CLEAR_INT_ARRAY(), ChangedPixelsUtil__sget_OFFSET(), ChangedPixelsUtil__sget_SCAN_SIZE());
+            if jexc != 0 {
+                break;
+            }
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    var l_vector: Int64 = jm_getNonMatchingPixelVector_0(l_imageComparisonInfo);
+    if jexc != 0 {
+        return 0;
+    }
+    var l_size: Int64 = jm_size_0(l_vector);
+    if jexc != 0 {
+        return 0;
+    }
+    {
+        var l_index_d1: Int64 = 0;
+        var v_jfirst_N68912: Bool = true;
+        while true {
+            if !v_jfirst_N68912 {
+                l_index_d1 = ji(l_index_d1 + 1);
+            }
+            v_jfirst_N68912 = false;
+            if !(l_index_d1 < l_size) {
+                break;
+            }
+            var l_pixelDelta: Int64 = jm_get_1__hI(l_vector, l_index_d1);
+            if jexc != 0 {
+                break;
+            }
+            if jm_getColorDelta_0(l_pixelDelta) == 0 {
+                jr_print(jr_str(jr_lit("ColorDelta")));
+                if jexc != 0 {
+                    break;
+                }
+                System__s_exit_1__hI(0);
+                if jexc != 0 {
+                    break;
+                }
+            }
+            jm_setRGB_3__hIII(jm_getBufferedImage_0(jr_aget(l_bufferedImageCacheables, 0)), jm_getX_0(jm_getPoint_0(l_pixelDelta)), jm_getY_0(jm_getPoint_0(l_pixelDelta)), jm_getRgb1_0(jm_getColorDelta_0(l_pixelDelta)));
+            if jexc != 0 {
+                break;
+            }
+            jm_setRGB_3__hIII(jm_getBufferedImage_0(jr_aget(l_bufferedImageCacheables, 1)), jm_getX_0(jm_getPoint_0(l_pixelDelta)), jm_getY_0(jm_getPoint_0(l_pixelDelta)), jm_getRgb2_0(jm_getColorDelta_0(l_pixelDelta)));
+            if jexc != 0 {
+                break;
+            }
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return l_bufferedImageCacheables;
+}
+

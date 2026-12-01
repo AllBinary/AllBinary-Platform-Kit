@@ -1,0 +1,102 @@
+// jpackage org.allbinary.logic.communication.smtp.configuration.user.event
+// jclass UserEmailEventConfiguration extends Object implements UserEmailEventConfigurationInterface
+// jfield UserEmailEventConfiguration logUtil name eventListenerClassPath
+var UserEmailEventConfiguration__sinit: Int64 = 0;
+function UserEmailEventConfiguration__clinit(): Int64 {
+    if UserEmailEventConfiguration__sinit != 0 {
+        return 0;
+    }
+    UserEmailEventConfiguration__sinit = 1;
+    Object__clinit();
+    return 0;
+}
+function UserEmailEventConfiguration__initFields(v_this: Int64): Int64 {
+    UserEmailEventConfiguration__uset_logUtil(v_this, LogUtil__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function UserEmailEventConfiguration__init_0(v_this: Int64): Int64 {
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    UserEmailEventConfiguration__initFields(v_this);
+    jm_setName_1__hS(v_this, jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_setEventListenerClassPath_1__hS(v_this, jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()));
+    if jexc != 0 {
+        return 0;
+    }
+    if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_EMAILLOGGING(LogConfigTypeFactory__s_getInstance_0()))) {
+        jm_putF_3__hSOS(UserEmailEventConfiguration__uget_logUtil(v_this), jr_str(jr_lit("New")), v_this, jr_str(jr_lit(" Constructor")));
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    return 0;
+}
+function UserEmailEventConfiguration__new_0(): Int64 {
+    UserEmailEventConfiguration__clinit();
+    var v_this: Int64 = jnew(jcid_UserEmailEventConfiguration, jsize_UserEmailEventConfiguration);
+    UserEmailEventConfiguration__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function UserEmailEventConfiguration__init_1(v_this: Int64, p_hashMap: Int64): Int64 {
+    var l_hashMap: Int64 = p_hashMap;
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    UserEmailEventConfiguration__initFields(v_this);
+    jm_setName_1__hO(v_this, jm_get_1__hS(l_hashMap, UserEmailEventConfigurationData__sget_NAME()));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_setEventListenerClassPath_1__hO(v_this, jm_get_1__hS(l_hashMap, UserEmailEventConfigurationData__sget_LISTENER_CLASSPATH()));
+    if jexc != 0 {
+        return 0;
+    }
+    if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_EMAILLOGGING(LogConfigTypeFactory__s_getInstance_0()))) {
+        jm_putF_3__hSOS(UserEmailEventConfiguration__uget_logUtil(v_this), jr_concat(jr_str(jr_lit("Log: ")), jr_strOf(jm_log_0(v_this))), v_this, jr_str(jr_lit(" Constructor")));
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    return 0;
+}
+function UserEmailEventConfiguration__new_1(p_hashMap: Int64): Int64 {
+    UserEmailEventConfiguration__clinit();
+    var v_this: Int64 = jnew(jcid_UserEmailEventConfiguration, jsize_UserEmailEventConfiguration);
+    UserEmailEventConfiguration__init_1(v_this, p_hashMap);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function UserEmailEventConfiguration__m_getName_0(v_this: Int64): Int64 {
+    return UserEmailEventConfiguration__uget_name(v_this);
+}
+function UserEmailEventConfiguration__m_setName_1__pS(v_this: Int64, p_name: Int64): Int64 {
+    var l_name: Int64 = p_name;
+    UserEmailEventConfiguration__uset_name(v_this, l_name);
+    return 0;
+}
+function UserEmailEventConfiguration__m_getEventListenerClassPath_0(v_this: Int64): Int64 {
+    return UserEmailEventConfiguration__uget_eventListenerClassPath(v_this);
+}
+function UserEmailEventConfiguration__m_setEventListenerClassPath_1__pS(v_this: Int64, p_eventListenerClassPath: Int64): Int64 {
+    var l_eventListenerClassPath: Int64 = p_eventListenerClassPath;
+    UserEmailEventConfiguration__uset_eventListenerClassPath(v_this, l_eventListenerClassPath);
+    return 0;
+}
+function UserEmailEventConfiguration__m_log_0(v_this: Int64): Int64 {
+    return jr_concat(jr_concat(jr_concat(jr_concat(jr_str(jr_lit("~000AUser Email Event Log Info:")), jr_str(jr_lit("~000AName: "))), jm_getName_0(v_this)), jr_str(jr_lit("~000AEventListenerClassPath: "))), jr_strOf(jm_getEventListenerClassPath_0(v_this)));
+}
+

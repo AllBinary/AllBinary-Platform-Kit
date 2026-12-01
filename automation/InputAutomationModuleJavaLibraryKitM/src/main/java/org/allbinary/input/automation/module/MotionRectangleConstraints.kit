@@ -1,0 +1,102 @@
+// jpackage org.allbinary.input.automation.module
+// jclass MotionRectangleConstraints extends Object implements MotionRectangleConstraintsInterface
+// jfield MotionRectangleConstraints minDimension maxDimension maxMotionRectangles minArea
+var MotionRectangleConstraints__sinit: Int64 = 0;
+function MotionRectangleConstraints__clinit(): Int64 {
+    if MotionRectangleConstraints__sinit != 0 {
+        return 0;
+    }
+    MotionRectangleConstraints__sinit = 1;
+    Object__clinit();
+    return 0;
+}
+function MotionRectangleConstraints__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function MotionRectangleConstraints__init_0(v_this: Int64): Int64 {
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    MotionRectangleConstraints__initFields(v_this);
+    return 0;
+}
+function MotionRectangleConstraints__new_0(): Int64 {
+    MotionRectangleConstraints__clinit();
+    var v_this: Int64 = jnew(jcid_MotionRectangleConstraints, jsize_MotionRectangleConstraints);
+    MotionRectangleConstraints__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function MotionRectangleConstraints__m_getMinDimension_0(v_this: Int64): Int64 {
+    return MotionRectangleConstraints__uget_minDimension(v_this);
+}
+function MotionRectangleConstraints__m_getMaxDimension_0(v_this: Int64): Int64 {
+    return MotionRectangleConstraints__uget_maxDimension(v_this);
+}
+function MotionRectangleConstraints__m_isTooSmall_1__pO(v_this: Int64, p_rectangle: Int64): Int64 {
+    var l_rectangle: Int64 = p_rectangle;
+    if jgetf_width(l_rectangle) < jgetf_width(jm_getMinDimension_0(v_this)) || jgetf_height(l_rectangle) < jgetf_height(jm_getMinDimension_0(v_this)) {
+        return 1;
+    } else {
+        return 0;
+    }
+    return 0;
+}
+function MotionRectangleConstraints__m_isAreaTooSmall_1__pO(v_this: Int64, p_rectangle: Int64): Int64 {
+    var l_rectangle: Int64 = p_rectangle;
+    if ji(jgetf_width(l_rectangle) * jgetf_height(l_rectangle)) < jm_getMinArea_0(v_this) {
+        return 1;
+    } else {
+        return 0;
+    }
+    return 0;
+}
+function MotionRectangleConstraints__m_isTooBig_1__pO(v_this: Int64, p_rectangle: Int64): Int64 {
+    var l_rectangle: Int64 = p_rectangle;
+    if jgetf_width(l_rectangle) > jgetf_width(jm_getMaxDimension_0(v_this)) || jgetf_height(l_rectangle) > jgetf_height(jm_getMaxDimension_0(v_this)) {
+        return 1;
+    } else {
+        return 0;
+    }
+    return 0;
+}
+function MotionRectangleConstraints__m_isValid_3__pOOO(v_this: Int64, p_frame: Int64, p_bufferedImage: Int64, p_rectangle: Int64): Int64 {
+    var l_frame: Int64 = p_frame;
+    var l_bufferedImage: Int64 = p_bufferedImage;
+    var l_rectangle: Int64 = p_rectangle;
+    jthrow(RuntimeException__new_0());
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function MotionRectangleConstraints__m_setMinDimension_1__pO(v_this: Int64, p_minDimension: Int64): Int64 {
+    var l_minDimension: Int64 = p_minDimension;
+    MotionRectangleConstraints__uset_minDimension(v_this, l_minDimension);
+    return 0;
+}
+function MotionRectangleConstraints__m_setMaxDimension_1__pO(v_this: Int64, p_maxDimension: Int64): Int64 {
+    var l_maxDimension: Int64 = p_maxDimension;
+    MotionRectangleConstraints__uset_maxDimension(v_this, l_maxDimension);
+    return 0;
+}
+function MotionRectangleConstraints__m_getMaxMotionRectangles_0(v_this: Int64): Int64 {
+    return MotionRectangleConstraints__uget_maxMotionRectangles(v_this);
+}
+function MotionRectangleConstraints__m_setMaxMotionRectangles_1__pI(v_this: Int64, p_maxMotionRectangles: Int64): Int64 {
+    var l_maxMotionRectangles: Int64 = p_maxMotionRectangles;
+    MotionRectangleConstraints__uset_maxMotionRectangles(v_this, l_maxMotionRectangles);
+    return 0;
+}
+function MotionRectangleConstraints__m_getMinArea_0(v_this: Int64): Int64 {
+    return MotionRectangleConstraints__uget_minArea(v_this);
+}
+function MotionRectangleConstraints__m_setMinArea_1__pI(v_this: Int64, p_minArea: Int64): Int64 {
+    var l_minArea: Int64 = p_minArea;
+    MotionRectangleConstraints__uset_minArea(v_this, l_minArea);
+    return 0;
+}
+

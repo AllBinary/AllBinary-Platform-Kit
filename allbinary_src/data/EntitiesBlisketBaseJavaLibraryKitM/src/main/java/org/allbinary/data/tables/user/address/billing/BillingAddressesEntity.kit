@@ -1,0 +1,42 @@
+// jpackage org.allbinary.data.tables.user.address.billing
+// jclass BillingAddressesEntity extends StreetAddressesEntity
+// jfield BillingAddressesEntity TABLENAME
+var BillingAddressesEntity__sinit: Int64 = 0;
+function BillingAddressesEntity__clinit(): Int64 {
+    if BillingAddressesEntity__sinit != 0 {
+        return 0;
+    }
+    BillingAddressesEntity__sinit = 1;
+    StreetAddressesEntity__clinit();
+    return 0;
+}
+function BillingAddressesEntity__initFields(v_this: Int64): Int64 {
+    BillingAddressesEntity__uset_TABLENAME(v_this, jr_str(jr_lit("billing")));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function BillingAddressesEntity__init_1(v_this: Int64, p_userName: Int64): Int64 {
+    var l_userName: Int64 = p_userName;
+    StreetAddressesEntity__init_1(v_this, l_userName);
+    if jexc != 0 {
+        return 0;
+    }
+    BillingAddressesEntity__initFields(v_this);
+    BillingAddressesEntity__u_setTableName_1__hS(v_this, BillingAddressesEntity__uget_TABLENAME(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function BillingAddressesEntity__new_1(p_userName: Int64): Int64 {
+    BillingAddressesEntity__clinit();
+    var v_this: Int64 = jnew(jcid_BillingAddressesEntity, jsize_BillingAddressesEntity);
+    BillingAddressesEntity__init_1(v_this, p_userName);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+

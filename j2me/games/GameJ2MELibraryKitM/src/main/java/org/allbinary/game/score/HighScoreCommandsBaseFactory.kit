@@ -1,0 +1,89 @@
+// jpackage org.allbinary.game.score
+// jclass HighScoreCommandsBaseFactory extends Object
+// jfield HighScoreCommandsBaseFactory logUtil HIGH_SCORE_COMMANDS
+var HighScoreCommandsBaseFactory__sinit: Int64 = 0;
+function HighScoreCommandsBaseFactory__clinit(): Int64 {
+    if HighScoreCommandsBaseFactory__sinit != 0 {
+        return 0;
+    }
+    HighScoreCommandsBaseFactory__sinit = 1;
+    Object__clinit();
+    return 0;
+}
+function HighScoreCommandsBaseFactory__initFields(v_this: Int64): Int64 {
+    HighScoreCommandsBaseFactory__uset_logUtil(v_this, LogUtil__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function HighScoreCommandsBaseFactory__init_1(v_this: Int64, p_HIGH_SCORE_COMMANDS: Int64): Int64 {
+    var l_HIGH_SCORE_COMMANDS: Int64 = p_HIGH_SCORE_COMMANDS;
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    HighScoreCommandsBaseFactory__initFields(v_this);
+    HighScoreCommandsBaseFactory__uset_HIGH_SCORE_COMMANDS(v_this, l_HIGH_SCORE_COMMANDS);
+    return 0;
+}
+function HighScoreCommandsBaseFactory__new_1(p_HIGH_SCORE_COMMANDS: Int64): Int64 {
+    HighScoreCommandsBaseFactory__clinit();
+    var v_this: Int64 = jnew(jcid_HighScoreCommandsBaseFactory, jsize_HighScoreCommandsBaseFactory);
+    HighScoreCommandsBaseFactory__init_1(v_this, p_HIGH_SCORE_COMMANDS);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function HighScoreCommandsBaseFactory__m_isHighScoreCommand_1__pO(v_this: Int64, p_command: Int64): Int64 {
+    var l_command: Int64 = p_command;
+    {
+        var l_index: Int64 = ji(jr_alen(HighScoreCommandsBaseFactory__uget_HIGH_SCORE_COMMANDS(v_this)) - 1);
+        var v_jfirst_N69092: Bool = true;
+        while true {
+            if !v_jfirst_N69092 {
+                l_index = ji(l_index - 1);
+            }
+            v_jfirst_N69092 = false;
+            if !jk_ge(l_index, 0) {
+                break;
+            }
+            if l_command == jr_aget(HighScoreCommandsBaseFactory__uget_HIGH_SCORE_COMMANDS(v_this), l_index) {
+                return 1;
+            }
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function HighScoreCommandsBaseFactory__m_getIndex_1__pO(v_this: Int64, p_command: Int64): Int64 {
+    var l_command: Int64 = p_command;
+    {
+        var l_index: Int64 = ji(jr_alen(HighScoreCommandsBaseFactory__uget_HIGH_SCORE_COMMANDS(v_this)) - 1);
+        var v_jfirst_N69295: Bool = true;
+        while true {
+            if !v_jfirst_N69295 {
+                l_index = ji(l_index - 1);
+            }
+            v_jfirst_N69295 = false;
+            if !jk_ge(l_index, 0) {
+                break;
+            }
+            if l_command == jr_aget(HighScoreCommandsBaseFactory__uget_HIGH_SCORE_COMMANDS(v_this), l_index) {
+                return l_index;
+            }
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    jthrow(Exception__new_1(jr_str(jr_lit("No Such Command"))));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+

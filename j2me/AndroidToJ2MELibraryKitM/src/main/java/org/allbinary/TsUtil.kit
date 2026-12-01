@@ -1,0 +1,132 @@
+// jpackage org.allbinary
+// jclass TsUtil extends Object
+var TsUtil__sinit: Int64 = 0;
+var TsUtil__sv_instance: Int64 = 0;
+function TsUtil__sget_instance(): Int64 {
+    TsUtil__clinit();
+    return TsUtil__sv_instance;
+}
+function TsUtil__sset_instance(v_v: Int64): Int64 {
+    TsUtil__clinit();
+    TsUtil__sv_instance = v_v;
+    return v_v;
+}
+function TsUtil__clinit(): Int64 {
+    if TsUtil__sinit != 0 {
+        return 0;
+    }
+    TsUtil__sinit = 1;
+    Object__clinit();
+    TsUtil__sv_instance = TsUtil__new_0();
+    return 0;
+}
+function TsUtil__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function TsUtil__init_0(v_this: Int64): Int64 {
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return TsUtil__initFields(v_this);
+}
+function TsUtil__new_0(): Int64 {
+    TsUtil__clinit();
+    var v_this: Int64 = jnew(jcid_TsUtil, jsize_TsUtil);
+    TsUtil__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function TsUtil__s_getInstance_0(): Int64 {
+    TsUtil__clinit();
+    return TsUtil__sget_instance();
+}
+function TsUtil__m_longBitsToDouble_1__pL(v_this: Int64, p_bits: Int64): Int64 {
+    var l_bits: Int64 = p_bits;
+    return Double__s_longBitsToDouble_1__hL(l_bits);
+}
+function TsUtil__m_intBitsToFloat_1__pI(v_this: Int64, p_bits: Int64): Int64 {
+    var l_bits: Int64 = p_bits;
+    return Float__s_intBitsToFloat_1__hI(l_bits);
+}
+function TsUtil__m_hashCode_1__pO(v_this: Int64, p_anyType: Int64): Int64 {
+    var l_anyType: Int64 = p_anyType;
+    return jm_hashCode_0(l_anyType);
+}
+function TsUtil__m_waitFor_2__pOL(v_this: Int64, p_any: Int64, p_timeoutMillis: Int64): Int64 {
+    var l_any: Int64 = p_any;
+    var l_timeoutMillis: Int64 = p_timeoutMillis;
+    var l_anyType: Int64 = l_any;
+    jm_wait_1__hL(l_anyType, l_timeoutMillis);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function TsUtil__m_getRecord_2__pOI(v_this: Int64, p_anyType: Int64, p_recordId: Int64): Int64 {
+    var l_anyType: Int64 = p_anyType;
+    var l_recordId: Int64 = p_recordId;
+    var l_recordStore: Int64 = l_anyType;
+    var l_data: Int64 = 0;
+    {
+        l_data = jr_newArray(jm_getRecordSize_1__hI(l_recordStore, l_recordId));
+        if jexc != 0 {
+            return 0;
+        }
+        jm_getRecord_3__hIAI(l_recordStore, l_recordId, l_data, 0);
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    return (if jr_alen(l_data) < 1 then jgetf_NULL_BYTE_ARRAY(NullUtil__s_getInstance_0()) else l_data);
+}
+function TsUtil__m_compareTo_2__pSS(v_this: Int64, p_a: Int64, p_b: Int64): Int64 {
+    var l_a: Int64 = p_a;
+    var l_b: Int64 = p_b;
+    return jm_compareTo_1__hS(l_a, l_b);
+}
+function TsUtil__m_equalIgnoreCase_2__pSS(v_this: Int64, p_a: Int64, p_b: Int64): Int64 {
+    var l_a: Int64 = p_a;
+    var l_b: Int64 = p_b;
+    return jm_equalsIgnoreCase_1__hS(l_a, l_b);
+}
+function TsUtil__m_equalsNotstring_2__pOO(v_this: Int64, p_anyType: Int64, p_object2: Int64): Int64 {
+    var l_anyType: Int64 = p_anyType;
+    var l_object2: Int64 = p_object2;
+    return jm_equals_1__hO(l_anyType, l_object2);
+}
+function TsUtil__m_getClassClassLoader_1__pO(v_this: Int64, p_anyType: Int64): Int64 {
+    var l_anyType: Int64 = p_anyType;
+    return jm_getClassLoader_0(jr_classNameOf(l_anyType));
+}
+function TsUtil__m_toNumberFromChar_1__pC(v_this: Int64, p_value: Int64): Int64 {
+    var l_value: Int64 = p_value;
+    return l_value;
+}
+function TsUtil__m_toNumber_1__pI(v_this: Int64, p_value: Int64): Int64 {
+    var l_value: Int64 = p_value;
+    return l_value;
+}
+function TsUtil__m_getByteArray_1__pS(v_this: Int64, p_string: Int64): Int64 {
+    var l_string: Int64 = p_string;
+    return jm_getBytes_0(l_string);
+}
+function TsUtil__m_isItemListener_1__pO(v_this: Int64, p_owner: Int64): Int64 {
+    var l_owner: Int64 = p_owner;
+    if jisa(jclass(l_owner), jcid_Form) {
+        return 1;
+    } else {
+        return 0;
+    }
+    return 0;
+}
+function TsUtil__m_gc_0(v_this: Int64): Int64 {
+    System__s_gc_0();
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+

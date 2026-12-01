@@ -1,0 +1,81 @@
+// jpackage org.allbinary.input.automation.actions.script.condition.processors.input
+// jclass MouseInputAutomationProcessor extends Object
+var MouseInputAutomationProcessor__sinit: Int64 = 0;
+function MouseInputAutomationProcessor__clinit(): Int64 {
+    if MouseInputAutomationProcessor__sinit != 0 {
+        return 0;
+    }
+    MouseInputAutomationProcessor__sinit = 1;
+    Object__clinit();
+    return 0;
+}
+function MouseInputAutomationProcessor__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function MouseInputAutomationProcessor__init_0(v_this: Int64): Int64 {
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    MouseInputAutomationProcessor__initFields(v_this);
+    return 0;
+}
+function MouseInputAutomationProcessor__new_0(): Int64 {
+    MouseInputAutomationProcessor__clinit();
+    var v_this: Int64 = jnew(jcid_MouseInputAutomationProcessor, jsize_MouseInputAutomationProcessor);
+    MouseInputAutomationProcessor__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function MouseInputAutomationProcessor__s_process_1__pO(p_mouseActionScriptInputInterface: Int64): Int64 {
+    MouseInputAutomationProcessor__clinit();
+    var l_mouseActionScriptInputInterface: Int64 = p_mouseActionScriptInputInterface;
+    var l_logUtil: Int64 = LogUtil__s_getInstance_0();
+    if jexc != 0 {
+        return 0;
+    }
+    var l_commonStrings: Int64 = CommonStrings__s_getInstance_0();
+    if jexc != 0 {
+        return 0;
+    }
+    jm_putF_3__hSSS(l_logUtil, jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), jr_str(jr_lit("Start - Processing Mouse Input at: "))), jm_toString_0(jm_getPoint_0(l_mouseActionScriptInputInterface))), jr_str(jr_lit(" clicks: "))), jm_getButtonClicks_0(l_mouseActionScriptInputInterface))), jr_str(jr_lit("MouseInputAutomationProcessor")), jgetf_PROCESS(l_commonStrings));
+    if jexc != 0 {
+        return 0;
+    }
+    var l_inputRobotInterface: Int64 = jm_getInputRobotInterface_0(l_mouseActionScriptInputInterface);
+    if jexc != 0 {
+        return 0;
+    }
+    if jgetf_x(jm_getPoint_0(l_mouseActionScriptInputInterface)) != (-1) && jgetf_y(jm_getPoint_0(l_mouseActionScriptInputInterface)) != (-1) {
+        jm_mouseMove_1__hU(l_inputRobotInterface, jm_getPoint_0(l_mouseActionScriptInputInterface));
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    Thread__s_sleep_1__hU(jm_getTime_0(l_mouseActionScriptInputInterface));
+    if jexc != 0 {
+        return 0;
+    }
+    if jm_getButtonClicks_0(l_mouseActionScriptInputInterface) != 0 {
+        jm_mousePress_1__hI(l_inputRobotInterface, jm_getButtonClicks_0(l_mouseActionScriptInputInterface));
+        if jexc != 0 {
+            return 0;
+        }
+        Thread__s_sleep_1__hU(jm_getTime_0(l_mouseActionScriptInputInterface));
+        if jexc != 0 {
+            return 0;
+        }
+        jm_mouseRelease_1__hI(l_inputRobotInterface, jm_getButtonClicks_0(l_mouseActionScriptInputInterface));
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    Thread__s_sleep_1__hU(jm_getTime_0(l_mouseActionScriptInputInterface));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+

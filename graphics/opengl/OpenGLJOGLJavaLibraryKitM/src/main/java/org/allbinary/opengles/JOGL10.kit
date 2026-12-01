@@ -1,0 +1,995 @@
+// jpackage org.allbinary.opengles
+// jclass JOGL10 extends Object implements GL10
+// jfield JOGL10 RED GREEN BLUE ALPHA PNAME _PNAME PARAM PARAMS LIGHT FACE TARGET gl10 glu GL_LINE GL_QUAD_STRIP
+var JOGL10__sinit: Int64 = 0;
+function JOGL10__clinit(): Int64 {
+    if JOGL10__sinit != 0 {
+        return 0;
+    }
+    JOGL10__sinit = 1;
+    Object__clinit();
+    return 0;
+}
+function JOGL10__initFields(v_this: Int64): Int64 {
+    JOGL10__uset_RED(v_this, jr_str(jr_lit("red: ")));
+    if jexc != 0 {
+        return 0;
+    }
+    JOGL10__uset_GREEN(v_this, jr_str(jr_lit(" green: ")));
+    if jexc != 0 {
+        return 0;
+    }
+    JOGL10__uset_BLUE(v_this, jr_str(jr_lit(" blue: ")));
+    if jexc != 0 {
+        return 0;
+    }
+    JOGL10__uset_ALPHA(v_this, jr_str(jr_lit(" alpha: ")));
+    if jexc != 0 {
+        return 0;
+    }
+    JOGL10__uset_PNAME(v_this, jr_str(jr_lit("pname: ")));
+    if jexc != 0 {
+        return 0;
+    }
+    JOGL10__uset__PNAME(v_this, jr_str(jr_lit(" pname: ")));
+    if jexc != 0 {
+        return 0;
+    }
+    JOGL10__uset_PARAM(v_this, jr_str(jr_lit(" param: ")));
+    if jexc != 0 {
+        return 0;
+    }
+    JOGL10__uset_PARAMS(v_this, jr_str(jr_lit(" params: ")));
+    if jexc != 0 {
+        return 0;
+    }
+    JOGL10__uset_LIGHT(v_this, jr_str(jr_lit("light: ")));
+    if jexc != 0 {
+        return 0;
+    }
+    JOGL10__uset_FACE(v_this, jr_str(jr_lit("face: ")));
+    if jexc != 0 {
+        return 0;
+    }
+    JOGL10__uset_TARGET(v_this, jr_str(jr_lit("target: ")));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function JOGL10__init_2(v_this: Int64, p_gl: Int64, p_gl2: Int64): Int64 {
+    var l_gl: Int64 = p_gl;
+    var l_gl2: Int64 = p_gl2;
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    JOGL10__initFields(v_this);
+    JOGL10__uset_gl10(v_this, l_gl2);
+    JOGL10__uset_glu(v_this, GLU__s_createGLU_1__hO(JOGL10__uget_gl10(v_this)));
+    if jexc != 0 {
+        return 0;
+    }
+    JOGL10__uset_GL_LINE(v_this, GL2__sget_GL_LINE());
+    JOGL10__uset_GL_QUAD_STRIP(v_this, GL2__sget_GL_QUAD_STRIP());
+    return 0;
+}
+function JOGL10__new_2(p_gl: Int64, p_gl2: Int64): Int64 {
+    JOGL10__clinit();
+    var v_this: Int64 = jnew(jcid_JOGL10, jsize_JOGL10);
+    JOGL10__init_2(v_this, p_gl, p_gl2);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function JOGL10__m_getJOGLGL_0(v_this: Int64): Int64 {
+    return JOGL10__uget_gl10(v_this);
+}
+function JOGL10__m_glActiveTexture_1__pI(v_this: Int64, p_texture: Int64): Int64 {
+    var l_texture: Int64 = p_texture;
+    jm_glActiveTexture_1__hI(JOGL10__uget_gl10(v_this), l_texture);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function JOGL10__m_glAlphaFunc_2__pID(v_this: Int64, p_func: Int64, p_ref: Int64): Int64 {
+    var l_func: Int64 = p_func;
+    var l_ref: Int64 = p_ref;
+    jm_glAlphaFunc_2__hID(JOGL10__uget_gl10(v_this), l_func, l_ref);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function JOGL10__m_glBindTexture_2__pII(v_this: Int64, p_target: Int64, p_texture: Int64): Int64 {
+    var l_target: Int64 = p_target;
+    var l_texture: Int64 = p_texture;
+    jm_glBindTexture_2__hII(JOGL10__uget_gl10(v_this), l_target, l_texture);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function JOGL10__m_glBlendFunc_2__pII(v_this: Int64, p_sfactor: Int64, p_dfactor: Int64): Int64 {
+    var l_sfactor: Int64 = p_sfactor;
+    var l_dfactor: Int64 = p_dfactor;
+    jm_glBlendFunc_2__hII(JOGL10__uget_gl10(v_this), l_sfactor, l_dfactor);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function JOGL10__m_glClear_1__pI(v_this: Int64, p_mask: Int64): Int64 {
+    var l_mask: Int64 = p_mask;
+    jm_glClear_1__hI(JOGL10__uget_gl10(v_this), l_mask);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function JOGL10__m_glClearColor_4__pDDDD(v_this: Int64, p_red: Int64, p_green: Int64, p_blue: Int64, p_alpha: Int64): Int64 {
+    var l_red: Int64 = p_red;
+    var l_green: Int64 = p_green;
+    var l_blue: Int64 = p_blue;
+    var l_alpha: Int64 = p_alpha;
+    jm_glClearColor_4__hDDDD(JOGL10__uget_gl10(v_this), l_red, l_green, l_blue, l_alpha);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function JOGL10__m_glClearDepthf_1__pD(v_this: Int64, p_depth: Int64): Int64 {
+    var l_depth: Int64 = p_depth;
+    jm_glClearDepthf_1__hD(JOGL10__uget_gl10(v_this), l_depth);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function JOGL10__m_glClearStencil_1__pI(v_this: Int64, p_s: Int64): Int64 {
+    var l_s: Int64 = p_s;
+    jm_glClearStencil_1__hI(JOGL10__uget_gl10(v_this), l_s);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function JOGL10__m_glClientActiveTexture_1__pI(v_this: Int64, p_texture: Int64): Int64 {
+    var l_texture: Int64 = p_texture;
+    jm_glClientActiveTexture_1__hI(JOGL10__uget_gl10(v_this), l_texture);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function JOGL10__m_glColor4f_4__pDDDD(v_this: Int64, p_red: Int64, p_green: Int64, p_blue: Int64, p_alpha: Int64): Int64 {
+    var l_red: Int64 = p_red;
+    var l_green: Int64 = p_green;
+    var l_blue: Int64 = p_blue;
+    var l_alpha: Int64 = p_alpha;
+    jm_glColor4f_4__hDDDD(JOGL10__uget_gl10(v_this), l_red, l_green, l_blue, l_alpha);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function JOGL10__m_glColorMask_4__pZZZZ(v_this: Int64, p_red: Int64, p_green: Int64, p_blue: Int64, p_alpha: Int64): Int64 {
+    var l_red: Int64 = p_red;
+    var l_green: Int64 = p_green;
+    var l_blue: Int64 = p_blue;
+    var l_alpha: Int64 = p_alpha;
+    jm_glColorMask_4__hZZZZ(JOGL10__uget_gl10(v_this), l_red, l_green, l_blue, l_alpha);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function JOGL10__m_glColorPointer_4__pIIIO(v_this: Int64, p_size: Int64, p_type: Int64, p_stride: Int64, p_pointer: Int64): Int64 {
+    var l_size: Int64 = p_size;
+    var l_type: Int64 = p_type;
+    var l_stride: Int64 = p_stride;
+    var l_pointer: Int64 = p_pointer;
+    jm_glColorPointer_4__hIIIO(JOGL10__uget_gl10(v_this), l_size, l_type, l_stride, l_pointer);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function JOGL10__m_glCompressedTexImage2D_8__pIIIIIIIO(v_this: Int64, p_target: Int64, p_level: Int64, p_internalformat: Int64, p_width: Int64, p_height: Int64, p_border: Int64, p_imageSize: Int64, p_data: Int64): Int64 {
+    var l_target: Int64 = p_target;
+    var l_level: Int64 = p_level;
+    var l_internalformat: Int64 = p_internalformat;
+    var l_width: Int64 = p_width;
+    var l_height: Int64 = p_height;
+    var l_border: Int64 = p_border;
+    var l_imageSize: Int64 = p_imageSize;
+    var l_data: Int64 = p_data;
+    jm_glCompressedTexImage2D_8__hIIIIIIIO(JOGL10__uget_gl10(v_this), l_target, l_level, l_internalformat, l_width, l_height, l_border, l_imageSize, l_data);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function JOGL10__m_glCompressedTexSubImage2D_9__pIIIIIIIIO(v_this: Int64, p_target: Int64, p_level: Int64, p_xoffset: Int64, p_yoffset: Int64, p_width: Int64, p_height: Int64, p_format: Int64, p_imageSize: Int64, p_data: Int64): Int64 {
+    var l_target: Int64 = p_target;
+    var l_level: Int64 = p_level;
+    var l_xoffset: Int64 = p_xoffset;
+    var l_yoffset: Int64 = p_yoffset;
+    var l_width: Int64 = p_width;
+    var l_height: Int64 = p_height;
+    var l_format: Int64 = p_format;
+    var l_imageSize: Int64 = p_imageSize;
+    var l_data: Int64 = p_data;
+    jm_glCompressedTexSubImage2D_9__hIIIIIIIIO(JOGL10__uget_gl10(v_this), l_target, l_level, l_xoffset, l_yoffset, l_width, l_height, l_format, l_imageSize, l_data);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function JOGL10__m_glCopyTexImage2D_8__pIIIIIIII(v_this: Int64, p_target: Int64, p_level: Int64, p_internalformat: Int64, p_x: Int64, p_y: Int64, p_width: Int64, p_height: Int64, p_border: Int64): Int64 {
+    var l_target: Int64 = p_target;
+    var l_level: Int64 = p_level;
+    var l_internalformat: Int64 = p_internalformat;
+    var l_x: Int64 = p_x;
+    var l_y: Int64 = p_y;
+    var l_width: Int64 = p_width;
+    var l_height: Int64 = p_height;
+    var l_border: Int64 = p_border;
+    jm_glCopyTexImage2D_8__hIIIIIIII(JOGL10__uget_gl10(v_this), l_target, l_level, l_internalformat, l_x, l_y, l_width, l_height, l_border);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function JOGL10__m_glCopyTexSubImage2D_8__pIIIIIIII(v_this: Int64, p_target: Int64, p_level: Int64, p_xoffset: Int64, p_yoffset: Int64, p_x: Int64, p_y: Int64, p_width: Int64, p_height: Int64): Int64 {
+    var l_target: Int64 = p_target;
+    var l_level: Int64 = p_level;
+    var l_xoffset: Int64 = p_xoffset;
+    var l_yoffset: Int64 = p_yoffset;
+    var l_x: Int64 = p_x;
+    var l_y: Int64 = p_y;
+    var l_width: Int64 = p_width;
+    var l_height: Int64 = p_height;
+    jm_glCopyTexSubImage2D_8__hIIIIIIII(JOGL10__uget_gl10(v_this), l_target, l_level, l_xoffset, l_yoffset, l_x, l_y, l_width, l_height);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function JOGL10__m_glCullFace_1__pI(v_this: Int64, p_mode: Int64): Int64 {
+    var l_mode: Int64 = p_mode;
+    jm_glCullFace_1__hI(JOGL10__uget_gl10(v_this), l_mode);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function JOGL10__m_glDeleteTextures_3__pIAI(v_this: Int64, p_n: Int64, p_textures: Int64, p_offset: Int64): Int64 {
+    var l_n: Int64 = p_n;
+    var l_textures: Int64 = p_textures;
+    var l_offset: Int64 = p_offset;
+    jm_glDeleteTextures_3__hIAI(JOGL10__uget_gl10(v_this), l_n, l_textures, l_offset);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function JOGL10__m_glDeleteTextures_2__pIO(v_this: Int64, p_n: Int64, p_textures: Int64): Int64 {
+    var l_n: Int64 = p_n;
+    var l_textures: Int64 = p_textures;
+    jm_glDeleteTextures_2__hIO(JOGL10__uget_gl10(v_this), l_n, l_textures);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function JOGL10__m_glDepthFunc_1__pI(v_this: Int64, p_func: Int64): Int64 {
+    var l_func: Int64 = p_func;
+    jm_glDepthFunc_1__hI(JOGL10__uget_gl10(v_this), l_func);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function JOGL10__m_glDepthMask_1__pZ(v_this: Int64, p_flag: Int64): Int64 {
+    var l_flag: Int64 = p_flag;
+    jm_glDepthMask_1__hZ(JOGL10__uget_gl10(v_this), l_flag);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function JOGL10__m_glDepthRangef_2__pDD(v_this: Int64, p_zNear: Int64, p_zFar: Int64): Int64 {
+    var l_zNear: Int64 = p_zNear;
+    var l_zFar: Int64 = p_zFar;
+    jm_glDepthRangef_2__hDD(JOGL10__uget_gl10(v_this), l_zNear, l_zFar);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function JOGL10__m_glDisable_1__pI(v_this: Int64, p_cap: Int64): Int64 {
+    var l_cap: Int64 = p_cap;
+    jm_glDisable_1__hI(JOGL10__uget_gl10(v_this), l_cap);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function JOGL10__m_glDisableClientState_1__pI(v_this: Int64, p_array: Int64): Int64 {
+    var l_array: Int64 = p_array;
+    jm_glDisableClientState_1__hI(JOGL10__uget_gl10(v_this), l_array);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function JOGL10__m_glDrawArrays_3__pIII(v_this: Int64, p_mode: Int64, p_first: Int64, p_count: Int64): Int64 {
+    var l_mode: Int64 = p_mode;
+    var l_first: Int64 = p_first;
+    var l_count: Int64 = p_count;
+    jm_glDrawArrays_3__hIII(JOGL10__uget_gl10(v_this), l_mode, l_first, l_count);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function JOGL10__m_glDrawElements_4__pIIIO(v_this: Int64, p_mode: Int64, p_count: Int64, p_type: Int64, p_indices: Int64): Int64 {
+    var l_mode: Int64 = p_mode;
+    var l_count: Int64 = p_count;
+    var l_type: Int64 = p_type;
+    var l_indices: Int64 = p_indices;
+    jm_glDrawElements_4__hIIIO(JOGL10__uget_gl10(v_this), l_mode, l_count, l_type, l_indices);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function JOGL10__m_glEnable_1__pI(v_this: Int64, p_cap: Int64): Int64 {
+    var l_cap: Int64 = p_cap;
+    jm_glEnable_1__hI(JOGL10__uget_gl10(v_this), l_cap);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function JOGL10__m_glEnableClientState_1__pI(v_this: Int64, p_array: Int64): Int64 {
+    var l_array: Int64 = p_array;
+    jm_glEnableClientState_1__hI(JOGL10__uget_gl10(v_this), l_array);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function JOGL10__m_glFinish_0(v_this: Int64): Int64 {
+    jm_glFinish_0(JOGL10__uget_gl10(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function JOGL10__m_glFlush_0(v_this: Int64): Int64 {
+    jm_glFlush_0(JOGL10__uget_gl10(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function JOGL10__m_glFogf_2__pID(v_this: Int64, p_pname: Int64, p_param: Int64): Int64 {
+    var l_pname: Int64 = p_pname;
+    var l_param: Int64 = p_param;
+    jm_glFogf_2__hID(JOGL10__uget_gl10(v_this), l_pname, l_param);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function JOGL10__m_glFogfv_3__pIAI(v_this: Int64, p_pname: Int64, p_params: Int64, p_offset: Int64): Int64 {
+    var l_pname: Int64 = p_pname;
+    var l_params: Int64 = p_params;
+    var l_offset: Int64 = p_offset;
+    jm_glFogfv_3__hIAI(JOGL10__uget_gl10(v_this), l_pname, l_params, l_offset);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function JOGL10__m_glFogfv_2__pIO(v_this: Int64, p_pname: Int64, p_params: Int64): Int64 {
+    var l_pname: Int64 = p_pname;
+    var l_params: Int64 = p_params;
+    jm_glFogfv_2__hIO(JOGL10__uget_gl10(v_this), l_pname, l_params);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function JOGL10__m_glFrontFace_1__pI(v_this: Int64, p_mode: Int64): Int64 {
+    var l_mode: Int64 = p_mode;
+    jm_glFrontFace_1__hI(JOGL10__uget_gl10(v_this), l_mode);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function JOGL10__m_glFrustumf_6__pDDDDDD(v_this: Int64, p_left: Int64, p_right: Int64, p_bottom: Int64, p_top: Int64, p_zNear: Int64, p_zFar: Int64): Int64 {
+    var l_left: Int64 = p_left;
+    var l_right: Int64 = p_right;
+    var l_bottom: Int64 = p_bottom;
+    var l_top: Int64 = p_top;
+    var l_zNear: Int64 = p_zNear;
+    var l_zFar: Int64 = p_zFar;
+    jm_glFrustumf_6__hDDDDDD(JOGL10__uget_gl10(v_this), l_left, l_right, l_bottom, l_top, l_zNear, l_zFar);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function JOGL10__m_glGenTextures_3__pIAI(v_this: Int64, p_n: Int64, p_textures: Int64, p_offset: Int64): Int64 {
+    var l_n: Int64 = p_n;
+    var l_textures: Int64 = p_textures;
+    var l_offset: Int64 = p_offset;
+    jm_glGenTextures_3__hIAI(JOGL10__uget_gl10(v_this), l_n, l_textures, l_offset);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function JOGL10__m_glGenTextures_2__pIO(v_this: Int64, p_n: Int64, p_textures: Int64): Int64 {
+    var l_n: Int64 = p_n;
+    var l_textures: Int64 = p_textures;
+    jm_glGenTextures_2__hIO(JOGL10__uget_gl10(v_this), l_n, l_textures);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function JOGL10__m_glGetError_0(v_this: Int64): Int64 {
+    return jm_glGetError_0(JOGL10__uget_gl10(v_this));
+}
+function JOGL10__m_glGetIntegerv_3__pIAI(v_this: Int64, p_pname: Int64, p_params: Int64, p_offset: Int64): Int64 {
+    var l_pname: Int64 = p_pname;
+    var l_params: Int64 = p_params;
+    var l_offset: Int64 = p_offset;
+    jm_glGetIntegerv_3__hIAI(JOGL10__uget_gl10(v_this), l_pname, l_params, l_offset);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function JOGL10__m_glGetIntegerv_2__pIO(v_this: Int64, p_pname: Int64, p_params: Int64): Int64 {
+    var l_pname: Int64 = p_pname;
+    var l_params: Int64 = p_params;
+    jm_glGetIntegerv_2__hIO(JOGL10__uget_gl10(v_this), l_pname, l_params);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function JOGL10__m_glGetString_1__pI(v_this: Int64, p_name: Int64): Int64 {
+    var l_name: Int64 = p_name;
+    return jm_glGetString_1__hI(JOGL10__uget_gl10(v_this), l_name);
+}
+function JOGL10__m_glHint_2__pII(v_this: Int64, p_target: Int64, p_mode: Int64): Int64 {
+    var l_target: Int64 = p_target;
+    var l_mode: Int64 = p_mode;
+    jm_glHint_2__hII(JOGL10__uget_gl10(v_this), l_target, l_mode);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function JOGL10__m_glLightModelf_2__pID(v_this: Int64, p_pname: Int64, p_param: Int64): Int64 {
+    var l_pname: Int64 = p_pname;
+    var l_param: Int64 = p_param;
+    jm_glLightModelf_2__hID(JOGL10__uget_gl10(v_this), l_pname, l_param);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function JOGL10__m_glLightModelfv_3__pIAI(v_this: Int64, p_pname: Int64, p_params: Int64, p_offset: Int64): Int64 {
+    var l_pname: Int64 = p_pname;
+    var l_params: Int64 = p_params;
+    var l_offset: Int64 = p_offset;
+    jm_glLightModelfv_3__hIAI(JOGL10__uget_gl10(v_this), l_pname, l_params, l_offset);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function JOGL10__m_glLightModelfv_2__pIO(v_this: Int64, p_pname: Int64, p_params: Int64): Int64 {
+    var l_pname: Int64 = p_pname;
+    var l_params: Int64 = p_params;
+    jm_glLightModelfv_2__hIO(JOGL10__uget_gl10(v_this), l_pname, l_params);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function JOGL10__m_glLightf_3__pIID(v_this: Int64, p_light: Int64, p_pname: Int64, p_param: Int64): Int64 {
+    var l_light: Int64 = p_light;
+    var l_pname: Int64 = p_pname;
+    var l_param: Int64 = p_param;
+    jm_glLightf_3__hIID(JOGL10__uget_gl10(v_this), l_light, l_pname, l_param);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function JOGL10__m_glLightfv_4__pIIAI(v_this: Int64, p_light: Int64, p_pname: Int64, p_params: Int64, p_offset: Int64): Int64 {
+    var l_light: Int64 = p_light;
+    var l_pname: Int64 = p_pname;
+    var l_params: Int64 = p_params;
+    var l_offset: Int64 = p_offset;
+    jm_glLightfv_4__hIIAI(JOGL10__uget_gl10(v_this), l_light, l_pname, l_params, l_offset);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function JOGL10__m_glLightfv_3__pIIO(v_this: Int64, p_light: Int64, p_pname: Int64, p_params: Int64): Int64 {
+    var l_light: Int64 = p_light;
+    var l_pname: Int64 = p_pname;
+    var l_params: Int64 = p_params;
+    jm_glLightfv_3__hIIO(JOGL10__uget_gl10(v_this), l_light, l_pname, l_params);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function JOGL10__m_glLineWidth_1__pD(v_this: Int64, p_width: Int64): Int64 {
+    var l_width: Int64 = p_width;
+    jm_glLineWidth_1__hD(JOGL10__uget_gl10(v_this), l_width);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function JOGL10__m_glLoadIdentity_0(v_this: Int64): Int64 {
+    jm_glLoadIdentity_0(JOGL10__uget_gl10(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function JOGL10__m_glLoadMatrixf_2__pAI(v_this: Int64, p_m: Int64, p_offset: Int64): Int64 {
+    var l_m: Int64 = p_m;
+    var l_offset: Int64 = p_offset;
+    jm_glLoadMatrixf_2__hAI(JOGL10__uget_gl10(v_this), l_m, l_offset);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function JOGL10__m_glLoadMatrixf_1__pO(v_this: Int64, p_m: Int64): Int64 {
+    var l_m: Int64 = p_m;
+    jm_glLoadMatrixf_1__hO(JOGL10__uget_gl10(v_this), l_m);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function JOGL10__m_glLogicOp_1__pI(v_this: Int64, p_opcode: Int64): Int64 {
+    var l_opcode: Int64 = p_opcode;
+    jm_glLogicOp_1__hI(JOGL10__uget_gl10(v_this), l_opcode);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function JOGL10__m_glMaterialf_3__pIID(v_this: Int64, p_face: Int64, p_pname: Int64, p_param: Int64): Int64 {
+    var l_face: Int64 = p_face;
+    var l_pname: Int64 = p_pname;
+    var l_param: Int64 = p_param;
+    jm_glMaterialf_3__hIID(JOGL10__uget_gl10(v_this), l_face, l_pname, l_param);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function JOGL10__m_glMaterialfv_4__pIIAI(v_this: Int64, p_face: Int64, p_pname: Int64, p_params: Int64, p_offset: Int64): Int64 {
+    var l_face: Int64 = p_face;
+    var l_pname: Int64 = p_pname;
+    var l_params: Int64 = p_params;
+    var l_offset: Int64 = p_offset;
+    jm_glMaterialfv_4__hIIAI(JOGL10__uget_gl10(v_this), l_face, l_pname, l_params, l_offset);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function JOGL10__m_glMaterialfv_3__pIIO(v_this: Int64, p_face: Int64, p_pname: Int64, p_params: Int64): Int64 {
+    var l_face: Int64 = p_face;
+    var l_pname: Int64 = p_pname;
+    var l_params: Int64 = p_params;
+    jm_glMaterialfv_3__hIIO(JOGL10__uget_gl10(v_this), l_face, l_pname, l_params);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function JOGL10__m_glMatrixMode_1__pI(v_this: Int64, p_mode: Int64): Int64 {
+    var l_mode: Int64 = p_mode;
+    jm_glMatrixMode_1__hI(JOGL10__uget_gl10(v_this), l_mode);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function JOGL10__m_glMultMatrixf_2__pAI(v_this: Int64, p_m: Int64, p_offset: Int64): Int64 {
+    var l_m: Int64 = p_m;
+    var l_offset: Int64 = p_offset;
+    jm_glMultMatrixf_2__hAI(JOGL10__uget_gl10(v_this), l_m, l_offset);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function JOGL10__m_glMultMatrixf_1__pO(v_this: Int64, p_m: Int64): Int64 {
+    var l_m: Int64 = p_m;
+    jm_glMultMatrixf_1__hO(JOGL10__uget_gl10(v_this), l_m);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function JOGL10__m_glMultiTexCoord4f_5__pIDDDD(v_this: Int64, p_target: Int64, p_s: Int64, p_t: Int64, p_r: Int64, p_q: Int64): Int64 {
+    var l_target: Int64 = p_target;
+    var l_s: Int64 = p_s;
+    var l_t: Int64 = p_t;
+    var l_r: Int64 = p_r;
+    var l_q: Int64 = p_q;
+    jm_glMultiTexCoord4f_5__hIDDDD(JOGL10__uget_gl10(v_this), l_target, l_s, l_t, l_r, l_q);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function JOGL10__m_glNormal3f_3__pDDD(v_this: Int64, p_nx: Int64, p_ny: Int64, p_nz: Int64): Int64 {
+    var l_nx: Int64 = p_nx;
+    var l_ny: Int64 = p_ny;
+    var l_nz: Int64 = p_nz;
+    jm_glNormal3f_3__hDDD(JOGL10__uget_gl10(v_this), l_nx, l_ny, l_nz);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function JOGL10__m_glNormalPointer_3__pIIO(v_this: Int64, p_type: Int64, p_stride: Int64, p_pointer: Int64): Int64 {
+    var l_type: Int64 = p_type;
+    var l_stride: Int64 = p_stride;
+    var l_pointer: Int64 = p_pointer;
+    jm_glNormalPointer_3__hIIO(JOGL10__uget_gl10(v_this), l_type, l_stride, l_pointer);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function JOGL10__m_glOrthof_6__pDDDDDD(v_this: Int64, p_left: Int64, p_right: Int64, p_bottom: Int64, p_top: Int64, p_zNear: Int64, p_zFar: Int64): Int64 {
+    var l_left: Int64 = p_left;
+    var l_right: Int64 = p_right;
+    var l_bottom: Int64 = p_bottom;
+    var l_top: Int64 = p_top;
+    var l_zNear: Int64 = p_zNear;
+    var l_zFar: Int64 = p_zFar;
+    jm_glOrthof_6__hDDDDDD(JOGL10__uget_gl10(v_this), l_left, l_right, l_bottom, l_top, l_zNear, l_zFar);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function JOGL10__m_glPixelStorei_2__pII(v_this: Int64, p_pname: Int64, p_param: Int64): Int64 {
+    var l_pname: Int64 = p_pname;
+    var l_param: Int64 = p_param;
+    jm_glPixelStorei_2__hII(JOGL10__uget_gl10(v_this), l_pname, l_param);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function JOGL10__m_glPointSize_1__pD(v_this: Int64, p_size: Int64): Int64 {
+    var l_size: Int64 = p_size;
+    jm_glPointSize_1__hD(JOGL10__uget_gl10(v_this), l_size);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function JOGL10__m_glPolygonOffset_2__pDD(v_this: Int64, p_factor: Int64, p_units: Int64): Int64 {
+    var l_factor: Int64 = p_factor;
+    var l_units: Int64 = p_units;
+    jm_glPolygonOffset_2__hDD(JOGL10__uget_gl10(v_this), l_factor, l_units);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function JOGL10__m_glPopMatrix_0(v_this: Int64): Int64 {
+    jm_glPopMatrix_0(JOGL10__uget_gl10(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function JOGL10__m_glPushMatrix_0(v_this: Int64): Int64 {
+    jm_glPushMatrix_0(JOGL10__uget_gl10(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function JOGL10__m_glReadPixels_7__pIIIIIIO(v_this: Int64, p_x: Int64, p_y: Int64, p_width: Int64, p_height: Int64, p_format: Int64, p_type: Int64, p_pixels: Int64): Int64 {
+    var l_x: Int64 = p_x;
+    var l_y: Int64 = p_y;
+    var l_width: Int64 = p_width;
+    var l_height: Int64 = p_height;
+    var l_format: Int64 = p_format;
+    var l_type: Int64 = p_type;
+    var l_pixels: Int64 = p_pixels;
+    jm_glReadPixels_7__hIIIIIIO(JOGL10__uget_gl10(v_this), l_x, l_y, l_width, l_height, l_format, l_type, l_pixels);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function JOGL10__m_glRotatef_4__pDDDD(v_this: Int64, p_angle: Int64, p_x: Int64, p_y: Int64, p_z: Int64): Int64 {
+    var l_angle: Int64 = p_angle;
+    var l_x: Int64 = p_x;
+    var l_y: Int64 = p_y;
+    var l_z: Int64 = p_z;
+    jm_glRotatef_4__hDDDD(JOGL10__uget_gl10(v_this), l_angle, l_x, l_y, l_z);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function JOGL10__m_glRotatex_4__pIIII(v_this: Int64, p_angle: Int64, p_x: Int64, p_y: Int64, p_z: Int64): Int64 {
+    var l_angle: Int64 = p_angle;
+    var l_x: Int64 = p_x;
+    var l_y: Int64 = p_y;
+    var l_z: Int64 = p_z;
+    jm_glRotatef_4__hIIII(JOGL10__uget_gl10(v_this), l_angle, l_x, l_y, l_z);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function JOGL10__m_glSampleCoverage_2__pDZ(v_this: Int64, p_value: Int64, p_invert: Int64): Int64 {
+    var l_value: Int64 = p_value;
+    var l_invert: Int64 = p_invert;
+    jm_glSampleCoverage_2__hDZ(JOGL10__uget_gl10(v_this), l_value, l_invert);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function JOGL10__m_glScalef_3__pDDD(v_this: Int64, p_x: Int64, p_y: Int64, p_z: Int64): Int64 {
+    var l_x: Int64 = p_x;
+    var l_y: Int64 = p_y;
+    var l_z: Int64 = p_z;
+    jm_glScalef_3__hDDD(JOGL10__uget_gl10(v_this), l_x, l_y, l_z);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function JOGL10__m_glScalex_3__pIII(v_this: Int64, p_x: Int64, p_y: Int64, p_z: Int64): Int64 {
+    var l_x: Int64 = p_x;
+    var l_y: Int64 = p_y;
+    var l_z: Int64 = p_z;
+    jm_glScalef_3__hIII(JOGL10__uget_gl10(v_this), l_x, l_y, l_z);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function JOGL10__m_glScissor_4__pIIII(v_this: Int64, p_x: Int64, p_y: Int64, p_width: Int64, p_height: Int64): Int64 {
+    var l_x: Int64 = p_x;
+    var l_y: Int64 = p_y;
+    var l_width: Int64 = p_width;
+    var l_height: Int64 = p_height;
+    jm_glScissor_4__hIIII(JOGL10__uget_gl10(v_this), l_x, l_y, l_width, l_height);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function JOGL10__m_glShadeModel_1__pI(v_this: Int64, p_mode: Int64): Int64 {
+    var l_mode: Int64 = p_mode;
+    jm_glShadeModel_1__hI(JOGL10__uget_gl10(v_this), l_mode);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function JOGL10__m_glStencilFunc_3__pIII(v_this: Int64, p_func: Int64, p_ref: Int64, p_mask: Int64): Int64 {
+    var l_func: Int64 = p_func;
+    var l_ref: Int64 = p_ref;
+    var l_mask: Int64 = p_mask;
+    jm_glStencilFunc_3__hIII(JOGL10__uget_gl10(v_this), l_func, l_ref, l_mask);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function JOGL10__m_glStencilMask_1__pI(v_this: Int64, p_mask: Int64): Int64 {
+    var l_mask: Int64 = p_mask;
+    jm_glStencilMask_1__hI(JOGL10__uget_gl10(v_this), l_mask);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function JOGL10__m_glStencilOp_3__pIII(v_this: Int64, p_fail: Int64, p_zfail: Int64, p_zpass: Int64): Int64 {
+    var l_fail: Int64 = p_fail;
+    var l_zfail: Int64 = p_zfail;
+    var l_zpass: Int64 = p_zpass;
+    jm_glStencilOp_3__hIII(JOGL10__uget_gl10(v_this), l_fail, l_zfail, l_zpass);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function JOGL10__m_glTexCoordPointer_4__pIIIO(v_this: Int64, p_size: Int64, p_type: Int64, p_stride: Int64, p_pointer: Int64): Int64 {
+    var l_size: Int64 = p_size;
+    var l_type: Int64 = p_type;
+    var l_stride: Int64 = p_stride;
+    var l_pointer: Int64 = p_pointer;
+    jm_glTexCoordPointer_4__hIIIO(JOGL10__uget_gl10(v_this), l_size, l_type, l_stride, l_pointer);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function JOGL10__m_glTexEnvf_3__pIID(v_this: Int64, p_target: Int64, p_pname: Int64, p_param: Int64): Int64 {
+    var l_target: Int64 = p_target;
+    var l_pname: Int64 = p_pname;
+    var l_param: Int64 = p_param;
+    jm_glTexEnvf_3__hIID(JOGL10__uget_gl10(v_this), l_target, l_pname, l_param);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function JOGL10__m_glTexEnvfv_4__pIIAI(v_this: Int64, p_target: Int64, p_pname: Int64, p_params: Int64, p_offset: Int64): Int64 {
+    var l_target: Int64 = p_target;
+    var l_pname: Int64 = p_pname;
+    var l_params: Int64 = p_params;
+    var l_offset: Int64 = p_offset;
+    jm_glTexEnvfv_4__hIIAI(JOGL10__uget_gl10(v_this), l_target, l_pname, l_params, l_offset);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function JOGL10__m_glTexEnvfv_3__pIIO(v_this: Int64, p_target: Int64, p_pname: Int64, p_params: Int64): Int64 {
+    var l_target: Int64 = p_target;
+    var l_pname: Int64 = p_pname;
+    var l_params: Int64 = p_params;
+    jm_glTexEnvfv_3__hIIO(JOGL10__uget_gl10(v_this), l_target, l_pname, l_params);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function JOGL10__m_glTexImage2D_9__pIIIIIIIIO(v_this: Int64, p_target: Int64, p_level: Int64, p_internalformat: Int64, p_width: Int64, p_height: Int64, p_border: Int64, p_format: Int64, p_type: Int64, p_pixels: Int64): Int64 {
+    var l_target: Int64 = p_target;
+    var l_level: Int64 = p_level;
+    var l_internalformat: Int64 = p_internalformat;
+    var l_width: Int64 = p_width;
+    var l_height: Int64 = p_height;
+    var l_border: Int64 = p_border;
+    var l_format: Int64 = p_format;
+    var l_type: Int64 = p_type;
+    var l_pixels: Int64 = p_pixels;
+    jm_glTexImage2D_9__hIIIIIIIIO(JOGL10__uget_gl10(v_this), l_target, l_level, l_internalformat, l_width, l_height, l_border, l_format, l_type, l_pixels);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function JOGL10__m_glTexParameterf_3__pIID(v_this: Int64, p_target: Int64, p_pname: Int64, p_param: Int64): Int64 {
+    var l_target: Int64 = p_target;
+    var l_pname: Int64 = p_pname;
+    var l_param: Int64 = p_param;
+    jm_glTexParameterf_3__hIID(JOGL10__uget_gl10(v_this), l_target, l_pname, l_param);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function JOGL10__m_glTexParameteri_3__pIII(v_this: Int64, p_target: Int64, p_pname: Int64, p_param: Int64): Int64 {
+    var l_target: Int64 = p_target;
+    var l_pname: Int64 = p_pname;
+    var l_param: Int64 = p_param;
+    jm_glTexParameteri_3__hIII(JOGL10__uget_gl10(v_this), l_target, l_pname, l_param);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function JOGL10__m_glTexSubImage2D_9__pIIIIIIIIO(v_this: Int64, p_target: Int64, p_level: Int64, p_xoffset: Int64, p_yoffset: Int64, p_width: Int64, p_height: Int64, p_format: Int64, p_type: Int64, p_pixels: Int64): Int64 {
+    var l_target: Int64 = p_target;
+    var l_level: Int64 = p_level;
+    var l_xoffset: Int64 = p_xoffset;
+    var l_yoffset: Int64 = p_yoffset;
+    var l_width: Int64 = p_width;
+    var l_height: Int64 = p_height;
+    var l_format: Int64 = p_format;
+    var l_type: Int64 = p_type;
+    var l_pixels: Int64 = p_pixels;
+    jm_glTexSubImage2D_9__hIIIIIIIIO(JOGL10__uget_gl10(v_this), l_target, l_level, l_xoffset, l_yoffset, l_width, l_height, l_format, l_type, l_pixels);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function JOGL10__m_glTranslatef_3__pDDD(v_this: Int64, p_x: Int64, p_y: Int64, p_z: Int64): Int64 {
+    var l_x: Int64 = p_x;
+    var l_y: Int64 = p_y;
+    var l_z: Int64 = p_z;
+    jm_glTranslatef_3__hDDD(JOGL10__uget_gl10(v_this), l_x, l_y, l_z);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function JOGL10__m_glVertexPointer_4__pIIIO(v_this: Int64, p_size: Int64, p_type: Int64, p_stride: Int64, p_pointer: Int64): Int64 {
+    var l_size: Int64 = p_size;
+    var l_type: Int64 = p_type;
+    var l_stride: Int64 = p_stride;
+    var l_pointer: Int64 = p_pointer;
+    jm_glVertexPointer_4__hIIIO(JOGL10__uget_gl10(v_this), l_size, l_type, l_stride, l_pointer);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function JOGL10__m_glViewport_4__pIIII(v_this: Int64, p_x: Int64, p_y: Int64, p_width: Int64, p_height: Int64): Int64 {
+    var l_x: Int64 = p_x;
+    var l_y: Int64 = p_y;
+    var l_width: Int64 = p_width;
+    var l_height: Int64 = p_height;
+    jm_glViewport_4__hIIII(JOGL10__uget_gl10(v_this), l_x, l_y, l_width, l_height);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function JOGL10__m_glBegin_1__pI(v_this: Int64, p_i: Int64): Int64 {
+    var l_i: Int64 = p_i;
+    jm_glBegin_1__hI(JOGL10__uget_gl10(v_this), l_i);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function JOGL10__m_glEnd_0(v_this: Int64): Int64 {
+    jm_glEnd_0(JOGL10__uget_gl10(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function JOGL10__m_glVertex3f_3__pDDD(v_this: Int64, p_f: Int64, p_f2: Int64, p_f3: Int64): Int64 {
+    var l_f: Int64 = p_f;
+    var l_f2: Int64 = p_f2;
+    var l_f3: Int64 = p_f3;
+    jm_glVertex3f_3__hDDD(JOGL10__uget_gl10(v_this), l_f, l_f2, l_f3);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function JOGL10__m_glPolygonMode_2__pII(v_this: Int64, p_i: Int64, p_i1: Int64): Int64 {
+    var l_i: Int64 = p_i;
+    var l_i1: Int64 = p_i1;
+    jm_glPolygonMode_2__hII(JOGL10__uget_gl10(v_this), l_i, l_i1);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+

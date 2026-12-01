@@ -1,0 +1,145 @@
+// jpackage org.allbinary.input.motion.gesture.observer
+// jclass MotionGestureEvent extends AllBinaryEventObject
+// jfield MotionGestureEvent motionGesture id previousPoint currentPoint commonLabels
+var MotionGestureEvent__sinit: Int64 = 0;
+var MotionGestureEvent__sv_PREVIOUS: Int64 = 0;
+function MotionGestureEvent__sget_PREVIOUS(): Int64 {
+    MotionGestureEvent__clinit();
+    return MotionGestureEvent__sv_PREVIOUS;
+}
+function MotionGestureEvent__sset_PREVIOUS(v_v: Int64): Int64 {
+    MotionGestureEvent__clinit();
+    MotionGestureEvent__sv_PREVIOUS = v_v;
+    return v_v;
+}
+var MotionGestureEvent__sv_HASHCODE: Int64 = 0;
+function MotionGestureEvent__sget_HASHCODE(): Int64 {
+    MotionGestureEvent__clinit();
+    return MotionGestureEvent__sv_HASHCODE;
+}
+function MotionGestureEvent__sset_HASHCODE(v_v: Int64): Int64 {
+    MotionGestureEvent__clinit();
+    MotionGestureEvent__sv_HASHCODE = v_v;
+    return v_v;
+}
+function MotionGestureEvent__clinit(): Int64 {
+    if MotionGestureEvent__sinit != 0 {
+        return 0;
+    }
+    MotionGestureEvent__sinit = 1;
+    AllBinaryEventObject__clinit();
+    MotionGestureEvent__sv_PREVIOUS = jr_str(jr_lit(" Previous: "));
+    MotionGestureEvent__sv_HASHCODE = jr_str(jr_lit(" hashcode: "));
+    return 0;
+}
+function MotionGestureEvent__initFields(v_this: Int64): Int64 {
+    MotionGestureEvent__uset_motionGesture(v_this, jgetf_NO_MOTION(TouchMotionGestureFactory__s_getInstance_0()));
+    if jexc != 0 {
+        return 0;
+    }
+    MotionGestureEvent__uset_previousPoint(v_this, jgetf_ZERO_ZERO(PointFactory__s_getInstance_0()));
+    if jexc != 0 {
+        return 0;
+    }
+    MotionGestureEvent__uset_currentPoint(v_this, jgetf_ZERO_ZERO(PointFactory__s_getInstance_0()));
+    if jexc != 0 {
+        return 0;
+    }
+    MotionGestureEvent__uset_commonLabels(v_this, CommonLabels__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function MotionGestureEvent__init_3(v_this: Int64, p_source: Int64, p_id: Int64, p_motionGesture: Int64): Int64 {
+    var l_source: Int64 = p_source;
+    var l_id: Int64 = p_id;
+    var l_motionGesture: Int64 = p_motionGesture;
+    AllBinaryEventObject__init_1(v_this, l_source);
+    if jexc != 0 {
+        return 0;
+    }
+    MotionGestureEvent__initFields(v_this);
+    MotionGestureEvent__uset_id(v_this, l_id);
+    jm_setMotionGesture_1__hO(v_this, l_motionGesture);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function MotionGestureEvent__new_3(p_source: Int64, p_id: Int64, p_motionGesture: Int64): Int64 {
+    MotionGestureEvent__clinit();
+    var v_this: Int64 = jnew(jcid_MotionGestureEvent, jsize_MotionGestureEvent);
+    MotionGestureEvent__init_3(v_this, p_source, p_id, p_motionGesture);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function MotionGestureEvent__m_getMotionGesture_0(v_this: Int64): Int64 {
+    return MotionGestureEvent__uget_motionGesture(v_this);
+}
+function MotionGestureEvent__m_setMotionGesture_1__pO(v_this: Int64, p_motionGesture: Int64): Int64 {
+    var l_motionGesture: Int64 = p_motionGesture;
+    MotionGestureEvent__uset_motionGesture(v_this, l_motionGesture);
+    return 0;
+}
+function MotionGestureEvent__m_getPreviousPoint_0(v_this: Int64): Int64 {
+    return MotionGestureEvent__uget_previousPoint(v_this);
+}
+function MotionGestureEvent__m_setPreviousPoint_1__pO(v_this: Int64, p_previousPoint: Int64): Int64 {
+    var l_previousPoint: Int64 = p_previousPoint;
+    MotionGestureEvent__uset_previousPoint(v_this, l_previousPoint);
+    return 0;
+}
+function MotionGestureEvent__m_getCurrentPoint_0(v_this: Int64): Int64 {
+    return MotionGestureEvent__uget_currentPoint(v_this);
+}
+function MotionGestureEvent__m_setCurrentPoint_1__pO(v_this: Int64, p_currentPoint: Int64): Int64 {
+    var l_currentPoint: Int64 = p_currentPoint;
+    MotionGestureEvent__uset_currentPoint(v_this, l_currentPoint);
+    return 0;
+}
+function MotionGestureEvent__m_toString_0(v_this: Int64): Int64 {
+    var l_stringBuffer: Int64 = StringMaker__new_0();
+    if jexc != 0 {
+        return 0;
+    }
+    var l_stringUtil: Int64 = StringUtil__s_getInstance_0();
+    if jexc != 0 {
+        return 0;
+    }
+    jm_append_1__hS(l_stringBuffer, jm_toString_1__hO(l_stringUtil, MotionGestureEvent__uget_motionGesture(v_this)));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_append_1__hS(l_stringBuffer, jgetf_CURRENT(MotionGestureEvent__uget_commonLabels(v_this)));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_append_1__hS(l_stringBuffer, jm_toString_1__hO(l_stringUtil, MotionGestureEvent__uget_currentPoint(v_this)));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_append_1__hS(l_stringBuffer, MotionGestureEvent__sget_PREVIOUS());
+    if jexc != 0 {
+        return 0;
+    }
+    jm_append_1__hS(l_stringBuffer, jm_toString_1__hO(l_stringUtil, MotionGestureEvent__uget_previousPoint(v_this)));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_append_1__hS(l_stringBuffer, MotionGestureEvent__sget_HASHCODE());
+    if jexc != 0 {
+        return 0;
+    }
+    jm_appendint_1__hI(l_stringBuffer, jm_hashCode_1__hO(TsUtil__s_getInstance_0(), v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    return jm_toString_0(l_stringBuffer);
+}
+function MotionGestureEvent__m_getId_0(v_this: Int64): Int64 {
+    return MotionGestureEvent__uget_id(v_this);
+}
+

@@ -1,0 +1,53 @@
+// jpackage org.allbinary.input.motion.gyro.action
+// jclass UpOrientationInputToGameKeyEventAction extends GameKeyCompleteMotionGestureInputEvent
+var UpOrientationInputToGameKeyEventAction__sinit: Int64 = 0;
+var UpOrientationInputToGameKeyEventAction__sv_instance: Int64 = 0;
+function UpOrientationInputToGameKeyEventAction__sget_instance(): Int64 {
+    UpOrientationInputToGameKeyEventAction__clinit();
+    return UpOrientationInputToGameKeyEventAction__sv_instance;
+}
+function UpOrientationInputToGameKeyEventAction__sset_instance(v_v: Int64): Int64 {
+    UpOrientationInputToGameKeyEventAction__clinit();
+    UpOrientationInputToGameKeyEventAction__sv_instance = v_v;
+    return v_v;
+}
+function UpOrientationInputToGameKeyEventAction__clinit(): Int64 {
+    if UpOrientationInputToGameKeyEventAction__sinit != 0 {
+        return 0;
+    }
+    UpOrientationInputToGameKeyEventAction__sinit = 1;
+    GameKeyCompleteMotionGestureInputEvent__clinit();
+    UpOrientationInputToGameKeyEventAction__sv_instance = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0());
+    return 0;
+}
+function UpOrientationInputToGameKeyEventAction__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function UpOrientationInputToGameKeyEventAction__s_getInstance_0(): Int64 {
+    UpOrientationInputToGameKeyEventAction__clinit();
+    if UpOrientationInputToGameKeyEventAction__sget_instance() == jgetf_NULL_OBJECT(NullUtil__s_getInstance_0()) {
+        UpOrientationInputToGameKeyEventAction__sset_instance(UpOrientationInputToGameKeyEventAction__new_0());
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    return UpOrientationInputToGameKeyEventAction__sget_instance();
+}
+function UpOrientationInputToGameKeyEventAction__init_0(v_this: Int64): Int64 {
+    GameKeyCompleteMotionGestureInputEvent__init_3(v_this, jr_str(jr_lit("Up Action")), jgetf_UP(OrientationMotionGestureFactory__s_getInstance_0()), jm_getInputMapping_0(jm_getPersistentInputMappingInstance_0(PlatformInputMappingFactory__s_getInstance_0())));
+    if jexc != 0 {
+        return 0;
+    }
+    UpOrientationInputToGameKeyEventAction__initFields(v_this);
+    return 0;
+}
+function UpOrientationInputToGameKeyEventAction__new_0(): Int64 {
+    UpOrientationInputToGameKeyEventAction__clinit();
+    var v_this: Int64 = jnew(jcid_UpOrientationInputToGameKeyEventAction, jsize_UpOrientationInputToGameKeyEventAction);
+    UpOrientationInputToGameKeyEventAction__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+

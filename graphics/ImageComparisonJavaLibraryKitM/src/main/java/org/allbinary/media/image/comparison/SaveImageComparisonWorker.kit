@@ -1,0 +1,134 @@
+// jpackage org.allbinary.media.image.comparison
+// jclass SaveImageComparisonWorker extends Object implements ImageComparisonResultsListener
+// jfield SaveImageComparisonWorker logUtil commonStrings running imageComparisonInfoVector
+var SaveImageComparisonWorker__sinit: Int64 = 0;
+function SaveImageComparisonWorker__clinit(): Int64 {
+    if SaveImageComparisonWorker__sinit != 0 {
+        return 0;
+    }
+    SaveImageComparisonWorker__sinit = 1;
+    Object__clinit();
+    return 0;
+}
+function SaveImageComparisonWorker__initFields(v_this: Int64): Int64 {
+    SaveImageComparisonWorker__uset_logUtil(v_this, LogUtil__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    SaveImageComparisonWorker__uset_commonStrings(v_this, CommonStrings__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    SaveImageComparisonWorker__uset_imageComparisonInfoVector(v_this, BasicArrayListD__new_0());
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function SaveImageComparisonWorker__init_0(v_this: Int64): Int64 {
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    SaveImageComparisonWorker__initFields(v_this);
+    return 0;
+}
+function SaveImageComparisonWorker__new_0(): Int64 {
+    SaveImageComparisonWorker__clinit();
+    var v_this: Int64 = jnew(jcid_SaveImageComparisonWorker, jsize_SaveImageComparisonWorker);
+    SaveImageComparisonWorker__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function SaveImageComparisonWorker__m_onImageComparisonResultsEvent_1__pO(v_this: Int64, p_imageComparisonResultsEvent: Int64): Int64 {
+    var l_imageComparisonResultsEvent: Int64 = p_imageComparisonResultsEvent;
+    jm_add_1__hO(SaveImageComparisonWorker__uget_imageComparisonInfoVector(v_this), l_imageComparisonResultsEvent);
+    if jexc != 0 {
+        return 0;
+    }
+    jm_run_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function SaveImageComparisonWorker__m_onEvent_1__pO(v_this: Int64, p_allBinaryEventObject: Int64): Int64 {
+    var l_allBinaryEventObject: Int64 = p_allBinaryEventObject;
+    jm_onImageComparisonResultsEvent_1__hO(v_this, l_allBinaryEventObject);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function SaveImageComparisonWorker__m_isRunning_0(v_this: Int64): Int64 {
+    return SaveImageComparisonWorker__uget_running(v_this);
+}
+function SaveImageComparisonWorker__m_setRunning_1__pZ(v_this: Int64, p_running: Int64): Int64 {
+    var l_running: Int64 = p_running;
+    SaveImageComparisonWorker__uset_running(v_this, l_running);
+    return 0;
+}
+function SaveImageComparisonWorker__m_run_0(v_this: Int64): Int64 {
+    while true {
+        jm_putF_3__hSOS(SaveImageComparisonWorker__uget_logUtil(v_this), jgetf_START(SaveImageComparisonWorker__uget_commonStrings(v_this)), v_this, jgetf_RUN(SaveImageComparisonWorker__uget_commonStrings(v_this)));
+        if jexc != 0 {
+            break;
+        }
+        jm_setRunning_1__hZ(v_this, 1);
+        if jexc != 0 {
+            break;
+        }
+        var l_timeHelper: Int64 = TimeDelayHelper__new_1(1000);
+        if jexc != 0 {
+            break;
+        }
+        jm_setStartTimeTNT_0(l_timeHelper);
+        if jexc != 0 {
+            break;
+        }
+        var l_imageComparisonResultsEvent: Int64 = jm_get_1__hI(SaveImageComparisonWorker__uget_imageComparisonInfoVector(v_this), 0);
+        if jexc != 0 {
+            break;
+        }
+        var l_imageComparisonInfo: Int64 = jm_getImageComparisonResult_0(l_imageComparisonResultsEvent);
+        if jexc != 0 {
+            break;
+        }
+        jm_putF_3__hSOS(SaveImageComparisonWorker__uget_logUtil(v_this), jm_toString_0(l_imageComparisonInfo), v_this, jgetf_RUN(SaveImageComparisonWorker__uget_commonStrings(v_this)));
+        if jexc != 0 {
+            break;
+        }
+        jm_save_2__hOU(ComparisonImageInputOutput__new_0(), l_imageComparisonInfo, jm_getFrameTwo_0(l_imageComparisonInfo));
+        if jexc != 0 {
+            break;
+        }
+        jm_remove_1__hO(SaveImageComparisonWorker__uget_imageComparisonInfoVector(v_this), l_imageComparisonInfo);
+        if jexc != 0 {
+            break;
+        }
+        jm_putF_3__hSOS(SaveImageComparisonWorker__uget_logUtil(v_this), jr_concat(jgetf_ELAPSED(CommonLabels__s_getInstance_0()), jr_strOfLong(jm_getElapsedTNT_0(l_timeHelper))), v_this, jgetf_RUN(SaveImageComparisonWorker__uget_commonStrings(v_this)));
+        if jexc != 0 {
+            break;
+        }
+        jm_putF_3__hSOS(SaveImageComparisonWorker__uget_logUtil(v_this), jgetf_END(SaveImageComparisonWorker__uget_commonStrings(v_this)), v_this, jgetf_RUN(SaveImageComparisonWorker__uget_commonStrings(v_this)));
+        if jexc != 0 {
+            break;
+        }
+        break;
+    }
+    if jexc != 0 && jr_catch(jcid_Exception) {
+        var l_e: Int64 = jexc;
+        jexc = 0;
+        jm_put_4__hSOSU(SaveImageComparisonWorker__uget_logUtil(v_this), jgetf_EXCEPTION(SaveImageComparisonWorker__uget_commonStrings(v_this)), v_this, jgetf_RUN(SaveImageComparisonWorker__uget_commonStrings(v_this)), l_e);
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+

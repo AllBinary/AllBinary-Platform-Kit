@@ -1,0 +1,199 @@
+// jpackage org.allbinary.business.advertisement
+// jclass Advertisements extends Object
+// jfield Advertisements bannerList pageList myRandomFactory
+var Advertisements__sinit: Int64 = 0;
+function Advertisements__clinit(): Int64 {
+    if Advertisements__sinit != 0 {
+        return 0;
+    }
+    Advertisements__sinit = 1;
+    Object__clinit();
+    return 0;
+}
+function Advertisements__initFields(v_this: Int64): Int64 {
+    Advertisements__uset_bannerList(v_this, BasicArrayListD__new_0());
+    if jexc != 0 {
+        return 0;
+    }
+    Advertisements__uset_pageList(v_this, BasicArrayListD__new_0());
+    if jexc != 0 {
+        return 0;
+    }
+    Advertisements__uset_myRandomFactory(v_this, MyRandomFactory__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function Advertisements__init_0(v_this: Int64): Int64 {
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return Advertisements__initFields(v_this);
+}
+function Advertisements__new_0(): Int64 {
+    Advertisements__clinit();
+    var v_this: Int64 = jnew(jcid_Advertisements, jsize_Advertisements);
+    Advertisements__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function Advertisements__m_addPage_1__pO(v_this: Int64, p_advertisementProcessorInterface: Int64): Int64 {
+    var l_advertisementProcessorInterface: Int64 = p_advertisementProcessorInterface;
+    if jt(jnot(jm_contains_1__hO(Advertisements__uget_pageList(v_this), l_advertisementProcessorInterface))) {
+        jm_add_1__hO(Advertisements__uget_pageList(v_this), l_advertisementProcessorInterface);
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    return 0;
+}
+function Advertisements__m_startRandomPage_0(v_this: Int64): Int64 {
+    var l_size: Int64 = jm_size_0(Advertisements__uget_pageList(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    if l_size > 0 {
+        var l_random: Int64 = jm_getAbsoluteNextInt_1__hI(Advertisements__uget_myRandomFactory(v_this), l_size);
+        if jexc != 0 {
+            return 0;
+        }
+        var l_advertisementProcessorInterface: Int64 = jr_aget(jgetf_objectArray(Advertisements__uget_pageList(v_this)), l_random);
+        if jexc != 0 {
+            return 0;
+        }
+        jm_start_0(l_advertisementProcessorInterface);
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    return 0;
+}
+function Advertisements__m_processRandomPage_0(v_this: Int64): Int64 {
+    if jt(jm_isLocked_0(LockedUtil__s_getInstance_0())) {
+        var l_size: Int64 = jm_size_0(Advertisements__uget_pageList(v_this));
+        if jexc != 0 {
+            return 0;
+        }
+        if l_size > 0 {
+            var l_random: Int64 = jm_getAbsoluteNextInt_1__hI(Advertisements__uget_myRandomFactory(v_this), l_size);
+            if jexc != 0 {
+                return 0;
+            }
+            var l_advertisementProcessorInterface: Int64 = jr_aget(jgetf_objectArray(Advertisements__uget_pageList(v_this)), l_random);
+            if jexc != 0 {
+                return 0;
+            }
+            jm_process_0(l_advertisementProcessorInterface);
+            if jexc != 0 {
+                return 0;
+            }
+        }
+    }
+    return 0;
+}
+function Advertisements__m_stopAllPage_0(v_this: Int64): Int64 {
+    {
+        var l_index: Int64 = jm_size_0(Advertisements__uget_pageList(v_this));
+        var v_jfirst_N67521: Bool = true;
+        while true {
+            v_jfirst_N67521 = false;
+            if !jk_ge(jr_predec(&l_index), 0) {
+                break;
+            }
+            var l_advertisementProcessorInterface: Int64 = jr_aget(jgetf_objectArray(Advertisements__uget_pageList(v_this)), l_index);
+            if jexc != 0 {
+                break;
+            }
+            jm_stop_0(l_advertisementProcessorInterface);
+            if jexc != 0 {
+                break;
+            }
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function Advertisements__m_addBanner_1__pO(v_this: Int64, p_advertisementProcessorInterface: Int64): Int64 {
+    var l_advertisementProcessorInterface: Int64 = p_advertisementProcessorInterface;
+    if jt(jnot(jm_contains_1__hO(Advertisements__uget_bannerList(v_this), l_advertisementProcessorInterface))) {
+        jm_add_1__hO(Advertisements__uget_bannerList(v_this), l_advertisementProcessorInterface);
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    return 0;
+}
+function Advertisements__m_startAll_0(v_this: Int64): Int64 {
+    {
+        var l_index: Int64 = jm_size_0(Advertisements__uget_bannerList(v_this));
+        var v_jfirst_N67835: Bool = true;
+        while true {
+            v_jfirst_N67835 = false;
+            if !jk_ge(jr_predec(&l_index), 0) {
+                break;
+            }
+            var l_advertisementProcessorInterface: Int64 = jr_aget(jgetf_objectArray(Advertisements__uget_bannerList(v_this)), l_index);
+            if jexc != 0 {
+                break;
+            }
+            jm_start_0(l_advertisementProcessorInterface);
+            if jexc != 0 {
+                break;
+            }
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function Advertisements__m_stopAllBanner_0(v_this: Int64): Int64 {
+    {
+        var l_index: Int64 = jm_size_0(Advertisements__uget_bannerList(v_this));
+        var v_jfirst_N68024: Bool = true;
+        while true {
+            v_jfirst_N68024 = false;
+            if !jk_ge(jr_predec(&l_index), 0) {
+                break;
+            }
+            var l_advertisementProcessorInterface: Int64 = jr_aget(jgetf_objectArray(Advertisements__uget_bannerList(v_this)), l_index);
+            if jexc != 0 {
+                break;
+            }
+            jm_stop_0(l_advertisementProcessorInterface);
+            if jexc != 0 {
+                break;
+            }
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function Advertisements__m_getBanner_1__pI(v_this: Int64, p_index: Int64): Int64 {
+    var l_index: Int64 = p_index;
+    var l_advertisementProcessorInterface: Int64 = jr_aget(jgetf_objectArray(Advertisements__uget_bannerList(v_this)), l_index);
+    if jexc != 0 {
+        return 0;
+    }
+    return l_advertisementProcessorInterface;
+}
+function Advertisements__m_stopAll_0(v_this: Int64): Int64 {
+    jm_stopAllBanner_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    jm_stopAllPage_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+

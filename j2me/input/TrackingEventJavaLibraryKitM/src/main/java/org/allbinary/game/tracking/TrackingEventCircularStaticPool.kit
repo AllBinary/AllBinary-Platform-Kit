@@ -1,0 +1,70 @@
+// jpackage org.allbinary.game.tracking
+// jclass TrackingEventCircularStaticPool extends Object
+// jfield TrackingEventCircularStaticPool EVENT_POOL
+var TrackingEventCircularStaticPool__sinit: Int64 = 0;
+var TrackingEventCircularStaticPool__sv_instance: Int64 = 0;
+function TrackingEventCircularStaticPool__sget_instance(): Int64 {
+    TrackingEventCircularStaticPool__clinit();
+    return TrackingEventCircularStaticPool__sv_instance;
+}
+function TrackingEventCircularStaticPool__sset_instance(v_v: Int64): Int64 {
+    TrackingEventCircularStaticPool__clinit();
+    TrackingEventCircularStaticPool__sv_instance = v_v;
+    return v_v;
+}
+function TrackingEventCircularStaticPool__clinit(): Int64 {
+    if TrackingEventCircularStaticPool__sinit != 0 {
+        return 0;
+    }
+    TrackingEventCircularStaticPool__sinit = 1;
+    Object__clinit();
+    TrackingEventCircularStaticPool__sv_instance = TrackingEventCircularStaticPool__new_0();
+    return 0;
+}
+function TrackingEventCircularStaticPool__initFields(v_this: Int64): Int64 {
+    TrackingEventCircularStaticPool__uset_EVENT_POOL(v_this, AllBinaryEventCircularPool__new_1(20));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function TrackingEventCircularStaticPool__init_0(v_this: Int64): Int64 {
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return TrackingEventCircularStaticPool__initFields(v_this);
+}
+function TrackingEventCircularStaticPool__new_0(): Int64 {
+    TrackingEventCircularStaticPool__clinit();
+    var v_this: Int64 = jnew(jcid_TrackingEventCircularStaticPool, jsize_TrackingEventCircularStaticPool);
+    TrackingEventCircularStaticPool__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function TrackingEventCircularStaticPool__s_getInstance_0(): Int64 {
+    TrackingEventCircularStaticPool__clinit();
+    return TrackingEventCircularStaticPool__sget_instance();
+}
+function TrackingEventCircularStaticPool__m_init_0(v_this: Int64): Int64 {
+    jm_initAllBinaryEventCircularPool_1__hO(TrackingEventCircularStaticPool__uget_EVENT_POOL(v_this), TrackingEventFactory__new_0());
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function TrackingEventCircularStaticPool__m_getNextInstance_1__pO(v_this: Int64, p_layerInterface: Int64): Int64 {
+    var l_layerInterface: Int64 = p_layerInterface;
+    var l_trackingEvent: Int64 = jm_getNextInstance_0(TrackingEventCircularStaticPool__uget_EVENT_POOL(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_setLayerInterfaceForCircularStaticPool_1__hO(l_trackingEvent, l_layerInterface);
+    if jexc != 0 {
+        return 0;
+    }
+    return l_trackingEvent;
+}
+

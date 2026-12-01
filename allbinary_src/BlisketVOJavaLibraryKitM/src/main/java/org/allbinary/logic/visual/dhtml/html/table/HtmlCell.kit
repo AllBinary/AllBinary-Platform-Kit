@@ -1,0 +1,136 @@
+// jpackage org.allbinary.logic.visual.dhtml.html.table
+// jclass HtmlCell extends HtmlTag
+// jfield HtmlCell END START ENDTAG HEIGHT WIDTH height width before body after
+var HtmlCell__sinit: Int64 = 0;
+function HtmlCell__clinit(): Int64 {
+    if HtmlCell__sinit != 0 {
+        return 0;
+    }
+    HtmlCell__sinit = 1;
+    HtmlTag__clinit();
+    return 0;
+}
+function HtmlCell__initFields(v_this: Int64): Int64 {
+    HtmlCell__uset_END(v_this, jr_str(jr_lit(">")));
+    if jexc != 0 {
+        return 0;
+    }
+    HtmlCell__uset_START(v_this, jr_str(jr_lit("<td ")));
+    if jexc != 0 {
+        return 0;
+    }
+    HtmlCell__uset_ENDTAG(v_this, jr_str(jr_lit("</td>")));
+    if jexc != 0 {
+        return 0;
+    }
+    HtmlCell__uset_HEIGHT(v_this, jr_str(jr_lit("height")));
+    if jexc != 0 {
+        return 0;
+    }
+    HtmlCell__uset_WIDTH(v_this, jr_str(jr_lit("width")));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function HtmlCell__init_4(v_this: Int64, p_before: Int64, p_width: Int64, p_height: Int64, p_after: Int64): Int64 {
+    var l_before: Int64 = p_before;
+    var l_width: Int64 = p_width;
+    var l_height: Int64 = p_height;
+    var l_after: Int64 = p_after;
+    HtmlTag__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    HtmlCell__initFields(v_this);
+    HtmlCell__uset_before(v_this, jr_newString1(l_before));
+    if jexc != 0 {
+        return 0;
+    }
+    HtmlCell__uset_after(v_this, jr_newString1(l_after));
+    if jexc != 0 {
+        return 0;
+    }
+    HtmlCell__uset_height(v_this, jr_newString1(l_height));
+    if jexc != 0 {
+        return 0;
+    }
+    HtmlCell__uset_width(v_this, jr_newString1(l_width));
+    if jexc != 0 {
+        return 0;
+    }
+    HtmlCell__u_addAttribute_2__hSS(v_this, HtmlCell__uget_HEIGHT(v_this), HtmlCell__uget_height(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    HtmlCell__u_addAttribute_2__hSS(v_this, HtmlCell__uget_WIDTH(v_this), HtmlCell__uget_width(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function HtmlCell__new_4(p_before: Int64, p_width: Int64, p_height: Int64, p_after: Int64): Int64 {
+    HtmlCell__clinit();
+    var v_this: Int64 = jnew(jcid_HtmlCell, jsize_HtmlCell);
+    HtmlCell__init_4(v_this, p_before, p_width, p_height, p_after);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function HtmlCell__m_addText_1__pS(v_this: Int64, p_body: Int64): Int64 {
+    var l_body: Int64 = p_body;
+    HtmlCell__uset_body(v_this, l_body);
+    return 0;
+}
+function HtmlCell__m_toString_0(v_this: Int64): Int64 {
+    var l_stringUtil: Int64 = StringUtil__s_getInstance_0();
+    if jexc != 0 {
+        return 0;
+    }
+    var l_result: Int64 = jgetf_EMPTY_STRING(l_stringUtil);
+    var l_attributeKeys: Int64 = jm_toArray_0(jm_keySet_0(HtmlCell__uget_otherAttributes(v_this)));
+    if jexc != 0 {
+        return 0;
+    }
+    var l_attributeSize: Int64 = jr_alen(l_attributeKeys);
+    l_result = HtmlCell__uget_before(v_this);
+    l_result = jr_concat(l_result, HtmlCell__uget_START(v_this));
+    l_result = jr_concat(l_result, jr_str(jr_lit(" ")));
+    {
+        var l_i: Int64 = 0;
+        var v_jfirst_N67293: Bool = true;
+        while true {
+            if !v_jfirst_N67293 {
+                l_i = ji(l_i + 1);
+            }
+            v_jfirst_N67293 = false;
+            if !(l_i < l_attributeSize) {
+                break;
+            }
+            var l_key: Int64 = jr_aget(l_attributeKeys, l_i);
+            if jexc != 0 {
+                break;
+            }
+            var l_value: Int64 = jm_get_1__hS(HtmlCell__uget_otherAttributes(v_this), l_key);
+            if jexc != 0 {
+                break;
+            }
+            if l_value != 0 && jm_compareTo_1__hS(l_value, jgetf_EMPTY_STRING(l_stringUtil)) != 0 {
+                l_result = jr_concat(l_result, l_key);
+                l_result = jr_concat(l_result, jr_str(jr_lit("=~0022")));
+                l_result = jr_concat(l_result, l_value);
+                l_result = jr_concat(l_result, jr_str(jr_lit("~0022 ")));
+            }
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    l_result = jr_concat(l_result, HtmlCell__uget_END(v_this));
+    l_result = jr_concat(l_result, HtmlCell__uget_body(v_this));
+    l_result = jr_concat(l_result, HtmlCell__uget_ENDTAG(v_this));
+    l_result = jr_concat(l_result, HtmlCell__uget_after(v_this));
+    return l_result;
+}
+

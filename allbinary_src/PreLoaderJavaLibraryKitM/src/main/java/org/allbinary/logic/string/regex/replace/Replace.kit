@@ -1,0 +1,415 @@
+// jpackage org.allbinary.logic.string.regex.replace
+// jclass Replace extends Object
+// jfield Replace logUtil j2seUtil REPLACERS_ ALL FOUND_KEY hashMap
+var Replace__sinit: Int64 = 0;
+function Replace__clinit(): Int64 {
+    if Replace__sinit != 0 {
+        return 0;
+    }
+    Replace__sinit = 1;
+    Object__clinit();
+    return 0;
+}
+function Replace__initFields(v_this: Int64): Int64 {
+    Replace__uset_logUtil(v_this, LogUtil__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    Replace__uset_j2seUtil(v_this, J2SEUtil__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    Replace__uset_REPLACERS_(v_this, jr_str(jr_lit("Replacers: ")));
+    if jexc != 0 {
+        return 0;
+    }
+    Replace__uset_ALL(v_this, jr_str(jr_lit("all")));
+    if jexc != 0 {
+        return 0;
+    }
+    Replace__uset_FOUND_KEY(v_this, jr_str(jr_lit("found key total: ")));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function Replace__init_2(v_this: Int64, p_key: Int64, p_value: Int64): Int64 {
+    var l_key: Int64 = p_key;
+    var l_value: Int64 = p_value;
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    Replace__initFields(v_this);
+    Replace__uset_hashMap(v_this, jm_createHashMap_0(StdUtil__s_getInstance_0()));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_put_2__hAA(Replace__uget_hashMap(v_this), jr_arrayOfStack(jk_bp0(l_key)), jr_arrayOfStack(jk_bp0(l_value)));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function Replace__new_2(p_key: Int64, p_value: Int64): Int64 {
+    Replace__clinit();
+    var v_this: Int64 = jnew(jcid_Replace, jsize_Replace);
+    Replace__init_2(v_this, p_key, p_value);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function Replace__init_b_2(v_this: Int64, p_keys: Int64, p_values: Int64): Int64 {
+    var l_keys: Int64 = p_keys;
+    var l_values: Int64 = p_values;
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    Replace__initFields(v_this);
+    Replace__uset_hashMap(v_this, jm_createHashMap_0(StdUtil__s_getInstance_0()));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_put_2__hAA(Replace__uget_hashMap(v_this), l_keys, l_values);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function Replace__new_b_2(p_keys: Int64, p_values: Int64): Int64 {
+    Replace__clinit();
+    var v_this: Int64 = jnew(jcid_Replace, jsize_Replace);
+    Replace__init_b_2(v_this, p_keys, p_values);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function Replace__init_1(v_this: Int64, p_hashMap: Int64): Int64 {
+    var l_hashMap: Int64 = p_hashMap;
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    Replace__initFields(v_this);
+    Replace__uset_hashMap(v_this, l_hashMap);
+    return 0;
+}
+function Replace__new_1(p_hashMap: Int64): Int64 {
+    Replace__clinit();
+    var v_this: Int64 = jnew(jcid_Replace, jsize_Replace);
+    Replace__init_1(v_this, p_hashMap);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function Replace__m_all_1__pS(v_this: Int64, p_replace: Int64): Int64 {
+    var l_replace: Int64 = p_replace;
+    return jm_upTo_2__hSI(v_this, l_replace, Integer__sget_MIN_VALUE());
+}
+function Replace__m_upTo_2__pSI(v_this: Int64, p_replace: Int64, p_total: Int64): Int64 {
+    var l_replace: Int64 = p_replace;
+    var l_total: Int64 = p_total;
+    var l_newStringBuffer: Int64 = StringMaker__new_0();
+    if jexc != 0 {
+        return 0;
+    }
+    var l_totalNumberOfReplaces: Int64 = 0;
+    var l_keys: Int64 = 0;
+    var l_values: Int64 = 0;
+    var l_keyArray: Int64 = jm_getHashMapAsArray_1__hO(Replace__uget_j2seUtil(v_this), Replace__uget_hashMap(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    var l_size: Int64 = jr_alen(l_keyArray);
+    {
+        var l_index2: Int64 = 0;
+        var v_jfirst_N70836: Bool = true;
+        while true {
+            if !v_jfirst_N70836 {
+                l_index2 = ji(l_index2 + 1);
+            }
+            v_jfirst_N70836 = false;
+            if !(l_index2 < l_size) {
+                break;
+            }
+            l_keys = jr_aget(l_keyArray, l_index2);
+            if jexc != 0 {
+                break;
+            }
+            l_values = jm_get_1__hA(Replace__uget_hashMap(v_this), l_keys);
+            if jexc != 0 {
+                break;
+            }
+            var l_foundTotal: Int64 = 0;
+            var l_index: Int64 = 0;
+            var l_nextKey: Int64 = 0;
+            var l_end: Int64 = 0;
+            var l_nextSecondKey: Int64 = 0;
+            var l_begin2: Int64 = 0;
+            while l_index < jm_length_0(l_replace) {
+                var l_begin: Int64 = jm_indexOf_2__hSI(l_replace, jr_aget(l_keys, 0), l_index);
+                if jexc != 0 {
+                    break;
+                }
+                if l_begin != (-1) {
+                    l_foundTotal = jladd(l_foundTotal, 1);
+                    if jlrem(l_foundTotal, 100) == 0 {
+                        jr_println(jr_concat(Replace__uget_FOUND_KEY(v_this), jr_strOfLong(l_foundTotal)));
+                        if jexc != 0 {
+                            break;
+                        }
+                    }
+                    l_nextKey = jr_aget(l_keys, 0);
+                    if jexc != 0 {
+                        break;
+                    }
+                    l_end = ji(l_begin + jm_length_0(l_nextKey));
+                    if jexc != 0 {
+                        break;
+                    }
+                    jm_delete_2__hII(l_newStringBuffer, 0, jm_length_0(l_newStringBuffer));
+                    if jexc != 0 {
+                        break;
+                    }
+                    jm_append_1__hS(l_newStringBuffer, jm_substring_2__hII(l_replace, 0, l_begin));
+                    if jexc != 0 {
+                        break;
+                    }
+                    jm_append_1__hS(l_newStringBuffer, jr_aget(l_values, 0));
+                    if jexc != 0 {
+                        break;
+                    }
+                    l_index = jm_length_0(l_newStringBuffer);
+                    if jexc != 0 {
+                        break;
+                    }
+                    jm_append_1__hS(l_newStringBuffer, jm_substring_2__hII(l_replace, l_end, jm_length_0(l_replace)));
+                    if jexc != 0 {
+                        break;
+                    }
+                    l_replace = jm_toString_0(l_newStringBuffer);
+                    if jexc != 0 {
+                        break;
+                    }
+                    if jr_alen(l_keys) > 1 {
+                        l_nextSecondKey = jr_aget(l_keys, 1);
+                        if jexc != 0 {
+                            break;
+                        }
+                        l_begin2 = jm_indexOf_2__hSI(l_replace, l_nextSecondKey, l_index);
+                        if jexc != 0 {
+                            break;
+                        }
+                        if l_begin2 != (-1) {
+                            var l_end2: Int64 = ji(l_begin2 + jm_length_0(l_nextSecondKey));
+                            if jexc != 0 {
+                                break;
+                            }
+                            jm_delete_2__hII(l_newStringBuffer, 0, jm_length_0(l_newStringBuffer));
+                            if jexc != 0 {
+                                break;
+                            }
+                            jm_append_1__hS(l_newStringBuffer, jm_substring_2__hII(l_replace, 0, l_begin2));
+                            if jexc != 0 {
+                                break;
+                            }
+                            jm_append_1__hS(l_newStringBuffer, jr_aget(l_values, 1));
+                            if jexc != 0 {
+                                break;
+                            }
+                            l_index = jm_length_0(l_newStringBuffer);
+                            if jexc != 0 {
+                                break;
+                            }
+                            jm_append_1__hS(l_newStringBuffer, jm_substring_2__hII(l_replace, l_end2, jm_length_0(l_replace)));
+                            if jexc != 0 {
+                                break;
+                            }
+                            l_replace = jm_toString_0(l_newStringBuffer);
+                            if jexc != 0 {
+                                break;
+                            }
+                        }
+                    }
+                    l_totalNumberOfReplaces = ji(l_totalNumberOfReplaces + 1);
+                    if l_total != Integer__sget_MIN_VALUE() && jk_ge(l_totalNumberOfReplaces, l_total) {
+                        break;
+                    }
+                } else {
+                    break;
+                }
+            }
+            if jexc != 0 {
+                break;
+            }
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    if l_totalNumberOfReplaces > 0 {
+        if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_REPLACE(LogConfigTypeFactory__s_getInstance_0()))) {
+            jm_putF_3__hSOS(Replace__uget_logUtil(v_this), jr_concat(jr_str(jr_lit("Total Number Of Replaces: ")), jr_strOfLong(l_totalNumberOfReplaces)), v_this, Replace__uget_ALL(v_this));
+            if jexc != 0 {
+                return 0;
+            }
+        }
+    }
+    return l_replace;
+}
+function Replace__m_line_1__pS(v_this: Int64, p_replace: Int64): Int64 {
+    var l_replace: Int64 = p_replace;
+    var l_newStringBuffer: Int64 = StringMaker__new_0();
+    if jexc != 0 {
+        return 0;
+    }
+    var l_totalNumberOfReplaces: Int64 = 0;
+    var l_key: Int64 = 0;
+    var l_value: Int64 = 0;
+    var l_keyArray: Int64 = jm_getHashMapAsArray_1__hO(Replace__uget_j2seUtil(v_this), Replace__uget_hashMap(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    var l_size: Int64 = jr_alen(l_keyArray);
+    {
+        var l_index2: Int64 = 0;
+        var v_jfirst_N72844: Bool = true;
+        while true {
+            if !v_jfirst_N72844 {
+                l_index2 = ji(l_index2 + 1);
+            }
+            v_jfirst_N72844 = false;
+            if !(l_index2 < l_size) {
+                break;
+            }
+            l_key = jr_aget(l_keyArray, l_index2);
+            if jexc != 0 {
+                break;
+            }
+            l_value = jm_get_1__hS(Replace__uget_hashMap(v_this), l_key);
+            if jexc != 0 {
+                break;
+            }
+            var l_index: Int64 = 0;
+            while l_index < jm_length_0(l_replace) {
+                jm_delete_2__hII(l_newStringBuffer, 0, jm_length_0(l_newStringBuffer));
+                if jexc != 0 {
+                    break;
+                }
+                var l_begin: Int64 = jm_indexOf_2__hSI(l_replace, l_key, l_index);
+                if jexc != 0 {
+                    break;
+                }
+                if l_begin != (-1) {
+                    jr_println(Replace__uget_FOUND_KEY(v_this));
+                    if jexc != 0 {
+                        break;
+                    }
+                    var l_end: Int64 = ji(String__m_indexOfChar_2(l_replace, 10, ji(l_begin + jm_length_0(l_key))) + 1);
+                    if jexc != 0 {
+                        break;
+                    }
+                    if jk_ge(l_end, 0) {
+                        jm_append_1__hS(l_newStringBuffer, jm_substring_2__hII(l_replace, 0, l_begin));
+                        if jexc != 0 {
+                            break;
+                        }
+                        l_index = jm_length_0(l_newStringBuffer);
+                        if jexc != 0 {
+                            break;
+                        }
+                        jm_append_1__hS(l_newStringBuffer, jm_substring_2__hII(l_replace, l_end, jm_length_0(l_replace)));
+                        if jexc != 0 {
+                            break;
+                        }
+                        l_replace = jm_toString_0(l_newStringBuffer);
+                        if jexc != 0 {
+                            break;
+                        }
+                        l_totalNumberOfReplaces = ji(l_totalNumberOfReplaces + 1);
+                    }
+                } else {
+                    break;
+                }
+            }
+            if jexc != 0 {
+                break;
+            }
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_REPLACE(LogConfigTypeFactory__s_getInstance_0()))) {
+        jm_putF_3__hSOS(Replace__uget_logUtil(v_this), jr_concat(jr_str(jr_lit("Total Number Of Replaces: ")), jr_strOfLong(l_totalNumberOfReplaces)), v_this, Replace__uget_ALL(v_this));
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    return l_replace;
+}
+function Replace__s_main_1__pA(p_args: Int64): Int64 {
+    Replace__clinit();
+    var l_args: Int64 = p_args;
+    while true {
+        var l_stringUtil: Int64 = StringUtil__s_getInstance_0();
+        if jexc != 0 {
+            break;
+        }
+        var l_appUrlGlobals: Int64 = AppUrlGlobals__new_0();
+        if jexc != 0 {
+            break;
+        }
+        jm_setWebappPath_1__hS(l_appUrlGlobals, jr_str(jr_lit("G:/mnt/bc/mydev/work/allbinary_src/ToolsJavaLibrary/tools")));
+        if jexc != 0 {
+            break;
+        }
+        URLGLOBALS__s_init_1__hO(l_appUrlGlobals);
+        if jexc != 0 {
+            break;
+        }
+        var l_testString: Int64 = jr_str(jr_lit("~0022super gun~0022 big tank ~0022goodgunriflegun"));
+        var l_replace: Int64 = Replace__new_2(jr_str(jr_lit("gun")), jr_str(jr_lit("abcdefghijklmnopqrstuxwxyzabcdefghijklmnopqrstuxwxyz")));
+        if jexc != 0 {
+            break;
+        }
+        jr_println(jr_concat(jr_str(jr_lit("Old String: ")), l_testString));
+        if jexc != 0 {
+            break;
+        }
+        l_testString = jm_all_1__hS(l_replace, l_testString);
+        if jexc != 0 {
+            break;
+        }
+        jr_println(jr_concat(jr_str(jr_lit("New String: ")), l_testString));
+        if jexc != 0 {
+            break;
+        }
+        var l_replaceCat: Int64 = Replace__new_2(jr_str(jr_lit("abcdefghijklmnopqrstuxwxyzabcdefghijklmnopqrstuxwxyz")), jgetf_EMPTY_STRING(l_stringUtil));
+        if jexc != 0 {
+            break;
+        }
+        l_testString = jm_all_1__hS(l_replaceCat, l_testString);
+        if jexc != 0 {
+            break;
+        }
+        jr_println(jr_concat(jr_str(jr_lit("New String: ")), l_testString));
+        if jexc != 0 {
+            break;
+        }
+        break;
+    }
+    if jexc != 0 && jr_catch(jcid_Exception) {
+        var l_e: Int64 = jexc;
+        jexc = 0;
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+

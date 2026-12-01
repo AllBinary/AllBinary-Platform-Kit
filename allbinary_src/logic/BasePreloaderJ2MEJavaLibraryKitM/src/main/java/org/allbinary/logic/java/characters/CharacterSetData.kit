@@ -1,0 +1,72 @@
+// jpackage org.allbinary.logic.java.characters
+// jclass CharacterSetData extends Object
+// jfield CharacterSetData US_ASCII ISO_8859_1 UTF_8 UTF_16 UTF_16BE UTF_16LE
+var CharacterSetData__sinit: Int64 = 0;
+var CharacterSetData__sv_instance: Int64 = 0;
+function CharacterSetData__sget_instance(): Int64 {
+    CharacterSetData__clinit();
+    return CharacterSetData__sv_instance;
+}
+function CharacterSetData__sset_instance(v_v: Int64): Int64 {
+    CharacterSetData__clinit();
+    CharacterSetData__sv_instance = v_v;
+    return v_v;
+}
+function CharacterSetData__clinit(): Int64 {
+    if CharacterSetData__sinit != 0 {
+        return 0;
+    }
+    CharacterSetData__sinit = 1;
+    Object__clinit();
+    CharacterSetData__sv_instance = CharacterSetData__new_0();
+    return 0;
+}
+function CharacterSetData__initFields(v_this: Int64): Int64 {
+    CharacterSetData__uset_US_ASCII(v_this, jr_str(jr_lit("US-ASCII")));
+    if jexc != 0 {
+        return 0;
+    }
+    CharacterSetData__uset_ISO_8859_1(v_this, jr_str(jr_lit("ISO-8859-1")));
+    if jexc != 0 {
+        return 0;
+    }
+    CharacterSetData__uset_UTF_8(v_this, jr_str(jr_lit("UTF-8")));
+    if jexc != 0 {
+        return 0;
+    }
+    CharacterSetData__uset_UTF_16(v_this, jr_str(jr_lit("UTF-16")));
+    if jexc != 0 {
+        return 0;
+    }
+    CharacterSetData__uset_UTF_16BE(v_this, jr_str(jr_lit("UTF-16BE")));
+    if jexc != 0 {
+        return 0;
+    }
+    CharacterSetData__uset_UTF_16LE(v_this, jr_str(jr_lit("UTF-16LE")));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function CharacterSetData__s_getInstance_0(): Int64 {
+    CharacterSetData__clinit();
+    return CharacterSetData__sget_instance();
+}
+function CharacterSetData__init_0(v_this: Int64): Int64 {
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    CharacterSetData__initFields(v_this);
+    return 0;
+}
+function CharacterSetData__new_0(): Int64 {
+    CharacterSetData__clinit();
+    var v_this: Int64 = jnew(jcid_CharacterSetData, jsize_CharacterSetData);
+    CharacterSetData__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+

@@ -1,0 +1,46 @@
+// jpackage org.allbinary.media.audio
+// jclass PrimaryPlayerQueueFactory extends Object
+var PrimaryPlayerQueueFactory__sinit: Int64 = 0;
+var PrimaryPlayerQueueFactory__sv_SINGLETON: Int64 = 0;
+function PrimaryPlayerQueueFactory__sget_SINGLETON(): Int64 {
+    PrimaryPlayerQueueFactory__clinit();
+    return PrimaryPlayerQueueFactory__sv_SINGLETON;
+}
+function PrimaryPlayerQueueFactory__sset_SINGLETON(v_v: Int64): Int64 {
+    PrimaryPlayerQueueFactory__clinit();
+    PrimaryPlayerQueueFactory__sv_SINGLETON = v_v;
+    return v_v;
+}
+function PrimaryPlayerQueueFactory__clinit(): Int64 {
+    if PrimaryPlayerQueueFactory__sinit != 0 {
+        return 0;
+    }
+    PrimaryPlayerQueueFactory__sinit = 1;
+    Object__clinit();
+    PrimaryPlayerQueueFactory__sv_SINGLETON = PlayerQueue__new_1(4);
+    return 0;
+}
+function PrimaryPlayerQueueFactory__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function PrimaryPlayerQueueFactory__init_0(v_this: Int64): Int64 {
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return PrimaryPlayerQueueFactory__initFields(v_this);
+}
+function PrimaryPlayerQueueFactory__new_0(): Int64 {
+    PrimaryPlayerQueueFactory__clinit();
+    var v_this: Int64 = jnew(jcid_PrimaryPlayerQueueFactory, jsize_PrimaryPlayerQueueFactory);
+    PrimaryPlayerQueueFactory__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function PrimaryPlayerQueueFactory__s_getInstance_0(): Int64 {
+    PrimaryPlayerQueueFactory__clinit();
+    return PrimaryPlayerQueueFactory__sget_SINGLETON();
+}
+

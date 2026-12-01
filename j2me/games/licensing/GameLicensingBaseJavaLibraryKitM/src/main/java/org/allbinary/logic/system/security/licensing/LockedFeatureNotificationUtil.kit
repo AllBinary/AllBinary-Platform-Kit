@@ -1,0 +1,78 @@
+// jpackage org.allbinary.logic.system.security.licensing
+// jclass LockedFeatureNotificationUtil extends Object
+// jfield LockedFeatureNotificationUtil gameNotificationEvent
+var LockedFeatureNotificationUtil__sinit: Int64 = 0;
+var LockedFeatureNotificationUtil__sv_instance: Int64 = 0;
+function LockedFeatureNotificationUtil__sget_instance(): Int64 {
+    LockedFeatureNotificationUtil__clinit();
+    return LockedFeatureNotificationUtil__sv_instance;
+}
+function LockedFeatureNotificationUtil__sset_instance(v_v: Int64): Int64 {
+    LockedFeatureNotificationUtil__clinit();
+    LockedFeatureNotificationUtil__sv_instance = v_v;
+    return v_v;
+}
+function LockedFeatureNotificationUtil__clinit(): Int64 {
+    if LockedFeatureNotificationUtil__sinit != 0 {
+        return 0;
+    }
+    LockedFeatureNotificationUtil__sinit = 1;
+    Object__clinit();
+    LockedFeatureNotificationUtil__sv_instance = LockedFeatureNotificationUtil__new_0();
+    return 0;
+}
+function LockedFeatureNotificationUtil__initFields(v_this: Int64): Int64 {
+    LockedFeatureNotificationUtil__uset_gameNotificationEvent(v_this, GameNotificationEvent__new_5(v_this, jgetf_LOCKED(LicenseStrings__s_getInstance_0()), jm_getAt_1__hI(SmallIntegerSingletonFactory__s_getInstance_0(), 3), jgetf_RED(BasicColorFactory__s_getInstance_0()), jgetf_FALSE(BooleanFactory__s_getInstance_0())));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function LockedFeatureNotificationUtil__init_0(v_this: Int64): Int64 {
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return LockedFeatureNotificationUtil__initFields(v_this);
+}
+function LockedFeatureNotificationUtil__new_0(): Int64 {
+    LockedFeatureNotificationUtil__clinit();
+    var v_this: Int64 = jnew(jcid_LockedFeatureNotificationUtil, jsize_LockedFeatureNotificationUtil);
+    LockedFeatureNotificationUtil__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function LockedFeatureNotificationUtil__s_getInstance_0(): Int64 {
+    LockedFeatureNotificationUtil__clinit();
+    return LockedFeatureNotificationUtil__sget_instance();
+}
+function LockedFeatureNotificationUtil__m_fire_0(v_this: Int64): Int64 {
+    jm_add_1__hU(PrimaryPlayerQueueFactory__s_getInstance_0(), ErrorSound__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    jm_fireEvent_1__hO(GameNotificationEventHandler__s_getInstance_0(), LockedFeatureNotificationUtil__uget_gameNotificationEvent(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function LockedFeatureNotificationUtil__m_fireWithColor_1__pO(v_this: Int64, p_basicColor: Int64): Int64 {
+    var l_basicColor: Int64 = p_basicColor;
+    jm_add_1__hU(PrimaryPlayerQueueFactory__s_getInstance_0(), ErrorSound__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    jm_setBasicColorP_1__hO(LockedFeatureNotificationUtil__uget_gameNotificationEvent(v_this), l_basicColor);
+    if jexc != 0 {
+        return 0;
+    }
+    jm_fireEvent_1__hO(GameNotificationEventHandler__s_getInstance_0(), LockedFeatureNotificationUtil__uget_gameNotificationEvent(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+

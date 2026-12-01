@@ -1,0 +1,134 @@
+// jpackage org.allbinary.game.ag.layer.hud.basic.life
+// jclass LivesHudWidget extends BasicHud implements PaintableInterface
+// jfield LivesHudWidget lifeInterface xArray animationInterface
+var LivesHudWidget__sinit: Int64 = 0;
+function LivesHudWidget__clinit(): Int64 {
+    if LivesHudWidget__sinit != 0 {
+        return 0;
+    }
+    LivesHudWidget__sinit = 1;
+    BasicHud__clinit();
+    return 0;
+}
+function LivesHudWidget__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function LivesHudWidget__init_4(v_this: Int64, p_animationInterface: Int64, p_lifeInterface: Int64, p_location: Int64, p_direction: Int64): Int64 {
+    var l_animationInterface: Int64 = p_animationInterface;
+    var l_lifeInterface: Int64 = p_lifeInterface;
+    var l_location: Int64 = p_location;
+    var l_direction: Int64 = p_direction;
+    BasicHud__init_4(v_this, l_location, l_direction, 2, jgetf_WHITE(BasicColorFactory__s_getInstance_0()));
+    if jexc != 0 {
+        return 0;
+    }
+    LivesHudWidget__initFields(v_this);
+    LivesHudWidget__uset_lifeInterface(v_this, l_lifeInterface);
+    var l_size: Int64 = jm_getMaxlives_0(jm_getLifeInterface_0(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    LivesHudWidget__uset_xArray(v_this, jr_newArray(l_size));
+    if jexc != 0 {
+        return 0;
+    }
+    LivesHudWidget__uset_animationInterface(v_this, l_animationInterface);
+    LivesHudWidget__uset_updateMaxWidth(v_this, ji(jm_getMaxlives_0(LivesHudWidget__uget_lifeInterface(v_this)) * 16));
+    if jexc != 0 {
+        return 0;
+    }
+    LivesHudWidget__uset_updateMaxHeight(v_this, 16);
+    return 0;
+}
+function LivesHudWidget__new_4(p_animationInterface: Int64, p_lifeInterface: Int64, p_location: Int64, p_direction: Int64): Int64 {
+    LivesHudWidget__clinit();
+    var v_this: Int64 = jnew(jcid_LivesHudWidget, jsize_LivesHudWidget);
+    LivesHudWidget__init_4(v_this, p_animationInterface, p_lifeInterface, p_location, p_direction);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function LivesHudWidget__m_updateMeasurement_1__pO(v_this: Int64, p_graphics: Int64): Int64 {
+    var l_graphics: Int64 = p_graphics;
+    BasicHud__m_updateMeasurement_1__hO(v_this, l_graphics);
+    if jexc != 0 {
+        return 0;
+    }
+    var l_maxLives: Int64 = jm_getMaxlives_0(jm_getLifeInterface_0(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    {
+        var l_index: Int64 = 0;
+        var v_jfirst_N69809: Bool = true;
+        while true {
+            if !v_jfirst_N69809 {
+                l_index = ji(l_index + 1);
+            }
+            v_jfirst_N69809 = false;
+            if !(l_index < l_maxLives) {
+                break;
+            }
+            jr_aset(LivesHudWidget__uget_xArray(v_this), l_index, ji(jm_getX_0(v_this) + ji(l_index * 16)));
+            if jexc != 0 {
+                break;
+            }
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function LivesHudWidget__m_onDisplayChangeEvent_1__pO(v_this: Int64, p_displayChangeEvent: Int64): Int64 {
+    var l_displayChangeEvent: Int64 = p_displayChangeEvent;
+    BasicHud__m_onDisplayChangeEvent_1__hO(v_this, l_displayChangeEvent);
+    if jexc != 0 {
+        return 0;
+    }
+    LivesHudWidget__uset_myFontProcessor(v_this, LivesHudWidget__uget_updateMyFontProcessor(v_this));
+    return 0;
+}
+function LivesHudWidget__m_setX_1__pI(v_this: Int64, p_x: Int64): Int64 {
+    var l_x: Int64 = p_x;
+    BasicHud__m_setX_1__hI(v_this, l_x);
+    if jexc != 0 {
+        return 0;
+    }
+    LivesHudWidget__uset_myFontProcessor(v_this, LivesHudWidget__uget_updateMyFontProcessor(v_this));
+    return 0;
+}
+function LivesHudWidget__m_paint_1__pO(v_this: Int64, p_graphics: Int64): Int64 {
+    var l_graphics: Int64 = p_graphics;
+    jm_process_1__hO(LivesHudWidget__uget_myFontProcessor(v_this), l_graphics);
+    if jexc != 0 {
+        return 0;
+    }
+    {
+        var l_index: Int64 = jm_get_0(jm_getLifeInterface_0(v_this));
+        var v_jfirst_N70275: Bool = true;
+        while true {
+            v_jfirst_N70275 = false;
+            if !jk_ge(jr_predec(&l_index), 0) {
+                break;
+            }
+            jm_paintXY_3__hOII(LivesHudWidget__uget_animationInterface(v_this), l_graphics, jr_aget(LivesHudWidget__uget_xArray(v_this), l_index), jm_getY_0(v_this));
+            if jexc != 0 {
+                break;
+            }
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function LivesHudWidget__m_paintThreed_1__pO(v_this: Int64, p_graphics: Int64): Int64 {
+    var l_graphics: Int64 = p_graphics;
+    return 0;
+}
+function LivesHudWidget__m_getLifeInterface_0(v_this: Int64): Int64 {
+    return LivesHudWidget__uget_lifeInterface(v_this);
+}
+

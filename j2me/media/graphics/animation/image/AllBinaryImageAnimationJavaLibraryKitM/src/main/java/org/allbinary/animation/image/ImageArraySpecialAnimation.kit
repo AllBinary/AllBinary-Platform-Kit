@@ -1,0 +1,106 @@
+// jpackage org.allbinary.animation.image
+// jclass ImageArraySpecialAnimation extends ImageArrayAnimation implements SpecialAnimationInterface
+// jfield ImageArraySpecialAnimation timeDelayHelper loopCount loopCountTotal
+var ImageArraySpecialAnimation__sinit: Int64 = 0;
+function ImageArraySpecialAnimation__clinit(): Int64 {
+    if ImageArraySpecialAnimation__sinit != 0 {
+        return 0;
+    }
+    ImageArraySpecialAnimation__sinit = 1;
+    ImageArrayAnimation__clinit();
+    return 0;
+}
+function ImageArraySpecialAnimation__initFields(v_this: Int64): Int64 {
+    ImageArraySpecialAnimation__uset_timeDelayHelper(v_this, TimeDelayHelper__new_1(270));
+    if jexc != 0 {
+        return 0;
+    }
+    ImageArraySpecialAnimation__uset_loopCount(v_this, 0);
+    if jexc != 0 {
+        return 0;
+    }
+    ImageArraySpecialAnimation__uset_loopCountTotal(v_this, 1);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function ImageArraySpecialAnimation__init_2(v_this: Int64, p_imageArray: Int64, p_animationBehavior: Int64): Int64 {
+    var l_imageArray: Int64 = p_imageArray;
+    var l_animationBehavior: Int64 = p_animationBehavior;
+    ImageArrayAnimation__init_2(v_this, l_imageArray, l_animationBehavior);
+    if jexc != 0 {
+        return 0;
+    }
+    ImageArraySpecialAnimation__initFields(v_this);
+    jm_reset_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function ImageArraySpecialAnimation__new_2(p_imageArray: Int64, p_animationBehavior: Int64): Int64 {
+    ImageArraySpecialAnimation__clinit();
+    var v_this: Int64 = jnew(jcid_ImageArraySpecialAnimation, jsize_ImageArraySpecialAnimation);
+    ImageArraySpecialAnimation__init_2(v_this, p_imageArray, p_animationBehavior);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function ImageArraySpecialAnimation__m_getLoopCount_0(v_this: Int64): Int64 {
+    return ImageArraySpecialAnimation__uget_loopCount(v_this);
+}
+function ImageArraySpecialAnimation__m_setLastFrame_0(v_this: Int64): Int64 {
+    jm_setIndex_1__hI(ImageArraySpecialAnimation__uget_circularIndexUtil(v_this), ji(jm_getSize_0(ImageArraySpecialAnimation__uget_circularIndexUtil(v_this)) - 1));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function ImageArraySpecialAnimation__m_reset_0(v_this: Int64): Int64 {
+    jm_setFrame_1__hI(v_this, ji(jm_getSize_0(v_this) - 1));
+    if jexc != 0 {
+        return 0;
+    }
+    ImageArraySpecialAnimation__uset_loopCount(v_this, 0);
+    return 0;
+}
+function ImageArraySpecialAnimation__m_nextFrame_0(v_this: Int64): Int64 {
+    if jm_getFrame_0(v_this) > 0 {
+        if jt(jm_isTime_1__hL(ImageArraySpecialAnimation__uget_timeDelayHelper(v_this), jgetf_startTime(GameTickTimeDelayHelperFactory__s_getInstance_0()))) {
+            jm_previousFrame_0(v_this);
+            if jexc != 0 {
+                return 0;
+            }
+            if jm_getFrame_0(v_this) == 0 {
+                ImageArraySpecialAnimation__uset_loopCount(v_this, ji(ImageArraySpecialAnimation__uget_loopCount(v_this) + 1));
+            }
+        }
+    }
+    return 0;
+}
+function ImageArraySpecialAnimation__m_isComplete_0(v_this: Int64): Int64 {
+    if ImageArraySpecialAnimation__uget_loopCount(v_this) < ImageArraySpecialAnimation__uget_loopCountTotal(v_this) || jm_getFrame_0(v_this) != 0 {
+        return 0;
+    } else {
+        return 1;
+    }
+    return 0;
+}
+function ImageArraySpecialAnimation__m_paintXY_3__pOII(v_this: Int64, p_graphics: Int64, p_x: Int64, p_y: Int64): Int64 {
+    var l_graphics: Int64 = p_graphics;
+    var l_x: Int64 = p_x;
+    var l_y: Int64 = p_y;
+    l_x = ji(jm_getLastHalfWidth_0(DisplayInfoSingleton__s_getInstance_0()) - jishr(jm_getWidth_0(jm_getImage_1__hI(v_this, jm_getIndex_0(ImageArraySpecialAnimation__uget_circularIndexUtil(v_this)))), 1));
+    if jexc != 0 {
+        return 0;
+    }
+    l_y = 5;
+    ImageArrayAnimation__m_paintXY_3__hOII(v_this, l_graphics, l_x, l_y);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+

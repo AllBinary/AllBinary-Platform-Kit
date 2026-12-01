@@ -1,0 +1,321 @@
+// jpackage org.allbinary.input.automation.actions.script.condition
+// jclass ColorAtActionScriptCondition extends BasicProfileActionScriptCondition implements ColorAtActionScriptConditionInterface
+// jfield ColorAtActionScriptCondition logUtil colorAtActionScriptConditionJPanel point colorRangeInterface
+var ColorAtActionScriptCondition__sinit: Int64 = 0;
+var ColorAtActionScriptCondition__sv_NAME: Int64 = 0;
+function ColorAtActionScriptCondition__sget_NAME(): Int64 {
+    ColorAtActionScriptCondition__clinit();
+    return ColorAtActionScriptCondition__sv_NAME;
+}
+function ColorAtActionScriptCondition__sset_NAME(v_v: Int64): Int64 {
+    ColorAtActionScriptCondition__clinit();
+    ColorAtActionScriptCondition__sv_NAME = v_v;
+    return v_v;
+}
+function ColorAtActionScriptCondition__clinit(): Int64 {
+    if ColorAtActionScriptCondition__sinit != 0 {
+        return 0;
+    }
+    ColorAtActionScriptCondition__sinit = 1;
+    BasicProfileActionScriptCondition__clinit();
+    ColorAtActionScriptCondition__sv_NAME = jr_str(jr_lit("If Color At"));
+    return 0;
+}
+function ColorAtActionScriptCondition__initFields(v_this: Int64): Int64 {
+    ColorAtActionScriptCondition__uset_logUtil(v_this, LogUtil__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    ColorAtActionScriptCondition__uset_colorRangeInterface(v_this, ColorRange__new_0());
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function ColorAtActionScriptCondition__init_1(v_this: Int64, p_node: Int64): Int64 {
+    var l_node: Int64 = p_node;
+    BasicProfileActionScriptCondition__init_2(v_this, ColorAtActionScriptCondition__sget_NAME(), l_node);
+    if jexc != 0 {
+        return 0;
+    }
+    ColorAtActionScriptCondition__initFields(v_this);
+    ColorAtActionScriptCondition__uset_point(v_this, Point__new_2(0, 0));
+    if jexc != 0 {
+        return 0;
+    }
+    var l_actionNode: Int64 = DomSearchHelper__s_getNode_2__hSU(ColorAtActionScriptConditionData__sget_NAME(), jm_getChildNodes_0(l_node));
+    if jexc != 0 {
+        return 0;
+    }
+    if l_actionNode != 0 {
+        var l_nodeList: Int64 = jm_getChildNodes_0(l_actionNode);
+        if jexc != 0 {
+            return 0;
+        }
+        {
+            var l_index: Int64 = 0;
+            var v_jfirst_N72220: Bool = true;
+            while true {
+                if !v_jfirst_N72220 {
+                    l_index = ji(l_index + 1);
+                }
+                v_jfirst_N72220 = false;
+                if !(l_index < jm_getLength_0(l_nodeList)) {
+                    break;
+                }
+                var l_childNode: Int64 = jm_item_1__hI(l_nodeList, l_index);
+                if jexc != 0 {
+                    break;
+                }
+                if jm_compareTo_1__hS(jm_getNodeName_0(l_childNode), ColorAtActionScriptConditionData__sget_LOCATION_X()) == 0 {
+                    var l_locationX: Int64 = DomNodeHelper__s_getTextNodeValue_1__hO(l_childNode);
+                    if jexc != 0 {
+                        break;
+                    }
+                    jsetf_x(ColorAtActionScriptCondition__uget_point(v_this), Integer__s_valueOfString_1(l_locationX));
+                    if jexc != 0 {
+                        break;
+                    }
+                } else if jm_compareTo_1__hS(jm_getNodeName_0(l_childNode), ColorAtActionScriptConditionData__sget_LOCATION_Y()) == 0 {
+                    var l_locationY: Int64 = DomNodeHelper__s_getTextNodeValue_1__hO(l_childNode);
+                    if jexc != 0 {
+                        break;
+                    }
+                    jsetf_y(ColorAtActionScriptCondition__uget_point(v_this), Integer__s_valueOfString_1(l_locationY));
+                    if jexc != 0 {
+                        break;
+                    }
+                } else if jm_compareTo_1__hS(jm_getNodeName_0(l_childNode), ColorAtActionScriptConditionData__sget_MIN_RED()) == 0 {
+                    var l_string: Int64 = DomNodeHelper__s_getTextNodeValue_1__hO(l_childNode);
+                    if jexc != 0 {
+                        break;
+                    }
+                    jm_setMinRed_1__hU(jm_getColorRangeInterface_0(v_this), Integer__s_valueOfString_1(l_string));
+                    if jexc != 0 {
+                        break;
+                    }
+                } else if jm_compareTo_1__hS(jm_getNodeName_0(l_childNode), ColorAtActionScriptConditionData__sget_MAX_RED()) == 0 {
+                    var l_string_d1: Int64 = DomNodeHelper__s_getTextNodeValue_1__hO(l_childNode);
+                    if jexc != 0 {
+                        break;
+                    }
+                    jm_setMaxRed_1__hU(jm_getColorRangeInterface_0(v_this), Integer__s_valueOfString_1(l_string_d1));
+                    if jexc != 0 {
+                        break;
+                    }
+                } else if jm_compareTo_1__hS(jm_getNodeName_0(l_childNode), ColorAtActionScriptConditionData__sget_MIN_GREEN()) == 0 {
+                    var l_string_d2: Int64 = DomNodeHelper__s_getTextNodeValue_1__hO(l_childNode);
+                    if jexc != 0 {
+                        break;
+                    }
+                    jm_setMinGreen_1__hU(jm_getColorRangeInterface_0(v_this), Integer__s_valueOfString_1(l_string_d2));
+                    if jexc != 0 {
+                        break;
+                    }
+                } else if jm_compareTo_1__hS(jm_getNodeName_0(l_childNode), ColorAtActionScriptConditionData__sget_MAX_GREEN()) == 0 {
+                    var l_string_d3: Int64 = DomNodeHelper__s_getTextNodeValue_1__hO(l_childNode);
+                    if jexc != 0 {
+                        break;
+                    }
+                    jm_setMaxGreen_1__hU(jm_getColorRangeInterface_0(v_this), Integer__s_valueOfString_1(l_string_d3));
+                    if jexc != 0 {
+                        break;
+                    }
+                } else if jm_compareTo_1__hS(jm_getNodeName_0(l_childNode), ColorAtActionScriptConditionData__sget_MIN_BLUE()) == 0 {
+                    var l_string_d4: Int64 = DomNodeHelper__s_getTextNodeValue_1__hO(l_childNode);
+                    if jexc != 0 {
+                        break;
+                    }
+                    jm_setMinBlue_1__hU(jm_getColorRangeInterface_0(v_this), Integer__s_valueOfString_1(l_string_d4));
+                    if jexc != 0 {
+                        break;
+                    }
+                } else if jm_compareTo_1__hS(jm_getNodeName_0(l_childNode), ColorAtActionScriptConditionData__sget_MAX_BLUE()) == 0 {
+                    var l_string_d5: Int64 = DomNodeHelper__s_getTextNodeValue_1__hO(l_childNode);
+                    if jexc != 0 {
+                        break;
+                    }
+                    jm_setMaxBlue_1__hU(jm_getColorRangeInterface_0(v_this), Integer__s_valueOfString_1(l_string_d5));
+                    if jexc != 0 {
+                        break;
+                    }
+                }
+            }
+        }
+        if jexc != 0 {
+            return 0;
+        }
+    } else {
+        jthrow(Exception__new_1(jr_str(jr_lit("Color At Action Script Condition Node Null"))));
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    jm_init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function ColorAtActionScriptCondition__new_1(p_node: Int64): Int64 {
+    ColorAtActionScriptCondition__clinit();
+    var v_this: Int64 = jnew(jcid_ColorAtActionScriptCondition, jsize_ColorAtActionScriptCondition);
+    ColorAtActionScriptCondition__init_1(v_this, p_node);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function ColorAtActionScriptCondition__init_0(v_this: Int64): Int64 {
+    BasicProfileActionScriptCondition__init_1(v_this, ColorAtActionScriptCondition__sget_NAME());
+    if jexc != 0 {
+        return 0;
+    }
+    ColorAtActionScriptCondition__initFields(v_this);
+    ColorAtActionScriptCondition__uset_point(v_this, Point__new_2(0, 0));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function ColorAtActionScriptCondition__new_0(): Int64 {
+    ColorAtActionScriptCondition__clinit();
+    var v_this: Int64 = jnew(jcid_ColorAtActionScriptCondition, jsize_ColorAtActionScriptCondition);
+    ColorAtActionScriptCondition__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function ColorAtActionScriptCondition__m_init_0(v_this: Int64): Int64 {
+    ColorAtActionScriptCondition__uset_colorAtActionScriptConditionJPanel(v_this, ColorAtActionScriptConditionJPanel__new_1(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function ColorAtActionScriptCondition__m_getPoint_0(v_this: Int64): Int64 {
+    return ColorAtActionScriptCondition__uget_point(v_this);
+}
+function ColorAtActionScriptCondition__m_setPoint_1__pO(v_this: Int64, p_point: Int64): Int64 {
+    var l_point: Int64 = p_point;
+    ColorAtActionScriptCondition__uset_point(v_this, l_point);
+    return 0;
+}
+function ColorAtActionScriptCondition__m_showDialog_0(v_this: Int64): Int64 {
+    jm_setVisible_1__hZ(jm_getColorAtActionJDialog_0(ColorAtActionScriptCondition__uget_colorAtActionScriptConditionJPanel(v_this)), 1);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function ColorAtActionScriptCondition__m_toHashMap_0(v_this: Int64): Int64 {
+    var l_hashMap: Int64 = jm_createHashMap_0(StdUtil__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    jm_put_2__hSS(l_hashMap, ColorAtActionScriptConditionData__sget_LOCATION_X(), jr_strOfLong(jgetf_x(jm_getPoint_0(v_this))));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_put_2__hSS(l_hashMap, ColorAtActionScriptConditionData__sget_LOCATION_Y(), jr_strOfLong(jgetf_y(jm_getPoint_0(v_this))));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_put_2__hSS(l_hashMap, ColorAtActionScriptConditionData__sget_MIN_RED(), jr_strOfLong(jm_getMinRed_0(jm_getColorRangeInterface_0(v_this))));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_put_2__hSS(l_hashMap, ColorAtActionScriptConditionData__sget_MAX_RED(), jr_strOfLong(jm_getMaxRed_0(jm_getColorRangeInterface_0(v_this))));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_put_2__hSS(l_hashMap, ColorAtActionScriptConditionData__sget_MIN_GREEN(), jr_strOfLong(jm_getMinGreen_0(jm_getColorRangeInterface_0(v_this))));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_put_2__hSS(l_hashMap, ColorAtActionScriptConditionData__sget_MAX_GREEN(), jr_strOfLong(jm_getMaxGreen_0(jm_getColorRangeInterface_0(v_this))));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_put_2__hSS(l_hashMap, ColorAtActionScriptConditionData__sget_MIN_BLUE(), jr_strOfLong(jm_getMinBlue_0(jm_getColorRangeInterface_0(v_this))));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_put_2__hSS(l_hashMap, ColorAtActionScriptConditionData__sget_MAX_BLUE(), jr_strOfLong(jm_getMaxBlue_0(jm_getColorRangeInterface_0(v_this))));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_putF_3__hSOS(ColorAtActionScriptCondition__uget_logUtil(v_this), jr_concat(jr_str(jr_lit("HashMap: ")), jm_toString_0(l_hashMap)), v_this, jr_str(jr_lit("toHashMap()")));
+    if jexc != 0 {
+        return 0;
+    }
+    return l_hashMap;
+}
+function ColorAtActionScriptCondition__m_toXmlNode_1__pO(v_this: Int64, p_document: Int64): Int64 {
+    var l_document: Int64 = p_document;
+    var l_node: Int64 = BasicProfileActionScriptCondition__m_toXmlNode_1__hO(v_this, l_document);
+    if jexc != 0 {
+        return 0;
+    }
+    jm_appendChild_1__hU(l_node, ModDomHelper__s_createNodeWithValueNodes_3__hOSO(l_document, ColorAtActionScriptConditionData__sget_NAME(), jm_toHashMap_0(v_this)));
+    if jexc != 0 {
+        return 0;
+    }
+    return l_node;
+}
+function ColorAtActionScriptCondition__m_shouldProcess_1__pL(v_this: Int64, p_frame: Int64): Int64 {
+    var l_frame: Int64 = p_frame;
+    var l_capturedBufferedImageCacheable: Int64 = jm_get_1__hU(CapturedBufferedImagesCacheSingleton__s_getInstance_0(), Long__s_valueOf_1__hL(l_frame));
+    if jexc != 0 {
+        return 0;
+    }
+    var l_bufferedImage: Int64 = jm_getBufferedImage_0(l_capturedBufferedImageCacheable);
+    if jexc != 0 {
+        return 0;
+    }
+    var l_automaticCacheInterface: Int64 = ColorCacheFactory__s_getInstance_0();
+    if jexc != 0 {
+        return 0;
+    }
+    var l_colorInteger: Int64 = Integer__s_valueOf_1__hU(jm_getRGB_2__hII(l_bufferedImage, jgetf_x(jm_getPoint_0(v_this)), jgetf_y(jm_getPoint_0(v_this))));
+    if jexc != 0 {
+        return 0;
+    }
+    var l_colorCacheable: Int64 = jm_get_1__hO(l_automaticCacheInterface, l_colorInteger);
+    if jexc != 0 {
+        return 0;
+    }
+    var l_color: Int64 = jm_getColor_0(l_colorCacheable);
+    if jexc != 0 {
+        return 0;
+    }
+    if jt(jm_isInRange_1__hO(ColorAtActionScriptCondition__uget_colorRangeInterface(v_this), l_color)) {
+        return BasicProfileActionScriptCondition__m_shouldProcess_1__hL(v_this, l_frame);
+    }
+    return 0;
+}
+function ColorAtActionScriptCondition__m_log_0(v_this: Int64): Int64 {
+    var l_message: Int64 = jm_toString_0(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), jr_str(jr_lit("getPoint(): "))), jm_toString_0(jm_getPoint_0(v_this))), jgetf_NEW_LINE(CommonSeps__s_getInstance_0())), jm_toString_0(jm_getColorRangeInterface_0(v_this))));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_putF_3__hSOS(ColorAtActionScriptCondition__uget_logUtil(v_this), l_message, v_this, jr_str(jr_lit("log")));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function ColorAtActionScriptCondition__m_getColorRangeInterface_0(v_this: Int64): Int64 {
+    return ColorAtActionScriptCondition__uget_colorRangeInterface(v_this);
+}
+function ColorAtActionScriptCondition__m_setColorRangeInterface_1__pO(v_this: Int64, p_colorRangeInterface: Int64): Int64 {
+    var l_colorRangeInterface: Int64 = p_colorRangeInterface;
+    ColorAtActionScriptCondition__uset_colorRangeInterface(v_this, l_colorRangeInterface);
+    return 0;
+}
+

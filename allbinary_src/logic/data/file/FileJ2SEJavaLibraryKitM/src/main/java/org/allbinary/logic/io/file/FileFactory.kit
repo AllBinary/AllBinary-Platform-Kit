@@ -1,0 +1,68 @@
+// jpackage org.allbinary.logic.io.file
+// jclass FileFactory extends Object
+var FileFactory__sinit: Int64 = 0;
+var FileFactory__sv_instance: Int64 = 0;
+function FileFactory__sget_instance(): Int64 {
+    FileFactory__clinit();
+    return FileFactory__sv_instance;
+}
+function FileFactory__sset_instance(v_v: Int64): Int64 {
+    FileFactory__clinit();
+    FileFactory__sv_instance = v_v;
+    return v_v;
+}
+function FileFactory__clinit(): Int64 {
+    if FileFactory__sinit != 0 {
+        return 0;
+    }
+    FileFactory__sinit = 1;
+    Object__clinit();
+    FileFactory__sv_instance = FileFactory__new_0();
+    return 0;
+}
+function FileFactory__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function FileFactory__init_0(v_this: Int64): Int64 {
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return FileFactory__initFields(v_this);
+}
+function FileFactory__new_0(): Int64 {
+    FileFactory__clinit();
+    var v_this: Int64 = jnew(jcid_FileFactory, jsize_FileFactory);
+    FileFactory__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function FileFactory__s_getInstance_0(): Int64 {
+    FileFactory__clinit();
+    return FileFactory__sget_instance();
+}
+function FileFactory__m_getInstance_1__pS(v_this: Int64, p_filePath: Int64): Int64 {
+    var l_filePath: Int64 = p_filePath;
+    return AbFile__s_createAbFileFromRawPath_1__hS(l_filePath);
+}
+function FileFactory__m_getInstance_2__pOS(v_this: Int64, p_file: Int64, p_childFilePath: Int64): Int64 {
+    var l_file: Int64 = p_file;
+    var l_childFilePath: Int64 = p_childFilePath;
+    return AbFile__s_createAbFileWithChild_2__hOS(l_file, l_childFilePath);
+}
+function FileFactory__m_isFile_1__pS(v_this: Int64, p_path: Int64): Int64 {
+    var l_path: Int64 = p_path;
+    var l_file: Int64 = AbFile__s_createAbFile_1__hS(l_path);
+    if jexc != 0 {
+        return 0;
+    }
+    if jt(jm_exists_0(l_file)) {
+        return 1;
+    } else {
+        return 0;
+    }
+    return 0;
+}
+

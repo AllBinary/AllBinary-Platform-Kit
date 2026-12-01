@@ -1,0 +1,59 @@
+// jpackage org.allbinary.android.api16
+// jclass ActivityFractureUtilAPI16 extends ActivityFractureUtilAPI5
+var ActivityFractureUtilAPI16__sinit: Int64 = 0;
+var ActivityFractureUtilAPI16__sv_instance16: Int64 = 0;
+function ActivityFractureUtilAPI16__sget_instance16(): Int64 {
+    ActivityFractureUtilAPI16__clinit();
+    return ActivityFractureUtilAPI16__sv_instance16;
+}
+function ActivityFractureUtilAPI16__sset_instance16(v_v: Int64): Int64 {
+    ActivityFractureUtilAPI16__clinit();
+    ActivityFractureUtilAPI16__sv_instance16 = v_v;
+    return v_v;
+}
+function ActivityFractureUtilAPI16__clinit(): Int64 {
+    if ActivityFractureUtilAPI16__sinit != 0 {
+        return 0;
+    }
+    ActivityFractureUtilAPI16__sinit = 1;
+    ActivityFractureUtilAPI5__clinit();
+    ActivityFractureUtilAPI16__sv_instance16 = ActivityFractureUtilAPI16__new_0();
+    return 0;
+}
+function ActivityFractureUtilAPI16__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function ActivityFractureUtilAPI16__init_0(v_this: Int64): Int64 {
+    ActivityFractureUtilAPI5__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return ActivityFractureUtilAPI16__initFields(v_this);
+}
+function ActivityFractureUtilAPI16__new_0(): Int64 {
+    ActivityFractureUtilAPI16__clinit();
+    var v_this: Int64 = jnew(jcid_ActivityFractureUtilAPI16, jsize_ActivityFractureUtilAPI16);
+    ActivityFractureUtilAPI16__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function ActivityFractureUtilAPI16__s_getInstance_0(): Int64 {
+    ActivityFractureUtilAPI16__clinit();
+    return ActivityFractureUtilAPI16__sget_instance16();
+}
+function ActivityFractureUtilAPI16__m_setFullScreen_1__pO(v_this: Int64, p_activity: Int64): Int64 {
+    var l_activity: Int64 = p_activity;
+    var l_decorView: Int64 = jm_getDecorView_0(jm_getWindow_0(l_activity));
+    if jexc != 0 {
+        return 0;
+    }
+    var l_visibility: Int64 = View__sget_SYSTEM_UI_FLAG_HIDE_NAVIGATION() | View__sget_SYSTEM_UI_FLAG_FULLSCREEN();
+    jm_setSystemUiVisibility_1__hI(l_decorView, l_visibility);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+

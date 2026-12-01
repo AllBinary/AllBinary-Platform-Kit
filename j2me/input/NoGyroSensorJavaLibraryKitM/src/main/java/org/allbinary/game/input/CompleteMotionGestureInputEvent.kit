@@ -1,0 +1,89 @@
+// jpackage org.allbinary.game.input
+// jclass CompleteMotionGestureInputEvent extends AllBinaryEventObject implements CompleteMotionGestureInputInterface
+// jfield CompleteMotionGestureInputEvent logUtil name motionGestureInput
+var CompleteMotionGestureInputEvent__sinit: Int64 = 0;
+function CompleteMotionGestureInputEvent__clinit(): Int64 {
+    if CompleteMotionGestureInputEvent__sinit != 0 {
+        return 0;
+    }
+    CompleteMotionGestureInputEvent__sinit = 1;
+    AllBinaryEventObject__clinit();
+    return 0;
+}
+function CompleteMotionGestureInputEvent__initFields(v_this: Int64): Int64 {
+    CompleteMotionGestureInputEvent__uset_logUtil(v_this, LogUtil__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    CompleteMotionGestureInputEvent__uset_name(v_this, jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()));
+    if jexc != 0 {
+        return 0;
+    }
+    CompleteMotionGestureInputEvent__uset_motionGestureInput(v_this, jgetf_NO_MOTION(TouchMotionGestureFactory__s_getInstance_0()));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function CompleteMotionGestureInputEvent__init_2(v_this: Int64, p_name: Int64, p_motionGestureInput: Int64): Int64 {
+    var l_name: Int64 = p_name;
+    var l_motionGestureInput: Int64 = p_motionGestureInput;
+    AllBinaryEventObject__init_1(v_this, l_motionGestureInput);
+    if jexc != 0 {
+        return 0;
+    }
+    CompleteMotionGestureInputEvent__initFields(v_this);
+    jm_setName_1__hS(v_this, l_name);
+    if jexc != 0 {
+        return 0;
+    }
+    while true {
+        jm_setMotionGestureInput_1__hO(v_this, l_motionGestureInput);
+        if jexc != 0 {
+            break;
+        }
+        break;
+    }
+    if jexc != 0 && jr_catch(jcid_Exception) {
+        var l_e: Int64 = jexc;
+        jexc = 0;
+        var l_commonStrings: Int64 = CommonStrings__s_getInstance_0();
+        if jexc != 0 {
+            return 0;
+        }
+        jm_put_4__hSOSU(CompleteMotionGestureInputEvent__uget_logUtil(v_this), jgetf_EXCEPTION(l_commonStrings), v_this, jr_str(jr_lit("InputToGameKeyEventAction")), l_e);
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function CompleteMotionGestureInputEvent__new_2(p_name: Int64, p_motionGestureInput: Int64): Int64 {
+    CompleteMotionGestureInputEvent__clinit();
+    var v_this: Int64 = jnew(jcid_CompleteMotionGestureInputEvent, jsize_CompleteMotionGestureInputEvent);
+    CompleteMotionGestureInputEvent__init_2(v_this, p_name, p_motionGestureInput);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function CompleteMotionGestureInputEvent__m_setName_1__pS(v_this: Int64, p_name: Int64): Int64 {
+    var l_name: Int64 = p_name;
+    CompleteMotionGestureInputEvent__uset_name(v_this, l_name);
+    return 0;
+}
+function CompleteMotionGestureInputEvent__m_getName_0(v_this: Int64): Int64 {
+    return CompleteMotionGestureInputEvent__uget_name(v_this);
+}
+function CompleteMotionGestureInputEvent__m_setMotionGestureInput_1__pO(v_this: Int64, p_motionGestureInput: Int64): Int64 {
+    var l_motionGestureInput: Int64 = p_motionGestureInput;
+    CompleteMotionGestureInputEvent__uset_motionGestureInput(v_this, l_motionGestureInput);
+    return 0;
+}
+function CompleteMotionGestureInputEvent__m_getMotionGestureInput_0(v_this: Int64): Int64 {
+    return CompleteMotionGestureInputEvent__uget_motionGestureInput(v_this);
+}
+

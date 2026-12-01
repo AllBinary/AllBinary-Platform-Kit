@@ -1,0 +1,74 @@
+// jpackage org.allbinary.game.layer
+// jclass AdvancedRTSLayerFormFactory extends RTSLayerFormFactory
+// jfield AdvancedRTSLayerFormFactory logUtil scrollSelectionForm
+var AdvancedRTSLayerFormFactory__sinit: Int64 = 0;
+function AdvancedRTSLayerFormFactory__clinit(): Int64 {
+    if AdvancedRTSLayerFormFactory__sinit != 0 {
+        return 0;
+    }
+    AdvancedRTSLayerFormFactory__sinit = 1;
+    RTSLayerFormFactory__clinit();
+    return 0;
+}
+function AdvancedRTSLayerFormFactory__initFields(v_this: Int64): Int64 {
+    AdvancedRTSLayerFormFactory__uset_logUtil(v_this, LogUtil__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function AdvancedRTSLayerFormFactory__init_2(v_this: Int64, p_label: Int64, p_itemArrayFactoryInterface: Int64): Int64 {
+    var l_label: Int64 = p_label;
+    var l_itemArrayFactoryInterface: Int64 = p_itemArrayFactoryInterface;
+    RTSLayerFormFactory__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    AdvancedRTSLayerFormFactory__initFields(v_this);
+    var l_scrollSelectionForm: Int64 = ScrollSelectionForm__s_getNullScrollSelectionForm_0();
+    if jexc != 0 {
+        return 0;
+    }
+    while true {
+        var l_items: Int64 = jm_getItems_0(l_itemArrayFactoryInterface);
+        if jexc != 0 {
+            break;
+        }
+        l_scrollSelectionForm = RTSScrollSelectionFormFactory__s_getInstance_2__hSA(l_label, l_items);
+        if jexc != 0 {
+            break;
+        }
+        break;
+    }
+    if jexc != 0 && jr_catch(jcid_Exception) {
+        var l_e: Int64 = jexc;
+        jexc = 0;
+        var l_commonStrings: Int64 = CommonStrings__s_getInstance_0();
+        if jexc != 0 {
+            return 0;
+        }
+        jm_put_4__hSOSU(AdvancedRTSLayerFormFactory__uget_logUtil(v_this), jgetf_EXCEPTION(l_commonStrings), v_this, jgetf_CONSTRUCTOR(l_commonStrings), l_e);
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    AdvancedRTSLayerFormFactory__uset_scrollSelectionForm(v_this, l_scrollSelectionForm);
+    return 0;
+}
+function AdvancedRTSLayerFormFactory__new_2(p_label: Int64, p_itemArrayFactoryInterface: Int64): Int64 {
+    AdvancedRTSLayerFormFactory__clinit();
+    var v_this: Int64 = jnew(jcid_AdvancedRTSLayerFormFactory, jsize_AdvancedRTSLayerFormFactory);
+    AdvancedRTSLayerFormFactory__init_2(v_this, p_label, p_itemArrayFactoryInterface);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function AdvancedRTSLayerFormFactory__m_getInstance_1__pO(v_this: Int64, p_rtsLayer: Int64): Int64 {
+    var l_rtsLayer: Int64 = p_rtsLayer;
+    return AdvancedRTSLayerFormFactory__uget_scrollSelectionForm(v_this);
+}
+

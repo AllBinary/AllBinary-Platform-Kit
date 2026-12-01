@@ -1,0 +1,144 @@
+// jpackage org.allbinary.thread
+// jclass ConcurrentImageLoadingProcessor extends BaseImageLoadingProcessor
+// jfield ConcurrentImageLoadingProcessor logUtil runnable
+var ConcurrentImageLoadingProcessor__sinit: Int64 = 0;
+function ConcurrentImageLoadingProcessor__clinit(): Int64 {
+    if ConcurrentImageLoadingProcessor__sinit != 0 {
+        return 0;
+    }
+    ConcurrentImageLoadingProcessor__sinit = 1;
+    BaseImageLoadingProcessor__clinit();
+    return 0;
+}
+function ConcurrentImageLoadingProcessor__initFields(v_this: Int64): Int64 {
+    ConcurrentImageLoadingProcessor__uset_logUtil(v_this, LogUtil__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function ConcurrentImageLoadingProcessor__init_1(v_this: Int64, p_imageCache: Int64): Int64 {
+    var l_imageCache: Int64 = p_imageCache;
+    BaseImageLoadingProcessor__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    ConcurrentImageLoadingProcessor__initFields(v_this);
+    ConcurrentImageLoadingProcessor__uset_runnable(v_this, ImageCacheRunnable__new_2(v_this, l_imageCache));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function ConcurrentImageLoadingProcessor__new_1(p_imageCache: Int64): Int64 {
+    ConcurrentImageLoadingProcessor__clinit();
+    var v_this: Int64 = jnew(jcid_ConcurrentImageLoadingProcessor, jsize_ConcurrentImageLoadingProcessor);
+    ConcurrentImageLoadingProcessor__init_1(v_this, p_imageCache);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function ConcurrentImageLoadingProcessor__m_runTask_0(v_this: Int64): Int64 {
+    if jt(jnot(jm_isRunning_0(ConcurrentImageLoadingProcessor__uget_runnable(v_this)))) {
+        jm_runTask_1__hO(ImageThreadPool__s_getInstance_0(), ConcurrentImageLoadingProcessor__uget_runnable(v_this));
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    return 0;
+}
+// jclass ImageCacheRunnable extends BaseImageLoadingProcessor
+// jfield ImageCacheRunnable jouter imageCache
+// jouter ImageCacheRunnable ConcurrentImageLoadingProcessor
+var ImageCacheRunnable__sinit: Int64 = 0;
+function ImageCacheRunnable__clinit(): Int64 {
+    if ImageCacheRunnable__sinit != 0 {
+        return 0;
+    }
+    ImageCacheRunnable__sinit = 1;
+    BaseImageLoadingProcessor__clinit();
+    return 0;
+}
+function ImageCacheRunnable__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function ConcurrentImageLoadingProcessor__init_1(v_this: Int64, p_imageCache: Int64): Int64 {
+    var l_imageCache: Int64 = p_imageCache;
+    BaseImageLoadingProcessor__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    ConcurrentImageLoadingProcessor__initFields(v_this);
+    ConcurrentImageLoadingProcessor__uset_imageCache(v_this, l_imageCache);
+    return 0;
+}
+function ConcurrentImageLoadingProcessor__new_1(p_imageCache: Int64): Int64 {
+    ConcurrentImageLoadingProcessor__clinit();
+    var v_this: Int64 = jnew(jcid_ConcurrentImageLoadingProcessor, jsize_ConcurrentImageLoadingProcessor);
+    ConcurrentImageLoadingProcessor__init_1(v_this, p_imageCache);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function ConcurrentImageLoadingProcessor__m_run_0(v_this: Int64): Int64 {
+    var l_logUtil: Int64 = LogUtil__s_getInstance_0();
+    if jexc != 0 {
+        return 0;
+    }
+    while true {
+        jm_setRunning_1__hZ(v_this, 1);
+        if jexc != 0 {
+            break;
+        }
+        jm_waitForLoadNow_0(ConcurrentImageLoadingProcessor__uget_imageCache(v_this));
+        if jexc != 0 {
+            break;
+        }
+        jm_loadImages_0(ConcurrentImageLoadingProcessor__uget_imageCache(v_this));
+        if jexc != 0 {
+            break;
+        }
+        jm_loadRemainingAnimations_0(ConcurrentImageLoadingProcessor__uget_imageCache(v_this));
+        if jexc != 0 {
+            break;
+        }
+        jm_setRunning_1__hZ(v_this, 0);
+        if jexc != 0 {
+            break;
+        }
+        var l_progressCanvas: Int64 = ProgressCanvasFactory__s_getInstance_0();
+        if jexc != 0 {
+            break;
+        }
+        if jt(jnot(jgetf_inProgress(l_progressCanvas))) {
+            jm_endFromInitialLazyLoadingComplete_0(l_progressCanvas);
+            if jexc != 0 {
+                break;
+            }
+        }
+        break;
+    }
+    if jexc != 0 && jr_catch(jcid_Exception) {
+        var l_e: Int64 = jexc;
+        jexc = 0;
+        jm_setRunning_1__hZ(v_this, 0);
+        if jexc != 0 {
+            return 0;
+        }
+        var l_commonStrings: Int64 = CommonStrings__s_getInstance_0();
+        if jexc != 0 {
+            return 0;
+        }
+        jm_put_4__hSOSU(l_logUtil, jgetf_EXCEPTION(l_commonStrings), v_this, jgetf_RUN(l_commonStrings), l_e);
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+

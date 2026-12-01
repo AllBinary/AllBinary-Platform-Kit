@@ -1,0 +1,182 @@
+// jpackage org.allbinary.animation
+// jclass VectorMirrorGenerator extends Object
+// jfield VectorMirrorGenerator logUtil vectorAnimationUtil
+var VectorMirrorGenerator__sinit: Int64 = 0;
+var VectorMirrorGenerator__sv_instance: Int64 = 0;
+function VectorMirrorGenerator__sget_instance(): Int64 {
+    VectorMirrorGenerator__clinit();
+    return VectorMirrorGenerator__sv_instance;
+}
+function VectorMirrorGenerator__sset_instance(v_v: Int64): Int64 {
+    VectorMirrorGenerator__clinit();
+    VectorMirrorGenerator__sv_instance = v_v;
+    return v_v;
+}
+function VectorMirrorGenerator__clinit(): Int64 {
+    if VectorMirrorGenerator__sinit != 0 {
+        return 0;
+    }
+    VectorMirrorGenerator__sinit = 1;
+    Object__clinit();
+    VectorMirrorGenerator__sv_instance = VectorMirrorGenerator__new_0();
+    return 0;
+}
+function VectorMirrorGenerator__initFields(v_this: Int64): Int64 {
+    VectorMirrorGenerator__uset_logUtil(v_this, LogUtil__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    VectorMirrorGenerator__uset_vectorAnimationUtil(v_this, VectorAnimationUtil__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function VectorMirrorGenerator__s_getInstance_0(): Int64 {
+    VectorMirrorGenerator__clinit();
+    return VectorMirrorGenerator__sget_instance();
+}
+function VectorMirrorGenerator__init_0(v_this: Int64): Int64 {
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    VectorMirrorGenerator__initFields(v_this);
+    return 0;
+}
+function VectorMirrorGenerator__new_0(): Int64 {
+    VectorMirrorGenerator__clinit();
+    var v_this: Int64 = jnew(jcid_VectorMirrorGenerator, jsize_VectorMirrorGenerator);
+    VectorMirrorGenerator__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function VectorMirrorGenerator__m_getInstance_2__pAI(v_this: Int64, p_points: Int64, p_width: Int64): Int64 {
+    var l_points: Int64 = p_points;
+    var l_width: Int64 = p_width;
+    while true {
+        var l_pointFactory: Int64 = PointFactory__s_getInstance_0();
+        if jexc != 0 {
+            break;
+        }
+        var l_pointBasicArrayList: Int64 = 0;
+        var l_nextPoints: Int64 = 0;
+        var l_size2: Int64 = 0;
+        var l_size: Int64 = jr_alen(l_points);
+        var l_pointsBasicArrayList: Int64 = BasicArrayListS__new_1(l_size);
+        if jexc != 0 {
+            break;
+        }
+        {
+            var l_frame: Int64 = 0;
+            var v_jfirst_N68710: Bool = true;
+            while true {
+                if !v_jfirst_N68710 {
+                    l_frame = ji(l_frame + 1);
+                }
+                v_jfirst_N68710 = false;
+                if !(l_frame < l_size) {
+                    break;
+                }
+                l_nextPoints = jr_aget(l_points, l_frame);
+                if jexc != 0 {
+                    break;
+                }
+                l_size2 = jr_alen(l_nextPoints);
+                l_pointBasicArrayList = BasicArrayListS__new_1(l_size2);
+                if jexc != 0 {
+                    break;
+                }
+                {
+                    var l_index: Int64 = 0;
+                    var v_jfirst_N68828: Bool = true;
+                    while true {
+                        if !v_jfirst_N68828 {
+                            l_index = ji(l_index + 1);
+                        }
+                        v_jfirst_N68828 = false;
+                        if !(l_index < l_size2) {
+                            break;
+                        }
+                        jm_add_1__hU(l_pointBasicArrayList, jm_createXY_2__hUU(l_pointFactory, jr_aget(jr_aget(l_nextPoints, l_index), 0), jr_aget(jr_aget(l_nextPoints, l_index), 1)));
+                        if jexc != 0 {
+                            break;
+                        }
+                    }
+                }
+                if jexc != 0 {
+                    break;
+                }
+                jm_add_1__hO(l_pointsBasicArrayList, l_pointBasicArrayList);
+                if jexc != 0 {
+                    break;
+                }
+            }
+        }
+        if jexc != 0 {
+            break;
+        }
+        {
+            var l_index_d1: Int64 = 0;
+            var v_jfirst_N69097: Bool = true;
+            while true {
+                if !v_jfirst_N69097 {
+                    l_index_d1 = ji(l_index_d1 + 1);
+                }
+                v_jfirst_N69097 = false;
+                if !(l_index_d1 < jr_alen(l_points)) {
+                    break;
+                }
+                jm_add_1__hU(l_pointsBasicArrayList, jm_getInstance_2__hOI(v_this, jr_aget(jgetf_objectArray(l_pointsBasicArrayList), l_index_d1), l_width));
+                if jexc != 0 {
+                    break;
+                }
+            }
+        }
+        if jexc != 0 {
+            break;
+        }
+        var l_newPoints: Int64 = jm_toAnimationArrayFromListOfPointList_1__hO(VectorMirrorGenerator__uget_vectorAnimationUtil(v_this), l_pointsBasicArrayList);
+        if jexc != 0 {
+            break;
+        }
+        return l_newPoints;
+    }
+    if jexc != 0 && jr_catch(jcid_Exception) {
+        var l_e: Int64 = jexc;
+        jexc = 0;
+        var l_commonStrings: Int64 = CommonStrings__s_getInstance_0();
+        if jexc != 0 {
+            return 0;
+        }
+        jm_put_4__hSOSU(VectorMirrorGenerator__uget_logUtil(v_this), jgetf_EXCEPTION(l_commonStrings), v_this, jgetf_GET_INSTANCE(l_commonStrings), l_e);
+        if jexc != 0 {
+            return 0;
+        }
+        return jgetf_NULL_INT_ARRAY_ARRAY_ARRAY(NullUtil__s_getInstance_0());
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function VectorMirrorGenerator__m_getInstance_2__pOI(v_this: Int64, p_pointBasicArrayList: Int64, p_width: Int64): Int64 {
+    var l_pointBasicArrayList: Int64 = p_pointBasicArrayList;
+    var l_width: Int64 = p_width;
+    var l_graphicsPipe: Int64 = BasicGraphicsPipeline__new_1(l_pointBasicArrayList);
+    if jexc != 0 {
+        return 0;
+    }
+    jm_createMatrix_0(l_graphicsPipe);
+    if jexc != 0 {
+        return 0;
+    }
+    jm_mirror_1__hI(l_graphicsPipe, l_width);
+    if jexc != 0 {
+        return 0;
+    }
+    return jm_getMatrix_0(l_graphicsPipe);
+}
+

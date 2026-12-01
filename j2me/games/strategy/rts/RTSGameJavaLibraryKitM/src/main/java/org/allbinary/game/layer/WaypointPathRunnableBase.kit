@@ -1,0 +1,102 @@
+// jpackage org.allbinary.game.layer
+// jclass WaypointPathRunnableBase extends Object implements RunnableInterface PriorityRunnable
+// jfield WaypointPathRunnableBase layerDistanceUtil pathFindingLayer targetPathFindingLayer priorityP runningP
+var WaypointPathRunnableBase__sinit: Int64 = 0;
+function WaypointPathRunnableBase__clinit(): Int64 {
+    if WaypointPathRunnableBase__sinit != 0 {
+        return 0;
+    }
+    WaypointPathRunnableBase__sinit = 1;
+    Object__clinit();
+    return 0;
+}
+function WaypointPathRunnableBase__initFields(v_this: Int64): Int64 {
+    WaypointPathRunnableBase__uset_layerDistanceUtil(v_this, LayerDistanceUtil__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    WaypointPathRunnableBase__uset_pathFindingLayer(v_this, NullPathFindingLayer__sget_NULL_PATH_FINDING_LAYER());
+    if jexc != 0 {
+        return 0;
+    }
+    WaypointPathRunnableBase__uset_targetPathFindingLayer(v_this, NullPathFindingLayer__sget_NULL_PATH_FINDING_LAYER());
+    if jexc != 0 {
+        return 0;
+    }
+    WaypointPathRunnableBase__uset_priorityP(v_this, Integer__sget_MAX_VALUE());
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function WaypointPathRunnableBase__init_0(v_this: Int64): Int64 {
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return WaypointPathRunnableBase__initFields(v_this);
+}
+function WaypointPathRunnableBase__new_0(): Int64 {
+    WaypointPathRunnableBase__clinit();
+    var v_this: Int64 = jnew(jcid_WaypointPathRunnableBase, jsize_WaypointPathRunnableBase);
+    WaypointPathRunnableBase__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function WaypointPathRunnableBase__m_isRunning_0(v_this: Int64): Int64 {
+    return WaypointPathRunnableBase__uget_runningP(v_this);
+}
+function WaypointPathRunnableBase__m_setRunning_1__pZ(v_this: Int64, p_isRunning: Int64): Int64 {
+    var l_isRunning: Int64 = p_isRunning;
+    WaypointPathRunnableBase__uset_runningP(v_this, l_isRunning);
+    return 0;
+}
+function WaypointPathRunnableBase__m_setThread_1__pO(v_this: Int64, p_thread: Int64): Int64 {
+    var l_thread: Int64 = p_thread;
+    return 0;
+}
+function WaypointPathRunnableBase__m_setTargetLayer_1__pO(v_this: Int64, p_waypointLayer: Int64): Int64 {
+    var l_waypointLayer: Int64 = p_waypointLayer;
+    WaypointPathRunnableBase__uset_targetPathFindingLayer(v_this, l_waypointLayer);
+    jm_setPriority_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function WaypointPathRunnableBase__m_setPriority_0(v_this: Int64): Int64 {
+    var l_pathFindingLayer: Int64 = WaypointPathRunnableBase__uget_pathFindingLayer(v_this);
+    var l_targetLayer: Int64 = WaypointPathRunnableBase__uget_targetPathFindingLayer(v_this);
+    if l_targetLayer != 0 {
+        var l_distance: Int64 = jm_getDistance_2__hOO(WaypointPathRunnableBase__uget_layerDistanceUtil(v_this), l_targetLayer, l_pathFindingLayer);
+        if jexc != 0 {
+            return 0;
+        }
+        var l_distanceCategory: Int64 = jidiv(l_distance, 70);
+        WaypointPathRunnableBase__uset_priorityP(v_this, l_distanceCategory);
+    }
+    return 0;
+}
+function WaypointPathRunnableBase__m_getTargetLayer_0(v_this: Int64): Int64 {
+    return WaypointPathRunnableBase__uget_targetPathFindingLayer(v_this);
+}
+function WaypointPathRunnableBase__m_setUnitLayer_1__pO(v_this: Int64, p_unitLayer: Int64): Int64 {
+    var l_unitLayer: Int64 = p_unitLayer;
+    WaypointPathRunnableBase__uset_pathFindingLayer(v_this, l_unitLayer);
+    return 0;
+}
+function WaypointPathRunnableBase__m_getPriority_0(v_this: Int64): Int64 {
+    return WaypointPathRunnableBase__uget_priorityP(v_this);
+}
+function WaypointPathRunnableBase__m_isDone_0(v_this: Int64): Int64 {
+    return 1;
+}
+function WaypointPathRunnableBase__m_run_0(v_this: Int64): Int64 {
+    return 0;
+}
+function WaypointPathRunnableBase__m_reset_0(v_this: Int64): Int64 {
+    return 0;
+}
+

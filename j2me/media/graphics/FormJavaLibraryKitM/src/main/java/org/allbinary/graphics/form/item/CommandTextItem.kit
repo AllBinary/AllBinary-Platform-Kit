@@ -1,0 +1,45 @@
+// jpackage org.allbinary.graphics.form.item
+// jclass CommandTextItem extends ABTextItem
+// jfield CommandTextItem command
+var CommandTextItem__sinit: Int64 = 0;
+function CommandTextItem__clinit(): Int64 {
+    if CommandTextItem__sinit != 0 {
+        return 0;
+    }
+    CommandTextItem__sinit = 1;
+    ABTextItem__clinit();
+    return 0;
+}
+function CommandTextItem__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function CommandTextItem__init_5(v_this: Int64, p_command: Int64, p_layout: Int64, p_altText: Int64, p_backgroundBasicColor: Int64, p_foregroundBasicColor: Int64): Int64 {
+    var l_command: Int64 = p_command;
+    var l_layout: Int64 = p_layout;
+    var l_altText: Int64 = p_altText;
+    var l_backgroundBasicColor: Int64 = p_backgroundBasicColor;
+    var l_foregroundBasicColor: Int64 = p_foregroundBasicColor;
+    ABTextItem__init_5(v_this, jm_getLabel_0(l_command), l_layout, l_altText, l_backgroundBasicColor, l_foregroundBasicColor);
+    if jexc != 0 {
+        return 0;
+    }
+    CommandTextItem__initFields(v_this);
+    CommandTextItem__uset_command(v_this, l_command);
+    return 0;
+}
+function CommandTextItem__new_5(p_command: Int64, p_layout: Int64, p_altText: Int64, p_backgroundBasicColor: Int64, p_foregroundBasicColor: Int64): Int64 {
+    CommandTextItem__clinit();
+    var v_this: Int64 = jnew(jcid_CommandTextItem, jsize_CommandTextItem);
+    CommandTextItem__init_5(v_this, p_command, p_layout, p_altText, p_backgroundBasicColor, p_foregroundBasicColor);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function CommandTextItem__m_isFocusable_0(v_this: Int64): Int64 {
+    return 1;
+}
+function CommandTextItem__m_getCommand_0(v_this: Int64): Int64 {
+    return CommandTextItem__uget_command(v_this);
+}
+

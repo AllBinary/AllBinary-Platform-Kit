@@ -1,0 +1,61 @@
+// jpackage org.allbinary.business.init.db
+// jclass LogDbInitInfo extends DbInitInfo
+var LogDbInitInfo__sinit: Int64 = 0;
+var LogDbInitInfo__sv_INITFILE: Int64 = 0;
+function LogDbInitInfo__sget_INITFILE(): Int64 {
+    LogDbInitInfo__clinit();
+    return LogDbInitInfo__sv_INITFILE;
+}
+function LogDbInitInfo__sset_INITFILE(v_v: Int64): Int64 {
+    LogDbInitInfo__clinit();
+    LogDbInitInfo__sv_INITFILE = v_v;
+    return v_v;
+}
+function LogDbInitInfo__clinit(): Int64 {
+    if LogDbInitInfo__sinit != 0 {
+        return 0;
+    }
+    LogDbInitInfo__sinit = 1;
+    DbInitInfo__clinit();
+    LogDbInitInfo__sv_INITFILE = jr_str(jr_lit("logdbinitdata.dat"));
+    return 0;
+}
+function LogDbInitInfo__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function LogDbInitInfo__init_0(v_this: Int64): Int64 {
+    DbInitInfo__init_2(v_this, LogDbInitInfo__uget_INITFILE(v_this), 1);
+    if jexc != 0 {
+        return 0;
+    }
+    LogDbInitInfo__initFields(v_this);
+    return 0;
+}
+function LogDbInitInfo__new_0(): Int64 {
+    LogDbInitInfo__clinit();
+    var v_this: Int64 = jnew(jcid_LogDbInitInfo, jsize_LogDbInitInfo);
+    LogDbInitInfo__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function LogDbInitInfo__init_1(v_this: Int64, p_read: Int64): Int64 {
+    var l_read: Int64 = p_read;
+    DbInitInfo__init_2(v_this, LogDbInitInfo__uget_INITFILE(v_this), l_read);
+    if jexc != 0 {
+        return 0;
+    }
+    LogDbInitInfo__initFields(v_this);
+    return 0;
+}
+function LogDbInitInfo__new_1(p_read: Int64): Int64 {
+    LogDbInitInfo__clinit();
+    var v_this: Int64 = jnew(jcid_LogDbInitInfo, jsize_LogDbInitInfo);
+    LogDbInitInfo__init_1(v_this, p_read);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+

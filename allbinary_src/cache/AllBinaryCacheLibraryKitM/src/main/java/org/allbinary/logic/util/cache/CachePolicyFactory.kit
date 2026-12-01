@@ -1,0 +1,75 @@
+// jpackage org.allbinary.logic.util.cache
+// jclass CachePolicyFactory extends Object
+// jfield CachePolicyFactory NAME MAX_TIME_THOUSAND_MAX THIRTY_MINUTES_TEN_THOUSAND_MAX THIRTY_MINUTES_FIFTY_THOUSAND_MAX ONE_MINUTE_FIVE_MAX ONE_MINUTE_TEN_MAX ONE_MINUTE_ONE_HUNDRED_MAX
+var CachePolicyFactory__sinit: Int64 = 0;
+var CachePolicyFactory__sv_instance: Int64 = 0;
+function CachePolicyFactory__sget_instance(): Int64 {
+    CachePolicyFactory__clinit();
+    return CachePolicyFactory__sv_instance;
+}
+function CachePolicyFactory__sset_instance(v_v: Int64): Int64 {
+    CachePolicyFactory__clinit();
+    CachePolicyFactory__sv_instance = v_v;
+    return v_v;
+}
+function CachePolicyFactory__clinit(): Int64 {
+    if CachePolicyFactory__sinit != 0 {
+        return 0;
+    }
+    CachePolicyFactory__sinit = 1;
+    Object__clinit();
+    CachePolicyFactory__sv_instance = CachePolicyFactory__new_0();
+    return 0;
+}
+function CachePolicyFactory__initFields(v_this: Int64): Int64 {
+    CachePolicyFactory__uset_NAME(v_this, jr_str(jr_lit("lru")));
+    if jexc != 0 {
+        return 0;
+    }
+    CachePolicyFactory__uset_MAX_TIME_THOUSAND_MAX(v_this, CachePolicy__new_3(CachePolicyFactory__uget_NAME(v_this), Long__sget_MAX_VALUE(), 1000));
+    if jexc != 0 {
+        return 0;
+    }
+    CachePolicyFactory__uset_THIRTY_MINUTES_TEN_THOUSAND_MAX(v_this, CachePolicy__new_3(CachePolicyFactory__uget_NAME(v_this), ji(ji(60000) * 30), 10000));
+    if jexc != 0 {
+        return 0;
+    }
+    CachePolicyFactory__uset_THIRTY_MINUTES_FIFTY_THOUSAND_MAX(v_this, CachePolicy__new_3(CachePolicyFactory__uget_NAME(v_this), ji(ji(60000) * 30), 100000));
+    if jexc != 0 {
+        return 0;
+    }
+    CachePolicyFactory__uset_ONE_MINUTE_FIVE_MAX(v_this, CachePolicy__new_3(CachePolicyFactory__uget_NAME(v_this), ji(ji(60000) * 1), 5));
+    if jexc != 0 {
+        return 0;
+    }
+    CachePolicyFactory__uset_ONE_MINUTE_TEN_MAX(v_this, CachePolicy__new_3(CachePolicyFactory__uget_NAME(v_this), ji(ji(60000) * 1), 10));
+    if jexc != 0 {
+        return 0;
+    }
+    CachePolicyFactory__uset_ONE_MINUTE_ONE_HUNDRED_MAX(v_this, CachePolicy__new_3(CachePolicyFactory__uget_NAME(v_this), ji(ji(60000) * 1), 100));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function CachePolicyFactory__init_0(v_this: Int64): Int64 {
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return CachePolicyFactory__initFields(v_this);
+}
+function CachePolicyFactory__new_0(): Int64 {
+    CachePolicyFactory__clinit();
+    var v_this: Int64 = jnew(jcid_CachePolicyFactory, jsize_CachePolicyFactory);
+    CachePolicyFactory__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function CachePolicyFactory__s_getInstance_0(): Int64 {
+    CachePolicyFactory__clinit();
+    return CachePolicyFactory__sget_instance();
+}
+

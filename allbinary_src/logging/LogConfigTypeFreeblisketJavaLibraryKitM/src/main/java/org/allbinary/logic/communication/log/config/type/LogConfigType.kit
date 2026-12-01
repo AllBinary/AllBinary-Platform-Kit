@@ -1,0 +1,72 @@
+// jpackage org.allbinary.logic.communication.log.config.type
+// jclass LogConfigType extends Object
+// jfield LogConfigType logUtil name description
+var LogConfigType__sinit: Int64 = 0;
+var LogConfigType__sv_availableLogConfigTypes: Int64 = 0;
+function LogConfigType__sget_availableLogConfigTypes(): Int64 {
+    LogConfigType__clinit();
+    return LogConfigType__sv_availableLogConfigTypes;
+}
+function LogConfigType__sset_availableLogConfigTypes(v_v: Int64): Int64 {
+    LogConfigType__clinit();
+    LogConfigType__sv_availableLogConfigTypes = v_v;
+    return v_v;
+}
+function LogConfigType__clinit(): Int64 {
+    if LogConfigType__sinit != 0 {
+        return 0;
+    }
+    LogConfigType__sinit = 1;
+    Object__clinit();
+    LogConfigType__sv_availableLogConfigTypes = BasicArrayListD__new_0();
+    return 0;
+}
+function LogConfigType__initFields(v_this: Int64): Int64 {
+    LogConfigType__uset_logUtil(v_this, LogUtil__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function LogConfigType__init_2(v_this: Int64, p_name: Int64, p_description: Int64): Int64 {
+    var l_name: Int64 = p_name;
+    var l_description: Int64 = p_description;
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    LogConfigType__initFields(v_this);
+    LogConfigType__uset_name(v_this, l_name);
+    LogConfigType__uset_description(v_this, l_description);
+    jm_add_1__hO(LogConfigType__sget_availableLogConfigTypes(), v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function LogConfigType__new_2(p_name: Int64, p_description: Int64): Int64 {
+    LogConfigType__clinit();
+    var v_this: Int64 = jnew(jcid_LogConfigType, jsize_LogConfigType);
+    LogConfigType__init_2(v_this, p_name, p_description);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function LogConfigType__m_getName_0(v_this: Int64): Int64 {
+    return LogConfigType__uget_name(v_this);
+}
+function LogConfigType__m_getDescription_0(v_this: Int64): Int64 {
+    return LogConfigType__uget_description(v_this);
+}
+function LogConfigType__m_setName_1__pS(v_this: Int64, p_value: Int64): Int64 {
+    var l_value: Int64 = p_value;
+    LogConfigType__uset_name(v_this, l_value);
+    return 0;
+}
+function LogConfigType__m_setDescription_1__pS(v_this: Int64, p_value: Int64): Int64 {
+    var l_value: Int64 = p_value;
+    LogConfigType__uset_description(v_this, l_value);
+    return 0;
+}
+

@@ -1,0 +1,102 @@
+// jpackage org.allbinary.animation.compound
+// jclass CompoundAnimationInterfaceFactory extends Object implements AnimationInterfaceFactoryInterface
+// jfield CompoundAnimationInterfaceFactory basicAnimationInterfaceFactoryInterfaceArrayP animationBehaviorFactory
+var CompoundAnimationInterfaceFactory__sinit: Int64 = 0;
+function CompoundAnimationInterfaceFactory__clinit(): Int64 {
+    if CompoundAnimationInterfaceFactory__sinit != 0 {
+        return 0;
+    }
+    CompoundAnimationInterfaceFactory__sinit = 1;
+    Object__clinit();
+    return 0;
+}
+function CompoundAnimationInterfaceFactory__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function CompoundAnimationInterfaceFactory__init_2(v_this: Int64, p_basicAnimationInterfaceFactoryInterfaceArray: Int64, p_animationBehaviorFactory: Int64): Int64 {
+    var l_basicAnimationInterfaceFactoryInterfaceArray: Int64 = p_basicAnimationInterfaceFactoryInterfaceArray;
+    var l_animationBehaviorFactory: Int64 = p_animationBehaviorFactory;
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    CompoundAnimationInterfaceFactory__initFields(v_this);
+    CompoundAnimationInterfaceFactory__uset_basicAnimationInterfaceFactoryInterfaceArrayP(v_this, l_basicAnimationInterfaceFactoryInterfaceArray);
+    CompoundAnimationInterfaceFactory__uset_animationBehaviorFactory(v_this, l_animationBehaviorFactory);
+    return 0;
+}
+function CompoundAnimationInterfaceFactory__new_2(p_basicAnimationInterfaceFactoryInterfaceArray: Int64, p_animationBehaviorFactory: Int64): Int64 {
+    CompoundAnimationInterfaceFactory__clinit();
+    var v_this: Int64 = jnew(jcid_CompoundAnimationInterfaceFactory, jsize_CompoundAnimationInterfaceFactory);
+    CompoundAnimationInterfaceFactory__init_2(v_this, p_basicAnimationInterfaceFactoryInterfaceArray, p_animationBehaviorFactory);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function CompoundAnimationInterfaceFactory__m_getInstance_1__pI(v_this: Int64, p_instanceId: Int64): Int64 {
+    var l_instanceId: Int64 = p_instanceId;
+    var l_size: Int64 = jr_alen(CompoundAnimationInterfaceFactory__uget_basicAnimationInterfaceFactoryInterfaceArrayP(v_this));
+    var l_animationInterfaceArray: Int64 = jm_createArray_1__hI(v_this, l_size);
+    if jexc != 0 {
+        return 0;
+    }
+    {
+        var l_index: Int64 = 0;
+        var v_jfirst_N67160: Bool = true;
+        while true {
+            if !v_jfirst_N67160 {
+                l_index = ji(l_index + 1);
+            }
+            v_jfirst_N67160 = false;
+            if !(l_index < l_size) {
+                break;
+            }
+            jr_aset(l_animationInterfaceArray, l_index, jm_getInstance_1__hI(jr_aget(CompoundAnimationInterfaceFactory__uget_basicAnimationInterfaceFactoryInterfaceArrayP(v_this), l_index), l_instanceId));
+            if jexc != 0 {
+                break;
+            }
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return jm_createAnimation_1__hA(v_this, l_animationInterfaceArray);
+}
+function CompoundAnimationInterfaceFactory__m_createArray_1__pI(v_this: Int64, p_size: Int64): Int64 {
+    var l_size: Int64 = p_size;
+    return jgetf_EMPTY_ARRAY(NullAnimationFactory__s_getFactoryInstance_0());
+}
+function CompoundAnimationInterfaceFactory__m_createAnimation_1__pA(v_this: Int64, p_animationInterfaceArray: Int64): Int64 {
+    var l_animationInterfaceArray: Int64 = p_animationInterfaceArray;
+    return jm_getInstance_1__hI(NullAnimationFactory__s_getFactoryInstance_0(), 0);
+}
+function CompoundAnimationInterfaceFactory__m_getBasicAnimationInterfaceFactoryInterfaceArray_0(v_this: Int64): Int64 {
+    return CompoundAnimationInterfaceFactory__uget_basicAnimationInterfaceFactoryInterfaceArrayP(v_this);
+}
+function CompoundAnimationInterfaceFactory__m_setInitialScale_1__pO(v_this: Int64, p_scaleProperties: Int64): Int64 {
+    var l_scaleProperties: Int64 = p_scaleProperties;
+    var l_size: Int64 = jr_alen(CompoundAnimationInterfaceFactory__uget_basicAnimationInterfaceFactoryInterfaceArrayP(v_this));
+    {
+        var l_index: Int64 = 0;
+        var v_jfirst_N67688: Bool = true;
+        while true {
+            if !v_jfirst_N67688 {
+                l_index = ji(l_index + 1);
+            }
+            v_jfirst_N67688 = false;
+            if !(l_index < l_size) {
+                break;
+            }
+            jm_setInitialScale_1__hO(jr_aget(CompoundAnimationInterfaceFactory__uget_basicAnimationInterfaceFactoryInterfaceArrayP(v_this), l_index), l_scaleProperties);
+            if jexc != 0 {
+                break;
+            }
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+

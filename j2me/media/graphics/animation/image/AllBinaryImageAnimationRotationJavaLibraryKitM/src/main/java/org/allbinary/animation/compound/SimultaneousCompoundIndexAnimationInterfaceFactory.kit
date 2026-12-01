@@ -1,0 +1,77 @@
+// jpackage org.allbinary.animation.compound
+// jclass SimultaneousCompoundIndexAnimationInterfaceFactory extends Object implements AnimationInterfaceFactoryInterface
+// jfield SimultaneousCompoundIndexAnimationInterfaceFactory basicAnimationInterfaceFactoryInterfaceArray animationBehaviorFactory
+var SimultaneousCompoundIndexAnimationInterfaceFactory__sinit: Int64 = 0;
+function SimultaneousCompoundIndexAnimationInterfaceFactory__clinit(): Int64 {
+    if SimultaneousCompoundIndexAnimationInterfaceFactory__sinit != 0 {
+        return 0;
+    }
+    SimultaneousCompoundIndexAnimationInterfaceFactory__sinit = 1;
+    Object__clinit();
+    return 0;
+}
+function SimultaneousCompoundIndexAnimationInterfaceFactory__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function SimultaneousCompoundIndexAnimationInterfaceFactory__init_2(v_this: Int64, p_basicAnimationInterfaceFactoryInterfaceArray: Int64, p_animationBehaviorFactory: Int64): Int64 {
+    var l_basicAnimationInterfaceFactoryInterfaceArray: Int64 = p_basicAnimationInterfaceFactoryInterfaceArray;
+    var l_animationBehaviorFactory: Int64 = p_animationBehaviorFactory;
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    SimultaneousCompoundIndexAnimationInterfaceFactory__initFields(v_this);
+    SimultaneousCompoundIndexAnimationInterfaceFactory__uset_basicAnimationInterfaceFactoryInterfaceArray(v_this, l_basicAnimationInterfaceFactoryInterfaceArray);
+    SimultaneousCompoundIndexAnimationInterfaceFactory__uset_animationBehaviorFactory(v_this, l_animationBehaviorFactory);
+    return 0;
+}
+function SimultaneousCompoundIndexAnimationInterfaceFactory__new_2(p_basicAnimationInterfaceFactoryInterfaceArray: Int64, p_animationBehaviorFactory: Int64): Int64 {
+    SimultaneousCompoundIndexAnimationInterfaceFactory__clinit();
+    var v_this: Int64 = jnew(jcid_SimultaneousCompoundIndexAnimationInterfaceFactory, jsize_SimultaneousCompoundIndexAnimationInterfaceFactory);
+    SimultaneousCompoundIndexAnimationInterfaceFactory__init_2(v_this, p_basicAnimationInterfaceFactoryInterfaceArray, p_animationBehaviorFactory);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function SimultaneousCompoundIndexAnimationInterfaceFactory__m_getInstance_1__pI(v_this: Int64, p_instanceId: Int64): Int64 {
+    var l_instanceId: Int64 = p_instanceId;
+    var l_size: Int64 = jr_alen(SimultaneousCompoundIndexAnimationInterfaceFactory__uget_basicAnimationInterfaceFactoryInterfaceArray(v_this));
+    var l_animationInterfaceArray: Int64 = jr_newArray(l_size);
+    if jexc != 0 {
+        return 0;
+    }
+    {
+        var l_index: Int64 = 0;
+        var v_jfirst_N67747: Bool = true;
+        while true {
+            if !v_jfirst_N67747 {
+                l_index = ji(l_index + 1);
+            }
+            v_jfirst_N67747 = false;
+            if !(l_index < l_size) {
+                break;
+            }
+            jr_aset(l_animationInterfaceArray, l_index, jm_getInstance_1__hI(jr_aget(SimultaneousCompoundIndexAnimationInterfaceFactory__uget_basicAnimationInterfaceFactoryInterfaceArray(v_this), l_index), l_instanceId));
+            if jexc != 0 {
+                break;
+            }
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return jm_getOrCreate_1__hA(v_this, l_animationInterfaceArray);
+}
+function SimultaneousCompoundIndexAnimationInterfaceFactory__m_getOrCreate_1__pA(v_this: Int64, p_animationInterfaceArray: Int64): Int64 {
+    var l_animationInterfaceArray: Int64 = p_animationInterfaceArray;
+    return SimultaneousCompoundIndexAnimation__new_2(l_animationInterfaceArray, jm_getOrCreateInstance_0(SimultaneousCompoundIndexAnimationInterfaceFactory__uget_animationBehaviorFactory(v_this)));
+}
+function SimultaneousCompoundIndexAnimationInterfaceFactory__m_getBasicAnimationInterfaceFactoryInterfaceArray_0(v_this: Int64): Int64 {
+    return SimultaneousCompoundIndexAnimationInterfaceFactory__uget_basicAnimationInterfaceFactoryInterfaceArray(v_this);
+}
+function SimultaneousCompoundIndexAnimationInterfaceFactory__m_setInitialScale_1__pO(v_this: Int64, p_scaleProperties: Int64): Int64 {
+    var l_scaleProperties: Int64 = p_scaleProperties;
+    return 0;
+}
+

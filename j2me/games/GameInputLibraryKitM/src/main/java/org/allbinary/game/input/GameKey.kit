@@ -1,0 +1,48 @@
+// jpackage org.allbinary.game.input
+// jclass GameKey extends Input
+var GameKey__sinit: Int64 = 0;
+var GameKey__sv_NULL_GAME_KEY: Int64 = 0;
+function GameKey__sget_NULL_GAME_KEY(): Int64 {
+    GameKey__clinit();
+    return GameKey__sv_NULL_GAME_KEY;
+}
+function GameKey__sset_NULL_GAME_KEY(v_v: Int64): Int64 {
+    GameKey__clinit();
+    GameKey__sv_NULL_GAME_KEY = v_v;
+    return v_v;
+}
+function GameKey__clinit(): Int64 {
+    if GameKey__sinit != 0 {
+        return 0;
+    }
+    GameKey__sinit = 1;
+    Input__clinit();
+    GameKey__sv_NULL_GAME_KEY = GameKey__new_2((-1), jgetf_NULL_STRING(StringUtil__s_getInstance_0()));
+    return 0;
+}
+function GameKey__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function GameKey__init_2(v_this: Int64, p_key: Int64, p_name: Int64): Int64 {
+    var l_key: Int64 = p_key;
+    var l_name: Int64 = p_name;
+    Input__init_2(v_this, l_key, l_name);
+    if jexc != 0 {
+        return 0;
+    }
+    GameKey__initFields(v_this);
+    return 0;
+}
+function GameKey__new_2(p_key: Int64, p_name: Int64): Int64 {
+    GameKey__clinit();
+    var v_this: Int64 = jnew(jcid_GameKey, jsize_GameKey);
+    GameKey__init_2(v_this, p_key, p_name);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function GameKey__m_toString_0(v_this: Int64): Int64 {
+    return jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), jr_str(jr_lit("GameKey "))), Input__m_toString_0(v_this)));
+}
+

@@ -1,0 +1,94 @@
+// jpackage org.allbinary.graphics.color
+// jclass BasicColorUtil extends Object
+// jfield BasicColorUtil ZERO_ARRAY ALPHA isAlpha ffOpaque
+var BasicColorUtil__sinit: Int64 = 0;
+var BasicColorUtil__sv_instance: Int64 = 0;
+function BasicColorUtil__sget_instance(): Int64 {
+    BasicColorUtil__clinit();
+    return BasicColorUtil__sv_instance;
+}
+function BasicColorUtil__sset_instance(v_v: Int64): Int64 {
+    BasicColorUtil__clinit();
+    BasicColorUtil__sv_instance = v_v;
+    return v_v;
+}
+function BasicColorUtil__clinit(): Int64 {
+    if BasicColorUtil__sinit != 0 {
+        return 0;
+    }
+    BasicColorUtil__sinit = 1;
+    Object__clinit();
+    BasicColorUtil__sv_instance = BasicColorUtil__new_0();
+    return 0;
+}
+function BasicColorUtil__initFields(v_this: Int64): Int64 {
+    BasicColorUtil__uset_ZERO_ARRAY(v_this, jr_newArray(0));
+    if jexc != 0 {
+        return 0;
+    }
+    BasicColorUtil__uset_ALPHA(v_this, ji(4278190080));
+    if jexc != 0 {
+        return 0;
+    }
+    BasicColorUtil__uset_isAlpha(v_this, 1);
+    if jexc != 0 {
+        return 0;
+    }
+    BasicColorUtil__uset_ffOpaque(v_this, 1);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function BasicColorUtil__init_0(v_this: Int64): Int64 {
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return BasicColorUtil__initFields(v_this);
+}
+function BasicColorUtil__new_0(): Int64 {
+    BasicColorUtil__clinit();
+    var v_this: Int64 = jnew(jcid_BasicColorUtil, jsize_BasicColorUtil);
+    BasicColorUtil__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function BasicColorUtil__s_getInstance_0(): Int64 {
+    BasicColorUtil__clinit();
+    return BasicColorUtil__sget_instance();
+}
+function BasicColorUtil__m_getRGB_3__pIII(v_this: Int64, p_red: Int64, p_green: Int64, p_blue: Int64): Int64 {
+    var l_red: Int64 = p_red;
+    var l_green: Int64 = p_green;
+    var l_blue: Int64 = p_blue;
+    var l_value: Int64 = 0;
+    if jt(BasicColorUtil__uget_isAlpha(v_this)) {
+        if jt(BasicColorUtil__uget_ffOpaque(v_this)) {
+            l_value = BasicColorUtil__uget_ALPHA(v_this);
+        }
+    }
+    l_value = jishl(l_red, 16) | l_value;
+    l_value = jishl(l_green, 8) | l_value;
+    l_value = l_blue | l_value;
+    return l_value;
+}
+function BasicColorUtil__m_getARGB_4__pIIII(v_this: Int64, p_alphaValue: Int64, p_r: Int64, p_g: Int64, p_b: Int64): Int64 {
+    var l_alphaValue: Int64 = p_alphaValue;
+    var l_r: Int64 = p_r;
+    var l_g: Int64 = p_g;
+    var l_b: Int64 = p_b;
+    return ji(ji(ji((jishl(l_alphaValue, 24) & BasicColorUtil__uget_ALPHA(v_this)) + (jishl(l_r, 16) & 16711680)) + (jishl(l_g, 8) & 65280)) + (l_b & 255));
+}
+function BasicColorUtil__m_get_2__pII(v_this: Int64, p_alphaValue: Int64, p_color: Int64): Int64 {
+    var l_alphaValue: Int64 = p_alphaValue;
+    var l_color: Int64 = p_color;
+    return ji((jishl(l_alphaValue, 24) & BasicColorUtil__uget_ALPHA(v_this)) + l_color);
+}
+function BasicColorUtil__m_invert_1__pI(v_this: Int64, p_color: Int64): Int64 {
+    var l_color: Int64 = p_color;
+    return ji(16777215 - l_color) | BasicColorUtil__uget_ALPHA(v_this);
+}
+

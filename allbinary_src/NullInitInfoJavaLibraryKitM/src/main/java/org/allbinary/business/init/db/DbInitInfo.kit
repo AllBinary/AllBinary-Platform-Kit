@@ -1,0 +1,55 @@
+// jpackage org.allbinary.business.init.db
+// jclass DbInitInfo extends DbConnectionInfo
+var DbInitInfo__sinit: Int64 = 0;
+function DbInitInfo__clinit(): Int64 {
+    if DbInitInfo__sinit != 0 {
+        return 0;
+    }
+    DbInitInfo__sinit = 1;
+    DbConnectionInfo__clinit();
+    return 0;
+}
+function DbInitInfo__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function DbInitInfo__init_2(v_this: Int64, p_initFileName: Int64, p_read: Int64): Int64 {
+    var l_initFileName: Int64 = p_initFileName;
+    var l_read: Int64 = p_read;
+    DbConnectionInfo__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    DbInitInfo__initFields(v_this);
+    return 0;
+}
+function DbInitInfo__new_2(p_initFileName: Int64, p_read: Int64): Int64 {
+    DbInitInfo__clinit();
+    var v_this: Int64 = jnew(jcid_DbInitInfo, jsize_DbInitInfo);
+    DbInitInfo__init_2(v_this, p_initFileName, p_read);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function DbInitInfo__m_getUrl_0(v_this: Int64): Int64 {
+    var l_url: Int64 = DbConnectionInfo__m_getUrl_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    PreLogUtil__s_put_3__hSOS(jr_concat(jr_str(jr_lit("Url: ")), l_url), v_this, jr_str(jr_lit("getUrl")));
+    if jexc != 0 {
+        return 0;
+    }
+    return l_url;
+}
+function DbInitInfo__m_write_0(v_this: Int64): Int64 {
+    return 0;
+}
+function DbInitInfo__m_load_0(v_this: Int64): Int64 {
+    return 0;
+}
+function DbInitInfo__m_setHasRead_1__pZ(v_this: Int64, p_value: Int64): Int64 {
+    var l_value: Int64 = p_value;
+    return 0;
+}
+

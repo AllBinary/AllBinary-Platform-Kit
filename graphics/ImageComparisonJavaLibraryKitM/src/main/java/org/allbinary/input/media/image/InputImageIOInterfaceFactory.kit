@@ -1,0 +1,49 @@
+// jpackage org.allbinary.input.media.image
+// jclass InputImageIOInterfaceFactory extends Object
+var InputImageIOInterfaceFactory__sinit: Int64 = 0;
+function InputImageIOInterfaceFactory__clinit(): Int64 {
+    if InputImageIOInterfaceFactory__sinit != 0 {
+        return 0;
+    }
+    InputImageIOInterfaceFactory__sinit = 1;
+    Object__clinit();
+    return 0;
+}
+function InputImageIOInterfaceFactory__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function InputImageIOInterfaceFactory__init_0(v_this: Int64): Int64 {
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    InputImageIOInterfaceFactory__initFields(v_this);
+    return 0;
+}
+function InputImageIOInterfaceFactory__new_0(): Int64 {
+    InputImageIOInterfaceFactory__clinit();
+    var v_this: Int64 = jnew(jcid_InputImageIOInterfaceFactory, jsize_InputImageIOInterfaceFactory);
+    InputImageIOInterfaceFactory__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function InputImageIOInterfaceFactory__s_getInstance_1__pO(p_imageType: Int64): Int64 {
+    InputImageIOInterfaceFactory__clinit();
+    var l_imageType: Int64 = p_imageType;
+    if l_imageType == InputImageType__sget_CAPTURE() {
+        return CapturedImageInputOutput__new_0();
+    } else if l_imageType == InputImageType__sget_COMPARISON() {
+        return ComparisonImageInputOutput__new_0();
+    } else if l_imageType == InputImageType__sget_MOTION() {
+        return MotionRectanglesImageInputOutput__new_0();
+    } else {
+        jthrow(Exception__new_1(jr_concat(jr_str(jr_lit("No ImageIOInterface for: ")), jm_toString_0(l_imageType))));
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    return 0;
+}
+

@@ -1,0 +1,248 @@
+// jpackage org.allbinary.input.automation.module.game
+// jclass MeteredGameObject extends Object implements MeteredGameObjectInterface
+// jfield MeteredGameObject ratios good dropping minX maxX y size RATIOS_LABEL IS_GOOD_LABEL IS_DROPPPING_LABEL
+var MeteredGameObject__sinit: Int64 = 0;
+function MeteredGameObject__clinit(): Int64 {
+    if MeteredGameObject__sinit != 0 {
+        return 0;
+    }
+    MeteredGameObject__sinit = 1;
+    Object__clinit();
+    return 0;
+}
+function MeteredGameObject__initFields(v_this: Int64): Int64 {
+    MeteredGameObject__uset_good(v_this, 0);
+    if jexc != 0 {
+        return 0;
+    }
+    MeteredGameObject__uset_dropping(v_this, 0);
+    if jexc != 0 {
+        return 0;
+    }
+    MeteredGameObject__uset_RATIOS_LABEL(v_this, jr_str(jr_lit("Ratios: ")));
+    if jexc != 0 {
+        return 0;
+    }
+    MeteredGameObject__uset_IS_GOOD_LABEL(v_this, jr_str(jr_lit("isGood: ")));
+    if jexc != 0 {
+        return 0;
+    }
+    MeteredGameObject__uset_IS_DROPPPING_LABEL(v_this, jr_str(jr_lit("isDropping: ")));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function MeteredGameObject__init_4(v_this: Int64, p_bufferedImage: Int64, p_minX: Int64, p_maxX: Int64, p_y: Int64): Int64 {
+    var l_bufferedImage: Int64 = p_bufferedImage;
+    var l_minX: Int64 = p_minX;
+    var l_maxX: Int64 = p_maxX;
+    var l_y: Int64 = p_y;
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    MeteredGameObject__initFields(v_this);
+    jm_setRatios_1__hA(v_this, jr_newArray(jr_alen(l_bufferedImage)));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_setMinX_1__hO(v_this, l_minX);
+    if jexc != 0 {
+        return 0;
+    }
+    jm_setMaxX_1__hO(v_this, l_maxX);
+    if jexc != 0 {
+        return 0;
+    }
+    jm_setY_1__hO(v_this, l_y);
+    if jexc != 0 {
+        return 0;
+    }
+    jm_setSize_1__hU(v_this, jlsub(l_maxX, l_minX));
+    if jexc != 0 {
+        return 0;
+    }
+    {
+        var l_index: Int64 = 0;
+        var v_jfirst_N67251: Bool = true;
+        while true {
+            if !v_jfirst_N67251 {
+                l_index = ji(l_index + 1);
+            }
+            v_jfirst_N67251 = false;
+            if !(l_index < jr_alen(l_bufferedImage)) {
+                break;
+            }
+            var l_nominator: Int64 = GraphicsAnalysisUtil__s_getNominator_4__hOOOO(jr_aget(l_bufferedImage, l_index), jm_getMinX_0(v_this), jm_getMaxX_0(v_this), jm_getY_0(v_this));
+            if jexc != 0 {
+                break;
+            }
+            jr_aset(jm_getRatios_0(v_this), l_index, Double__new_1(jd(jf(l_nominator) / jf(jm_getSize_0(v_this)))));
+            if jexc != 0 {
+                break;
+            }
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    if jf(jm_doubleValue_0(jr_aget(jm_getRatios_0(v_this), ji(jr_alen(l_bufferedImage) - 1)))) > jf(jd(0.93)) {
+        jm_setGood_1__hZ(v_this, 1);
+        if jexc != 0 {
+            return 0;
+        }
+    } else {
+        jm_setGood_1__hZ(v_this, 0);
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    if jf(jm_doubleValue_0(jr_aget(jm_getRatios_0(v_this), ji(jr_alen(l_bufferedImage) - 1)))) < jf(jm_doubleValue_0(jr_aget(jm_getRatios_0(v_this), 0))) {
+        jm_setDropping_1__hZ(v_this, 1);
+        if jexc != 0 {
+            return 0;
+        }
+    } else {
+        jm_setDropping_1__hZ(v_this, 0);
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    return 0;
+}
+function MeteredGameObject__new_4(p_bufferedImage: Int64, p_minX: Int64, p_maxX: Int64, p_y: Int64): Int64 {
+    MeteredGameObject__clinit();
+    var v_this: Int64 = jnew(jcid_MeteredGameObject, jsize_MeteredGameObject);
+    MeteredGameObject__init_4(v_this, p_bufferedImage, p_minX, p_maxX, p_y);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function MeteredGameObject__m_isGood_0(v_this: Int64): Int64 {
+    return MeteredGameObject__uget_good(v_this);
+}
+function MeteredGameObject__m_setGood_1__pZ(v_this: Int64, p_good: Int64): Int64 {
+    var l_good: Int64 = p_good;
+    MeteredGameObject__uset_good(v_this, l_good);
+    return 0;
+}
+function MeteredGameObject__m_isDropping_0(v_this: Int64): Int64 {
+    return MeteredGameObject__uget_dropping(v_this);
+}
+function MeteredGameObject__m_setDropping_1__pZ(v_this: Int64, p_dropping: Int64): Int64 {
+    var l_dropping: Int64 = p_dropping;
+    MeteredGameObject__uset_dropping(v_this, l_dropping);
+    return 0;
+}
+function MeteredGameObject__m_getRatios_0(v_this: Int64): Int64 {
+    return MeteredGameObject__uget_ratios(v_this);
+}
+function MeteredGameObject__m_toString_0(v_this: Int64): Int64 {
+    var l_stringBuffer: Int64 = StringMaker__new_0();
+    if jexc != 0 {
+        return 0;
+    }
+    var l_commonSeps: Int64 = CommonSeps__s_getInstance_0();
+    if jexc != 0 {
+        return 0;
+    }
+    jm_append_1__hS(l_stringBuffer, jgetf_NEW_LINE(l_commonSeps));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_append_1__hS(l_stringBuffer, MeteredGameObject__uget_RATIOS_LABEL(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    {
+        var l_index: Int64 = 0;
+        var v_jfirst_N68308: Bool = true;
+        while true {
+            if !v_jfirst_N68308 {
+                l_index = ji(l_index + 1);
+            }
+            v_jfirst_N68308 = false;
+            if !(l_index < jr_alen(jm_getRatios_0(v_this))) {
+                break;
+            }
+            jm_append_1__hS(l_stringBuffer, jm_toString_0(jr_aget(jm_getRatios_0(v_this), l_index)));
+            if jexc != 0 {
+                break;
+            }
+            if l_index < ji(jr_alen(jm_getRatios_0(v_this)) - 1) {
+                jm_append_1__hS(l_stringBuffer, jgetf_COMMA_SEP(l_commonSeps));
+                if jexc != 0 {
+                    break;
+                }
+            }
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    jm_append_1__hS(l_stringBuffer, jgetf_NEW_LINE(l_commonSeps));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_append_1__hS(l_stringBuffer, MeteredGameObject__uget_IS_GOOD_LABEL(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_appendboolean_1__hZ(l_stringBuffer, jm_isGood_0(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_append_1__hS(l_stringBuffer, jgetf_NEW_LINE(l_commonSeps));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_append_1__hS(l_stringBuffer, MeteredGameObject__uget_IS_DROPPPING_LABEL(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_appendboolean_1__hZ(l_stringBuffer, jm_isDropping_0(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    return jm_toString_0(l_stringBuffer);
+}
+function MeteredGameObject__m_setRatios_1__pA(v_this: Int64, p_ratios: Int64): Int64 {
+    var l_ratios: Int64 = p_ratios;
+    MeteredGameObject__uset_ratios(v_this, l_ratios);
+    return 0;
+}
+function MeteredGameObject__m_getMinX_0(v_this: Int64): Int64 {
+    return MeteredGameObject__uget_minX(v_this);
+}
+function MeteredGameObject__m_setMinX_1__pO(v_this: Int64, p_minX: Int64): Int64 {
+    var l_minX: Int64 = p_minX;
+    MeteredGameObject__uset_minX(v_this, l_minX);
+    return 0;
+}
+function MeteredGameObject__m_getMaxX_0(v_this: Int64): Int64 {
+    return MeteredGameObject__uget_maxX(v_this);
+}
+function MeteredGameObject__m_setMaxX_1__pO(v_this: Int64, p_maxX: Int64): Int64 {
+    var l_maxX: Int64 = p_maxX;
+    MeteredGameObject__uset_maxX(v_this, l_maxX);
+    return 0;
+}
+function MeteredGameObject__m_getY_0(v_this: Int64): Int64 {
+    return MeteredGameObject__uget_y(v_this);
+}
+function MeteredGameObject__m_setY_1__pO(v_this: Int64, p_y: Int64): Int64 {
+    var l_y: Int64 = p_y;
+    MeteredGameObject__uset_y(v_this, l_y);
+    return 0;
+}
+function MeteredGameObject__m_getSize_0(v_this: Int64): Int64 {
+    return MeteredGameObject__uget_size(v_this);
+}
+function MeteredGameObject__m_setSize_1__pO(v_this: Int64, p_size: Int64): Int64 {
+    var l_size: Int64 = p_size;
+    MeteredGameObject__uset_size(v_this, l_size);
+    return 0;
+}
+

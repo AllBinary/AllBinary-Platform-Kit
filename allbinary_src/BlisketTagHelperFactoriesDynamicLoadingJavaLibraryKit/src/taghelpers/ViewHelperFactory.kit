@@ -1,0 +1,59 @@
+// jpackage taghelpers
+// jclass ViewHelperFactory extends Object implements TagHelperFactoryInterface
+var ViewHelperFactory__sinit: Int64 = 0;
+var ViewHelperFactory__sv_CLASSNAME: Int64 = 0;
+function ViewHelperFactory__sget_CLASSNAME(): Int64 {
+    ViewHelperFactory__clinit();
+    return ViewHelperFactory__sv_CLASSNAME;
+}
+function ViewHelperFactory__sset_CLASSNAME(v_v: Int64): Int64 {
+    ViewHelperFactory__clinit();
+    ViewHelperFactory__sv_CLASSNAME = v_v;
+    return v_v;
+}
+var ViewHelperFactory__sv_FACTORYNAME: Int64 = 0;
+function ViewHelperFactory__sget_FACTORYNAME(): Int64 {
+    ViewHelperFactory__clinit();
+    return ViewHelperFactory__sv_FACTORYNAME;
+}
+function ViewHelperFactory__sset_FACTORYNAME(v_v: Int64): Int64 {
+    ViewHelperFactory__clinit();
+    ViewHelperFactory__sv_FACTORYNAME = v_v;
+    return v_v;
+}
+function ViewHelperFactory__clinit(): Int64 {
+    if ViewHelperFactory__sinit != 0 {
+        return 0;
+    }
+    ViewHelperFactory__sinit = 1;
+    Object__clinit();
+    ViewHelperFactory__sv_CLASSNAME = jr_str(jr_lit("taghelpers.ViewHelper"));
+    ViewHelperFactory__sv_FACTORYNAME = jr_str(jr_lit("taghelpers.ViewHelperFactory"));
+    return 0;
+}
+function ViewHelperFactory__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function ViewHelperFactory__init_0(v_this: Int64): Int64 {
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    ViewHelperFactory__initFields(v_this);
+    return 0;
+}
+function ViewHelperFactory__new_0(): Int64 {
+    ViewHelperFactory__clinit();
+    var v_this: Int64 = jnew(jcid_ViewHelperFactory, jsize_ViewHelperFactory);
+    ViewHelperFactory__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function ViewHelperFactory__m_getInstance_2__pOO(v_this: Int64, p_propertiesHashMap: Int64, p_pageContext: Int64): Int64 {
+    var l_propertiesHashMap: Int64 = p_propertiesHashMap;
+    var l_pageContext: Int64 = p_pageContext;
+    return HelperFactory__s_getInstance_4__hSSOO(ViewHelperFactory__uget_FACTORYNAME(v_this), ViewHelperFactory__uget_CLASSNAME(v_this), l_propertiesHashMap, l_pageContext);
+}
+

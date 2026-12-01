@@ -1,0 +1,74 @@
+// jpackage org.allbinary.thread
+// jclass PathFindingThreadPool extends ThreadPool
+var PathFindingThreadPool__sinit: Int64 = 0;
+var PathFindingThreadPool__sv_instance: Int64 = 0;
+function PathFindingThreadPool__sget_instance(): Int64 {
+    PathFindingThreadPool__clinit();
+    return PathFindingThreadPool__sv_instance;
+}
+function PathFindingThreadPool__sset_instance(v_v: Int64): Int64 {
+    PathFindingThreadPool__clinit();
+    PathFindingThreadPool__sv_instance = v_v;
+    return v_v;
+}
+function PathFindingThreadPool__clinit(): Int64 {
+    if PathFindingThreadPool__sinit != 0 {
+        return 0;
+    }
+    PathFindingThreadPool__sinit = 1;
+    ThreadPool__clinit();
+    PathFindingThreadPool__sv_instance = PathFindingThreadPool__new_3(jr_str(jr_lit("PathFinding")), 1, 1);
+    return 0;
+}
+function PathFindingThreadPool__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function PathFindingThreadPool__s_getInstance_0(): Int64 {
+    PathFindingThreadPool__clinit();
+    return PathFindingThreadPool__sget_instance();
+}
+function PathFindingThreadPool__init_3(v_this: Int64, p_poolName: Int64, p_numThreads: Int64, p_priority: Int64): Int64 {
+    var l_poolName: Int64 = p_poolName;
+    var l_numThreads: Int64 = p_numThreads;
+    var l_priority: Int64 = p_priority;
+    ThreadPool__init_3(v_this, l_poolName, l_numThreads, ThreadPool__sget_NORMAL_PRIORITY());
+    if jexc != 0 {
+        return 0;
+    }
+    PathFindingThreadPool__initFields(v_this);
+    return 0;
+}
+function PathFindingThreadPool__new_3(p_poolName: Int64, p_numThreads: Int64, p_priority: Int64): Int64 {
+    PathFindingThreadPool__clinit();
+    var v_this: Int64 = jnew(jcid_PathFindingThreadPool, jsize_PathFindingThreadPool);
+    PathFindingThreadPool__init_3(v_this, p_poolName, p_numThreads, p_priority);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function PathFindingThreadPool__m_runTaskWithPriority_1__pO(v_this: Int64, p_task: Int64): Int64 {
+    var l_task: Int64 = p_task;
+    ThreadPool__m_runTaskWithPriority_1__hO(v_this, l_task);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function PathFindingThreadPool__m_runTask_1__pO(v_this: Int64, p_task: Int64): Int64 {
+    var l_task: Int64 = p_task;
+    ThreadPool__m_runTask_1__hO(v_this, l_task);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function PathFindingThreadPool__m_startTask_1__pO(v_this: Int64, p_task: Int64): Int64 {
+    var l_task: Int64 = p_task;
+    return 0;
+}
+function PathFindingThreadPool__m_completedTask_1__pO(v_this: Int64, p_task: Int64): Int64 {
+    var l_task: Int64 = p_task;
+    return 0;
+}
+

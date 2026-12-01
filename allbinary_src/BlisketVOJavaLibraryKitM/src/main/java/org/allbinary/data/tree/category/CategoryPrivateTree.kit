@@ -1,0 +1,102 @@
+// jpackage org.allbinary.data.tree.category
+// jclass CategoryPrivateTree extends Object
+// jfield CategoryPrivateTree logUtil categoryFactoryInterface
+var CategoryPrivateTree__sinit: Int64 = 0;
+function CategoryPrivateTree__clinit(): Int64 {
+    if CategoryPrivateTree__sinit != 0 {
+        return 0;
+    }
+    CategoryPrivateTree__sinit = 1;
+    Object__clinit();
+    return 0;
+}
+function CategoryPrivateTree__initFields(v_this: Int64): Int64 {
+    CategoryPrivateTree__uset_logUtil(v_this, LogUtil__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function CategoryPrivateTree__init_1(v_this: Int64, p_categoryFactoryInterface: Int64): Int64 {
+    var l_categoryFactoryInterface: Int64 = p_categoryFactoryInterface;
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    CategoryPrivateTree__initFields(v_this);
+    if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_CATEGORY(LogConfigTypeFactory__s_getInstance_0()))) {
+        var l_commonStrings: Int64 = CommonStrings__s_getInstance_0();
+        if jexc != 0 {
+            return 0;
+        }
+        jm_putF_3__hSOS(CategoryPrivateTree__uget_logUtil(v_this), jgetf_START(l_commonStrings), v_this, jr_str(jr_lit("CategoryPrivateTree(CategoryFactoryInterface categoryFactoryInterface)")));
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    CategoryPrivateTree__uset_categoryFactoryInterface(v_this, l_categoryFactoryInterface);
+    return 0;
+}
+function CategoryPrivateTree__new_1(p_categoryFactoryInterface: Int64): Int64 {
+    CategoryPrivateTree__clinit();
+    var v_this: Int64 = jnew(jcid_CategoryPrivateTree, jsize_CategoryPrivateTree);
+    CategoryPrivateTree__init_1(v_this, p_categoryFactoryInterface);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function CategoryPrivateTree__m_save_1__pO(v_this: Int64, p_categoryInterface: Int64): Int64 {
+    var l_categoryInterface: Int64 = p_categoryInterface;
+    if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0()))) {
+        jm_putF_3__hSOS(CategoryPrivateTree__uget_logUtil(v_this), jr_concat(jr_str(jr_lit("Saving Category File: ")), jr_strOf(jm_getFilePath_0(l_categoryInterface))), v_this, jr_str(jr_lit("save()")));
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    var l_document: Int64 = jm_toXmlDoc_0(CategoryComponent__new_1(l_categoryInterface));
+    if jexc != 0 {
+        return 0;
+    }
+    var l_cryptFileWriter: Int64 = CryptFileWriter__new_2(jgetf_UNCRYPTED_EXTENSION(CategoryData__s_getInstance_0()), jgetf_ENCRYPTED_EXTENSION(CategoryData__s_getInstance_0()));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_write_2__hUO(l_cryptFileWriter, jm_getFilePath_0(l_categoryInterface), l_document);
+    if jexc != 0 {
+        return 0;
+    }
+    if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0()))) {
+        jm_putF_3__hSOS(CategoryPrivateTree__uget_logUtil(v_this), jr_str(jr_lit("end")), v_this, jr_str(jr_lit("save()")));
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    return 0;
+}
+function CategoryPrivateTree__m_delete_1__pO(v_this: Int64, p_categoryInterface: Int64): Int64 {
+    var l_categoryInterface: Int64 = p_categoryInterface;
+    if jt(jm_isLeaf_0(l_categoryInterface)) {
+        var l_categoryFile: Int64 = AbFile__s_createAbFileFromAbPath_1__hU(jm_getFilePath_0(l_categoryInterface));
+        if jexc != 0 {
+            return 0;
+        }
+        if jt(jm_delete_0(l_categoryFile)) {
+            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0()))) {
+                jm_putF_3__hSOS(CategoryPrivateTree__uget_logUtil(v_this), jr_concat(jr_str(jr_lit("Removed: ")), jr_strOf(jm_getFilePath_0(l_categoryInterface))), v_this, jr_str(jr_lit("delete(CategoryInterface)")));
+                if jexc != 0 {
+                    return 0;
+                }
+            }
+        }
+    } else {
+        if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0()))) {
+            jm_putF_3__hSOS(CategoryPrivateTree__uget_logUtil(v_this), jr_str(jr_lit("Not a leaf unable to remove")), v_this, jr_str(jr_lit("delete(CategoryInterface)")));
+            if jexc != 0 {
+                return 0;
+            }
+        }
+    }
+    return 0;
+}
+

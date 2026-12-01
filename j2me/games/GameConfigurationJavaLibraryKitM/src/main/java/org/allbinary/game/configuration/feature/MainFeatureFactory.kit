@@ -1,0 +1,67 @@
+// jpackage org.allbinary.game.configuration.feature
+// jclass MainFeatureFactory extends Object
+// jfield MainFeatureFactory FULL_SCREEN TITLE_BAR STATIC LOAD_ONDEMAND LOAD_ALL
+var MainFeatureFactory__sinit: Int64 = 0;
+var MainFeatureFactory__sv_instance: Int64 = 0;
+function MainFeatureFactory__sget_instance(): Int64 {
+    MainFeatureFactory__clinit();
+    return MainFeatureFactory__sv_instance;
+}
+function MainFeatureFactory__sset_instance(v_v: Int64): Int64 {
+    MainFeatureFactory__clinit();
+    MainFeatureFactory__sv_instance = v_v;
+    return v_v;
+}
+function MainFeatureFactory__clinit(): Int64 {
+    if MainFeatureFactory__sinit != 0 {
+        return 0;
+    }
+    MainFeatureFactory__sinit = 1;
+    Object__clinit();
+    MainFeatureFactory__sv_instance = MainFeatureFactory__new_0();
+    return 0;
+}
+function MainFeatureFactory__initFields(v_this: Int64): Int64 {
+    MainFeatureFactory__uset_FULL_SCREEN(v_this, Feature__new_1(jr_str(jr_lit("Full Screen"))));
+    if jexc != 0 {
+        return 0;
+    }
+    MainFeatureFactory__uset_TITLE_BAR(v_this, Feature__new_1(jr_str(jr_lit("Title Bar"))));
+    if jexc != 0 {
+        return 0;
+    }
+    MainFeatureFactory__uset_STATIC(v_this, Feature__new_1(jr_str(jr_lit("Static Dependent Feature"))));
+    if jexc != 0 {
+        return 0;
+    }
+    MainFeatureFactory__uset_LOAD_ONDEMAND(v_this, Feature__new_1(jr_str(jr_lit("Load OnDemand"))));
+    if jexc != 0 {
+        return 0;
+    }
+    MainFeatureFactory__uset_LOAD_ALL(v_this, Feature__new_1(jr_str(jr_lit("Load All"))));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function MainFeatureFactory__init_0(v_this: Int64): Int64 {
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return MainFeatureFactory__initFields(v_this);
+}
+function MainFeatureFactory__new_0(): Int64 {
+    MainFeatureFactory__clinit();
+    var v_this: Int64 = jnew(jcid_MainFeatureFactory, jsize_MainFeatureFactory);
+    MainFeatureFactory__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function MainFeatureFactory__s_getInstance_0(): Int64 {
+    MainFeatureFactory__clinit();
+    return MainFeatureFactory__sget_instance();
+}
+

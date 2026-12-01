@@ -1,0 +1,114 @@
+// jpackage views.generic.inventory
+// jclass InventorySearchProductUtil extends Object
+// jfield InventorySearchProductUtil logUtil commonStrings ITEM_NOT_FOUND
+var InventorySearchProductUtil__sinit: Int64 = 0;
+var InventorySearchProductUtil__sv_instance: Int64 = 0;
+function InventorySearchProductUtil__sget_instance(): Int64 {
+    InventorySearchProductUtil__clinit();
+    return InventorySearchProductUtil__sv_instance;
+}
+function InventorySearchProductUtil__sset_instance(v_v: Int64): Int64 {
+    InventorySearchProductUtil__clinit();
+    InventorySearchProductUtil__sv_instance = v_v;
+    return v_v;
+}
+function InventorySearchProductUtil__clinit(): Int64 {
+    if InventorySearchProductUtil__sinit != 0 {
+        return 0;
+    }
+    InventorySearchProductUtil__sinit = 1;
+    Object__clinit();
+    InventorySearchProductUtil__sv_instance = InventorySearchProductUtil__new_0();
+    return 0;
+}
+function InventorySearchProductUtil__initFields(v_this: Int64): Int64 {
+    InventorySearchProductUtil__uset_logUtil(v_this, LogUtil__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    InventorySearchProductUtil__uset_commonStrings(v_this, CommonStrings__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    InventorySearchProductUtil__uset_ITEM_NOT_FOUND(v_this, jr_str(jr_lit("Item Not Found.")));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function InventorySearchProductUtil__init_0(v_this: Int64): Int64 {
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return InventorySearchProductUtil__initFields(v_this);
+}
+function InventorySearchProductUtil__new_0(): Int64 {
+    InventorySearchProductUtil__clinit();
+    var v_this: Int64 = jnew(jcid_InventorySearchProductUtil, jsize_InventorySearchProductUtil);
+    InventorySearchProductUtil__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function InventorySearchProductUtil__s_getInstance_0(): Int64 {
+    InventorySearchProductUtil__clinit();
+    return InventorySearchProductUtil__sget_instance();
+}
+function InventorySearchProductUtil__m_getProduct_3__pOOS(v_this: Int64, p_abeClientInformation: Int64, p_searchRequest: Int64, p_product: Int64): Int64 {
+    var l_abeClientInformation: Int64 = p_abeClientInformation;
+    var l_searchRequest: Int64 = p_searchRequest;
+    var l_product: Int64 = p_product;
+    while true {
+        var l_inventoryEntityInterface: Int64 = jm_getInventoryEntityInstance_0(InventoryEntityFactory__s_getInstance_0());
+        if jexc != 0 {
+            break;
+        }
+        var l_itemInterface: Int64 = jm_getItem_1__hS(l_inventoryEntityInterface, l_product);
+        if jexc != 0 {
+            break;
+        }
+        if l_itemInterface != 0 {
+            var l_viewDocumentInterface: Int64 = TransformStoreDocumentFactory__s_getInstance_1__hO(l_searchRequest);
+            if jexc != 0 {
+                break;
+            }
+            jm_appendChild_1__hU(jm_getBaseNode_0(l_viewDocumentInterface), jm_toXmlNode_1__hU(BasicItemView__new_2(l_itemInterface, BasicArrayListD__new_0()), jm_getDoc_0(l_viewDocumentInterface)));
+            if jexc != 0 {
+                break;
+            }
+            var l_success: Int64 = XmlDocumentHelper__s_toString_1__hU(jm_getDoc_0(l_viewDocumentInterface));
+            if jexc != 0 {
+                break;
+            }
+            var l_outputStr: Int64 = jm_translate_1__hS(StoreTransformer__new_2(l_abeClientInformation, TransformInfoHttpSearch__new_1(l_searchRequest)), l_success);
+            if jexc != 0 {
+                break;
+            }
+            return l_outputStr;
+        } else {
+            return InventorySearchProductUtil__uget_ITEM_NOT_FOUND(v_this);
+        }
+        break;
+    }
+    if jexc != 0 && jr_catch(jcid_Exception) {
+        var l_e: Int64 = jexc;
+        jexc = 0;
+        if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_PRODUCTSEARCHLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0()))) {
+            jm_put_4__hSOSU(InventorySearchProductUtil__uget_logUtil(v_this), jgetf_FAILURE(InventorySearchProductUtil__uget_commonStrings(v_this)), v_this, jr_str(jr_lit("getProduct")), l_e);
+            if jexc != 0 {
+                return 0;
+            }
+        }
+        jthrow(Exception__new_1(jr_str(jr_lit("Failed to getProduct"))));
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+

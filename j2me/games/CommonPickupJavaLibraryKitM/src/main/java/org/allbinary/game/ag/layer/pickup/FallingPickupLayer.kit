@@ -1,0 +1,55 @@
+// jpackage org.allbinary.game.ag.layer.pickup
+// jclass FallingPickupLayer extends PickupLayer implements TickableInterface
+var FallingPickupLayer__sinit: Int64 = 0;
+var FallingPickupLayer__sv_NAME: Int64 = 0;
+function FallingPickupLayer__sget_NAME(): Int64 {
+    FallingPickupLayer__clinit();
+    return FallingPickupLayer__sv_NAME;
+}
+function FallingPickupLayer__sset_NAME(v_v: Int64): Int64 {
+    FallingPickupLayer__clinit();
+    FallingPickupLayer__sv_NAME = v_v;
+    return v_v;
+}
+function FallingPickupLayer__clinit(): Int64 {
+    if FallingPickupLayer__sinit != 0 {
+        return 0;
+    }
+    FallingPickupLayer__sinit = 1;
+    PickupLayer__clinit();
+    FallingPickupLayer__sv_NAME = jr_str(jr_lit("FallingPickupLayer"));
+    return 0;
+}
+function FallingPickupLayer__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function FallingPickupLayer__init_1(v_this: Int64, p_remoteInfo: Int64): Int64 {
+    var l_remoteInfo: Int64 = p_remoteInfo;
+    PickupLayer__init_7(v_this, FallingPickupLayer__sget_NAME(), l_remoteInfo, 0, CountedPickedUpLayerInterfaceFactory__sget_NULL_COUNTED_PICKUP_LAYER_FACTORY(), jm_getInstance_1__hI(NullAnimationFactory__s_getFactoryInstance_0(), 0), Rectangle__new_3(jgetf_ZERO_ZERO(PointFactory__s_getInstance_0()), 0, 0), ViewPosition__s_getInstanceD_0());
+    if jexc != 0 {
+        return 0;
+    }
+    FallingPickupLayer__initFields(v_this);
+    return 0;
+}
+function FallingPickupLayer__new_1(p_remoteInfo: Int64): Int64 {
+    FallingPickupLayer__clinit();
+    var v_this: Int64 = jnew(jcid_FallingPickupLayer, jsize_FallingPickupLayer);
+    FallingPickupLayer__init_1(v_this, p_remoteInfo);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function FallingPickupLayer__m_processTick_1__pO(v_this: Int64, p_allBinaryLayerManager: Int64): Int64 {
+    var l_allBinaryLayerManager: Int64 = p_allBinaryLayerManager;
+    jm_setPosition_3__hUUU(v_this, FallingPickupLayer__uget_x(v_this), ji(FallingPickupLayer__uget_y(v_this) + 1), FallingPickupLayer__uget_z(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function FallingPickupLayer__m_implmentsTickableInterface_0(v_this: Int64): Int64 {
+    return 1;
+}
+

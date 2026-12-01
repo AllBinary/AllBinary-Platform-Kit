@@ -1,0 +1,63 @@
+// jpackage org.allbinary.logic.io
+// jclass AbIOSystem extends Object
+// jfield AbIOSystem type
+var AbIOSystem__sinit: Int64 = 0;
+var AbIOSystem__sv_instance: Int64 = 0;
+function AbIOSystem__sget_instance(): Int64 {
+    AbIOSystem__clinit();
+    return AbIOSystem__sv_instance;
+}
+function AbIOSystem__sset_instance(v_v: Int64): Int64 {
+    AbIOSystem__clinit();
+    AbIOSystem__sv_instance = v_v;
+    return v_v;
+}
+function AbIOSystem__clinit(): Int64 {
+    if AbIOSystem__sinit != 0 {
+        return 0;
+    }
+    AbIOSystem__sinit = 1;
+    Object__clinit();
+    AbIOSystem__sv_instance = AbIOSystem__new_0();
+    return 0;
+}
+function AbIOSystem__initFields(v_this: Int64): Int64 {
+    AbIOSystem__uset_type(v_this, jr_str(jr_lit("java.io")));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function AbIOSystem__init_0(v_this: Int64): Int64 {
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return AbIOSystem__initFields(v_this);
+}
+function AbIOSystem__new_0(): Int64 {
+    AbIOSystem__clinit();
+    var v_this: Int64 = jnew(jcid_AbIOSystem, jsize_AbIOSystem);
+    AbIOSystem__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function AbIOSystem__s_getInstance_0(): Int64 {
+    AbIOSystem__clinit();
+    return AbIOSystem__sget_instance();
+}
+function AbIOSystem__m_getType_0(v_this: Int64): Int64 {
+    return AbIOSystem__uget_type(v_this);
+}
+function AbIOSystem__m_isType_1__pS(v_this: Int64, p_type: Int64): Int64 {
+    var l_type: Int64 = p_type;
+    if jm_compareTo_1__hS(AbIOSystem__uget_type(v_this), l_type) == 0 {
+        return 1;
+    } else {
+        return 0;
+    }
+    return 0;
+}
+

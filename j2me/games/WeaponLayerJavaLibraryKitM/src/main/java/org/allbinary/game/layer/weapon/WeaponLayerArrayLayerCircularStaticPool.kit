@@ -1,0 +1,128 @@
+// jpackage org.allbinary.game.layer.weapon
+// jclass WeaponLayerArrayLayerCircularStaticPool extends Object
+// jfield WeaponLayerArrayLayerCircularStaticPool MAX circularIndexUtil WEAPONLAYER_ARRAY TWO_WEAPONLAYER_ARRAY THREE_WEAPONLAYER_ARRAY
+var WeaponLayerArrayLayerCircularStaticPool__sinit: Int64 = 0;
+var WeaponLayerArrayLayerCircularStaticPool__sv_instance: Int64 = 0;
+function WeaponLayerArrayLayerCircularStaticPool__sget_instance(): Int64 {
+    WeaponLayerArrayLayerCircularStaticPool__clinit();
+    return WeaponLayerArrayLayerCircularStaticPool__sv_instance;
+}
+function WeaponLayerArrayLayerCircularStaticPool__sset_instance(v_v: Int64): Int64 {
+    WeaponLayerArrayLayerCircularStaticPool__clinit();
+    WeaponLayerArrayLayerCircularStaticPool__sv_instance = v_v;
+    return v_v;
+}
+function WeaponLayerArrayLayerCircularStaticPool__clinit(): Int64 {
+    if WeaponLayerArrayLayerCircularStaticPool__sinit != 0 {
+        return 0;
+    }
+    WeaponLayerArrayLayerCircularStaticPool__sinit = 1;
+    Object__clinit();
+    WeaponLayerArrayLayerCircularStaticPool__sv_instance = WeaponLayerArrayLayerCircularStaticPool__new_0();
+    return 0;
+}
+function WeaponLayerArrayLayerCircularStaticPool__initFields(v_this: Int64): Int64 {
+    WeaponLayerArrayLayerCircularStaticPool__uset_MAX(v_this, 5);
+    if jexc != 0 {
+        return 0;
+    }
+    WeaponLayerArrayLayerCircularStaticPool__uset_circularIndexUtil(v_this, CircularIndexUtil__s_createInstance_1__hI(WeaponLayerArrayLayerCircularStaticPool__uget_MAX(v_this)));
+    if jexc != 0 {
+        return 0;
+    }
+    WeaponLayerArrayLayerCircularStaticPool__uset_WEAPONLAYER_ARRAY(v_this, jr_newArray(ji(WeaponLayerArrayLayerCircularStaticPool__uget_MAX(v_this) * 2)));
+    if jexc != 0 {
+        return 0;
+    }
+    WeaponLayerArrayLayerCircularStaticPool__uset_TWO_WEAPONLAYER_ARRAY(v_this, jr_newArray(WeaponLayerArrayLayerCircularStaticPool__uget_MAX(v_this)));
+    if jexc != 0 {
+        return 0;
+    }
+    WeaponLayerArrayLayerCircularStaticPool__uset_THREE_WEAPONLAYER_ARRAY(v_this, jr_newArray(WeaponLayerArrayLayerCircularStaticPool__uget_MAX(v_this)));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function WeaponLayerArrayLayerCircularStaticPool__init_0(v_this: Int64): Int64 {
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return WeaponLayerArrayLayerCircularStaticPool__initFields(v_this);
+}
+function WeaponLayerArrayLayerCircularStaticPool__new_0(): Int64 {
+    WeaponLayerArrayLayerCircularStaticPool__clinit();
+    var v_this: Int64 = jnew(jcid_WeaponLayerArrayLayerCircularStaticPool, jsize_WeaponLayerArrayLayerCircularStaticPool);
+    WeaponLayerArrayLayerCircularStaticPool__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function WeaponLayerArrayLayerCircularStaticPool__s_getInstance_0(): Int64 {
+    WeaponLayerArrayLayerCircularStaticPool__clinit();
+    return WeaponLayerArrayLayerCircularStaticPool__sget_instance();
+}
+function WeaponLayerArrayLayerCircularStaticPool__m_init_0(v_this: Int64): Int64 {
+    {
+        var l_index: Int64 = 0;
+        var v_jfirst_N72117: Bool = true;
+        while true {
+            if !v_jfirst_N72117 {
+                l_index = ji(l_index + 1);
+            }
+            v_jfirst_N72117 = false;
+            if !(l_index < WeaponLayerArrayLayerCircularStaticPool__uget_MAX(v_this)) {
+                break;
+            }
+            jr_aset(WeaponLayerArrayLayerCircularStaticPool__uget_WEAPONLAYER_ARRAY(v_this), l_index, jr_newArray(1));
+            if jexc != 0 {
+                break;
+            }
+            jr_aset(WeaponLayerArrayLayerCircularStaticPool__uget_TWO_WEAPONLAYER_ARRAY(v_this), l_index, jr_newArray(2));
+            if jexc != 0 {
+                break;
+            }
+            jr_aset(WeaponLayerArrayLayerCircularStaticPool__uget_THREE_WEAPONLAYER_ARRAY(v_this), l_index, jr_newArray(3));
+            if jexc != 0 {
+                break;
+            }
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    WeaponLayerArrayLayerCircularStaticPool__uset_WEAPONLAYER_ARRAY(v_this, WeaponLayerArrayLayerCircularStaticPool__uget_WEAPONLAYER_ARRAY(v_this));
+    WeaponLayerArrayLayerCircularStaticPool__uset_TWO_WEAPONLAYER_ARRAY(v_this, WeaponLayerArrayLayerCircularStaticPool__uget_TWO_WEAPONLAYER_ARRAY(v_this));
+    WeaponLayerArrayLayerCircularStaticPool__uset_THREE_WEAPONLAYER_ARRAY(v_this, WeaponLayerArrayLayerCircularStaticPool__uget_THREE_WEAPONLAYER_ARRAY(v_this));
+    return 0;
+}
+function WeaponLayerArrayLayerCircularStaticPool__m_getWeaponLayerArrays_1__pI(v_this: Int64, p_size: Int64): Int64 {
+    var l_size: Int64 = p_size;
+    if l_size == 1 {
+        return WeaponLayerArrayLayerCircularStaticPool__uget_WEAPONLAYER_ARRAY(v_this);
+    } else if l_size == 2 {
+        return WeaponLayerArrayLayerCircularStaticPool__uget_TWO_WEAPONLAYER_ARRAY(v_this);
+    } else if l_size == 3 {
+        return WeaponLayerArrayLayerCircularStaticPool__uget_THREE_WEAPONLAYER_ARRAY(v_this);
+    }
+    jthrow(RuntimeException__new_0());
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function WeaponLayerArrayLayerCircularStaticPool__m_getInstanceArray_1__pI(v_this: Int64, p_size: Int64): Int64 {
+    var l_size: Int64 = p_size;
+    var l_weaponLayerArray: Int64 = jr_aget(jm_getWeaponLayerArrays_1__hI(v_this, l_size), jm_getIndex_0(WeaponLayerArrayLayerCircularStaticPool__uget_circularIndexUtil(v_this)));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_next_0(WeaponLayerArrayLayerCircularStaticPool__uget_circularIndexUtil(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    return l_weaponLayerArray;
+}
+

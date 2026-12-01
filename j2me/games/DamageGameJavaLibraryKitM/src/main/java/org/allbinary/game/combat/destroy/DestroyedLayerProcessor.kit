@@ -1,0 +1,121 @@
+// jpackage org.allbinary.game.combat.destroy
+// jclass DestroyedLayerProcessor extends BasicLayerProcessor
+var DestroyedLayerProcessor__sinit: Int64 = 0;
+var DestroyedLayerProcessor__sv_DESTROYED_LAYER_PROCESSOR: Int64 = 0;
+function DestroyedLayerProcessor__sget_DESTROYED_LAYER_PROCESSOR(): Int64 {
+    DestroyedLayerProcessor__clinit();
+    return DestroyedLayerProcessor__sv_DESTROYED_LAYER_PROCESSOR;
+}
+function DestroyedLayerProcessor__sset_DESTROYED_LAYER_PROCESSOR(v_v: Int64): Int64 {
+    DestroyedLayerProcessor__clinit();
+    DestroyedLayerProcessor__sv_DESTROYED_LAYER_PROCESSOR = v_v;
+    return v_v;
+}
+function DestroyedLayerProcessor__clinit(): Int64 {
+    if DestroyedLayerProcessor__sinit != 0 {
+        return 0;
+    }
+    DestroyedLayerProcessor__sinit = 1;
+    BasicLayerProcessor__clinit();
+    DestroyedLayerProcessor__sv_DESTROYED_LAYER_PROCESSOR = BasicLayerProcessor__sget_NULL_LAYER_PROCESSOR();
+    return 0;
+}
+function DestroyedLayerProcessor__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function DestroyedLayerProcessor__init_0(v_this: Int64): Int64 {
+    BasicLayerProcessor__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    DestroyedLayerProcessor__initFields(v_this);
+    return 0;
+}
+function DestroyedLayerProcessor__new_0(): Int64 {
+    DestroyedLayerProcessor__clinit();
+    var v_this: Int64 = jnew(jcid_DestroyedLayerProcessor, jsize_DestroyedLayerProcessor);
+    DestroyedLayerProcessor__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function DestroyedLayerProcessor__s_init_0(): Int64 {
+    DestroyedLayerProcessor__clinit();
+    DestroyedLayerProcessor__sset_DESTROYED_LAYER_PROCESSOR(DestroyedLayerProcessor__new_0());
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function DestroyedLayerProcessor__s_getInstance_0(): Int64 {
+    DestroyedLayerProcessor__clinit();
+    return DestroyedLayerProcessor__sget_DESTROYED_LAYER_PROCESSOR();
+}
+function DestroyedLayerProcessor__m_process_1__pO(v_this: Int64, p_allBinaryLayerManager: Int64): Int64 {
+    var l_allBinaryLayerManager: Int64 = p_allBinaryLayerManager;
+    var l_list: Int64 = jm_getList_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    var l_size: Int64 = jm_size_0(l_list);
+    if jexc != 0 {
+        return 0;
+    }
+    var l_destroyedEventHandler: Int64 = DestroyedEventHandler__s_getInstance_0();
+    if jexc != 0 {
+        return 0;
+    }
+    var l_destroyEventCircularStaticPool: Int64 = DestroyEventCircularStaticPool__s_getInstance_0();
+    if jexc != 0 {
+        return 0;
+    }
+    var l_destroyedEvent: Int64 = 0;
+    var l_layerInterface: Int64 = 0;
+    {
+        var l_index: Int64 = 0;
+        var v_jfirst_N74046: Bool = true;
+        while true {
+            if !v_jfirst_N74046 {
+                l_index = ji(l_index + 1);
+            }
+            v_jfirst_N74046 = false;
+            if !(l_index < l_size) {
+                break;
+            }
+            var l_layerInterfaceCanBeNull: Int64 = jr_aget(jgetf_objectArray(l_list), l_index);
+            if jexc != 0 {
+                break;
+            }
+            if l_layerInterfaceCanBeNull != 0 {
+                l_layerInterface = l_layerInterfaceCanBeNull;
+                jm_remove_1__hO(l_allBinaryLayerManager, l_layerInterface);
+                if jexc != 0 {
+                    break;
+                }
+                l_destroyedEvent = jm_getInstanceForLayer_1__hO(l_destroyEventCircularStaticPool, l_layerInterface);
+                if jexc != 0 {
+                    break;
+                }
+                jm_fireEvent_1__hO(l_destroyedEventHandler, l_destroyedEvent);
+                if jexc != 0 {
+                    break;
+                }
+            } else {
+                var l_commonStrings: Int64 = CommonStrings__s_getInstance_0();
+                if jexc != 0 {
+                    break;
+                }
+            }
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    jm_clear_0(l_list);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+

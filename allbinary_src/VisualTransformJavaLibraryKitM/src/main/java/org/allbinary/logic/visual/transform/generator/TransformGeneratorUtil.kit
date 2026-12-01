@@ -1,0 +1,125 @@
+// jpackage org.allbinary.logic.visual.transform.generator
+// jclass TransformGeneratorUtil extends Object
+// jfield TransformGeneratorUtil logUtil
+var TransformGeneratorUtil__sinit: Int64 = 0;
+var TransformGeneratorUtil__sv_instance: Int64 = 0;
+function TransformGeneratorUtil__sget_instance(): Int64 {
+    TransformGeneratorUtil__clinit();
+    return TransformGeneratorUtil__sv_instance;
+}
+function TransformGeneratorUtil__sset_instance(v_v: Int64): Int64 {
+    TransformGeneratorUtil__clinit();
+    TransformGeneratorUtil__sv_instance = v_v;
+    return v_v;
+}
+function TransformGeneratorUtil__clinit(): Int64 {
+    if TransformGeneratorUtil__sinit != 0 {
+        return 0;
+    }
+    TransformGeneratorUtil__sinit = 1;
+    Object__clinit();
+    TransformGeneratorUtil__sv_instance = TransformGeneratorUtil__new_0();
+    return 0;
+}
+function TransformGeneratorUtil__initFields(v_this: Int64): Int64 {
+    TransformGeneratorUtil__uset_logUtil(v_this, LogUtil__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function TransformGeneratorUtil__s_getInstance_0(): Int64 {
+    TransformGeneratorUtil__clinit();
+    return TransformGeneratorUtil__sget_instance();
+}
+function TransformGeneratorUtil__init_0(v_this: Int64): Int64 {
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    TransformGeneratorUtil__initFields(v_this);
+    return 0;
+}
+function TransformGeneratorUtil__new_0(): Int64 {
+    TransformGeneratorUtil__clinit();
+    var v_this: Int64 = jnew(jcid_TransformGeneratorUtil, jsize_TransformGeneratorUtil);
+    TransformGeneratorUtil__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function TransformGeneratorUtil__m_generate_3__pOOO(v_this: Int64, p_abeClientInformation: Int64, p_transformInfoInterface: Int64, p_ownerTransformInfoInterface: Int64): Int64 {
+    var l_abeClientInformation: Int64 = p_abeClientInformation;
+    var l_transformInfoInterface: Int64 = p_transformInfoInterface;
+    var l_ownerTransformInfoInterface: Int64 = p_ownerTransformInfoInterface;
+    while true {
+        if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()))) {
+            jm_putF_3__hSOS(TransformGeneratorUtil__uget_logUtil(v_this), jr_concat(jr_str(jr_lit("Generating View: ")), jm_getName_0(l_transformInfoInterface)), v_this, jr_str(jr_lit("generate()")));
+            if jexc != 0 {
+                break;
+            }
+        }
+        var l_componentInterface: Int64 = jm_getInstance_3__hOSO(TransformFactory__s_getInstance_0(), l_abeClientInformation, jm_getName_0(l_transformInfoInterface), l_ownerTransformInfoInterface);
+        if jexc != 0 {
+            break;
+        }
+        var l_result: Int64 = jm_view_0(l_componentInterface);
+        if jexc != 0 {
+            break;
+        }
+        var l_httpTransformInfoInterface: Int64 = jm_getTransformInfoInterface_0(l_componentInterface);
+        if jexc != 0 {
+            break;
+        }
+        var l_inputOutputTypeData: Int64 = InputOutputTypeData__s_getInstance_0();
+        if jexc != 0 {
+            break;
+        }
+        if jk_ge(jm_indexOf_1__hS(l_result, jr_str(jr_lit("<HTML>"))), 0) {
+            jm_put_2__hSS(jm_getPropertiesHashMap_0(l_httpTransformInfoInterface), jgetf_NAME(l_inputOutputTypeData), jgetf_DEFAULT(l_inputOutputTypeData));
+            if jexc != 0 {
+                break;
+            }
+        } else {
+            jm_put_2__hSS(jm_getPropertiesHashMap_0(l_httpTransformInfoInterface), jgetf_NAME(l_inputOutputTypeData), jgetf_DEFAULT_FRAGMENT(l_inputOutputTypeData));
+            if jexc != 0 {
+                break;
+            }
+        }
+        jm_process_1__hS(StoreFileGenerator__new_1(jm_getTransformInfoInterface_0(l_componentInterface)), l_result);
+        if jexc != 0 {
+            break;
+        }
+        break;
+    }
+    if jexc != 0 && jr_catch(jcid_Exception) {
+        var l_e: Int64 = jexc;
+        jexc = 0;
+        if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()))) {
+            jm_put_4__hSOSU(TransformGeneratorUtil__uget_logUtil(v_this), jr_str(jr_lit("Failed to generate a view")), v_this, jr_str(jr_lit("generate()")), l_e);
+            if jexc != 0 {
+                return 0;
+            }
+        }
+        jthrow(l_e);
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function TransformGeneratorUtil__m_generate_3__pOOO(v_this: Int64, p_abeClientInformation: Int64, p_transformInfoDomNode: Int64, p_ownerTransformInfoInterface: Int64): Int64 {
+    var l_abeClientInformation: Int64 = p_abeClientInformation;
+    var l_transformInfoDomNode: Int64 = p_transformInfoDomNode;
+    var l_ownerTransformInfoInterface: Int64 = p_ownerTransformInfoInterface;
+    jm_generate_3__hOUO(v_this, l_abeClientInformation, jm_getTransformInfoInterface_0(l_transformInfoDomNode), l_ownerTransformInfoInterface);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+

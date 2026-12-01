@@ -1,0 +1,72 @@
+// jpackage org.allbinary.audio
+// jclass AudioContentTypeDataFactory extends Object
+// jfield AudioContentTypeDataFactory MIME_AUDIO_TONE MIME_AUDIO_AMR MIME_AUDIO_AMR_WB MIME_AUDIO_WAV MIME_AUDIO_MIDI MIME_AUDIO_SP_MIDI
+var AudioContentTypeDataFactory__sinit: Int64 = 0;
+var AudioContentTypeDataFactory__sv_instance: Int64 = 0;
+function AudioContentTypeDataFactory__sget_instance(): Int64 {
+    AudioContentTypeDataFactory__clinit();
+    return AudioContentTypeDataFactory__sv_instance;
+}
+function AudioContentTypeDataFactory__sset_instance(v_v: Int64): Int64 {
+    AudioContentTypeDataFactory__clinit();
+    AudioContentTypeDataFactory__sv_instance = v_v;
+    return v_v;
+}
+function AudioContentTypeDataFactory__clinit(): Int64 {
+    if AudioContentTypeDataFactory__sinit != 0 {
+        return 0;
+    }
+    AudioContentTypeDataFactory__sinit = 1;
+    Object__clinit();
+    AudioContentTypeDataFactory__sv_instance = AudioContentTypeDataFactory__new_0();
+    return 0;
+}
+function AudioContentTypeDataFactory__initFields(v_this: Int64): Int64 {
+    AudioContentTypeDataFactory__uset_MIME_AUDIO_TONE(v_this, AudioContentTypeData__new_1(jr_str(jr_lit("audio/x-tone-seq"))));
+    if jexc != 0 {
+        return 0;
+    }
+    AudioContentTypeDataFactory__uset_MIME_AUDIO_AMR(v_this, AudioContentTypeData__new_1(jr_str(jr_lit("audio/amr"))));
+    if jexc != 0 {
+        return 0;
+    }
+    AudioContentTypeDataFactory__uset_MIME_AUDIO_AMR_WB(v_this, AudioContentTypeData__new_1(jr_str(jr_lit("audio/amr-wb"))));
+    if jexc != 0 {
+        return 0;
+    }
+    AudioContentTypeDataFactory__uset_MIME_AUDIO_WAV(v_this, AudioContentTypeData__new_1(jr_str(jr_lit("audio/x-wav"))));
+    if jexc != 0 {
+        return 0;
+    }
+    AudioContentTypeDataFactory__uset_MIME_AUDIO_MIDI(v_this, AudioContentTypeData__new_1(jr_str(jr_lit("audio/midi"))));
+    if jexc != 0 {
+        return 0;
+    }
+    AudioContentTypeDataFactory__uset_MIME_AUDIO_SP_MIDI(v_this, AudioContentTypeData__new_1(jr_str(jr_lit("audio/sp-midi"))));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function AudioContentTypeDataFactory__s_getInstance_0(): Int64 {
+    AudioContentTypeDataFactory__clinit();
+    return AudioContentTypeDataFactory__sget_instance();
+}
+function AudioContentTypeDataFactory__init_0(v_this: Int64): Int64 {
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    AudioContentTypeDataFactory__initFields(v_this);
+    return 0;
+}
+function AudioContentTypeDataFactory__new_0(): Int64 {
+    AudioContentTypeDataFactory__clinit();
+    var v_this: Int64 = jnew(jcid_AudioContentTypeDataFactory, jsize_AudioContentTypeDataFactory);
+    AudioContentTypeDataFactory__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+

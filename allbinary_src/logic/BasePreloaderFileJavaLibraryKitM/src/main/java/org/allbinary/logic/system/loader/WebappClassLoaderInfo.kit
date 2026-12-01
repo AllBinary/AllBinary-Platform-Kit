@@ -1,0 +1,53 @@
+// jpackage org.allbinary.logic.system.loader
+// jclass WebappClassLoaderInfo extends Object
+var WebappClassLoaderInfo__sinit: Int64 = 0;
+var WebappClassLoaderInfo__sv_classLoader: Int64 = 0;
+function WebappClassLoaderInfo__sget_classLoader(): Int64 {
+    WebappClassLoaderInfo__clinit();
+    return WebappClassLoaderInfo__sv_classLoader;
+}
+function WebappClassLoaderInfo__sset_classLoader(v_v: Int64): Int64 {
+    WebappClassLoaderInfo__clinit();
+    WebappClassLoaderInfo__sv_classLoader = v_v;
+    return v_v;
+}
+function WebappClassLoaderInfo__clinit(): Int64 {
+    if WebappClassLoaderInfo__sinit != 0 {
+        return 0;
+    }
+    WebappClassLoaderInfo__sinit = 1;
+    Object__clinit();
+    WebappClassLoaderInfo__sv_classLoader = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0());
+    return 0;
+}
+function WebappClassLoaderInfo__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function WebappClassLoaderInfo__init_0(v_this: Int64): Int64 {
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    WebappClassLoaderInfo__initFields(v_this);
+    return 0;
+}
+function WebappClassLoaderInfo__new_0(): Int64 {
+    WebappClassLoaderInfo__clinit();
+    var v_this: Int64 = jnew(jcid_WebappClassLoaderInfo, jsize_WebappClassLoaderInfo);
+    WebappClassLoaderInfo__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function WebappClassLoaderInfo__s_setLoader_1__pO(p_classLoader: Int64): Int64 {
+    WebappClassLoaderInfo__clinit();
+    var l_classLoader: Int64 = p_classLoader;
+    WebappClassLoaderInfo__sset_classLoader(l_classLoader);
+    return 0;
+}
+function WebappClassLoaderInfo__s_getLoader_0(): Int64 {
+    WebappClassLoaderInfo__clinit();
+    return WebappClassLoaderInfo__sget_classLoader();
+}
+

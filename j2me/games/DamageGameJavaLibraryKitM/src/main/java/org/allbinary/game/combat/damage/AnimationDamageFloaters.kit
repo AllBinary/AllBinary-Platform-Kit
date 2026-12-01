@@ -1,0 +1,157 @@
+// jpackage org.allbinary.game.combat.damage
+// jclass AnimationDamageFloaters extends DamageFloaters
+// jfield AnimationDamageFloaters logUtil layerInterface animationInterfaceArray circularIndexUtil dx dy
+var AnimationDamageFloaters__sinit: Int64 = 0;
+function AnimationDamageFloaters__clinit(): Int64 {
+    if AnimationDamageFloaters__sinit != 0 {
+        return 0;
+    }
+    AnimationDamageFloaters__sinit = 1;
+    DamageFloaters__clinit();
+    return 0;
+}
+function AnimationDamageFloaters__initFields(v_this: Int64): Int64 {
+    AnimationDamageFloaters__uset_logUtil(v_this, LogUtil__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function AnimationDamageFloaters__init_4(v_this: Int64, p_layerInterface: Int64, p_animationInterfaceArray: Int64, p_dx: Int64, p_dy: Int64): Int64 {
+    var l_layerInterface: Int64 = p_layerInterface;
+    var l_animationInterfaceArray: Int64 = p_animationInterfaceArray;
+    var l_dx: Int64 = p_dx;
+    var l_dy: Int64 = p_dy;
+    DamageFloaters__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    AnimationDamageFloaters__initFields(v_this);
+    AnimationDamageFloaters__uset_animationInterfaceArray(v_this, l_animationInterfaceArray);
+    {
+        var l_index: Int64 = ji(jr_alen(AnimationDamageFloaters__uget_animationInterfaceArray(v_this)) - 1);
+        var v_jfirst_N71420: Bool = true;
+        while true {
+            if !v_jfirst_N71420 {
+                l_index = ji(l_index - 1);
+            }
+            v_jfirst_N71420 = false;
+            if !jk_ge(l_index, 0) {
+                break;
+            }
+            jm_setFrame_1__hI(jr_aget(AnimationDamageFloaters__uget_animationInterfaceArray(v_this), l_index), ji(jm_getSize_0(jr_aget(AnimationDamageFloaters__uget_animationInterfaceArray(v_this), l_index)) - 1));
+            if jexc != 0 {
+                break;
+            }
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    AnimationDamageFloaters__uset_layerInterface(v_this, l_layerInterface);
+    AnimationDamageFloaters__uset_circularIndexUtil(v_this, CircularIndexUtil__s_createInstance_1__hI(jr_alen(AnimationDamageFloaters__uget_animationInterfaceArray(v_this))));
+    if jexc != 0 {
+        return 0;
+    }
+    AnimationDamageFloaters__uset_dx(v_this, l_dx);
+    AnimationDamageFloaters__uset_dy(v_this, l_dy);
+    return 0;
+}
+function AnimationDamageFloaters__new_4(p_layerInterface: Int64, p_animationInterfaceArray: Int64, p_dx: Int64, p_dy: Int64): Int64 {
+    AnimationDamageFloaters__clinit();
+    var v_this: Int64 = jnew(jcid_AnimationDamageFloaters, jsize_AnimationDamageFloaters);
+    AnimationDamageFloaters__init_4(v_this, p_layerInterface, p_animationInterfaceArray, p_dx, p_dy);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function AnimationDamageFloaters__m_add_1__pI(v_this: Int64, p_damage: Int64): Int64 {
+    var l_damage: Int64 = p_damage;
+    var l_i: Int64 = jm_getIndex_0(AnimationDamageFloaters__uget_circularIndexUtil(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_setFrame_1__hI(jr_aget(AnimationDamageFloaters__uget_animationInterfaceArray(v_this), l_i), 0);
+    if jexc != 0 {
+        return 0;
+    }
+    jm_next_0(AnimationDamageFloaters__uget_circularIndexUtil(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function AnimationDamageFloaters__m_paint_1__pO(v_this: Int64, p_graphics: Int64): Int64 {
+    var l_graphics: Int64 = p_graphics;
+    while true {
+        var l_viewPosition: Int64 = jm_getViewPosition_0(AnimationDamageFloaters__uget_layerInterface(v_this));
+        if jexc != 0 {
+            break;
+        }
+        var l_x: Int64 = jm_getX_0(l_viewPosition);
+        if jexc != 0 {
+            break;
+        }
+        var l_y: Int64 = jm_getY_0(l_viewPosition);
+        if jexc != 0 {
+            break;
+        }
+        {
+            var l_index: Int64 = 0;
+            var v_jfirst_N72148: Bool = true;
+            while true {
+                if !v_jfirst_N72148 {
+                    l_index = ji(l_index + 1);
+                }
+                v_jfirst_N72148 = false;
+                if !(l_index < jr_alen(AnimationDamageFloaters__uget_animationInterfaceArray(v_this))) {
+                    break;
+                }
+                var l_animationInterface: Int64 = jr_aget(AnimationDamageFloaters__uget_animationInterfaceArray(v_this), l_index);
+                if jexc != 0 {
+                    break;
+                }
+                if jm_getFrame_0(l_animationInterface) < ji(jm_getAnimationSize_0(l_animationInterface) - 1) {
+                    var l_delta: Int64 = ji(jm_getFrame_0(l_animationInterface) * 20);
+                    if jexc != 0 {
+                        break;
+                    }
+                    jm_paintXY_3__hOII(l_animationInterface, l_graphics, ji(l_x + AnimationDamageFloaters__uget_dx(v_this)), ji(ji(l_y - l_delta) + AnimationDamageFloaters__uget_dy(v_this)));
+                    if jexc != 0 {
+                        break;
+                    }
+                    jm_nextFrame_0(l_animationInterface);
+                    if jexc != 0 {
+                        break;
+                    }
+                }
+            }
+        }
+        if jexc != 0 {
+            break;
+        }
+        break;
+    }
+    if jexc != 0 && jr_catch(jcid_Exception) {
+        var l_e: Int64 = jexc;
+        jexc = 0;
+        var l_commonStrings: Int64 = CommonStrings__s_getInstance_0();
+        if jexc != 0 {
+            return 0;
+        }
+        var l_canvasStrings: Int64 = CanvasStrings__s_getInstance_0();
+        if jexc != 0 {
+            return 0;
+        }
+        jm_put_4__hSOSU(AnimationDamageFloaters__uget_logUtil(v_this), jgetf_EXCEPTION(l_commonStrings), v_this, jgetf_PAINT(l_canvasStrings), l_e);
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+

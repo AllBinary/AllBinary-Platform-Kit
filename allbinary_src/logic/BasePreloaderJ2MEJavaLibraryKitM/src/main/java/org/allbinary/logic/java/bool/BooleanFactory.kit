@@ -1,0 +1,80 @@
+// jpackage org.allbinary.logic.java.bool
+// jclass BooleanFactory extends Object
+// jfield BooleanFactory TRUE FALSE TRUE_STRING FALSE_STRING YES NO
+var BooleanFactory__sinit: Int64 = 0;
+var BooleanFactory__sv_instance: Int64 = 0;
+function BooleanFactory__sget_instance(): Int64 {
+    BooleanFactory__clinit();
+    return BooleanFactory__sv_instance;
+}
+function BooleanFactory__sset_instance(v_v: Int64): Int64 {
+    BooleanFactory__clinit();
+    BooleanFactory__sv_instance = v_v;
+    return v_v;
+}
+function BooleanFactory__clinit(): Int64 {
+    if BooleanFactory__sinit != 0 {
+        return 0;
+    }
+    BooleanFactory__sinit = 1;
+    Object__clinit();
+    BooleanFactory__sv_instance = BooleanFactory__new_0();
+    return 0;
+}
+function BooleanFactory__initFields(v_this: Int64): Int64 {
+    BooleanFactory__uset_TRUE(v_this, Boolean__new_1(1));
+    if jexc != 0 {
+        return 0;
+    }
+    BooleanFactory__uset_FALSE(v_this, Boolean__new_1(0));
+    if jexc != 0 {
+        return 0;
+    }
+    BooleanFactory__uset_TRUE_STRING(v_this, jm_toString_0(BooleanFactory__uget_TRUE(v_this)));
+    if jexc != 0 {
+        return 0;
+    }
+    BooleanFactory__uset_FALSE_STRING(v_this, jm_toString_0(BooleanFactory__uget_FALSE(v_this)));
+    if jexc != 0 {
+        return 0;
+    }
+    BooleanFactory__uset_YES(v_this, jr_str(jr_lit("yes")));
+    if jexc != 0 {
+        return 0;
+    }
+    BooleanFactory__uset_NO(v_this, jr_str(jr_lit("no")));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function BooleanFactory__init_0(v_this: Int64): Int64 {
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return BooleanFactory__initFields(v_this);
+}
+function BooleanFactory__new_0(): Int64 {
+    BooleanFactory__clinit();
+    var v_this: Int64 = jnew(jcid_BooleanFactory, jsize_BooleanFactory);
+    BooleanFactory__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function BooleanFactory__s_getInstance_0(): Int64 {
+    BooleanFactory__clinit();
+    return BooleanFactory__sget_instance();
+}
+function BooleanFactory__m_toStringb_1__pZ(v_this: Int64, p_bool: Int64): Int64 {
+    var l_bool: Int64 = p_bool;
+    if jt(l_bool) {
+        return BooleanFactory__uget_TRUE_STRING(v_this);
+    } else {
+        return BooleanFactory__uget_FALSE_STRING(v_this);
+    }
+    return 0;
+}
+

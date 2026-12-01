@@ -1,0 +1,55 @@
+// jpackage org.allbinary.midlet
+// jclass MidletExitProcessorFactory extends Object
+var MidletExitProcessorFactory__sinit: Int64 = 0;
+var MidletExitProcessorFactory__sv_instance: Int64 = 0;
+function MidletExitProcessorFactory__sget_instance(): Int64 {
+    MidletExitProcessorFactory__clinit();
+    return MidletExitProcessorFactory__sv_instance;
+}
+function MidletExitProcessorFactory__sset_instance(v_v: Int64): Int64 {
+    MidletExitProcessorFactory__clinit();
+    MidletExitProcessorFactory__sv_instance = v_v;
+    return v_v;
+}
+function MidletExitProcessorFactory__clinit(): Int64 {
+    if MidletExitProcessorFactory__sinit != 0 {
+        return 0;
+    }
+    MidletExitProcessorFactory__sinit = 1;
+    Object__clinit();
+    MidletExitProcessorFactory__sv_instance = MidletExitProcessorFactory__new_0();
+    return 0;
+}
+function MidletExitProcessorFactory__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function MidletExitProcessorFactory__init_0(v_this: Int64): Int64 {
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return MidletExitProcessorFactory__initFields(v_this);
+}
+function MidletExitProcessorFactory__new_0(): Int64 {
+    MidletExitProcessorFactory__clinit();
+    var v_this: Int64 = jnew(jcid_MidletExitProcessorFactory, jsize_MidletExitProcessorFactory);
+    MidletExitProcessorFactory__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function MidletExitProcessorFactory__s_getInstance_0(): Int64 {
+    MidletExitProcessorFactory__clinit();
+    return MidletExitProcessorFactory__sget_instance();
+}
+function MidletExitProcessorFactory__m_getExitInstance_1__pO(v_this: Int64, p_midlet: Int64): Int64 {
+    var l_midlet: Int64 = p_midlet;
+    if jt(AppletUtil__s_isAppletLoader_1__hO(l_midlet)) || jt(J2MEUtil__s_isJ2ME_0()) {
+        return Processor__s_getInstance_0();
+    } else {
+        return MidletExitProcessor__new_1(l_midlet);
+    }
+    return 0;
+}
+

@@ -1,0 +1,147 @@
+// jpackage org.allbinary.input.automation.configuration
+// jclass InputAutomationConfigurationFactory extends Object
+// jfield InputAutomationConfigurationFactory logUtil inputAutomationConfiguration
+var InputAutomationConfigurationFactory__sinit: Int64 = 0;
+var InputAutomationConfigurationFactory__sv_instance: Int64 = 0;
+function InputAutomationConfigurationFactory__sget_instance(): Int64 {
+    InputAutomationConfigurationFactory__clinit();
+    return InputAutomationConfigurationFactory__sv_instance;
+}
+function InputAutomationConfigurationFactory__sset_instance(v_v: Int64): Int64 {
+    InputAutomationConfigurationFactory__clinit();
+    InputAutomationConfigurationFactory__sv_instance = v_v;
+    return v_v;
+}
+function InputAutomationConfigurationFactory__clinit(): Int64 {
+    if InputAutomationConfigurationFactory__sinit != 0 {
+        return 0;
+    }
+    InputAutomationConfigurationFactory__sinit = 1;
+    Object__clinit();
+    InputAutomationConfigurationFactory__sv_instance = InputAutomationConfigurationFactory__new_0();
+    return 0;
+}
+function InputAutomationConfigurationFactory__initFields(v_this: Int64): Int64 {
+    InputAutomationConfigurationFactory__uset_logUtil(v_this, LogUtil__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    InputAutomationConfigurationFactory__uset_inputAutomationConfiguration(v_this, 0);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function InputAutomationConfigurationFactory__s_getInstance_0(): Int64 {
+    InputAutomationConfigurationFactory__clinit();
+    return InputAutomationConfigurationFactory__sget_instance();
+}
+function InputAutomationConfigurationFactory__init_0(v_this: Int64): Int64 {
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    InputAutomationConfigurationFactory__initFields(v_this);
+    return 0;
+}
+function InputAutomationConfigurationFactory__new_0(): Int64 {
+    InputAutomationConfigurationFactory__clinit();
+    var v_this: Int64 = jnew(jcid_InputAutomationConfigurationFactory, jsize_InputAutomationConfigurationFactory);
+    InputAutomationConfigurationFactory__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function InputAutomationConfigurationFactory__m_init_1__pO(v_this: Int64, p_abeClientInformation: Int64): Int64 {
+    var l_abeClientInformation: Int64 = p_abeClientInformation;
+    var l_logUtil: Int64 = LogUtil__s_getInstance_0();
+    if jexc != 0 {
+        return 0;
+    }
+    var l_commonStrings: Int64 = CommonStrings__s_getInstance_0();
+    if jexc != 0 {
+        return 0;
+    }
+    var l_INPUT_AUTOMATION_CONFIGURATION: Int64 = jr_str(jr_lit("InputAutomationConfiguration"));
+    var l_file: Int64 = InputAutomationConfiguration__s_getFile_0();
+    if jexc != 0 {
+        return 0;
+    }
+    if jt(jm_isFile_0(l_file)) {
+        jm_putF_3__hSSS(l_logUtil, jr_str(jr_lit("LoadingConfiguration")), l_INPUT_AUTOMATION_CONFIGURATION, jgetf_INIT(l_commonStrings));
+        if jexc != 0 {
+            return 0;
+        }
+        var l_jaxbContext: Int64 = JAXBContext__s_newInstance_1__hU(jr_str(jr_lit("InputAutomationConfiguration")));
+        if jexc != 0 {
+            return 0;
+        }
+        var l_unmarshaller: Int64 = jm_createUnmarshaller_0(l_jaxbContext);
+        if jexc != 0 {
+            return 0;
+        }
+        var l_root: Int64 = jm_unmarshal_2__hOU(l_unmarshaller, StreamSource__new_1(FileInputStream__new_1(l_file)), jr_str(jr_lit("InputAutomationConfiguration")));
+        if jexc != 0 {
+            return 0;
+        }
+        InputAutomationConfigurationFactory__uset_inputAutomationConfiguration(v_this, jm_getValue_0(l_root));
+        if jexc != 0 {
+            return 0;
+        }
+        var l_inputAutomationModuleConfigurationList: Int64 = jm_getInputAutomationModuleConfigurationList_0(InputAutomationConfigurationFactory__uget_inputAutomationConfiguration(v_this));
+        if jexc != 0 {
+            return 0;
+        }
+        jm_putF_3__hSSS(l_logUtil, jr_concat(jr_concat(jr_concat(jr_str(jr_lit("isInstalled: ")), jr_strOfBool(jm_isInstalled_0(InputAutomationConfigurationFactory__uget_inputAutomationConfiguration(v_this)))), jr_str(jr_lit(" inputAutomationModuleConfigurationList: "))), jr_strOf(l_inputAutomationModuleConfigurationList)), l_INPUT_AUTOMATION_CONFIGURATION, jgetf_INIT(l_commonStrings));
+        if jexc != 0 {
+            return 0;
+        }
+        if l_inputAutomationModuleConfigurationList != 0 {
+            var l_size: Int64 = jm_size_0(l_inputAutomationModuleConfigurationList);
+            if jexc != 0 {
+                return 0;
+            }
+            var l_inputAutomationModuleConfiguration: Int64 = 0;
+            {
+                var l_index: Int64 = 0;
+                var v_jfirst_N78304: Bool = true;
+                while true {
+                    if !v_jfirst_N78304 {
+                        l_index = ji(l_index + 1);
+                    }
+                    v_jfirst_N78304 = false;
+                    if !(l_index < l_size) {
+                        break;
+                    }
+                    l_inputAutomationModuleConfiguration = jm_get_1__hI(l_inputAutomationModuleConfigurationList, l_index);
+                    if jexc != 0 {
+                        break;
+                    }
+                    jm_init_1__hO(l_inputAutomationModuleConfiguration, l_abeClientInformation);
+                    if jexc != 0 {
+                        break;
+                    }
+                }
+            }
+            if jexc != 0 {
+                return 0;
+            }
+        }
+        jm_putF_3__hSSS(l_logUtil, jr_str(jr_lit("LoadedConfiguration")), l_INPUT_AUTOMATION_CONFIGURATION, jgetf_INIT(l_commonStrings));
+        if jexc != 0 {
+            return 0;
+        }
+    } else {
+        jm_putF_3__hSSS(l_logUtil, jr_str(jr_lit("New Configuration")), l_INPUT_AUTOMATION_CONFIGURATION, jgetf_INIT(l_commonStrings));
+        if jexc != 0 {
+            return 0;
+        }
+        InputAutomationConfigurationFactory__uset_inputAutomationConfiguration(v_this, InputAutomationConfiguration__new_0());
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    return 0;
+}
+

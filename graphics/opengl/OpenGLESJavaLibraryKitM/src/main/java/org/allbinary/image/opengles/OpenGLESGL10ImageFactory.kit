@@ -1,0 +1,37 @@
+// jpackage org.allbinary.image.opengles
+// jclass OpenGLESGL10ImageFactory extends OpenGLImageFactory
+var OpenGLESGL10ImageFactory__sinit: Int64 = 0;
+function OpenGLESGL10ImageFactory__clinit(): Int64 {
+    if OpenGLESGL10ImageFactory__sinit != 0 {
+        return 0;
+    }
+    OpenGLESGL10ImageFactory__sinit = 1;
+    OpenGLImageFactory__clinit();
+    return 0;
+}
+function OpenGLESGL10ImageFactory__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function OpenGLESGL10ImageFactory__init_0(v_this: Int64): Int64 {
+    OpenGLImageFactory__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return OpenGLESGL10ImageFactory__initFields(v_this);
+}
+function OpenGLESGL10ImageFactory__new_0(): Int64 {
+    OpenGLESGL10ImageFactory__clinit();
+    var v_this: Int64 = jnew(jcid_OpenGLESGL10ImageFactory, jsize_OpenGLESGL10ImageFactory);
+    OpenGLESGL10ImageFactory__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function OpenGLESGL10ImageFactory__m_getInstance_3__pOOO(v_this: Int64, p_image: Int64, p_bitmapFactory: Int64, p_textureFactory: Int64): Int64 {
+    var l_image: Int64 = p_image;
+    var l_bitmapFactory: Int64 = p_bitmapFactory;
+    var l_textureFactory: Int64 = p_textureFactory;
+    return OpenGLESGL10Image__new_3(l_image, l_bitmapFactory, l_textureFactory);
+}
+

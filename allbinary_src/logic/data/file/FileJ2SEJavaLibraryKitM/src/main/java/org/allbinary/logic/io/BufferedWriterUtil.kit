@@ -1,0 +1,190 @@
+// jpackage org.allbinary.logic.io
+// jclass BufferedWriterUtil extends Object
+// jfield BufferedWriterUtil logUtil commonStrings commonLabels REMOVING_OLD
+var BufferedWriterUtil__sinit: Int64 = 0;
+var BufferedWriterUtil__sv_instance: Int64 = 0;
+function BufferedWriterUtil__sget_instance(): Int64 {
+    BufferedWriterUtil__clinit();
+    return BufferedWriterUtil__sv_instance;
+}
+function BufferedWriterUtil__sset_instance(v_v: Int64): Int64 {
+    BufferedWriterUtil__clinit();
+    BufferedWriterUtil__sv_instance = v_v;
+    return v_v;
+}
+function BufferedWriterUtil__clinit(): Int64 {
+    if BufferedWriterUtil__sinit != 0 {
+        return 0;
+    }
+    BufferedWriterUtil__sinit = 1;
+    Object__clinit();
+    BufferedWriterUtil__sv_instance = BufferedWriterUtil__new_0();
+    return 0;
+}
+function BufferedWriterUtil__initFields(v_this: Int64): Int64 {
+    BufferedWriterUtil__uset_logUtil(v_this, LogUtil__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    BufferedWriterUtil__uset_commonStrings(v_this, CommonStrings__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    BufferedWriterUtil__uset_commonLabels(v_this, CommonLabels__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    BufferedWriterUtil__uset_REMOVING_OLD(v_this, jr_str(jr_lit("Remove old for overwriting: ")));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function BufferedWriterUtil__init_0(v_this: Int64): Int64 {
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return BufferedWriterUtil__initFields(v_this);
+}
+function BufferedWriterUtil__new_0(): Int64 {
+    BufferedWriterUtil__clinit();
+    var v_this: Int64 = jnew(jcid_BufferedWriterUtil, jsize_BufferedWriterUtil);
+    BufferedWriterUtil__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function BufferedWriterUtil__s_getInstance_0(): Int64 {
+    BufferedWriterUtil__clinit();
+    return BufferedWriterUtil__sget_instance();
+}
+function BufferedWriterUtil__m_overwrite_2__pSS(v_this: Int64, p_path: Int64, p_data: Int64): Int64 {
+    var l_path: Int64 = p_path;
+    var l_data: Int64 = p_data;
+    var l_abFile: Int64 = AbFile__s_createAbFile_1__hS(l_path);
+    if jexc != 0 {
+        return 0;
+    }
+    if jt(jm_exists_0(l_abFile)) {
+        jm_putF_3__hSOS(BufferedWriterUtil__uget_logUtil(v_this), jr_concat(BufferedWriterUtil__uget_REMOVING_OLD(v_this), l_path), v_this, jgetf_CREATE(BufferedWriterUtil__uget_commonStrings(v_this)));
+        if jexc != 0 {
+            return 0;
+        }
+        jm_delete_0(l_abFile);
+        if jexc != 0 {
+            return 0;
+        }
+    } else {
+        var l_name: Int64 = jm_removeNameFromPath_1__hS(AbPathData__s_getInstance_0(), l_path);
+        if jexc != 0 {
+            return 0;
+        }
+        var l_abFileDirectory: Int64 = AbFile__s_createAbFile_1__hS(l_name);
+        if jexc != 0 {
+            return 0;
+        }
+        if jt(jm_exists_0(l_abFileDirectory)) {
+        } else {
+            var l_stringBuilder: Int64 = StringMaker__new_0();
+            if jexc != 0 {
+                return 0;
+            }
+            jm_putF_3__hSOS(BufferedWriterUtil__uget_logUtil(v_this), jm_toString_0(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(l_stringBuilder, jgetf_CREATE(BufferedWriterUtil__uget_commonStrings(v_this))), jgetf_COLON_SEP(BufferedWriterUtil__uget_commonLabels(v_this))), l_name)), v_this, jgetf_CREATE(BufferedWriterUtil__uget_commonStrings(v_this)));
+            if jexc != 0 {
+                return 0;
+            }
+            var l_result: Int64 = jm_mkdirs_0(l_abFileDirectory);
+            if jexc != 0 {
+                return 0;
+            }
+            jm_delete_2__hII(l_stringBuilder, 0, jm_length_0(l_stringBuilder));
+            if jexc != 0 {
+                return 0;
+            }
+            jm_putF_3__hSOS(BufferedWriterUtil__uget_logUtil(v_this), jm_toString_0(jm_appendboolean_1__hZ(jm_append_1__hS(l_stringBuilder, jgetf_RESULT_(BufferedWriterUtil__uget_commonLabels(v_this))), l_result)), v_this, jgetf_CREATE(BufferedWriterUtil__uget_commonStrings(v_this)));
+            if jexc != 0 {
+                return 0;
+            }
+        }
+    }
+    jm_write_2__hOS(v_this, l_abFile, l_data);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function BufferedWriterUtil__m_overwrite_2__pOS(v_this: Int64, p_abFile: Int64, p_data: Int64): Int64 {
+    var l_abFile: Int64 = p_abFile;
+    var l_data: Int64 = p_data;
+    if jt(jm_exists_0(l_abFile)) {
+        jm_putF_3__hSOS(BufferedWriterUtil__uget_logUtil(v_this), jr_concat(BufferedWriterUtil__uget_REMOVING_OLD(v_this), jm_getPath_0(l_abFile)), v_this, jgetf_CREATE(BufferedWriterUtil__uget_commonStrings(v_this)));
+        if jexc != 0 {
+            return 0;
+        }
+        jm_delete_0(l_abFile);
+        if jexc != 0 {
+            return 0;
+        }
+    } else {
+        var l_name: Int64 = jm_removeNameFromPath_1__hS(AbPathData__s_getInstance_0(), jm_getAbsolutePath_0(l_abFile));
+        if jexc != 0 {
+            return 0;
+        }
+        var l_abFileDirectory: Int64 = AbFile__s_createAbFile_1__hS(l_name);
+        if jexc != 0 {
+            return 0;
+        }
+        if jt(jm_exists_0(l_abFileDirectory)) {
+        } else {
+            var l_stringBuilder: Int64 = StringMaker__new_0();
+            if jexc != 0 {
+                return 0;
+            }
+            jm_putF_3__hSOS(BufferedWriterUtil__uget_logUtil(v_this), jm_toString_0(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(l_stringBuilder, jgetf_CREATE(BufferedWriterUtil__uget_commonStrings(v_this))), jgetf_COLON_SEP(BufferedWriterUtil__uget_commonLabels(v_this))), l_name)), v_this, jgetf_CREATE(BufferedWriterUtil__uget_commonStrings(v_this)));
+            if jexc != 0 {
+                return 0;
+            }
+            var l_result: Int64 = jm_mkdirs_0(l_abFileDirectory);
+            if jexc != 0 {
+                return 0;
+            }
+            jm_delete_2__hII(l_stringBuilder, 0, jm_length_0(l_stringBuilder));
+            if jexc != 0 {
+                return 0;
+            }
+            jm_putF_3__hSOS(BufferedWriterUtil__uget_logUtil(v_this), jm_toString_0(jm_appendboolean_1__hZ(jm_append_1__hS(l_stringBuilder, jgetf_RESULT_(BufferedWriterUtil__uget_commonLabels(v_this))), l_result)), v_this, jgetf_CREATE(BufferedWriterUtil__uget_commonStrings(v_this)));
+            if jexc != 0 {
+                return 0;
+            }
+        }
+    }
+    jm_write_2__hOS(v_this, l_abFile, l_data);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function BufferedWriterUtil__m_write_2__pOS(v_this: Int64, p_abFile: Int64, p_data: Int64): Int64 {
+    var l_abFile: Int64 = p_abFile;
+    var l_data: Int64 = p_data;
+    var l_fileOut: Int64 = BufferedWriter__new_1(FileWriter__new_1(AbFileNativeUtil__s_get_1__hO(l_abFile)));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_write_3__hSII(l_fileOut, l_data, 0, jm_length_0(l_data));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_newLine_0(l_fileOut);
+    if jexc != 0 {
+        return 0;
+    }
+    jm_flush_0(l_fileOut);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+

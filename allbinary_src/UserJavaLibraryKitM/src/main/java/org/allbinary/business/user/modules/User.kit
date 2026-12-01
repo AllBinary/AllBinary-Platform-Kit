@@ -1,0 +1,771 @@
+// jpackage org.allbinary.business.user.modules
+// jclass User extends Object implements UserInterface
+// jfield User logUtil userName prefixName firstName lastName middleName suffixName company positionAtCompany mainEmail secondaryEmail homePhone cellPhone workPhone otherContact electronicDevice fax role encryption secret password enable permissions userConfigurationInterface
+var User__sinit: Int64 = 0;
+function User__clinit(): Int64 {
+    if User__sinit != 0 {
+        return 0;
+    }
+    User__sinit = 1;
+    Object__clinit();
+    return 0;
+}
+function User__initFields(v_this: Int64): Int64 {
+    User__uset_logUtil(v_this, LogUtil__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function User__init_0(v_this: Int64): Int64 {
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    User__initFields(v_this);
+    User__uset_userConfigurationInterface(v_this, UserConfigurationInterfaceFactory__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    User__uset_password(v_this, Password__new_1(jgetf_EMPTY_STRING(StringUtil__s_getInstance_0())));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function User__new_0(): Int64 {
+    User__clinit();
+    var v_this: Int64 = jnew(jcid_User, jsize_User);
+    User__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function User__init_1(v_this: Int64, p_request: Int64): Int64 {
+    var l_request: Int64 = p_request;
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    User__initFields(v_this);
+    jm_getFormData_1__hU(v_this, jm_toHashMap_0(RequestParams__new_1(l_request)));
+    if jexc != 0 {
+        return 0;
+    }
+    User__uset_userConfigurationInterface(v_this, UserConfigurationInterfaceFactory__s_getInstance_1__hO(jm_getRole_0(v_this)));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function User__new_1(p_request: Int64): Int64 {
+    User__clinit();
+    var v_this: Int64 = jnew(jcid_User, jsize_User);
+    User__init_1(v_this, p_request);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function User__init_b_1(v_this: Int64, p_userHashMap: Int64): Int64 {
+    var l_userHashMap: Int64 = p_userHashMap;
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    User__initFields(v_this);
+    jm_getFormData_1__hO(v_this, l_userHashMap);
+    if jexc != 0 {
+        return 0;
+    }
+    User__uset_userConfigurationInterface(v_this, UserConfigurationInterfaceFactory__s_getInstance_1__hO(jm_getRole_0(v_this)));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function User__new_b_1(p_userHashMap: Int64): Int64 {
+    User__clinit();
+    var v_this: Int64 = jnew(jcid_User, jsize_User);
+    User__init_b_1(v_this, p_userHashMap);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function User__m_getFormData_1__pO(v_this: Int64, p_userHashMap: Int64): Int64 {
+    var l_userHashMap: Int64 = p_userHashMap;
+    User__uset_userName(v_this, jm_get_0(UserName__new_1(l_userHashMap)));
+    if jexc != 0 {
+        return 0;
+    }
+    var l_stringUtil: Int64 = StringUtil__s_getInstance_0();
+    if jexc != 0 {
+        return 0;
+    }
+    var l_passwordString: Int64 = jm_getNonNull_1__hO(l_stringUtil, jm_get_1__hS(l_userHashMap, UserData__sget_PASSWORD()));
+    if jexc != 0 {
+        return 0;
+    }
+    var l_stringValidationUtil: Int64 = StringValidationUtil__s_getInstance_0();
+    if jexc != 0 {
+        return 0;
+    }
+    if jt(jm_isEmpty_1__hS(l_stringValidationUtil, User__uget_userName(v_this))) && jt(jm_isEmpty_1__hS(l_stringValidationUtil, l_passwordString)) {
+        User__uset_userName(v_this, jm_getNonNull_1__hO(l_stringUtil, jm_get_1__hS(l_userHashMap, WeblisketSessionData__sget_REMOVABLEUSERNAME())));
+        if jexc != 0 {
+            return 0;
+        }
+        l_passwordString = jm_getNonNull_1__hO(l_stringUtil, jm_get_1__hS(l_userHashMap, WeblisketSessionData__sget_REMOVABLEPASSWORD()));
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    var l_encryption: Int64 = jm_getNonNull_1__hO(l_stringUtil, jm_get_1__hS(l_userHashMap, jgetf_ENCRYPTION(EntryData__s_getInstance_0())));
+    if jexc != 0 {
+        return 0;
+    }
+    var l_secret: Int64 = jm_getNonNull_1__hO(l_stringUtil, jm_get_1__hS(l_userHashMap, UserData__sget_SECRET()));
+    if jexc != 0 {
+        return 0;
+    }
+    User__uset_password(v_this, Password__new_1(l_passwordString));
+    if jexc != 0 {
+        return 0;
+    }
+    User__uset_prefixName(v_this, jm_getNonNull_1__hO(l_stringUtil, jm_get_1__hS(l_userHashMap, UserData__sget_PREFIXNAME())));
+    if jexc != 0 {
+        return 0;
+    }
+    User__uset_firstName(v_this, jm_getNonNull_1__hO(l_stringUtil, jm_get_1__hS(l_userHashMap, UserData__sget_FIRSTNAME())));
+    if jexc != 0 {
+        return 0;
+    }
+    User__uset_lastName(v_this, jm_getNonNull_1__hO(l_stringUtil, jm_get_1__hS(l_userHashMap, UserData__sget_LASTNAME())));
+    if jexc != 0 {
+        return 0;
+    }
+    User__uset_middleName(v_this, jm_getNonNull_1__hO(l_stringUtil, jm_get_1__hS(l_userHashMap, UserData__sget_MIDDLENAME())));
+    if jexc != 0 {
+        return 0;
+    }
+    User__uset_suffixName(v_this, jm_getNonNull_1__hO(l_stringUtil, jm_get_1__hS(l_userHashMap, UserData__sget_SUFFIXNAME())));
+    if jexc != 0 {
+        return 0;
+    }
+    User__uset_company(v_this, jm_getNonNull_1__hO(l_stringUtil, jm_get_1__hS(l_userHashMap, UserData__sget_COMPANY())));
+    if jexc != 0 {
+        return 0;
+    }
+    User__uset_positionAtCompany(v_this, jm_getNonNull_1__hO(l_stringUtil, jm_get_1__hS(l_userHashMap, UserData__sget_POSITIONATCOMPANY())));
+    if jexc != 0 {
+        return 0;
+    }
+    User__uset_mainEmail(v_this, jm_getNonNull_1__hO(l_stringUtil, jm_get_1__hS(l_userHashMap, UserData__sget_MAINEMAIL())));
+    if jexc != 0 {
+        return 0;
+    }
+    User__uset_secondaryEmail(v_this, jm_getNonNull_1__hO(l_stringUtil, jm_get_1__hS(l_userHashMap, UserData__sget_SECONDARYEMAIL())));
+    if jexc != 0 {
+        return 0;
+    }
+    User__uset_homePhone(v_this, jm_getNonNull_1__hO(l_stringUtil, jm_get_1__hS(l_userHashMap, UserData__sget_HOMEPHONE())));
+    if jexc != 0 {
+        return 0;
+    }
+    User__uset_cellPhone(v_this, jm_getNonNull_1__hO(l_stringUtil, jm_get_1__hS(l_userHashMap, UserData__sget_CELLPHONE())));
+    if jexc != 0 {
+        return 0;
+    }
+    User__uset_workPhone(v_this, jm_getNonNull_1__hO(l_stringUtil, jm_get_1__hS(l_userHashMap, UserData__sget_WORKPHONE())));
+    if jexc != 0 {
+        return 0;
+    }
+    User__uset_otherContact(v_this, jm_getNonNull_1__hO(l_stringUtil, jm_get_1__hS(l_userHashMap, UserData__sget_OTHERCONTACT())));
+    if jexc != 0 {
+        return 0;
+    }
+    User__uset_electronicDevice(v_this, jm_getNonNull_1__hO(l_stringUtil, jm_get_1__hS(l_userHashMap, UserData__sget_ELECTRONICDEVICE())));
+    if jexc != 0 {
+        return 0;
+    }
+    User__uset_fax(v_this, jm_getNonNull_1__hO(l_stringUtil, jm_get_1__hS(l_userHashMap, UserData__sget_FAX())));
+    if jexc != 0 {
+        return 0;
+    }
+    User__uset_role(v_this, UserRoleB__s_getRole_1__hO(jm_get_1__hS(l_userHashMap, jm_toString_0(UserRoleData__sget_NAME()))));
+    if jexc != 0 {
+        return 0;
+    }
+    User__uset_permissions(v_this, jm_getNonNull_1__hO(l_stringUtil, jm_get_1__hS(l_userHashMap, UserData__sget_PERMISSIONS())));
+    if jexc != 0 {
+        return 0;
+    }
+    if jt(jnot(jm_isEmpty_1__hS(l_stringValidationUtil, User__uget_permissions(v_this)))) && jm_compareTo_1__hS(User__uget_permissions(v_this), jgetf_NAME(StoreFrontData__s_getInstance_0())) == 0 {
+        User__uset_permissions(v_this, jm_getNonNull_1__hO(l_stringUtil, jm_get_1__hS(l_userHashMap, jgetf_NAME(StoreFrontData__s_getInstance_0()))));
+        if jexc != 0 {
+            return 0;
+        }
+    } else if User__uget_permissions(v_this) == 0 {
+        User__uset_permissions(v_this, jr_str(jr_lit("No Permissions")));
+    }
+    User__uset_enable(v_this, jm_getNonNull_1__hO(l_stringUtil, jm_get_1__hS(l_userHashMap, jgetf_ENABLE(EntryData__s_getInstance_0()))));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function User__m_isValid_0(v_this: Int64): Int64 {
+    while true {
+        var l_valid: Int64 = 1;
+        if jt(jnot(jm_booleanValue_0(jm_isValid_1__hS(UserName__s_getInstance_0(), User__uget_userName(v_this))))) {
+            l_valid = 0;
+        }
+        if jt(jnot(jm_booleanValue_0(jm_isValid_0(User__uget_password(v_this))))) {
+            l_valid = 0;
+        }
+        var l_stringValidationUtil: Int64 = StringValidationUtil__s_getInstance_0();
+        if jexc != 0 {
+            break;
+        }
+        if jt(jnot(jm_isValidRequired_3__hSII(l_stringValidationUtil, User__uget_firstName(v_this), 1, UserData__sget_MAXLEN()))) {
+            l_valid = 0;
+        }
+        if jt(jnot(jm_isValidRequired_3__hSII(l_stringValidationUtil, User__uget_lastName(v_this), 1, UserData__sget_MAXLEN()))) {
+            l_valid = 0;
+        }
+        if jt(jnot(jm_isValidRequired_3__hSII(l_stringValidationUtil, User__uget_mainEmail(v_this), 1, UserData__sget_MAXLEN()))) || jm_indexOf_1__hS(User__uget_mainEmail(v_this), jr_str(jr_lit("@"))) == (-1) {
+            l_valid = 0;
+        }
+        return l_valid;
+    }
+    if jexc != 0 && jr_catch(jcid_Exception) {
+        var l_e: Int64 = jexc;
+        jexc = 0;
+        if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VALIDATIONERROR(LogConfigTypeFactory__s_getInstance_0()))) {
+            var l_commonStrings: Int64 = CommonStrings__s_getInstance_0();
+            if jexc != 0 {
+                return 0;
+            }
+            jm_put_4__hSOSU(User__uget_logUtil(v_this), jr_str(jr_lit("Failed to validate form")), v_this, jgetf_IS_VALID(l_commonStrings), l_e);
+            if jexc != 0 {
+                return 0;
+            }
+        }
+        return 0;
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function User__m_validationInfo_0(v_this: Int64): Int64 {
+    while true {
+        var l_stringValidationUtil: Int64 = StringValidationUtil__s_getInstance_0();
+        if jexc != 0 {
+            break;
+        }
+        var l_stringBuffer: Int64 = StringMaker__new_0();
+        if jexc != 0 {
+            break;
+        }
+        jm_append_1__hS(l_stringBuffer, UserName__s_getValidationInfo_1__hS(User__uget_userName(v_this)));
+        if jexc != 0 {
+            break;
+        }
+        jm_append_1__hS(l_stringBuffer, jm_getValidationInfo_0(User__uget_password(v_this)));
+        if jexc != 0 {
+            break;
+        }
+        if jt(jnot(jm_isValidRequired_3__hSII(l_stringValidationUtil, User__uget_firstName(v_this), 1, UserData__sget_MAXLEN()))) {
+            jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("Please enter a valid First Name.<br />")));
+            if jexc != 0 {
+                break;
+            }
+        }
+        if jt(jnot(jm_isValidRequired_3__hSII(l_stringValidationUtil, User__uget_lastName(v_this), 1, UserData__sget_MAXLEN()))) {
+            jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("Please enter a valid Last Name.<br />")));
+            if jexc != 0 {
+                break;
+            }
+        }
+        if jt(jnot(jm_isValidRequired_3__hSII(l_stringValidationUtil, User__uget_mainEmail(v_this), 1, UserData__sget_MAXLEN()))) || jm_indexOf_1__hS(User__uget_mainEmail(v_this), jr_str(jr_lit("@"))) == (-1) {
+            jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("Please enter a valid email address.<br />")));
+            if jexc != 0 {
+                break;
+            }
+        }
+        return jm_toString_0(l_stringBuffer);
+    }
+    if jexc != 0 && jr_catch(jcid_Exception) {
+        var l_e: Int64 = jexc;
+        jexc = 0;
+        if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()))) {
+            jm_put_4__hSOSU(User__uget_logUtil(v_this), jr_str(jr_lit("Failed to generate validation error info")), v_this, jr_str(jr_lit("validationInfo()")), l_e);
+            if jexc != 0 {
+                return 0;
+            }
+        }
+        return jr_str(jr_lit("Error Validating Form"));
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function User__m_setUserName_1__pS(v_this: Int64, p_value: Int64): Int64 {
+    var l_value: Int64 = p_value;
+    User__uset_userName(v_this, l_value);
+    return 0;
+}
+function User__m_setPrefixName_1__pS(v_this: Int64, p_value: Int64): Int64 {
+    var l_value: Int64 = p_value;
+    User__uset_prefixName(v_this, l_value);
+    return 0;
+}
+function User__m_setFirstName_1__pS(v_this: Int64, p_value: Int64): Int64 {
+    var l_value: Int64 = p_value;
+    User__uset_firstName(v_this, l_value);
+    return 0;
+}
+function User__m_setLastName_1__pS(v_this: Int64, p_value: Int64): Int64 {
+    var l_value: Int64 = p_value;
+    User__uset_lastName(v_this, l_value);
+    return 0;
+}
+function User__m_setMiddleName_1__pS(v_this: Int64, p_value: Int64): Int64 {
+    var l_value: Int64 = p_value;
+    User__uset_middleName(v_this, l_value);
+    return 0;
+}
+function User__m_setSuffixName_1__pS(v_this: Int64, p_value: Int64): Int64 {
+    var l_value: Int64 = p_value;
+    User__uset_suffixName(v_this, l_value);
+    return 0;
+}
+function User__m_setCompany_1__pS(v_this: Int64, p_value: Int64): Int64 {
+    var l_value: Int64 = p_value;
+    User__uset_company(v_this, l_value);
+    return 0;
+}
+function User__m_setPositionAtCompany_1__pS(v_this: Int64, p_value: Int64): Int64 {
+    var l_value: Int64 = p_value;
+    User__uset_positionAtCompany(v_this, l_value);
+    return 0;
+}
+function User__m_setMainEmail_1__pS(v_this: Int64, p_value: Int64): Int64 {
+    var l_value: Int64 = p_value;
+    User__uset_mainEmail(v_this, l_value);
+    return 0;
+}
+function User__m_setSecondaryEmail_1__pS(v_this: Int64, p_value: Int64): Int64 {
+    var l_value: Int64 = p_value;
+    User__uset_secondaryEmail(v_this, l_value);
+    return 0;
+}
+function User__m_setHomePhone_1__pS(v_this: Int64, p_value: Int64): Int64 {
+    var l_value: Int64 = p_value;
+    User__uset_homePhone(v_this, l_value);
+    return 0;
+}
+function User__m_setCellPhone_1__pS(v_this: Int64, p_value: Int64): Int64 {
+    var l_value: Int64 = p_value;
+    User__uset_cellPhone(v_this, l_value);
+    return 0;
+}
+function User__m_setWorkPhone_1__pS(v_this: Int64, p_value: Int64): Int64 {
+    var l_value: Int64 = p_value;
+    User__uset_workPhone(v_this, l_value);
+    return 0;
+}
+function User__m_setOtherContact_1__pS(v_this: Int64, p_value: Int64): Int64 {
+    var l_value: Int64 = p_value;
+    User__uset_otherContact(v_this, l_value);
+    return 0;
+}
+function User__m_setElectronicContact_1__pS(v_this: Int64, p_value: Int64): Int64 {
+    var l_value: Int64 = p_value;
+    User__uset_electronicDevice(v_this, l_value);
+    return 0;
+}
+function User__m_setFax_1__pS(v_this: Int64, p_value: Int64): Int64 {
+    var l_value: Int64 = p_value;
+    User__uset_fax(v_this, l_value);
+    return 0;
+}
+function User__m_setRole_1__pO(v_this: Int64, p_role: Int64): Int64 {
+    var l_role: Int64 = p_role;
+    User__uset_role(v_this, l_role);
+    return 0;
+}
+function User__m_setPermissions_1__pS(v_this: Int64, p_value: Int64): Int64 {
+    var l_value: Int64 = p_value;
+    User__uset_permissions(v_this, l_value);
+    return 0;
+}
+function User__m_setEncryption_1__pS(v_this: Int64, p_value: Int64): Int64 {
+    var l_value: Int64 = p_value;
+    User__uset_encryption(v_this, l_value);
+    return 0;
+}
+function User__m_setSecret_1__pS(v_this: Int64, p_value: Int64): Int64 {
+    var l_value: Int64 = p_value;
+    User__uset_secret(v_this, l_value);
+    return 0;
+}
+function User__m_setPassword_1__pS(v_this: Int64, p_value: Int64): Int64 {
+    var l_value: Int64 = p_value;
+    jm_set_1__hS(User__uget_password(v_this), l_value);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function User__m_enable_0(v_this: Int64): Int64 {
+    jm_setEnable_1__hS(v_this, jr_str(jr_lit("Yes")));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function User__m_disable_0(v_this: Int64): Int64 {
+    jm_setEnable_1__hS(v_this, jr_str(jr_lit("No")));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function User__m_setEnable_1__pS(v_this: Int64, p_enable: Int64): Int64 {
+    var l_enable: Int64 = p_enable;
+    User__uset_enable(v_this, l_enable);
+    return 0;
+}
+function User__m_getUserName_0(v_this: Int64): Int64 {
+    return User__uget_userName(v_this);
+}
+function User__m_getPrefixName_0(v_this: Int64): Int64 {
+    return User__uget_prefixName(v_this);
+}
+function User__m_getFirstName_0(v_this: Int64): Int64 {
+    return User__uget_firstName(v_this);
+}
+function User__m_getLastName_0(v_this: Int64): Int64 {
+    return User__uget_lastName(v_this);
+}
+function User__m_getMiddleName_0(v_this: Int64): Int64 {
+    return User__uget_middleName(v_this);
+}
+function User__m_getSuffixName_0(v_this: Int64): Int64 {
+    return User__uget_suffixName(v_this);
+}
+function User__m_getCompany_0(v_this: Int64): Int64 {
+    return User__uget_company(v_this);
+}
+function User__m_getPositionAtCompany_0(v_this: Int64): Int64 {
+    return User__uget_positionAtCompany(v_this);
+}
+function User__m_getMainEmail_0(v_this: Int64): Int64 {
+    return User__uget_mainEmail(v_this);
+}
+function User__m_getSecondaryEmail_0(v_this: Int64): Int64 {
+    return User__uget_secondaryEmail(v_this);
+}
+function User__m_getHomePhone_0(v_this: Int64): Int64 {
+    return User__uget_homePhone(v_this);
+}
+function User__m_getCellPhone_0(v_this: Int64): Int64 {
+    return User__uget_cellPhone(v_this);
+}
+function User__m_getWorkPhone_0(v_this: Int64): Int64 {
+    return User__uget_workPhone(v_this);
+}
+function User__m_getOtherContact_0(v_this: Int64): Int64 {
+    return User__uget_otherContact(v_this);
+}
+function User__m_getElectronicContact_0(v_this: Int64): Int64 {
+    return User__uget_electronicDevice(v_this);
+}
+function User__m_getFax_0(v_this: Int64): Int64 {
+    return User__uget_fax(v_this);
+}
+function User__m_getRole_0(v_this: Int64): Int64 {
+    return User__uget_role(v_this);
+}
+function User__m_getPermissions_0(v_this: Int64): Int64 {
+    return User__uget_permissions(v_this);
+}
+function User__m_getEncryption_0(v_this: Int64): Int64 {
+    return User__uget_encryption(v_this);
+}
+function User__m_getSecret_0(v_this: Int64): Int64 {
+    return User__uget_secret(v_this);
+}
+function User__m_getPassword_0(v_this: Int64): Int64 {
+    return jm_get_0(User__uget_password(v_this));
+}
+function User__m_toVector_0(v_this: Int64): Int64 {
+    var l_values: Int64 = BasicArrayListD__new_0();
+    if jexc != 0 {
+        return 0;
+    }
+    jm_add_1__hS(l_values, User__uget_userName(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_add_1__hS(l_values, User__uget_prefixName(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_add_1__hS(l_values, User__uget_firstName(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_add_1__hS(l_values, User__uget_lastName(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_add_1__hS(l_values, User__uget_middleName(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_add_1__hS(l_values, User__uget_suffixName(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_add_1__hS(l_values, User__uget_company(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_add_1__hS(l_values, User__uget_positionAtCompany(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_add_1__hS(l_values, User__uget_mainEmail(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_add_1__hS(l_values, User__uget_secondaryEmail(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_add_1__hS(l_values, User__uget_homePhone(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_add_1__hS(l_values, User__uget_cellPhone(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_add_1__hS(l_values, User__uget_workPhone(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_add_1__hS(l_values, User__uget_otherContact(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_add_1__hS(l_values, User__uget_electronicDevice(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_add_1__hS(l_values, User__uget_fax(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_add_1__hS(l_values, jm_toString_0(jm_getRole_0(v_this)));
+    if jexc != 0 {
+        return 0;
+    }
+    var l_userConfigurationDomDocumentMapping: Int64 = UserConfigurationDomDocumentMapping__new_1(jm_getUserConfigurationInterface_0(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_add_1__hS(l_values, jm_toDomDocumentString_0(l_userConfigurationDomDocumentMapping));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_add_1__hS(l_values, User__uget_permissions(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_addAllList_1__hU(l_values, jm_toVector_1__hS(User__uget_password(v_this), User__uget_secret(v_this)));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_add_1__hS(l_values, User__uget_enable(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    var l_calendar: Int64 = Calendar__s_getInstance_0();
+    if jexc != 0 {
+        return 0;
+    }
+    var l_time: Int64 = jr_newString1(jm_toString_0(Long__new_1(jm_getTimeInMillis_0(l_calendar))));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_add_1__hS(l_values, l_time);
+    if jexc != 0 {
+        return 0;
+    }
+    jm_add_1__hS(l_values, l_time);
+    if jexc != 0 {
+        return 0;
+    }
+    return l_values;
+}
+function User__m_toHashMap_0(v_this: Int64): Int64 {
+    var l_values: Int64 = jm_createHashMap_0(StdUtil__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    jm_put_2__hSS(l_values, UserData__sget_USERNAME(), User__uget_userName(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_put_2__hSS(l_values, UserData__sget_PREFIXNAME(), User__uget_prefixName(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_put_2__hSS(l_values, UserData__sget_FIRSTNAME(), User__uget_firstName(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_put_2__hSS(l_values, UserData__sget_LASTNAME(), User__uget_lastName(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_put_2__hSS(l_values, UserData__sget_MIDDLENAME(), User__uget_middleName(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_put_2__hSS(l_values, UserData__sget_SUFFIXNAME(), User__uget_suffixName(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_put_2__hSS(l_values, UserData__sget_COMPANY(), User__uget_company(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_put_2__hSS(l_values, UserData__sget_POSITIONATCOMPANY(), User__uget_positionAtCompany(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_put_2__hSS(l_values, UserData__sget_MAINEMAIL(), User__uget_mainEmail(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_put_2__hSS(l_values, UserData__sget_SECONDARYEMAIL(), User__uget_secondaryEmail(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_put_2__hSS(l_values, UserData__sget_HOMEPHONE(), User__uget_homePhone(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_put_2__hSS(l_values, UserData__sget_CELLPHONE(), User__uget_cellPhone(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_put_2__hSS(l_values, UserData__sget_WORKPHONE(), User__uget_workPhone(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_put_2__hSS(l_values, UserData__sget_OTHERCONTACT(), User__uget_otherContact(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_put_2__hSS(l_values, UserData__sget_ELECTRONICDEVICE(), User__uget_electronicDevice(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_put_2__hSS(l_values, UserData__sget_FAX(), User__uget_fax(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    if jm_getRole_0(v_this) != 0 {
+        jm_put_2__hSS(l_values, jm_toString_0(UserRoleData__sget_NAME()), jm_toString_0(jm_getRole_0(v_this)));
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    var l_userConfigurationDomDocumentMapping: Int64 = UserConfigurationDomDocumentMapping__new_1(jm_getUserConfigurationInterface_0(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_put_2__hSS(l_values, UserData__sget_CONFIGURATION(), jm_toDomDocumentString_0(l_userConfigurationDomDocumentMapping));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_put_2__hSS(l_values, UserData__sget_PERMISSIONS(), User__uget_permissions(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_putAll_1__hU(l_values, jm_toHashMap_1__hS(User__uget_password(v_this), User__uget_secret(v_this)));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_put_2__hSS(l_values, jgetf_ENABLE(EntryData__s_getInstance_0()), User__uget_enable(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    var l_calendar: Int64 = Calendar__s_getInstance_0();
+    if jexc != 0 {
+        return 0;
+    }
+    var l_time: Int64 = jr_newString1(jm_toString_0(Long__new_1(jm_getTimeInMillis_0(l_calendar))));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_put_2__hSS(l_values, jgetf_LASTMODIFIED(EntryData__s_getInstance_0()), l_time);
+    if jexc != 0 {
+        return 0;
+    }
+    return l_values;
+}
+function User__m_toPasswordHashMap_0(v_this: Int64): Int64 {
+    return jm_toHashMap_1__hS(User__uget_password(v_this), User__uget_secret(v_this));
+}
+function User__m_validateSession_1__pO(v_this: Int64, p_weblisketSession: Int64): Int64 {
+    var l_weblisketSession: Int64 = p_weblisketSession;
+    jm_setAuthenticated_0(l_weblisketSession);
+    if jexc != 0 {
+        return 0;
+    }
+    jm_setRole_1__hO(l_weblisketSession, jm_getRole_0(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_setUserName_1__hO(l_weblisketSession, jm_getUserName_0(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function User__m_updateSession_1__pO(v_this: Int64, p_weblisketSession: Int64): Int64 {
+    var l_weblisketSession: Int64 = p_weblisketSession;
+    return 0;
+}
+function User__m_isSessionValid_0(v_this: Int64): Int64 {
+    return 1;
+}
+function User__m_getKey_0(v_this: Int64): Int64 {
+    return User__uget_userName(v_this);
+}
+function User__m_toValidationInfoDoc_0(v_this: Int64): Int64 {
+    return 0;
+}
+function User__m_toValidationInfoNode_1__pO(v_this: Int64, p_document: Int64): Int64 {
+    var l_document: Int64 = p_document;
+    return 0;
+}
+function User__m_getUserConfigurationInterface_0(v_this: Int64): Int64 {
+    return User__uget_userConfigurationInterface(v_this);
+}
+function User__m_setUserConfigurationInterface_1__pO(v_this: Int64, p_userConfigurationInterface: Int64): Int64 {
+    var l_userConfigurationInterface: Int64 = p_userConfigurationInterface;
+    User__uset_userConfigurationInterface(v_this, l_userConfigurationInterface);
+    return 0;
+}
+

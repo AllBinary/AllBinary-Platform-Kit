@@ -1,0 +1,195 @@
+// jpackage org.allbinary.logic.math
+// jclass SmallLongFactory extends Object
+// jfield SmallLongFactory NEGATIVE_MAX POSITIVE_MAX INTEGER_ARRAY STRING_ARRAY MIN lastMin lastNegativeMin
+var SmallLongFactory__sinit: Int64 = 0;
+var SmallLongFactory__sv_instance: Int64 = 0;
+function SmallLongFactory__sget_instance(): Int64 {
+    SmallLongFactory__clinit();
+    return SmallLongFactory__sv_instance;
+}
+function SmallLongFactory__sset_instance(v_v: Int64): Int64 {
+    SmallLongFactory__clinit();
+    SmallLongFactory__sv_instance = v_v;
+    return v_v;
+}
+function SmallLongFactory__clinit(): Int64 {
+    if SmallLongFactory__sinit != 0 {
+        return 0;
+    }
+    SmallLongFactory__sinit = 1;
+    Object__clinit();
+    SmallLongFactory__sv_instance = SmallLongFactory__new_0();
+    return 0;
+}
+function SmallLongFactory__initFields(v_this: Int64): Int64 {
+    SmallLongFactory__uset_NEGATIVE_MAX(v_this, 500);
+    if jexc != 0 {
+        return 0;
+    }
+    SmallLongFactory__uset_POSITIVE_MAX(v_this, 721);
+    if jexc != 0 {
+        return 0;
+    }
+    SmallLongFactory__uset_INTEGER_ARRAY(v_this, jr_newArray(ji(SmallLongFactory__uget_NEGATIVE_MAX(v_this) + SmallLongFactory__uget_POSITIVE_MAX(v_this))));
+    if jexc != 0 {
+        return 0;
+    }
+    SmallLongFactory__uset_STRING_ARRAY(v_this, jr_newArray(ji(SmallLongFactory__uget_NEGATIVE_MAX(v_this) + SmallLongFactory__uget_POSITIVE_MAX(v_this))));
+    if jexc != 0 {
+        return 0;
+    }
+    SmallLongFactory__uset_MIN(v_this, 0);
+    if jexc != 0 {
+        return 0;
+    }
+    SmallLongFactory__uset_lastMin(v_this, 0);
+    if jexc != 0 {
+        return 0;
+    }
+    SmallLongFactory__uset_lastNegativeMin(v_this, 0);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function SmallLongFactory__s_getInstance_0(): Int64 {
+    SmallLongFactory__clinit();
+    return SmallLongFactory__sget_instance();
+}
+function SmallLongFactory__m_initWithRange_2__pII(v_this: Int64, p_value: Int64, p_negativeValue: Int64): Int64 {
+    var l_value: Int64 = p_value;
+    var l_negativeValue: Int64 = p_negativeValue;
+    {
+        var l_index: Int64 = ji(l_value - 1);
+        var v_jfirst_N66454: Bool = true;
+        while true {
+            if !v_jfirst_N66454 {
+                l_index = ji(l_index - 1);
+            }
+            v_jfirst_N66454 = false;
+            if !jk_ge(l_index, SmallLongFactory__uget_lastMin(v_this)) {
+                break;
+            }
+            jr_aset(SmallLongFactory__uget_INTEGER_ARRAY(v_this), ji(l_index + SmallLongFactory__uget_NEGATIVE_MAX(v_this)), Long__new_1(l_index));
+            if jexc != 0 {
+                break;
+            }
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    {
+        var l_index_d1: Int64 = ji(l_negativeValue - 1);
+        var v_jfirst_N66615: Bool = true;
+        while true {
+            if !v_jfirst_N66615 {
+                l_index_d1 = ji(l_index_d1 - 1);
+            }
+            v_jfirst_N66615 = false;
+            if !jk_ge(l_index_d1, SmallLongFactory__uget_lastNegativeMin(v_this)) {
+                break;
+            }
+            jr_aset(SmallLongFactory__uget_INTEGER_ARRAY(v_this), l_index_d1, Long__new_1(ji(0 - l_index_d1)));
+            if jexc != 0 {
+                break;
+            }
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    if SmallLongFactory__uget_lastMin(v_this) < l_value {
+        SmallLongFactory__uset_lastMin(v_this, l_value);
+        SmallLongFactory__uset_MIN(v_this, l_value);
+    }
+    if SmallLongFactory__uget_lastNegativeMin(v_this) < l_negativeValue {
+        SmallLongFactory__uset_lastNegativeMin(v_this, l_negativeValue);
+    }
+    return 0;
+}
+function SmallLongFactory__m_init_0(v_this: Int64): Int64 {
+    if jr_aget(SmallLongFactory__uget_INTEGER_ARRAY(v_this), 0) == 0 {
+        if SmallLongFactory__uget_lastMin(v_this) < SmallLongFactory__uget_POSITIVE_MAX(v_this) || SmallLongFactory__uget_lastNegativeMin(v_this) < SmallLongFactory__uget_NEGATIVE_MAX(v_this) {
+            {
+                var l_index: Int64 = ji(SmallLongFactory__uget_POSITIVE_MAX(v_this) - 1);
+                var v_jfirst_N67075: Bool = true;
+                while true {
+                    if !v_jfirst_N67075 {
+                        l_index = ji(l_index - 1);
+                    }
+                    v_jfirst_N67075 = false;
+                    if !jk_ge(l_index, SmallLongFactory__uget_lastMin(v_this)) {
+                        break;
+                    }
+                    jr_aset(SmallLongFactory__uget_INTEGER_ARRAY(v_this), ji(l_index + SmallLongFactory__uget_NEGATIVE_MAX(v_this)), Long__new_1(l_index));
+                    if jexc != 0 {
+                        break;
+                    }
+                }
+            }
+            if jexc != 0 {
+                return 0;
+            }
+            {
+                var l_index_d1: Int64 = ji(SmallLongFactory__uget_NEGATIVE_MAX(v_this) - 1);
+                var v_jfirst_N67239: Bool = true;
+                while true {
+                    if !v_jfirst_N67239 {
+                        l_index_d1 = ji(l_index_d1 - 1);
+                    }
+                    v_jfirst_N67239 = false;
+                    if !jk_ge(l_index_d1, SmallLongFactory__uget_lastNegativeMin(v_this)) {
+                        break;
+                    }
+                    jr_aset(SmallLongFactory__uget_INTEGER_ARRAY(v_this), l_index_d1, Long__new_1(ji(0 - l_index_d1)));
+                    if jexc != 0 {
+                        break;
+                    }
+                }
+            }
+            if jexc != 0 {
+                return 0;
+            }
+            SmallLongFactory__uset_lastMin(v_this, SmallLongFactory__uget_POSITIVE_MAX(v_this));
+            SmallLongFactory__uset_lastNegativeMin(v_this, SmallLongFactory__uget_NEGATIVE_MAX(v_this));
+        }
+    }
+    return 0;
+}
+function SmallLongFactory__init_0(v_this: Int64): Int64 {
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    SmallLongFactory__initFields(v_this);
+    return 0;
+}
+function SmallLongFactory__new_0(): Int64 {
+    SmallLongFactory__clinit();
+    var v_this: Int64 = jnew(jcid_SmallLongFactory, jsize_SmallLongFactory);
+    SmallLongFactory__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function SmallLongFactory__m_getInstanceNoThrow_1__pL(v_this: Int64, p_index: Int64): Int64 {
+    var l_index: Int64 = p_index;
+    if jladd(l_index, SmallLongFactory__uget_NEGATIVE_MAX(v_this)) > ji(jr_alen(SmallLongFactory__uget_INTEGER_ARRAY(v_this)) - 1) {
+        return jr_aget(SmallLongFactory__uget_INTEGER_ARRAY(v_this), ji((-1) + SmallLongFactory__uget_NEGATIVE_MAX(v_this)));
+    }
+    return jr_aget(SmallLongFactory__uget_INTEGER_ARRAY(v_this), ji(ji(l_index) + SmallLongFactory__uget_NEGATIVE_MAX(v_this)));
+}
+function SmallLongFactory__m_getString_1__pI(v_this: Int64, p_index: Int64): Int64 {
+    var l_index: Int64 = p_index;
+    var l_i: Int64 = ji(l_index + SmallLongFactory__uget_NEGATIVE_MAX(v_this));
+    if jr_aget(SmallLongFactory__uget_STRING_ARRAY(v_this), l_i) == 0 {
+        jr_aset(SmallLongFactory__uget_STRING_ARRAY(v_this), l_i, jm_toString_0(jr_aget(SmallLongFactory__uget_INTEGER_ARRAY(v_this), l_i)));
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    return jr_aget(SmallLongFactory__uget_STRING_ARRAY(v_this), l_i);
+}
+

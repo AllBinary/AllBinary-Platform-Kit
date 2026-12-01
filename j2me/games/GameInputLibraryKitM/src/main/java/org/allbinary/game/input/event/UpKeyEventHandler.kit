@@ -1,0 +1,158 @@
+// jpackage org.allbinary.game.input.event
+// jclass UpKeyEventHandler extends UpKeyEventHandlerBase
+// jfield UpKeyEventHandler playerInputIdFactory
+var UpKeyEventHandler__sinit: Int64 = 0;
+var UpKeyEventHandler__sv_instance: Int64 = 0;
+function UpKeyEventHandler__sget_instance(): Int64 {
+    UpKeyEventHandler__clinit();
+    return UpKeyEventHandler__sv_instance;
+}
+function UpKeyEventHandler__sset_instance(v_v: Int64): Int64 {
+    UpKeyEventHandler__clinit();
+    UpKeyEventHandler__sv_instance = v_v;
+    return v_v;
+}
+var UpKeyEventHandler__sv_instanceArray: Int64 = 0;
+function UpKeyEventHandler__sget_instanceArray(): Int64 {
+    UpKeyEventHandler__clinit();
+    return UpKeyEventHandler__sv_instanceArray;
+}
+function UpKeyEventHandler__sset_instanceArray(v_v: Int64): Int64 {
+    UpKeyEventHandler__clinit();
+    UpKeyEventHandler__sv_instanceArray = v_v;
+    return v_v;
+}
+function UpKeyEventHandler__clinit(): Int64 {
+    if UpKeyEventHandler__sinit != 0 {
+        return 0;
+    }
+    UpKeyEventHandler__sinit = 1;
+    UpKeyEventHandlerBase__clinit();
+    UpKeyEventHandler__sv_instance = UpKeyEventHandler__new_0();
+    UpKeyEventHandler__sv_instanceArray = jr_arrayOfStack(jk_bp0(UpKeyEventHandlerBase__new_0()) && jk_bp(UpKeyEventHandlerBase__new_0()) && jk_bp(UpKeyEventHandlerBase__new_0()) && jk_bp(UpKeyEventHandlerBase__new_0()) && jk_bp(UpKeyEventHandlerBase__new_0()) && jk_bp(UpKeyEventHandlerBase__new_0()));
+    return 0;
+}
+function UpKeyEventHandler__initFields(v_this: Int64): Int64 {
+    UpKeyEventHandler__uset_playerInputIdFactory(v_this, LocalPlayerInputIdFactory__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function UpKeyEventHandler__s_getInstance_0(): Int64 {
+    UpKeyEventHandler__clinit();
+    return UpKeyEventHandler__sget_instance();
+}
+function UpKeyEventHandler__m_getInstanceForDevice_1__pI(v_this: Int64, p_deviceId: Int64): Int64 {
+    var l_deviceId: Int64 = p_deviceId;
+    var l_playerInputId: Int64 = jm_getPlayerForDevice_1__hI(UpKeyEventHandler__uget_playerInputIdFactory(v_this), l_deviceId);
+    if jexc != 0 {
+        return 0;
+    }
+    return jr_aget(UpKeyEventHandler__sget_instanceArray(), l_playerInputId);
+}
+function UpKeyEventHandler__m_getInstanceForPlayer_1__pI(v_this: Int64, p_playerInputId: Int64): Int64 {
+    var l_playerInputId: Int64 = p_playerInputId;
+    return jr_aget(UpKeyEventHandler__sget_instanceArray(), l_playerInputId);
+}
+function UpKeyEventHandler__init_0(v_this: Int64): Int64 {
+    UpKeyEventHandlerBase__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    UpKeyEventHandler__initFields(v_this);
+    return 0;
+}
+function UpKeyEventHandler__new_0(): Int64 {
+    UpKeyEventHandler__clinit();
+    var v_this: Int64 = jnew(jcid_UpKeyEventHandler, jsize_UpKeyEventHandler);
+    UpKeyEventHandler__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function UpKeyEventHandler__m_removeAllListeners_0(v_this: Int64): Int64 {
+    UpKeyEventHandlerBase__m_removeAllListeners_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    {
+        var l_index: Int64 = ji(jr_alen(UpKeyEventHandler__sget_instanceArray()) - 1);
+        var v_jfirst_N67439: Bool = true;
+        while true {
+            if !v_jfirst_N67439 {
+                l_index = ji(l_index - 1);
+            }
+            v_jfirst_N67439 = false;
+            if !jk_ge(l_index, 0) {
+                break;
+            }
+            jm_removeAllListeners_0(jr_aget(UpKeyEventHandler__sget_instanceArray(), l_index));
+            if jexc != 0 {
+                break;
+            }
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function UpKeyEventHandler__m_removeListenerSingleThreaded_1__pO(v_this: Int64, p_eventListenerInterface: Int64): Int64 {
+    var l_eventListenerInterface: Int64 = p_eventListenerInterface;
+    UpKeyEventHandlerBase__m_removeListenerSingleThreaded_1__hO(v_this, l_eventListenerInterface);
+    if jexc != 0 {
+        return 0;
+    }
+    {
+        var l_index: Int64 = ji(jr_alen(UpKeyEventHandler__sget_instanceArray()) - 1);
+        var v_jfirst_N67640: Bool = true;
+        while true {
+            if !v_jfirst_N67640 {
+                l_index = ji(l_index - 1);
+            }
+            v_jfirst_N67640 = false;
+            if !jk_ge(l_index, 0) {
+                break;
+            }
+            jm_removeListenerSingleThreaded_1__hO(jr_aget(UpKeyEventHandler__sget_instanceArray(), l_index), l_eventListenerInterface);
+            if jexc != 0 {
+                break;
+            }
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function UpKeyEventHandler__m_removeListener_1__pO(v_this: Int64, p_eventListenerInterface: Int64): Int64 {
+    var l_eventListenerInterface: Int64 = p_eventListenerInterface;
+    UpKeyEventHandlerBase__m_removeListener_1__hO(v_this, l_eventListenerInterface);
+    if jexc != 0 {
+        return 0;
+    }
+    {
+        var l_index: Int64 = ji(jr_alen(UpKeyEventHandler__sget_instanceArray()) - 1);
+        var v_jfirst_N67872: Bool = true;
+        while true {
+            if !v_jfirst_N67872 {
+                l_index = ji(l_index - 1);
+            }
+            v_jfirst_N67872 = false;
+            if !jk_ge(l_index, 0) {
+                break;
+            }
+            jm_removeListener_1__hO(jr_aget(UpKeyEventHandler__sget_instanceArray(), l_index), l_eventListenerInterface);
+            if jexc != 0 {
+                break;
+            }
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+

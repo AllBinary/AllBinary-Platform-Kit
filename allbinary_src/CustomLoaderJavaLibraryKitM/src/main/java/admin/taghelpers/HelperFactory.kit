@@ -1,0 +1,345 @@
+// jpackage admin.taghelpers
+// jclass HelperFactory extends Object
+// jfield HelperFactory logUtil
+var HelperFactory__sinit: Int64 = 0;
+function HelperFactory__clinit(): Int64 {
+    if HelperFactory__sinit != 0 {
+        return 0;
+    }
+    HelperFactory__sinit = 1;
+    Object__clinit();
+    return 0;
+}
+function HelperFactory__initFields(v_this: Int64): Int64 {
+    HelperFactory__uset_logUtil(v_this, LogUtil__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function HelperFactory__init_0(v_this: Int64): Int64 {
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    HelperFactory__initFields(v_this);
+    return 0;
+}
+function HelperFactory__new_0(): Int64 {
+    HelperFactory__clinit();
+    var v_this: Int64 = jnew(jcid_HelperFactory, jsize_HelperFactory);
+    HelperFactory__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function HelperFactory__s_getInstance_5__pOSSOO(p_abeClientInformation: Int64, p_factoryName: Int64, p_className: Int64, p_hashMap: Int64, p_httpServletRequest: Int64): Int64 {
+    HelperFactory__clinit();
+    var l_abeClientInformation: Int64 = p_abeClientInformation;
+    var l_factoryName: Int64 = p_factoryName;
+    var l_className: Int64 = p_className;
+    var l_hashMap: Int64 = p_hashMap;
+    var l_httpServletRequest: Int64 = p_httpServletRequest;
+    var l_logUtil: Int64 = LogUtil__s_getInstance_0();
+    if jexc != 0 {
+        return 0;
+    }
+    while true {
+        var l_params: Int64 = jr_newArray(2);
+        if jexc != 0 {
+            break;
+        }
+        var l_classes: Int64 = jr_newArray(2);
+        if jexc != 0 {
+            break;
+        }
+        var l_abeFactory: Int64 = AbeFactory__s_getInstance_0();
+        if jexc != 0 {
+            break;
+        }
+        jr_aset(l_classes, 0, jr_classNameOf(l_hashMap));
+        if jexc != 0 {
+            break;
+        }
+        jr_aset(l_classes, 1, jm_getClass_2__hOS(l_abeFactory, l_abeClientInformation, jr_str(jr_lit("javax.servlet.http.HttpServletRequest"))));
+        if jexc != 0 {
+            break;
+        }
+        jr_aset(l_params, 0, l_hashMap);
+        if jexc != 0 {
+            break;
+        }
+        jr_aset(l_params, 1, l_httpServletRequest);
+        if jexc != 0 {
+            break;
+        }
+        var l_anyType: Int64 = jm_getInstance_4__hOSAA(l_abeFactory, l_abeClientInformation, l_className, l_classes, l_params);
+        if jexc != 0 {
+            break;
+        }
+        return l_anyType;
+    }
+    if jexc != 0 && jr_catch(jcid_LicensingException) {
+        var l_e: Int64 = jexc;
+        jexc = 0;
+        var l_error: Int64 = jr_concat(jr_concat(jr_concat(jr_str(jr_lit("Failed To Get Instance Args: HashMap=")), jm_toString_0(l_hashMap)), jr_str(jr_lit(" HttpServletRequest="))), jr_strOf(l_httpServletRequest));
+        if jexc != 0 {
+            return 0;
+        }
+        if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_TAGHELPERFACTORYERROR(LogConfigTypeFactory__s_getInstance_0()))) {
+            jm_put_4__hSSSU(l_logUtil, l_error, jr_concat(l_factoryName, jr_str(jr_lit("->HelperFactory"))), jr_str(jr_lit("getInstance(String, String, HashMap, PageContext)")), l_e);
+            if jexc != 0 {
+                return 0;
+            }
+        }
+        jthrow(l_e);
+        if jexc != 0 {
+            return 0;
+        }
+    } else if jexc != 0 && jr_catch(jcid_Exception) {
+        var l_e_d1: Int64 = jexc;
+        jexc = 0;
+        var l_error_d1: Int64 = jr_str(jr_lit("Failed To Get Instance"));
+        if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_TAGHELPERFACTORYERROR(LogConfigTypeFactory__s_getInstance_0()))) {
+            jm_put_4__hSSSU(l_logUtil, l_error_d1, jr_concat(l_factoryName, jr_str(jr_lit("->HelperFactory"))), jr_str(jr_lit("getInstance(String, String, HashMap, PageContext)")), l_e_d1);
+            if jexc != 0 {
+                return 0;
+            }
+        }
+        return 0;
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function HelperFactory__s_getInstance_5__pOSSOO(p_abeClientInformation: Int64, p_factoryName: Int64, p_className: Int64, p_hashMap: Int64, p_pageContext: Int64): Int64 {
+    HelperFactory__clinit();
+    var l_abeClientInformation: Int64 = p_abeClientInformation;
+    var l_factoryName: Int64 = p_factoryName;
+    var l_className: Int64 = p_className;
+    var l_hashMap: Int64 = p_hashMap;
+    var l_pageContext: Int64 = p_pageContext;
+    var l_logUtil: Int64 = LogUtil__s_getInstance_0();
+    if jexc != 0 {
+        return 0;
+    }
+    while true {
+        var l_params: Int64 = jr_newArray(2);
+        if jexc != 0 {
+            break;
+        }
+        var l_classes: Int64 = jr_newArray(2);
+        if jexc != 0 {
+            break;
+        }
+        var l_abeFactory: Int64 = AbeFactory__s_getInstance_0();
+        if jexc != 0 {
+            break;
+        }
+        jr_aset(l_classes, 0, jr_classNameOf(l_hashMap));
+        if jexc != 0 {
+            break;
+        }
+        jr_aset(l_classes, 1, jm_getClass_2__hOS(l_abeFactory, l_abeClientInformation, jr_str(jr_lit("javax.servlet.jsp.PageContext"))));
+        if jexc != 0 {
+            break;
+        }
+        jr_aset(l_params, 0, l_hashMap);
+        if jexc != 0 {
+            break;
+        }
+        jr_aset(l_params, 1, l_pageContext);
+        if jexc != 0 {
+            break;
+        }
+        var l_anyType: Int64 = jm_getInstance_4__hOSAA(l_abeFactory, l_abeClientInformation, l_className, l_classes, l_params);
+        if jexc != 0 {
+            break;
+        }
+        return l_anyType;
+    }
+    if jexc != 0 && jr_catch(jcid_LicensingException) {
+        var l_e: Int64 = jexc;
+        jexc = 0;
+        if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_TAGHELPERFACTORYERROR(LogConfigTypeFactory__s_getInstance_0()))) {
+            var l_error: Int64 = jr_concat(jr_concat(jr_concat(jr_str(jr_lit("Failed To Get Instance Args: HashMap=")), jm_toString_0(l_hashMap)), jr_str(jr_lit(" PageContext="))), jr_strOf(l_pageContext));
+            if jexc != 0 {
+                return 0;
+            }
+            jm_put_4__hSSSU(l_logUtil, l_error, jr_concat(l_factoryName, jr_str(jr_lit("->HelperFactory"))), jr_str(jr_lit("getInstance(String, String, HashMap, PageContext)")), l_e);
+            if jexc != 0 {
+                return 0;
+            }
+        }
+        jthrow(l_e);
+        if jexc != 0 {
+            return 0;
+        }
+    } else if jexc != 0 && jr_catch(jcid_Exception) {
+        var l_e_d1: Int64 = jexc;
+        jexc = 0;
+        if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_TAGHELPERFACTORYERROR(LogConfigTypeFactory__s_getInstance_0()))) {
+            var l_commonStrings: Int64 = CommonStrings__s_getInstance_0();
+            if jexc != 0 {
+                return 0;
+            }
+            jm_put_4__hSSSU(l_logUtil, jgetf_EXCEPTION(l_commonStrings), jr_concat(l_factoryName, jr_str(jr_lit("->HelperFactory"))), jr_str(jr_lit("getInstance(String, String, HashMap, PageContext)")), l_e_d1);
+            if jexc != 0 {
+                return 0;
+            }
+        }
+        return 0;
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function HelperFactory__s_getInstance_6__pOSSOOO(p_abeClientInformation: Int64, p_factoryName: Int64, p_className: Int64, p_hashMap: Int64, p_specialhashMap: Int64, p_pageContext: Int64): Int64 {
+    HelperFactory__clinit();
+    var l_abeClientInformation: Int64 = p_abeClientInformation;
+    var l_factoryName: Int64 = p_factoryName;
+    var l_className: Int64 = p_className;
+    var l_hashMap: Int64 = p_hashMap;
+    var l_specialhashMap: Int64 = p_specialhashMap;
+    var l_pageContext: Int64 = p_pageContext;
+    var l_logUtil: Int64 = LogUtil__s_getInstance_0();
+    if jexc != 0 {
+        return 0;
+    }
+    while true {
+        var l_params: Int64 = jr_newArray(3);
+        if jexc != 0 {
+            break;
+        }
+        var l_classes: Int64 = jr_newArray(3);
+        if jexc != 0 {
+            break;
+        }
+        var l_abeFactory: Int64 = AbeFactory__s_getInstance_0();
+        if jexc != 0 {
+            break;
+        }
+        jr_aset(l_classes, 0, jr_classNameOf(l_hashMap));
+        if jexc != 0 {
+            break;
+        }
+        jr_aset(l_classes, 1, jr_classNameOf(l_specialhashMap));
+        if jexc != 0 {
+            break;
+        }
+        jr_aset(l_classes, 2, jm_getClass_2__hOS(l_abeFactory, l_abeClientInformation, jr_str(jr_lit("javax.servlet.jsp.PageContext"))));
+        if jexc != 0 {
+            break;
+        }
+        jr_aset(l_params, 0, l_hashMap);
+        if jexc != 0 {
+            break;
+        }
+        jr_aset(l_params, 1, l_specialhashMap);
+        if jexc != 0 {
+            break;
+        }
+        jr_aset(l_params, 2, l_pageContext);
+        if jexc != 0 {
+            break;
+        }
+        var l_anyType: Int64 = jm_getInstance_4__hOSAA(l_abeFactory, l_abeClientInformation, l_className, l_classes, l_params);
+        if jexc != 0 {
+            break;
+        }
+        return l_anyType;
+    }
+    if jexc != 0 && jr_catch(jcid_LicensingException) {
+        var l_e: Int64 = jexc;
+        jexc = 0;
+        if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_TAGHELPERFACTORYERROR(LogConfigTypeFactory__s_getInstance_0()))) {
+            var l_error: Int64 = jr_concat(jr_concat(jr_concat(jr_str(jr_lit("Failed To Get Instance Args: HashMap=")), jm_toString_0(l_hashMap)), jr_str(jr_lit(" PageContext="))), jr_strOf(l_pageContext));
+            if jexc != 0 {
+                return 0;
+            }
+            jm_put_4__hSSSU(l_logUtil, l_error, jr_concat(l_factoryName, jr_str(jr_lit("->HelperFactory"))), jr_str(jr_lit("getInstance(String, String, HashMap, PageContext)")), l_e);
+            if jexc != 0 {
+                return 0;
+            }
+        }
+        jthrow(l_e);
+        if jexc != 0 {
+            return 0;
+        }
+    } else if jexc != 0 && jr_catch(jcid_Exception) {
+        var l_e_d1: Int64 = jexc;
+        jexc = 0;
+        if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_TAGHELPERFACTORYERROR(LogConfigTypeFactory__s_getInstance_0()))) {
+            var l_commonStrings: Int64 = CommonStrings__s_getInstance_0();
+            if jexc != 0 {
+                return 0;
+            }
+            jm_put_4__hSSSU(l_logUtil, jgetf_EXCEPTION(l_commonStrings), jr_concat(l_factoryName, jr_str(jr_lit("->HelperFactory"))), jr_str(jr_lit("getInstance(String, String, HashMap, PageContext)")), l_e_d1);
+            if jexc != 0 {
+                return 0;
+            }
+        }
+        return 0;
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function HelperFactory__s_getInstance_3__pOSS(p_abeClientInformation: Int64, p_factoryName: Int64, p_className: Int64): Int64 {
+    HelperFactory__clinit();
+    var l_abeClientInformation: Int64 = p_abeClientInformation;
+    var l_factoryName: Int64 = p_factoryName;
+    var l_className: Int64 = p_className;
+    var l_logUtil: Int64 = LogUtil__s_getInstance_0();
+    if jexc != 0 {
+        return 0;
+    }
+    while true {
+        var l_anyType: Int64 = jm_getInstance_2__hOS(AbeFactory__s_getInstance_0(), l_abeClientInformation, l_className);
+        if jexc != 0 {
+            break;
+        }
+        return l_anyType;
+    }
+    if jexc != 0 && jr_catch(jcid_LicensingException) {
+        var l_e: Int64 = jexc;
+        jexc = 0;
+        if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_TAGHELPERFACTORYERROR(LogConfigTypeFactory__s_getInstance_0()))) {
+            var l_commonStrings: Int64 = CommonStrings__s_getInstance_0();
+            if jexc != 0 {
+                return 0;
+            }
+            jm_put_4__hSSSU(l_logUtil, jgetf_EXCEPTION(l_commonStrings), jr_concat(l_factoryName, jr_str(jr_lit("->HelperFactory"))), jr_str(jr_lit("getInstance(String, String, HashMap, PageContext)")), l_e);
+            if jexc != 0 {
+                return 0;
+            }
+        }
+        jthrow(l_e);
+        if jexc != 0 {
+            return 0;
+        }
+    } else if jexc != 0 && jr_catch(jcid_Exception) {
+        var l_e_d1: Int64 = jexc;
+        jexc = 0;
+        if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_TAGHELPERFACTORYERROR(LogConfigTypeFactory__s_getInstance_0()))) {
+            var l_commonStrings_d1: Int64 = CommonStrings__s_getInstance_0();
+            if jexc != 0 {
+                return 0;
+            }
+            jm_put_4__hSSSU(l_logUtil, jgetf_EXCEPTION(l_commonStrings_d1), jr_concat(l_factoryName, jr_str(jr_lit("->HelperFactory"))), jr_str(jr_lit("getInstance(String, String, HashMap, PageContext)")), l_e_d1);
+            if jexc != 0 {
+                return 0;
+            }
+        }
+        return 0;
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+

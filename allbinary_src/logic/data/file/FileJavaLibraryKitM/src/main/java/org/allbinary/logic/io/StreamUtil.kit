@@ -1,0 +1,141 @@
+// jpackage org.allbinary.logic.io
+// jclass StreamUtil extends Object
+// jfield StreamUtil logUtil
+var StreamUtil__sinit: Int64 = 0;
+var StreamUtil__sv_instance: Int64 = 0;
+function StreamUtil__sget_instance(): Int64 {
+    StreamUtil__clinit();
+    return StreamUtil__sv_instance;
+}
+function StreamUtil__sset_instance(v_v: Int64): Int64 {
+    StreamUtil__clinit();
+    StreamUtil__sv_instance = v_v;
+    return v_v;
+}
+function StreamUtil__clinit(): Int64 {
+    if StreamUtil__sinit != 0 {
+        return 0;
+    }
+    StreamUtil__sinit = 1;
+    Object__clinit();
+    StreamUtil__sv_instance = StreamUtil__new_0();
+    return 0;
+}
+function StreamUtil__initFields(v_this: Int64): Int64 {
+    StreamUtil__uset_logUtil(v_this, LogUtil__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function StreamUtil__s_getInstance_0(): Int64 {
+    StreamUtil__clinit();
+    return StreamUtil__sget_instance();
+}
+function StreamUtil__init_0(v_this: Int64): Int64 {
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    StreamUtil__initFields(v_this);
+    return 0;
+}
+function StreamUtil__new_0(): Int64 {
+    StreamUtil__clinit();
+    var v_this: Int64 = jnew(jcid_StreamUtil, jsize_StreamUtil);
+    StreamUtil__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function StreamUtil__m_get_3__pOOA(v_this: Int64, p_inputStream: Int64, p_outputStream: Int64, p_buffer: Int64): Int64 {
+    var l_inputStream: Int64 = p_inputStream;
+    var l_outputStream: Int64 = p_outputStream;
+    var l_buffer: Int64 = p_buffer;
+    var l_len: Int64 = 0;
+    while jt(1) {
+        l_len = jm_read_3__hAII(l_inputStream, l_buffer, 0, jr_alen(l_buffer));
+        if jexc != 0 {
+            break;
+        }
+        if l_len != (-1) {
+        } else {
+            break;
+        }
+        jm_write_3__hAII(l_outputStream, l_buffer, 0, l_len);
+        if jexc != 0 {
+            break;
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return l_outputStream;
+}
+function StreamUtil__m_getByteArray_3__pOOA(v_this: Int64, p_inputStream: Int64, p_outputStream2: Int64, p_byteArray: Int64): Int64 {
+    var l_inputStream: Int64 = p_inputStream;
+    var l_outputStream2: Int64 = p_outputStream2;
+    var l_byteArray: Int64 = p_byteArray;
+    var l_outputStream: Int64 = l_outputStream2;
+    while true {
+        jm_get_3__hOOA(v_this, l_inputStream, l_outputStream, l_byteArray);
+        if jexc != 0 {
+            break;
+        }
+        return jm_toByteArray_0(l_outputStream);
+    }
+    if jexc != 0 && jr_catch(jcid_Exception) {
+        var l_e: Int64 = jexc;
+        jexc = 0;
+        jthrow(l_e);
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    {
+        var v_jsave_N69233: Int64 = jexc;
+        jexc = 0;
+        jm_close_1__hO(v_this, l_outputStream);
+        if jexc != 0 {
+            return 0;
+        }
+        if jexc == 0 {
+            jexc = v_jsave_N69233;
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function StreamUtil__m_close_1__pO(v_this: Int64, p_closeable: Int64): Int64 {
+    var l_closeable: Int64 = p_closeable;
+    while true {
+        if l_closeable != 0 {
+            jm_close_0(l_closeable);
+            if jexc != 0 {
+                break;
+            }
+        }
+        return 1;
+    }
+    if jexc != 0 && jr_catch(jcid_Exception) {
+        var l_e: Int64 = jexc;
+        jexc = 0;
+        var l_commonStrings: Int64 = CommonStrings__s_getInstance_0();
+        if jexc != 0 {
+            return 0;
+        }
+        jm_put_4__hSOSU(StreamUtil__uget_logUtil(v_this), jgetf_EXCEPTION(l_commonStrings), v_this, jgetf_CLOSE(l_commonStrings), l_e);
+        if jexc != 0 {
+            return 0;
+        }
+        return 0;
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+

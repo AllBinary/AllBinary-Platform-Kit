@@ -1,0 +1,149 @@
+// jpackage admin.taghelpers
+// jclass OrderHistoryRequestHelper extends TagHelper
+// jfield OrderHistoryRequestHelper logUtil abeClientInformation request id groupId status
+var OrderHistoryRequestHelper__sinit: Int64 = 0;
+function OrderHistoryRequestHelper__clinit(): Int64 {
+    if OrderHistoryRequestHelper__sinit != 0 {
+        return 0;
+    }
+    OrderHistoryRequestHelper__sinit = 1;
+    TagHelper__clinit();
+    return 0;
+}
+function OrderHistoryRequestHelper__initFields(v_this: Int64): Int64 {
+    OrderHistoryRequestHelper__uset_logUtil(v_this, LogUtil__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    OrderHistoryRequestHelper__uset_abeClientInformation(v_this, ServiceClientInformationInterfaceFactory__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function OrderHistoryRequestHelper__init_2(v_this: Int64, p_hashMap: Int64, p_pageContext: Int64): Int64 {
+    var l_hashMap: Int64 = p_hashMap;
+    var l_pageContext: Int64 = p_pageContext;
+    TagHelper__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    OrderHistoryRequestHelper__initFields(v_this);
+    OrderHistoryRequestHelper__uset_request(v_this, jm_getRequest_0(l_pageContext));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_getFormData_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function OrderHistoryRequestHelper__new_2(p_hashMap: Int64, p_pageContext: Int64): Int64 {
+    OrderHistoryRequestHelper__clinit();
+    var v_this: Int64 = jnew(jcid_OrderHistoryRequestHelper, jsize_OrderHistoryRequestHelper);
+    OrderHistoryRequestHelper__init_2(v_this, p_hashMap, p_pageContext);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function OrderHistoryRequestHelper__m_getFormData_0(v_this: Int64): Int64 {
+    OrderHistoryRequestHelper__uset_id(v_this, jm_getParameter_1__hS(OrderHistoryRequestHelper__uget_request(v_this), OrderData__sget_ID()));
+    if jexc != 0 {
+        return 0;
+    }
+    OrderHistoryRequestHelper__uset_groupId(v_this, jm_getParameter_1__hS(OrderHistoryRequestHelper__uget_request(v_this), ShippingMethodData__sget_GROUP()));
+    if jexc != 0 {
+        return 0;
+    }
+    OrderHistoryRequestHelper__uset_status(v_this, jm_getParameter_1__hS(OrderHistoryRequestHelper__uget_request(v_this), OrderHistoryData__sget_STATUS()));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function OrderHistoryRequestHelper__m_setOrderStatus_0(v_this: Int64): Int64 {
+    while true {
+        if jm_compareTo_1__hS(OrderHistoryRequestHelper__uget_groupId(v_this), jgetf_ZERO(CommonPhoneStrings__s_getInstance_0())) != 0 {
+            if jt(jm_isEverythingShipped_1__hS(OrderItemsEntityFactory__s_getInstance_0(), OrderHistoryRequestHelper__uget_id(v_this))) {
+                OrderHistoryRequestHelper__uset_status(v_this, OrderHistoryData__sget_SHIPPED());
+            } else {
+                OrderHistoryRequestHelper__uset_status(v_this, OrderHistoryData__sget_PARTIALLYSHIPPED());
+            }
+        }
+        var l_success: Int64 = jr_concat(jr_str(jr_lit("Status successfully set to: ")), OrderHistoryRequestHelper__uget_status(v_this));
+        jm_setStatus_2__hSS(OrderHistoryEntityFactory__s_getInstance_0(), OrderHistoryRequestHelper__uget_id(v_this), OrderHistoryRequestHelper__uget_status(v_this));
+        if jexc != 0 {
+            break;
+        }
+        if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0()))) {
+            jm_putF_3__hSOS(OrderHistoryRequestHelper__uget_logUtil(v_this), jr_str(jr_lit("Success")), v_this, jr_str(jr_lit("setOrderStatus()")));
+            if jexc != 0 {
+                break;
+            }
+        }
+        return l_success;
+    }
+    if jexc != 0 && jr_catch(jcid_Exception) {
+        var l_e: Int64 = jexc;
+        jexc = 0;
+        var l_error: Int64 = jr_str(jr_lit("Failed to set order status"));
+        if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()))) {
+            jm_put_4__hSOSU(OrderHistoryRequestHelper__uget_logUtil(v_this), jgetf_EXCEPTION(OrderHistoryRequestHelper__uget_commonStrings(v_this)), v_this, jr_str(jr_lit("setOrderStatus()")), l_e);
+            if jexc != 0 {
+                return 0;
+            }
+        }
+        return l_error;
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function OrderHistoryRequestHelper__m_setOrderStatus_1__pS(v_this: Int64, p_newStatus: Int64): Int64 {
+    var l_newStatus: Int64 = p_newStatus;
+    while true {
+        if l_newStatus == 0 {
+            l_newStatus = OrderHistoryRequestHelper__uget_status(v_this);
+        }
+        var l_success: Int64 = jr_concat(jr_str(jr_lit("Status successfully set to: ")), l_newStatus);
+        jm_setStatus_2__hSS(OrderHistoryEntityFactory__s_getInstance_0(), OrderHistoryRequestHelper__uget_id(v_this), l_newStatus);
+        if jexc != 0 {
+            break;
+        }
+        var l_orderHistory: Int64 = jm_getOrder_1__hS(OrderHistoryEntityFactory__s_getInstance_0(), OrderHistoryRequestHelper__uget_id(v_this));
+        if jexc != 0 {
+            break;
+        }
+        jm_process_0(OrderStatusEmail__new_2(OrderHistoryRequestHelper__uget_abeClientInformation(v_this), l_orderHistory));
+        if jexc != 0 {
+            break;
+        }
+        if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0()))) {
+            jm_putF_3__hSOS(OrderHistoryRequestHelper__uget_logUtil(v_this), jr_str(jr_lit("Success")), v_this, jr_str(jr_lit("setOrderStatus()")));
+            if jexc != 0 {
+                break;
+            }
+        }
+        return l_success;
+    }
+    if jexc != 0 && jr_catch(jcid_Exception) {
+        var l_e: Int64 = jexc;
+        jexc = 0;
+        var l_error: Int64 = jr_str(jr_lit("Failed to view order table"));
+        if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()))) {
+            jm_put_4__hSOSU(OrderHistoryRequestHelper__uget_logUtil(v_this), jgetf_EXCEPTION(OrderHistoryRequestHelper__uget_commonStrings(v_this)), v_this, jr_str(jr_lit("setOrderStatus(newStatus)")), l_e);
+            if jexc != 0 {
+                return 0;
+            }
+        }
+        return l_error;
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+

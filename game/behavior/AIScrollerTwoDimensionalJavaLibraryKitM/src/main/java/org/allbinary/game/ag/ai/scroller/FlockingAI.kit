@@ -1,0 +1,150 @@
+// jpackage org.allbinary.game.ag.ai.scroller
+// jclass FlockingAI extends BasicAI
+// jfield FlockingAI allowedDistance
+var FlockingAI__sinit: Int64 = 0;
+function FlockingAI__clinit(): Int64 {
+    if FlockingAI__sinit != 0 {
+        return 0;
+    }
+    FlockingAI__sinit = 1;
+    BasicAI__clinit();
+    return 0;
+}
+function FlockingAI__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function FlockingAI__init_3(v_this: Int64, p_hashtable: Int64, p_ownerLayerInterface: Int64, p_gameInput: Int64): Int64 {
+    var l_hashtable: Int64 = p_hashtable;
+    var l_ownerLayerInterface: Int64 = p_ownerLayerInterface;
+    var l_gameInput: Int64 = p_gameInput;
+    BasicAI__init_2(v_this, l_ownerLayerInterface, l_gameInput);
+    if jexc != 0 {
+        return 0;
+    }
+    FlockingAI__initFields(v_this);
+    var l_allowedDistance: Int64 = jm_get_1__hU(l_hashtable, BasePatrolAI__sget_MAX_DISTANCE());
+    if jexc != 0 {
+        return 0;
+    }
+    FlockingAI__uset_allowedDistance(v_this, jm_intValue_0(l_allowedDistance));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function FlockingAI__new_3(p_hashtable: Int64, p_ownerLayerInterface: Int64, p_gameInput: Int64): Int64 {
+    FlockingAI__clinit();
+    var v_this: Int64 = jnew(jcid_FlockingAI, jsize_FlockingAI);
+    FlockingAI__init_3(v_this, p_hashtable, p_ownerLayerInterface, p_gameInput);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function FlockingAI__m_processAI_1__pO(v_this: Int64, p_allBinaryLayerManager: Int64): Int64 {
+    var l_allBinaryLayerManager: Int64 = p_allBinaryLayerManager;
+    var l_maxDistance: Int64 = 0;
+    var l_farAllbinaryLayer: Int64 = AllBinaryLayer__sget_NULL_ALLBINARY_LAYER();
+    var l_groupLayerManagerListener: Int64 = GroupLayerManagerListener__s_getInstance_0();
+    if jexc != 0 {
+        return 0;
+    }
+    var l_list: Int64 = jm_getList_1__hU(l_groupLayerManagerListener, jgetf_ENEMY(BasicGroupFactory__s_getInstance_0()));
+    if jexc != 0 {
+        return 0;
+    }
+    var l_size: Int64 = jm_size_0(l_list);
+    if jexc != 0 {
+        return 0;
+    }
+    var l_allBinaryLayer: Int64 = 0;
+    var l_ownerLayerInterface: Int64 = 0;
+    {
+        var l_index: Int64 = 0;
+        var v_jfirst_N80771: Bool = true;
+        while true {
+            if !v_jfirst_N80771 {
+                l_index = ji(l_index + 1);
+            }
+            v_jfirst_N80771 = false;
+            if !(l_index < l_size) {
+                break;
+            }
+            l_allBinaryLayer = jm_get_1__hI(l_list, l_index);
+            if jexc != 0 {
+                break;
+            }
+            if jm_getType_0(l_allBinaryLayer) != WeaponLayer__s_getStaticType_0() {
+                var l_distance: Int64 = jm_getXYDistance_1__hO(v_this, l_allBinaryLayer);
+                if jexc != 0 {
+                    break;
+                }
+                if l_distance > l_maxDistance {
+                    l_maxDistance = l_distance;
+                    l_farAllbinaryLayer = l_allBinaryLayer;
+                    if l_distance > FlockingAI__uget_allowedDistance(v_this) {
+                        break;
+                    }
+                }
+            }
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    if l_maxDistance > FlockingAI__uget_allowedDistance(v_this) {
+        if l_farAllbinaryLayer != AllBinaryLayer__sget_NULL_ALLBINARY_LAYER() {
+            l_ownerLayerInterface = jm_getOwnerLayerInterface_0(v_this);
+            if jexc != 0 {
+                return 0;
+            }
+            if jm_getXP_0(l_farAllbinaryLayer) < jm_getXP_0(l_ownerLayerInterface) {
+                jm_processKeyAI_1__hU(v_this, Canvas__sget_LEFT());
+                if jexc != 0 {
+                    return 0;
+                }
+            } else if jm_getXP_0(l_farAllbinaryLayer) > jm_getXP_0(l_ownerLayerInterface) {
+                jm_processKeyAI_1__hU(v_this, Canvas__sget_RIGHT());
+                if jexc != 0 {
+                    return 0;
+                }
+            } else if jm_getYP_0(l_farAllbinaryLayer) > jm_getYP_0(l_ownerLayerInterface) {
+                jm_processKeyAI_1__hU(v_this, Canvas__sget_UP());
+                if jexc != 0 {
+                    return 0;
+                }
+            } else if jm_getYP_0(l_farAllbinaryLayer) < jm_getYP_0(l_ownerLayerInterface) {
+                jm_processKeyAI_1__hU(v_this, Canvas__sget_DOWN());
+                if jexc != 0 {
+                    return 0;
+                }
+            }
+        }
+    }
+    return 0;
+}
+function FlockingAI__m_getXYDistance_1__pO(v_this: Int64, p_allBinaryLayer: Int64): Int64 {
+    var l_allBinaryLayer: Int64 = p_allBinaryLayer;
+    var l_ownerLayerInterface: Int64 = jm_getOwnerLayerInterface_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    var l_xTotalDistance: Int64 = ji(ji(jm_getXP_0(l_allBinaryLayer) + jm_getHalfWidth_0(l_allBinaryLayer)) - ji(jm_getXP_0(l_ownerLayerInterface) + jm_getHalfWidth_0(l_ownerLayerInterface)));
+    if jexc != 0 {
+        return 0;
+    }
+    var l_yTotalDistance: Int64 = ji(ji(jm_getYP_0(l_allBinaryLayer) + jm_getHalfHeight_0(l_allBinaryLayer)) - ji(jm_getYP_0(l_ownerLayerInterface) + jm_getHalfHeight_0(l_ownerLayerInterface)));
+    if jexc != 0 {
+        return 0;
+    }
+    var l_mathUtil: Int64 = MathUtil__s_getInstance_0();
+    if jexc != 0 {
+        return 0;
+    }
+    var l_totalDistance: Int64 = ji(jm_abs_1__hI(l_mathUtil, l_xTotalDistance) + jm_abs_1__hI(l_mathUtil, l_yTotalDistance));
+    if jexc != 0 {
+        return 0;
+    }
+    return l_totalDistance;
+}
+

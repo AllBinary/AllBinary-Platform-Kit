@@ -1,0 +1,78 @@
+// jpackage org.allbinary.input.automation.module.generic
+// jclass InputAutomationGenericModuleServiceFactory extends InputAutomationModuleServiceFactory
+// jfield InputAutomationGenericModuleServiceFactory logUtil
+var InputAutomationGenericModuleServiceFactory__sinit: Int64 = 0;
+var InputAutomationGenericModuleServiceFactory__sv_inputAutomationGenericModuleServiceFactory: Int64 = 0;
+function InputAutomationGenericModuleServiceFactory__sget_inputAutomationGenericModuleServiceFactory(): Int64 {
+    InputAutomationGenericModuleServiceFactory__clinit();
+    return InputAutomationGenericModuleServiceFactory__sv_inputAutomationGenericModuleServiceFactory;
+}
+function InputAutomationGenericModuleServiceFactory__sset_inputAutomationGenericModuleServiceFactory(v_v: Int64): Int64 {
+    InputAutomationGenericModuleServiceFactory__clinit();
+    InputAutomationGenericModuleServiceFactory__sv_inputAutomationGenericModuleServiceFactory = v_v;
+    return v_v;
+}
+function InputAutomationGenericModuleServiceFactory__clinit(): Int64 {
+    if InputAutomationGenericModuleServiceFactory__sinit != 0 {
+        return 0;
+    }
+    InputAutomationGenericModuleServiceFactory__sinit = 1;
+    InputAutomationModuleServiceFactory__clinit();
+    InputAutomationGenericModuleServiceFactory__sv_inputAutomationGenericModuleServiceFactory = InputAutomationGenericModuleServiceFactory__new_0();
+    return 0;
+}
+function InputAutomationGenericModuleServiceFactory__initFields(v_this: Int64): Int64 {
+    InputAutomationGenericModuleServiceFactory__uset_logUtil(v_this, LogUtil__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function InputAutomationGenericModuleServiceFactory__init_0(v_this: Int64): Int64 {
+    InputAutomationModuleServiceFactory__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    InputAutomationGenericModuleServiceFactory__initFields(v_this);
+    while true {
+        var l_inputAutomationModuleInterfaceArray: Int64 = jr_newArray(1);
+        if jexc != 0 {
+            break;
+        }
+        jr_aset(l_inputAutomationModuleInterfaceArray, 0, GenericModuleFactory__new_0());
+        if jexc != 0 {
+            break;
+        }
+        jm_setInputAutomationModuleInterfaceArray_1__hA(v_this, l_inputAutomationModuleInterfaceArray);
+        if jexc != 0 {
+            break;
+        }
+        break;
+    }
+    if jexc != 0 && jr_catch(jcid_Exception) {
+        var l_e: Int64 = jexc;
+        jexc = 0;
+        jm_put_4__hSOSU(InputAutomationGenericModuleServiceFactory__uget_logUtil(v_this), jgetf_EXCEPTION(InputAutomationGenericModuleServiceFactory__uget_commonStrings(v_this)), v_this, jgetf_CONSTRUCTOR(InputAutomationGenericModuleServiceFactory__uget_commonStrings(v_this)), l_e);
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function InputAutomationGenericModuleServiceFactory__new_0(): Int64 {
+    InputAutomationGenericModuleServiceFactory__clinit();
+    var v_this: Int64 = jnew(jcid_InputAutomationGenericModuleServiceFactory, jsize_InputAutomationGenericModuleServiceFactory);
+    InputAutomationGenericModuleServiceFactory__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function InputAutomationGenericModuleServiceFactory__s_getInstance_0(): Int64 {
+    InputAutomationGenericModuleServiceFactory__clinit();
+    return InputAutomationGenericModuleServiceFactory__sget_inputAutomationGenericModuleServiceFactory();
+}
+

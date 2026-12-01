@@ -1,0 +1,77 @@
+// jpackage org.allbinary.input.motion.button
+// jclass TouchButtonsListBuilder extends BaseTouchInput
+// jfield TouchButtonsListBuilder baseTouchInputList
+var TouchButtonsListBuilder__sinit: Int64 = 0;
+function TouchButtonsListBuilder__clinit(): Int64 {
+    if TouchButtonsListBuilder__sinit != 0 {
+        return 0;
+    }
+    TouchButtonsListBuilder__sinit = 1;
+    BaseTouchInput__clinit();
+    return 0;
+}
+function TouchButtonsListBuilder__initFields(v_this: Int64): Int64 {
+    TouchButtonsListBuilder__uset_baseTouchInputList(v_this, BasicArrayListD__new_0());
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function TouchButtonsListBuilder__init_0(v_this: Int64): Int64 {
+    BaseTouchInput__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return TouchButtonsListBuilder__initFields(v_this);
+}
+function TouchButtonsListBuilder__new_0(): Int64 {
+    TouchButtonsListBuilder__clinit();
+    var v_this: Int64 = jnew(jcid_TouchButtonsListBuilder, jsize_TouchButtonsListBuilder);
+    TouchButtonsListBuilder__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function TouchButtonsListBuilder__m_addList_1__pO(v_this: Int64, p_list: Int64): Int64 {
+    var l_list: Int64 = p_list;
+    var l_size: Int64 = jm_size_0(TouchButtonsListBuilder__uget_baseTouchInputList(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    var l_baseTouchInput: Int64 = 0;
+    {
+        var l_index: Int64 = 0;
+        var v_jfirst_N66811: Bool = true;
+        while true {
+            if !v_jfirst_N66811 {
+                l_index = ji(l_index + 1);
+            }
+            v_jfirst_N66811 = false;
+            if !(l_index < l_size) {
+                break;
+            }
+            l_baseTouchInput = jm_get_1__hI(TouchButtonsListBuilder__uget_baseTouchInputList(v_this), l_index);
+            if jexc != 0 {
+                break;
+            }
+            jm_addAllList_1__hU(l_list, jm_getList_0(l_baseTouchInput));
+            if jexc != 0 {
+                break;
+            }
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function TouchButtonsListBuilder__m_add_1__pO(v_this: Int64, p_baseTouchInput: Int64): Int64 {
+    var l_baseTouchInput: Int64 = p_baseTouchInput;
+    jm_add_1__hO(TouchButtonsListBuilder__uget_baseTouchInputList(v_this), l_baseTouchInput);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+

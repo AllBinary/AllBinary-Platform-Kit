@@ -1,0 +1,66 @@
+// jpackage org.allbinary.logic.math.vector
+// jclass AxisMathVectorUtil extends Object
+// jfield AxisMathVectorUtil noDecimalTrigTable
+var AxisMathVectorUtil__sinit: Int64 = 0;
+var AxisMathVectorUtil__sv_instance: Int64 = 0;
+function AxisMathVectorUtil__sget_instance(): Int64 {
+    AxisMathVectorUtil__clinit();
+    return AxisMathVectorUtil__sv_instance;
+}
+function AxisMathVectorUtil__sset_instance(v_v: Int64): Int64 {
+    AxisMathVectorUtil__clinit();
+    AxisMathVectorUtil__sv_instance = v_v;
+    return v_v;
+}
+function AxisMathVectorUtil__clinit(): Int64 {
+    if AxisMathVectorUtil__sinit != 0 {
+        return 0;
+    }
+    AxisMathVectorUtil__sinit = 1;
+    Object__clinit();
+    AxisMathVectorUtil__sv_instance = AxisMathVectorUtil__new_0();
+    return 0;
+}
+function AxisMathVectorUtil__initFields(v_this: Int64): Int64 {
+    AxisMathVectorUtil__uset_noDecimalTrigTable(v_this, NoDecimalTrigTable__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function AxisMathVectorUtil__init_0(v_this: Int64): Int64 {
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return AxisMathVectorUtil__initFields(v_this);
+}
+function AxisMathVectorUtil__new_0(): Int64 {
+    AxisMathVectorUtil__clinit();
+    var v_this: Int64 = jnew(jcid_AxisMathVectorUtil, jsize_AxisMathVectorUtil);
+    AxisMathVectorUtil__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function AxisMathVectorUtil__s_getInstance_0(): Int64 {
+    AxisMathVectorUtil__clinit();
+    return AxisMathVectorUtil__sget_instance();
+}
+function AxisMathVectorUtil__m_calculateX_2__pLI(v_this: Int64, p_magnitude: Int64, p_angle: Int64): Int64 {
+    var l_magnitude: Int64 = p_magnitude;
+    var l_angle: Int64 = p_angle;
+    return jldiv(jlmul(l_magnitude, jm_cos_1__hI(AxisMathVectorUtil__uget_noDecimalTrigTable(v_this), l_angle)), 10);
+}
+function AxisMathVectorUtil__m_calculateY_2__pLI(v_this: Int64, p_magnitude: Int64, p_angle: Int64): Int64 {
+    var l_magnitude: Int64 = p_magnitude;
+    var l_angle: Int64 = p_angle;
+    return jldiv(jlmul(l_magnitude, jm_sin_1__hI(AxisMathVectorUtil__uget_noDecimalTrigTable(v_this), l_angle)), 10);
+}
+function AxisMathVectorUtil__m_calculateZ_2__pLI(v_this: Int64, p_magnitude: Int64, p_otherAngle: Int64): Int64 {
+    var l_magnitude: Int64 = p_magnitude;
+    var l_otherAngle: Int64 = p_otherAngle;
+    return jldiv(jlmul(l_magnitude, jm_sin_1__hI(AxisMathVectorUtil__uget_noDecimalTrigTable(v_this), l_otherAngle)), 10);
+}
+

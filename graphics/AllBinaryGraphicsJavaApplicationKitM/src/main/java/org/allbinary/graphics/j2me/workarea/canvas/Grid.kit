@@ -1,0 +1,103 @@
+// jpackage org.allbinary.graphics.j2me.workarea.canvas
+// jclass Grid extends Object
+// jfield Grid grid isGridOn isGridPossible zoom isChanged
+var Grid__sinit: Int64 = 0;
+function Grid__clinit(): Int64 {
+    if Grid__sinit != 0 {
+        return 0;
+    }
+    Grid__sinit = 1;
+    Object__clinit();
+    return 0;
+}
+function Grid__initFields(v_this: Int64): Int64 {
+    Grid__uset_isGridOn(v_this, 1);
+    if jexc != 0 {
+        return 0;
+    }
+    Grid__uset_isGridPossible(v_this, 0);
+    if jexc != 0 {
+        return 0;
+    }
+    Grid__uset_zoom(v_this, 3);
+    if jexc != 0 {
+        return 0;
+    }
+    Grid__uset_isChanged(v_this, 1);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function Grid__init_0(v_this: Int64): Int64 {
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    Grid__initFields(v_this);
+    return 0;
+}
+function Grid__new_0(): Int64 {
+    Grid__clinit();
+    var v_this: Int64 = jnew(jcid_Grid, jsize_Grid);
+    Grid__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function Grid__init_1(v_this: Int64, p_grid: Int64): Int64 {
+    var l_grid: Int64 = p_grid;
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    Grid__initFields(v_this);
+    Grid__uset_grid(v_this, jgetf_grid(l_grid));
+    jm_showGrid_1__hU(v_this, jgetf_isGridOn(l_grid));
+    if jexc != 0 {
+        return 0;
+    }
+    Grid__uset_isGridPossible(v_this, jgetf_isGridPossible(l_grid));
+    jm_setZoom_1__hI(v_this, jm_getZoom_0(l_grid));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function Grid__new_1(p_grid: Int64): Int64 {
+    Grid__clinit();
+    var v_this: Int64 = jnew(jcid_Grid, jsize_Grid);
+    Grid__init_1(v_this, p_grid);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function Grid__m_isGridOn_0(v_this: Int64): Int64 {
+    return Grid__uget_isGridOn(v_this);
+}
+function Grid__m_isGridPossible_0(v_this: Int64): Int64 {
+    return Grid__uget_isGridPossible(v_this);
+}
+function Grid__m_getGrid_0(v_this: Int64): Int64 {
+    return Grid__uget_grid(v_this);
+}
+function Grid__m_getZoom_0(v_this: Int64): Int64 {
+    return Grid__uget_zoom(v_this);
+}
+function Grid__m_showGrid_1__pZ(v_this: Int64, p_value: Int64): Int64 {
+    var l_value: Int64 = p_value;
+    Grid__uset_isGridOn(v_this, l_value);
+    return 0;
+}
+function Grid__m_setZoom_1__pI(v_this: Int64, p_zoom: Int64): Int64 {
+    var l_zoom: Int64 = p_zoom;
+    Grid__uset_zoom(v_this, l_zoom);
+    if Grid__uget_zoom(v_this) < 1 {
+        l_zoom = 1;
+    }
+    Grid__uset_isChanged(v_this, 1);
+    return 0;
+}
+

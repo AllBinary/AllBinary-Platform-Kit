@@ -1,0 +1,47 @@
+// jpackage org.allbinary.game.score
+// jclass HighScoreCommandsFactory extends HighScoreCommandsBaseFactory
+var HighScoreCommandsFactory__sinit: Int64 = 0;
+var HighScoreCommandsFactory__sv_instance: Int64 = 0;
+function HighScoreCommandsFactory__sget_instance(): Int64 {
+    HighScoreCommandsFactory__clinit();
+    return HighScoreCommandsFactory__sv_instance;
+}
+function HighScoreCommandsFactory__sset_instance(v_v: Int64): Int64 {
+    HighScoreCommandsFactory__clinit();
+    HighScoreCommandsFactory__sv_instance = v_v;
+    return v_v;
+}
+function HighScoreCommandsFactory__clinit(): Int64 {
+    if HighScoreCommandsFactory__sinit != 0 {
+        return 0;
+    }
+    HighScoreCommandsFactory__sinit = 1;
+    HighScoreCommandsBaseFactory__clinit();
+    HighScoreCommandsFactory__sv_instance = HighScoreCommandsFactory__new_0();
+    return 0;
+}
+function HighScoreCommandsFactory__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function HighScoreCommandsFactory__s_getInstance_0(): Int64 {
+    HighScoreCommandsFactory__clinit();
+    return HighScoreCommandsFactory__sget_instance();
+}
+function HighScoreCommandsFactory__init_0(v_this: Int64): Int64 {
+    HighScoreCommandsBaseFactory__init_1(v_this, jr_arrayOfStack(jk_bp0(jgetf_PERSONAL(HighScoreCommands__s_getInstance_0())) && jk_bp(jgetf_WORLD(HighScoreCommands__s_getInstance_0()))));
+    if jexc != 0 {
+        return 0;
+    }
+    HighScoreCommandsFactory__initFields(v_this);
+    return 0;
+}
+function HighScoreCommandsFactory__new_0(): Int64 {
+    HighScoreCommandsFactory__clinit();
+    var v_this: Int64 = jnew(jcid_HighScoreCommandsFactory, jsize_HighScoreCommandsFactory);
+    HighScoreCommandsFactory__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+

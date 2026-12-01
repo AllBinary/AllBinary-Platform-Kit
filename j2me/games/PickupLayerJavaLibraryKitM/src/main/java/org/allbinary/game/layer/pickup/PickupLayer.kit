@@ -1,0 +1,167 @@
+// jpackage org.allbinary.game.layer.pickup
+// jclass PickupLayer extends MultiPlayerGameLayer implements PickedUpLayerInterface PickupableInterface
+// jfield PickupLayer pickedUpLayerInterfaceFactoryInterface destroyed animationInterface
+var PickupLayer__sinit: Int64 = 0;
+function PickupLayer__clinit(): Int64 {
+    if PickupLayer__sinit != 0 {
+        return 0;
+    }
+    PickupLayer__sinit = 1;
+    MultiPlayerGameLayer__clinit();
+    return 0;
+}
+function PickupLayer__initFields(v_this: Int64): Int64 {
+    PickupLayer__uset_pickedUpLayerInterfaceFactoryInterface(v_this, CountedPickedUpLayerInterfaceFactory__sget_NULL_COUNTED_PICKUP_LAYER_FACTORY());
+    if jexc != 0 {
+        return 0;
+    }
+    PickupLayer__uset_animationInterface(v_this, jm_getInstance_1__hI(NullAnimationFactory__s_getFactoryInstance_0(), 0));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function PickupLayer__init_7(v_this: Int64, p_name: Int64, p_remoteInfo: Int64, p_total: Int64, p_pickedUpLayerInterfaceFactoryInterface: Int64, p_animationInterface: Int64, p_rectangle: Int64, p_viewPosition: Int64): Int64 {
+    var l_name: Int64 = p_name;
+    var l_remoteInfo: Int64 = p_remoteInfo;
+    var l_total: Int64 = p_total;
+    var l_pickedUpLayerInterfaceFactoryInterface: Int64 = p_pickedUpLayerInterfaceFactoryInterface;
+    var l_animationInterface: Int64 = p_animationInterface;
+    var l_rectangle: Int64 = p_rectangle;
+    var l_viewPosition: Int64 = p_viewPosition;
+    MultiPlayerGameLayer__init_5(v_this, l_remoteInfo, jgetf_NONE_ARRAY(BasicGroupFactory__s_getInstance_0()), l_name, l_rectangle, l_viewPosition);
+    if jexc != 0 {
+        return 0;
+    }
+    PickupLayer__initFields(v_this);
+    jm_setCollidableInferface_1__hU(v_this, jm_createBehavior_0(CollidableAlwaysPickupNeverCollideBehaviorFactory__s_getInstance_0()));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_setLayerWidth_1__hI(v_this, 10);
+    if jexc != 0 {
+        return 0;
+    }
+    jm_setLayerHeight_1__hI(v_this, 10);
+    if jexc != 0 {
+        return 0;
+    }
+    jm_init_2__hOO(v_this, l_pickedUpLayerInterfaceFactoryInterface, l_animationInterface);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function PickupLayer__new_7(p_name: Int64, p_remoteInfo: Int64, p_total: Int64, p_pickedUpLayerInterfaceFactoryInterface: Int64, p_animationInterface: Int64, p_rectangle: Int64, p_viewPosition: Int64): Int64 {
+    PickupLayer__clinit();
+    var v_this: Int64 = jnew(jcid_PickupLayer, jsize_PickupLayer);
+    PickupLayer__init_7(v_this, p_name, p_remoteInfo, p_total, p_pickedUpLayerInterfaceFactoryInterface, p_animationInterface, p_rectangle, p_viewPosition);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function PickupLayer__m_init_2__pOO(v_this: Int64, p_pickedUpLayerInterfaceFactoryInterface: Int64, p_animationInterface: Int64): Int64 {
+    var l_pickedUpLayerInterfaceFactoryInterface: Int64 = p_pickedUpLayerInterfaceFactoryInterface;
+    var l_animationInterface: Int64 = p_animationInterface;
+    PickupLayer__uset_pickedUpLayerInterfaceFactoryInterface(v_this, l_pickedUpLayerInterfaceFactoryInterface);
+    PickupLayer__uset_animationInterface(v_this, l_animationInterface);
+    jm_setDestroyed_1__hZ(v_this, 0);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function PickupLayer__m_initXYZ_3__pIII(v_this: Int64, p_x: Int64, p_y: Int64, p_z: Int64): Int64 {
+    var l_x: Int64 = p_x;
+    var l_y: Int64 = p_y;
+    var l_z: Int64 = p_z;
+    jm_setPosition_3__hIII(v_this, l_x, l_y, l_z);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function PickupLayer__m_paint_1__pO(v_this: Int64, p_graphics: Int64): Int64 {
+    var l_graphics: Int64 = p_graphics;
+    var l_viewPosition: Int64 = jm_getViewPosition_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    var l_viewX: Int64 = jm_getX_0(l_viewPosition);
+    if jexc != 0 {
+        return 0;
+    }
+    var l_viewY: Int64 = jm_getY_0(l_viewPosition);
+    if jexc != 0 {
+        return 0;
+    }
+    jm_paintXY_3__hOII(PickupLayer__uget_animationInterface(v_this), l_graphics, l_viewX, l_viewY);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function PickupLayer__m_paintThreed_1__pO(v_this: Int64, p_graphics: Int64): Int64 {
+    var l_graphics: Int64 = p_graphics;
+    var l_viewPosition: Int64 = jm_getViewPosition_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    var l_viewX: Int64 = jm_getX_0(l_viewPosition);
+    if jexc != 0 {
+        return 0;
+    }
+    var l_viewY: Int64 = jm_getY_0(l_viewPosition);
+    if jexc != 0 {
+        return 0;
+    }
+    jm_paintThreedXYZ_4__hOIII(PickupLayer__uget_animationInterface(v_this), l_graphics, l_viewX, l_viewY, 3);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function PickupLayer__m_getPickedUpLayerInterfaceFactoryInterface_0(v_this: Int64): Int64 {
+    return PickupLayer__uget_pickedUpLayerInterfaceFactoryInterface(v_this);
+}
+function PickupLayer__m_setPickedUp_0(v_this: Int64): Int64 {
+    jm_setDestroyed_1__hZ(v_this, 1);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function PickupLayer__m_isDestroyed_0(v_this: Int64): Int64 {
+    return PickupLayer__uget_destroyed(v_this);
+}
+function PickupLayer__m_setDestroyed_1__pZ(v_this: Int64, p_destroyed: Int64): Int64 {
+    var l_destroyed: Int64 = p_destroyed;
+    PickupLayer__uset_destroyed(v_this, l_destroyed);
+    if jt(jm_isDestroyed_0(v_this)) {
+        jm_add_1__hO(DestroyedLayerProcessor__s_getInstance_0(), v_this);
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    return 0;
+}
+function PickupLayer__m_damage_2__pII(v_this: Int64, p_damage: Int64, p_damageType: Int64): Int64 {
+    var l_damage: Int64 = p_damage;
+    var l_damageType: Int64 = p_damageType;
+    return 0;
+}
+function PickupLayer__m_getDamage_1__pI(v_this: Int64, p_damageType: Int64): Int64 {
+    var l_damageType: Int64 = p_damageType;
+    return 0;
+}
+function PickupLayer__m_set_1__pO(v_this: Int64, p_gl: Int64): Int64 {
+    var l_gl: Int64 = p_gl;
+    var l_openGLSurfaceChangedInterface: Int64 = PickupLayer__uget_animationInterface(v_this);
+    jm_set_1__hO(l_openGLSurfaceChangedInterface, l_gl);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+

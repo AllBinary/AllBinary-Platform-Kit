@@ -1,0 +1,117 @@
+// jpackage org.allbinary.logic.string
+// jclass StringUtil extends Object
+// jfield StringUtil INIT_STRING NULL_STRING EMPTY_STRING ONE_EMPTY_STRING_ARRAY ONE_EMPTY_STRING_ARRAY_OF_ARRAYS stringArray
+var StringUtil__sinit: Int64 = 0;
+var StringUtil__sv_instance: Int64 = 0;
+function StringUtil__sget_instance(): Int64 {
+    StringUtil__clinit();
+    return StringUtil__sv_instance;
+}
+function StringUtil__sset_instance(v_v: Int64): Int64 {
+    StringUtil__clinit();
+    StringUtil__sv_instance = v_v;
+    return v_v;
+}
+function StringUtil__clinit(): Int64 {
+    if StringUtil__sinit != 0 {
+        return 0;
+    }
+    StringUtil__sinit = 1;
+    Object__clinit();
+    StringUtil__sv_instance = StringUtil__new_0();
+    return 0;
+}
+function StringUtil__initFields(v_this: Int64): Int64 {
+    StringUtil__uset_INIT_STRING(v_this, jr_newString1(jr_str(jr_lit(""))));
+    if jexc != 0 {
+        return 0;
+    }
+    StringUtil__uset_NULL_STRING(v_this, jr_str(jr_lit("null")));
+    if jexc != 0 {
+        return 0;
+    }
+    StringUtil__uset_EMPTY_STRING(v_this, jr_str(jr_lit("")));
+    if jexc != 0 {
+        return 0;
+    }
+    StringUtil__uset_ONE_EMPTY_STRING_ARRAY(v_this, jr_arrayOfStack(jk_bp0(StringUtil__uget_EMPTY_STRING(v_this))));
+    if jexc != 0 {
+        return 0;
+    }
+    StringUtil__uset_ONE_EMPTY_STRING_ARRAY_OF_ARRAYS(v_this, jr_newArray2(0, 0));
+    if jexc != 0 {
+        return 0;
+    }
+    StringUtil__uset_stringArray(v_this, jr_newArray(0));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function StringUtil__s_getInstance_0(): Int64 {
+    StringUtil__clinit();
+    return StringUtil__sget_instance();
+}
+function StringUtil__init_0(v_this: Int64): Int64 {
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    StringUtil__initFields(v_this);
+    return 0;
+}
+function StringUtil__new_0(): Int64 {
+    StringUtil__clinit();
+    var v_this: Int64 = jnew(jcid_StringUtil, jsize_StringUtil);
+    StringUtil__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function StringUtil__m_getNonNull_1__pS(v_this: Int64, p_string: Int64): Int64 {
+    var l_string: Int64 = p_string;
+    return l_string;
+}
+function StringUtil__m_getArrayInstance_0(v_this: Int64): Int64 {
+    return StringUtil__uget_stringArray(v_this);
+}
+function StringUtil__m_count_2__pSC(v_this: Int64, p_string: Int64, p_aChar: Int64): Int64 {
+    var l_string: Int64 = p_string;
+    var l_aChar: Int64 = p_aChar;
+    var l_count: Int64 = 0;
+    var l_size: Int64 = jm_length_0(l_string);
+    if jexc != 0 {
+        return 0;
+    }
+    {
+        var l_index: Int64 = 0;
+        var v_jfirst_N66891: Bool = true;
+        while true {
+            if !v_jfirst_N66891 {
+                l_index = ji(l_index + 1);
+            }
+            v_jfirst_N66891 = false;
+            if !(l_index < l_size) {
+                break;
+            }
+            if jm_charAt_1__hI(l_string, l_index) == l_aChar {
+                l_count = ji(l_count + 1);
+            }
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return l_count;
+}
+function StringUtil__m_toString_1__pO(v_this: Int64, p_anyType: Int64): Int64 {
+    var l_anyType: Int64 = p_anyType;
+    if l_anyType != 0 {
+        return jm_toString_0(l_anyType);
+    } else {
+        return StringUtil__uget_NULL_STRING(v_this);
+    }
+    return 0;
+}
+

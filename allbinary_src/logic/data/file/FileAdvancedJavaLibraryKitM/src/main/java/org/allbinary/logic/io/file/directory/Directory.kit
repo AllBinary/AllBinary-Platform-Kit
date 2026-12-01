@@ -1,0 +1,367 @@
+// jpackage org.allbinary.logic.io.file.directory
+// jclass Directory extends Object
+var Directory__sinit: Int64 = 0;
+var Directory__sv_instance: Int64 = 0;
+function Directory__sget_instance(): Int64 {
+    Directory__clinit();
+    return Directory__sv_instance;
+}
+function Directory__sset_instance(v_v: Int64): Int64 {
+    Directory__clinit();
+    Directory__sv_instance = v_v;
+    return v_v;
+}
+function Directory__clinit(): Int64 {
+    if Directory__sinit != 0 {
+        return 0;
+    }
+    Directory__sinit = 1;
+    Object__clinit();
+    Directory__sv_instance = Directory__new_0();
+    return 0;
+}
+function Directory__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function Directory__s_getInstance_0(): Int64 {
+    Directory__clinit();
+    return Directory__sget_instance();
+}
+function Directory__init_0(v_this: Int64): Int64 {
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    Directory__initFields(v_this);
+    return 0;
+}
+function Directory__new_0(): Int64 {
+    Directory__clinit();
+    var v_this: Int64 = jnew(jcid_Directory, jsize_Directory);
+    Directory__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function Directory__m_create_1__pO(v_this: Int64, p_directoryAbPath: Int64): Int64 {
+    var l_directoryAbPath: Int64 = p_directoryAbPath;
+    return jm_create_1__hS(v_this, jm_toFileSystemString_0(l_directoryAbPath));
+}
+function Directory__m_remove_1__pO(v_this: Int64, p_existingDirectoryAbPath: Int64): Int64 {
+    var l_existingDirectoryAbPath: Int64 = p_existingDirectoryAbPath;
+    jm_remove_1__hS(v_this, jm_toFileSystemString_0(l_existingDirectoryAbPath));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function Directory__m_create_1__pS(v_this: Int64, p_directory: Int64): Int64 {
+    var l_directory: Int64 = p_directory;
+    while true {
+        var l_directoryFile: Int64 = jm_getInstance_1__hS(FileFactory__s_getInstance_0(), l_directory);
+        if jexc != 0 {
+            break;
+        }
+        if jt(jnot(jm_isDirectory_0(l_directoryFile))) {
+            PreLogUtil__s_put_3__hSOS(jr_concat(jr_str(jr_lit("Creating Directories: ")), l_directory), v_this, jr_str(jr_lit("create")));
+            if jexc != 0 {
+                break;
+            }
+            if jt(jnot(jm_mkdirs_0(l_directoryFile))) {
+                return 0;
+            }
+        }
+        return 1;
+    }
+    if jexc != 0 && jr_catch(jcid_Exception) {
+        var l_e: Int64 = jexc;
+        jexc = 0;
+        PreLogUtil__s_putOE_4__hSOSU(jr_concat(jr_str(jr_lit("Error Creating Directories: ")), l_directory), v_this, jr_str(jr_lit("create")), l_e);
+        if jexc != 0 {
+            return 0;
+        }
+        return 0;
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function Directory__m_remove_1__pS(v_this: Int64, p_existingDirectory: Int64): Int64 {
+    var l_existingDirectory: Int64 = p_existingDirectory;
+    var l_existingDirectoryFile: Int64 = jm_getInstance_1__hS(FileFactory__s_getInstance_0(), l_existingDirectory);
+    if jexc != 0 {
+        return 0;
+    }
+    if jt(jm_isDirectory_0(l_existingDirectoryFile)) {
+        if jr_alen(jm_list_0(l_existingDirectoryFile)) > 0 {
+            jthrow(Exception__new_1(jr_concat(jr_concat(jr_str(jr_lit("Did not remove category: ")), l_existingDirectory), jr_str(jr_lit(" because files exist")))));
+            if jexc != 0 {
+                return 0;
+            }
+        } else if jt(jm_delete_0(l_existingDirectoryFile)) {
+            PreLogUtil__s_put_3__hSSS(jr_concat(jr_str(jr_lit("Successfully Removed: ")), l_existingDirectory), jr_str(jr_lit("Directory")), jr_str(jr_lit("remove")));
+            if jexc != 0 {
+                return 0;
+            }
+        }
+    } else {
+        jthrow(Exception__new_1(jr_concat(jr_str(jr_lit("Category Directory Is Missing:")), l_existingDirectory)));
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    return 0;
+}
+function Directory__m_search_2__pOO(v_this: Int64, p_fileFilter: Int64, p_file: Int64): Int64 {
+    var l_fileFilter: Int64 = p_fileFilter;
+    var l_file: Int64 = p_file;
+    return jm_search_3__hOOZ(v_this, l_fileFilter, l_file, 0);
+}
+function Directory__m_search_3__pOOZ(v_this: Int64, p_fileFilter: Int64, p_file: Int64, p_isRecursiveSearch: Int64): Int64 {
+    var l_fileFilter: Int64 = p_fileFilter;
+    var l_file: Int64 = p_file;
+    var l_isRecursiveSearch: Int64 = p_isRecursiveSearch;
+    var l_fileList: Int64 = BasicArrayListD__new_0();
+    if jexc != 0 {
+        return 0;
+    }
+    var l_recursiveFileList: Int64 = 0;
+    if jt(jm_isDirectory_0(l_file)) {
+        var l_fileArray: Int64 = jm_listFilesFileFilter_1__hO(l_file, l_fileFilter);
+        if jexc != 0 {
+            return 0;
+        }
+        if l_fileArray == 0 {
+            return l_fileList;
+        }
+        var l_files: Int64 = FileWrapperUtil__s_wrapFiles_1__hA(l_fileArray);
+        if jexc != 0 {
+            return 0;
+        }
+        if l_files == 0 {
+            return l_fileList;
+        }
+        var l_size: Int64 = jr_alen(l_files);
+        {
+            var l_index: Int64 = 0;
+            var v_jfirst_N69872: Bool = true;
+            while true {
+                if !v_jfirst_N69872 {
+                    l_index = ji(l_index + 1);
+                }
+                v_jfirst_N69872 = false;
+                if !(l_index < l_size) {
+                    break;
+                }
+                jm_add_1__hO(l_fileList, jr_aget(l_files, l_index));
+                if jexc != 0 {
+                    break;
+                }
+                if jt(l_isRecursiveSearch) {
+                    l_recursiveFileList = jm_search_3__hOOZ(v_this, l_fileFilter, jr_aget(l_files, l_index), l_isRecursiveSearch);
+                    if jexc != 0 {
+                        break;
+                    }
+                    jm_addAllList_1__hO(l_fileList, l_recursiveFileList);
+                    if jexc != 0 {
+                        break;
+                    }
+                }
+            }
+        }
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    return l_fileList;
+}
+function Directory__m_search_1__pO(v_this: Int64, p_file: Int64): Int64 {
+    var l_file: Int64 = p_file;
+    return jm_search_2__hOZ(v_this, l_file, 0);
+}
+function Directory__m_search_2__pOZ(v_this: Int64, p_file: Int64, p_isRecursiveSearch: Int64): Int64 {
+    var l_file: Int64 = p_file;
+    var l_isRecursiveSearch: Int64 = p_isRecursiveSearch;
+    var l_fileList: Int64 = BasicArrayListD__new_0();
+    if jexc != 0 {
+        return 0;
+    }
+    var l_recursiveFileList: Int64 = 0;
+    if jt(jm_isDirectory_0(l_file)) {
+        var l_fileArray: Int64 = jm_listFiles_0(l_file);
+        if jexc != 0 {
+            return 0;
+        }
+        if l_fileArray == 0 {
+            return l_fileList;
+        }
+        var l_files: Int64 = FileWrapperUtil__s_wrapFiles_1__hA(l_fileArray);
+        if jexc != 0 {
+            return 0;
+        }
+        if l_files == 0 {
+            return l_fileList;
+        }
+        {
+            var l_index: Int64 = 0;
+            var v_jfirst_N70609: Bool = true;
+            while true {
+                if !v_jfirst_N70609 {
+                    l_index = ji(l_index + 1);
+                }
+                v_jfirst_N70609 = false;
+                if !(l_index < jr_alen(l_files)) {
+                    break;
+                }
+                jm_add_1__hO(l_fileList, jr_aget(l_files, l_index));
+                if jexc != 0 {
+                    break;
+                }
+                if jt(l_isRecursiveSearch) {
+                    l_recursiveFileList = jm_search_2__hOZ(v_this, jr_aget(l_files, l_index), l_isRecursiveSearch);
+                    if jexc != 0 {
+                        break;
+                    }
+                    jm_addAllList_1__hO(l_fileList, l_recursiveFileList);
+                    if jexc != 0 {
+                        break;
+                    }
+                }
+            }
+        }
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    return l_fileList;
+}
+function Directory__m_search_2__pSO(v_this: Int64, p_searchValue: Int64, p_file: Int64): Int64 {
+    var l_searchValue: Int64 = p_searchValue;
+    var l_file: Int64 = p_file;
+    return jm_search_3__hSOZ(v_this, l_searchValue, l_file, 0);
+}
+function Directory__m_search_3__pSOZ(v_this: Int64, p_searchValue: Int64, p_file: Int64, p_isRecursiveSearch: Int64): Int64 {
+    var l_searchValue: Int64 = p_searchValue;
+    var l_file: Int64 = p_file;
+    var l_isRecursiveSearch: Int64 = p_isRecursiveSearch;
+    var l_fileList: Int64 = BasicArrayListD__new_0();
+    if jexc != 0 {
+        return 0;
+    }
+    var l_recursiveFileList: Int64 = 0;
+    if jt(jm_isDirectory_0(l_file)) {
+        var l_fileArray: Int64 = jm_listFiles_0(l_file);
+        if jexc != 0 {
+            return 0;
+        }
+        if l_fileArray == 0 {
+            return l_fileList;
+        }
+        var l_files: Int64 = FileWrapperUtil__s_wrapFiles_1__hA(l_fileArray);
+        if jexc != 0 {
+            return 0;
+        }
+        if l_files == 0 {
+            return l_fileList;
+        }
+        {
+            var l_index: Int64 = 0;
+            var v_jfirst_N71354: Bool = true;
+            while true {
+                if !v_jfirst_N71354 {
+                    l_index = ji(l_index + 1);
+                }
+                v_jfirst_N71354 = false;
+                if !(l_index < jr_alen(l_files)) {
+                    break;
+                }
+                if jk_ge(jm_indexOf_1__hS(jm_getPath_0(jr_aget(l_files, l_index)), l_searchValue), 0) {
+                    jm_add_1__hO(l_fileList, jr_aget(l_files, l_index));
+                    if jexc != 0 {
+                        break;
+                    }
+                }
+                if jt(l_isRecursiveSearch) {
+                    l_recursiveFileList = jm_search_3__hSOZ(v_this, l_searchValue, jr_aget(l_files, l_index), l_isRecursiveSearch);
+                    if jexc != 0 {
+                        break;
+                    }
+                    jm_addAllList_1__hO(l_fileList, l_recursiveFileList);
+                    if jexc != 0 {
+                        break;
+                    }
+                }
+            }
+        }
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    return l_fileList;
+}
+function Directory__m_search_2__pIO(v_this: Int64, p_level: Int64, p_file: Int64): Int64 {
+    var l_level: Int64 = p_level;
+    var l_file: Int64 = p_file;
+    return jm_search_3__hIOZ(v_this, l_level, l_file, 0);
+}
+function Directory__m_search_3__pIOZ(v_this: Int64, p_level: Int64, p_file: Int64, p_isRecursiveSearch: Int64): Int64 {
+    var l_level: Int64 = p_level;
+    var l_file: Int64 = p_file;
+    var l_isRecursiveSearch: Int64 = p_isRecursiveSearch;
+    var l_fileList: Int64 = BasicArrayListD__new_0();
+    if jexc != 0 {
+        return 0;
+    }
+    var l_recursiveFileList: Int64 = 0;
+    if jt(jm_isDirectory_0(l_file)) {
+        var l_fileArray: Int64 = jm_listFiles_0(l_file);
+        if jexc != 0 {
+            return 0;
+        }
+        if l_fileArray == 0 {
+            return l_fileList;
+        }
+        var l_files: Int64 = FileWrapperUtil__s_wrapFiles_1__hA(l_fileArray);
+        if jexc != 0 {
+            return 0;
+        }
+        if l_files == 0 {
+            return l_fileList;
+        }
+        {
+            var l_index: Int64 = 0;
+            var v_jfirst_N72194: Bool = true;
+            while true {
+                if !v_jfirst_N72194 {
+                    l_index = ji(l_index + 1);
+                }
+                v_jfirst_N72194 = false;
+                if !(l_index < jr_alen(l_files)) {
+                    break;
+                }
+                jm_add_1__hO(l_fileList, jr_aget(l_files, l_index));
+                if jexc != 0 {
+                    break;
+                }
+                if jk_le(l_level, 0) {
+                    return l_fileList;
+                }
+                l_recursiveFileList = jm_search_3__hIOZ(v_this, ji(l_level - 1), jr_aget(l_files, l_index), l_isRecursiveSearch);
+                if jexc != 0 {
+                    break;
+                }
+                jm_addAllList_1__hO(l_fileList, l_recursiveFileList);
+                if jexc != 0 {
+                    break;
+                }
+            }
+        }
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    return l_fileList;
+}
+

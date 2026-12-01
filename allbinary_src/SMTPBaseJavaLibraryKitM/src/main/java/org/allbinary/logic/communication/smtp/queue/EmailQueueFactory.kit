@@ -1,0 +1,47 @@
+// jpackage org.allbinary.logic.communication.smtp.queue
+// jclass EmailQueueFactory extends Object
+var EmailQueueFactory__sinit: Int64 = 0;
+var EmailQueueFactory__sv_emailQueueInterface: Int64 = 0;
+function EmailQueueFactory__sget_emailQueueInterface(): Int64 {
+    EmailQueueFactory__clinit();
+    return EmailQueueFactory__sv_emailQueueInterface;
+}
+function EmailQueueFactory__sset_emailQueueInterface(v_v: Int64): Int64 {
+    EmailQueueFactory__clinit();
+    EmailQueueFactory__sv_emailQueueInterface = v_v;
+    return v_v;
+}
+function EmailQueueFactory__clinit(): Int64 {
+    if EmailQueueFactory__sinit != 0 {
+        return 0;
+    }
+    EmailQueueFactory__sinit = 1;
+    Object__clinit();
+    EmailQueueFactory__sv_emailQueueInterface = BasicEmailQueue__s_getInstance_0();
+    return 0;
+}
+function EmailQueueFactory__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function EmailQueueFactory__init_0(v_this: Int64): Int64 {
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    EmailQueueFactory__initFields(v_this);
+    return 0;
+}
+function EmailQueueFactory__new_0(): Int64 {
+    EmailQueueFactory__clinit();
+    var v_this: Int64 = jnew(jcid_EmailQueueFactory, jsize_EmailQueueFactory);
+    EmailQueueFactory__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function EmailQueueFactory__s_getInstance_0(): Int64 {
+    EmailQueueFactory__clinit();
+    return EmailQueueFactory__sget_emailQueueInterface();
+}
+

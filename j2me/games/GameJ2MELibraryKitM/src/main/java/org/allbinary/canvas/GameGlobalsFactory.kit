@@ -1,0 +1,59 @@
+// jpackage org.allbinary.canvas
+// jclass GameGlobalsFactory extends Object
+// jfield GameGlobalsFactory newCanvas newDisplaybleTime point
+var GameGlobalsFactory__sinit: Int64 = 0;
+var GameGlobalsFactory__sv_instance: Int64 = 0;
+function GameGlobalsFactory__sget_instance(): Int64 {
+    GameGlobalsFactory__clinit();
+    return GameGlobalsFactory__sv_instance;
+}
+function GameGlobalsFactory__sset_instance(v_v: Int64): Int64 {
+    GameGlobalsFactory__clinit();
+    GameGlobalsFactory__sv_instance = v_v;
+    return v_v;
+}
+function GameGlobalsFactory__clinit(): Int64 {
+    if GameGlobalsFactory__sinit != 0 {
+        return 0;
+    }
+    GameGlobalsFactory__sinit = 1;
+    Object__clinit();
+    GameGlobalsFactory__sv_instance = GameGlobalsFactory__new_0();
+    return 0;
+}
+function GameGlobalsFactory__initFields(v_this: Int64): Int64 {
+    GameGlobalsFactory__uset_newCanvas(v_this, 1);
+    if jexc != 0 {
+        return 0;
+    }
+    GameGlobalsFactory__uset_newDisplaybleTime(v_this, Integer__sget_MIN_VALUE());
+    if jexc != 0 {
+        return 0;
+    }
+    GameGlobalsFactory__uset_point(v_this, jgetf_ZERO_ZERO(PointFactory__s_getInstance_0()));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function GameGlobalsFactory__init_0(v_this: Int64): Int64 {
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return GameGlobalsFactory__initFields(v_this);
+}
+function GameGlobalsFactory__new_0(): Int64 {
+    GameGlobalsFactory__clinit();
+    var v_this: Int64 = jnew(jcid_GameGlobalsFactory, jsize_GameGlobalsFactory);
+    GameGlobalsFactory__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function GameGlobalsFactory__s_getInstance_0(): Int64 {
+    GameGlobalsFactory__clinit();
+    return GameGlobalsFactory__sget_instance();
+}
+

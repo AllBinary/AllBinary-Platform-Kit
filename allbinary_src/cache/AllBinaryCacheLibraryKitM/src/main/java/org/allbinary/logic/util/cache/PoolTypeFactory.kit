@@ -1,0 +1,51 @@
+// jpackage org.allbinary.logic.util.cache
+// jclass PoolTypeFactory extends Object
+// jfield PoolTypeFactory VECTOR_POOL
+var PoolTypeFactory__sinit: Int64 = 0;
+var PoolTypeFactory__sv_instance: Int64 = 0;
+function PoolTypeFactory__sget_instance(): Int64 {
+    PoolTypeFactory__clinit();
+    return PoolTypeFactory__sv_instance;
+}
+function PoolTypeFactory__sset_instance(v_v: Int64): Int64 {
+    PoolTypeFactory__clinit();
+    PoolTypeFactory__sv_instance = v_v;
+    return v_v;
+}
+function PoolTypeFactory__clinit(): Int64 {
+    if PoolTypeFactory__sinit != 0 {
+        return 0;
+    }
+    PoolTypeFactory__sinit = 1;
+    Object__clinit();
+    PoolTypeFactory__sv_instance = PoolTypeFactory__new_0();
+    return 0;
+}
+function PoolTypeFactory__initFields(v_this: Int64): Int64 {
+    PoolTypeFactory__uset_VECTOR_POOL(v_this, PoolType__new_1(jgetf_NO_CACHE(CacheTypeFactory__s_getInstance_0())));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function PoolTypeFactory__init_0(v_this: Int64): Int64 {
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return PoolTypeFactory__initFields(v_this);
+}
+function PoolTypeFactory__new_0(): Int64 {
+    PoolTypeFactory__clinit();
+    var v_this: Int64 = jnew(jcid_PoolTypeFactory, jsize_PoolTypeFactory);
+    PoolTypeFactory__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function PoolTypeFactory__s_getInstance_0(): Int64 {
+    PoolTypeFactory__clinit();
+    return PoolTypeFactory__sget_instance();
+}
+

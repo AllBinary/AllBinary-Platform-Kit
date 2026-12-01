@@ -1,0 +1,61 @@
+// jpackage org.allbinary.business.init.db
+// jclass HistoryDbInitInfo extends DbInitInfo
+var HistoryDbInitInfo__sinit: Int64 = 0;
+var HistoryDbInitInfo__sv_INITFILE: Int64 = 0;
+function HistoryDbInitInfo__sget_INITFILE(): Int64 {
+    HistoryDbInitInfo__clinit();
+    return HistoryDbInitInfo__sv_INITFILE;
+}
+function HistoryDbInitInfo__sset_INITFILE(v_v: Int64): Int64 {
+    HistoryDbInitInfo__clinit();
+    HistoryDbInitInfo__sv_INITFILE = v_v;
+    return v_v;
+}
+function HistoryDbInitInfo__clinit(): Int64 {
+    if HistoryDbInitInfo__sinit != 0 {
+        return 0;
+    }
+    HistoryDbInitInfo__sinit = 1;
+    DbInitInfo__clinit();
+    HistoryDbInitInfo__sv_INITFILE = jr_str(jr_lit("historydbinitdata.dat"));
+    return 0;
+}
+function HistoryDbInitInfo__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function HistoryDbInitInfo__init_0(v_this: Int64): Int64 {
+    DbInitInfo__init_2(v_this, HistoryDbInitInfo__uget_INITFILE(v_this), 1);
+    if jexc != 0 {
+        return 0;
+    }
+    HistoryDbInitInfo__initFields(v_this);
+    return 0;
+}
+function HistoryDbInitInfo__new_0(): Int64 {
+    HistoryDbInitInfo__clinit();
+    var v_this: Int64 = jnew(jcid_HistoryDbInitInfo, jsize_HistoryDbInitInfo);
+    HistoryDbInitInfo__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function HistoryDbInitInfo__init_1(v_this: Int64, p_read: Int64): Int64 {
+    var l_read: Int64 = p_read;
+    DbInitInfo__init_2(v_this, HistoryDbInitInfo__uget_INITFILE(v_this), l_read);
+    if jexc != 0 {
+        return 0;
+    }
+    HistoryDbInitInfo__initFields(v_this);
+    return 0;
+}
+function HistoryDbInitInfo__new_1(p_read: Int64): Int64 {
+    HistoryDbInitInfo__clinit();
+    var v_this: Int64 = jnew(jcid_HistoryDbInitInfo, jsize_HistoryDbInitInfo);
+    HistoryDbInitInfo__init_1(v_this, p_read);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+

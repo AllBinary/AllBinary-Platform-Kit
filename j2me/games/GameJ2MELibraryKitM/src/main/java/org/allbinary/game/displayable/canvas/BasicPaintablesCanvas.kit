@@ -1,0 +1,78 @@
+// jpackage org.allbinary.game.displayable.canvas
+// jclass BasicPaintablesCanvas extends GameCommandCanvas
+// jfield BasicPaintablesCanvas paintableArray colorFillPaintable
+var BasicPaintablesCanvas__sinit: Int64 = 0;
+function BasicPaintablesCanvas__clinit(): Int64 {
+    if BasicPaintablesCanvas__sinit != 0 {
+        return 0;
+    }
+    BasicPaintablesCanvas__sinit = 1;
+    GameCommandCanvas__clinit();
+    return 0;
+}
+function BasicPaintablesCanvas__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function BasicPaintablesCanvas__init_4(v_this: Int64, p_cmdListener: Int64, p_name: Int64, p_allBinaryGameLayerManager: Int64, p_paintableArray: Int64): Int64 {
+    var l_cmdListener: Int64 = p_cmdListener;
+    var l_name: Int64 = p_name;
+    var l_allBinaryGameLayerManager: Int64 = p_allBinaryGameLayerManager;
+    var l_paintableArray: Int64 = p_paintableArray;
+    GameCommandCanvas__init_4(v_this, l_cmdListener, l_name, jm_getBackgroundBasicColor_0(l_allBinaryGameLayerManager), jm_getForegroundBasicColor_0(l_allBinaryGameLayerManager));
+    if jexc != 0 {
+        return 0;
+    }
+    BasicPaintablesCanvas__initFields(v_this);
+    BasicPaintablesCanvas__uset_paintableArray(v_this, l_paintableArray);
+    BasicPaintablesCanvas__uset_colorFillPaintable(v_this, jm_getInstance_2__hUZ(ColorFillPaintableFactory__s_getInstance_0(), jm_getBackgroundBasicColor_0(l_allBinaryGameLayerManager), 0));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function BasicPaintablesCanvas__new_4(p_cmdListener: Int64, p_name: Int64, p_allBinaryGameLayerManager: Int64, p_paintableArray: Int64): Int64 {
+    BasicPaintablesCanvas__clinit();
+    var v_this: Int64 = jnew(jcid_BasicPaintablesCanvas, jsize_BasicPaintablesCanvas);
+    BasicPaintablesCanvas__init_4(v_this, p_cmdListener, p_name, p_allBinaryGameLayerManager, p_paintableArray);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function BasicPaintablesCanvas__m_paint_1__pO(v_this: Int64, p_graphics: Int64): Int64 {
+    var l_graphics: Int64 = p_graphics;
+    jm_paint_1__hO(BasicPaintablesCanvas__uget_colorFillPaintable(v_this), l_graphics);
+    if jexc != 0 {
+        return 0;
+    }
+    jm_setColor_1__hU(l_graphics, BasicPaintablesCanvas__uget_foregroundColor(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    {
+        var l_index: Int64 = ji(jr_alen(BasicPaintablesCanvas__uget_paintableArray(v_this)) - 1);
+        var v_jfirst_N78999: Bool = true;
+        while true {
+            if !v_jfirst_N78999 {
+                l_index = ji(l_index - 1);
+            }
+            v_jfirst_N78999 = false;
+            if !jk_ge(l_index, 0) {
+                break;
+            }
+            jm_paint_1__hO(jr_aget(BasicPaintablesCanvas__uget_paintableArray(v_this), l_index), l_graphics);
+            if jexc != 0 {
+                break;
+            }
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    GameCommandCanvas__m_paint_1__hO(v_this, l_graphics);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+

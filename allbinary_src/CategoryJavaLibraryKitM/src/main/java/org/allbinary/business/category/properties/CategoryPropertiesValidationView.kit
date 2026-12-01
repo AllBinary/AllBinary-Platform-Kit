@@ -1,0 +1,76 @@
+// jpackage org.allbinary.business.category.properties
+// jclass CategoryPropertiesValidationView extends CategoryPropertiesView implements ValidationInterface
+// jfield CategoryPropertiesValidationView logUtil
+var CategoryPropertiesValidationView__sinit: Int64 = 0;
+function CategoryPropertiesValidationView__clinit(): Int64 {
+    if CategoryPropertiesValidationView__sinit != 0 {
+        return 0;
+    }
+    CategoryPropertiesValidationView__sinit = 1;
+    CategoryPropertiesView__clinit();
+    return 0;
+}
+function CategoryPropertiesValidationView__initFields(v_this: Int64): Int64 {
+    CategoryPropertiesValidationView__uset_logUtil(v_this, LogUtil__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function CategoryPropertiesValidationView__init_1(v_this: Int64, p_categoryPropertiesInterface: Int64): Int64 {
+    var l_categoryPropertiesInterface: Int64 = p_categoryPropertiesInterface;
+    CategoryPropertiesView__init_1(v_this, l_categoryPropertiesInterface);
+    if jexc != 0 {
+        return 0;
+    }
+    CategoryPropertiesValidationView__initFields(v_this);
+    return 0;
+}
+function CategoryPropertiesValidationView__new_1(p_categoryPropertiesInterface: Int64): Int64 {
+    CategoryPropertiesValidationView__clinit();
+    var v_this: Int64 = jnew(jcid_CategoryPropertiesValidationView, jsize_CategoryPropertiesValidationView);
+    CategoryPropertiesValidationView__init_1(v_this, p_categoryPropertiesInterface);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function CategoryPropertiesValidationView__m_isValid_0(v_this: Int64): Int64 {
+    return jm_isValid_0(CategoryPropertiesValidationView__uget_categoryPropertiesInterface(v_this));
+}
+function CategoryPropertiesValidationView__m_validationInfo_0(v_this: Int64): Int64 {
+    while true {
+        var l_stringBuffer: Int64 = StringMaker__new_0();
+        if jexc != 0 {
+            break;
+        }
+        jm_append_1__hU(l_stringBuffer, jm_validationInfo_0(CategoryPropertiesValidationView__uget_categoryPropertiesInterface(v_this)));
+        if jexc != 0 {
+            break;
+        }
+        return jm_toString_0(l_stringBuffer);
+    }
+    if jexc != 0 && jr_catch(jcid_Exception) {
+        var l_e: Int64 = jexc;
+        jexc = 0;
+        if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0()))) {
+            jm_put_4__hSOSU(CategoryPropertiesValidationView__uget_logUtil(v_this), jr_str(jr_lit("Failed to generate validation info error")), v_this, jr_str(jr_lit("validationInfo()")), l_e);
+            if jexc != 0 {
+                return 0;
+            }
+        }
+        return jr_str(jr_lit("Error Validating Data"));
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function CategoryPropertiesValidationView__m_toValidationInfoDoc_0(v_this: Int64): Int64 {
+    return 0;
+}
+function CategoryPropertiesValidationView__m_toValidationInfoNode_1__pO(v_this: Int64, p_document: Int64): Int64 {
+    var l_document: Int64 = p_document;
+    return 0;
+}
+

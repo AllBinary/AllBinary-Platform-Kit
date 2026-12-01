@@ -1,0 +1,129 @@
+// jpackage org.allbinary.input.motion
+// jclass GestureOnlyMotionRecognizer extends MotionRecognizer
+// jfield GestureOnlyMotionRecognizer motionGestureRecognizer id
+var GestureOnlyMotionRecognizer__sinit: Int64 = 0;
+var GestureOnlyMotionRecognizer__sv_index: Int64 = 0;
+function GestureOnlyMotionRecognizer__sget_index(): Int64 {
+    GestureOnlyMotionRecognizer__clinit();
+    return GestureOnlyMotionRecognizer__sv_index;
+}
+function GestureOnlyMotionRecognizer__sset_index(v_v: Int64): Int64 {
+    GestureOnlyMotionRecognizer__clinit();
+    GestureOnlyMotionRecognizer__sv_index = v_v;
+    return v_v;
+}
+var GestureOnlyMotionRecognizer__sv_pointCircularPool: Int64 = 0;
+function GestureOnlyMotionRecognizer__sget_pointCircularPool(): Int64 {
+    GestureOnlyMotionRecognizer__clinit();
+    return GestureOnlyMotionRecognizer__sv_pointCircularPool;
+}
+function GestureOnlyMotionRecognizer__sset_pointCircularPool(v_v: Int64): Int64 {
+    GestureOnlyMotionRecognizer__clinit();
+    GestureOnlyMotionRecognizer__sv_pointCircularPool = v_v;
+    return v_v;
+}
+function GestureOnlyMotionRecognizer__clinit(): Int64 {
+    if GestureOnlyMotionRecognizer__sinit != 0 {
+        return 0;
+    }
+    GestureOnlyMotionRecognizer__sinit = 1;
+    MotionRecognizer__clinit();
+    GestureOnlyMotionRecognizer__sv_index = 0;
+    GestureOnlyMotionRecognizer__sv_pointCircularPool = GPointCircularPool__new_1(40);
+    return 0;
+}
+function GestureOnlyMotionRecognizer__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function GestureOnlyMotionRecognizer__init_0(v_this: Int64): Int64 {
+    MotionRecognizer__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    GestureOnlyMotionRecognizer__initFields(v_this);
+    GestureOnlyMotionRecognizer__uset_id(v_this, ji(GestureOnlyMotionRecognizer__sset_index(ji(GestureOnlyMotionRecognizer__sget_index() + 1)) - 1));
+    GestureOnlyMotionRecognizer__uset_motionGestureRecognizer(v_this, MotionGestureRecognizer__new_1(GestureOnlyMotionRecognizer__uget_id(v_this)));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function GestureOnlyMotionRecognizer__new_0(): Int64 {
+    GestureOnlyMotionRecognizer__clinit();
+    var v_this: Int64 = jnew(jcid_GestureOnlyMotionRecognizer, jsize_GestureOnlyMotionRecognizer);
+    GestureOnlyMotionRecognizer__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function GestureOnlyMotionRecognizer__m_processStartMotionEvent_4__pIIII(v_this: Int64, p_x: Int64, p_y: Int64, p_deviceId: Int64, p_modifiers: Int64): Int64 {
+    var l_x: Int64 = p_x;
+    var l_y: Int64 = p_y;
+    var l_deviceId: Int64 = p_deviceId;
+    var l_modifiers: Int64 = p_modifiers;
+    var l_point: Int64 = jm_getNextInstance_0(GestureOnlyMotionRecognizer__sget_pointCircularPool());
+    if jexc != 0 {
+        return 0;
+    }
+    jm_setX_1__hI(l_point, l_x);
+    if jexc != 0 {
+        return 0;
+    }
+    jm_setY_1__hI(l_point, l_y);
+    if jexc != 0 {
+        return 0;
+    }
+    jm_processPressedMotionEvent_3__hOII(GestureOnlyMotionRecognizer__uget_motionGestureRecognizer(v_this), l_point, l_deviceId, l_modifiers);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function GestureOnlyMotionRecognizer__m_processEndMotionEvent_4__pIIII(v_this: Int64, p_x: Int64, p_y: Int64, p_deviceId: Int64, p_modifiers: Int64): Int64 {
+    var l_x: Int64 = p_x;
+    var l_y: Int64 = p_y;
+    var l_deviceId: Int64 = p_deviceId;
+    var l_modifiers: Int64 = p_modifiers;
+    var l_point: Int64 = jm_getNextInstance_0(GestureOnlyMotionRecognizer__sget_pointCircularPool());
+    if jexc != 0 {
+        return 0;
+    }
+    jm_setX_1__hI(l_point, l_x);
+    if jexc != 0 {
+        return 0;
+    }
+    jm_setY_1__hI(l_point, l_y);
+    if jexc != 0 {
+        return 0;
+    }
+    jm_processReleasedMotionEvent_3__hOII(GestureOnlyMotionRecognizer__uget_motionGestureRecognizer(v_this), l_point, l_deviceId, l_modifiers);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function GestureOnlyMotionRecognizer__m_processDraggedMotionEvent_4__pIIII(v_this: Int64, p_x: Int64, p_y: Int64, p_deviceId: Int64, p_modifiers: Int64): Int64 {
+    var l_x: Int64 = p_x;
+    var l_y: Int64 = p_y;
+    var l_deviceId: Int64 = p_deviceId;
+    var l_modifiers: Int64 = p_modifiers;
+    var l_point: Int64 = jm_getNextInstance_0(GestureOnlyMotionRecognizer__sget_pointCircularPool());
+    if jexc != 0 {
+        return 0;
+    }
+    jm_setX_1__hI(l_point, l_x);
+    if jexc != 0 {
+        return 0;
+    }
+    jm_setY_1__hI(l_point, l_y);
+    if jexc != 0 {
+        return 0;
+    }
+    jm_processDraggedMotionEvent_3__hOII(GestureOnlyMotionRecognizer__uget_motionGestureRecognizer(v_this), l_point, l_deviceId, l_modifiers);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+

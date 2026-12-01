@@ -1,0 +1,48 @@
+// jpackage org.allbinary.android.input.motion
+// jclass ActivityFractureInputUtilFactory extends Object
+var ActivityFractureInputUtilFactory__sinit: Int64 = 0;
+function ActivityFractureInputUtilFactory__clinit(): Int64 {
+    if ActivityFractureInputUtilFactory__sinit != 0 {
+        return 0;
+    }
+    ActivityFractureInputUtilFactory__sinit = 1;
+    Object__clinit();
+    return 0;
+}
+function ActivityFractureInputUtilFactory__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function ActivityFractureInputUtilFactory__init_0(v_this: Int64): Int64 {
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return ActivityFractureInputUtilFactory__initFields(v_this);
+}
+function ActivityFractureInputUtilFactory__new_0(): Int64 {
+    ActivityFractureInputUtilFactory__clinit();
+    var v_this: Int64 = jnew(jcid_ActivityFractureInputUtilFactory, jsize_ActivityFractureInputUtilFactory);
+    ActivityFractureInputUtilFactory__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function ActivityFractureInputUtilFactory__s_getInstance_0(): Int64 {
+    ActivityFractureInputUtilFactory__clinit();
+    var l_SDK_VERSION: Int64 = jm_getVersion_0(AndroidInfoFactory__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    if jk_le(l_SDK_VERSION, 4) {
+        return ActivityFractureUtilAPI1__s_getInstance_0();
+    } else if jk_le(l_SDK_VERSION, 15) {
+        return ActivityFractureUtilAPI5__s_getInstance_0();
+    } else if jk_le(l_SDK_VERSION, 16) {
+        return ActivityFractureUtilAPI16__s_getInstance_0();
+    } else {
+        return ActivityFractureUtilAPI19__s_getInstance_0();
+    }
+    return 0;
+}
+

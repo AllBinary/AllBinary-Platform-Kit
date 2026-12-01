@@ -1,0 +1,142 @@
+// jpackage org.allbinary.media.image
+// jclass ImageCompleteUtil extends Object
+// jfield ImageCompleteUtil timeDelayHelper allTimeDelayHelper
+var ImageCompleteUtil__sinit: Int64 = 0;
+var ImageCompleteUtil__sv_instance: Int64 = 0;
+function ImageCompleteUtil__sget_instance(): Int64 {
+    ImageCompleteUtil__clinit();
+    return ImageCompleteUtil__sv_instance;
+}
+function ImageCompleteUtil__sset_instance(v_v: Int64): Int64 {
+    ImageCompleteUtil__clinit();
+    ImageCompleteUtil__sv_instance = v_v;
+    return v_v;
+}
+function ImageCompleteUtil__clinit(): Int64 {
+    if ImageCompleteUtil__sinit != 0 {
+        return 0;
+    }
+    ImageCompleteUtil__sinit = 1;
+    Object__clinit();
+    ImageCompleteUtil__sv_instance = ImageCompleteUtil__new_0();
+    return 0;
+}
+function ImageCompleteUtil__initFields(v_this: Int64): Int64 {
+    ImageCompleteUtil__uset_timeDelayHelper(v_this, TimeDelayHelper__new_1(18000));
+    if jexc != 0 {
+        return 0;
+    }
+    ImageCompleteUtil__uset_allTimeDelayHelper(v_this, TimeDelayHelper__new_1(120000));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function ImageCompleteUtil__init_0(v_this: Int64): Int64 {
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return ImageCompleteUtil__initFields(v_this);
+}
+function ImageCompleteUtil__new_0(): Int64 {
+    ImageCompleteUtil__clinit();
+    var v_this: Int64 = jnew(jcid_ImageCompleteUtil, jsize_ImageCompleteUtil);
+    ImageCompleteUtil__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function ImageCompleteUtil__s_getInstance_0(): Int64 {
+    ImageCompleteUtil__clinit();
+    return ImageCompleteUtil__sget_instance();
+}
+function ImageCompleteUtil__m_waitForImage_2__pOS(v_this: Int64, p_image: Int64, p_name: Int64): Int64 {
+    var l_image: Int64 = p_image;
+    var l_name: Int64 = p_name;
+    jm_setStartTime_0(ImageCompleteUtil__uget_timeDelayHelper(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_waitForATime_3__hOSO(v_this, l_image, l_name, ImageCompleteUtil__uget_timeDelayHelper(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function ImageCompleteUtil__m_isReady_3__pOSO(v_this: Int64, p_image: Int64, p_name: Int64, p_timeDelayHelper: Int64): Int64 {
+    var l_image: Int64 = p_image;
+    var l_name: Int64 = p_name;
+    var l_timeDelayHelper: Int64 = p_timeDelayHelper;
+    var l_playnImage: Int64 = l_image;
+    if jt(jnot(jm_isReady_0(jm_getImage_0(l_playnImage)))) && jladd(jm_width_0(jm_getImage_0(l_playnImage)), jm_height_0(jm_getImage_0(l_playnImage))) == 0 {
+        if jt(jm_isTime_0(l_timeDelayHelper)) {
+            jthrow(Exception__new_1(jr_concat(jr_str(jr_lit("isReady: Timeout Waiting or GameHtmlHasLoadedResourcesProcessor does not have this Image: ")), l_name)));
+            if jexc != 0 {
+                return 0;
+            }
+        }
+        return 0;
+    }
+    return 1;
+}
+function ImageCompleteUtil__m_waitForATime_3__pOSO(v_this: Int64, p_image: Int64, p_name: Int64, p_timeDelayHelper: Int64): Int64 {
+    var l_image: Int64 = p_image;
+    var l_name: Int64 = p_name;
+    var l_timeDelayHelper: Int64 = p_timeDelayHelper;
+    var l_playnImage: Int64 = l_image;
+    while jt(jnot(jm_isReady_0(jm_getImage_0(l_playnImage)))) && jladd(jm_width_0(jm_getImage_0(l_playnImage)), jm_height_0(jm_getImage_0(l_playnImage))) == 0 {
+        if jt(jm_isTime_0(l_timeDelayHelper)) {
+            jthrow(Exception__new_1(jr_concat(jr_str(jr_lit("waitFor: Timeout Waiting or GameHtmlHasLoadedResourcesProcessor does not have this Image: ")), l_name)));
+            if jexc != 0 {
+                break;
+            }
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function ImageCompleteUtil__m_waitForAll_0(v_this: Int64): Int64 {
+    jm_setStartTime_0(ImageCompleteUtil__uget_allTimeDelayHelper(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    var l_hashtable: Int64 = jm_getHashtable_0(GameFeatureImageCacheFactory__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    var l_objectArray: Int64 = jm_getKeysAsArray_1__hO(HashtableUtil__s_getInstance_0(), l_hashtable);
+    if jexc != 0 {
+        return 0;
+    }
+    var l_size: Int64 = jr_alen(l_objectArray);
+    PreLogUtil__s_put_3__hSOS(jr_concat(jr_str(jr_lit("Total: ")), jr_strOfLong(l_size)), v_this, jr_str(jr_lit("waitForAll")));
+    if jexc != 0 {
+        return 0;
+    }
+    {
+        var l_index: Int64 = 0;
+        var v_jfirst_N72891: Bool = true;
+        while true {
+            if !v_jfirst_N72891 {
+                l_index = ji(l_index + 1);
+            }
+            v_jfirst_N72891 = false;
+            if !(l_index < l_size) {
+                break;
+            }
+            jm_waitForATime_3__hOOO(v_this, jm_get_1__hO(l_hashtable, jr_aget(l_objectArray, l_index)), jr_aget(l_objectArray, l_index), ImageCompleteUtil__uget_allTimeDelayHelper(v_this));
+            if jexc != 0 {
+                break;
+            }
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+

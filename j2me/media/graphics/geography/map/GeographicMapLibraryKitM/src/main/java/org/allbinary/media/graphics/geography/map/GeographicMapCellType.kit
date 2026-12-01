@@ -1,0 +1,91 @@
+// jpackage org.allbinary.media.graphics.geography.map
+// jclass GeographicMapCellType extends Object
+// jfield GeographicMapCellType logUtil type
+var GeographicMapCellType__sinit: Int64 = 0;
+var GeographicMapCellType__sv_NULL_GEOGRAPHIC_MAP_CELL_TYPE_ARRAY: Int64 = 0;
+function GeographicMapCellType__sget_NULL_GEOGRAPHIC_MAP_CELL_TYPE_ARRAY(): Int64 {
+    GeographicMapCellType__clinit();
+    return GeographicMapCellType__sv_NULL_GEOGRAPHIC_MAP_CELL_TYPE_ARRAY;
+}
+function GeographicMapCellType__sset_NULL_GEOGRAPHIC_MAP_CELL_TYPE_ARRAY(v_v: Int64): Int64 {
+    GeographicMapCellType__clinit();
+    GeographicMapCellType__sv_NULL_GEOGRAPHIC_MAP_CELL_TYPE_ARRAY = v_v;
+    return v_v;
+}
+var GeographicMapCellType__sv_NULL_GEOGRAPHIC_MAP_CELL_TYPE: Int64 = 0;
+function GeographicMapCellType__sget_NULL_GEOGRAPHIC_MAP_CELL_TYPE(): Int64 {
+    GeographicMapCellType__clinit();
+    return GeographicMapCellType__sv_NULL_GEOGRAPHIC_MAP_CELL_TYPE;
+}
+function GeographicMapCellType__sset_NULL_GEOGRAPHIC_MAP_CELL_TYPE(v_v: Int64): Int64 {
+    GeographicMapCellType__clinit();
+    GeographicMapCellType__sv_NULL_GEOGRAPHIC_MAP_CELL_TYPE = v_v;
+    return v_v;
+}
+function GeographicMapCellType__clinit(): Int64 {
+    if GeographicMapCellType__sinit != 0 {
+        return 0;
+    }
+    GeographicMapCellType__sinit = 1;
+    Object__clinit();
+    GeographicMapCellType__sv_NULL_GEOGRAPHIC_MAP_CELL_TYPE_ARRAY = jr_newArray(0);
+    GeographicMapCellType__sv_NULL_GEOGRAPHIC_MAP_CELL_TYPE = GeographicMapCellType__new_2(Integer__sget_MIN_VALUE(), 0);
+    return 0;
+}
+function GeographicMapCellType__initFields(v_this: Int64): Int64 {
+    GeographicMapCellType__uset_logUtil(v_this, LogUtil__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function GeographicMapCellType__init_2(v_this: Int64, p_type: Int64, p_reset: Int64): Int64 {
+    var l_type: Int64 = p_type;
+    var l_reset: Int64 = p_reset;
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    GeographicMapCellType__initFields(v_this);
+    GeographicMapCellType__uset_type(v_this, l_type);
+    if l_type != Integer__sget_MIN_VALUE() {
+        var l_geographicMapCellTypeFactory: Int64 = GeographicMapCellTypeFactory__s_getInstance_0();
+        if jexc != 0 {
+            return 0;
+        }
+        var l_geographicMapCellTypeArray: Int64 = jm_getGeographicMapCellTypeArray_0(l_geographicMapCellTypeFactory);
+        if jexc != 0 {
+            return 0;
+        }
+        if jr_aget(l_geographicMapCellTypeArray, l_type) == 0 || l_reset == 1 {
+            jr_aset(l_geographicMapCellTypeArray, l_type, v_this);
+            if jexc != 0 {
+                return 0;
+            }
+        } else {
+            if l_reset != (-1) {
+                jthrow(RuntimeException__new_0());
+                if jexc != 0 {
+                    return 0;
+                }
+            }
+        }
+    }
+    return 0;
+}
+function GeographicMapCellType__new_2(p_type: Int64, p_reset: Int64): Int64 {
+    GeographicMapCellType__clinit();
+    var v_this: Int64 = jnew(jcid_GeographicMapCellType, jsize_GeographicMapCellType);
+    GeographicMapCellType__init_2(v_this, p_type, p_reset);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function GeographicMapCellType__m_getType_0(v_this: Int64): Int64 {
+    return GeographicMapCellType__uget_type(v_this);
+}
+function GeographicMapCellType__m_toString_0(v_this: Int64): Int64 {
+    return jm_toString_0(jm_getAt_1__hI(SmallIntegerSingletonFactory__s_getInstance_0(), GeographicMapCellType__uget_type(v_this)));
+}
+

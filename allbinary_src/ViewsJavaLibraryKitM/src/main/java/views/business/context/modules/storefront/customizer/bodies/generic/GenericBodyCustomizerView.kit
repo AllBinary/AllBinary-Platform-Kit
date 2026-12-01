@@ -1,0 +1,106 @@
+// jpackage views.business.context.modules.storefront.customizer.bodies.generic
+// jclass GenericBodyCustomizerView extends HttpStoreComponentView implements DomNodeInterface
+// jfield GenericBodyCustomizerView logUtil body
+var GenericBodyCustomizerView__sinit: Int64 = 0;
+var GenericBodyCustomizerView__sv_NAME: Int64 = 0;
+function GenericBodyCustomizerView__sget_NAME(): Int64 {
+    GenericBodyCustomizerView__clinit();
+    return GenericBodyCustomizerView__sv_NAME;
+}
+function GenericBodyCustomizerView__sset_NAME(v_v: Int64): Int64 {
+    GenericBodyCustomizerView__clinit();
+    GenericBodyCustomizerView__sv_NAME = v_v;
+    return v_v;
+}
+function GenericBodyCustomizerView__clinit(): Int64 {
+    if GenericBodyCustomizerView__sinit != 0 {
+        return 0;
+    }
+    GenericBodyCustomizerView__sinit = 1;
+    HttpStoreComponentView__clinit();
+    GenericBodyCustomizerView__sv_NAME = jr_str(jr_lit("None"));
+    return 0;
+}
+function GenericBodyCustomizerView__initFields(v_this: Int64): Int64 {
+    GenericBodyCustomizerView__uset_logUtil(v_this, LogUtil__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function GenericBodyCustomizerView__init_1(v_this: Int64, p_transformInfoInterface: Int64): Int64 {
+    var l_transformInfoInterface: Int64 = p_transformInfoInterface;
+    HttpStoreComponentView__init_1(v_this, l_transformInfoInterface);
+    if jexc != 0 {
+        return 0;
+    }
+    GenericBodyCustomizerView__initFields(v_this);
+    return 0;
+}
+function GenericBodyCustomizerView__new_1(p_transformInfoInterface: Int64): Int64 {
+    GenericBodyCustomizerView__clinit();
+    var v_this: Int64 = jnew(jcid_GenericBodyCustomizerView, jsize_GenericBodyCustomizerView);
+    GenericBodyCustomizerView__init_1(v_this, p_transformInfoInterface);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function GenericBodyCustomizerView__m_addDomNodeInterfaces_0(v_this: Int64): Int64 {
+    jm_addDomNodeInterface_1__hO(v_this, GenericBodyCustomizerView__uget_body(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_addDomNodeInterface_1__hO(v_this, v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function GenericBodyCustomizerView__m_toXmlNode_1__pO(v_this: Int64, p_document: Int64): Int64 {
+    var l_document: Int64 = p_document;
+    var l_pageName: Int64 = jm_getPageNameHack_2__hSS(TransformTemplateCustomizerUtil__s_getInstance_0(), jm_getName_0(jm_getTransformInfoInterface_0(v_this)), jm_getStoreName_0(jm_getWeblisketSession_0(v_this)));
+    if jexc != 0 {
+        return 0;
+    }
+    if jt(jm_isEmpty_1__hS(StringValidationUtil__s_getInstance_0(), l_pageName)) {
+        l_pageName = GenericBodyCustomizerView__sget_NAME();
+    }
+    return ModDomHelper__s_createNameValueNodes_3__hOSS(l_document, jgetf_NAME(PageData__s_getInstance_0()), l_pageName);
+}
+function GenericBodyCustomizerView__m_view_0(v_this: Int64): Int64 {
+    while true {
+        jm_addDomNodeInterfaces_0(v_this);
+        if jexc != 0 {
+            break;
+        }
+        var l_success: Int64 = XmlDocumentHelper__s_toString_1__hU(jm_getDoc_0(v_this));
+        if jexc != 0 {
+            break;
+        }
+        var l_result: Int64 = jm_translate_1__hS(StoreTransformer__new_2(GenericBodyCustomizerView__uget_abeClientInformation(v_this), jm_getTransformInfoInterface_0(v_this)), l_success);
+        if jexc != 0 {
+            break;
+        }
+        return StringEscapeUtils__s_unescapeHtml3_1__hS(l_result);
+    }
+    if jexc != 0 && jr_catch(jcid_Exception) {
+        var l_e: Int64 = jexc;
+        jexc = 0;
+        if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_TAGHELPERERROR(LogConfigTypeFactory__s_getInstance_0()))) {
+            jm_put_4__hSOSU(GenericBodyCustomizerView__uget_logUtil(v_this), jgetf_EXCEPTION(GenericBodyCustomizerView__uget_commonStrings(v_this)), v_this, jr_str(jr_lit("view()")), l_e);
+            if jexc != 0 {
+                return 0;
+            }
+        }
+        jthrow(l_e);
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+

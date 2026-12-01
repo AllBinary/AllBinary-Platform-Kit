@@ -1,0 +1,121 @@
+// jpackage org.allbinary.logic.math
+// jclass MathUtil extends Object
+// jfield MathUtil ACCURACY
+var MathUtil__sinit: Int64 = 0;
+var MathUtil__sv_instance: Int64 = 0;
+function MathUtil__sget_instance(): Int64 {
+    MathUtil__clinit();
+    return MathUtil__sv_instance;
+}
+function MathUtil__sset_instance(v_v: Int64): Int64 {
+    MathUtil__clinit();
+    MathUtil__sv_instance = v_v;
+    return v_v;
+}
+function MathUtil__clinit(): Int64 {
+    if MathUtil__sinit != 0 {
+        return 0;
+    }
+    MathUtil__sinit = 1;
+    Object__clinit();
+    MathUtil__sv_instance = MathUtil__new_0();
+    return 0;
+}
+function MathUtil__initFields(v_this: Int64): Int64 {
+    MathUtil__uset_ACCURACY(v_this, 100);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function MathUtil__init_0(v_this: Int64): Int64 {
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return MathUtil__initFields(v_this);
+}
+function MathUtil__new_0(): Int64 {
+    MathUtil__clinit();
+    var v_this: Int64 = jnew(jcid_MathUtil, jsize_MathUtil);
+    MathUtil__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function MathUtil__s_getInstance_0(): Int64 {
+    MathUtil__clinit();
+    return MathUtil__sget_instance();
+}
+function MathUtil__m_getTotalDigits_1__pI(v_this: Int64, p_digits: Int64): Int64 {
+    var l_digits: Int64 = p_digits;
+    var l_total: Int64 = 0;
+    while l_digits > 0 {
+        l_digits = jidiv(l_digits, 10);
+        l_total = ji(l_total + 1);
+    }
+    return l_total;
+}
+function MathUtil__m_sqrt_1__pI(v_this: Int64, p_value: Int64): Int64 {
+    var l_value: Int64 = p_value;
+    if jk_le(l_value, 1) {
+        return l_value;
+    }
+    var l_accumulated: Int64 = jishr(l_value, 1);
+    var l_result: Int64 = jishr(ji(l_accumulated + jidiv(l_value, l_accumulated)), 1);
+    var v_jfirst_N66096: Bool = true;
+    while true {
+        if !v_jfirst_N66096 && !(l_accumulated > l_result) {
+            break;
+        }
+        v_jfirst_N66096 = false;
+        l_accumulated = l_result;
+        l_result = jishr(ji(l_accumulated + jidiv(l_value, l_accumulated)), 1);
+    }
+    return l_accumulated;
+}
+function MathUtil__m_sqrtd_1__pI(v_this: Int64, p_x: Int64): Int64 {
+    var l_x: Int64 = p_x;
+    if l_x == 0 {
+        return jd(0.0);
+    }
+    if l_x < 0 {
+        return jd(0.0 - jf(jd(1.0)));
+    }
+    var l_result: Int64 = jl2d(l_x);
+    {
+        var l_index: Int64 = 0;
+        var v_jfirst_N66452: Bool = true;
+        while true {
+            if !v_jfirst_N66452 {
+                l_index = ji(l_index + 1);
+            }
+            v_jfirst_N66452 = false;
+            if !(l_index < MathUtil__uget_ACCURACY(v_this)) {
+                break;
+            }
+            l_result = jd(jf(jd(jf(l_result) + jf(jd(jf(jl2d(l_x)) / jf(l_result))))) / jf(jd(2.0)));
+        }
+    }
+    return l_result;
+}
+function MathUtil__m_abs_1__pI(v_this: Int64, p_value: Int64): Int64 {
+    var l_value: Int64 = p_value;
+    return (if l_value < 0 then ji(0 - l_value) else l_value);
+}
+function MathUtil__m_abslong_1__pL(v_this: Int64, p_value: Int64): Int64 {
+    var l_value: Int64 = p_value;
+    return (if l_value < 0 then jlneg(l_value) else l_value);
+}
+function MathUtil__m_min_2__pII(v_this: Int64, p_value: Int64, p_value2: Int64): Int64 {
+    var l_value: Int64 = p_value;
+    var l_value2: Int64 = p_value2;
+    return (if jk_le(l_value, l_value2) then l_value else l_value2);
+}
+function MathUtil__m_max_2__pII(v_this: Int64, p_value: Int64, p_value2: Int64): Int64 {
+    var l_value: Int64 = p_value;
+    var l_value2: Int64 = p_value2;
+    return (if jk_ge(l_value, l_value2) then l_value else l_value2);
+}
+

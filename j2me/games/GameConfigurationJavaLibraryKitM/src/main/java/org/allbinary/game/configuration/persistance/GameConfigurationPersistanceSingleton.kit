@@ -1,0 +1,47 @@
+// jpackage org.allbinary.game.configuration.persistance
+// jclass GameConfigurationPersistanceSingleton extends KeyValuePersistance
+var GameConfigurationPersistanceSingleton__sinit: Int64 = 0;
+var GameConfigurationPersistanceSingleton__sv_GAME_PERSISTANCE: Int64 = 0;
+function GameConfigurationPersistanceSingleton__sget_GAME_PERSISTANCE(): Int64 {
+    GameConfigurationPersistanceSingleton__clinit();
+    return GameConfigurationPersistanceSingleton__sv_GAME_PERSISTANCE;
+}
+function GameConfigurationPersistanceSingleton__sset_GAME_PERSISTANCE(v_v: Int64): Int64 {
+    GameConfigurationPersistanceSingleton__clinit();
+    GameConfigurationPersistanceSingleton__sv_GAME_PERSISTANCE = v_v;
+    return v_v;
+}
+function GameConfigurationPersistanceSingleton__clinit(): Int64 {
+    if GameConfigurationPersistanceSingleton__sinit != 0 {
+        return 0;
+    }
+    GameConfigurationPersistanceSingleton__sinit = 1;
+    KeyValuePersistance__clinit();
+    GameConfigurationPersistanceSingleton__sv_GAME_PERSISTANCE = GameConfigurationPersistanceSingleton__new_0();
+    return 0;
+}
+function GameConfigurationPersistanceSingleton__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function GameConfigurationPersistanceSingleton__s_getInstance_0(): Int64 {
+    GameConfigurationPersistanceSingleton__clinit();
+    return GameConfigurationPersistanceSingleton__sget_GAME_PERSISTANCE();
+}
+function GameConfigurationPersistanceSingleton__init_0(v_this: Int64): Int64 {
+    KeyValuePersistance__init_1(v_this, jgetf_SAVED_GAME_CONFIGURATION_RECORD_ID(GamePersistanceStrings__s_getInstance_0()));
+    if jexc != 0 {
+        return 0;
+    }
+    GameConfigurationPersistanceSingleton__initFields(v_this);
+    return 0;
+}
+function GameConfigurationPersistanceSingleton__new_0(): Int64 {
+    GameConfigurationPersistanceSingleton__clinit();
+    var v_this: Int64 = jnew(jcid_GameConfigurationPersistanceSingleton, jsize_GameConfigurationPersistanceSingleton);
+    GameConfigurationPersistanceSingleton__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+

@@ -1,0 +1,124 @@
+// jpackage org.allbinary.direction
+// jclass DirectionFactory extends Object
+// jfield DirectionFactory NAME LEFT RIGHT DOWN UP UP_LEFT UP_RIGHT DOWN_LEFT DOWN_RIGHT NOT_BORDERED_WITH NO_DIRECTION TOP BOTTOM ALL_DIRECTION
+var DirectionFactory__sinit: Int64 = 0;
+var DirectionFactory__sv_instance: Int64 = 0;
+function DirectionFactory__sget_instance(): Int64 {
+    DirectionFactory__clinit();
+    return DirectionFactory__sv_instance;
+}
+function DirectionFactory__sset_instance(v_v: Int64): Int64 {
+    DirectionFactory__clinit();
+    DirectionFactory__sv_instance = v_v;
+    return v_v;
+}
+function DirectionFactory__clinit(): Int64 {
+    if DirectionFactory__sinit != 0 {
+        return 0;
+    }
+    DirectionFactory__sinit = 1;
+    Object__clinit();
+    DirectionFactory__sv_instance = DirectionFactory__new_0();
+    return 0;
+}
+function DirectionFactory__initFields(v_this: Int64): Int64 {
+    DirectionFactory__uset_NAME(v_this, jr_str(jr_lit("DIRECTION")));
+    if jexc != 0 {
+        return 0;
+    }
+    DirectionFactory__uset_LEFT(v_this, Direction__new_4(jgetf_LEFT(CommonPhoneStrings__s_getInstance_0()), jr_str(jr_lit("WEST")), 0, 1));
+    if jexc != 0 {
+        return 0;
+    }
+    DirectionFactory__uset_RIGHT(v_this, Direction__new_4(jgetf_RIGHT(CommonPhoneStrings__s_getInstance_0()), jr_str(jr_lit("EAST")), 1, 0));
+    if jexc != 0 {
+        return 0;
+    }
+    DirectionFactory__uset_DOWN(v_this, Direction__new_4(jgetf_DOWN(CommonPhoneStrings__s_getInstance_0()), jr_str(jr_lit("SOUTH")), 2, 0));
+    if jexc != 0 {
+        return 0;
+    }
+    DirectionFactory__uset_UP(v_this, Direction__new_4(jgetf_UP(CommonPhoneStrings__s_getInstance_0()), jr_str(jr_lit("NORTH")), 3, 0));
+    if jexc != 0 {
+        return 0;
+    }
+    DirectionFactory__uset_NOT_BORDERED_WITH(v_this, Direction__new_4(jr_str(jr_lit("NOT_BORDERED_WITH")), jr_str(jr_lit("NOT_BORDERED_WITH")), 8, 0));
+    if jexc != 0 {
+        return 0;
+    }
+    DirectionFactory__uset_NO_DIRECTION(v_this, Direction__new_4(jr_str(jr_lit("NO_DIRECTION")), jr_str(jr_lit("NO_DIRECTION")), 9, 0));
+    if jexc != 0 {
+        return 0;
+    }
+    DirectionFactory__uset_TOP(v_this, Direction__new_4(jr_str(jr_lit("TOP")), jr_str(jr_lit("TOP")), 10, 0));
+    if jexc != 0 {
+        return 0;
+    }
+    DirectionFactory__uset_BOTTOM(v_this, Direction__new_4(jr_str(jr_lit("BOTTOM")), jr_str(jr_lit("BOTTOM")), 11, 0));
+    if jexc != 0 {
+        return 0;
+    }
+    DirectionFactory__uset_ALL_DIRECTION(v_this, Direction__new_4(jr_str(jr_lit("ALL_DIRECTION")), jr_str(jr_lit("ALL_DIRECTION")), 12, 0));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function DirectionFactory__s_getInstance_0(): Int64 {
+    DirectionFactory__clinit();
+    return DirectionFactory__sget_instance();
+}
+function DirectionFactory__init_0(v_this: Int64): Int64 {
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    DirectionFactory__initFields(v_this);
+    var l_stringBuffer: Int64 = StringMaker__new_0();
+    if jexc != 0 {
+        return 0;
+    }
+    var l_commonSeps: Int64 = CommonSeps__s_getInstance_0();
+    if jexc != 0 {
+        return 0;
+    }
+    DirectionFactory__uset_UP_LEFT(v_this, Direction__new_4(jr_str(jr_lit("UP LEFT")), jm_toString_0(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(l_stringBuffer, jm_getOtherName_0(DirectionFactory__uget_UP(v_this))), jgetf_SPACE(l_commonSeps)), jm_getOtherName_0(DirectionFactory__uget_LEFT(v_this)))), 4, 0));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_delete_2__hII(l_stringBuffer, 0, jm_length_0(l_stringBuffer));
+    if jexc != 0 {
+        return 0;
+    }
+    DirectionFactory__uset_UP_RIGHT(v_this, Direction__new_4(jr_str(jr_lit("UP RIGHT")), jm_toString_0(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(l_stringBuffer, jm_getOtherName_0(DirectionFactory__uget_UP(v_this))), jgetf_SPACE(l_commonSeps)), jm_getOtherName_0(DirectionFactory__uget_RIGHT(v_this)))), 5, 0));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_delete_2__hII(l_stringBuffer, 0, jm_length_0(l_stringBuffer));
+    if jexc != 0 {
+        return 0;
+    }
+    DirectionFactory__uset_DOWN_LEFT(v_this, Direction__new_4(jr_str(jr_lit("DOWN LEFT")), jm_toString_0(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(l_stringBuffer, jm_getOtherName_0(DirectionFactory__uget_DOWN(v_this))), jgetf_SPACE(l_commonSeps)), jm_getOtherName_0(DirectionFactory__uget_LEFT(v_this)))), 6, 0));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_delete_2__hII(l_stringBuffer, 0, jm_length_0(l_stringBuffer));
+    if jexc != 0 {
+        return 0;
+    }
+    DirectionFactory__uset_DOWN_RIGHT(v_this, Direction__new_4(jr_str(jr_lit("DOWN RIGHT")), jm_toString_0(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(l_stringBuffer, jm_getOtherName_0(DirectionFactory__uget_DOWN(v_this))), jgetf_SPACE(l_commonSeps)), jm_getOtherName_0(DirectionFactory__uget_RIGHT(v_this)))), 7, 0));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function DirectionFactory__new_0(): Int64 {
+    DirectionFactory__clinit();
+    var v_this: Int64 = jnew(jcid_DirectionFactory, jsize_DirectionFactory);
+    DirectionFactory__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+

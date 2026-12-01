@@ -1,0 +1,86 @@
+// jpackage org.allbinary.logic.io
+// jclass FileStreamFactory extends Object
+// jfield FileStreamFactory context
+var FileStreamFactory__sinit: Int64 = 0;
+var FileStreamFactory__sv_SINGLETON: Int64 = 0;
+function FileStreamFactory__sget_SINGLETON(): Int64 {
+    FileStreamFactory__clinit();
+    return FileStreamFactory__sv_SINGLETON;
+}
+function FileStreamFactory__sset_SINGLETON(v_v: Int64): Int64 {
+    FileStreamFactory__clinit();
+    FileStreamFactory__sv_SINGLETON = v_v;
+    return v_v;
+}
+function FileStreamFactory__clinit(): Int64 {
+    if FileStreamFactory__sinit != 0 {
+        return 0;
+    }
+    FileStreamFactory__sinit = 1;
+    Object__clinit();
+    FileStreamFactory__sv_SINGLETON = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0());
+    return 0;
+}
+function FileStreamFactory__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function FileStreamFactory__s_getInstance_0(): Int64 {
+    FileStreamFactory__clinit();
+    if FileStreamFactory__sget_SINGLETON() == jgetf_NULL_OBJECT(NullUtil__s_getInstance_0()) {
+        FileStreamFactory__sset_SINGLETON(FileStreamFactory__new_1(jm_getContext_0(ResourceUtil__s_getInstance_0())));
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    return FileStreamFactory__sget_SINGLETON();
+}
+function FileStreamFactory__init_1(v_this: Int64, p_context: Int64): Int64 {
+    var l_context: Int64 = p_context;
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    FileStreamFactory__initFields(v_this);
+    FileStreamFactory__uset_context(v_this, l_context);
+    return 0;
+}
+function FileStreamFactory__new_1(p_context: Int64): Int64 {
+    FileStreamFactory__clinit();
+    var v_this: Int64 = jnew(jcid_FileStreamFactory, jsize_FileStreamFactory);
+    FileStreamFactory__init_1(v_this, p_context);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function FileStreamFactory__m_getFileInputStreamInstance_2__pSS(v_this: Int64, p_path: Int64, p_fileName: Int64): Int64 {
+    var l_path: Int64 = p_path;
+    var l_fileName: Int64 = p_fileName;
+    return AbFileInputStream__new_1(jm_openFileInput_1__hS(jm_getContext_0(v_this), l_fileName));
+}
+function FileStreamFactory__m_getFileOutputStreamInstance_2__pSS(v_this: Int64, p_path: Int64, p_fileName: Int64): Int64 {
+    var l_path: Int64 = p_path;
+    var l_fileName: Int64 = p_fileName;
+    var l_context: Int64 = jm_getContext_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    jm_deleteFile_1__hS(l_context, l_fileName);
+    if jexc != 0 {
+        return 0;
+    }
+    return AbFileOutputStream__new_1(jm_openFileOutput_2__hSI(l_context, l_fileName, 0));
+}
+function FileStreamFactory__m_delete_2__pSS(v_this: Int64, p_path: Int64, p_fileName: Int64): Int64 {
+    var l_path: Int64 = p_path;
+    var l_fileName: Int64 = p_fileName;
+    jm_deleteFile_1__hS(jm_getContext_0(v_this), l_fileName);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function FileStreamFactory__m_getContext_0(v_this: Int64): Int64 {
+    return FileStreamFactory__uget_context(v_this);
+}
+

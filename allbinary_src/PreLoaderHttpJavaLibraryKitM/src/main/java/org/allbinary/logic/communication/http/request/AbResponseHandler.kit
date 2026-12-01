@@ -1,0 +1,240 @@
+// jpackage org.allbinary.logic.communication.http.request
+// jclass AbResponseHandler extends Object
+// jfield AbResponseHandler logUtil
+var AbResponseHandler__sinit: Int64 = 0;
+function AbResponseHandler__clinit(): Int64 {
+    if AbResponseHandler__sinit != 0 {
+        return 0;
+    }
+    AbResponseHandler__sinit = 1;
+    Object__clinit();
+    return 0;
+}
+function AbResponseHandler__initFields(v_this: Int64): Int64 {
+    AbResponseHandler__uset_logUtil(v_this, LogUtil__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function AbResponseHandler__init_0(v_this: Int64): Int64 {
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    AbResponseHandler__initFields(v_this);
+    return 0;
+}
+function AbResponseHandler__new_0(): Int64 {
+    AbResponseHandler__clinit();
+    var v_this: Int64 = jnew(jcid_AbResponseHandler, jsize_AbResponseHandler);
+    AbResponseHandler__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function AbResponseHandler__s_sendJspTagRedirect_2__pOO(p_pageContext: Int64, p_e: Int64): Int64 {
+    AbResponseHandler__clinit();
+    var l_pageContext: Int64 = p_pageContext;
+    var l_e: Int64 = p_e;
+    var l_logUtil: Int64 = LogUtil__s_getInstance_0();
+    if jexc != 0 {
+        return 0;
+    }
+    while true {
+        if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_JSPTAGERROR(LogConfigTypeFactory__s_getInstance_0()))) {
+            jm_put_4__hSSSO(l_logUtil, jr_str(jr_lit("Jsp Tag Exception")), jr_str(jr_lit("AbResponseHandler")), jr_str(jr_lit("sendJspRedirect()")), l_e);
+            if jexc != 0 {
+                break;
+            }
+        }
+        AbResponseHandler__s_sendRedirect_2__hOS(l_pageContext, jgetf_ERRORPAGE(FREEBLISKET_PATH_GLOBALS__s_getInstance_0()));
+        if jexc != 0 {
+            break;
+        }
+        break;
+    }
+    if jexc != 0 && jr_catch(jcid_Exception) {
+        var l_e2: Int64 = jexc;
+        jexc = 0;
+        if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_LICENSINGERROR(LogConfigTypeFactory__s_getInstance_0()))) {
+            jm_put_4__hSSSO(l_logUtil, jr_str(jr_lit("Exception in Redirect Handling")), jr_str(jr_lit("AbResponseHandler")), jr_str(jr_lit("sendJspRedirect")), l_e);
+            if jexc != 0 {
+                return 0;
+            }
+        }
+        jthrow(JspTagException__new_0());
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function AbResponseHandler__s_sendServletRedirect_2__pOO(p_pageContext: Int64, p_e: Int64): Int64 {
+    AbResponseHandler__clinit();
+    var l_pageContext: Int64 = p_pageContext;
+    var l_e: Int64 = p_e;
+    var l_logUtil: Int64 = LogUtil__s_getInstance_0();
+    if jexc != 0 {
+        return 0;
+    }
+    while true {
+        if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_JSPTAGERROR(LogConfigTypeFactory__s_getInstance_0()))) {
+            jm_put_4__hSSSO(l_logUtil, jr_str(jr_lit("Jsp Tag Exception")), jr_str(jr_lit("AbResponseHandler")), jr_str(jr_lit("sendJspRedirect()")), l_e);
+            if jexc != 0 {
+                break;
+            }
+        }
+        AbResponseHandler__s_sendRedirect_2__hOS(l_pageContext, jgetf_ERRORPAGE(FREEBLISKET_PATH_GLOBALS__s_getInstance_0()));
+        if jexc != 0 {
+            break;
+        }
+        break;
+    }
+    if jexc != 0 && jr_catch(jcid_Exception) {
+        var l_e2: Int64 = jexc;
+        jexc = 0;
+        if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_LICENSINGERROR(LogConfigTypeFactory__s_getInstance_0()))) {
+            jm_put_4__hSSSO(l_logUtil, jr_str(jr_lit("Exception in Redirect Handling")), jr_str(jr_lit("AbResponseHandler")), jr_str(jr_lit("sendJspRedirect")), l_e);
+            if jexc != 0 {
+                return 0;
+            }
+        }
+        jthrow(ServletException__new_0());
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function AbResponseHandler__s_sendJspTagLicensingRedirect_2__pOO(p_pageContext: Int64, p_e: Int64): Int64 {
+    AbResponseHandler__clinit();
+    var l_pageContext: Int64 = p_pageContext;
+    var l_e: Int64 = p_e;
+    var l_logUtil: Int64 = LogUtil__s_getInstance_0();
+    if jexc != 0 {
+        return 0;
+    }
+    while true {
+        if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_JSPTAGERROR(LogConfigTypeFactory__s_getInstance_0()))) {
+            jm_put_4__hSSSO(l_logUtil, jr_str(jr_lit("Licensing Exception")), jr_str(jr_lit("AbResponseHandler")), jr_str(jr_lit("sendJspTagLicensingRedirect()")), l_e);
+            if jexc != 0 {
+                break;
+            }
+        }
+        AbResponseHandler__s_sendRedirect_2__hOS(l_pageContext, jgetf_LICENSEERRORPAGE(FREEBLISKET_PATH_GLOBALS__s_getInstance_0()));
+        if jexc != 0 {
+            break;
+        }
+        break;
+    }
+    if jexc != 0 && jr_catch(jcid_Exception) {
+        var l_e2: Int64 = jexc;
+        jexc = 0;
+        if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_LICENSINGERROR(LogConfigTypeFactory__s_getInstance_0()))) {
+            jm_put_4__hSSSO(l_logUtil, jr_str(jr_lit("Exception in Redirect Handling")), jr_str(jr_lit("AbResponseHandler")), jr_str(jr_lit("sendJspTagLicensingRedirect")), l_e);
+            if jexc != 0 {
+                return 0;
+            }
+        }
+        jthrow(JspTagException__new_0());
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function AbResponseHandler__s_sendServletLicensingRedirect_2__pOO(p_pageContext: Int64, p_e: Int64): Int64 {
+    AbResponseHandler__clinit();
+    var l_pageContext: Int64 = p_pageContext;
+    var l_e: Int64 = p_e;
+    var l_logUtil: Int64 = LogUtil__s_getInstance_0();
+    if jexc != 0 {
+        return 0;
+    }
+    while true {
+        if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_JSPTAGERROR(LogConfigTypeFactory__s_getInstance_0()))) {
+            jm_put_4__hSSSO(l_logUtil, jr_str(jr_lit("Licensing Exception")), jr_str(jr_lit("AbResponseHandler")), jr_str(jr_lit("sendServletLicensingRedirect()")), l_e);
+            if jexc != 0 {
+                break;
+            }
+        }
+        AbResponseHandler__s_sendRedirect_2__hOS(l_pageContext, jgetf_LICENSEERRORPAGE(FREEBLISKET_PATH_GLOBALS__s_getInstance_0()));
+        if jexc != 0 {
+            break;
+        }
+        break;
+    }
+    if jexc != 0 && jr_catch(jcid_Exception) {
+        var l_e2: Int64 = jexc;
+        jexc = 0;
+        if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_LICENSINGERROR(LogConfigTypeFactory__s_getInstance_0()))) {
+            jm_put_4__hSSSO(l_logUtil, jr_str(jr_lit("Exception in Redirect Handling")), jr_str(jr_lit("AbResponseHandler")), jr_str(jr_lit("sendServletLicensingRedirect")), l_e);
+            if jexc != 0 {
+                return 0;
+            }
+        }
+        jthrow(ServletException__new_0());
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function AbResponseHandler__s_sendRedirect_2__pOS(p_pageContext: Int64, p_page: Int64): Int64 {
+    AbResponseHandler__clinit();
+    var l_pageContext: Int64 = p_pageContext;
+    var l_page: Int64 = p_page;
+    var l_request: Int64 = jm_getRequest_0(l_pageContext);
+    if jexc != 0 {
+        return 0;
+    }
+    var l_response: Int64 = jm_getResponse_0(l_pageContext);
+    if jexc != 0 {
+        return 0;
+    }
+    var l_requestDispatcher: Int64 = jm_getRequestDispatcher_1__hS(l_request, l_page);
+    if jexc != 0 {
+        return 0;
+    }
+    if jt(jm_isCommitted_0(l_response)) {
+        jm_sendRedirect_1__hS(l_response, l_page);
+        if jexc != 0 {
+            return 0;
+        }
+    } else {
+        while true {
+            jm_forward_2__hOO(l_requestDispatcher, l_request, l_response);
+            if jexc != 0 {
+                break;
+            }
+            break;
+        }
+        if jexc != 0 && jr_catch(jcid_Exception) {
+            var l_e: Int64 = jexc;
+            jexc = 0;
+            jm_print_1__hS(jm_getOut_0(l_pageContext), jr_concat(jr_str(jr_lit("Error: ")), l_page));
+            if jexc != 0 {
+                return 0;
+            }
+        }
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    return 0;
+}
+

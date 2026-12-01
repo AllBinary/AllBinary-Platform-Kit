@@ -1,0 +1,95 @@
+// jpackage org.allbinary.input.automation.module.actions.script.condition.processors.output
+// jclass ImageActionScriptOutputProcessor extends Object
+// jfield ImageActionScriptOutputProcessor logUtil
+var ImageActionScriptOutputProcessor__sinit: Int64 = 0;
+function ImageActionScriptOutputProcessor__clinit(): Int64 {
+    if ImageActionScriptOutputProcessor__sinit != 0 {
+        return 0;
+    }
+    ImageActionScriptOutputProcessor__sinit = 1;
+    Object__clinit();
+    return 0;
+}
+function ImageActionScriptOutputProcessor__initFields(v_this: Int64): Int64 {
+    ImageActionScriptOutputProcessor__uset_logUtil(v_this, LogUtil__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function ImageActionScriptOutputProcessor__init_0(v_this: Int64): Int64 {
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    ImageActionScriptOutputProcessor__initFields(v_this);
+    return 0;
+}
+function ImageActionScriptOutputProcessor__new_0(): Int64 {
+    ImageActionScriptOutputProcessor__clinit();
+    var v_this: Int64 = jnew(jcid_ImageActionScriptOutputProcessor, jsize_ImageActionScriptOutputProcessor);
+    ImageActionScriptOutputProcessor__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function ImageActionScriptOutputProcessor__s_process_2__pOO(p_imageActionScriptOutputInterface: Int64, p_frame: Int64): Int64 {
+    ImageActionScriptOutputProcessor__clinit();
+    var l_imageActionScriptOutputInterface: Int64 = p_imageActionScriptOutputInterface;
+    var l_frame: Int64 = p_frame;
+    var l_logUtil: Int64 = LogUtil__s_getInstance_0();
+    if jexc != 0 {
+        return 0;
+    }
+    var l_commonStrings: Int64 = CommonStrings__s_getInstance_0();
+    if jexc != 0 {
+        return 0;
+    }
+    jm_putF_3__hSSS(l_logUtil, jr_concat(jr_str(jr_lit("Start - Processing at: ")), jm_toString_0(l_imageActionScriptOutputInterface)), jr_str(jr_lit("ImageActionScriptOutputProcessor")), jgetf_PROCESS(l_commonStrings));
+    if jexc != 0 {
+        return 0;
+    }
+    var l_imageTypes: Int64 = jm_getImageTypes_0(l_imageActionScriptOutputInterface);
+    if jexc != 0 {
+        return 0;
+    }
+    var l_vector: Int64 = jm_getVector_0(l_imageTypes);
+    if jexc != 0 {
+        return 0;
+    }
+    var l_size: Int64 = jm_size_0(l_vector);
+    if jexc != 0 {
+        return 0;
+    }
+    {
+        var l_index: Int64 = 0;
+        var v_jfirst_N68658: Bool = true;
+        while true {
+            if !v_jfirst_N68658 {
+                l_index = ji(l_index + 1);
+            }
+            v_jfirst_N68658 = false;
+            if !(l_index < l_size) {
+                break;
+            }
+            var l_imageType: Int64 = jm_get_1__hI(l_vector, l_index);
+            if jexc != 0 {
+                break;
+            }
+            var l_imageIOInterface: Int64 = InputImageIOInterfaceFactory__s_getInstance_1__hO(l_imageType);
+            if jexc != 0 {
+                break;
+            }
+            jm_save_1__hO(l_imageIOInterface, l_frame);
+            if jexc != 0 {
+                break;
+            }
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+

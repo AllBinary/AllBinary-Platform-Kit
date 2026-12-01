@@ -1,0 +1,80 @@
+// jpackage org.allbinary.logic.system
+// jclass SoftwareInformation extends Object
+// jfield SoftwareInformation name shortName version
+var SoftwareInformation__sinit: Int64 = 0;
+function SoftwareInformation__clinit(): Int64 {
+    if SoftwareInformation__sinit != 0 {
+        return 0;
+    }
+    SoftwareInformation__sinit = 1;
+    Object__clinit();
+    return 0;
+}
+function SoftwareInformation__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function SoftwareInformation__init_3(v_this: Int64, p_name: Int64, p_version: Int64, p_shortName: Int64): Int64 {
+    var l_name: Int64 = p_name;
+    var l_version: Int64 = p_version;
+    var l_shortName: Int64 = p_shortName;
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    SoftwareInformation__initFields(v_this);
+    SoftwareInformation__uset_name(v_this, l_name);
+    SoftwareInformation__uset_version(v_this, l_version);
+    SoftwareInformation__uset_shortName(v_this, jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), l_shortName), KotlinUtil__s_getShortName_0())));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function SoftwareInformation__new_3(p_name: Int64, p_version: Int64, p_shortName: Int64): Int64 {
+    SoftwareInformation__clinit();
+    var v_this: Int64 = jnew(jcid_SoftwareInformation, jsize_SoftwareInformation);
+    SoftwareInformation__init_3(v_this, p_name, p_version, p_shortName);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function SoftwareInformation__m_getName_0(v_this: Int64): Int64 {
+    return SoftwareInformation__uget_name(v_this);
+}
+function SoftwareInformation__m_getVersion_0(v_this: Int64): Int64 {
+    return SoftwareInformation__uget_version(v_this);
+}
+function SoftwareInformation__m_toShortString_0(v_this: Int64): Int64 {
+    return SoftwareInformation__uget_shortName(v_this);
+}
+function SoftwareInformation__m_toString_0(v_this: Int64): Int64 {
+    var l_NAME: Int64 = jr_str(jr_lit("Name: "));
+    var l_VERSION: Int64 = jr_str(jr_lit("Version: "));
+    var l_stringBuffer: Int64 = StringMaker__new_0();
+    if jexc != 0 {
+        return 0;
+    }
+    jm_append_1__hS(l_stringBuffer, l_NAME);
+    if jexc != 0 {
+        return 0;
+    }
+    jm_append_1__hS(l_stringBuffer, jm_getName_0(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_append_1__hS(l_stringBuffer, jgetf_SPACE(CommonSeps__s_getInstance_0()));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_append_1__hS(l_stringBuffer, l_VERSION);
+    if jexc != 0 {
+        return 0;
+    }
+    jm_append_1(l_stringBuffer, jr_strOf(jm_getVersion_0(v_this)));
+    if jexc != 0 {
+        return 0;
+    }
+    return jm_toString_0(l_stringBuffer);
+}
+

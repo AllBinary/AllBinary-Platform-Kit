@@ -1,0 +1,104 @@
+// jpackage org.allbinary.media
+// jclass DisplaysUtil extends Object
+var DisplaysUtil__sinit: Int64 = 0;
+var DisplaysUtil__sv_instance: Int64 = 0;
+function DisplaysUtil__sget_instance(): Int64 {
+    DisplaysUtil__clinit();
+    return DisplaysUtil__sv_instance;
+}
+function DisplaysUtil__sset_instance(v_v: Int64): Int64 {
+    DisplaysUtil__clinit();
+    DisplaysUtil__sv_instance = v_v;
+    return v_v;
+}
+function DisplaysUtil__clinit(): Int64 {
+    if DisplaysUtil__sinit != 0 {
+        return 0;
+    }
+    DisplaysUtil__sinit = 1;
+    Object__clinit();
+    DisplaysUtil__sv_instance = DisplaysUtil__new_0();
+    return 0;
+}
+function DisplaysUtil__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function DisplaysUtil__init_0(v_this: Int64): Int64 {
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return DisplaysUtil__initFields(v_this);
+}
+function DisplaysUtil__new_0(): Int64 {
+    DisplaysUtil__clinit();
+    var v_this: Int64 = jnew(jcid_DisplaysUtil, jsize_DisplaysUtil);
+    DisplaysUtil__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function DisplaysUtil__s_getInstance_0(): Int64 {
+    DisplaysUtil__clinit();
+    return DisplaysUtil__sget_instance();
+}
+function DisplaysUtil__m_getPrimaryScreenSize_0(v_this: Int64): Int64 {
+    var l_dimension: Int64 = jm_getScreenSize_0(Toolkit__s_getDefaultToolkit_0());
+    if jexc != 0 {
+        return 0;
+    }
+    return Rectangle__new_3(jgetf_ZERO_ZERO(PointFactory__s_getInstance_0()), jgetf_width(l_dimension), jgetf_height(l_dimension));
+}
+function DisplaysUtil__m_getScreenSizesAsRectangleArray_0(v_this: Int64): Int64 {
+    var l_graphicsEnvironment: Int64 = GraphicsEnvironment__s_getLocalGraphicsEnvironment_0();
+    if jexc != 0 {
+        return 0;
+    }
+    var l_graphicsDeviceArray: Int64 = jm_getScreenDevices_0(l_graphicsEnvironment);
+    if jexc != 0 {
+        return 0;
+    }
+    var l_graphicsDevice: Int64 = 0;
+    var l_displayMode: Int64 = 0;
+    var l_rectangle: Int64 = 0;
+    var l_size: Int64 = jr_alen(l_graphicsDeviceArray);
+    var l_rectangleArray: Int64 = jr_newArray(l_size);
+    if jexc != 0 {
+        return 0;
+    }
+    {
+        var l_index: Int64 = 0;
+        var v_jfirst_N67116: Bool = true;
+        while true {
+            if !v_jfirst_N67116 {
+                l_index = ji(l_index + 1);
+            }
+            v_jfirst_N67116 = false;
+            if !(l_index < l_size) {
+                break;
+            }
+            l_graphicsDevice = jr_aget(l_graphicsDeviceArray, l_index);
+            if jexc != 0 {
+                break;
+            }
+            l_displayMode = jm_getDisplayMode_0(l_graphicsDevice);
+            if jexc != 0 {
+                break;
+            }
+            l_rectangle = Rectangle__new_3(jgetf_ZERO_ZERO(PointFactory__s_getInstance_0()), jm_getWidth_0(l_displayMode), jm_getHeight_0(l_displayMode));
+            if jexc != 0 {
+                break;
+            }
+            jr_aset(l_rectangleArray, l_index, l_rectangle);
+            if jexc != 0 {
+                break;
+            }
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return l_rectangleArray;
+}
+

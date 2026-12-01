@@ -1,0 +1,104 @@
+// jpackage org.allbinary.direction
+// jclass Direction extends Object
+// jfield Direction name otherName value frameFactor
+var Direction__sinit: Int64 = 0;
+var Direction__sv_directionArray: Int64 = 0;
+function Direction__sget_directionArray(): Int64 {
+    Direction__clinit();
+    return Direction__sv_directionArray;
+}
+function Direction__sset_directionArray(v_v: Int64): Int64 {
+    Direction__clinit();
+    Direction__sv_directionArray = v_v;
+    return v_v;
+}
+function Direction__clinit(): Int64 {
+    if Direction__sinit != 0 {
+        return 0;
+    }
+    Direction__sinit = 1;
+    Object__clinit();
+    Direction__sv_directionArray = jr_newArray(13);
+    return 0;
+}
+function Direction__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function Direction__init_4(v_this: Int64, p_name: Int64, p_otherName: Int64, p_value: Int64, p_frameFactor: Int64): Int64 {
+    var l_name: Int64 = p_name;
+    var l_otherName: Int64 = p_otherName;
+    var l_value: Int64 = p_value;
+    var l_frameFactor: Int64 = p_frameFactor;
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    Direction__initFields(v_this);
+    Direction__uset_name(v_this, l_name);
+    Direction__uset_otherName(v_this, l_otherName);
+    Direction__uset_value(v_this, l_value);
+    Direction__uset_frameFactor(v_this, l_frameFactor);
+    jr_aset(Direction__sget_directionArray(), l_value, v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function Direction__new_4(p_name: Int64, p_otherName: Int64, p_value: Int64, p_frameFactor: Int64): Int64 {
+    Direction__clinit();
+    var v_this: Int64 = jnew(jcid_Direction, jsize_Direction);
+    Direction__init_4(v_this, p_name, p_otherName, p_value, p_frameFactor);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function Direction__s_getInstance_1__pI(p_direction: Int64): Int64 {
+    Direction__clinit();
+    var l_direction: Int64 = p_direction;
+    return jr_aget(Direction__sget_directionArray(), l_direction);
+}
+function Direction__m_getValue_0(v_this: Int64): Int64 {
+    return Direction__uget_value(v_this);
+}
+function Direction__m_getFrameFactor_0(v_this: Int64): Int64 {
+    return Direction__uget_frameFactor(v_this);
+}
+function Direction__m_getOtherName_0(v_this: Int64): Int64 {
+    return Direction__uget_otherName(v_this);
+}
+function Direction__m_getName_0(v_this: Int64): Int64 {
+    return Direction__uget_name(v_this);
+}
+function Direction__m_toString_0(v_this: Int64): Int64 {
+    var l_stringBuffer: Int64 = StringMaker__new_0();
+    if jexc != 0 {
+        return 0;
+    }
+    jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("Direction: ")));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_append_1__hS(l_stringBuffer, jm_getName_0(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_append_1__hS(l_stringBuffer, jr_str(jr_lit(" Or: ")));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_append_1(l_stringBuffer, jr_strOf(jm_getOtherName_0(v_this)));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_append_1__hS(l_stringBuffer, jr_str(jr_lit(" Value: ")));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_appendint_1__hI(l_stringBuffer, Direction__uget_value(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    return jm_toString_0(l_stringBuffer);
+}
+

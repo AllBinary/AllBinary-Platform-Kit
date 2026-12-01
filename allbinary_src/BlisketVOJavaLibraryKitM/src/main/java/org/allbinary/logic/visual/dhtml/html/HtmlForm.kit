@@ -1,0 +1,138 @@
+// jpackage org.allbinary.logic.visual.dhtml.html
+// jclass HtmlForm extends Object
+// jfield HtmlForm FORMBEGIN END FORMEND ACTION GET POST METHODS METHOD method action inputs
+var HtmlForm__sinit: Int64 = 0;
+function HtmlForm__clinit(): Int64 {
+    if HtmlForm__sinit != 0 {
+        return 0;
+    }
+    HtmlForm__sinit = 1;
+    Object__clinit();
+    return 0;
+}
+function HtmlForm__initFields(v_this: Int64): Int64 {
+    HtmlForm__uset_FORMBEGIN(v_this, jr_str(jr_lit("<form ")));
+    if jexc != 0 {
+        return 0;
+    }
+    HtmlForm__uset_END(v_this, jr_str(jr_lit(">")));
+    if jexc != 0 {
+        return 0;
+    }
+    HtmlForm__uset_FORMEND(v_this, jr_str(jr_lit("</form>")));
+    if jexc != 0 {
+        return 0;
+    }
+    HtmlForm__uset_ACTION(v_this, jr_str(jr_lit("ACTION=~0022")));
+    if jexc != 0 {
+        return 0;
+    }
+    HtmlForm__uset_GET(v_this, jr_str(jr_lit("GET~0022")));
+    if jexc != 0 {
+        return 0;
+    }
+    HtmlForm__uset_POST(v_this, jr_str(jr_lit("POST~0022")));
+    if jexc != 0 {
+        return 0;
+    }
+    HtmlForm__uset_METHODS(v_this, jr_arrayOfStack(jk_bp0(HtmlForm__uget_GET(v_this)) && jk_bp(HtmlForm__uget_POST(v_this))));
+    if jexc != 0 {
+        return 0;
+    }
+    HtmlForm__uset_METHOD(v_this, jr_str(jr_lit("METHOD=~0022")));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function HtmlForm__init_1(v_this: Int64, p_action: Int64): Int64 {
+    var l_action: Int64 = p_action;
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    HtmlForm__initFields(v_this);
+    HtmlForm__uset_action(v_this, l_action);
+    HtmlForm__uset_inputs(v_this, BasicArrayListD__new_0());
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function HtmlForm__new_1(p_action: Int64): Int64 {
+    HtmlForm__clinit();
+    var v_this: Int64 = jnew(jcid_HtmlForm, jsize_HtmlForm);
+    HtmlForm__init_1(v_this, p_action);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function HtmlForm__m_setPost_0(v_this: Int64): Int64 {
+    HtmlForm__uset_method(v_this, HtmlForm__uget_POST(v_this));
+    return 0;
+}
+function HtmlForm__m_setGet_0(v_this: Int64): Int64 {
+    HtmlForm__uset_method(v_this, HtmlForm__uget_GET(v_this));
+    return 0;
+}
+function HtmlForm__m_addInput_1__pO(v_this: Int64, p_htmlInput: Int64): Int64 {
+    var l_htmlInput: Int64 = p_htmlInput;
+    jm_add_1__hO(HtmlForm__uget_inputs(v_this), l_htmlInput);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function HtmlForm__m_addTable_1__pO(v_this: Int64, p_htmlTable: Int64): Int64 {
+    var l_htmlTable: Int64 = p_htmlTable;
+    jm_add_1__hO(HtmlForm__uget_inputs(v_this), l_htmlTable);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function HtmlForm__m_toString_0(v_this: Int64): Int64 {
+    var l_stringUtil: Int64 = StringUtil__s_getInstance_0();
+    if jexc != 0 {
+        return 0;
+    }
+    var l_result: Int64 = jgetf_EMPTY_STRING(l_stringUtil);
+    var l_inputArray: Int64 = jm_toArray_0(HtmlForm__uget_inputs(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    var l_inputSize: Int64 = jr_alen(l_inputArray);
+    l_result = HtmlForm__uget_FORMBEGIN(v_this);
+    l_result = jr_concat(l_result, HtmlForm__uget_METHOD(v_this));
+    l_result = jr_concat(l_result, HtmlForm__uget_method(v_this));
+    l_result = jr_concat(l_result, jr_str(jr_lit("~0022 ")));
+    l_result = jr_concat(l_result, HtmlForm__uget_ACTION(v_this));
+    l_result = jr_concat(l_result, HtmlForm__uget_action(v_this));
+    l_result = jr_concat(l_result, jr_str(jr_lit("~0022 ")));
+    l_result = jr_concat(l_result, HtmlForm__uget_END(v_this));
+    {
+        var l_i: Int64 = 0;
+        var v_jfirst_N69034: Bool = true;
+        while true {
+            if !v_jfirst_N69034 {
+                l_i = ji(l_i + 1);
+            }
+            v_jfirst_N69034 = false;
+            if !(l_i < l_inputSize) {
+                break;
+            }
+            l_result = jr_concat(l_result, jm_toString_0(jr_aget(l_inputArray, l_i)));
+            if jexc != 0 {
+                break;
+            }
+            l_result = jr_concat(l_result, jr_str(jr_lit(" ")));
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    l_result = jr_concat(l_result, HtmlForm__uget_FORMEND(v_this));
+    return l_result;
+}
+

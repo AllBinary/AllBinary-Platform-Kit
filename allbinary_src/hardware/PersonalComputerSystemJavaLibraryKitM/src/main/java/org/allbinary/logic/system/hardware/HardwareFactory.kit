@@ -1,0 +1,79 @@
+// jpackage org.allbinary.logic.system.hardware
+// jclass HardwareFactory extends Object
+var HardwareFactory__sinit: Int64 = 0;
+var HardwareFactory__sv_instance: Int64 = 0;
+function HardwareFactory__sget_instance(): Int64 {
+    HardwareFactory__clinit();
+    return HardwareFactory__sv_instance;
+}
+function HardwareFactory__sset_instance(v_v: Int64): Int64 {
+    HardwareFactory__clinit();
+    HardwareFactory__sv_instance = v_v;
+    return v_v;
+}
+function HardwareFactory__clinit(): Int64 {
+    if HardwareFactory__sinit != 0 {
+        return 0;
+    }
+    HardwareFactory__sinit = 1;
+    Object__clinit();
+    HardwareFactory__sv_instance = HardwareFactory__new_0();
+    return 0;
+}
+function HardwareFactory__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function HardwareFactory__s_getInstance_0(): Int64 {
+    HardwareFactory__clinit();
+    return HardwareFactory__sget_instance();
+}
+function HardwareFactory__init_0(v_this: Int64): Int64 {
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    HardwareFactory__initFields(v_this);
+    return 0;
+}
+function HardwareFactory__new_0(): Int64 {
+    HardwareFactory__clinit();
+    var v_this: Int64 = jnew(jcid_HardwareFactory, jsize_HardwareFactory);
+    HardwareFactory__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function HardwareFactory__s_getInstance_1__pO(p_os: Int64): Int64 {
+    HardwareFactory__clinit();
+    var l_os: Int64 = p_os;
+    while true {
+        var l_operatingSystems: Int64 = OperatingSystems__s_getInstance_0();
+        if jexc != 0 {
+            break;
+        }
+        if jm_compareTo_1__hS(jm_getName_0(l_os), jgetf_LINUX(l_operatingSystems)) == 0 {
+            return LinuxHardware__new_0();
+        } else if jk_ge(jm_indexOf_1__hS(jm_getName_0(l_os), jgetf_WINDOWS(l_operatingSystems)), 0) {
+            return WindowsHardware__new_0();
+        }
+        jthrow(Exception__new_1(jr_concat(jr_str(jr_lit("No Hardware Imp for: ")), jm_getName_0(l_os))));
+        if jexc != 0 {
+            break;
+        }
+        break;
+    }
+    if jexc != 0 && jr_catch(jcid_Exception) {
+        var l_e: Int64 = jexc;
+        jexc = 0;
+        jthrow(l_e);
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+

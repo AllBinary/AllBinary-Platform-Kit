@@ -1,0 +1,51 @@
+// jpackage org.allbinary.logic.visual.dhtml.html.input
+// jclass HtmlValueInput extends HtmlInput
+// jfield HtmlValueInput value VALUE
+var HtmlValueInput__sinit: Int64 = 0;
+function HtmlValueInput__clinit(): Int64 {
+    if HtmlValueInput__sinit != 0 {
+        return 0;
+    }
+    HtmlValueInput__sinit = 1;
+    HtmlInput__clinit();
+    return 0;
+}
+function HtmlValueInput__initFields(v_this: Int64): Int64 {
+    HtmlValueInput__uset_VALUE(v_this, jr_str(jr_lit("VALUE")));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function HtmlValueInput__init_5(v_this: Int64, p_before: Int64, p_type: Int64, p_name: Int64, p_value: Int64, p_after: Int64): Int64 {
+    var l_before: Int64 = p_before;
+    var l_type: Int64 = p_type;
+    var l_name: Int64 = p_name;
+    var l_value: Int64 = p_value;
+    var l_after: Int64 = p_after;
+    HtmlInput__init_4(v_this, l_before, l_type, l_name, l_after);
+    if jexc != 0 {
+        return 0;
+    }
+    HtmlValueInput__initFields(v_this);
+    var l_stringUtil: Int64 = StringUtil__s_getInstance_0();
+    if jexc != 0 {
+        return 0;
+    }
+    HtmlValueInput__uset_value(v_this, jgetf_EMPTY_STRING(l_stringUtil));
+    HtmlValueInput__u_addAttribute_2__hSS(v_this, HtmlValueInput__uget_VALUE(v_this), l_value);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function HtmlValueInput__new_5(p_before: Int64, p_type: Int64, p_name: Int64, p_value: Int64, p_after: Int64): Int64 {
+    HtmlValueInput__clinit();
+    var v_this: Int64 = jnew(jcid_HtmlValueInput, jsize_HtmlValueInput);
+    HtmlValueInput__init_5(v_this, p_before, p_type, p_name, p_value, p_after);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+

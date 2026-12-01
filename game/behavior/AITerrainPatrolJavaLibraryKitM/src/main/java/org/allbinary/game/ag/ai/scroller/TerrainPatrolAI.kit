@@ -1,0 +1,119 @@
+// jpackage org.allbinary.game.ag.ai.scroller
+// jclass TerrainPatrolAI extends PacePatrolAI
+// jfield TerrainPatrolAI terrainEventListener DOWN CLIFF
+var TerrainPatrolAI__sinit: Int64 = 0;
+function TerrainPatrolAI__clinit(): Int64 {
+    if TerrainPatrolAI__sinit != 0 {
+        return 0;
+    }
+    TerrainPatrolAI__sinit = 1;
+    PacePatrolAI__clinit();
+    return 0;
+}
+function TerrainPatrolAI__initFields(v_this: Int64): Int64 {
+    TerrainPatrolAI__uset_terrainEventListener(v_this, TerrainEventListener__new_0());
+    if jexc != 0 {
+        return 0;
+    }
+    TerrainPatrolAI__uset_DOWN(v_this, jgetf_DOWN(AngleFactory__s_getInstance_0()));
+    if jexc != 0 {
+        return 0;
+    }
+    TerrainPatrolAI__uset_CLIFF(v_this, BasicTerrainInfo__new_1(TerrainPatrolAI__uget_DOWN(v_this)));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function TerrainPatrolAI__init_3(v_this: Int64, p_hashtable: Int64, p_ownerLayerInterface: Int64, p_gameInput: Int64): Int64 {
+    var l_hashtable: Int64 = p_hashtable;
+    var l_ownerLayerInterface: Int64 = p_ownerLayerInterface;
+    var l_gameInput: Int64 = p_gameInput;
+    PacePatrolAI__init_3(v_this, l_hashtable, l_ownerLayerInterface, l_gameInput);
+    if jexc != 0 {
+        return 0;
+    }
+    TerrainPatrolAI__initFields(v_this);
+    jm_addListener_1__hO(TerrainEventHandler__s_getInstance_1__hO(l_ownerLayerInterface), TerrainPatrolAI__uget_terrainEventListener(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_onTerrainEvent_1__hU(TerrainPatrolAI__uget_terrainEventListener(v_this), jm_getNext_1__hO(TerrainEventCircularStaticPool__s_getInstance_0(), TerrainPatrolAI__uget_CLIFF(v_this)));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function TerrainPatrolAI__new_3(p_hashtable: Int64, p_ownerLayerInterface: Int64, p_gameInput: Int64): Int64 {
+    TerrainPatrolAI__clinit();
+    var v_this: Int64 = jnew(jcid_TerrainPatrolAI, jsize_TerrainPatrolAI);
+    TerrainPatrolAI__init_3(v_this, p_hashtable, p_ownerLayerInterface, p_gameInput);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function TerrainPatrolAI__m_update_0(v_this: Int64): Int64 {
+    PacePatrolAI__m_update_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    jm_changeDirectionIfCliffReached_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function TerrainPatrolAI__m_changeDirectionIfCliffReached_0(v_this: Int64): Int64 {
+    var l_list: Int64 = jm_getList_0(TerrainPatrolAI__uget_terrainEventListener(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    var l_size: Int64 = jm_size_0(l_list);
+    if jexc != 0 {
+        return 0;
+    }
+    {
+        var l_index: Int64 = 0;
+        var v_jfirst_N71593: Bool = true;
+        while true {
+            if !v_jfirst_N71593 {
+                l_index = ji(l_index + 1);
+            }
+            v_jfirst_N71593 = false;
+            if !(l_index < l_size) {
+                break;
+            }
+            var l_terrainEvent: Int64 = jm_removeAt_1__hI(l_list, l_index);
+            if jexc != 0 {
+                break;
+            }
+            var l_basicTerrainInfo: Int64 = jm_getBasicTerrainInfo_0(l_terrainEvent);
+            if jexc != 0 {
+                break;
+            }
+            var l_angle: Int64 = jm_getAngle_0(l_basicTerrainInfo);
+            if jexc != 0 {
+                break;
+            }
+            if l_angle == TerrainPatrolAI__uget_DOWN(v_this) {
+                jm_nextDirection_0(v_this);
+                if jexc != 0 {
+                    break;
+                }
+                if jt(jnot(TerrainPatrolAI__uget_isFollowLimitedByTerrain(v_this))) {
+                    jm_putF_3__hSOS(TerrainPatrolAI__uget_logUtil(v_this), jr_str(jr_lit("Following Limited")), v_this, jr_str(jr_lit("onTerrainEvent")));
+                    if jexc != 0 {
+                        break;
+                    }
+                    TerrainPatrolAI__uset_isFollowLimitedByTerrain(v_this, 1);
+                }
+            }
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+

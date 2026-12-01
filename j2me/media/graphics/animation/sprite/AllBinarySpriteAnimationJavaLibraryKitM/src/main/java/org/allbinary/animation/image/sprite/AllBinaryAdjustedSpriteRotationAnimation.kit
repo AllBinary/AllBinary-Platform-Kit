@@ -1,0 +1,54 @@
+// jpackage org.allbinary.animation.image.sprite
+// jclass AllBinaryAdjustedSpriteRotationAnimation extends AllBinarySpriteRotationAnimation
+// jfield AllBinaryAdjustedSpriteRotationAnimation dx dy
+var AllBinaryAdjustedSpriteRotationAnimation__sinit: Int64 = 0;
+function AllBinaryAdjustedSpriteRotationAnimation__clinit(): Int64 {
+    if AllBinaryAdjustedSpriteRotationAnimation__sinit != 0 {
+        return 0;
+    }
+    AllBinaryAdjustedSpriteRotationAnimation__sinit = 1;
+    AllBinarySpriteRotationAnimation__clinit();
+    return 0;
+}
+function AllBinaryAdjustedSpriteRotationAnimation__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function AllBinaryAdjustedSpriteRotationAnimation__init_5(v_this: Int64, p_sprite: Int64, p_image: Int64, p_dx: Int64, p_dy: Int64, p_animationBehavior: Int64): Int64 {
+    var l_sprite: Int64 = p_sprite;
+    var l_image: Int64 = p_image;
+    var l_dx: Int64 = p_dx;
+    var l_dy: Int64 = p_dy;
+    var l_animationBehavior: Int64 = p_animationBehavior;
+    AllBinarySpriteRotationAnimation__init_3(v_this, l_sprite, l_image, l_animationBehavior);
+    if jexc != 0 {
+        return 0;
+    }
+    AllBinaryAdjustedSpriteRotationAnimation__initFields(v_this);
+    AllBinaryAdjustedSpriteRotationAnimation__uset_dx(v_this, l_dx);
+    AllBinaryAdjustedSpriteRotationAnimation__uset_dy(v_this, l_dy);
+    return 0;
+}
+function AllBinaryAdjustedSpriteRotationAnimation__new_5(p_sprite: Int64, p_image: Int64, p_dx: Int64, p_dy: Int64, p_animationBehavior: Int64): Int64 {
+    AllBinaryAdjustedSpriteRotationAnimation__clinit();
+    var v_this: Int64 = jnew(jcid_AllBinaryAdjustedSpriteRotationAnimation, jsize_AllBinaryAdjustedSpriteRotationAnimation);
+    AllBinaryAdjustedSpriteRotationAnimation__init_5(v_this, p_sprite, p_image, p_dx, p_dy, p_animationBehavior);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function AllBinaryAdjustedSpriteRotationAnimation__m_paintXY_3__pOII(v_this: Int64, p_g: Int64, p_x: Int64, p_y: Int64): Int64 {
+    var l_g: Int64 = p_g;
+    var l_x: Int64 = p_x;
+    var l_y: Int64 = p_y;
+    jm_setPosition_2__hII(AllBinaryAdjustedSpriteRotationAnimation__uget_sprite(v_this), ji(l_x + AllBinaryAdjustedSpriteRotationAnimation__uget_dx(v_this)), ji(l_y + AllBinaryAdjustedSpriteRotationAnimation__uget_dy(v_this)));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_paint_1__hO(v_this, l_g);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+

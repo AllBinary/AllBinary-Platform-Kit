@@ -1,0 +1,72 @@
+// jpackage org.allbinary.physics.movement
+// jclass XYOscillateVelocityMovement extends BasicConstantVelocityMovement
+// jfield XYOscillateVelocityMovement oscillateMin oscillateMax oscillate oscillatePositive
+var XYOscillateVelocityMovement__sinit: Int64 = 0;
+function XYOscillateVelocityMovement__clinit(): Int64 {
+    if XYOscillateVelocityMovement__sinit != 0 {
+        return 0;
+    }
+    XYOscillateVelocityMovement__sinit = 1;
+    BasicConstantVelocityMovement__clinit();
+    return 0;
+}
+function XYOscillateVelocityMovement__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function XYOscillateVelocityMovement__init_3(v_this: Int64, p_speedBasicDecimal: Int64, p_oscillateMin: Int64, p_oscillateMax: Int64): Int64 {
+    var l_speedBasicDecimal: Int64 = p_speedBasicDecimal;
+    var l_oscillateMin: Int64 = p_oscillateMin;
+    var l_oscillateMax: Int64 = p_oscillateMax;
+    BasicConstantVelocityMovement__init_2(v_this, l_speedBasicDecimal, VelocityProperties__new_2(ji(jm_getUnscaled_0(l_speedBasicDecimal)), ji(jm_getUnscaled_0(l_speedBasicDecimal))));
+    if jexc != 0 {
+        return 0;
+    }
+    XYOscillateVelocityMovement__initFields(v_this);
+    XYOscillateVelocityMovement__uset_oscillateMin(v_this, l_oscillateMin);
+    XYOscillateVelocityMovement__uset_oscillateMax(v_this, l_oscillateMax);
+    return 0;
+}
+function XYOscillateVelocityMovement__new_3(p_speedBasicDecimal: Int64, p_oscillateMin: Int64, p_oscillateMax: Int64): Int64 {
+    XYOscillateVelocityMovement__clinit();
+    var v_this: Int64 = jnew(jcid_XYOscillateVelocityMovement, jsize_XYOscillateVelocityMovement);
+    XYOscillateVelocityMovement__init_3(v_this, p_speedBasicDecimal, p_oscillateMin, p_oscillateMax);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function XYOscillateVelocityMovement__m_process_1__pO(v_this: Int64, p_layer: Int64): Int64 {
+    var l_layer: Int64 = p_layer;
+    BasicConstantVelocityMovement__m_process_1__hO(v_this, l_layer);
+    if jexc != 0 {
+        return 0;
+    }
+    if XYOscillateVelocityMovement__uget_oscillate(v_this) < XYOscillateVelocityMovement__uget_oscillateMin(v_this) {
+        XYOscillateVelocityMovement__uset_oscillatePositive(v_this, 1);
+        jm_addint_1__hI(jm_getVelocityYBasicDecimalP_0(jm_getVelocityProperties_0(v_this)), 3000);
+        if jexc != 0 {
+            return 0;
+        }
+    } else if XYOscillateVelocityMovement__uget_oscillate(v_this) > XYOscillateVelocityMovement__uget_oscillateMax(v_this) {
+        XYOscillateVelocityMovement__uset_oscillatePositive(v_this, 0);
+        jm_subtractint_1__hI(jm_getVelocityYBasicDecimalP_0(jm_getVelocityProperties_0(v_this)), 3000);
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    if jt(XYOscillateVelocityMovement__uget_oscillatePositive(v_this)) {
+        XYOscillateVelocityMovement__uset_oscillate(v_this, ji(XYOscillateVelocityMovement__uget_oscillate(v_this) + 1));
+        jm_addint_1__hI(jm_getVelocityXBasicDecimalP_0(jm_getVelocityProperties_0(v_this)), 5000);
+        if jexc != 0 {
+            return 0;
+        }
+    } else {
+        XYOscillateVelocityMovement__uset_oscillate(v_this, ji(XYOscillateVelocityMovement__uget_oscillate(v_this) - 1));
+        jm_subtractint_1__hI(jm_getVelocityXBasicDecimalP_0(jm_getVelocityProperties_0(v_this)), 5000);
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    return 0;
+}
+

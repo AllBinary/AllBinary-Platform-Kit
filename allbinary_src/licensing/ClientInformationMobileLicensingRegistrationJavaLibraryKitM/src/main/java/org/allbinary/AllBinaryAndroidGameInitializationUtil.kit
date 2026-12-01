@@ -1,0 +1,59 @@
+// jpackage org.allbinary
+// jclass AllBinaryAndroidGameInitializationUtil extends Object
+var AllBinaryAndroidGameInitializationUtil__sinit: Int64 = 0;
+function AllBinaryAndroidGameInitializationUtil__clinit(): Int64 {
+    if AllBinaryAndroidGameInitializationUtil__sinit != 0 {
+        return 0;
+    }
+    AllBinaryAndroidGameInitializationUtil__sinit = 1;
+    Object__clinit();
+    return 0;
+}
+function AllBinaryAndroidGameInitializationUtil__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function AllBinaryAndroidGameInitializationUtil__init_0(v_this: Int64): Int64 {
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return AllBinaryAndroidGameInitializationUtil__initFields(v_this);
+}
+function AllBinaryAndroidGameInitializationUtil__new_0(): Int64 {
+    AllBinaryAndroidGameInitializationUtil__clinit();
+    var v_this: Int64 = jnew(jcid_AllBinaryAndroidGameInitializationUtil, jsize_AllBinaryAndroidGameInitializationUtil);
+    AllBinaryAndroidGameInitializationUtil__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function AllBinaryAndroidGameInitializationUtil__s_init_0(): Int64 {
+    AllBinaryAndroidGameInitializationUtil__clinit();
+    var l_resourceUtil: Int64 = ResourceUtil__s_getInstance_0();
+    if jexc != 0 {
+        return 0;
+    }
+    var l_androidResources: Int64 = AndroidResources__s_getInstance_0();
+    if jexc != 0 {
+        return 0;
+    }
+    var l_licenseInitInfoUtil: Int64 = LicenseInitInfoUtil__s_getInstance_0();
+    if jexc != 0 {
+        return 0;
+    }
+    jm_addResource_2__hSU(l_resourceUtil, jgetf_INITFILENAME(l_licenseInitInfoUtil), Integer__s_valueOf_1__hI(jgetf_licenseinitdata(jgetf_raw(l_androidResources))));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_addResource_2__hSU(l_resourceUtil, jgetf_FILE_NAME(PartnerIdentifierFileUtil__s_getInstance_0()), Integer__s_valueOf_1__hI(jgetf_partner(jgetf_raw(l_androidResources))));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_addResource_2__hSU(l_resourceUtil, jgetf_ABOUT(l_licenseInitInfoUtil), Integer__s_valueOf_1__hI(jgetf_about(jgetf_raw(l_androidResources))));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+

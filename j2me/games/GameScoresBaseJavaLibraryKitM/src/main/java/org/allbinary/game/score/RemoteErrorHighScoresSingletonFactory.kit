@@ -1,0 +1,46 @@
+// jpackage org.allbinary.game.score
+// jclass RemoteErrorHighScoresSingletonFactory extends Object
+var RemoteErrorHighScoresSingletonFactory__sinit: Int64 = 0;
+var RemoteErrorHighScoresSingletonFactory__sv_SINGLETON: Int64 = 0;
+function RemoteErrorHighScoresSingletonFactory__sget_SINGLETON(): Int64 {
+    RemoteErrorHighScoresSingletonFactory__clinit();
+    return RemoteErrorHighScoresSingletonFactory__sv_SINGLETON;
+}
+function RemoteErrorHighScoresSingletonFactory__sset_SINGLETON(v_v: Int64): Int64 {
+    RemoteErrorHighScoresSingletonFactory__clinit();
+    RemoteErrorHighScoresSingletonFactory__sv_SINGLETON = v_v;
+    return v_v;
+}
+function RemoteErrorHighScoresSingletonFactory__clinit(): Int64 {
+    if RemoteErrorHighScoresSingletonFactory__sinit != 0 {
+        return 0;
+    }
+    RemoteErrorHighScoresSingletonFactory__sinit = 1;
+    Object__clinit();
+    RemoteErrorHighScoresSingletonFactory__sv_SINGLETON = HighScores__new_3(jgetf_LOADING(CommonStrings__s_getInstance_0()), jr_str(jr_lit("Remote High Scores Did Not Load")), jgetf_PERIODS(CommonStrings__s_getInstance_0()));
+    return 0;
+}
+function RemoteErrorHighScoresSingletonFactory__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function RemoteErrorHighScoresSingletonFactory__init_0(v_this: Int64): Int64 {
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return RemoteErrorHighScoresSingletonFactory__initFields(v_this);
+}
+function RemoteErrorHighScoresSingletonFactory__new_0(): Int64 {
+    RemoteErrorHighScoresSingletonFactory__clinit();
+    var v_this: Int64 = jnew(jcid_RemoteErrorHighScoresSingletonFactory, jsize_RemoteErrorHighScoresSingletonFactory);
+    RemoteErrorHighScoresSingletonFactory__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function RemoteErrorHighScoresSingletonFactory__s_getInstance_0(): Int64 {
+    RemoteErrorHighScoresSingletonFactory__clinit();
+    return RemoteErrorHighScoresSingletonFactory__sget_SINGLETON();
+}
+

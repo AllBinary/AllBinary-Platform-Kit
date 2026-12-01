@@ -1,0 +1,212 @@
+// jpackage org.allbinary.gui.dialog
+// jclass BasicTextJDialog extends JDialog
+// jfield BasicTextJDialog closeListenerInterface jButton1 textJLabel
+var BasicTextJDialog__sinit: Int64 = 0;
+function BasicTextJDialog__clinit(): Int64 {
+    if BasicTextJDialog__sinit != 0 {
+        return 0;
+    }
+    BasicTextJDialog__sinit = 1;
+    JDialog__clinit();
+    return 0;
+}
+function BasicTextJDialog__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function BasicTextJDialog__init_3(v_this: Int64, p_parent: Int64, p_modal: Int64, p_text: Int64): Int64 {
+    var l_parent: Int64 = p_parent;
+    var l_modal: Int64 = p_modal;
+    var l_text: Int64 = p_text;
+    JDialog__init_2(v_this, l_parent, l_modal);
+    if jexc != 0 {
+        return 0;
+    }
+    BasicTextJDialog__initFields(v_this);
+    jm_initComponents_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    jm_setText_1__hS(v_this, l_text);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function BasicTextJDialog__new_3(p_parent: Int64, p_modal: Int64, p_text: Int64): Int64 {
+    BasicTextJDialog__clinit();
+    var v_this: Int64 = jnew(jcid_BasicTextJDialog, jsize_BasicTextJDialog);
+    BasicTextJDialog__init_3(v_this, p_parent, p_modal, p_text);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function BasicTextJDialog__m_setText_1__pS(v_this: Int64, p_text: Int64): Int64 {
+    var l_text: Int64 = p_text;
+    jm_setText_1__hS(BasicTextJDialog__uget_textJLabel(v_this), l_text);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function BasicTextJDialog__m_addCloseListener_1__pO(v_this: Int64, p_closeListenerInterface: Int64): Int64 {
+    var l_closeListenerInterface: Int64 = p_closeListenerInterface;
+    BasicTextJDialog__uset_closeListenerInterface(v_this, l_closeListenerInterface);
+    return 0;
+}
+function BasicTextJDialog__init_1(v_this: Int64, p_text: Int64): Int64 {
+    var l_text: Int64 = p_text;
+    JDialog__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    BasicTextJDialog__initFields(v_this);
+    jm_initComponents_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    jm_setText_1__hS(BasicTextJDialog__uget_textJLabel(v_this), l_text);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function BasicTextJDialog__new_1(p_text: Int64): Int64 {
+    BasicTextJDialog__clinit();
+    var v_this: Int64 = jnew(jcid_BasicTextJDialog, jsize_BasicTextJDialog);
+    BasicTextJDialog__init_1(v_this, p_text);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function BasicTextJDialog__m_initComponents_0(v_this: Int64): Int64 {
+    BasicTextJDialog__uset_jButton1(v_this, JButton__new_0());
+    if jexc != 0 {
+        return 0;
+    }
+    BasicTextJDialog__uset_textJLabel(v_this, JLabel__new_0());
+    if jexc != 0 {
+        return 0;
+    }
+    BasicTextJDialog__u_setDefaultCloseOperation_1__hU(v_this, WindowConstants__sget_DISPOSE_ON_CLOSE());
+    if jexc != 0 {
+        return 0;
+    }
+    jm_setText_1__hS(BasicTextJDialog__uget_jButton1(v_this), jr_str(jr_lit("OK")));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_addActionListener_1__hO(BasicTextJDialog__uget_jButton1(v_this), BasicTextJDialog_1__new_1(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_setText_1__hS(BasicTextJDialog__uget_textJLabel(v_this), jr_str(jr_lit("No Text Set")));
+    if jexc != 0 {
+        return 0;
+    }
+    var l_layout: Int64 = GroupLayout__new_1(BasicTextJDialog__u_getContentPane_0(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_setLayout_1__hO(BasicTextJDialog__u_getContentPane_0(v_this), l_layout);
+    if jexc != 0 {
+        return 0;
+    }
+    jm_setHorizontalGroup_1__hU(l_layout, jm_addGroup_1__hU(jm_createParallelGroup_1__hU(l_layout, jgetf_LEADING(GroupLayout__sget_Alignment())), jm_addContainerGap_0(jm_addGroup_1__hU(jm_createSequentialGroup_0(l_layout), jm_addGroup_1__hU(jm_addGroup_1__hU(jm_createParallelGroup_1__hU(l_layout, jgetf_LEADING(GroupLayout__sget_Alignment())), jm_addComponent_1__hO(jm_addGap_3__hIII(jm_createSequentialGroup_0(l_layout), 80, 80, 80), BasicTextJDialog__uget_jButton1(v_this))), jm_addComponent_4__hOUII(jm_addContainerGap_0(jm_createSequentialGroup_0(l_layout)), BasicTextJDialog__uget_textJLabel(v_this), GroupLayout__sget_DEFAULT_SIZE(), 184, Short__sget_MAX_VALUE()))))));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_setVerticalGroup_1__hU(l_layout, jm_addGroup_1__hU(jm_createParallelGroup_1__hU(l_layout, jgetf_LEADING(GroupLayout__sget_Alignment())), jm_addComponent_1__hO(jm_addGap_3__hIII(jm_addComponent_4__hOUIU(jm_addGap_3__hIII(jm_createSequentialGroup_0(l_layout), 20, 20, 20), BasicTextJDialog__uget_textJLabel(v_this), GroupLayout__sget_PREFERRED_SIZE(), 20, GroupLayout__sget_PREFERRED_SIZE()), 30, 30, 30), BasicTextJDialog__uget_jButton1(v_this))));
+    if jexc != 0 {
+        return 0;
+    }
+    BasicTextJDialog__u_pack_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function BasicTextJDialog__m_jButton1ActionPerformed_1__pO(v_this: Int64, p_evt: Int64): Int64 {
+    var l_evt: Int64 = p_evt;
+    jm_setVisible_1__hZ(v_this, 0);
+    if jexc != 0 {
+        return 0;
+    }
+    if BasicTextJDialog__uget_closeListenerInterface(v_this) != 0 {
+        jm_onClose_0(BasicTextJDialog__uget_closeListenerInterface(v_this));
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    return 0;
+}
+function BasicTextJDialog__s_main_1__pA(p_args: Int64): Int64 {
+    BasicTextJDialog__clinit();
+    var l_args: Int64 = p_args;
+    EventQueue__s_invokeLater_1__hO(BasicTextJDialog_2__new_1(0));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+// jclass BasicTextJDialog_1 extends ActionListener
+// jfield BasicTextJDialog_1 jouter
+// jouter BasicTextJDialog_1 BasicTextJDialog
+function BasicTextJDialog_1__clinit(): Int64 {
+    return 0;
+}
+function BasicTextJDialog_1__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function BasicTextJDialog_1__new_1(p_jouter: Int64): Int64 {
+    var v_this: Int64 = jnew(jcid_BasicTextJDialog_1, jsize_BasicTextJDialog_1);
+    BasicTextJDialog_1__uset_jouter(v_this, p_jouter);
+    ActionListener__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    BasicTextJDialog_1__initFields(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function BasicTextJDialog_1__m_actionPerformed_1__pO(v_this: Int64, p_evt: Int64): Int64 {
+    var l_evt: Int64 = p_evt;
+    BasicTextJDialog_1__u_jButton1ActionPerformed_1__hU(v_this, l_evt);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+// jclass BasicTextJDialog_2 extends ARunnable
+// jfield BasicTextJDialog_2 jouter
+// jouter BasicTextJDialog_2 BasicTextJDialog
+function BasicTextJDialog_2__clinit(): Int64 {
+    return 0;
+}
+function BasicTextJDialog_2__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function BasicTextJDialog_2__new_1(p_jouter: Int64): Int64 {
+    var v_this: Int64 = jnew(jcid_BasicTextJDialog_2, jsize_BasicTextJDialog_2);
+    BasicTextJDialog_2__uset_jouter(v_this, p_jouter);
+    ARunnable__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    BasicTextJDialog_2__initFields(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function BasicTextJDialog_2__m_run_0(v_this: Int64): Int64 {
+    jm_setVisible_1__hZ(BasicTextJDialog__new_3(JFrame__new_0(), 1, jr_str(jr_lit("Test"))), 1);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+

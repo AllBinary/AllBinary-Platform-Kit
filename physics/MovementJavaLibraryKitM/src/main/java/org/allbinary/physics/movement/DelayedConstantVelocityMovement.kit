@@ -1,0 +1,55 @@
+// jpackage org.allbinary.physics.movement
+// jclass DelayedConstantVelocityMovement extends BasicConstantVelocityMovement
+// jfield DelayedConstantVelocityMovement timeDelayHelper
+var DelayedConstantVelocityMovement__sinit: Int64 = 0;
+function DelayedConstantVelocityMovement__clinit(): Int64 {
+    if DelayedConstantVelocityMovement__sinit != 0 {
+        return 0;
+    }
+    DelayedConstantVelocityMovement__sinit = 1;
+    BasicConstantVelocityMovement__clinit();
+    return 0;
+}
+function DelayedConstantVelocityMovement__initFields(v_this: Int64): Int64 {
+    DelayedConstantVelocityMovement__uset_timeDelayHelper(v_this, TimeDelayHelper__new_1(60));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function DelayedConstantVelocityMovement__init_2(v_this: Int64, p_basicDecimal: Int64, p_velocityProperties: Int64): Int64 {
+    var l_basicDecimal: Int64 = p_basicDecimal;
+    var l_velocityProperties: Int64 = p_velocityProperties;
+    BasicConstantVelocityMovement__init_2(v_this, l_basicDecimal, l_velocityProperties);
+    if jexc != 0 {
+        return 0;
+    }
+    DelayedConstantVelocityMovement__initFields(v_this);
+    return 0;
+}
+function DelayedConstantVelocityMovement__new_2(p_basicDecimal: Int64, p_velocityProperties: Int64): Int64 {
+    DelayedConstantVelocityMovement__clinit();
+    var v_this: Int64 = jnew(jcid_DelayedConstantVelocityMovement, jsize_DelayedConstantVelocityMovement);
+    DelayedConstantVelocityMovement__init_2(v_this, p_basicDecimal, p_velocityProperties);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function DelayedConstantVelocityMovement__m_init_3__pOII(v_this: Int64, p_speedBasicDecimal: Int64, p_angle: Int64, p_otherAngle: Int64): Int64 {
+    var l_speedBasicDecimal: Int64 = p_speedBasicDecimal;
+    var l_angle: Int64 = p_angle;
+    var l_otherAngle: Int64 = p_otherAngle;
+    return 0;
+}
+function DelayedConstantVelocityMovement__m_process_1__pO(v_this: Int64, p_layer: Int64): Int64 {
+    var l_layer: Int64 = p_layer;
+    if jt(jm_isTime_1__hL(DelayedConstantVelocityMovement__uget_timeDelayHelper(v_this), jgetf_startTime(GameTickTimeDelayHelperFactory__s_getInstance_0()))) {
+        BasicConstantVelocityMovement__m_process_1__hO(v_this, l_layer);
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    return 0;
+}
+

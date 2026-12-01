@@ -1,0 +1,55 @@
+// jpackage org.allbinary.business.user.commerce.shipping.modules
+// jclass NoShippingModule extends Object implements ShippingInterface
+// jfield NoShippingModule commonStrings name description
+var NoShippingModule__sinit: Int64 = 0;
+function NoShippingModule__clinit(): Int64 {
+    if NoShippingModule__sinit != 0 {
+        return 0;
+    }
+    NoShippingModule__sinit = 1;
+    Object__clinit();
+    return 0;
+}
+function NoShippingModule__initFields(v_this: Int64): Int64 {
+    NoShippingModule__uset_commonStrings(v_this, CommonStrings__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    NoShippingModule__uset_name(v_this, jr_str(jr_lit("No Shipping")));
+    if jexc != 0 {
+        return 0;
+    }
+    NoShippingModule__uset_description(v_this, jr_str(jr_lit("This shipping method is for items that are not shipped.")));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function NoShippingModule__init_0(v_this: Int64): Int64 {
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    NoShippingModule__initFields(v_this);
+    return 0;
+}
+function NoShippingModule__new_0(): Int64 {
+    NoShippingModule__clinit();
+    var v_this: Int64 = jnew(jcid_NoShippingModule, jsize_NoShippingModule);
+    NoShippingModule__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function NoShippingModule__m_getCost_1__pO(v_this: Int64, p_order: Int64): Int64 {
+    var l_order: Int64 = p_order;
+    return Money__new_0();
+}
+function NoShippingModule__m_getDescription_0(v_this: Int64): Int64 {
+    return NoShippingModule__uget_description(v_this);
+}
+function NoShippingModule__m_getName_0(v_this: Int64): Int64 {
+    return NoShippingModule__uget_name(v_this);
+}
+

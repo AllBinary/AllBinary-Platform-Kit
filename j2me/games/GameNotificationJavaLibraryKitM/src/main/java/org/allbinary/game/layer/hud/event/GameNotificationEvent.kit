@@ -1,0 +1,78 @@
+// jpackage org.allbinary.game.layer.hud.event
+// jclass GameNotificationEvent extends AllBinaryEventObject
+// jfield GameNotificationEvent string seconds basicColor removeable
+var GameNotificationEvent__sinit: Int64 = 0;
+function GameNotificationEvent__clinit(): Int64 {
+    if GameNotificationEvent__sinit != 0 {
+        return 0;
+    }
+    GameNotificationEvent__sinit = 1;
+    AllBinaryEventObject__clinit();
+    return 0;
+}
+function GameNotificationEvent__initFields(v_this: Int64): Int64 {
+    GameNotificationEvent__uset_string(v_this, jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()));
+    if jexc != 0 {
+        return 0;
+    }
+    GameNotificationEvent__uset_basicColor(v_this, jgetf_BLACK(BasicColorFactory__s_getInstance_0()));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function GameNotificationEvent__init_5(v_this: Int64, p_anyType: Int64, p_string: Int64, p_seconds: Int64, p_basicColor: Int64, p_permanent: Int64): Int64 {
+    var l_anyType: Int64 = p_anyType;
+    var l_string: Int64 = p_string;
+    var l_seconds: Int64 = p_seconds;
+    var l_basicColor: Int64 = p_basicColor;
+    var l_permanent: Int64 = p_permanent;
+    AllBinaryEventObject__init_1(v_this, l_anyType);
+    if jexc != 0 {
+        return 0;
+    }
+    GameNotificationEvent__initFields(v_this);
+    jm_setString_1__hS(v_this, l_string);
+    if jexc != 0 {
+        return 0;
+    }
+    GameNotificationEvent__uset_seconds(v_this, l_seconds);
+    jm_setBasicColorP_1__hO(v_this, l_basicColor);
+    if jexc != 0 {
+        return 0;
+    }
+    GameNotificationEvent__uset_removeable(v_this, l_permanent);
+    return 0;
+}
+function GameNotificationEvent__new_5(p_anyType: Int64, p_string: Int64, p_seconds: Int64, p_basicColor: Int64, p_permanent: Int64): Int64 {
+    GameNotificationEvent__clinit();
+    var v_this: Int64 = jnew(jcid_GameNotificationEvent, jsize_GameNotificationEvent);
+    GameNotificationEvent__init_5(v_this, p_anyType, p_string, p_seconds, p_basicColor, p_permanent);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function GameNotificationEvent__m_getString_0(v_this: Int64): Int64 {
+    return GameNotificationEvent__uget_string(v_this);
+}
+function GameNotificationEvent__m_getSeconds_0(v_this: Int64): Int64 {
+    return GameNotificationEvent__uget_seconds(v_this);
+}
+function GameNotificationEvent__m_getBasicColorP_0(v_this: Int64): Int64 {
+    return GameNotificationEvent__uget_basicColor(v_this);
+}
+function GameNotificationEvent__m_getPermanent_0(v_this: Int64): Int64 {
+    return GameNotificationEvent__uget_removeable(v_this);
+}
+function GameNotificationEvent__m_setString_1__pS(v_this: Int64, p_string: Int64): Int64 {
+    var l_string: Int64 = p_string;
+    GameNotificationEvent__uset_string(v_this, l_string);
+    return 0;
+}
+function GameNotificationEvent__m_setBasicColorP_1__pO(v_this: Int64, p_basicColor: Int64): Int64 {
+    var l_basicColor: Int64 = p_basicColor;
+    GameNotificationEvent__uset_basicColor(v_this, l_basicColor);
+    return 0;
+}
+

@@ -1,0 +1,166 @@
+// jpackage org.allbinary.business.context.modules.storefront.statistics.users
+// jclass StoreFrontUsersStatistics extends Object implements StoreFrontUsersStatisticsInterface
+// jfield StoreFrontUsersStatistics totalNumberOfUsers totalUsersByRoleHashMap
+var StoreFrontUsersStatistics__sinit: Int64 = 0;
+function StoreFrontUsersStatistics__clinit(): Int64 {
+    if StoreFrontUsersStatistics__sinit != 0 {
+        return 0;
+    }
+    StoreFrontUsersStatistics__sinit = 1;
+    Object__clinit();
+    return 0;
+}
+function StoreFrontUsersStatistics__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function StoreFrontUsersStatistics__init_1(v_this: Int64, p_storeFrontInterface: Int64): Int64 {
+    var l_storeFrontInterface: Int64 = p_storeFrontInterface;
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    StoreFrontUsersStatistics__initFields(v_this);
+    StoreFrontUsersStatistics__uset_totalUsersByRoleHashMap(v_this, jm_createHashMap_0(StdUtil__s_getInstance_0()));
+    if jexc != 0 {
+        return 0;
+    }
+    var l_userEntityInterface: Int64 = UserEntityFactory__s_getInstance_0();
+    if jexc != 0 {
+        return 0;
+    }
+    var l_userVector: Int64 = jm_getCustomers_0(l_userEntityInterface);
+    if jexc != 0 {
+        return 0;
+    }
+    StoreFrontUsersStatistics__uset_totalNumberOfUsers(v_this, Long__new_1(jm_size_0(l_userVector)));
+    if jexc != 0 {
+        return 0;
+    }
+    var l_size: Int64 = jm_size_0(l_userVector);
+    if jexc != 0 {
+        return 0;
+    }
+    {
+        var l_index: Int64 = 0;
+        var v_jfirst_N70029: Bool = true;
+        while true {
+            if !v_jfirst_N70029 {
+                l_index = ji(l_index + 1);
+            }
+            v_jfirst_N70029 = false;
+            if !(l_index < l_size) {
+                break;
+            }
+            var l_userInterface: Int64 = jm_get_1__hI(l_userVector, l_index);
+            if jexc != 0 {
+                break;
+            }
+            var l_nextUserRole: Int64 = jm_getRole_0(l_userInterface);
+            if jexc != 0 {
+                break;
+            }
+            var l_currentNumberOfUsersForRole: Int64 = jm_getNewTotal_1__hO(v_this, l_nextUserRole);
+            if jexc != 0 {
+                break;
+            }
+            jm_put_2__hOO(StoreFrontUsersStatistics__uget_totalUsersByRoleHashMap(v_this), l_nextUserRole, l_currentNumberOfUsersForRole);
+            if jexc != 0 {
+                break;
+            }
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function StoreFrontUsersStatistics__new_1(p_storeFrontInterface: Int64): Int64 {
+    StoreFrontUsersStatistics__clinit();
+    var v_this: Int64 = jnew(jcid_StoreFrontUsersStatistics, jsize_StoreFrontUsersStatistics);
+    StoreFrontUsersStatistics__init_1(v_this, p_storeFrontInterface);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function StoreFrontUsersStatistics__m_getNewTotal_1__pO(v_this: Int64, p_userRole: Int64): Int64 {
+    var l_userRole: Int64 = p_userRole;
+    var l_numberOfUsersForRoleLong: Int64 = jm_get_1__hO(StoreFrontUsersStatistics__uget_totalUsersByRoleHashMap(v_this), l_userRole);
+    if jexc != 0 {
+        return 0;
+    }
+    if l_numberOfUsersForRoleLong == 0 {
+        l_numberOfUsersForRoleLong = Long__new_1(0);
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    return Long__new_1(jladd(jm_longValue_0(l_numberOfUsersForRoleLong), 1));
+}
+function StoreFrontUsersStatistics__m_getNumberOfUsers_0(v_this: Int64): Int64 {
+    return StoreFrontUsersStatistics__uget_totalNumberOfUsers(v_this);
+}
+function StoreFrontUsersStatistics__m_getNumberOfUsersByRole_1__pS(v_this: Int64, p_role: Int64): Int64 {
+    var l_role: Int64 = p_role;
+    var l_totalForRole: Int64 = jm_get_1__hS(StoreFrontUsersStatistics__uget_totalUsersByRoleHashMap(v_this), l_role);
+    if jexc != 0 {
+        return 0;
+    }
+    return l_totalForRole;
+}
+function StoreFrontUsersStatistics__m_toHashMap_0(v_this: Int64): Int64 {
+    var l_hashMap: Int64 = jm_createHashMap_0(StdUtil__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    jm_put_2__hSS(l_hashMap, jgetf_NUMBEROFUSERS(StoreFrontUsersStatisticsData__s_getInstance_0()), jm_toString_0(jm_getNumberOfUsers_0(v_this)));
+    if jexc != 0 {
+        return 0;
+    }
+    var l_setOfUserRoles: Int64 = jm_keySet_0(StoreFrontUsersStatistics__uget_totalUsersByRoleHashMap(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    var l_nextUserRole: Int64 = 0;
+    var l_userRoleArray: Int64 = jm_toArray_0(l_setOfUserRoles);
+    if jexc != 0 {
+        return 0;
+    }
+    var l_size: Int64 = jr_alen(l_userRoleArray);
+    {
+        var l_index: Int64 = 0;
+        var v_jfirst_N71049: Bool = true;
+        while true {
+            if !v_jfirst_N71049 {
+                l_index = ji(l_index + 1);
+            }
+            v_jfirst_N71049 = false;
+            if !(l_index < l_size) {
+                break;
+            }
+            l_nextUserRole = jr_aget(l_userRoleArray, l_index);
+            if jexc != 0 {
+                break;
+            }
+            var l_totalForRole: Int64 = jm_get_1__hO(StoreFrontUsersStatistics__uget_totalUsersByRoleHashMap(v_this), l_nextUserRole);
+            if jexc != 0 {
+                break;
+            }
+            jm_put_2__hSS(l_hashMap, jm_toString_0(l_nextUserRole), jm_toString_0(l_totalForRole));
+            if jexc != 0 {
+                break;
+            }
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return l_hashMap;
+}
+function StoreFrontUsersStatistics__m_toVector_0(v_this: Int64): Int64 {
+    return 0;
+}
+function StoreFrontUsersStatistics__m_getKey_0(v_this: Int64): Int64 {
+    return 0;
+}
+

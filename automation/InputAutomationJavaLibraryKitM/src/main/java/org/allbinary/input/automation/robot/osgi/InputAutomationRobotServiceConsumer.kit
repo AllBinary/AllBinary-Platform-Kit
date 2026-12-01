@@ -1,0 +1,33 @@
+// jpackage org.allbinary.input.automation.robot.osgi
+// jclass InputAutomationRobotServiceConsumer extends InputAutomationServiceConsumer
+var InputAutomationRobotServiceConsumer__sinit: Int64 = 0;
+function InputAutomationRobotServiceConsumer__clinit(): Int64 {
+    if InputAutomationRobotServiceConsumer__sinit != 0 {
+        return 0;
+    }
+    InputAutomationRobotServiceConsumer__sinit = 1;
+    InputAutomationServiceConsumer__clinit();
+    return 0;
+}
+function InputAutomationRobotServiceConsumer__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function InputAutomationRobotServiceConsumer__init_1(v_this: Int64, p_bundleContext: Int64): Int64 {
+    var l_bundleContext: Int64 = p_bundleContext;
+    InputAutomationServiceConsumer__init_3(v_this, jm_getName_0(jr_str(jr_lit("InputAutomationRobotServiceInterface"))), l_bundleContext, InputAutomationRobotOSGIServiceVisitor__new_0());
+    if jexc != 0 {
+        return 0;
+    }
+    InputAutomationRobotServiceConsumer__initFields(v_this);
+    return 0;
+}
+function InputAutomationRobotServiceConsumer__new_1(p_bundleContext: Int64): Int64 {
+    InputAutomationRobotServiceConsumer__clinit();
+    var v_this: Int64 = jnew(jcid_InputAutomationRobotServiceConsumer, jsize_InputAutomationRobotServiceConsumer);
+    InputAutomationRobotServiceConsumer__init_1(v_this, p_bundleContext);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+

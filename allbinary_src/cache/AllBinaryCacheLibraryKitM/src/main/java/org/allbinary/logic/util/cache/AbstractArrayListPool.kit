@@ -1,0 +1,90 @@
+// jpackage org.allbinary.logic.util.cache
+// jclass AbstractArrayListPool extends Object implements PoolInterface
+// jfield AbstractArrayListPool commonStrings buffers cacheableInterfaceFactoryInterface
+var AbstractArrayListPool__sinit: Int64 = 0;
+function AbstractArrayListPool__clinit(): Int64 {
+    if AbstractArrayListPool__sinit != 0 {
+        return 0;
+    }
+    AbstractArrayListPool__sinit = 1;
+    Object__clinit();
+    return 0;
+}
+function AbstractArrayListPool__initFields(v_this: Int64): Int64 {
+    AbstractArrayListPool__uset_commonStrings(v_this, CommonStrings__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    AbstractArrayListPool__uset_buffers(v_this, BasicArrayListD__new_0());
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function AbstractArrayListPool__init_1(v_this: Int64, p_cacheableInterfaceFactoryInterface: Int64): Int64 {
+    var l_cacheableInterfaceFactoryInterface: Int64 = p_cacheableInterfaceFactoryInterface;
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    AbstractArrayListPool__initFields(v_this);
+    AbstractArrayListPool__uset_cacheableInterfaceFactoryInterface(v_this, l_cacheableInterfaceFactoryInterface);
+    return 0;
+}
+function AbstractArrayListPool__new_1(p_cacheableInterfaceFactoryInterface: Int64): Int64 {
+    AbstractArrayListPool__clinit();
+    var v_this: Int64 = jnew(jcid_AbstractArrayListPool, jsize_AbstractArrayListPool);
+    AbstractArrayListPool__init_1(v_this, p_cacheableInterfaceFactoryInterface);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function AbstractArrayListPool__m_clear_0(v_this: Int64): Int64 {
+    jthrow(Exception__new_1(jgetf_NOT_IMPLEMENTED(AbstractArrayListPool__uget_commonStrings(v_this))));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function AbstractArrayListPool__m_remove_1__pO(v_this: Int64, p_key: Int64): Int64 {
+    var l_key: Int64 = p_key;
+    jthrow(Exception__new_1(jgetf_NOT_IMPLEMENTED(AbstractArrayListPool__uget_commonStrings(v_this))));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function AbstractArrayListPool__m_add_1__pO(v_this: Int64, p_cacheableInterface: Int64): Int64 {
+    var l_cacheableInterface: Int64 = p_cacheableInterface;
+    jm_add_1__hO(AbstractArrayListPool__uget_buffers(v_this), l_cacheableInterface);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function AbstractArrayListPool__m_addArray_1__pA(v_this: Int64, p_cacheableInterfaces: Int64): Int64 {
+    var l_cacheableInterfaces: Int64 = p_cacheableInterfaces;
+    {
+        var l_index: Int64 = 0;
+        var v_jfirst_N67341: Bool = true;
+        while true {
+            if !v_jfirst_N67341 {
+                l_index = ji(l_index + 1);
+            }
+            v_jfirst_N67341 = false;
+            if !(l_index < jr_alen(l_cacheableInterfaces)) {
+                break;
+            }
+            jm_add_1__hO(AbstractArrayListPool__uget_buffers(v_this), jr_aget(l_cacheableInterfaces, l_index));
+            if jexc != 0 {
+                break;
+            }
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+

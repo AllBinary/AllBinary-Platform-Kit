@@ -1,0 +1,65 @@
+// jpackage org.platform.opengl
+// jclass OpenGLTextureFactory extends PlatformTextureBaseFactory
+// jfield OpenGLTextureFactory gluUtils
+var OpenGLTextureFactory__sinit: Int64 = 0;
+var OpenGLTextureFactory__sv_instance: Int64 = 0;
+function OpenGLTextureFactory__sget_instance(): Int64 {
+    OpenGLTextureFactory__clinit();
+    return OpenGLTextureFactory__sv_instance;
+}
+function OpenGLTextureFactory__sset_instance(v_v: Int64): Int64 {
+    OpenGLTextureFactory__clinit();
+    OpenGLTextureFactory__sv_instance = v_v;
+    return v_v;
+}
+function OpenGLTextureFactory__clinit(): Int64 {
+    if OpenGLTextureFactory__sinit != 0 {
+        return 0;
+    }
+    OpenGLTextureFactory__sinit = 1;
+    PlatformTextureBaseFactory__clinit();
+    OpenGLTextureFactory__sv_instance = OpenGLTextureFactory__new_0();
+    return 0;
+}
+function OpenGLTextureFactory__initFields(v_this: Int64): Int64 {
+    OpenGLTextureFactory__uset_gluUtils(v_this, OpenGLGLUUtils__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function OpenGLTextureFactory__s_getInstance_0(): Int64 {
+    OpenGLTextureFactory__clinit();
+    return OpenGLTextureFactory__sget_instance();
+}
+function OpenGLTextureFactory__init_0(v_this: Int64): Int64 {
+    PlatformTextureBaseFactory__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    OpenGLTextureFactory__initFields(v_this);
+    return 0;
+}
+function OpenGLTextureFactory__new_0(): Int64 {
+    OpenGLTextureFactory__clinit();
+    var v_this: Int64 = jnew(jcid_OpenGLTextureFactory, jsize_OpenGLTextureFactory);
+    OpenGLTextureFactory__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function OpenGLTextureFactory__m_load_6__pOIIOIZ(v_this: Int64, p_gl: Int64, p_target: Int64, p_level: Int64, p_image: Int64, p_border: Int64, p_flip: Int64): Int64 {
+    var l_gl: Int64 = p_gl;
+    var l_target: Int64 = p_target;
+    var l_level: Int64 = p_level;
+    var l_image: Int64 = p_image;
+    var l_border: Int64 = p_border;
+    var l_flip: Int64 = p_flip;
+    jthrow(RuntimeException__new_0());
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+

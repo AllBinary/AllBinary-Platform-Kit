@@ -1,0 +1,44 @@
+// jpackage org.allbinary.input.motion.gesture.observer
+// jclass MotionGestureReceiveInterfaceFactory extends Object
+var MotionGestureReceiveInterfaceFactory__sinit: Int64 = 0;
+function MotionGestureReceiveInterfaceFactory__clinit(): Int64 {
+    if MotionGestureReceiveInterfaceFactory__sinit != 0 {
+        return 0;
+    }
+    MotionGestureReceiveInterfaceFactory__sinit = 1;
+    Object__clinit();
+    return 0;
+}
+function MotionGestureReceiveInterfaceFactory__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function MotionGestureReceiveInterfaceFactory__init_0(v_this: Int64): Int64 {
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return MotionGestureReceiveInterfaceFactory__initFields(v_this);
+}
+function MotionGestureReceiveInterfaceFactory__new_0(): Int64 {
+    MotionGestureReceiveInterfaceFactory__clinit();
+    var v_this: Int64 = jnew(jcid_MotionGestureReceiveInterfaceFactory, jsize_MotionGestureReceiveInterfaceFactory);
+    MotionGestureReceiveInterfaceFactory__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function MotionGestureReceiveInterfaceFactory__s_getInstance_0(): Int64 {
+    MotionGestureReceiveInterfaceFactory__clinit();
+    var l_configuration: Int64 = MotionGestureConfigurationFactory__s_getInstance_0();
+    if jexc != 0 {
+        return 0;
+    }
+    if jt(jnot(jm_isExecutingActionsAllowed_0(l_configuration))) {
+        return NullCompleteMotionGestureReceiver__new_0();
+    } else {
+        return ResolveCompleteMotionGestureListener__new_0();
+    }
+    return 0;
+}
+

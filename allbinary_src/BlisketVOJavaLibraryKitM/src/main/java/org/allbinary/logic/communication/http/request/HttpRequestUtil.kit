@@ -1,0 +1,74 @@
+// jpackage org.allbinary.logic.communication.http.request
+// jclass HttpRequestUtil extends Object
+var HttpRequestUtil__sinit: Int64 = 0;
+var HttpRequestUtil__sv_instance: Int64 = 0;
+function HttpRequestUtil__sget_instance(): Int64 {
+    HttpRequestUtil__clinit();
+    return HttpRequestUtil__sv_instance;
+}
+function HttpRequestUtil__sset_instance(v_v: Int64): Int64 {
+    HttpRequestUtil__clinit();
+    HttpRequestUtil__sv_instance = v_v;
+    return v_v;
+}
+function HttpRequestUtil__clinit(): Int64 {
+    if HttpRequestUtil__sinit != 0 {
+        return 0;
+    }
+    HttpRequestUtil__sinit = 1;
+    Object__clinit();
+    HttpRequestUtil__sv_instance = HttpRequestUtil__new_0();
+    return 0;
+}
+function HttpRequestUtil__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function HttpRequestUtil__s_getInstance_0(): Int64 {
+    HttpRequestUtil__clinit();
+    return HttpRequestUtil__sget_instance();
+}
+function HttpRequestUtil__init_0(v_this: Int64): Int64 {
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    HttpRequestUtil__initFields(v_this);
+    return 0;
+}
+function HttpRequestUtil__new_0(): Int64 {
+    HttpRequestUtil__clinit();
+    var v_this: Int64 = jnew(jcid_HttpRequestUtil, jsize_HttpRequestUtil);
+    HttpRequestUtil__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function HttpRequestUtil__m_getLastSeparatorIndex_1__pS(v_this: Int64, p_requestPath: Int64): Int64 {
+    var l_requestPath: Int64 = p_requestPath;
+    var l_beginIndex: Int64 = jm_lastIndexOf_1__hS(l_requestPath, jgetf_SEPARATOR(AbPathData__s_getInstance_0()));
+    if jexc != 0 {
+        return 0;
+    }
+    if l_beginIndex < 0 {
+        l_beginIndex = jm_lastIndexOf_1__hS(l_requestPath, jr_str(jr_lit("~005C")));
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    return l_beginIndex;
+}
+function HttpRequestUtil__m_generateFileName_1__pS(v_this: Int64, p_requestPath: Int64): Int64 {
+    var l_requestPath: Int64 = p_requestPath;
+    var l_beginIndex: Int64 = jm_getLastSeparatorIndex_1__hS(v_this, l_requestPath);
+    if jexc != 0 {
+        return 0;
+    }
+    if l_beginIndex < 0 {
+        return l_requestPath;
+    } else {
+        return jm_substring_1__hI(l_requestPath, ji(l_beginIndex + 1));
+    }
+    return 0;
+}
+

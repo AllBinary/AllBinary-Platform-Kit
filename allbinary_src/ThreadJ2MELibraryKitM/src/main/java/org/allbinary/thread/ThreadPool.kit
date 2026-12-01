@@ -1,0 +1,315 @@
+// jpackage org.allbinary.thread
+// jclass ThreadPool extends Object
+// jfield ThreadPool logUtil commonStrings NULL_RUNNABLE threadPoolStrings threadObjectUtil poolName priority isAlive taskQueue threadID numThreads runningTask
+var ThreadPool__sinit: Int64 = 0;
+var ThreadPool__sv_ROOT_NAME: Int64 = 0;
+function ThreadPool__sget_ROOT_NAME(): Int64 {
+    ThreadPool__clinit();
+    return ThreadPool__sv_ROOT_NAME;
+}
+function ThreadPool__sset_ROOT_NAME(v_v: Int64): Int64 {
+    ThreadPool__clinit();
+    ThreadPool__sv_ROOT_NAME = v_v;
+    return v_v;
+}
+var ThreadPool__sv_NORMAL_PRIORITY: Int64 = 0;
+function ThreadPool__sget_NORMAL_PRIORITY(): Int64 {
+    ThreadPool__clinit();
+    return ThreadPool__sv_NORMAL_PRIORITY;
+}
+function ThreadPool__sset_NORMAL_PRIORITY(v_v: Int64): Int64 {
+    ThreadPool__clinit();
+    ThreadPool__sv_NORMAL_PRIORITY = v_v;
+    return v_v;
+}
+function ThreadPool__clinit(): Int64 {
+    if ThreadPool__sinit != 0 {
+        return 0;
+    }
+    ThreadPool__sinit = 1;
+    Object__clinit();
+    ThreadPool__sv_ROOT_NAME = jr_str(jr_lit("-PooledThread-"));
+    ThreadPool__sv_NORMAL_PRIORITY = Thread__sget_NORM_PRIORITY();
+    return 0;
+}
+function ThreadPool__initFields(v_this: Int64): Int64 {
+    ThreadPool__uset_logUtil(v_this, LogUtil__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    ThreadPool__uset_commonStrings(v_this, CommonStrings__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    ThreadPool__uset_NULL_RUNNABLE(v_this, NullRunnable__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    ThreadPool__uset_threadPoolStrings(v_this, ThreadPoolStrings__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    ThreadPool__uset_threadObjectUtil(v_this, ThreadObjectUtil__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    ThreadPool__uset_isAlive(v_this, 0);
+    if jexc != 0 {
+        return 0;
+    }
+    ThreadPool__uset_taskQueue(v_this, jm_getImmutableInstance_0(BasicArrayListUtil__s_getInstance_0()));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function ThreadPool__init_3(v_this: Int64, p_poolName: Int64, p_numThreads: Int64, p_priority: Int64): Int64 {
+    var l_poolName: Int64 = p_poolName;
+    var l_numThreads: Int64 = p_numThreads;
+    var l_priority: Int64 = p_priority;
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    ThreadPool__initFields(v_this);
+    ThreadPool__uset_poolName(v_this, l_poolName);
+    ThreadPool__uset_priority(v_this, l_priority);
+    ThreadPool__uset_numThreads(v_this, l_numThreads);
+    return 0;
+}
+function ThreadPool__new_3(p_poolName: Int64, p_numThreads: Int64, p_priority: Int64): Int64 {
+    ThreadPool__clinit();
+    var v_this: Int64 = jnew(jcid_ThreadPool, jsize_ThreadPool);
+    ThreadPool__init_3(v_this, p_poolName, p_numThreads, p_priority);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function ThreadPool__m_init_0(v_this: Int64): Int64 {
+    if jt(jnot(ThreadPool__uget_isAlive(v_this))) {
+        ThreadPool__uset_isAlive(v_this, 1);
+        ThreadPool__uset_taskQueue(v_this, BasicArrayListD__new_0());
+        if jexc != 0 {
+            return 0;
+        }
+        var l_pooledThread: Int64 = 0;
+        {
+            var l_i: Int64 = 0;
+            var v_jfirst_N70721: Bool = true;
+            while true {
+                if !v_jfirst_N70721 {
+                    l_i = ji(l_i + 1);
+                }
+                v_jfirst_N70721 = false;
+                if !(l_i < ThreadPool__uget_numThreads(v_this)) {
+                    break;
+                }
+                l_pooledThread = PooledThread__new_1(v_this);
+                if jexc != 0 {
+                    break;
+                }
+                jm_setPriority_1__hI(l_pooledThread, ThreadPool__uget_priority(v_this));
+                if jexc != 0 {
+                    break;
+                }
+                jm_start_0(l_pooledThread);
+                if jexc != 0 {
+                    break;
+                }
+            }
+        }
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    return 0;
+}
+function ThreadPool__m_runAPriorityTask_0(v_this: Int64): Int64 {
+    jthrow(RuntimeException__new_0());
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function ThreadPool__m_runTaskWithPriority_1__pO(v_this: Int64, p_task: Int64): Int64 {
+    var l_task: Int64 = p_task;
+    {
+        if jt(jnot(ThreadPool__uget_isAlive(v_this))) {
+            jm_init_0(v_this);
+            if jexc != 0 {
+                return 0;
+            }
+        }
+        if l_task != 0 {
+            var l_size: Int64 = jm_size_0(ThreadPool__uget_taskQueue(v_this));
+            if jexc != 0 {
+                return 0;
+            }
+            var l_runnable: Int64 = 0;
+            var l_lowerPriorityRunnable: Int64 = jgetf_NULL_PRIORITY_RUNNABLE(ThreadPool__uget_threadObjectUtil(v_this));
+            {
+                var l_index: Int64 = 0;
+                var v_jfirst_N71167: Bool = true;
+                while true {
+                    if !v_jfirst_N71167 {
+                        l_index = ji(l_index + 1);
+                    }
+                    v_jfirst_N71167 = false;
+                    if !(l_index < l_size) {
+                        break;
+                    }
+                    l_runnable = jm_get_1__hI(ThreadPool__uget_taskQueue(v_this), l_index);
+                    if jexc != 0 {
+                        break;
+                    }
+                    if jm_getPriority_0(l_runnable) > jm_getPriority_0(l_task) {
+                        l_lowerPriorityRunnable = l_runnable;
+                        break;
+                    }
+                }
+            }
+            if jexc != 0 {
+                return 0;
+            }
+            if l_lowerPriorityRunnable == jgetf_NULL_PRIORITY_RUNNABLE(ThreadPool__uget_threadObjectUtil(v_this)) {
+                jm_add_1__hO(ThreadPool__uget_taskQueue(v_this), l_task);
+                if jexc != 0 {
+                    return 0;
+                }
+            } else {
+                var l_index_d1: Int64 = jm_indexOf_1__hO(ThreadPool__uget_taskQueue(v_this), l_lowerPriorityRunnable);
+                if jexc != 0 {
+                    return 0;
+                }
+                jm_addAt_2__hIO(ThreadPool__uget_taskQueue(v_this), l_index_d1, l_task);
+                if jexc != 0 {
+                    return 0;
+                }
+            }
+            jm_notify_0(v_this);
+            if jexc != 0 {
+                return 0;
+            }
+        }
+    }
+    return 0;
+}
+function ThreadPool__m_runTask_1__pO(v_this: Int64, p_task: Int64): Int64 {
+    var l_task: Int64 = p_task;
+    {
+        if jt(jnot(ThreadPool__uget_isAlive(v_this))) {
+            jm_init_0(v_this);
+            if jexc != 0 {
+                return 0;
+            }
+        }
+        if l_task != 0 {
+            jm_add_1__hO(ThreadPool__uget_taskQueue(v_this), l_task);
+            if jexc != 0 {
+                return 0;
+            }
+            jm_notify_0(v_this);
+            if jexc != 0 {
+                return 0;
+            }
+        }
+    }
+    return 0;
+}
+function ThreadPool__m_getTask_0(v_this: Int64): Int64 {
+    {
+        while jm_size_0(ThreadPool__uget_taskQueue(v_this)) == 0 {
+            if jt(jnot(ThreadPool__uget_isAlive(v_this))) {
+                return ThreadPool__uget_NULL_RUNNABLE(v_this);
+            }
+            jm_wait_0(v_this);
+            if jexc != 0 {
+                break;
+            }
+        }
+        if jexc != 0 {
+            return 0;
+        }
+        var l_runnable: Int64 = jm_removeAt_1__hI(ThreadPool__uget_taskQueue(v_this), 0);
+        if jexc != 0 {
+            return 0;
+        }
+        return l_runnable;
+    }
+    return 0;
+}
+function ThreadPool__m_clear_0(v_this: Int64): Int64 {
+    {
+        if jt(ThreadPool__uget_isAlive(v_this)) {
+            jm_clear_0(ThreadPool__uget_taskQueue(v_this));
+            if jexc != 0 {
+                return 0;
+            }
+        }
+    }
+    return 0;
+}
+function ThreadPool__m_close_0(v_this: Int64): Int64 {
+    {
+        if jt(ThreadPool__uget_isAlive(v_this)) {
+            ThreadPool__uset_isAlive(v_this, 0);
+            jm_clear_0(ThreadPool__uget_taskQueue(v_this));
+            if jexc != 0 {
+                return 0;
+            }
+        }
+    }
+    return 0;
+}
+function ThreadPool__m_join_0(v_this: Int64): Int64 {
+    {
+        ThreadPool__uset_isAlive(v_this, 0);
+        jm_clear_0(ThreadPool__uget_taskQueue(v_this));
+        if jexc != 0 {
+            return 0;
+        }
+        jm_notifyAll_0(v_this);
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    return 0;
+}
+function ThreadPool__m_isBusy_0(v_this: Int64): Int64 {
+    if jt(jnot(ThreadPool__uget_isAlive(v_this))) {
+        return 0;
+    }
+    if jm_size_0(ThreadPool__uget_taskQueue(v_this)) > 0 {
+        return 1;
+    }
+    if jt(ThreadPool__uget_runningTask(v_this)) {
+        return 1;
+    }
+    return 0;
+}
+function ThreadPool__m_threadStarted_0(v_this: Int64): Int64 {
+    return 0;
+}
+function ThreadPool__m_threadStopped_0(v_this: Int64): Int64 {
+    if ThreadPool__uget_numThreads(v_this) == 1 {
+        ThreadPool__uset_isAlive(v_this, 0);
+        jm_clear_0(ThreadPool__uget_taskQueue(v_this));
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    return 0;
+}
+function ThreadPool__m_startTask_1__pO(v_this: Int64, p_task: Int64): Int64 {
+    var l_task: Int64 = p_task;
+    return 0;
+}
+function ThreadPool__m_completedTask_1__pO(v_this: Int64, p_task: Int64): Int64 {
+    var l_task: Int64 = p_task;
+    return 0;
+}
+function ThreadPool__m_createName_0(v_this: Int64): Int64 {
+    return jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), ThreadPool__uget_poolName(v_this)), ThreadPool__sget_ROOT_NAME()), ji(ThreadPool__uset_threadID(v_this, ji(ThreadPool__uget_threadID(v_this) + 1)) - 1)));
+}
+

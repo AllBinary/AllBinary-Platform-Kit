@@ -1,0 +1,72 @@
+// jpackage org.allbinary.media.image.analysis
+// jclass ImageColorRangeResults extends Object
+// jfield ImageColorRangeResults colorRangeInterface matchingPixelsChecked totalPixelsChecked
+var ImageColorRangeResults__sinit: Int64 = 0;
+function ImageColorRangeResults__clinit(): Int64 {
+    if ImageColorRangeResults__sinit != 0 {
+        return 0;
+    }
+    ImageColorRangeResults__sinit = 1;
+    Object__clinit();
+    return 0;
+}
+function ImageColorRangeResults__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function ImageColorRangeResults__init_0(v_this: Int64): Int64 {
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    ImageColorRangeResults__initFields(v_this);
+    jm_setColorRangeInterface_1__hO(v_this, ColorRange__new_0());
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function ImageColorRangeResults__new_0(): Int64 {
+    ImageColorRangeResults__clinit();
+    var v_this: Int64 = jnew(jcid_ImageColorRangeResults, jsize_ImageColorRangeResults);
+    ImageColorRangeResults__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function ImageColorRangeResults__m_getColorRangeInterface_0(v_this: Int64): Int64 {
+    return ImageColorRangeResults__uget_colorRangeInterface(v_this);
+}
+function ImageColorRangeResults__m_setColorRangeInterface_1__pO(v_this: Int64, p_colorRangeInterface: Int64): Int64 {
+    var l_colorRangeInterface: Int64 = p_colorRangeInterface;
+    ImageColorRangeResults__uset_colorRangeInterface(v_this, l_colorRangeInterface);
+    return 0;
+}
+function ImageColorRangeResults__m_getMatchingPixelsChecked_0(v_this: Int64): Int64 {
+    return ImageColorRangeResults__uget_matchingPixelsChecked(v_this);
+}
+function ImageColorRangeResults__m_setMatchingPixelsChecked_1__pL(v_this: Int64, p_matchingPixelsChecked: Int64): Int64 {
+    var l_matchingPixelsChecked: Int64 = p_matchingPixelsChecked;
+    ImageColorRangeResults__uset_matchingPixelsChecked(v_this, l_matchingPixelsChecked);
+    return 0;
+}
+function ImageColorRangeResults__m_addMatchingPixelsChecked_0(v_this: Int64): Int64 {
+    ImageColorRangeResults__uset_matchingPixelsChecked(v_this, jladd(ImageColorRangeResults__uget_matchingPixelsChecked(v_this), 1));
+    return 0;
+}
+function ImageColorRangeResults__m_getTotalPixelsChecked_0(v_this: Int64): Int64 {
+    return ImageColorRangeResults__uget_totalPixelsChecked(v_this);
+}
+function ImageColorRangeResults__m_addTotalPixelsChecked_0(v_this: Int64): Int64 {
+    ImageColorRangeResults__uset_totalPixelsChecked(v_this, jladd(ImageColorRangeResults__uget_totalPixelsChecked(v_this), 1));
+    return 0;
+}
+function ImageColorRangeResults__m_setTotalPixelsChecked_1__pL(v_this: Int64, p_totalPixelsChecked: Int64): Int64 {
+    var l_totalPixelsChecked: Int64 = p_totalPixelsChecked;
+    ImageColorRangeResults__uset_totalPixelsChecked(v_this, l_totalPixelsChecked);
+    return 0;
+}
+function ImageColorRangeResults__m_getPercent_0(v_this: Int64): Int64 {
+    return jd2f(jd(jf(jd2f(jl2d(jm_getMatchingPixelsChecked_0(v_this)))) / jf(jd2f(jl2d(jm_getTotalPixelsChecked_0(v_this))))));
+}
+

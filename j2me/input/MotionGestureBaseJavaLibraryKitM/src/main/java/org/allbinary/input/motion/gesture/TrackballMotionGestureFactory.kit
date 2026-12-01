@@ -1,0 +1,74 @@
+// jpackage org.allbinary.input.motion.gesture
+// jclass TrackballMotionGestureFactory extends Object
+// jfield TrackballMotionGestureFactory LEFT RIGHT UP DOWN
+var TrackballMotionGestureFactory__sinit: Int64 = 0;
+var TrackballMotionGestureFactory__sv_instance: Int64 = 0;
+function TrackballMotionGestureFactory__sget_instance(): Int64 {
+    TrackballMotionGestureFactory__clinit();
+    return TrackballMotionGestureFactory__sv_instance;
+}
+function TrackballMotionGestureFactory__sset_instance(v_v: Int64): Int64 {
+    TrackballMotionGestureFactory__clinit();
+    TrackballMotionGestureFactory__sv_instance = v_v;
+    return v_v;
+}
+function TrackballMotionGestureFactory__clinit(): Int64 {
+    if TrackballMotionGestureFactory__sinit != 0 {
+        return 0;
+    }
+    TrackballMotionGestureFactory__sinit = 1;
+    Object__clinit();
+    TrackballMotionGestureFactory__sv_instance = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0());
+    return 0;
+}
+function TrackballMotionGestureFactory__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function TrackballMotionGestureFactory__s_getInstance_0(): Int64 {
+    TrackballMotionGestureFactory__clinit();
+    if TrackballMotionGestureFactory__sget_instance() == jgetf_NULL_OBJECT(NullUtil__s_getInstance_0()) {
+        TrackballMotionGestureFactory__sset_instance(TrackballMotionGestureFactory__new_0());
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    return TrackballMotionGestureFactory__sget_instance();
+}
+function TrackballMotionGestureFactory__init_0(v_this: Int64): Int64 {
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    TrackballMotionGestureFactory__initFields(v_this);
+    var l_MAX: Int64 = jgetf_MAX(InputFactory__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    TrackballMotionGestureFactory__uset_LEFT(v_this, MotionGestureInput__new_2(ji(l_MAX - 26), jr_str(jr_lit("L Trackball"))));
+    if jexc != 0 {
+        return 0;
+    }
+    TrackballMotionGestureFactory__uset_RIGHT(v_this, MotionGestureInput__new_2(ji(l_MAX - 27), jr_str(jr_lit("R Trackball"))));
+    if jexc != 0 {
+        return 0;
+    }
+    TrackballMotionGestureFactory__uset_UP(v_this, MotionGestureInput__new_2(ji(l_MAX - 28), jr_str(jr_lit("Up Trackball"))));
+    if jexc != 0 {
+        return 0;
+    }
+    TrackballMotionGestureFactory__uset_DOWN(v_this, MotionGestureInput__new_2(ji(l_MAX - 29), jr_str(jr_lit("D Trackball"))));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function TrackballMotionGestureFactory__new_0(): Int64 {
+    TrackballMotionGestureFactory__clinit();
+    var v_this: Int64 = jnew(jcid_TrackballMotionGestureFactory, jsize_TrackballMotionGestureFactory);
+    TrackballMotionGestureFactory__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+

@@ -1,0 +1,54 @@
+// jpackage org.allbinary.game.input
+// jclass InputProcessorFactory extends Object
+// jfield InputProcessorFactory inputProcessor
+var InputProcessorFactory__sinit: Int64 = 0;
+var InputProcessorFactory__sv_instance: Int64 = 0;
+function InputProcessorFactory__sget_instance(): Int64 {
+    InputProcessorFactory__clinit();
+    return InputProcessorFactory__sv_instance;
+}
+function InputProcessorFactory__sset_instance(v_v: Int64): Int64 {
+    InputProcessorFactory__clinit();
+    InputProcessorFactory__sv_instance = v_v;
+    return v_v;
+}
+function InputProcessorFactory__clinit(): Int64 {
+    if InputProcessorFactory__sinit != 0 {
+        return 0;
+    }
+    InputProcessorFactory__sinit = 1;
+    Object__clinit();
+    InputProcessorFactory__sv_instance = InputProcessorFactory__new_0();
+    return 0;
+}
+function InputProcessorFactory__initFields(v_this: Int64): Int64 {
+    InputProcessorFactory__uset_inputProcessor(v_this, InputProcessor__new_0());
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function InputProcessorFactory__init_0(v_this: Int64): Int64 {
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return InputProcessorFactory__initFields(v_this);
+}
+function InputProcessorFactory__new_0(): Int64 {
+    InputProcessorFactory__clinit();
+    var v_this: Int64 = jnew(jcid_InputProcessorFactory, jsize_InputProcessorFactory);
+    InputProcessorFactory__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function InputProcessorFactory__s_getInstance_0(): Int64 {
+    InputProcessorFactory__clinit();
+    return InputProcessorFactory__sget_instance();
+}
+function InputProcessorFactory__m_getInputProcessor_0(v_this: Int64): Int64 {
+    return InputProcessorFactory__uget_inputProcessor(v_this);
+}
+

@@ -1,0 +1,58 @@
+// jpackage org.allbinary.game.multiplayer.layer
+// jclass RemoteInfo extends Object
+var RemoteInfo__sinit: Int64 = 0;
+var RemoteInfo__sv_NEW_PLAYER_ID: Int64 = 0;
+function RemoteInfo__sget_NEW_PLAYER_ID(): Int64 {
+    RemoteInfo__clinit();
+    return RemoteInfo__sv_NEW_PLAYER_ID;
+}
+function RemoteInfo__sset_NEW_PLAYER_ID(v_v: Int64): Int64 {
+    RemoteInfo__clinit();
+    RemoteInfo__sv_NEW_PLAYER_ID = v_v;
+    return v_v;
+}
+var RemoteInfo__sv_REMOTE_INFO: Int64 = 0;
+function RemoteInfo__sget_REMOTE_INFO(): Int64 {
+    RemoteInfo__clinit();
+    return RemoteInfo__sv_REMOTE_INFO;
+}
+function RemoteInfo__sset_REMOTE_INFO(v_v: Int64): Int64 {
+    RemoteInfo__clinit();
+    RemoteInfo__sv_REMOTE_INFO = v_v;
+    return v_v;
+}
+function RemoteInfo__clinit(): Int64 {
+    if RemoteInfo__sinit != 0 {
+        return 0;
+    }
+    RemoteInfo__sinit = 1;
+    Object__clinit();
+    RemoteInfo__sv_NEW_PLAYER_ID = 0;
+    RemoteInfo__sv_REMOTE_INFO = RemoteInfo__new_4(jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()), (-1), (-1), RemoteInfo__sget_NEW_PLAYER_ID());
+    return 0;
+}
+function RemoteInfo__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function RemoteInfo__init_4(v_this: Int64, p_username: Int64, p_actorSessionId: Int64, p_playerInputId: Int64, p_id: Int64): Int64 {
+    var l_username: Int64 = p_username;
+    var l_actorSessionId: Int64 = p_actorSessionId;
+    var l_playerInputId: Int64 = p_playerInputId;
+    var l_id: Int64 = p_id;
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    RemoteInfo__initFields(v_this);
+    return 0;
+}
+function RemoteInfo__new_4(p_username: Int64, p_actorSessionId: Int64, p_playerInputId: Int64, p_id: Int64): Int64 {
+    RemoteInfo__clinit();
+    var v_this: Int64 = jnew(jcid_RemoteInfo, jsize_RemoteInfo);
+    RemoteInfo__init_4(v_this, p_username, p_actorSessionId, p_playerInputId, p_id);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+

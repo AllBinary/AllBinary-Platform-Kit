@@ -1,0 +1,59 @@
+// jpackage org.allbinary.android.api19
+// jclass ActivityFractureUtilAPI19 extends ActivityFractureUtilAPI5
+var ActivityFractureUtilAPI19__sinit: Int64 = 0;
+var ActivityFractureUtilAPI19__sv_instance19: Int64 = 0;
+function ActivityFractureUtilAPI19__sget_instance19(): Int64 {
+    ActivityFractureUtilAPI19__clinit();
+    return ActivityFractureUtilAPI19__sv_instance19;
+}
+function ActivityFractureUtilAPI19__sset_instance19(v_v: Int64): Int64 {
+    ActivityFractureUtilAPI19__clinit();
+    ActivityFractureUtilAPI19__sv_instance19 = v_v;
+    return v_v;
+}
+function ActivityFractureUtilAPI19__clinit(): Int64 {
+    if ActivityFractureUtilAPI19__sinit != 0 {
+        return 0;
+    }
+    ActivityFractureUtilAPI19__sinit = 1;
+    ActivityFractureUtilAPI5__clinit();
+    ActivityFractureUtilAPI19__sv_instance19 = ActivityFractureUtilAPI19__new_0();
+    return 0;
+}
+function ActivityFractureUtilAPI19__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function ActivityFractureUtilAPI19__init_0(v_this: Int64): Int64 {
+    ActivityFractureUtilAPI5__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return ActivityFractureUtilAPI19__initFields(v_this);
+}
+function ActivityFractureUtilAPI19__new_0(): Int64 {
+    ActivityFractureUtilAPI19__clinit();
+    var v_this: Int64 = jnew(jcid_ActivityFractureUtilAPI19, jsize_ActivityFractureUtilAPI19);
+    ActivityFractureUtilAPI19__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function ActivityFractureUtilAPI19__s_getInstance_0(): Int64 {
+    ActivityFractureUtilAPI19__clinit();
+    return ActivityFractureUtilAPI19__sget_instance19();
+}
+function ActivityFractureUtilAPI19__m_setFullScreen_1__pO(v_this: Int64, p_activity: Int64): Int64 {
+    var l_activity: Int64 = p_activity;
+    var l_decorView: Int64 = jm_getDecorView_0(jm_getWindow_0(l_activity));
+    if jexc != 0 {
+        return 0;
+    }
+    var l_visibility: Int64 = View__sget_SYSTEM_UI_FLAG_IMMERSIVE_STICKY() | View__sget_SYSTEM_UI_FLAG_HIDE_NAVIGATION() | View__sget_SYSTEM_UI_FLAG_FULLSCREEN();
+    jm_setSystemUiVisibility_1__hI(l_decorView, l_visibility);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+

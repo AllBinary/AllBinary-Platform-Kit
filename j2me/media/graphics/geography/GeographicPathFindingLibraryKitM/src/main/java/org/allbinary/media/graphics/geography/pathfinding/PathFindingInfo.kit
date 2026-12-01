@@ -1,0 +1,87 @@
+// jpackage org.allbinary.media.graphics.geography.pathfinding
+// jclass PathFindingInfo extends Object implements PathFindingInfoInterface
+// jfield PathFindingInfo pathFinder startPathFindingNodeList endPathFindingNodeList pathFindingNodeCostInfoFactoryInterface
+var PathFindingInfo__sinit: Int64 = 0;
+var PathFindingInfo__sv_NULL_PATH_FINDING_INFO: Int64 = 0;
+function PathFindingInfo__sget_NULL_PATH_FINDING_INFO(): Int64 {
+    PathFindingInfo__clinit();
+    return PathFindingInfo__sv_NULL_PATH_FINDING_INFO;
+}
+function PathFindingInfo__sset_NULL_PATH_FINDING_INFO(v_v: Int64): Int64 {
+    PathFindingInfo__clinit();
+    PathFindingInfo__sv_NULL_PATH_FINDING_INFO = v_v;
+    return v_v;
+}
+function PathFindingInfo__clinit(): Int64 {
+    if PathFindingInfo__sinit != 0 {
+        return 0;
+    }
+    PathFindingInfo__sinit = 1;
+    Object__clinit();
+    PathFindingInfo__sv_NULL_PATH_FINDING_INFO = PathFindingInfo__new_3(PathFindingNodeCostInfoFactoryBase__sget_NULL_PATH_FINDING_NODE_COST_INFO_FACTORY_BASE(), jm_getImmutableInstance_0(BasicArrayListUtil__s_getInstance_0()), jm_getImmutableInstance_0(BasicArrayListUtil__s_getInstance_0()));
+    return 0;
+}
+function PathFindingInfo__initFields(v_this: Int64): Int64 {
+    PathFindingInfo__uset_pathFinder(v_this, GeographicPathFinderBase__sget_NULL_GEOGRAPHIC_PATH_FINDER_BASE());
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function PathFindingInfo__init_3(v_this: Int64, p_pathFindingNodeCostInfoFactoryInterface: Int64, p_startPathFindingNodeList: Int64, p_endPathFindingNodeList: Int64): Int64 {
+    var l_pathFindingNodeCostInfoFactoryInterface: Int64 = p_pathFindingNodeCostInfoFactoryInterface;
+    var l_startPathFindingNodeList: Int64 = p_startPathFindingNodeList;
+    var l_endPathFindingNodeList: Int64 = p_endPathFindingNodeList;
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    PathFindingInfo__initFields(v_this);
+    PathFindingInfo__uset_pathFindingNodeCostInfoFactoryInterface(v_this, l_pathFindingNodeCostInfoFactoryInterface);
+    PathFindingInfo__uset_startPathFindingNodeList(v_this, l_startPathFindingNodeList);
+    PathFindingInfo__uset_endPathFindingNodeList(v_this, l_endPathFindingNodeList);
+    return 0;
+}
+function PathFindingInfo__new_3(p_pathFindingNodeCostInfoFactoryInterface: Int64, p_startPathFindingNodeList: Int64, p_endPathFindingNodeList: Int64): Int64 {
+    PathFindingInfo__clinit();
+    var v_this: Int64 = jnew(jcid_PathFindingInfo, jsize_PathFindingInfo);
+    PathFindingInfo__init_3(v_this, p_pathFindingNodeCostInfoFactoryInterface, p_startPathFindingNodeList, p_endPathFindingNodeList);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function PathFindingInfo__m_getStartPathFindingNodeList_0(v_this: Int64): Int64 {
+    return PathFindingInfo__uget_startPathFindingNodeList(v_this);
+}
+function PathFindingInfo__m_getEndPathFindingNodeList_0(v_this: Int64): Int64 {
+    return PathFindingInfo__uget_endPathFindingNodeList(v_this);
+}
+function PathFindingInfo__m_getPathFinder_0(v_this: Int64): Int64 {
+    return PathFindingInfo__uget_pathFinder(v_this);
+}
+function PathFindingInfo__m_addStartPathFindingNode_1__pO(v_this: Int64, p_startPathFindingNode: Int64): Int64 {
+    var l_startPathFindingNode: Int64 = p_startPathFindingNode;
+    jm_add_1__hO(PathFindingInfo__uget_startPathFindingNodeList(v_this), l_startPathFindingNode);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function PathFindingInfo__m_addEndPathFindingNode_1__pO(v_this: Int64, p_endPathFindingNode: Int64): Int64 {
+    var l_endPathFindingNode: Int64 = p_endPathFindingNode;
+    jm_add_1__hO(PathFindingInfo__uget_endPathFindingNodeList(v_this), l_endPathFindingNode);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function PathFindingInfo__m_setPathFinder_1__pO(v_this: Int64, p_pathFinder: Int64): Int64 {
+    var l_pathFinder: Int64 = p_pathFinder;
+    PathFindingInfo__uset_pathFinder(v_this, l_pathFinder);
+    return 0;
+}
+function PathFindingInfo__m_getPathFindingNodeCostInfoFactoryInterface_0(v_this: Int64): Int64 {
+    return PathFindingInfo__uget_pathFindingNodeCostInfoFactoryInterface(v_this);
+}
+

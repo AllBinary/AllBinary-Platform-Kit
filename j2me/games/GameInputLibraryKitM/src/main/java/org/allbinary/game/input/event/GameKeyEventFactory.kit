@@ -1,0 +1,133 @@
+// jpackage org.allbinary.game.input.event
+// jclass GameKeyEventFactory extends Object
+// jfield GameKeyEventFactory logUtil TOUCH_BUTTON_SOURCE_ID MOTION_GESTURE_SOURCE_ID MAX_SOURCES ARRAY
+var GameKeyEventFactory__sinit: Int64 = 0;
+var GameKeyEventFactory__sv_instance: Int64 = 0;
+function GameKeyEventFactory__sget_instance(): Int64 {
+    GameKeyEventFactory__clinit();
+    return GameKeyEventFactory__sv_instance;
+}
+function GameKeyEventFactory__sset_instance(v_v: Int64): Int64 {
+    GameKeyEventFactory__clinit();
+    GameKeyEventFactory__sv_instance = v_v;
+    return v_v;
+}
+function GameKeyEventFactory__clinit(): Int64 {
+    if GameKeyEventFactory__sinit != 0 {
+        return 0;
+    }
+    GameKeyEventFactory__sinit = 1;
+    Object__clinit();
+    GameKeyEventFactory__sv_instance = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0());
+    return 0;
+}
+function GameKeyEventFactory__initFields(v_this: Int64): Int64 {
+    GameKeyEventFactory__uset_logUtil(v_this, LogUtil__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    GameKeyEventFactory__uset_TOUCH_BUTTON_SOURCE_ID(v_this, 2);
+    if jexc != 0 {
+        return 0;
+    }
+    GameKeyEventFactory__uset_MOTION_GESTURE_SOURCE_ID(v_this, 3);
+    if jexc != 0 {
+        return 0;
+    }
+    GameKeyEventFactory__uset_MAX_SOURCES(v_this, 4);
+    if jexc != 0 {
+        return 0;
+    }
+    GameKeyEventFactory__uset_ARRAY(v_this, jr_newArray2(GameKeyEventFactory__uget_MAX_SOURCES(v_this), jgetf_MAX(InputFactory__s_getInstance_0())));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function GameKeyEventFactory__s_getInstance_0(): Int64 {
+    GameKeyEventFactory__clinit();
+    if GameKeyEventFactory__sget_instance() == jgetf_NULL_OBJECT(NullUtil__s_getInstance_0()) {
+        GameKeyEventFactory__sset_instance(GameKeyEventFactory__new_0());
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    return GameKeyEventFactory__sget_instance();
+}
+function GameKeyEventFactory__init_0(v_this: Int64): Int64 {
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    GameKeyEventFactory__initFields(v_this);
+    return 0;
+}
+function GameKeyEventFactory__new_0(): Int64 {
+    GameKeyEventFactory__clinit();
+    var v_this: Int64 = jnew(jcid_GameKeyEventFactory, jsize_GameKeyEventFactory);
+    GameKeyEventFactory__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function GameKeyEventFactory__m_init_0(v_this: Int64): Int64 {
+    var l_nullUtil: Int64 = NullUtil__s_getInstance_0();
+    if jexc != 0 {
+        return 0;
+    }
+    var l_size: Int64 = jgetf_MAX(InputFactory__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    {
+        var l_index: Int64 = GameKeyEventFactory__uget_MAX_SOURCES(v_this);
+        var v_jfirst_N68434: Bool = true;
+        while true {
+            v_jfirst_N68434 = false;
+            if !jk_ge(jr_predec(&l_index), 0) {
+                break;
+            }
+            {
+                var l_index2: Int64 = l_size;
+                var v_jfirst_N68442: Bool = true;
+                while true {
+                    v_jfirst_N68442 = false;
+                    if !jk_ge(jr_predec(&l_index2), 0) {
+                        break;
+                    }
+                    jr_aset(jr_aget(GameKeyEventFactory__uget_ARRAY(v_this), l_index), l_index2, GameKeyEvent__s_createEvent_3__hUII(jgetf_NULL_OBJECT(l_nullUtil), l_index, l_index2));
+                    if jexc != 0 {
+                        break;
+                    }
+                }
+            }
+            if jexc != 0 {
+                break;
+            }
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function GameKeyEventFactory__m_getInstanceForKey_2__pOI(v_this: Int64, p_anyType: Int64, p_key: Int64): Int64 {
+    var l_anyType: Int64 = p_anyType;
+    var l_key: Int64 = p_key;
+    var l_gameKeyEvent: Int64 = jr_aget(jr_aget(GameKeyEventFactory__uget_ARRAY(v_this), jm_getSourceId_0(l_anyType)), l_key);
+    if jexc != 0 {
+        return 0;
+    }
+    return l_gameKeyEvent;
+}
+function GameKeyEventFactory__m_getInstanceForInput_2__pOO(v_this: Int64, p_anyType: Int64, p_input: Int64): Int64 {
+    var l_anyType: Int64 = p_anyType;
+    var l_input: Int64 = p_input;
+    var l_gameKeyEvent: Int64 = jr_aget(jr_aget(GameKeyEventFactory__uget_ARRAY(v_this), jm_getSourceId_0(l_anyType)), jm_getId_0(l_input));
+    if jexc != 0 {
+        return 0;
+    }
+    return l_gameKeyEvent;
+}
+

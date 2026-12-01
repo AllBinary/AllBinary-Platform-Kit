@@ -1,0 +1,52 @@
+// jpackage org.allbinary.game.health
+// jclass HealthBarTwodAnimation extends HealthBarAnimation
+var HealthBarTwodAnimation__sinit: Int64 = 0;
+function HealthBarTwodAnimation__clinit(): Int64 {
+    if HealthBarTwodAnimation__sinit != 0 {
+        return 0;
+    }
+    HealthBarTwodAnimation__sinit = 1;
+    HealthBarAnimation__clinit();
+    return 0;
+}
+function HealthBarTwodAnimation__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function HealthBarTwodAnimation__init_2(v_this: Int64, p_layerInterface: Int64, p_location: Int64): Int64 {
+    var l_layerInterface: Int64 = p_layerInterface;
+    var l_location: Int64 = p_location;
+    HealthBarAnimation__init_2(v_this, l_layerInterface, l_location);
+    if jexc != 0 {
+        return 0;
+    }
+    HealthBarTwodAnimation__initFields(v_this);
+    return 0;
+}
+function HealthBarTwodAnimation__new_2(p_layerInterface: Int64, p_location: Int64): Int64 {
+    HealthBarTwodAnimation__clinit();
+    var v_this: Int64 = jnew(jcid_HealthBarTwodAnimation, jsize_HealthBarTwodAnimation);
+    HealthBarTwodAnimation__init_2(v_this, p_layerInterface, p_location);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function HealthBarTwodAnimation__m_paintXY_3__pOII(v_this: Int64, p_graphics: Int64, p_x: Int64, p_y: Int64): Int64 {
+    var l_graphics: Int64 = p_graphics;
+    var l_x: Int64 = p_x;
+    var l_y: Int64 = p_y;
+    var l_ax: Int64 = jm_getX_0(jm_getViewPosition_0(HealthBarTwodAnimation__uget_allbinaryLayer(v_this)));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_setBasicColorP3_3__hOUU(HealthBarTwodAnimation__uget_basicSetColorUtil(v_this), l_graphics, HealthBarTwodAnimation__uget_basicColor(v_this), HealthBarTwodAnimation__uget_colorP(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_fillRect_4__hIIUU(l_graphics, l_ax, ji(jm_getY_0(v_this) - 1), HealthBarTwodAnimation__uget_x2(v_this), HealthBarTwodAnimation__uget_thickness(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+

@@ -1,0 +1,102 @@
+// jpackage org.allbinary.media.image.cache
+// jclass BufferedImageInfo extends Object
+// jfield BufferedImageInfo width height type
+var BufferedImageInfo__sinit: Int64 = 0;
+function BufferedImageInfo__clinit(): Int64 {
+    if BufferedImageInfo__sinit != 0 {
+        return 0;
+    }
+    BufferedImageInfo__sinit = 1;
+    Object__clinit();
+    return 0;
+}
+function BufferedImageInfo__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function BufferedImageInfo__init_3(v_this: Int64, p_width: Int64, p_height: Int64, p_type: Int64): Int64 {
+    var l_width: Int64 = p_width;
+    var l_height: Int64 = p_height;
+    var l_type: Int64 = p_type;
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    BufferedImageInfo__initFields(v_this);
+    BufferedImageInfo__uset_width(v_this, l_width);
+    BufferedImageInfo__uset_height(v_this, l_height);
+    BufferedImageInfo__uset_type(v_this, l_type);
+    return 0;
+}
+function BufferedImageInfo__new_3(p_width: Int64, p_height: Int64, p_type: Int64): Int64 {
+    BufferedImageInfo__clinit();
+    var v_this: Int64 = jnew(jcid_BufferedImageInfo, jsize_BufferedImageInfo);
+    BufferedImageInfo__init_3(v_this, p_width, p_height, p_type);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function BufferedImageInfo__m_getWidth_0(v_this: Int64): Int64 {
+    return BufferedImageInfo__uget_width(v_this);
+}
+function BufferedImageInfo__m_setWidth_1__pI(v_this: Int64, p_width: Int64): Int64 {
+    var l_width: Int64 = p_width;
+    BufferedImageInfo__uset_width(v_this, l_width);
+    return 0;
+}
+function BufferedImageInfo__m_getHeight_0(v_this: Int64): Int64 {
+    return BufferedImageInfo__uget_height(v_this);
+}
+function BufferedImageInfo__m_setHeight_1__pI(v_this: Int64, p_height: Int64): Int64 {
+    var l_height: Int64 = p_height;
+    BufferedImageInfo__uset_height(v_this, l_height);
+    return 0;
+}
+function BufferedImageInfo__m_getType_0(v_this: Int64): Int64 {
+    return BufferedImageInfo__uget_type(v_this);
+}
+function BufferedImageInfo__m_setType_1__pI(v_this: Int64, p_type: Int64): Int64 {
+    var l_type: Int64 = p_type;
+    BufferedImageInfo__uset_type(v_this, l_type);
+    return 0;
+}
+function BufferedImageInfo__m_toString_0(v_this: Int64): Int64 {
+    var l_commonLabels: Int64 = CommonLabels__s_getInstance_0();
+    if jexc != 0 {
+        return 0;
+    }
+    var l_stringBuffer: Int64 = StringMaker__new_0();
+    if jexc != 0 {
+        return 0;
+    }
+    jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("BufferedImageInfo -")));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_append_1__hS(l_stringBuffer, jgetf_WIDTH_LABEL(l_commonLabels));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_appendint_1__hI(l_stringBuffer, jm_getWidth_0(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_append_1__hS(l_stringBuffer, jgetf_HEIGHT_LABEL(l_commonLabels));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_appendint_1__hI(l_stringBuffer, jm_getHeight_0(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_append_1__hS(l_stringBuffer, jr_str(jr_lit(" Type: ")));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_appendint_1__hI(l_stringBuffer, jm_getType_0(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    return jm_toString_0(l_stringBuffer);
+}
+

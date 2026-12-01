@@ -1,0 +1,167 @@
+// jpackage org.allbinary.animation
+// jclass VectorRotationGenerator extends Object
+// jfield VectorRotationGenerator logUtil vectorAnimationUtil angleFactory
+var VectorRotationGenerator__sinit: Int64 = 0;
+var VectorRotationGenerator__sv_instance: Int64 = 0;
+function VectorRotationGenerator__sget_instance(): Int64 {
+    VectorRotationGenerator__clinit();
+    return VectorRotationGenerator__sv_instance;
+}
+function VectorRotationGenerator__sset_instance(v_v: Int64): Int64 {
+    VectorRotationGenerator__clinit();
+    VectorRotationGenerator__sv_instance = v_v;
+    return v_v;
+}
+function VectorRotationGenerator__clinit(): Int64 {
+    if VectorRotationGenerator__sinit != 0 {
+        return 0;
+    }
+    VectorRotationGenerator__sinit = 1;
+    Object__clinit();
+    VectorRotationGenerator__sv_instance = VectorRotationGenerator__new_0();
+    return 0;
+}
+function VectorRotationGenerator__initFields(v_this: Int64): Int64 {
+    VectorRotationGenerator__uset_logUtil(v_this, LogUtil__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    VectorRotationGenerator__uset_vectorAnimationUtil(v_this, VectorAnimationUtil__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    VectorRotationGenerator__uset_angleFactory(v_this, AngleFactory__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function VectorRotationGenerator__s_getInstance_0(): Int64 {
+    VectorRotationGenerator__clinit();
+    return VectorRotationGenerator__sget_instance();
+}
+function VectorRotationGenerator__init_0(v_this: Int64): Int64 {
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    VectorRotationGenerator__initFields(v_this);
+    return 0;
+}
+function VectorRotationGenerator__new_0(): Int64 {
+    VectorRotationGenerator__clinit();
+    var v_this: Int64 = jnew(jcid_VectorRotationGenerator, jsize_VectorRotationGenerator);
+    VectorRotationGenerator__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function VectorRotationGenerator__m_getInstance_1__pO(v_this: Int64, p_vectorRotationInfo: Int64): Int64 {
+    var l_vectorRotationInfo: Int64 = p_vectorRotationInfo;
+    return jm_getInstanceFrames_4__hIIUI(v_this, jm_getWidth_0(l_vectorRotationInfo), jm_getHeight_0(l_vectorRotationInfo), jm_getPoints_0(l_vectorRotationInfo), jm_getTotalFrames_0(l_vectorRotationInfo));
+}
+function VectorRotationGenerator__m_getInstanceFrames_4__pIIAI(v_this: Int64, p_width: Int64, p_height: Int64, p_points: Int64, p_frames: Int64): Int64 {
+    var l_width: Int64 = p_width;
+    var l_height: Int64 = p_height;
+    var l_points: Int64 = p_points;
+    var l_frames: Int64 = p_frames;
+    while true {
+        var l_totalAngle: Int64 = jgetf_TOTAL_ANGLE(VectorRotationGenerator__uget_angleFactory(v_this));
+        var l_angleIncrement: Int64 = jidiv(l_totalAngle, l_frames);
+        var l_pointsBasicArrayList: Int64 = BasicArrayListS__new_1(jidiv(l_totalAngle, l_angleIncrement));
+        if jexc != 0 {
+            break;
+        }
+        var l_pointBasicArrayList: Int64 = BasicArrayListS__new_1(jr_alen(l_points));
+        if jexc != 0 {
+            break;
+        }
+        var l_pointFactory: Int64 = PointFactory__s_getInstance_0();
+        if jexc != 0 {
+            break;
+        }
+        var l_size: Int64 = jr_alen(l_points);
+        {
+            var l_index: Int64 = 0;
+            var v_jfirst_N69311: Bool = true;
+            while true {
+                if !v_jfirst_N69311 {
+                    l_index = ji(l_index + 1);
+                }
+                v_jfirst_N69311 = false;
+                if !(l_index < l_size) {
+                    break;
+                }
+                jm_add_1__hU(l_pointBasicArrayList, jm_createXY_2__hUU(l_pointFactory, jr_aget(jr_aget(l_points, l_index), 0), jr_aget(jr_aget(l_points, l_index), 1)));
+                if jexc != 0 {
+                    break;
+                }
+            }
+        }
+        if jexc != 0 {
+            break;
+        }
+        var l_index_d1: Int64 = 0;
+        while l_index_d1 < l_totalAngle {
+            jm_add_1__hO(l_pointsBasicArrayList, jm_getListAtAngle_4__hIIOU(v_this, l_width, l_height, l_pointBasicArrayList, jm_getAt_1__hI(VectorRotationGenerator__uget_angleFactory(v_this), l_index_d1)));
+            if jexc != 0 {
+                break;
+            }
+            l_index_d1 = ji(l_index_d1 + l_angleIncrement);
+        }
+        if jexc != 0 {
+            break;
+        }
+        var l_newPoints: Int64 = jm_toAnimationArrayFromListOfPointListWithPointsPerFrame_2__hOI(VectorRotationGenerator__uget_vectorAnimationUtil(v_this), l_pointsBasicArrayList, jm_size_0(l_pointBasicArrayList));
+        if jexc != 0 {
+            break;
+        }
+        return l_newPoints;
+    }
+    if jexc != 0 && jr_catch(jcid_Exception) {
+        var l_e: Int64 = jexc;
+        jexc = 0;
+        var l_commonStrings: Int64 = CommonStrings__s_getInstance_0();
+        if jexc != 0 {
+            return 0;
+        }
+        jm_put_4__hSOSU(VectorRotationGenerator__uget_logUtil(v_this), jgetf_EXCEPTION(l_commonStrings), v_this, jgetf_GET_INSTANCE(l_commonStrings), l_e);
+        if jexc != 0 {
+            return 0;
+        }
+        return jgetf_NULL_INT_ARRAY_ARRAY_ARRAY(NullUtil__s_getInstance_0());
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function VectorRotationGenerator__m_getListAtAngle_4__pIIOO(v_this: Int64, p_width: Int64, p_height: Int64, p_pointBasicArrayList: Int64, p_angle: Int64): Int64 {
+    var l_width: Int64 = p_width;
+    var l_height: Int64 = p_height;
+    var l_pointBasicArrayList: Int64 = p_pointBasicArrayList;
+    var l_angle: Int64 = p_angle;
+    var l_graphicsPipe: Int64 = BasicGraphicsPipeline__new_1(l_pointBasicArrayList);
+    if jexc != 0 {
+        return 0;
+    }
+    jm_createMatrix_0(l_graphicsPipe);
+    if jexc != 0 {
+        return 0;
+    }
+    jm_translate_2__hII(l_graphicsPipe, ji(0 - jishr(l_width, 1)), ji(0 - jishr(l_height, 1)));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_rotateToAngle_1__hO(l_graphicsPipe, l_angle);
+    if jexc != 0 {
+        return 0;
+    }
+    jm_translate_2__hII(l_graphicsPipe, jishr(l_width, 1), jishr(l_height, 1));
+    if jexc != 0 {
+        return 0;
+    }
+    return jm_getMatrix_0(l_graphicsPipe);
+}
+

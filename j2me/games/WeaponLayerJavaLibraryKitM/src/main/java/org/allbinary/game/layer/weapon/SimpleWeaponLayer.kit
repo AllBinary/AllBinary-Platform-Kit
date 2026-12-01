@@ -1,0 +1,48 @@
+// jpackage org.allbinary.game.layer.weapon
+// jclass SimpleWeaponLayer extends WeaponLayer
+var SimpleWeaponLayer__sinit: Int64 = 0;
+function SimpleWeaponLayer__clinit(): Int64 {
+    if SimpleWeaponLayer__sinit != 0 {
+        return 0;
+    }
+    SimpleWeaponLayer__sinit = 1;
+    WeaponLayer__clinit();
+    return 0;
+}
+function SimpleWeaponLayer__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function SimpleWeaponLayer__s_createDestroyed_0(): Int64 {
+    SimpleWeaponLayer__clinit();
+    return jm_getInstanceAnimation_1__hU(jm_getProcedural_1__hS(FeaturedAnimationInterfaceFactoryInterfaceFactory__s_getInstance_0(), jgetf_THIRD_EXPLOSION_RESOURCE(ExplosionResources__s_getInstance_0())), jm_getInstance_1__hI(NullIndexedAnimationFactory__s_getFactoryInstance_0(), 0));
+}
+function SimpleWeaponLayer__init_8(v_this: Int64, p_name: Int64, p_remoteInfo: Int64, p_multiPlayerType: Int64, p_movement: Int64, p_animationInterface: Int64, p_destroyedAnimationInterface: Int64, p_rectangle: Int64, p_viewPosition: Int64): Int64 {
+    var l_name: Int64 = p_name;
+    var l_remoteInfo: Int64 = p_remoteInfo;
+    var l_multiPlayerType: Int64 = p_multiPlayerType;
+    var l_movement: Int64 = p_movement;
+    var l_animationInterface: Int64 = p_animationInterface;
+    var l_destroyedAnimationInterface: Int64 = p_destroyedAnimationInterface;
+    var l_rectangle: Int64 = p_rectangle;
+    var l_viewPosition: Int64 = p_viewPosition;
+    WeaponLayer__init_8(v_this, l_name, l_remoteInfo, l_multiPlayerType, l_movement, l_animationInterface, l_destroyedAnimationInterface, l_rectangle, l_viewPosition);
+    if jexc != 0 {
+        return 0;
+    }
+    SimpleWeaponLayer__initFields(v_this);
+    jm_setCollidableInferface_1__hO(v_this, CollidableWeaponBehavior__new_1(1));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function SimpleWeaponLayer__new_8(p_name: Int64, p_remoteInfo: Int64, p_multiPlayerType: Int64, p_movement: Int64, p_animationInterface: Int64, p_destroyedAnimationInterface: Int64, p_rectangle: Int64, p_viewPosition: Int64): Int64 {
+    SimpleWeaponLayer__clinit();
+    var v_this: Int64 = jnew(jcid_SimpleWeaponLayer, jsize_SimpleWeaponLayer);
+    SimpleWeaponLayer__init_8(v_this, p_name, p_remoteInfo, p_multiPlayerType, p_movement, p_animationInterface, p_destroyedAnimationInterface, p_rectangle, p_viewPosition);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+

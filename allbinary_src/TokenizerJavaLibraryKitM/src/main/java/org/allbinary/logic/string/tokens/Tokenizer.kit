@@ -1,0 +1,175 @@
+// jpackage org.allbinary.logic.string.tokens
+// jclass Tokenizer extends Object
+// jfield Tokenizer sep endSep
+var Tokenizer__sinit: Int64 = 0;
+function Tokenizer__clinit(): Int64 {
+    if Tokenizer__sinit != 0 {
+        return 0;
+    }
+    Tokenizer__sinit = 1;
+    Object__clinit();
+    return 0;
+}
+function Tokenizer__initFields(v_this: Int64): Int64 {
+    Tokenizer__uset_endSep(v_this, jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function Tokenizer__init_1(v_this: Int64, p_sep: Int64): Int64 {
+    var l_sep: Int64 = p_sep;
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    Tokenizer__initFields(v_this);
+    if jm_compareTo_2__hSS(TsUtil__s_getInstance_0(), l_sep, jgetf_EMPTY_STRING(StringUtil__s_getInstance_0())) == 0 {
+        jthrow(Exception__new_1(jr_str(jr_lit("Sep provided is not valid"))));
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    Tokenizer__uset_sep(v_this, l_sep);
+    return 0;
+}
+function Tokenizer__new_1(p_sep: Int64): Int64 {
+    Tokenizer__clinit();
+    var v_this: Int64 = jnew(jcid_Tokenizer, jsize_Tokenizer);
+    Tokenizer__init_1(v_this, p_sep);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function Tokenizer__m_setSep_1__pS(v_this: Int64, p_sep: Int64): Int64 {
+    var l_sep: Int64 = p_sep;
+    Tokenizer__uset_sep(v_this, l_sep);
+    return 0;
+}
+function Tokenizer__m_setEndSep_1__pS(v_this: Int64, p_endSep: Int64): Int64 {
+    var l_endSep: Int64 = p_endSep;
+    Tokenizer__uset_endSep(v_this, l_endSep);
+    return 0;
+}
+function Tokenizer__m_getInsideSep_1__pS(v_this: Int64, p_string: Int64): Int64 {
+    var l_string: Int64 = p_string;
+    var l_tokenList: Int64 = BasicArrayListD__new_0();
+    if jexc != 0 {
+        return 0;
+    }
+    var l_index: Int64 = 0;
+    var l_size: Int64 = jm_length_0(l_string);
+    if jexc != 0 {
+        return 0;
+    }
+    while l_index < l_size {
+        l_index = jm_indexOf_2__hSI(l_string, Tokenizer__uget_sep(v_this), l_index);
+        if jexc != 0 {
+            break;
+        }
+        if l_index != (-1) {
+            var l_end: Int64 = jm_indexOf_2__hSI(l_string, Tokenizer__uget_endSep(v_this), ji(l_index + jm_length_0(Tokenizer__uget_sep(v_this))));
+            if jexc != 0 {
+                break;
+            }
+            if l_end != (-1) {
+                jm_add_1__hS(l_tokenList, jm_substring_2__hII(l_string, ji(l_index + jm_length_0(Tokenizer__uget_sep(v_this))), ji(l_end - ji(jm_length_0(Tokenizer__uget_endSep(v_this)) - 1))));
+                if jexc != 0 {
+                    break;
+                }
+                l_index = ji(l_end + jm_length_0(Tokenizer__uget_endSep(v_this)));
+                if jexc != 0 {
+                    break;
+                }
+            } else {
+            }
+        } else {
+            break;
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return l_tokenList;
+}
+function Tokenizer__m_getTokensFromString_2__pSO(v_this: Int64, p_string: Int64, p_tokenVector: Int64): Int64 {
+    var l_string: Int64 = p_string;
+    var l_tokenVector: Int64 = p_tokenVector;
+    var l_index: Int64 = 0;
+    var l_end: Int64 = 0;
+    while l_index < jm_length_0(l_string) {
+        l_end = jm_indexOf_2__hSI(l_string, Tokenizer__uget_sep(v_this), l_index);
+        if jexc != 0 {
+            break;
+        }
+        if l_end != (-1) {
+            jm_add_1__hS(l_tokenVector, jm_substring_2__hII(l_string, l_index, l_end));
+            if jexc != 0 {
+                break;
+            }
+            l_index = ji(l_end + jm_length_0(Tokenizer__uget_sep(v_this)));
+            if jexc != 0 {
+                break;
+            }
+        } else {
+            jm_add_1__hS(l_tokenVector, jm_substring_2__hII(l_string, l_index, jm_length_0(l_string)));
+            if jexc != 0 {
+                break;
+            }
+            break;
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return l_tokenVector;
+}
+function Tokenizer__m_getTokens_1__pO(v_this: Int64, p_stringVector: Int64): Int64 {
+    var l_stringVector: Int64 = p_stringVector;
+    var l_tokenHashtable: Int64 = jm_createHashtable_0(StdUtil__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    var l_string: Int64 = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    var l_end: Int64 = 0;
+    var l_size: Int64 = jm_size_0(l_stringVector);
+    if jexc != 0 {
+        return 0;
+    }
+    {
+        var l_index: Int64 = 0;
+        var v_jfirst_N69647: Bool = true;
+        while true {
+            if !v_jfirst_N69647 {
+                l_index = ji(l_index + 1);
+            }
+            v_jfirst_N69647 = false;
+            if !(l_index < l_size) {
+                break;
+            }
+            l_string = jr_aget(jgetf_objectArray(l_stringVector), l_index);
+            if jexc != 0 {
+                break;
+            }
+            l_end = jm_indexOf_1__hS(l_string, Tokenizer__uget_sep(v_this));
+            if jexc != 0 {
+                break;
+            }
+            if jk_ge(l_end, 0) {
+                jm_put_2__hSS(l_tokenHashtable, jm_substring_2__hII(l_string, 0, l_end), jm_substring_2__hII(l_string, ji(l_end + 1), jm_length_0(l_string)));
+                if jexc != 0 {
+                    break;
+                }
+            }
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return l_tokenHashtable;
+}
+

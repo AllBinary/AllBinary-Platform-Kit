@@ -1,0 +1,110 @@
+// jpackage org.allbinary.business.user.commerce.inventory.item
+// jclass ItemView extends Object
+// jfield ItemView itemInterface vector
+var ItemView__sinit: Int64 = 0;
+function ItemView__clinit(): Int64 {
+    if ItemView__sinit != 0 {
+        return 0;
+    }
+    ItemView__sinit = 1;
+    Object__clinit();
+    return 0;
+}
+function ItemView__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function ItemView__init_2(v_this: Int64, p_itemInterface: Int64, p_vector: Int64): Int64 {
+    var l_itemInterface: Int64 = p_itemInterface;
+    var l_vector: Int64 = p_vector;
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    ItemView__initFields(v_this);
+    ItemView__uset_itemInterface(v_this, l_itemInterface);
+    ItemView__uset_vector(v_this, l_vector);
+    return 0;
+}
+function ItemView__new_2(p_itemInterface: Int64, p_vector: Int64): Int64 {
+    ItemView__clinit();
+    var v_this: Int64 = jnew(jcid_ItemView, jsize_ItemView);
+    ItemView__init_2(v_this, p_itemInterface, p_vector);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function ItemView__m_toXmlNode_1__pO(v_this: Int64, p_document: Int64): Int64 {
+    var l_document: Int64 = p_document;
+    var l_hashMap: Int64 = jm_toHashMap_0(ItemView__uget_itemInterface(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    var l_keySet: Int64 = jm_keySet_0(l_hashMap);
+    if jexc != 0 {
+        return 0;
+    }
+    var l_node: Int64 = jm_createElement_1__hS(l_document, ItemData__sget_ITEM());
+    if jexc != 0 {
+        return 0;
+    }
+    var l_basicItemView: Int64 = BasicItemView__new_2(ItemView__uget_itemInterface(v_this), ItemView__uget_vector(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_appendChild_1__hU(l_node, jm_toXmlNode_1__hO(l_basicItemView, l_document));
+    if jexc != 0 {
+        return 0;
+    }
+    var l_stringUtil: Int64 = StringUtil__s_getInstance_0();
+    if jexc != 0 {
+        return 0;
+    }
+    var l_nameArray: Int64 = jm_toArray_0(l_keySet);
+    if jexc != 0 {
+        return 0;
+    }
+    var l_size: Int64 = jr_alen(l_nameArray);
+    {
+        var l_index: Int64 = 0;
+        var v_jfirst_N69586: Bool = true;
+        while true {
+            if !v_jfirst_N69586 {
+                l_index = ji(l_index + 1);
+            }
+            v_jfirst_N69586 = false;
+            if !(l_index < l_size) {
+                break;
+            }
+            var l_name: Int64 = jr_aget(l_nameArray, l_index);
+            if jexc != 0 {
+                break;
+            }
+            var l_value: Int64 = jm_get_1__hS(l_hashMap, l_name);
+            if jexc != 0 {
+                break;
+            }
+            l_value = jm_getNonNull_1__hS(l_stringUtil, l_value);
+            if jexc != 0 {
+                break;
+            }
+            jm_appendChild_1__hU(l_node, ModDomHelper__s_createNameValueNodes_3__hOSS(l_document, l_name, l_value));
+            if jexc != 0 {
+                break;
+            }
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    var l_shippingAddressNode: Int64 = jm_createElement_1__hS(l_document, StreetAddressData__sget_NAME());
+    if jexc != 0 {
+        return 0;
+    }
+    jm_appendChild_1__hU(l_shippingAddressNode, jm_toXmlNode_1__hO(jm_getShippingAddress_0(ItemView__uget_itemInterface(v_this)), l_document));
+    if jexc != 0 {
+        return 0;
+    }
+    return l_node;
+}
+

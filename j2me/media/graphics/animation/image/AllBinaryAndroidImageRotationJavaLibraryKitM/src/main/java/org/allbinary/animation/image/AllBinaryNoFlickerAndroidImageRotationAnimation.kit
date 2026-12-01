@@ -1,0 +1,227 @@
+// jpackage org.allbinary.animation.image
+// jclass AllBinaryNoFlickerAndroidImageRotationAnimation extends ImageBaseRotationAnimation
+// jfield AllBinaryNoFlickerAndroidImageRotationAnimation imageModifierUtil androidImageUtil matrix halfWidth halfHeight increment originalImage twoImages imageToShow bufferedImageIndex
+var AllBinaryNoFlickerAndroidImageRotationAnimation__sinit: Int64 = 0;
+function AllBinaryNoFlickerAndroidImageRotationAnimation__clinit(): Int64 {
+    if AllBinaryNoFlickerAndroidImageRotationAnimation__sinit != 0 {
+        return 0;
+    }
+    AllBinaryNoFlickerAndroidImageRotationAnimation__sinit = 1;
+    ImageBaseRotationAnimation__clinit();
+    return 0;
+}
+function AllBinaryNoFlickerAndroidImageRotationAnimation__initFields(v_this: Int64): Int64 {
+    AllBinaryNoFlickerAndroidImageRotationAnimation__uset_imageModifierUtil(v_this, ImageModifierUtil__s_getInstanceOrCreate_0());
+    if jexc != 0 {
+        return 0;
+    }
+    AllBinaryNoFlickerAndroidImageRotationAnimation__uset_androidImageUtil(v_this, AndroidImageUtil__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    AllBinaryNoFlickerAndroidImageRotationAnimation__uset_matrix(v_this, Matrix__new_0());
+    if jexc != 0 {
+        return 0;
+    }
+    AllBinaryNoFlickerAndroidImageRotationAnimation__uset_twoImages(v_this, jr_newArray(2));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function AllBinaryNoFlickerAndroidImageRotationAnimation__init_5(v_this: Int64, p_originalImage: Int64, p_image: Int64, p_angleInfo: Int64, p_totalAngle: Int64, p_animationBehavior: Int64): Int64 {
+    var l_originalImage: Int64 = p_originalImage;
+    var l_image: Int64 = p_image;
+    var l_angleInfo: Int64 = p_angleInfo;
+    var l_totalAngle: Int64 = p_totalAngle;
+    var l_animationBehavior: Int64 = p_animationBehavior;
+    ImageBaseRotationAnimation__init_4(v_this, l_image, l_angleInfo, l_totalAngle, l_animationBehavior);
+    if jexc != 0 {
+        return 0;
+    }
+    AllBinaryNoFlickerAndroidImageRotationAnimation__initFields(v_this);
+    AllBinaryNoFlickerAndroidImageRotationAnimation__uset_originalImage(v_this, l_originalImage);
+    AllBinaryNoFlickerAndroidImageRotationAnimation__uset_halfWidth(v_this, jishr(jm_getWidth_0(l_image), 1));
+    if jexc != 0 {
+        return 0;
+    }
+    AllBinaryNoFlickerAndroidImageRotationAnimation__uset_halfHeight(v_this, jishr(jm_getHeight_0(l_image), 1));
+    if jexc != 0 {
+        return 0;
+    }
+    AllBinaryNoFlickerAndroidImageRotationAnimation__uset_increment(v_this, jm_getAngleIncrement_0(jm_getAngleIncrementInfo_0(AllBinaryNoFlickerAndroidImageRotationAnimation__uget_angleInfo(v_this))));
+    if jexc != 0 {
+        return 0;
+    }
+    AllBinaryNoFlickerAndroidImageRotationAnimation__uset_imageToShow(v_this, l_image);
+    jr_aset(AllBinaryNoFlickerAndroidImageRotationAnimation__uget_twoImages(v_this), 0, l_image);
+    if jexc != 0 {
+        return 0;
+    }
+    jr_aset(AllBinaryNoFlickerAndroidImageRotationAnimation__uget_twoImages(v_this), 1, jm_createImage_1__hO(ImageCopyUtil__s_getInstance_0(), l_image));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function AllBinaryNoFlickerAndroidImageRotationAnimation__new_5(p_originalImage: Int64, p_image: Int64, p_angleInfo: Int64, p_totalAngle: Int64, p_animationBehavior: Int64): Int64 {
+    AllBinaryNoFlickerAndroidImageRotationAnimation__clinit();
+    var v_this: Int64 = jnew(jcid_AllBinaryNoFlickerAndroidImageRotationAnimation, jsize_AllBinaryNoFlickerAndroidImageRotationAnimation);
+    AllBinaryNoFlickerAndroidImageRotationAnimation__init_5(v_this, p_originalImage, p_image, p_angleInfo, p_totalAngle, p_animationBehavior);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function AllBinaryNoFlickerAndroidImageRotationAnimation__m_setBasicColorP_1__pO(v_this: Int64, p_basicColor: Int64): Int64 {
+    var l_basicColor: Int64 = p_basicColor;
+    var l_changed: Int64 = 0;
+    if jm_getBasicColorP_0(v_this) == 0 || jm_intValue_0(jm_getBasicColorP_0(v_this)) != jm_intValue_0(l_basicColor) {
+        jm_setColor_4__hOOIO(AllBinaryNoFlickerAndroidImageRotationAnimation__uget_imageModifierUtil(v_this), AllBinaryNoFlickerAndroidImageRotationAnimation__uget_originalImage(v_this), AllBinaryNoFlickerAndroidImageRotationAnimation__uget_imageToShow(v_this), 0, l_basicColor);
+        if jexc != 0 {
+            return 0;
+        }
+        l_changed = 1;
+    }
+    ImageBaseRotationAnimation__m_setBasicColorP_1__hO(v_this, l_basicColor);
+    if jexc != 0 {
+        return 0;
+    }
+    if jt(l_changed) {
+        jm_setRotate_3__hDDD(AllBinaryNoFlickerAndroidImageRotationAnimation__uget_matrix(v_this), jd(0.0), jd2f(jl2d(AllBinaryNoFlickerAndroidImageRotationAnimation__uget_halfWidth(v_this))), jd2f(jl2d(AllBinaryNoFlickerAndroidImageRotationAnimation__uget_halfHeight(v_this))));
+        if jexc != 0 {
+            return 0;
+        }
+        jm_updateImage_0(v_this);
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    return 0;
+}
+function AllBinaryNoFlickerAndroidImageRotationAnimation__m_changeBasicColor_1__pO(v_this: Int64, p_basicColor: Int64): Int64 {
+    var l_basicColor: Int64 = p_basicColor;
+    jm_setBasicColorP_1__hO(v_this, l_basicColor);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function AllBinaryNoFlickerAndroidImageRotationAnimation__m_setAlpha_1__pI(v_this: Int64, p_alpha: Int64): Int64 {
+    var l_alpha: Int64 = p_alpha;
+    var l_changed: Int64 = 0;
+    if AllBinaryNoFlickerAndroidImageRotationAnimation__uget_alphaP(v_this) != l_alpha {
+        l_changed = 1;
+    }
+    ImageBaseRotationAnimation__m_setAlpha_1__hI(v_this, l_alpha);
+    if jexc != 0 {
+        return 0;
+    }
+    jm_setAlpha_4__hOOIU(AllBinaryNoFlickerAndroidImageRotationAnimation__uget_imageModifierUtil(v_this), AllBinaryNoFlickerAndroidImageRotationAnimation__uget_originalImage(v_this), AllBinaryNoFlickerAndroidImageRotationAnimation__uget_imageToShow(v_this), 0, AllBinaryNoFlickerAndroidImageRotationAnimation__uget_alphaP(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    if jt(l_changed) {
+        jm_setRotate_3__hDDD(AllBinaryNoFlickerAndroidImageRotationAnimation__uget_matrix(v_this), jd(0.0), jd2f(jl2d(AllBinaryNoFlickerAndroidImageRotationAnimation__uget_halfWidth(v_this))), jd2f(jl2d(AllBinaryNoFlickerAndroidImageRotationAnimation__uget_halfHeight(v_this))));
+        if jexc != 0 {
+            return 0;
+        }
+        jm_updateImage_0(v_this);
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    return 0;
+}
+function AllBinaryNoFlickerAndroidImageRotationAnimation__m_nextRotation_0(v_this: Int64): Int64 {
+    ImageBaseRotationAnimation__m_nextRotation_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    jm_setRotate_3__hDDD(AllBinaryNoFlickerAndroidImageRotationAnimation__uget_matrix(v_this), jd2f(jl2d(AllBinaryNoFlickerAndroidImageRotationAnimation__uget_increment(v_this))), jd2f(jl2d(AllBinaryNoFlickerAndroidImageRotationAnimation__uget_halfWidth(v_this))), jd2f(jl2d(AllBinaryNoFlickerAndroidImageRotationAnimation__uget_halfHeight(v_this))));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_updateImage_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function AllBinaryNoFlickerAndroidImageRotationAnimation__m_previousRotation_0(v_this: Int64): Int64 {
+    ImageBaseRotationAnimation__m_previousRotation_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    jm_setRotate_3__hDDD(AllBinaryNoFlickerAndroidImageRotationAnimation__uget_matrix(v_this), jd2f(jl2d(ji(0 - AllBinaryNoFlickerAndroidImageRotationAnimation__uget_increment(v_this)))), jd2f(jl2d(AllBinaryNoFlickerAndroidImageRotationAnimation__uget_halfWidth(v_this))), jd2f(jl2d(AllBinaryNoFlickerAndroidImageRotationAnimation__uget_halfHeight(v_this))));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_updateImage_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function AllBinaryNoFlickerAndroidImageRotationAnimation__m_updateImage_0(v_this: Int64): Int64 {
+    jm_rotate_4__hOOOU(AllBinaryNoFlickerAndroidImageRotationAnimation__uget_androidImageUtil(v_this), jr_aget(AllBinaryNoFlickerAndroidImageRotationAnimation__uget_twoImages(v_this), AllBinaryNoFlickerAndroidImageRotationAnimation__uget_bufferedImageIndex(v_this)), AllBinaryNoFlickerAndroidImageRotationAnimation__uget_originalImage(v_this), AllBinaryNoFlickerAndroidImageRotationAnimation__uget_matrix(v_this), jgetf_paint(AllBinaryNoFlickerAndroidImageRotationAnimation__uget_imageModifierUtil(v_this)));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_swap_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function AllBinaryNoFlickerAndroidImageRotationAnimation__m_setFrame_1__pI(v_this: Int64, p_index: Int64): Int64 {
+    var l_index: Int64 = p_index;
+    var l_currentFrame: Int64 = jm_getIndex_0(AllBinaryNoFlickerAndroidImageRotationAnimation__uget_circularIndexUtil(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_setIndex_1__hI(AllBinaryNoFlickerAndroidImageRotationAnimation__uget_circularIndexUtil(v_this), l_index);
+    if jexc != 0 {
+        return 0;
+    }
+    var l_newFrame: Int64 = jm_getIndex_0(AllBinaryNoFlickerAndroidImageRotationAnimation__uget_circularIndexUtil(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_adjustAngle_1__hI(AllBinaryNoFlickerAndroidImageRotationAnimation__uget_angleInfo(v_this), l_newFrame);
+    if jexc != 0 {
+        return 0;
+    }
+    jm_setRotate_3__hDDD(AllBinaryNoFlickerAndroidImageRotationAnimation__uget_matrix(v_this), jd2f(jd(jf(jd2f(jl2d(ji(l_newFrame - l_currentFrame)))) * jf(jd2f(jl2d(AllBinaryNoFlickerAndroidImageRotationAnimation__uget_increment(v_this)))))), jd2f(jl2d(AllBinaryNoFlickerAndroidImageRotationAnimation__uget_halfWidth(v_this))), jd2f(jl2d(AllBinaryNoFlickerAndroidImageRotationAnimation__uget_halfHeight(v_this))));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_updateImage_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function AllBinaryNoFlickerAndroidImageRotationAnimation__m_swap_0(v_this: Int64): Int64 {
+    AllBinaryNoFlickerAndroidImageRotationAnimation__uset_imageToShow(v_this, jr_aget(AllBinaryNoFlickerAndroidImageRotationAnimation__uget_twoImages(v_this), AllBinaryNoFlickerAndroidImageRotationAnimation__uget_bufferedImageIndex(v_this)));
+    if jexc != 0 {
+        return 0;
+    }
+    if AllBinaryNoFlickerAndroidImageRotationAnimation__uget_bufferedImageIndex(v_this) == 0 {
+        AllBinaryNoFlickerAndroidImageRotationAnimation__uset_bufferedImageIndex(v_this, 1);
+    } else {
+        AllBinaryNoFlickerAndroidImageRotationAnimation__uset_bufferedImageIndex(v_this, 0);
+    }
+    return 0;
+}
+function AllBinaryNoFlickerAndroidImageRotationAnimation__m_paintXY_3__pOII(v_this: Int64, p_graphics: Int64, p_x: Int64, p_y: Int64): Int64 {
+    var l_graphics: Int64 = p_graphics;
+    var l_x: Int64 = p_x;
+    var l_y: Int64 = p_y;
+    jm_drawImage_4__hOIIU(l_graphics, AllBinaryNoFlickerAndroidImageRotationAnimation__uget_imageToShow(v_this), l_x, l_y, AllBinaryNoFlickerAndroidImageRotationAnimation__uget_anchor(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+

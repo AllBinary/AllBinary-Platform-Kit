@@ -1,0 +1,84 @@
+// jpackage org.allbinary.game.displayable.canvas
+// jclass EndGameProcessor extends Processor
+// jfield EndGameProcessor gameStateFactory gameCanvas WAIT
+var EndGameProcessor__sinit: Int64 = 0;
+function EndGameProcessor__clinit(): Int64 {
+    if EndGameProcessor__sinit != 0 {
+        return 0;
+    }
+    EndGameProcessor__sinit = 1;
+    Processor__clinit();
+    return 0;
+}
+function EndGameProcessor__initFields(v_this: Int64): Int64 {
+    EndGameProcessor__uset_gameStateFactory(v_this, GameStateFactory__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    EndGameProcessor__uset_WAIT(v_this, 5000);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function EndGameProcessor__init_1(v_this: Int64, p_gameCanvas: Int64): Int64 {
+    var l_gameCanvas: Int64 = p_gameCanvas;
+    Processor__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    EndGameProcessor__initFields(v_this);
+    EndGameProcessor__uset_gameCanvas(v_this, l_gameCanvas);
+    return 0;
+}
+function EndGameProcessor__new_1(p_gameCanvas: Int64): Int64 {
+    EndGameProcessor__clinit();
+    var v_this: Int64 = jnew(jcid_EndGameProcessor, jsize_EndGameProcessor);
+    EndGameProcessor__init_1(v_this, p_gameCanvas);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function EndGameProcessor__m_process_0(v_this: Int64): Int64 {
+    if jt(jm_isHighScoreSubmitted_0(EndGameProcessor__uget_gameCanvas(v_this))) {
+        if jt(jm_isElapsedTNT_1__hL(jm_getGameStateTimeHelper_0(EndGameProcessor__uget_gameCanvas(v_this)), EndGameProcessor__uget_WAIT(v_this))) {
+            if jm_getGameState_0(EndGameProcessor__uget_gameCanvas(v_this)) == jgetf_SHOW_END_RESULT_GAME_STATE(EndGameProcessor__uget_gameStateFactory(v_this)) {
+                var l_highScoresBase: Int64 = jgetf_highScoresHelper(EndGameProcessor__uget_gameCanvas(v_this));
+                var l_highScores: Int64 = jm_getSelectedHighScores_0(l_highScoresBase);
+                if jexc != 0 {
+                    return 0;
+                }
+                if l_highScores != NullHighScoresSingletonFactory__s_getInstance_0() {
+                    jm_selectHighScores_0(l_highScoresBase);
+                    if jexc != 0 {
+                        return 0;
+                    }
+                    jm_setHighScores_1__hO(jm_getRealHighScoresPaintable_0(EndGameProcessor__uget_gameCanvas(v_this)), l_highScores);
+                    if jexc != 0 {
+                        return 0;
+                    }
+                    jm_setGameState_1__hU(EndGameProcessor__uget_gameCanvas(v_this), jgetf_SHOW_HIGH_SCORE_GAME_STATE(EndGameProcessor__uget_gameStateFactory(v_this)));
+                    if jexc != 0 {
+                        return 0;
+                    }
+                    jm_setHighScoresPaintable_1__hU(EndGameProcessor__uget_gameCanvas(v_this), jm_getRealHighScoresPaintable_0(EndGameProcessor__uget_gameCanvas(v_this)));
+                    if jexc != 0 {
+                        return 0;
+                    }
+                }
+            } else if jm_getGameState_0(EndGameProcessor__uget_gameCanvas(v_this)) == jgetf_SHOW_HIGH_SCORE_GAME_STATE(EndGameProcessor__uget_gameStateFactory(v_this)) {
+                jm_setGameState_1__hU(EndGameProcessor__uget_gameCanvas(v_this), jgetf_SHOW_END_RESULT_GAME_STATE(EndGameProcessor__uget_gameStateFactory(v_this)));
+                if jexc != 0 {
+                    return 0;
+                }
+                jm_setHighScoresPaintable_1__hU(EndGameProcessor__uget_gameCanvas(v_this), NullPaintable__s_getInstance_0());
+                if jexc != 0 {
+                    return 0;
+                }
+            }
+        }
+    }
+    return 0;
+}
+

@@ -1,0 +1,233 @@
+// jpackage org.allbinary.game.physics.velocity
+// jclass VelocityProperties extends BasicVelocityProperties implements VelocityInterface
+// jfield VelocityProperties maxForwardVelocity maxReverseVelocity
+var VelocityProperties__sinit: Int64 = 0;
+var VelocityProperties__sv_NULL_VELOCITY_PROPERTIES: Int64 = 0;
+function VelocityProperties__sget_NULL_VELOCITY_PROPERTIES(): Int64 {
+    VelocityProperties__clinit();
+    return VelocityProperties__sv_NULL_VELOCITY_PROPERTIES;
+}
+function VelocityProperties__sset_NULL_VELOCITY_PROPERTIES(v_v: Int64): Int64 {
+    VelocityProperties__clinit();
+    VelocityProperties__sv_NULL_VELOCITY_PROPERTIES = v_v;
+    return v_v;
+}
+function VelocityProperties__clinit(): Int64 {
+    if VelocityProperties__sinit != 0 {
+        return 0;
+    }
+    VelocityProperties__sinit = 1;
+    BasicVelocityProperties__clinit();
+    VelocityProperties__sv_NULL_VELOCITY_PROPERTIES = VelocityProperties__new_2(0, 0);
+    return 0;
+}
+function VelocityProperties__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function VelocityProperties__init_2(v_this: Int64, p_maxForwardVelocity: Int64, p_maxReverseVelocity: Int64): Int64 {
+    var l_maxForwardVelocity: Int64 = p_maxForwardVelocity;
+    var l_maxReverseVelocity: Int64 = p_maxReverseVelocity;
+    BasicVelocityProperties__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    VelocityProperties__initFields(v_this);
+    jm_setMaxForwardVelocity_1__hI(v_this, l_maxForwardVelocity);
+    if jexc != 0 {
+        return 0;
+    }
+    jm_setMaxReverseVelocity_1__hI(v_this, l_maxReverseVelocity);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function VelocityProperties__new_2(p_maxForwardVelocity: Int64, p_maxReverseVelocity: Int64): Int64 {
+    VelocityProperties__clinit();
+    var v_this: Int64 = jnew(jcid_VelocityProperties, jsize_VelocityProperties);
+    VelocityProperties__init_2(v_this, p_maxForwardVelocity, p_maxReverseVelocity);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function VelocityProperties__m_getMaxForwardVelocity_0(v_this: Int64): Int64 {
+    return VelocityProperties__uget_maxForwardVelocity(v_this);
+}
+function VelocityProperties__m_setMaxForwardVelocity_1__pI(v_this: Int64, p_maxForwardVelocity: Int64): Int64 {
+    var l_maxForwardVelocity: Int64 = p_maxForwardVelocity;
+    VelocityProperties__uset_maxForwardVelocity(v_this, l_maxForwardVelocity);
+    return 0;
+}
+function VelocityProperties__m_getMaxReverseVelocity_0(v_this: Int64): Int64 {
+    return VelocityProperties__uget_maxReverseVelocity(v_this);
+}
+function VelocityProperties__m_setMaxReverseVelocity_1__pI(v_this: Int64, p_maxReverseVelocity: Int64): Int64 {
+    var l_maxReverseVelocity: Int64 = p_maxReverseVelocity;
+    VelocityProperties__uset_maxReverseVelocity(v_this, l_maxReverseVelocity);
+    return 0;
+}
+function VelocityProperties__m_limitMaxXYForwardVelocity_0(v_this: Int64): Int64 {
+    jm_limitMaxXYVelocity_1__hI(v_this, jm_getMaxForwardVelocity_0(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function VelocityProperties__m_limitMaxXYReverseVelocity_0(v_this: Int64): Int64 {
+    jm_limitMaxXYVelocity_1__hI(v_this, jm_getMaxReverseVelocity_0(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function VelocityProperties__m_limitMaxYForwardVelocity_0(v_this: Int64): Int64 {
+    jm_limitMaxYVelocity_1__hI(v_this, jm_getMaxForwardVelocity_0(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function VelocityProperties__m_limitMaxYReverseVelocity_0(v_this: Int64): Int64 {
+    jm_limitMaxYVelocity_1__hI(v_this, jm_getMaxReverseVelocity_0(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function VelocityProperties__m_limitMaxXForwardVelocity_0(v_this: Int64): Int64 {
+    jm_limitMaxXVelocity_1__hI(v_this, jm_getMaxForwardVelocity_0(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function VelocityProperties__m_limitMaxXReverseVelocity_0(v_this: Int64): Int64 {
+    jm_limitMaxXVelocity_1__hI(v_this, jm_getMaxReverseVelocity_0(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function VelocityProperties__m_isOverXYMaxForwardVelocity_0(v_this: Int64): Int64 {
+    return jm_isOverXYMaxVelocity_1__hI(v_this, jm_getMaxForwardVelocity_0(v_this));
+}
+function VelocityProperties__m_isOverXYMaxReverseVelocity_0(v_this: Int64): Int64 {
+    return jm_isOverXYMaxVelocity_1__hI(v_this, jm_getMaxReverseVelocity_0(v_this));
+}
+function VelocityProperties__m_limitXYToForwardAndReverseMaxVelocity_0(v_this: Int64): Int64 {
+    jm_limitMaxXYForwardVelocity_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    jm_limitMaxXYReverseVelocity_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function VelocityProperties__m_limitMaxXYVelocity_1__pI(v_this: Int64, p_maxVelocity: Int64): Int64 {
+    var l_maxVelocity: Int64 = p_maxVelocity;
+    jm_limitMaxXVelocity_1__hI(v_this, l_maxVelocity);
+    if jexc != 0 {
+        return 0;
+    }
+    jm_limitMaxYVelocity_1__hI(v_this, l_maxVelocity);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function VelocityProperties__m_limitMaxPositiveYVelocity_1__pI(v_this: Int64, p_maxVelocity: Int64): Int64 {
+    var l_maxVelocity: Int64 = p_maxVelocity;
+    if jm_getUnscaled_0(VelocityProperties__uget_velocityYBasicDecimal(v_this)) > l_maxVelocity {
+        jm_setint_1__hI(VelocityProperties__uget_velocityYBasicDecimal(v_this), l_maxVelocity);
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    return 0;
+}
+function VelocityProperties__m_limitMaxNegativeYVelocity_1__pI(v_this: Int64, p_maxVelocity: Int64): Int64 {
+    var l_maxVelocity: Int64 = p_maxVelocity;
+    if jm_getUnscaled_0(VelocityProperties__uget_velocityYBasicDecimal(v_this)) < ji(0 - l_maxVelocity) {
+        jm_setint_1__hI(VelocityProperties__uget_velocityYBasicDecimal(v_this), ji(0 - l_maxVelocity));
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    return 0;
+}
+function VelocityProperties__m_limitMaxYVelocity_1__pI(v_this: Int64, p_maxVelocity: Int64): Int64 {
+    var l_maxVelocity: Int64 = p_maxVelocity;
+    jm_limitMaxPositiveYVelocity_1__hI(v_this, l_maxVelocity);
+    if jexc != 0 {
+        return 0;
+    }
+    jm_limitMaxNegativeYVelocity_1__hI(v_this, l_maxVelocity);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function VelocityProperties__m_limitMaxXVelocity_1__pI(v_this: Int64, p_maxVelocity: Int64): Int64 {
+    var l_maxVelocity: Int64 = p_maxVelocity;
+    if jm_getUnscaled_0(VelocityProperties__uget_velocityXBasicDecimal(v_this)) > l_maxVelocity {
+        jm_setint_1__hI(VelocityProperties__uget_velocityXBasicDecimal(v_this), l_maxVelocity);
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    if jm_getUnscaled_0(VelocityProperties__uget_velocityXBasicDecimal(v_this)) < ji(0 - l_maxVelocity) {
+        jm_setint_1__hI(VelocityProperties__uget_velocityXBasicDecimal(v_this), ji(0 - l_maxVelocity));
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    return 0;
+}
+function VelocityProperties__m_isOverXYMaxVelocity_1__pI(v_this: Int64, p_maxVelocity: Int64): Int64 {
+    var l_maxVelocity: Int64 = p_maxVelocity;
+    if jm_getUnscaled_0(VelocityProperties__uget_velocityXBasicDecimal(v_this)) > l_maxVelocity {
+        return 1;
+    }
+    if jm_getUnscaled_0(VelocityProperties__uget_velocityXBasicDecimal(v_this)) < ji(0 - l_maxVelocity) {
+        return 1;
+    }
+    if jm_getUnscaled_0(VelocityProperties__uget_velocityYBasicDecimal(v_this)) > l_maxVelocity {
+        return 1;
+    }
+    if jm_getUnscaled_0(VelocityProperties__uget_velocityYBasicDecimal(v_this)) < ji(0 - l_maxVelocity) {
+        return 1;
+    }
+    return 0;
+}
+function VelocityProperties__m_setVelocityi_3__pLII(v_this: Int64, p_magnitude: Int64, p_angle: Int64, p_otherAngle: Int64): Int64 {
+    var l_magnitude: Int64 = p_magnitude;
+    var l_angle: Int64 = p_angle;
+    var l_otherAngle: Int64 = p_otherAngle;
+    BasicVelocityProperties__m_setVelocityi_3__hLII(v_this, l_magnitude, l_angle, l_otherAngle);
+    if jexc != 0 {
+        return 0;
+    }
+    jm_limitXYToForwardAndReverseMaxVelocity_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function VelocityProperties__m_addVelocityi_3__pLII(v_this: Int64, p_magnitude: Int64, p_angle: Int64, p_otherAngle: Int64): Int64 {
+    var l_magnitude: Int64 = p_magnitude;
+    var l_angle: Int64 = p_angle;
+    var l_otherAngle: Int64 = p_otherAngle;
+    BasicVelocityProperties__m_addVelocityi_3__hLII(v_this, l_magnitude, l_angle, l_otherAngle);
+    if jexc != 0 {
+        return 0;
+    }
+    jm_limitXYToForwardAndReverseMaxVelocity_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+

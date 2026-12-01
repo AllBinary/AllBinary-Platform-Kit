@@ -1,0 +1,53 @@
+// jpackage org.allbinary.game.combat.destroy
+// jclass DestroyableSimpleBehavior extends DestroyableBaseBehavior
+// jfield DestroyableSimpleBehavior ownerLayer destroyed
+var DestroyableSimpleBehavior__sinit: Int64 = 0;
+function DestroyableSimpleBehavior__clinit(): Int64 {
+    if DestroyableSimpleBehavior__sinit != 0 {
+        return 0;
+    }
+    DestroyableSimpleBehavior__sinit = 1;
+    DestroyableBaseBehavior__clinit();
+    return 0;
+}
+function DestroyableSimpleBehavior__initFields(v_this: Int64): Int64 {
+    DestroyableSimpleBehavior__uset_destroyed(v_this, 0);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function DestroyableSimpleBehavior__init_1(v_this: Int64, p_ownerLayer: Int64): Int64 {
+    var l_ownerLayer: Int64 = p_ownerLayer;
+    DestroyableBaseBehavior__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    DestroyableSimpleBehavior__initFields(v_this);
+    DestroyableSimpleBehavior__uset_ownerLayer(v_this, l_ownerLayer);
+    return 0;
+}
+function DestroyableSimpleBehavior__new_1(p_ownerLayer: Int64): Int64 {
+    DestroyableSimpleBehavior__clinit();
+    var v_this: Int64 = jnew(jcid_DestroyableSimpleBehavior, jsize_DestroyableSimpleBehavior);
+    DestroyableSimpleBehavior__init_1(v_this, p_ownerLayer);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function DestroyableSimpleBehavior__m_isDestroyed_0(v_this: Int64): Int64 {
+    return DestroyableSimpleBehavior__uget_destroyed(v_this);
+}
+function DestroyableSimpleBehavior__m_setDestroyed_1__pZ(v_this: Int64, p_destroyed: Int64): Int64 {
+    var l_destroyed: Int64 = p_destroyed;
+    DestroyableSimpleBehavior__uset_destroyed(v_this, l_destroyed);
+    if jt(jm_isDestroyed_0(v_this)) {
+        jm_add_1__hO(DestroyedLayerProcessor__s_getInstance_0(), DestroyableSimpleBehavior__uget_ownerLayer(v_this));
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    return 0;
+}
+

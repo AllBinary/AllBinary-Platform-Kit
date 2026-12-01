@@ -1,0 +1,121 @@
+// jpackage org.allbinary.input.automation.module.generic.configuration.profile.actions.script
+// jclass RemoveActionScriptItemJPanel extends Panel
+// jfield RemoveActionScriptItemJPanel logUtil genericProfileActionJPanel profileActionScriptConditionInterface removeJButton
+var RemoveActionScriptItemJPanel__sinit: Int64 = 0;
+function RemoveActionScriptItemJPanel__clinit(): Int64 {
+    if RemoveActionScriptItemJPanel__sinit != 0 {
+        return 0;
+    }
+    RemoveActionScriptItemJPanel__sinit = 1;
+    Panel__clinit();
+    return 0;
+}
+function RemoveActionScriptItemJPanel__initFields(v_this: Int64): Int64 {
+    RemoveActionScriptItemJPanel__uset_logUtil(v_this, LogUtil__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function RemoveActionScriptItemJPanel__init_2(v_this: Int64, p_genericProfileActionJPanel: Int64, p_profileActionScriptConditionInterface: Int64): Int64 {
+    var l_genericProfileActionJPanel: Int64 = p_genericProfileActionJPanel;
+    var l_profileActionScriptConditionInterface: Int64 = p_profileActionScriptConditionInterface;
+    Panel__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    RemoveActionScriptItemJPanel__initFields(v_this);
+    jm_initComponents_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    RemoveActionScriptItemJPanel__uset_genericProfileActionJPanel(v_this, l_genericProfileActionJPanel);
+    RemoveActionScriptItemJPanel__uset_profileActionScriptConditionInterface(v_this, l_profileActionScriptConditionInterface);
+    return 0;
+}
+function RemoveActionScriptItemJPanel__new_2(p_genericProfileActionJPanel: Int64, p_profileActionScriptConditionInterface: Int64): Int64 {
+    RemoveActionScriptItemJPanel__clinit();
+    var v_this: Int64 = jnew(jcid_RemoveActionScriptItemJPanel, jsize_RemoveActionScriptItemJPanel);
+    RemoveActionScriptItemJPanel__init_2(v_this, p_genericProfileActionJPanel, p_profileActionScriptConditionInterface);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function RemoveActionScriptItemJPanel__m_initComponents_0(v_this: Int64): Int64 {
+    RemoveActionScriptItemJPanel__uset_removeJButton(v_this, JButton__new_0());
+    if jexc != 0 {
+        return 0;
+    }
+    RemoveActionScriptItemJPanel__u_setLayout_1__hO(v_this, GridLayout__new_0());
+    if jexc != 0 {
+        return 0;
+    }
+    jm_setText_1__hS(RemoveActionScriptItemJPanel__uget_removeJButton(v_this), jr_str(jr_lit("Remove")));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_addActionListener_1__hO(RemoveActionScriptItemJPanel__uget_removeJButton(v_this), RemoveActionScriptItemJPanel_1__new_1(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    RemoveActionScriptItemJPanel__u_add_1__hO(v_this, RemoveActionScriptItemJPanel__uget_removeJButton(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function RemoveActionScriptItemJPanel__m_removeJButtonActionPerformed_1__pO(v_this: Int64, p_evt: Int64): Int64 {
+    var l_evt: Int64 = p_evt;
+    var l_genericProfileAction: Int64 = jm_getGenericProfileAction_0(RemoveActionScriptItemJPanel__uget_genericProfileActionJPanel(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    if l_genericProfileAction == 0 {
+        jm_putF_3__hSOS(RemoveActionScriptItemJPanel__uget_logUtil(v_this), jr_str(jr_lit("GenericProfileAction was null")), v_this, jr_str(jr_lit("removeJButtonActionPerformed")));
+        if jexc != 0 {
+            return 0;
+        }
+        return 0;
+    }
+    jm_removeCondition_1__hO(jm_getGenericProfileActionScript_0(l_genericProfileAction), RemoveActionScriptItemJPanel__uget_profileActionScriptConditionInterface(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_updateProfileActionUI_0(RemoveActionScriptItemJPanel__uget_genericProfileActionJPanel(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+// jclass RemoveActionScriptItemJPanel_1 extends ActionListener
+// jfield RemoveActionScriptItemJPanel_1 jouter
+// jouter RemoveActionScriptItemJPanel_1 RemoveActionScriptItemJPanel
+function RemoveActionScriptItemJPanel_1__clinit(): Int64 {
+    return 0;
+}
+function RemoveActionScriptItemJPanel_1__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function RemoveActionScriptItemJPanel_1__new_1(p_jouter: Int64): Int64 {
+    var v_this: Int64 = jnew(jcid_RemoveActionScriptItemJPanel_1, jsize_RemoveActionScriptItemJPanel_1);
+    RemoveActionScriptItemJPanel_1__uset_jouter(v_this, p_jouter);
+    ActionListener__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    RemoveActionScriptItemJPanel_1__initFields(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function RemoveActionScriptItemJPanel_1__m_actionPerformed_1__pO(v_this: Int64, p_evt: Int64): Int64 {
+    var l_evt: Int64 = p_evt;
+    RemoveActionScriptItemJPanel_1__u_removeJButtonActionPerformed_1__hU(v_this, l_evt);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+

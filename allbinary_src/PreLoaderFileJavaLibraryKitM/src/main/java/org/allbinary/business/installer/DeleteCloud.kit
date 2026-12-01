@@ -1,0 +1,175 @@
+// jpackage org.allbinary.business.installer
+// jclass DeleteCloud extends Object
+// jfield DeleteCloud logUtil
+var DeleteCloud__sinit: Int64 = 0;
+function DeleteCloud__clinit(): Int64 {
+    if DeleteCloud__sinit != 0 {
+        return 0;
+    }
+    DeleteCloud__sinit = 1;
+    Object__clinit();
+    return 0;
+}
+function DeleteCloud__initFields(v_this: Int64): Int64 {
+    DeleteCloud__uset_logUtil(v_this, LogUtil__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function DeleteCloud__init_0(v_this: Int64): Int64 {
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    DeleteCloud__initFields(v_this);
+    return 0;
+}
+function DeleteCloud__new_0(): Int64 {
+    DeleteCloud__clinit();
+    var v_this: Int64 = jnew(jcid_DeleteCloud, jsize_DeleteCloud);
+    DeleteCloud__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function DeleteCloud__m_delete_3__pSII(v_this: Int64, p_prePath: Int64, p_current: Int64, p_total: Int64): Int64 {
+    var l_prePath: Int64 = p_prePath;
+    var l_current: Int64 = p_current;
+    var l_total: Int64 = p_total;
+    while true {
+        if jt(jm_isType_1__hS(AbIOSystem__s_getInstance_0(), jr_str(jr_lit("com.vobject.appengine.java.io")))) {
+            var l_stringBuffer: Int64 = StringMaker__new_0();
+            if jexc != 0 {
+                break;
+            }
+            jm_append_1__hS(l_stringBuffer, URLGLOBALS__s_getWebappPath_0());
+            if jexc != 0 {
+                break;
+            }
+            jm_append_1__hS(l_stringBuffer, l_prePath);
+            if jexc != 0 {
+                break;
+            }
+            var l_path: Int64 = AbPath__new_2(jm_toString_0(l_stringBuffer), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()));
+            if jexc != 0 {
+                break;
+            }
+            var l_file: Int64 = AbFile__s_createAbFileFromAbPath_1__hO(l_path);
+            if jexc != 0 {
+                break;
+            }
+            var l_fileBasicArrayList: Int64 = jm_search_2__hOZ(Directory__s_getInstance_0(), l_file, 1);
+            if jexc != 0 {
+                break;
+            }
+            var l_size: Int64 = jm_size_0(l_fileBasicArrayList);
+            if jexc != 0 {
+                break;
+            }
+            jm_delete_2__hII(l_stringBuffer, 0, jm_length_0(l_stringBuffer));
+            if jexc != 0 {
+                break;
+            }
+            jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("Searched: ")));
+            if jexc != 0 {
+                break;
+            }
+            jm_append_1__hS(l_stringBuffer, jm_toFileSystemString_0(l_path));
+            if jexc != 0 {
+                break;
+            }
+            jm_append_1__hS(l_stringBuffer, jr_str(jr_lit(" BasicArrayList: ")));
+            if jexc != 0 {
+                break;
+            }
+            jm_appendint_1__hI(l_stringBuffer, l_size);
+            if jexc != 0 {
+                break;
+            }
+            var l_portion: Int64 = ji(jidiv(l_size, l_total) + 1);
+            var l_start: Int64 = ji(l_portion * l_current);
+            var l_end: Int64 = ji(l_start + l_portion);
+            if l_end > l_size {
+                l_end = l_size;
+            }
+            jm_append_1__hS(l_stringBuffer, jr_str(jr_lit(" Section: ")));
+            if jexc != 0 {
+                break;
+            }
+            jm_appendint_1__hI(l_stringBuffer, l_start);
+            if jexc != 0 {
+                break;
+            }
+            jm_append_1__hS(l_stringBuffer, jr_str(jr_lit(" - ")));
+            if jexc != 0 {
+                break;
+            }
+            jm_appendint_1__hI(l_stringBuffer, l_end);
+            if jexc != 0 {
+                break;
+            }
+            jm_putF_3__hSOS(DeleteCloud__uget_logUtil(v_this), jm_toString_0(l_stringBuffer), v_this, jr_str(jr_lit("initialize()")));
+            if jexc != 0 {
+                break;
+            }
+            var l_nextFile: Int64 = 0;
+            {
+                var l_index: Int64 = l_start;
+                var v_jfirst_N70285: Bool = true;
+                while true {
+                    if !v_jfirst_N70285 {
+                        l_index = ji(l_index + 1);
+                    }
+                    v_jfirst_N70285 = false;
+                    if !(l_index < l_end) {
+                        break;
+                    }
+                    l_nextFile = jm_get_1__hI(l_fileBasicArrayList, l_index);
+                    if jexc != 0 {
+                        break;
+                    }
+                    while true {
+                        if jm_indexOf_1__hS(jm_getPath_0(l_nextFile), jgetf_FILE(FileUploadData__s_getInstance_0())) < 0 {
+                            jm_delete_0(l_nextFile);
+                            if jexc != 0 {
+                                break;
+                            }
+                        }
+                        break;
+                    }
+                    if jexc != 0 && jr_catch(jcid_Exception) {
+                        var l_e: Int64 = jexc;
+                        jexc = 0;
+                    }
+                    if jexc != 0 {
+                        break;
+                    }
+                }
+            }
+            if jexc != 0 {
+                break;
+            }
+            jm_putF_3__hSOS(DeleteCloud__uget_logUtil(v_this), jr_str(jr_lit("Deleted Files From Cloud")), v_this, jr_str(jr_lit("initialize()")));
+            if jexc != 0 {
+                break;
+            }
+        }
+        return 1;
+    }
+    if jexc != 0 && jr_catch(jcid_Exception) {
+        var l_e_d1: Int64 = jexc;
+        jexc = 0;
+        jm_put_4__hSOSU(DeleteCloud__uget_logUtil(v_this), jr_str(jr_lit("Unable to copy installer files into cloud")), v_this, jr_str(jr_lit("initialize()")), l_e_d1);
+        if jexc != 0 {
+            return 0;
+        }
+        return 0;
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+

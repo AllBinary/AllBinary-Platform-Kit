@@ -1,0 +1,43 @@
+// jpackage org.allbinary.game.media.graphics.geography.map.racetrack
+// jclass PathFinderGraphHackVisitorFactory extends PathFinderGraphVisitorFactoryBase
+// jfield PathFinderGraphHackVisitorFactory edgeMinimum minPathWeight maxPathWeight
+var PathFinderGraphHackVisitorFactory__sinit: Int64 = 0;
+function PathFinderGraphHackVisitorFactory__clinit(): Int64 {
+    if PathFinderGraphHackVisitorFactory__sinit != 0 {
+        return 0;
+    }
+    PathFinderGraphHackVisitorFactory__sinit = 1;
+    PathFinderGraphVisitorFactoryBase__clinit();
+    return 0;
+}
+function PathFinderGraphHackVisitorFactory__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function PathFinderGraphHackVisitorFactory__init_3(v_this: Int64, p_edgeMinimum: Int64, p_minPathWeight: Int64, p_maxPathWeight: Int64): Int64 {
+    var l_edgeMinimum: Int64 = p_edgeMinimum;
+    var l_minPathWeight: Int64 = p_minPathWeight;
+    var l_maxPathWeight: Int64 = p_maxPathWeight;
+    PathFinderGraphVisitorFactoryBase__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    PathFinderGraphHackVisitorFactory__initFields(v_this);
+    PathFinderGraphHackVisitorFactory__uset_edgeMinimum(v_this, l_edgeMinimum);
+    PathFinderGraphHackVisitorFactory__uset_minPathWeight(v_this, l_minPathWeight);
+    PathFinderGraphHackVisitorFactory__uset_maxPathWeight(v_this, l_maxPathWeight);
+    return 0;
+}
+function PathFinderGraphHackVisitorFactory__new_3(p_edgeMinimum: Int64, p_minPathWeight: Int64, p_maxPathWeight: Int64): Int64 {
+    PathFinderGraphHackVisitorFactory__clinit();
+    var v_this: Int64 = jnew(jcid_PathFinderGraphHackVisitorFactory, jsize_PathFinderGraphHackVisitorFactory);
+    PathFinderGraphHackVisitorFactory__init_3(v_this, p_edgeMinimum, p_minPathWeight, p_maxPathWeight);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function PathFinderGraphHackVisitorFactory__m_getInstance_1__pO(v_this: Int64, p_geographicMapInterface: Int64): Int64 {
+    var l_geographicMapInterface: Int64 = p_geographicMapInterface;
+    return PathFinderGraphHackVisitor__new_4(l_geographicMapInterface, PathFinderGraphHackVisitorFactory__uget_edgeMinimum(v_this), PathFinderGraphHackVisitorFactory__uget_minPathWeight(v_this), PathFinderGraphHackVisitorFactory__uget_maxPathWeight(v_this));
+}
+

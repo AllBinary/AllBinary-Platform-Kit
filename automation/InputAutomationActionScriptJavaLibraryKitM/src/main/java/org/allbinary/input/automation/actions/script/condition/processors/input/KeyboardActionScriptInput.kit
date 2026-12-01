@@ -1,0 +1,471 @@
+// jpackage org.allbinary.input.automation.actions.script.condition.processors.input
+// jclass KeyboardActionScriptInput extends BasicProfileActionScriptInput implements KeyboardActionScriptInputInterface
+// jfield KeyboardActionScriptInput logUtil keyArray keyboardActionScriptInputJPanel press release delayBetweenKeys
+var KeyboardActionScriptInput__sinit: Int64 = 0;
+var KeyboardActionScriptInput__sv_NAME: Int64 = 0;
+function KeyboardActionScriptInput__sget_NAME(): Int64 {
+    KeyboardActionScriptInput__clinit();
+    return KeyboardActionScriptInput__sv_NAME;
+}
+function KeyboardActionScriptInput__sset_NAME(v_v: Int64): Int64 {
+    KeyboardActionScriptInput__clinit();
+    KeyboardActionScriptInput__sv_NAME = v_v;
+    return v_v;
+}
+function KeyboardActionScriptInput__clinit(): Int64 {
+    if KeyboardActionScriptInput__sinit != 0 {
+        return 0;
+    }
+    KeyboardActionScriptInput__sinit = 1;
+    BasicProfileActionScriptInput__clinit();
+    KeyboardActionScriptInput__sv_NAME = jr_str(jr_lit("Keyboard"));
+    return 0;
+}
+function KeyboardActionScriptInput__initFields(v_this: Int64): Int64 {
+    KeyboardActionScriptInput__uset_logUtil(v_this, LogUtil__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    KeyboardActionScriptInput__uset_keyArray(v_this, jr_arrayOfStack(jk_bp0(KeySingletonFactory__s_getInstance_1__hU(AwtKeyEvent__sget_VK_0()))));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function KeyboardActionScriptInput__init_1(v_this: Int64, p_node: Int64): Int64 {
+    var l_node: Int64 = p_node;
+    BasicProfileActionScriptInput__init_2(v_this, KeyboardActionScriptInput__uget_NAME(v_this), l_node);
+    if jexc != 0 {
+        return 0;
+    }
+    KeyboardActionScriptInput__initFields(v_this);
+    jm_putF_3__hSOS(KeyboardActionScriptInput__uget_logUtil(v_this), jgetf_START(KeyboardActionScriptInput__uget_commonStrings(v_this)), v_this, jgetf_CONSTRUCTOR(KeyboardActionScriptInput__uget_commonStrings(v_this)));
+    if jexc != 0 {
+        return 0;
+    }
+    var l_actionNode: Int64 = DomSearchHelper__s_getNode_2__hSU(KeyboardActionScriptInputData__sget_NAME(), jm_getChildNodes_0(l_node));
+    if jexc != 0 {
+        return 0;
+    }
+    if l_actionNode != 0 {
+        var l_nodeList: Int64 = jm_getChildNodes_0(l_actionNode);
+        if jexc != 0 {
+            return 0;
+        }
+        var l_vector: Int64 = BasicArrayListD__new_0();
+        if jexc != 0 {
+            return 0;
+        }
+        {
+            var l_index: Int64 = 0;
+            var v_jfirst_N71479: Bool = true;
+            while true {
+                if !v_jfirst_N71479 {
+                    l_index = ji(l_index + 1);
+                }
+                v_jfirst_N71479 = false;
+                if !(l_index < jm_getLength_0(l_nodeList)) {
+                    break;
+                }
+                var l_childNode: Int64 = jm_item_1__hI(l_nodeList, l_index);
+                if jexc != 0 {
+                    break;
+                }
+                if jt(jm_startsWith_1__hS(jm_getNodeName_0(l_childNode), KeyboardActionScriptInputData__sget_KEY())) {
+                    var l_keyString: Int64 = DomNodeHelper__s_getTextNodeValue_1__hO(l_childNode);
+                    if jexc != 0 {
+                        break;
+                    }
+                    jm_add_1__hU(l_vector, Integer__s_valueOfString_1(l_keyString));
+                    if jexc != 0 {
+                        break;
+                    }
+                } else if jm_compareTo_1__hS(jm_getNodeName_0(l_childNode), KeyboardActionScriptInputData__sget_DELAY_BETWEEN_KEYS()) == 0 {
+                    var l_time: Int64 = DomNodeHelper__s_getTextNodeValue_1__hO(l_childNode);
+                    if jexc != 0 {
+                        break;
+                    }
+                    jm_setDelayBetweenKeys_1__hI(v_this, jm_intValue_0(Integer__s_valueOfString_1(l_time)));
+                    if jexc != 0 {
+                        break;
+                    }
+                } else if jm_compareTo_1__hS(jm_getNodeName_0(l_childNode), KeyboardActionScriptInputData__sget_PRESS()) == 0 {
+                    var l_value: Int64 = DomNodeHelper__s_getTextNodeValue_1__hO(l_childNode);
+                    if jexc != 0 {
+                        break;
+                    }
+                    jm_setPress_1__hU(v_this, Boolean__s_valueOf_1__hS(l_value));
+                    if jexc != 0 {
+                        break;
+                    }
+                } else if jm_compareTo_1__hS(jm_getNodeName_0(l_childNode), KeyboardActionScriptInputData__sget_RELEASE()) == 0 {
+                    var l_value_d1: Int64 = DomNodeHelper__s_getTextNodeValue_1__hO(l_childNode);
+                    if jexc != 0 {
+                        break;
+                    }
+                    jm_setRelease_1__hU(v_this, Boolean__s_valueOf_1__hS(l_value_d1));
+                    if jexc != 0 {
+                        break;
+                    }
+                } else {
+                    jthrow(Exception__new_1(jr_str(jr_lit("Action Script Input Unknown Node"))));
+                    if jexc != 0 {
+                        break;
+                    }
+                }
+            }
+        }
+        if jexc != 0 {
+            return 0;
+        }
+        jm_setKeyArray_1__hA(v_this, jm_toArrayType_1__hA(l_vector, jr_newArray(jm_size_0(l_vector))));
+        if jexc != 0 {
+            return 0;
+        }
+    } else {
+        jthrow(Exception__new_1(jr_str(jr_lit("Action Script Input Node Null"))));
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    jm_setAllowsChildren_1__hZ(v_this, 0);
+    if jexc != 0 {
+        return 0;
+    }
+    if jt(jnot(jm_isPress_0(v_this))) && jt(jnot(jm_isRelease_0(v_this))) {
+        jm_setNormal_0(v_this);
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    KeyboardActionScriptInput__uset_keyboardActionScriptInputJPanel(v_this, KeyboardActionScriptInputJPanel__new_1(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function KeyboardActionScriptInput__new_1(p_node: Int64): Int64 {
+    KeyboardActionScriptInput__clinit();
+    var v_this: Int64 = jnew(jcid_KeyboardActionScriptInput, jsize_KeyboardActionScriptInput);
+    KeyboardActionScriptInput__init_1(v_this, p_node);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function KeyboardActionScriptInput__init_0(v_this: Int64): Int64 {
+    BasicProfileActionScriptInput__init_1(v_this, KeyboardActionScriptInput__uget_NAME(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    KeyboardActionScriptInput__initFields(v_this);
+    if jt(jnot(jm_isPress_0(v_this))) && jt(jnot(jm_isRelease_0(v_this))) {
+        jm_setNormal_0(v_this);
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    jm_setAllowsChildren_1__hZ(v_this, 0);
+    if jexc != 0 {
+        return 0;
+    }
+    jm_setTime_1__hI(v_this, 120);
+    if jexc != 0 {
+        return 0;
+    }
+    KeyboardActionScriptInput__uset_keyboardActionScriptInputJPanel(v_this, KeyboardActionScriptInputJPanel__new_1(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function KeyboardActionScriptInput__new_0(): Int64 {
+    KeyboardActionScriptInput__clinit();
+    var v_this: Int64 = jnew(jcid_KeyboardActionScriptInput, jsize_KeyboardActionScriptInput);
+    KeyboardActionScriptInput__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function KeyboardActionScriptInput__m_getDelayBetweenKeys_0(v_this: Int64): Int64 {
+    return KeyboardActionScriptInput__uget_delayBetweenKeys(v_this);
+}
+function KeyboardActionScriptInput__m_setDelayBetweenKeys_1__pI(v_this: Int64, p_delayBetweenKeys: Int64): Int64 {
+    var l_delayBetweenKeys: Int64 = p_delayBetweenKeys;
+    KeyboardActionScriptInput__uset_delayBetweenKeys(v_this, l_delayBetweenKeys);
+    return 0;
+}
+function KeyboardActionScriptInput__m_isPress_0(v_this: Int64): Int64 {
+    return KeyboardActionScriptInput__uget_press(v_this);
+}
+function KeyboardActionScriptInput__m_setPress_1__pZ(v_this: Int64, p_press: Int64): Int64 {
+    var l_press: Int64 = p_press;
+    KeyboardActionScriptInput__uset_press(v_this, l_press);
+    return 0;
+}
+function KeyboardActionScriptInput__m_isRelease_0(v_this: Int64): Int64 {
+    return KeyboardActionScriptInput__uget_release(v_this);
+}
+function KeyboardActionScriptInput__m_setRelease_1__pZ(v_this: Int64, p_release: Int64): Int64 {
+    var l_release: Int64 = p_release;
+    KeyboardActionScriptInput__uset_release(v_this, l_release);
+    return 0;
+}
+function KeyboardActionScriptInput__m_isNormal_0(v_this: Int64): Int64 {
+    return jb(jt(jm_isRelease_0(v_this)) && jt(jm_isPress_0(v_this)));
+}
+function KeyboardActionScriptInput__m_setNormal_0(v_this: Int64): Int64 {
+    jm_setPress_1__hZ(v_this, 1);
+    if jexc != 0 {
+        return 0;
+    }
+    jm_setRelease_1__hZ(v_this, 1);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function KeyboardActionScriptInput__m_getKeyArray_0(v_this: Int64): Int64 {
+    return KeyboardActionScriptInput__uget_keyArray(v_this);
+}
+function KeyboardActionScriptInput__m_setKeyArray_1__pA(v_this: Int64, p_keyArray: Int64): Int64 {
+    var l_keyArray: Int64 = p_keyArray;
+    if l_keyArray != 0 {
+        jm_putF_3__hSOS(KeyboardActionScriptInput__uget_logUtil(v_this), jr_concat(jgetf_START(CommonLabels__s_getInstance_0()), jr_strOfLong(jr_alen(l_keyArray))), v_this, jr_str(jr_lit("setKeyArray")));
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    KeyboardActionScriptInput__uset_keyArray(v_this, l_keyArray);
+    return 0;
+}
+function KeyboardActionScriptInput__m_showDialog_0(v_this: Int64): Int64 {
+    jm_setVisible_1__hZ(jm_getKeyActionJDialog_0(KeyboardActionScriptInput__uget_keyboardActionScriptInputJPanel(v_this)), 1);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function KeyboardActionScriptInput__m_getText_0(v_this: Int64): Int64 {
+    return jm_getText_1__hA(v_this, jm_getKeyArray_0(v_this));
+}
+function KeyboardActionScriptInput__m_setText_1__pS(v_this: Int64, p_text: Int64): Int64 {
+    var l_text: Int64 = p_text;
+    jm_putF_3__hSOS(KeyboardActionScriptInput__uget_logUtil(v_this), jr_concat(jgetf_START(CommonLabels__s_getInstance_0()), l_text), v_this, jr_str(jr_lit("setText")));
+    if jexc != 0 {
+        return 0;
+    }
+    var l_integerArray: Int64 = jm_integerArrayValue_1__hS(v_this, l_text);
+    if jexc != 0 {
+        return 0;
+    }
+    jm_setKeyArray_1__hA(v_this, l_integerArray);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function KeyboardActionScriptInput__s_getText_1__pA(p_integerArray: Int64): Int64 {
+    KeyboardActionScriptInput__clinit();
+    var l_integerArray: Int64 = p_integerArray;
+    var l_index: Int64 = 0;
+    var l_stringBuffer: Int64 = StringMaker__new_0();
+    if jexc != 0 {
+        return 0;
+    }
+    while l_index < jr_alen(l_integerArray) {
+        var l_nextInteger: Int64 = jr_aget(l_integerArray, l_index);
+        if jexc != 0 {
+            break;
+        }
+        if jt(KeyUtil__s_isNormallyDisplayed_1__hO(l_nextInteger)) {
+            jm_append_1__hU(l_stringBuffer, AwtKeyEvent__s_getKeyText_1__hO(l_nextInteger));
+            if jexc != 0 {
+                break;
+            }
+        } else {
+            jm_append_1__hS(l_stringBuffer, jr_concat(jr_concat(jr_str(jr_lit("&#")), jr_strOf(l_nextInteger)), jr_str(jr_lit(";"))));
+            if jexc != 0 {
+                break;
+            }
+        }
+        l_index = ji(l_index + 1);
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return jm_toString_0(l_stringBuffer);
+}
+function KeyboardActionScriptInput__m_integerArrayValue_1__pS(v_this: Int64, p_text: Int64): Int64 {
+    var l_text: Int64 = p_text;
+    jm_putF_3__hSOS(KeyboardActionScriptInput__uget_logUtil(v_this), jr_concat(jgetf_START(CommonLabels__s_getInstance_0()), l_text), v_this, jr_str(jr_lit("integerArrayValue")));
+    if jexc != 0 {
+        return 0;
+    }
+    var l_vector: Int64 = BasicArrayListD__new_0();
+    if jexc != 0 {
+        return 0;
+    }
+    var l_index: Int64 = 0;
+    while l_index < jm_length_0(l_text) {
+        var l_aChar: Int64 = jm_charAt_1__hI(l_text, l_index);
+        if jexc != 0 {
+            break;
+        }
+        if l_aChar == 38 {
+            if jm_charAt_1__hI(l_text, ji(l_index + 1)) == 35 {
+                var l_endIndex: Int64 = String__m_indexOfChar_2(l_text, 59, ji(l_index + 1));
+                if jexc != 0 {
+                    break;
+                }
+                if l_endIndex != (-1) {
+                    var l_nextCharString: Int64 = jm_substring_2__hII(l_text, ji(l_index + 2), l_endIndex);
+                    if jexc != 0 {
+                        break;
+                    }
+                    jm_putF_3__hSOS(KeyboardActionScriptInput__uget_logUtil(v_this), jr_concat(jr_concat(jgetf_NEXT(CommonLabels__s_getInstance_0()), jr_str(jr_lit(" Char String: "))), l_nextCharString), v_this, jr_str(jr_lit("integerArrayValue")));
+                    if jexc != 0 {
+                        break;
+                    }
+                    jm_add_1__hU(l_vector, Integer__s_valueOfString_1(jm_substring_2__hII(l_nextCharString, l_index, jm_length_0(l_nextCharString))));
+                    if jexc != 0 {
+                        break;
+                    }
+                    l_index = ji(ji(l_index + jm_length_0(l_nextCharString)) + 3);
+                    if jexc != 0 {
+                        break;
+                    }
+                    continue;
+                }
+            }
+        }
+        jm_add_1__hU(l_vector, jm_get_1__hS(KeySingletonFactory__s_getHashtable_0(), jr_strOfChar(l_aChar)));
+        if jexc != 0 {
+            break;
+        }
+        l_index = ji(l_index + 1);
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    var l_integerArray: Int64 = jm_toArrayType_1__hA(l_vector, jr_newArray(jm_size_0(l_vector)));
+    if jexc != 0 {
+        return 0;
+    }
+    return l_integerArray;
+}
+function KeyboardActionScriptInput__m_toHashMap_0(v_this: Int64): Int64 {
+    var l_hashMap: Int64 = jm_createHashMap_0(StdUtil__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    {
+        var l_index: Int64 = 0;
+        var v_jfirst_N75165: Bool = true;
+        while true {
+            if !v_jfirst_N75165 {
+                l_index = ji(l_index + 1);
+            }
+            v_jfirst_N75165 = false;
+            if !(l_index < jr_alen(jm_getKeyArray_0(v_this))) {
+                break;
+            }
+            jm_put_2__hSS(l_hashMap, jr_concat(KeyboardActionScriptInputData__sget_KEY(), jr_strOfLong(l_index)), jr_strOfLong(jr_aget(jm_getKeyArray_0(v_this), l_index)));
+            if jexc != 0 {
+                break;
+            }
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    jm_put_2__hSS(l_hashMap, KeyboardActionScriptInputData__sget_DELAY_BETWEEN_KEYS(), jr_strOfLong(jm_getDelayBetweenKeys_0(v_this)));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_put_2__hSS(l_hashMap, KeyboardActionScriptInputData__sget_PRESS(), jr_strOfBool(jm_isPress_0(v_this)));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_put_2__hSS(l_hashMap, KeyboardActionScriptInputData__sget_RELEASE(), jr_strOfBool(jm_isRelease_0(v_this)));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_putF_3__hSOS(KeyboardActionScriptInput__uget_logUtil(v_this), jr_concat(jr_str(jr_lit("HashMap: ")), jm_toString_0(l_hashMap)), v_this, jr_str(jr_lit("toHashMap()")));
+    if jexc != 0 {
+        return 0;
+    }
+    return l_hashMap;
+}
+function KeyboardActionScriptInput__m_toXmlNode_1__pO(v_this: Int64, p_document: Int64): Int64 {
+    var l_document: Int64 = p_document;
+    var l_node: Int64 = BasicProfileActionScriptInput__m_toXmlNode_1__hO(v_this, l_document);
+    if jexc != 0 {
+        return 0;
+    }
+    jm_appendChild_1__hU(l_node, ModDomHelper__s_createNodeWithValueNodes_3__hOSO(l_document, KeyboardActionScriptInputData__sget_NAME(), jm_toHashMap_0(v_this)));
+    if jexc != 0 {
+        return 0;
+    }
+    return l_node;
+}
+function KeyboardActionScriptInput__m_process_1__pO(v_this: Int64, p_frame: Int64): Int64 {
+    var l_frame: Int64 = p_frame;
+    KeyboardInputAutomationProcessor__s_process_1__hO(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function KeyboardActionScriptInput__m_log_0(v_this: Int64): Int64 {
+    jm_putF_3__hSOS(KeyboardActionScriptInput__uget_logUtil(v_this), jm_toString_0(v_this), v_this, jr_str(jr_lit("log")));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function KeyboardActionScriptInput__m_toString_0(v_this: Int64): Int64 {
+    var l_stringBuffer: Int64 = StringMaker__new_0();
+    if jexc != 0 {
+        return 0;
+    }
+    jm_append_1__hS(l_stringBuffer, BasicProfileActionScriptInput__m_toString_0(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_append_1__hS(l_stringBuffer, jr_str(jr_lit(" Text: ")));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_append_1(l_stringBuffer, jr_strOf(jm_getText_0(v_this)));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_append_1__hS(l_stringBuffer, jr_str(jr_lit(" isPress: ")));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_appendboolean_1__hZ(l_stringBuffer, jm_isPress_0(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_append_1__hS(l_stringBuffer, jr_str(jr_lit(" isRelease: ")));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_appendboolean_1__hZ(l_stringBuffer, jm_isRelease_0(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_append_1__hS(l_stringBuffer, jr_str(jr_lit(" Between Key Delay: ")));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_appendint_1__hI(l_stringBuffer, jm_getDelayBetweenKeys_0(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    return jm_toString_0(l_stringBuffer);
+}
+

@@ -1,0 +1,56 @@
+// jpackage org.allbinary.graphics.form
+// jclass CommandCurrentSelectionFormFactory extends Object
+var CommandCurrentSelectionFormFactory__sinit: Int64 = 0;
+function CommandCurrentSelectionFormFactory__clinit(): Int64 {
+    if CommandCurrentSelectionFormFactory__sinit != 0 {
+        return 0;
+    }
+    CommandCurrentSelectionFormFactory__sinit = 1;
+    Object__clinit();
+    return 0;
+}
+function CommandCurrentSelectionFormFactory__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function CommandCurrentSelectionFormFactory__init_0(v_this: Int64): Int64 {
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return CommandCurrentSelectionFormFactory__initFields(v_this);
+}
+function CommandCurrentSelectionFormFactory__new_0(): Int64 {
+    CommandCurrentSelectionFormFactory__clinit();
+    var v_this: Int64 = jnew(jcid_CommandCurrentSelectionFormFactory, jsize_CommandCurrentSelectionFormFactory);
+    CommandCurrentSelectionFormFactory__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function CommandCurrentSelectionFormFactory__s_getInstance_8__pSAOOIZOO(p_title: Int64, p_items: Int64, p_rectangle: Int64, p_formType: Int64, p_border: Int64, p_moveForSmallScreen: Int64, p_backgroundBasicColor: Int64, p_foregroundBasicColor: Int64): Int64 {
+    CommandCurrentSelectionFormFactory__clinit();
+    var l_title: Int64 = p_title;
+    var l_items: Int64 = p_items;
+    var l_rectangle: Int64 = p_rectangle;
+    var l_formType: Int64 = p_formType;
+    var l_border: Int64 = p_border;
+    var l_moveForSmallScreen: Int64 = p_moveForSmallScreen;
+    var l_backgroundBasicColor: Int64 = p_backgroundBasicColor;
+    var l_foregroundBasicColor: Int64 = p_foregroundBasicColor;
+    if jt(jm_isFeature_1__hU(Features__s_getInstance_0(), jgetf_TOUCH_ENABLED(TouchFeatureFactory__s_getInstance_0()))) {
+        var l_scrollSelectionForm: Int64 = CommandCurrentSelectionForm__new_6(l_title, l_items, l_border, l_moveForSmallScreen, l_backgroundBasicColor, l_foregroundBasicColor);
+        if jexc != 0 {
+            return 0;
+        }
+        jm_init_2__hOO(l_scrollSelectionForm, l_rectangle, l_formType);
+        if jexc != 0 {
+            return 0;
+        }
+        return l_scrollSelectionForm;
+    } else {
+        return ScrollSelectionFormNoneFactory__s_getInstance_0();
+    }
+    return 0;
+}
+

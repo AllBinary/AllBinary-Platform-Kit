@@ -1,0 +1,69 @@
+// jpackage org.allbinary.gui.swing.workers
+// jclass JListSwingWorker extends SwingWorker
+// jfield JListSwingWorker jList listModel
+var JListSwingWorker__sinit: Int64 = 0;
+function JListSwingWorker__clinit(): Int64 {
+    if JListSwingWorker__sinit != 0 {
+        return 0;
+    }
+    JListSwingWorker__sinit = 1;
+    SwingWorker__clinit();
+    return 0;
+}
+function JListSwingWorker__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function JListSwingWorker__init_2(v_this: Int64, p_jList: Int64, p_listModel: Int64): Int64 {
+    var l_jList: Int64 = p_jList;
+    var l_listModel: Int64 = p_listModel;
+    SwingWorker__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    JListSwingWorker__initFields(v_this);
+    jm_setJList_1__hO(v_this, l_jList);
+    if jexc != 0 {
+        return 0;
+    }
+    jm_setListModel_1__hO(v_this, l_listModel);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function JListSwingWorker__new_2(p_jList: Int64, p_listModel: Int64): Int64 {
+    JListSwingWorker__clinit();
+    var v_this: Int64 = jnew(jcid_JListSwingWorker, jsize_JListSwingWorker);
+    JListSwingWorker__init_2(v_this, p_jList, p_listModel);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function JListSwingWorker__m_doInBackground_0(v_this: Int64): Int64 {
+    return 0;
+}
+function JListSwingWorker__m_done_0(v_this: Int64): Int64 {
+    jm_setModel_1__hO(jm_getJList_0(v_this), jm_getListModel_0(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function JListSwingWorker__m_getJList_0(v_this: Int64): Int64 {
+    return JListSwingWorker__uget_jList(v_this);
+}
+function JListSwingWorker__m_setJList_1__pO(v_this: Int64, p_jList: Int64): Int64 {
+    var l_jList: Int64 = p_jList;
+    JListSwingWorker__uset_jList(v_this, l_jList);
+    return 0;
+}
+function JListSwingWorker__m_getListModel_0(v_this: Int64): Int64 {
+    return JListSwingWorker__uget_listModel(v_this);
+}
+function JListSwingWorker__m_setListModel_1__pO(v_this: Int64, p_listModel: Int64): Int64 {
+    var l_listModel: Int64 = p_listModel;
+    JListSwingWorker__uset_listModel(v_this, l_listModel);
+    return 0;
+}
+

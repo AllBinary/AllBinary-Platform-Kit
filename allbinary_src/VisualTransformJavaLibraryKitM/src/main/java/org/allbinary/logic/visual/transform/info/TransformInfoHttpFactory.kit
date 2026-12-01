@@ -1,0 +1,86 @@
+// jpackage org.allbinary.logic.visual.transform.info
+// jclass TransformInfoHttpFactory extends Object
+var TransformInfoHttpFactory__sinit: Int64 = 0;
+function TransformInfoHttpFactory__clinit(): Int64 {
+    if TransformInfoHttpFactory__sinit != 0 {
+        return 0;
+    }
+    TransformInfoHttpFactory__sinit = 1;
+    Object__clinit();
+    return 0;
+}
+function TransformInfoHttpFactory__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function TransformInfoHttpFactory__init_0(v_this: Int64): Int64 {
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    TransformInfoHttpFactory__initFields(v_this);
+    return 0;
+}
+function TransformInfoHttpFactory__new_0(): Int64 {
+    TransformInfoHttpFactory__clinit();
+    var v_this: Int64 = jnew(jcid_TransformInfoHttpFactory, jsize_TransformInfoHttpFactory);
+    TransformInfoHttpFactory__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function TransformInfoHttpFactory__s_getInstance_2__pOO(p_propertiesHashMap: Int64, p_pageContext: Int64): Int64 {
+    TransformInfoHttpFactory__clinit();
+    var l_propertiesHashMap: Int64 = p_propertiesHashMap;
+    var l_pageContext: Int64 = p_pageContext;
+    var l_logUtil: Int64 = LogUtil__s_getInstance_0();
+    if jexc != 0 {
+        return 0;
+    }
+    while true {
+        var l_weblisketSession: Int64 = WeblisketSession__new_2(l_propertiesHashMap, l_pageContext);
+        if jexc != 0 {
+            break;
+        }
+        if jt(jnot(jm_isEmpty_1__hS(StringValidationUtil__s_getInstance_0(), jm_getStoreName_0(l_weblisketSession)))) {
+            var l_storeFrontInterface: Int64 = StoreFrontFactory__s_getInstance_1__hS(jm_getStoreName_0(l_weblisketSession));
+            if jexc != 0 {
+                break;
+            }
+            if l_storeFrontInterface != 0 {
+                return TransformInfoHttpStore__new_3(l_storeFrontInterface, l_propertiesHashMap, l_pageContext);
+            } else {
+                jthrow(Exception__new_1(jr_concat(jr_str(jr_lit("No StoreFront with: ")), jm_getStoreName_0(l_weblisketSession))));
+                if jexc != 0 {
+                    break;
+                }
+            }
+        } else {
+            return TransformInfoHttpContext__new_2(l_propertiesHashMap, l_pageContext);
+        }
+        break;
+    }
+    if jexc != 0 && jr_catch(jcid_Exception) {
+        var l_e: Int64 = jexc;
+        jexc = 0;
+        if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_TAGHELPERFACTORYERROR(LogConfigTypeFactory__s_getInstance_0()))) {
+            var l_commonStrings: Int64 = CommonStrings__s_getInstance_0();
+            if jexc != 0 {
+                return 0;
+            }
+            jm_put_4__hSSSU(l_logUtil, jgetf_EXCEPTION(l_commonStrings), jr_str(jr_lit("TransformInfoFactory")), jgetf_GET_INSTANCE(l_commonStrings), l_e);
+            if jexc != 0 {
+                return 0;
+            }
+        }
+        jthrow(l_e);
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+

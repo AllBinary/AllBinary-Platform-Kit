@@ -1,0 +1,61 @@
+// jpackage org.allbinary.image
+// jclass PaintableToImageUtil extends Object
+var PaintableToImageUtil__sinit: Int64 = 0;
+var PaintableToImageUtil__sv_instance: Int64 = 0;
+function PaintableToImageUtil__sget_instance(): Int64 {
+    PaintableToImageUtil__clinit();
+    return PaintableToImageUtil__sv_instance;
+}
+function PaintableToImageUtil__sset_instance(v_v: Int64): Int64 {
+    PaintableToImageUtil__clinit();
+    PaintableToImageUtil__sv_instance = v_v;
+    return v_v;
+}
+function PaintableToImageUtil__clinit(): Int64 {
+    if PaintableToImageUtil__sinit != 0 {
+        return 0;
+    }
+    PaintableToImageUtil__sinit = 1;
+    Object__clinit();
+    PaintableToImageUtil__sv_instance = PaintableToImageUtil__new_0();
+    return 0;
+}
+function PaintableToImageUtil__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function PaintableToImageUtil__init_0(v_this: Int64): Int64 {
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return PaintableToImageUtil__initFields(v_this);
+}
+function PaintableToImageUtil__new_0(): Int64 {
+    PaintableToImageUtil__clinit();
+    var v_this: Int64 = jnew(jcid_PaintableToImageUtil, jsize_PaintableToImageUtil);
+    PaintableToImageUtil__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function PaintableToImageUtil__s_getImage_3__pOII(p_paintableInterface: Int64, p_width: Int64, p_height: Int64): Int64 {
+    PaintableToImageUtil__clinit();
+    var l_paintableInterface: Int64 = p_paintableInterface;
+    var l_width: Int64 = p_width;
+    var l_height: Int64 = p_height;
+    var l_image: Int64 = jm_get_3__hSII(GameFeatureImageCacheFactory__s_getInstance_0(), jr_classNameOf(PaintableToImageUtil__sget_instance()), l_width, l_height);
+    if jexc != 0 {
+        return 0;
+    }
+    var l_graphics: Int64 = jm_getGraphics_0(l_image);
+    if jexc != 0 {
+        return 0;
+    }
+    jm_paint_1__hO(l_paintableInterface, l_graphics);
+    if jexc != 0 {
+        return 0;
+    }
+    return l_image;
+}
+

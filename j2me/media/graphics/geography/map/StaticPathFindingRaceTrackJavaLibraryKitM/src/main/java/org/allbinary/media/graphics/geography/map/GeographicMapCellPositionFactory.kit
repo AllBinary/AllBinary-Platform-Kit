@@ -1,0 +1,88 @@
+// jpackage org.allbinary.media.graphics.geography.map
+// jclass GeographicMapCellPositionFactory extends GeographicMapCellPositionBaseFactory
+// jfield GeographicMapCellPositionFactory logUtil
+var GeographicMapCellPositionFactory__sinit: Int64 = 0;
+var GeographicMapCellPositionFactory__sv_hashtable: Int64 = 0;
+function GeographicMapCellPositionFactory__sget_hashtable(): Int64 {
+    GeographicMapCellPositionFactory__clinit();
+    return GeographicMapCellPositionFactory__sv_hashtable;
+}
+function GeographicMapCellPositionFactory__sset_hashtable(v_v: Int64): Int64 {
+    GeographicMapCellPositionFactory__clinit();
+    GeographicMapCellPositionFactory__sv_hashtable = v_v;
+    return v_v;
+}
+function GeographicMapCellPositionFactory__clinit(): Int64 {
+    if GeographicMapCellPositionFactory__sinit != 0 {
+        return 0;
+    }
+    GeographicMapCellPositionFactory__sinit = 1;
+    GeographicMapCellPositionBaseFactory__clinit();
+    GeographicMapCellPositionFactory__sv_hashtable = jm_createHashtable_0(StdUtil__s_getInstance_0());
+    return 0;
+}
+function GeographicMapCellPositionFactory__initFields(v_this: Int64): Int64 {
+    GeographicMapCellPositionFactory__uset_logUtil(v_this, LogUtil__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function GeographicMapCellPositionFactory__init_0(v_this: Int64): Int64 {
+    GeographicMapCellPositionBaseFactory__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return GeographicMapCellPositionFactory__initFields(v_this);
+}
+function GeographicMapCellPositionFactory__new_0(): Int64 {
+    GeographicMapCellPositionFactory__clinit();
+    var v_this: Int64 = jnew(jcid_GeographicMapCellPositionFactory, jsize_GeographicMapCellPositionFactory);
+    GeographicMapCellPositionFactory__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function GeographicMapCellPositionFactory__m_getInstance_1__pO(v_this: Int64, p_geographicMapInterface: Int64): Int64 {
+    var l_geographicMapInterface: Int64 = p_geographicMapInterface;
+    var l_commonStrings: Int64 = CommonStrings__s_getInstance_0();
+    if jexc != 0 {
+        return 0;
+    }
+    var l_allBinaryTiledLayer: Int64 = jm_getAllBinaryTiledLayer_0(l_geographicMapInterface);
+    if jexc != 0 {
+        return 0;
+    }
+    var l_geographicMapCellPositionFactoryCanBeNull: Int64 = jm_get_1__hU(GeographicMapCellPositionFactory__sget_hashtable(), jm_getDataId_0(l_allBinaryTiledLayer));
+    if jexc != 0 {
+        return 0;
+    }
+    if l_geographicMapCellPositionFactoryCanBeNull == 0 {
+        jm_putF_3__hSOS(GeographicMapCellPositionFactory__uget_logUtil(v_this), jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(StringMaker__new_0(), jr_str(jr_lit("Creating GeographicMapCellPositionFactory for TileLayer: "))), jm_intValue_0(jm_getDataId_0(l_allBinaryTiledLayer)))), v_this, jgetf_GET_INSTANCE(l_commonStrings));
+        if jexc != 0 {
+            return 0;
+        }
+        l_geographicMapCellPositionFactoryCanBeNull = BasicGeographicMapCellPositionFactory__new_1(l_geographicMapInterface);
+        if jexc != 0 {
+            return 0;
+        }
+        jm_put_2__hUO(GeographicMapCellPositionFactory__sget_hashtable(), jm_getDataId_0(l_allBinaryTiledLayer), l_geographicMapCellPositionFactoryCanBeNull);
+        if jexc != 0 {
+            return 0;
+        }
+        return l_geographicMapCellPositionFactoryCanBeNull;
+    } else {
+        jm_putF_3__hSOS(GeographicMapCellPositionFactory__uget_logUtil(v_this), jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(StringMaker__new_0(), jr_str(jr_lit("Reusing GeographicMapCellPositionFactory for TileLayer: "))), jm_intValue_0(jm_getDataId_0(l_allBinaryTiledLayer)))), v_this, jgetf_GET_INSTANCE(l_commonStrings));
+        if jexc != 0 {
+            return 0;
+        }
+        return l_geographicMapCellPositionFactoryCanBeNull;
+    }
+    return 0;
+}
+function GeographicMapCellPositionFactory__s_getHashtable_0(): Int64 {
+    GeographicMapCellPositionFactory__clinit();
+    return GeographicMapCellPositionFactory__sget_hashtable();
+}
+

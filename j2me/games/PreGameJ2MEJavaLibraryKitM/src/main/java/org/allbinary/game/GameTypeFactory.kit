@@ -1,0 +1,67 @@
+// jpackage org.allbinary.game
+// jclass GameTypeFactory extends Object
+// jfield GameTypeFactory NULL_GAME_TYPE_ARRAY NONE SINGLE_PLAYER MULTI_PLAYER BOT
+var GameTypeFactory__sinit: Int64 = 0;
+var GameTypeFactory__sv_instance: Int64 = 0;
+function GameTypeFactory__sget_instance(): Int64 {
+    GameTypeFactory__clinit();
+    return GameTypeFactory__sv_instance;
+}
+function GameTypeFactory__sset_instance(v_v: Int64): Int64 {
+    GameTypeFactory__clinit();
+    GameTypeFactory__sv_instance = v_v;
+    return v_v;
+}
+function GameTypeFactory__clinit(): Int64 {
+    if GameTypeFactory__sinit != 0 {
+        return 0;
+    }
+    GameTypeFactory__sinit = 1;
+    Object__clinit();
+    GameTypeFactory__sv_instance = GameTypeFactory__new_0();
+    return 0;
+}
+function GameTypeFactory__initFields(v_this: Int64): Int64 {
+    GameTypeFactory__uset_NULL_GAME_TYPE_ARRAY(v_this, jr_newArray(0));
+    if jexc != 0 {
+        return 0;
+    }
+    GameTypeFactory__uset_NONE(v_this, GameType__new_1(jgetf_NULL_STRING(StringUtil__s_getInstance_0())));
+    if jexc != 0 {
+        return 0;
+    }
+    GameTypeFactory__uset_SINGLE_PLAYER(v_this, GameType__new_1(jr_str(jr_lit("Single Player"))));
+    if jexc != 0 {
+        return 0;
+    }
+    GameTypeFactory__uset_MULTI_PLAYER(v_this, GameType__new_1(jr_str(jr_lit("Multi Player"))));
+    if jexc != 0 {
+        return 0;
+    }
+    GameTypeFactory__uset_BOT(v_this, GameType__new_1(jr_str(jr_lit("Artificial Player"))));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function GameTypeFactory__init_0(v_this: Int64): Int64 {
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return GameTypeFactory__initFields(v_this);
+}
+function GameTypeFactory__new_0(): Int64 {
+    GameTypeFactory__clinit();
+    var v_this: Int64 = jnew(jcid_GameTypeFactory, jsize_GameTypeFactory);
+    GameTypeFactory__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function GameTypeFactory__s_getInstance_0(): Int64 {
+    GameTypeFactory__clinit();
+    return GameTypeFactory__sget_instance();
+}
+

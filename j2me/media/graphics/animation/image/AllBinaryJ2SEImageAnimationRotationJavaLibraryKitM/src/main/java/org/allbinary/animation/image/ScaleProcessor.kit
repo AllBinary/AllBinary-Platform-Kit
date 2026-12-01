@@ -1,0 +1,88 @@
+// jpackage org.allbinary.animation.image
+// jclass ScaleProcessor extends ScaleBaseProcessor
+// jfield ScaleProcessor logUtil commonStrings imageScaleUtil
+var ScaleProcessor__sinit: Int64 = 0;
+var ScaleProcessor__sv_instanceC: Int64 = 0;
+function ScaleProcessor__sget_instanceC(): Int64 {
+    ScaleProcessor__clinit();
+    return ScaleProcessor__sv_instanceC;
+}
+function ScaleProcessor__sset_instanceC(v_v: Int64): Int64 {
+    ScaleProcessor__clinit();
+    ScaleProcessor__sv_instanceC = v_v;
+    return v_v;
+}
+function ScaleProcessor__clinit(): Int64 {
+    if ScaleProcessor__sinit != 0 {
+        return 0;
+    }
+    ScaleProcessor__sinit = 1;
+    ScaleBaseProcessor__clinit();
+    ScaleProcessor__sv_instanceC = ScaleProcessor__new_0();
+    return 0;
+}
+function ScaleProcessor__initFields(v_this: Int64): Int64 {
+    ScaleProcessor__uset_logUtil(v_this, LogUtil__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    ScaleProcessor__uset_commonStrings(v_this, CommonStrings__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    ScaleProcessor__uset_imageScaleUtil(v_this, ImageScaleUtil__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function ScaleProcessor__init_0(v_this: Int64): Int64 {
+    ScaleBaseProcessor__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return ScaleProcessor__initFields(v_this);
+}
+function ScaleProcessor__new_0(): Int64 {
+    ScaleProcessor__clinit();
+    var v_this: Int64 = jnew(jcid_ScaleProcessor, jsize_ScaleProcessor);
+    ScaleProcessor__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function ScaleProcessor__s_getInstance_0(): Int64 {
+    ScaleProcessor__clinit();
+    return ScaleProcessor__sget_instanceC();
+}
+function ScaleProcessor__m_update_8__pOAAIDDDD(v_this: Int64, p_originalImage: Int64, p_originalImageArray: Int64, p_ximageToShowArray: Int64, p_unused: Int64, p_scaleX: Int64, p_scaleY: Int64, p_maxScaleX: Int64, p_maxScaleY: Int64): Int64 {
+    var l_originalImage: Int64 = p_originalImage;
+    var l_originalImageArray: Int64 = p_originalImageArray;
+    var l_ximageToShowArray: Int64 = p_ximageToShowArray;
+    var l_unused: Int64 = p_unused;
+    var l_scaleX: Int64 = p_scaleX;
+    var l_scaleY: Int64 = p_scaleY;
+    var l_maxScaleX: Int64 = p_maxScaleX;
+    var l_maxScaleY: Int64 = p_maxScaleY;
+    while true {
+        jm_scale2_8__hOAAIDDDD(ScaleProcessor__uget_imageScaleUtil(v_this), l_originalImage, l_originalImageArray, l_ximageToShowArray, l_unused, l_scaleX, l_scaleY, l_maxScaleX, l_maxScaleY);
+        if jexc != 0 {
+            break;
+        }
+        break;
+    }
+    if jexc != 0 && jr_catch(jcid_Exception) {
+        var l_e: Int64 = jexc;
+        jexc = 0;
+        jm_put_4__hSOSU(ScaleProcessor__uget_logUtil(v_this), jgetf_EXCEPTION(ScaleProcessor__uget_commonStrings(v_this)), v_this, jgetf_UPDATE(ScaleProcessor__uget_commonStrings(v_this)), l_e);
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+

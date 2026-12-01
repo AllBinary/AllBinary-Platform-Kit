@@ -1,0 +1,67 @@
+// jpackage org.allbinary.game
+// jclass Intermission extends Object implements IntermissionInterface
+// jfield Intermission enabled timeElapsedHelper intermissionEnableListener
+var Intermission__sinit: Int64 = 0;
+function Intermission__clinit(): Int64 {
+    if Intermission__sinit != 0 {
+        return 0;
+    }
+    Intermission__sinit = 1;
+    Object__clinit();
+    return 0;
+}
+function Intermission__initFields(v_this: Int64): Int64 {
+    Intermission__uset_timeElapsedHelper(v_this, TimeDelayHelper__new_1(0));
+    if jexc != 0 {
+        return 0;
+    }
+    Intermission__uset_intermissionEnableListener(v_this, NullIntermissionEnableListener__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function Intermission__init_0(v_this: Int64): Int64 {
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    Intermission__initFields(v_this);
+    return 0;
+}
+function Intermission__new_0(): Int64 {
+    Intermission__clinit();
+    var v_this: Int64 = jnew(jcid_Intermission, jsize_Intermission);
+    Intermission__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function Intermission__m_setListener_1__pO(v_this: Int64, p_enableListener: Int64): Int64 {
+    var l_enableListener: Int64 = p_enableListener;
+    Intermission__uset_intermissionEnableListener(v_this, l_enableListener);
+    return 0;
+}
+function Intermission__m_getTimeDelayHelper_0(v_this: Int64): Int64 {
+    return Intermission__uget_timeElapsedHelper(v_this);
+}
+function Intermission__m_setEnabled_1__pZ(v_this: Int64, p_enabled: Int64): Int64 {
+    var l_enabled: Int64 = p_enabled;
+    Intermission__uset_enabled(v_this, l_enabled);
+    if jt(jm_isEnabled_0(v_this)) {
+        jm_setStartTimeTNT_0(jm_getTimeDelayHelper_0(v_this));
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    jm_notifyIntermission_1__hZ(Intermission__uget_intermissionEnableListener(v_this), l_enabled);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function Intermission__m_isEnabled_0(v_this: Int64): Int64 {
+    return Intermission__uget_enabled(v_this);
+}
+

@@ -1,0 +1,53 @@
+// jpackage org.allbinary.logic.io.path
+// jclass AbFilePath extends AbPath
+var AbFilePath__sinit: Int64 = 0;
+function AbFilePath__clinit(): Int64 {
+    if AbFilePath__sinit != 0 {
+        return 0;
+    }
+    AbFilePath__sinit = 1;
+    AbPath__clinit();
+    return 0;
+}
+function AbFilePath__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function AbFilePath__init_1(v_this: Int64, p_aPath: Int64): Int64 {
+    var l_aPath: Int64 = p_aPath;
+    AbPath__init_2(v_this, jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()));
+    if jexc != 0 {
+        return 0;
+    }
+    AbFilePath__initFields(v_this);
+    var l_pathData: Int64 = AbPathData__s_getInstance_0();
+    if jexc != 0 {
+        return 0;
+    }
+    var l_abPathUtil: Int64 = PathUtil__s_getInstance_0();
+    if jexc != 0 {
+        return 0;
+    }
+    AbFilePath__uset_schema(v_this, jm_getSchema_1__hS(v_this, l_aPath));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_setName_1__hS(v_this, jm_getNameFromPath_1__hS(l_pathData, l_aPath));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_setPath_1__hS(v_this, jm_adjust_1__hU(l_abPathUtil, jm_getPathFromPath_1__hS(v_this, jm_toString_0(jm_removeNameFromPath_1__hS(l_abPathUtil, l_aPath)))));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function AbFilePath__new_1(p_aPath: Int64): Int64 {
+    AbFilePath__clinit();
+    var v_this: Int64 = jnew(jcid_AbFilePath, jsize_AbFilePath);
+    AbFilePath__init_1(v_this, p_aPath);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+

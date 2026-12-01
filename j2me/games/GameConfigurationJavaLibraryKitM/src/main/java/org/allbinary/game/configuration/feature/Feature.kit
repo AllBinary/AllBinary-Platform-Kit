@@ -1,0 +1,75 @@
+// jpackage org.allbinary.game.configuration.feature
+// jclass Feature extends Object
+// jfield Feature name
+var Feature__sinit: Int64 = 0;
+var Feature__sv_hashtable: Int64 = 0;
+function Feature__sget_hashtable(): Int64 {
+    Feature__clinit();
+    return Feature__sv_hashtable;
+}
+function Feature__sset_hashtable(v_v: Int64): Int64 {
+    Feature__clinit();
+    Feature__sv_hashtable = v_v;
+    return v_v;
+}
+function Feature__clinit(): Int64 {
+    if Feature__sinit != 0 {
+        return 0;
+    }
+    Feature__sinit = 1;
+    Object__clinit();
+    Feature__sv_hashtable = jm_createHashtable_0(StdUtil__s_getInstance_0());
+    return 0;
+}
+function Feature__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function Feature__init_1(v_this: Int64, p_name: Int64): Int64 {
+    var l_name: Int64 = p_name;
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    Feature__initFields(v_this);
+    Feature__uset_name(v_this, l_name);
+    Feature__s_add_2__hSO(l_name, v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    jm_add_1__hO(ChangedGameFeatureListener__s_getInstance_0(), v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function Feature__new_1(p_name: Int64): Int64 {
+    Feature__clinit();
+    var v_this: Int64 = jnew(jcid_Feature, jsize_Feature);
+    Feature__init_1(v_this, p_name);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function Feature__s_getInstance_1__pS(p_name: Int64): Int64 {
+    Feature__clinit();
+    var l_name: Int64 = p_name;
+    return jm_get_1__hS(Feature__sget_hashtable(), l_name);
+}
+function Feature__s_add_2__pSO(p_name: Int64, p_gameFeature: Int64): Int64 {
+    Feature__clinit();
+    var l_name: Int64 = p_name;
+    var l_gameFeature: Int64 = p_gameFeature;
+    jm_put_2__hSO(Feature__sget_hashtable(), l_name, l_gameFeature);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function Feature__m_toString_0(v_this: Int64): Int64 {
+    return jm_getName_0(v_this);
+}
+function Feature__m_getName_0(v_this: Int64): Int64 {
+    return Feature__uget_name(v_this);
+}
+

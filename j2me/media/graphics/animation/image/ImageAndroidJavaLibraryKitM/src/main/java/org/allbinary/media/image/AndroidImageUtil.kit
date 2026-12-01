@@ -1,0 +1,113 @@
+// jpackage org.allbinary.media.image
+// jclass AndroidImageUtil extends Object
+var AndroidImageUtil__sinit: Int64 = 0;
+var AndroidImageUtil__sv_instance: Int64 = 0;
+function AndroidImageUtil__sget_instance(): Int64 {
+    AndroidImageUtil__clinit();
+    return AndroidImageUtil__sv_instance;
+}
+function AndroidImageUtil__sset_instance(v_v: Int64): Int64 {
+    AndroidImageUtil__clinit();
+    AndroidImageUtil__sv_instance = v_v;
+    return v_v;
+}
+function AndroidImageUtil__clinit(): Int64 {
+    if AndroidImageUtil__sinit != 0 {
+        return 0;
+    }
+    AndroidImageUtil__sinit = 1;
+    Object__clinit();
+    AndroidImageUtil__sv_instance = AndroidImageUtil__new_0();
+    return 0;
+}
+function AndroidImageUtil__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function AndroidImageUtil__init_0(v_this: Int64): Int64 {
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return AndroidImageUtil__initFields(v_this);
+}
+function AndroidImageUtil__new_0(): Int64 {
+    AndroidImageUtil__clinit();
+    var v_this: Int64 = jnew(jcid_AndroidImageUtil, jsize_AndroidImageUtil);
+    AndroidImageUtil__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function AndroidImageUtil__s_getInstance_0(): Int64 {
+    AndroidImageUtil__clinit();
+    return AndroidImageUtil__sget_instance();
+}
+function AndroidImageUtil__m_paintBitmap_3__pOOO(v_this: Int64, p_bitmap: Int64, p_originalBitmap: Int64, p_paint: Int64): Int64 {
+    var l_bitmap: Int64 = p_bitmap;
+    var l_originalBitmap: Int64 = p_originalBitmap;
+    var l_paint: Int64 = p_paint;
+    jm_eraseColor_1__hU(l_bitmap, Color__sget_TRANSPARENT());
+    if jexc != 0 {
+        return 0;
+    }
+    var l_canvas: Int64 = Canvas__new_0();
+    if jexc != 0 {
+        return 0;
+    }
+    jm_setBitmap_1__hO(l_canvas, l_bitmap);
+    if jexc != 0 {
+        return 0;
+    }
+    jm_drawBitmap_4__hODDO(l_canvas, l_originalBitmap, jd(0.0), jd(0.0), l_paint);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function AndroidImageUtil__m_paint_3__pOOO(v_this: Int64, p_image: Int64, p_originalImage: Int64, p_paint: Int64): Int64 {
+    var l_image: Int64 = p_image;
+    var l_originalImage: Int64 = p_originalImage;
+    var l_paint: Int64 = p_paint;
+    var l_androidImage: Int64 = l_image;
+    jm_eraseColor_1__hU(jm_getBitmap_0(l_androidImage), Color__sget_TRANSPARENT());
+    if jexc != 0 {
+        return 0;
+    }
+    var l_canvas: Int64 = jm_getCanvas_0(l_androidImage);
+    if jexc != 0 {
+        return 0;
+    }
+    var l_originalAndroidImage: Int64 = l_originalImage;
+    jm_drawBitmap_4__hUDDO(l_canvas, jm_getBitmap_0(l_originalAndroidImage), jd(0.0), jd(0.0), l_paint);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function AndroidImageUtil__m_rotate_4__pOOOO(v_this: Int64, p_image: Int64, p_originalImage: Int64, p_matrix: Int64, p_paint: Int64): Int64 {
+    var l_image: Int64 = p_image;
+    var l_originalImage: Int64 = p_originalImage;
+    var l_matrix: Int64 = p_matrix;
+    var l_paint: Int64 = p_paint;
+    var l_androidImage: Int64 = l_image;
+    jm_eraseColor_1__hU(jm_getBitmap_0(l_androidImage), Color__sget_TRANSPARENT());
+    if jexc != 0 {
+        return 0;
+    }
+    var l_canvas: Int64 = jm_getCanvas_0(l_androidImage);
+    if jexc != 0 {
+        return 0;
+    }
+    jm_concat_1__hO(l_canvas, l_matrix);
+    if jexc != 0 {
+        return 0;
+    }
+    var l_originalAndroidImage: Int64 = l_originalImage;
+    jm_drawBitmap_4__hUDDO(l_canvas, jm_getBitmap_0(l_originalAndroidImage), jd(0.0), jd(0.0), l_paint);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+

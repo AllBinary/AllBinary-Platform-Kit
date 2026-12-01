@@ -1,0 +1,62 @@
+// jpackage org.allbinary.game.layer
+// jclass GameLayerUtil extends Object
+var GameLayerUtil__sinit: Int64 = 0;
+function GameLayerUtil__clinit(): Int64 {
+    if GameLayerUtil__sinit != 0 {
+        return 0;
+    }
+    GameLayerUtil__sinit = 1;
+    Object__clinit();
+    return 0;
+}
+function GameLayerUtil__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function GameLayerUtil__init_0(v_this: Int64): Int64 {
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    GameLayerUtil__initFields(v_this);
+    return 0;
+}
+function GameLayerUtil__new_0(): Int64 {
+    GameLayerUtil__clinit();
+    var v_this: Int64 = jnew(jcid_GameLayerUtil, jsize_GameLayerUtil);
+    GameLayerUtil__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function GameLayerUtil__s_isOnScreen_1__pO(p_layer: Int64): Int64 {
+    GameLayerUtil__clinit();
+    var l_layer: Int64 = p_layer;
+    var l_displayInfo: Int64 = DisplayInfoSingleton__s_getInstance_0();
+    if jexc != 0 {
+        return 0;
+    }
+    var l_viewPosition: Int64 = jm_getViewPosition_0(l_layer);
+    if jexc != 0 {
+        return 0;
+    }
+    return GameLayerUtil__s_isInside_8__hIIIIIIII(jm_getX_0(l_viewPosition), jm_getY_0(l_viewPosition), jm_getX2_0(l_viewPosition), jm_getY2_0(l_viewPosition), 0, 0, jm_getLastWidth_0(l_displayInfo), jm_getLastHeight_0(l_displayInfo));
+}
+function GameLayerUtil__s_isInside_8__pIIIIIIII(p_rectX1: Int64, p_rectY1: Int64, p_rectX2: Int64, p_rectY2: Int64, p_rect2X1: Int64, p_rect2Y1: Int64, p_rect2X2: Int64, p_rect2Y2: Int64): Int64 {
+    GameLayerUtil__clinit();
+    var l_rectX1: Int64 = p_rectX1;
+    var l_rectY1: Int64 = p_rectY1;
+    var l_rectX2: Int64 = p_rectX2;
+    var l_rectY2: Int64 = p_rectY2;
+    var l_rect2X1: Int64 = p_rect2X1;
+    var l_rect2Y1: Int64 = p_rect2Y1;
+    var l_rect2X2: Int64 = p_rect2X2;
+    var l_rect2Y2: Int64 = p_rect2Y2;
+    if l_rectX1 > l_rect2X1 && l_rectX2 < l_rect2X2 && l_rectY1 > l_rect2Y1 && l_rectY2 < l_rect2Y2 {
+        return 1;
+    } else {
+        return 0;
+    }
+    return 0;
+}
+

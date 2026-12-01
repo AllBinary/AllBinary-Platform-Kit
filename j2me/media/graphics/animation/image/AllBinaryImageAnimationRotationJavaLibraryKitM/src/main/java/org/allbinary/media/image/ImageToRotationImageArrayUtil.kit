@@ -1,0 +1,86 @@
+// jpackage org.allbinary.media.image
+// jclass ImageToRotationImageArrayUtil extends Object
+var ImageToRotationImageArrayUtil__sinit: Int64 = 0;
+var ImageToRotationImageArrayUtil__sv_instance: Int64 = 0;
+function ImageToRotationImageArrayUtil__sget_instance(): Int64 {
+    ImageToRotationImageArrayUtil__clinit();
+    return ImageToRotationImageArrayUtil__sv_instance;
+}
+function ImageToRotationImageArrayUtil__sset_instance(v_v: Int64): Int64 {
+    ImageToRotationImageArrayUtil__clinit();
+    ImageToRotationImageArrayUtil__sv_instance = v_v;
+    return v_v;
+}
+function ImageToRotationImageArrayUtil__clinit(): Int64 {
+    if ImageToRotationImageArrayUtil__sinit != 0 {
+        return 0;
+    }
+    ImageToRotationImageArrayUtil__sinit = 1;
+    Object__clinit();
+    ImageToRotationImageArrayUtil__sv_instance = ImageToRotationImageArrayUtil__new_0();
+    return 0;
+}
+function ImageToRotationImageArrayUtil__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function ImageToRotationImageArrayUtil__s_getInstance_0(): Int64 {
+    ImageToRotationImageArrayUtil__clinit();
+    return ImageToRotationImageArrayUtil__sget_instance();
+}
+function ImageToRotationImageArrayUtil__init_0(v_this: Int64): Int64 {
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    ImageToRotationImageArrayUtil__initFields(v_this);
+    return 0;
+}
+function ImageToRotationImageArrayUtil__new_0(): Int64 {
+    ImageToRotationImageArrayUtil__clinit();
+    var v_this: Int64 = jnew(jcid_ImageToRotationImageArrayUtil, jsize_ImageToRotationImageArrayUtil);
+    ImageToRotationImageArrayUtil__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function ImageToRotationImageArrayUtil__m_generate_3__pOII(v_this: Int64, p_image: Int64, p_angleIncrement: Int64, p_totalAngle: Int64): Int64 {
+    var l_image: Int64 = p_image;
+    var l_angleIncrement: Int64 = p_angleIncrement;
+    var l_totalAngle: Int64 = p_totalAngle;
+    var l_imageRotationUtil: Int64 = ImageRotationUtil__s_getInstance_0();
+    if jexc != 0 {
+        return 0;
+    }
+    var l_totalFrames: Int64 = jidiv(l_totalAngle, l_angleIncrement);
+    var l_imageArray: Int64 = jr_newArray(l_totalFrames);
+    if jexc != 0 {
+        return 0;
+    }
+    jr_aset(l_imageArray, 0, l_image);
+    if jexc != 0 {
+        return 0;
+    }
+    {
+        var l_index: Int64 = 1;
+        var v_jfirst_N70815: Bool = true;
+        while true {
+            if !v_jfirst_N70815 {
+                l_index = ji(l_index + 1);
+            }
+            v_jfirst_N70815 = false;
+            if !(l_index < l_totalFrames) {
+                break;
+            }
+            jr_aset(l_imageArray, l_index, jm_createRotatedImage_2__hOI(l_imageRotationUtil, l_image, ji(l_index * l_angleIncrement)));
+            if jexc != 0 {
+                break;
+            }
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return l_imageArray;
+}
+

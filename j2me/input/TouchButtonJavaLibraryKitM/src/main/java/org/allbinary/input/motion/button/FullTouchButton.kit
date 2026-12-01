@@ -1,0 +1,98 @@
+// jpackage org.allbinary.input.motion.button
+// jclass FullTouchButton extends TouchButton
+var FullTouchButton__sinit: Int64 = 0;
+function FullTouchButton__clinit(): Int64 {
+    if FullTouchButton__sinit != 0 {
+        return 0;
+    }
+    FullTouchButton__sinit = 1;
+    TouchButton__clinit();
+    return 0;
+}
+function FullTouchButton__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function FullTouchButton__s_createButton_6__pOOOOII(p_touchButtonInput: Int64, p_touchButtonResource: Int64, p_rawRectangle: Int64, p_cellPosition: Int64, p_xBorder: Int64, p_yBorder: Int64): Int64 {
+    FullTouchButton__clinit();
+    var l_touchButtonInput: Int64 = p_touchButtonInput;
+    var l_touchButtonResource: Int64 = p_touchButtonResource;
+    var l_rawRectangle: Int64 = p_rawRectangle;
+    var l_cellPosition: Int64 = p_cellPosition;
+    var l_xBorder: Int64 = p_xBorder;
+    var l_yBorder: Int64 = p_yBorder;
+    return FullTouchButton__new_7(l_touchButtonInput, jm_getInstance_1__hI(jm_get_1__hS(FeaturedAnimationInterfaceFactoryInterfaceFactory__s_getInstance_0(), jgetf_RESOURCE(l_touchButtonResource)), 0), jm_getInstance_1__hI(jm_get_1__hS(FeaturedAnimationInterfaceFactoryInterfaceFactory__s_getInstance_0(), jgetf_HINT(l_touchButtonResource)), 0), l_rawRectangle, l_cellPosition, l_xBorder, l_yBorder);
+}
+function FullTouchButton__init_7(v_this: Int64, p_touchButtonInput: Int64, p_animationInterface: Int64, p_hintAnimationInterface: Int64, p_rawRectangle: Int64, p_cellPosition: Int64, p_xBorder: Int64, p_yBorder: Int64): Int64 {
+    var l_touchButtonInput: Int64 = p_touchButtonInput;
+    var l_animationInterface: Int64 = p_animationInterface;
+    var l_hintAnimationInterface: Int64 = p_hintAnimationInterface;
+    var l_rawRectangle: Int64 = p_rawRectangle;
+    var l_cellPosition: Int64 = p_cellPosition;
+    var l_xBorder: Int64 = p_xBorder;
+    var l_yBorder: Int64 = p_yBorder;
+    TouchButton__init_7(v_this, l_touchButtonInput, l_animationInterface, l_hintAnimationInterface, l_rawRectangle, l_cellPosition, l_xBorder, l_yBorder);
+    if jexc != 0 {
+        return 0;
+    }
+    FullTouchButton__initFields(v_this);
+    return 0;
+}
+function FullTouchButton__new_7(p_touchButtonInput: Int64, p_animationInterface: Int64, p_hintAnimationInterface: Int64, p_rawRectangle: Int64, p_cellPosition: Int64, p_xBorder: Int64, p_yBorder: Int64): Int64 {
+    FullTouchButton__clinit();
+    var v_this: Int64 = jnew(jcid_FullTouchButton, jsize_FullTouchButton);
+    FullTouchButton__init_7(v_this, p_touchButtonInput, p_animationInterface, p_hintAnimationInterface, p_rawRectangle, p_cellPosition, p_xBorder, p_yBorder);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function FullTouchButton__m_updateRectangle_0(v_this: Int64): Int64 {
+    while true {
+        var l_pointFactory: Int64 = PointFactory__s_getInstance_0();
+        if jexc != 0 {
+            break;
+        }
+        var l_x: Int64 = ji(jm_getWidth_0(FullTouchButton__uget_rawRectangle(v_this)) * jm_getColumn_0(FullTouchButton__uget_cellPositionP(v_this)));
+        if jexc != 0 {
+            break;
+        }
+        var l_y: Int64 = ji(jm_getHeight_0(FullTouchButton__uget_rawRectangle(v_this)) * jm_getRow_0(FullTouchButton__uget_cellPositionP(v_this)));
+        if jexc != 0 {
+            break;
+        }
+        FullTouchButton__uset_rectangleP(v_this, Rectangle__new_3(jm_createXY_2__hII(l_pointFactory, l_x, l_y), ji(jm_getWidth_0(FullTouchButton__uget_rawRectangle(v_this)) + ji(2 * FullTouchButton__uget_xBorder(v_this))), ji(jm_getHeight_0(FullTouchButton__uget_rawRectangle(v_this)) + ji(2 * FullTouchButton__uget_yBorder(v_this)))));
+        if jexc != 0 {
+            break;
+        }
+        var l_point: Int64 = jm_getPoint_0(FullTouchButton__uget_rectangleP(v_this));
+        if jexc != 0 {
+            break;
+        }
+        FullTouchButton__uset_animationX(v_this, ji(jm_getX_0(l_point) + FullTouchButton__uget_xBorder(v_this)));
+        if jexc != 0 {
+            break;
+        }
+        FullTouchButton__uset_animationY(v_this, ji(jm_getY_0(l_point) + FullTouchButton__uget_yBorder(v_this)));
+        if jexc != 0 {
+            break;
+        }
+        FullTouchButton__uset_hintAnimationY(v_this, jishr(ji(FullTouchButton__uget_animationY(v_this) - jm_getHeight_0(FullTouchButton__uget_rectangleP(v_this))), 1));
+        if jexc != 0 {
+            break;
+        }
+        break;
+    }
+    if jexc != 0 && jr_catch(jcid_Exception) {
+        var l_e: Int64 = jexc;
+        jexc = 0;
+        jm_put_4__hSOSU(FullTouchButton__uget_logUtil(v_this), jgetf_EXCEPTION(FullTouchButton__uget_commonStrings(v_this)), v_this, jr_str(jr_lit("updateRectangle")), l_e);
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+

@@ -1,0 +1,86 @@
+// jpackage org.allbinary.game.layer.hud.event
+// jclass GameNotificationEventHandler extends BasicEventHandler
+// jfield GameNotificationEventHandler enabled
+var GameNotificationEventHandler__sinit: Int64 = 0;
+var GameNotificationEventHandler__sv_instance: Int64 = 0;
+function GameNotificationEventHandler__sget_instance(): Int64 {
+    GameNotificationEventHandler__clinit();
+    return GameNotificationEventHandler__sv_instance;
+}
+function GameNotificationEventHandler__sset_instance(v_v: Int64): Int64 {
+    GameNotificationEventHandler__clinit();
+    GameNotificationEventHandler__sv_instance = v_v;
+    return v_v;
+}
+function GameNotificationEventHandler__clinit(): Int64 {
+    if GameNotificationEventHandler__sinit != 0 {
+        return 0;
+    }
+    GameNotificationEventHandler__sinit = 1;
+    BasicEventHandler__clinit();
+    GameNotificationEventHandler__sv_instance = GameNotificationEventHandler__new_0();
+    return 0;
+}
+function GameNotificationEventHandler__initFields(v_this: Int64): Int64 {
+    GameNotificationEventHandler__uset_enabled(v_this, 1);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function GameNotificationEventHandler__init_0(v_this: Int64): Int64 {
+    BasicEventHandler__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    GameNotificationEventHandler__initFields(v_this);
+    return 0;
+}
+function GameNotificationEventHandler__new_0(): Int64 {
+    GameNotificationEventHandler__clinit();
+    var v_this: Int64 = jnew(jcid_GameNotificationEventHandler, jsize_GameNotificationEventHandler);
+    GameNotificationEventHandler__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function GameNotificationEventHandler__m_removeAllListeners_0(v_this: Int64): Int64 {
+    var l_eventListenerInterface: Int64 = NullEventListener__sget_NULL_EVENT_LISTENER();
+    var l_list: Int64 = GameNotificationEventHandler__uget_eventListenerInterfaceList(v_this);
+    if jm_size_0(l_list) > 0 {
+        l_eventListenerInterface = jr_aget(jgetf_objectArray(l_list), 0);
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    BasicEventHandler__m_removeAllListeners_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    if l_eventListenerInterface != NullEventListener__sget_NULL_EVENT_LISTENER() {
+        jm_addListenerInterface_1__hO(v_this, l_eventListenerInterface);
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    return 0;
+}
+function GameNotificationEventHandler__s_getInstance_0(): Int64 {
+    GameNotificationEventHandler__clinit();
+    return GameNotificationEventHandler__sget_instance();
+}
+function GameNotificationEventHandler__m_process_2__pOO(v_this: Int64, p_eventObject: Int64, p_eventListenerInterface: Int64): Int64 {
+    var l_eventObject: Int64 = p_eventObject;
+    var l_eventListenerInterface: Int64 = p_eventListenerInterface;
+    if jt(jnot(GameNotificationEventHandler__uget_enabled(v_this))) {
+        return 0;
+    }
+    var l_gameNotificationListenerInterface: Int64 = l_eventListenerInterface;
+    jm_onGameNotificationEvent_1__hO(l_gameNotificationListenerInterface, l_eventObject);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+

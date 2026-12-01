@@ -1,0 +1,72 @@
+// jpackage org.allbinary.thread
+// jclass ThreadObjectUtil extends Object
+// jfield ThreadObjectUtil NULL_PRIORITY_RUNNABLE
+var ThreadObjectUtil__sinit: Int64 = 0;
+var ThreadObjectUtil__sv_instance: Int64 = 0;
+function ThreadObjectUtil__sget_instance(): Int64 {
+    ThreadObjectUtil__clinit();
+    return ThreadObjectUtil__sv_instance;
+}
+function ThreadObjectUtil__sset_instance(v_v: Int64): Int64 {
+    ThreadObjectUtil__clinit();
+    ThreadObjectUtil__sv_instance = v_v;
+    return v_v;
+}
+function ThreadObjectUtil__clinit(): Int64 {
+    if ThreadObjectUtil__sinit != 0 {
+        return 0;
+    }
+    ThreadObjectUtil__sinit = 1;
+    Object__clinit();
+    ThreadObjectUtil__sv_instance = ThreadObjectUtil__new_0();
+    return 0;
+}
+function ThreadObjectUtil__initFields(v_this: Int64): Int64 {
+    ThreadObjectUtil__uset_NULL_PRIORITY_RUNNABLE(v_this, NullPriorityRunnable__new_0());
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function ThreadObjectUtil__init_0(v_this: Int64): Int64 {
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return ThreadObjectUtil__initFields(v_this);
+}
+function ThreadObjectUtil__new_0(): Int64 {
+    ThreadObjectUtil__clinit();
+    var v_this: Int64 = jnew(jcid_ThreadObjectUtil, jsize_ThreadObjectUtil);
+    ThreadObjectUtil__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function ThreadObjectUtil__s_getInstance_0(): Int64 {
+    ThreadObjectUtil__clinit();
+    return ThreadObjectUtil__sget_instance();
+}
+function ThreadObjectUtil__m_notifyObject_1__pO(v_this: Int64, p_anyType: Int64): Int64 {
+    var l_anyType: Int64 = p_anyType;
+    return 0;
+}
+function ThreadObjectUtil__m_waitObject_1__pO(v_this: Int64, p_anyType: Int64): Int64 {
+    var l_anyType: Int64 = p_anyType;
+    return 0;
+}
+function ThreadObjectUtil__m_waitObjectFor_2__pOL(v_this: Int64, p_anyType: Int64, p_delay: Int64): Int64 {
+    var l_anyType: Int64 = p_anyType;
+    var l_delay: Int64 = p_delay;
+    return 0;
+}
+function ThreadObjectUtil__m_processThread_1__pO(v_this: Int64, p_runnable: Int64): Int64 {
+    var l_runnable: Int64 = p_runnable;
+    jm_run_0(l_runnable);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+

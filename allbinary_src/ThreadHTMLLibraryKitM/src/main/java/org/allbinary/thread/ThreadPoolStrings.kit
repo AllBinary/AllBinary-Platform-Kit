@@ -1,0 +1,59 @@
+// jpackage org.allbinary.thread
+// jclass ThreadPoolStrings extends Object
+// jfield ThreadPoolStrings ADD_TASK START_TASK COMPLETE_TASK
+var ThreadPoolStrings__sinit: Int64 = 0;
+var ThreadPoolStrings__sv_instance: Int64 = 0;
+function ThreadPoolStrings__sget_instance(): Int64 {
+    ThreadPoolStrings__clinit();
+    return ThreadPoolStrings__sv_instance;
+}
+function ThreadPoolStrings__sset_instance(v_v: Int64): Int64 {
+    ThreadPoolStrings__clinit();
+    ThreadPoolStrings__sv_instance = v_v;
+    return v_v;
+}
+function ThreadPoolStrings__clinit(): Int64 {
+    if ThreadPoolStrings__sinit != 0 {
+        return 0;
+    }
+    ThreadPoolStrings__sinit = 1;
+    Object__clinit();
+    ThreadPoolStrings__sv_instance = ThreadPoolStrings__new_0();
+    return 0;
+}
+function ThreadPoolStrings__initFields(v_this: Int64): Int64 {
+    ThreadPoolStrings__uset_ADD_TASK(v_this, jr_str(jr_lit("addTask")));
+    if jexc != 0 {
+        return 0;
+    }
+    ThreadPoolStrings__uset_START_TASK(v_this, jr_str(jr_lit("Started Task: ")));
+    if jexc != 0 {
+        return 0;
+    }
+    ThreadPoolStrings__uset_COMPLETE_TASK(v_this, jr_str(jr_lit("Completed Task: ")));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function ThreadPoolStrings__init_0(v_this: Int64): Int64 {
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return ThreadPoolStrings__initFields(v_this);
+}
+function ThreadPoolStrings__new_0(): Int64 {
+    ThreadPoolStrings__clinit();
+    var v_this: Int64 = jnew(jcid_ThreadPoolStrings, jsize_ThreadPoolStrings);
+    ThreadPoolStrings__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function ThreadPoolStrings__s_getInstance_0(): Int64 {
+    ThreadPoolStrings__clinit();
+    return ThreadPoolStrings__sget_instance();
+}
+

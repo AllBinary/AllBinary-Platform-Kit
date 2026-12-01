@@ -1,0 +1,125 @@
+// jpackage org.allbinary.input.automation.module.generic.configuration.profile
+// jclass GenericProfileDataWorkerType extends Object implements GenericProfileDataWorkerTypeInterface
+// jfield GenericProfileDataWorkerType name
+var GenericProfileDataWorkerType__sinit: Int64 = 0;
+var GenericProfileDataWorkerType__sv_hashMap: Int64 = 0;
+function GenericProfileDataWorkerType__sget_hashMap(): Int64 {
+    GenericProfileDataWorkerType__clinit();
+    return GenericProfileDataWorkerType__sv_hashMap;
+}
+function GenericProfileDataWorkerType__sset_hashMap(v_v: Int64): Int64 {
+    GenericProfileDataWorkerType__clinit();
+    GenericProfileDataWorkerType__sv_hashMap = v_v;
+    return v_v;
+}
+var GenericProfileDataWorkerType__sv_SAVED_CAPTURE: Int64 = 0;
+function GenericProfileDataWorkerType__sget_SAVED_CAPTURE(): Int64 {
+    GenericProfileDataWorkerType__clinit();
+    return GenericProfileDataWorkerType__sv_SAVED_CAPTURE;
+}
+function GenericProfileDataWorkerType__sset_SAVED_CAPTURE(v_v: Int64): Int64 {
+    GenericProfileDataWorkerType__clinit();
+    GenericProfileDataWorkerType__sv_SAVED_CAPTURE = v_v;
+    return v_v;
+}
+var GenericProfileDataWorkerType__sv_SCREEN_CAPTURE: Int64 = 0;
+function GenericProfileDataWorkerType__sget_SCREEN_CAPTURE(): Int64 {
+    GenericProfileDataWorkerType__clinit();
+    return GenericProfileDataWorkerType__sv_SCREEN_CAPTURE;
+}
+function GenericProfileDataWorkerType__sset_SCREEN_CAPTURE(v_v: Int64): Int64 {
+    GenericProfileDataWorkerType__clinit();
+    GenericProfileDataWorkerType__sv_SCREEN_CAPTURE = v_v;
+    return v_v;
+}
+var GenericProfileDataWorkerType__sv_COMPARISON: Int64 = 0;
+function GenericProfileDataWorkerType__sget_COMPARISON(): Int64 {
+    GenericProfileDataWorkerType__clinit();
+    return GenericProfileDataWorkerType__sv_COMPARISON;
+}
+function GenericProfileDataWorkerType__sset_COMPARISON(v_v: Int64): Int64 {
+    GenericProfileDataWorkerType__clinit();
+    GenericProfileDataWorkerType__sv_COMPARISON = v_v;
+    return v_v;
+}
+var GenericProfileDataWorkerType__sv_MOTION: Int64 = 0;
+function GenericProfileDataWorkerType__sget_MOTION(): Int64 {
+    GenericProfileDataWorkerType__clinit();
+    return GenericProfileDataWorkerType__sv_MOTION;
+}
+function GenericProfileDataWorkerType__sset_MOTION(v_v: Int64): Int64 {
+    GenericProfileDataWorkerType__clinit();
+    GenericProfileDataWorkerType__sv_MOTION = v_v;
+    return v_v;
+}
+function GenericProfileDataWorkerType__clinit(): Int64 {
+    if GenericProfileDataWorkerType__sinit != 0 {
+        return 0;
+    }
+    GenericProfileDataWorkerType__sinit = 1;
+    Object__clinit();
+    GenericProfileDataWorkerType__sv_hashMap = jm_createHashMap_0(StdUtil__s_getInstance_0());
+    GenericProfileDataWorkerType__sv_SAVED_CAPTURE = SavedCaptureGenericProfileDataWorkerType__sget_SAVED_CAPTURE();
+    GenericProfileDataWorkerType__sv_SCREEN_CAPTURE = GenericProfileDataWorkerType__new_1(jr_concat(jr_str(jr_lit("Screen ")), jm_getName_0(InputImageType__sget_CAPTURE())));
+    GenericProfileDataWorkerType__sv_COMPARISON = GenericProfileDataWorkerType__new_1(jm_getName_0(InputImageType__sget_COMPARISON()));
+    GenericProfileDataWorkerType__sv_MOTION = GenericProfileDataWorkerType__new_1(jm_getName_0(InputImageType__sget_MOTION()));
+    return 0;
+}
+function GenericProfileDataWorkerType__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function GenericProfileDataWorkerType__init_1(v_this: Int64, p_name: Int64): Int64 {
+    var l_name: Int64 = p_name;
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    GenericProfileDataWorkerType__initFields(v_this);
+    jm_setName_1__hS(v_this, l_name);
+    if jexc != 0 {
+        return 0;
+    }
+    jm_put_2__hSO(GenericProfileDataWorkerType__sget_hashMap(), jm_getName_0(v_this), v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function GenericProfileDataWorkerType__new_1(p_name: Int64): Int64 {
+    GenericProfileDataWorkerType__clinit();
+    var v_this: Int64 = jnew(jcid_GenericProfileDataWorkerType, jsize_GenericProfileDataWorkerType);
+    GenericProfileDataWorkerType__init_1(v_this, p_name);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function GenericProfileDataWorkerType__m_getName_0(v_this: Int64): Int64 {
+    return GenericProfileDataWorkerType__uget_name(v_this);
+}
+function GenericProfileDataWorkerType__m_setName_1__pS(v_this: Int64, p_name: Int64): Int64 {
+    var l_name: Int64 = p_name;
+    GenericProfileDataWorkerType__uset_name(v_this, l_name);
+    return 0;
+}
+function GenericProfileDataWorkerType__m_toXmlNode_1__pO(v_this: Int64, p_document: Int64): Int64 {
+    var l_document: Int64 = p_document;
+    var l_node: Int64 = ModDomHelper__s_createTextNode_3__hOSS(l_document, GenericProfileDataWorkerData__sget_NAME(), GenericProfileDataWorkerType__uget_name(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    return l_node;
+}
+function GenericProfileDataWorkerType__m_toString_0(v_this: Int64): Int64 {
+    return jr_concat(jr_str(jr_lit("GenericProfileDataWorkerType: ")), jm_getName_0(v_this));
+}
+function GenericProfileDataWorkerType__s_getInstance_1__pO(p_node: Int64): Int64 {
+    GenericProfileDataWorkerType__clinit();
+    var l_node: Int64 = p_node;
+    var l_name: Int64 = DomNodeHelper__s_getTextNodeValue_1__hO(l_node);
+    if jexc != 0 {
+        return 0;
+    }
+    return jm_get_1__hS(GenericProfileDataWorkerType__sget_hashMap(), l_name);
+}
+

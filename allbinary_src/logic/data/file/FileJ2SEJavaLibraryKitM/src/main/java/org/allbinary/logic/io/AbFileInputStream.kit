@@ -1,0 +1,43 @@
+// jpackage org.allbinary.logic.io
+// jclass AbFileInputStream extends FileInputStream
+var AbFileInputStream__sinit: Int64 = 0;
+function AbFileInputStream__clinit(): Int64 {
+    if AbFileInputStream__sinit != 0 {
+        return 0;
+    }
+    AbFileInputStream__sinit = 1;
+    FileInputStream__clinit();
+    return 0;
+}
+function AbFileInputStream__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function AbFileInputStream__init_1(v_this: Int64, p_name: Int64): Int64 {
+    var l_name: Int64 = p_name;
+    FileInputStream__init_1(v_this, l_name);
+    if jexc != 0 {
+        return 0;
+    }
+    AbFileInputStream__initFields(v_this);
+    return 0;
+}
+function AbFileInputStream__new_1(p_name: Int64): Int64 {
+    AbFileInputStream__clinit();
+    var v_this: Int64 = jnew(jcid_AbFileInputStream, jsize_AbFileInputStream);
+    AbFileInputStream__init_1(v_this, p_name);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function AbFileInputStream__s_createFromAbFile_1__pO(p_file: Int64): Int64 {
+    AbFileInputStream__clinit();
+    var l_file: Int64 = p_file;
+    return AbFileInputStream__new_1(jm_getPath_0(AbFileNativeUtil__s_get_1__hO(l_file)));
+}
+function AbFileInputStream__s_createFromFile_1__pO(p_file: Int64): Int64 {
+    AbFileInputStream__clinit();
+    var l_file: Int64 = p_file;
+    return AbFileInputStream__new_1(jm_getPath_0(l_file));
+}
+

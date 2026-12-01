@@ -1,0 +1,54 @@
+// jpackage org.allbinary.input.automation.actions.script.condition
+// jclass ProfileActionScriptConditionFactory extends Object
+var ProfileActionScriptConditionFactory__sinit: Int64 = 0;
+function ProfileActionScriptConditionFactory__clinit(): Int64 {
+    if ProfileActionScriptConditionFactory__sinit != 0 {
+        return 0;
+    }
+    ProfileActionScriptConditionFactory__sinit = 1;
+    Object__clinit();
+    return 0;
+}
+function ProfileActionScriptConditionFactory__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function ProfileActionScriptConditionFactory__init_0(v_this: Int64): Int64 {
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    ProfileActionScriptConditionFactory__initFields(v_this);
+    return 0;
+}
+function ProfileActionScriptConditionFactory__new_0(): Int64 {
+    ProfileActionScriptConditionFactory__clinit();
+    var v_this: Int64 = jnew(jcid_ProfileActionScriptConditionFactory, jsize_ProfileActionScriptConditionFactory);
+    ProfileActionScriptConditionFactory__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function ProfileActionScriptConditionFactory__s_getInstance_1__pO(p_node: Int64): Int64 {
+    ProfileActionScriptConditionFactory__clinit();
+    var l_node: Int64 = p_node;
+    var l_profileActionScriptConditionInterface: Int64 = 0;
+    if DomSearchHelper__s_getNodeNoThrow_2__hSU(ColorAtActionScriptConditionData__sget_NAME(), jm_getChildNodes_0(l_node)) != 0 {
+        l_profileActionScriptConditionInterface = ColorAtActionScriptCondition__new_1(l_node);
+        if jexc != 0 {
+            return 0;
+        }
+    } else if DomSearchHelper__s_getNodeNoThrow_2__hSU(TimeIntervalActionScriptConditionData__sget_NAME(), jm_getChildNodes_0(l_node)) != 0 {
+        l_profileActionScriptConditionInterface = TimeIntervalActionScriptCondition__new_1(l_node);
+        if jexc != 0 {
+            return 0;
+        }
+    } else if DomSearchHelper__s_getNodeNoThrow_2__hSU(AlwaysActionScriptConditionData__sget_NAME(), jm_getChildNodes_0(l_node)) != 0 {
+        l_profileActionScriptConditionInterface = AlwaysActionScriptCondition__new_1(l_node);
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    return l_profileActionScriptConditionInterface;
+}
+

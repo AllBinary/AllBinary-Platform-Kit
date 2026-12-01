@@ -1,0 +1,184 @@
+// jpackage org.allbinary.graphics
+// jclass CellPositionFactory extends Object
+// jfield CellPositionFactory logUtil NONE cellPositionArray columns rows
+var CellPositionFactory__sinit: Int64 = 0;
+var CellPositionFactory__sv_SINGLETON: Int64 = 0;
+function CellPositionFactory__sget_SINGLETON(): Int64 {
+    CellPositionFactory__clinit();
+    return CellPositionFactory__sv_SINGLETON;
+}
+function CellPositionFactory__sset_SINGLETON(v_v: Int64): Int64 {
+    CellPositionFactory__clinit();
+    CellPositionFactory__sv_SINGLETON = v_v;
+    return v_v;
+}
+function CellPositionFactory__clinit(): Int64 {
+    if CellPositionFactory__sinit != 0 {
+        return 0;
+    }
+    CellPositionFactory__sinit = 1;
+    Object__clinit();
+    CellPositionFactory__sv_SINGLETON = CellPositionFactory__new_0();
+    return 0;
+}
+function CellPositionFactory__initFields(v_this: Int64): Int64 {
+    CellPositionFactory__uset_logUtil(v_this, LogUtil__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    CellPositionFactory__uset_NONE(v_this, CellPosition__new_4((-1), (-1), (-1), (-1)));
+    if jexc != 0 {
+        return 0;
+    }
+    CellPositionFactory__uset_cellPositionArray(v_this, jr_newArray2(0, 0));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function CellPositionFactory__s_getInstance_0(): Int64 {
+    CellPositionFactory__clinit();
+    return CellPositionFactory__sget_SINGLETON();
+}
+function CellPositionFactory__init_0(v_this: Int64): Int64 {
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    CellPositionFactory__initFields(v_this);
+    return 0;
+}
+function CellPositionFactory__new_0(): Int64 {
+    CellPositionFactory__clinit();
+    var v_this: Int64 = jnew(jcid_CellPositionFactory, jsize_CellPositionFactory);
+    CellPositionFactory__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function CellPositionFactory__m_init_2__pII(v_this: Int64, p_columns: Int64, p_rows: Int64): Int64 {
+    var l_columns: Int64 = p_columns;
+    var l_rows: Int64 = p_rows;
+    var l_commonStrings: Int64 = CommonStrings__s_getInstance_0();
+    if jexc != 0 {
+        return 0;
+    }
+    var l_stringBuffer: Int64 = StringMaker__new_0();
+    if jexc != 0 {
+        return 0;
+    }
+    jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("Init: columns: ")));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_appendint_1__hI(l_stringBuffer, l_columns);
+    if jexc != 0 {
+        return 0;
+    }
+    jm_append_1__hS(l_stringBuffer, jr_str(jr_lit(" rows: ")));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_appendint_1__hI(l_stringBuffer, l_rows);
+    if jexc != 0 {
+        return 0;
+    }
+    jm_putF_3__hSOS(CellPositionFactory__uget_logUtil(v_this), jm_toString_0(l_stringBuffer), v_this, jgetf_INIT(l_commonStrings));
+    if jexc != 0 {
+        return 0;
+    }
+    CellPositionFactory__uset_cellPositionArray(v_this, jr_newArray2(l_columns, l_rows));
+    if jexc != 0 {
+        return 0;
+    }
+    CellPositionFactory__uset_columns(v_this, l_columns);
+    CellPositionFactory__uset_rows(v_this, l_rows);
+    {
+        var l_column: Int64 = 0;
+        var v_jfirst_N68153: Bool = true;
+        while true {
+            if !v_jfirst_N68153 {
+                l_column = ji(l_column + 1);
+            }
+            v_jfirst_N68153 = false;
+            if !(l_column < l_columns) {
+                break;
+            }
+            {
+                var l_row: Int64 = 0;
+                var v_jfirst_N68161: Bool = true;
+                while true {
+                    if !v_jfirst_N68161 {
+                        l_row = ji(l_row + 1);
+                    }
+                    v_jfirst_N68161 = false;
+                    if !(l_row < l_rows) {
+                        break;
+                    }
+                    jm_createInstance_2__hII(v_this, l_column, l_row);
+                    if jexc != 0 {
+                        break;
+                    }
+                }
+            }
+            if jexc != 0 {
+                break;
+            }
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function CellPositionFactory__m_getInstanceColRow_2__pII(v_this: Int64, p_i_column: Int64, p_i_row: Int64): Int64 {
+    var l_i_column: Int64 = p_i_column;
+    var l_i_row: Int64 = p_i_row;
+    while true {
+        return jr_aget(jr_aget(CellPositionFactory__uget_cellPositionArray(v_this), l_i_column), l_i_row);
+    }
+    if jexc != 0 && jr_catch(jcid_Exception) {
+        var l_e: Int64 = jexc;
+        jexc = 0;
+        var l_commonStrings: Int64 = CommonStrings__s_getInstance_0();
+        if jexc != 0 {
+            return 0;
+        }
+        jm_put_4__hSOSU(CellPositionFactory__uget_logUtil(v_this), jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(jm_appendint_1__hI(jm_append_1__hS(jm_appendint_1__hI(jm_append_1__hS(jm_appendint_1__hI(jm_append_1__hS(StringMaker__new_0(), jr_str(jr_lit("columns: "))), jm_getColumns_0(v_this)), jr_str(jr_lit(" rows: "))), jm_getRows_0(v_this)), jr_str(jr_lit(" col: "))), l_i_column), jr_str(jr_lit(" row: "))), l_i_row)), v_this, jgetf_GET_INSTANCE(l_commonStrings), l_e);
+        if jexc != 0 {
+            return 0;
+        }
+        return CellPositionFactory__uget_NONE(v_this);
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function CellPositionFactory__m_createInstance_2__pII(v_this: Int64, p_i_column: Int64, p_i_row: Int64): Int64 {
+    var l_i_column: Int64 = p_i_column;
+    var l_i_row: Int64 = p_i_row;
+    var l_cellPositionCanBeNull: Int64 = jr_aget(jr_aget(CellPositionFactory__uget_cellPositionArray(v_this), l_i_column), l_i_row);
+    if jexc != 0 {
+        return 0;
+    }
+    if l_cellPositionCanBeNull == 0 {
+        l_cellPositionCanBeNull = CellPosition__new_4(l_i_column, l_i_row, CellPositionFactory__uget_columns(v_this), CellPositionFactory__uget_rows(v_this));
+        if jexc != 0 {
+            return 0;
+        }
+        jr_aset(jr_aget(CellPositionFactory__uget_cellPositionArray(v_this), l_i_column), l_i_row, l_cellPositionCanBeNull);
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    return l_cellPositionCanBeNull;
+}
+function CellPositionFactory__m_getColumns_0(v_this: Int64): Int64 {
+    return CellPositionFactory__uget_columns(v_this);
+}
+function CellPositionFactory__m_getRows_0(v_this: Int64): Int64 {
+    return CellPositionFactory__uget_rows(v_this);
+}
+

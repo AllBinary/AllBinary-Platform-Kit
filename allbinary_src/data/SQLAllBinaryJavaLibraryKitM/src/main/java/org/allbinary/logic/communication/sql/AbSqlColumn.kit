@@ -1,0 +1,380 @@
+// jpackage org.allbinary.logic.communication.sql
+// jclass AbSqlColumn extends AbSqlTable
+// jfield AbSqlColumn logUtil LARGEST_INT_VALUE_IN_COLUMN METHOD_GET_LARGETS_INTEGER_IN_COLUMN METHOD_GET_COLUMN METHOD_GET_COLUMN_WHERE INVALID_RESULT
+var AbSqlColumn__sinit: Int64 = 0;
+function AbSqlColumn__clinit(): Int64 {
+    if AbSqlColumn__sinit != 0 {
+        return 0;
+    }
+    AbSqlColumn__sinit = 1;
+    AbSqlTable__clinit();
+    return 0;
+}
+function AbSqlColumn__initFields(v_this: Int64): Int64 {
+    AbSqlColumn__uset_logUtil(v_this, LogUtil__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    AbSqlColumn__uset_LARGEST_INT_VALUE_IN_COLUMN(v_this, jr_str(jr_lit("~000ALargest Int Value in column: ")));
+    if jexc != 0 {
+        return 0;
+    }
+    AbSqlColumn__uset_METHOD_GET_LARGETS_INTEGER_IN_COLUMN(v_this, jr_str(jr_lit("getLargestIntegerInColumn")));
+    if jexc != 0 {
+        return 0;
+    }
+    AbSqlColumn__uset_METHOD_GET_COLUMN(v_this, jr_str(jr_lit("getColumn")));
+    if jexc != 0 {
+        return 0;
+    }
+    AbSqlColumn__uset_METHOD_GET_COLUMN_WHERE(v_this, jr_str(jr_lit("getColumnWhere")));
+    if jexc != 0 {
+        return 0;
+    }
+    AbSqlColumn__uset_INVALID_RESULT(v_this, jr_str(jr_lit("-1")));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function AbSqlColumn__init_1(v_this: Int64, p_databaseConnectionInfoInterface: Int64): Int64 {
+    var l_databaseConnectionInfoInterface: Int64 = p_databaseConnectionInfoInterface;
+    AbSqlTable__init_1(v_this, l_databaseConnectionInfoInterface);
+    if jexc != 0 {
+        return 0;
+    }
+    AbSqlColumn__initFields(v_this);
+    return 0;
+}
+function AbSqlColumn__new_1(p_databaseConnectionInfoInterface: Int64): Int64 {
+    AbSqlColumn__clinit();
+    var v_this: Int64 = jnew(jcid_AbSqlColumn, jsize_AbSqlColumn);
+    AbSqlColumn__init_1(v_this, p_databaseConnectionInfoInterface);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function AbSqlColumn__m_getLargestIntegerInColumnWhere_3__pSSS(v_this: Int64, p_columnName: Int64, p_key: Int64, p_value: Int64): Int64 {
+    var l_columnName: Int64 = p_columnName;
+    var l_key: Int64 = p_key;
+    var l_value: Int64 = p_value;
+    var l_stringBuffer: Int64 = StringMaker__new_0();
+    if jexc != 0 {
+        return 0;
+    }
+    jm_append_1__hS(l_stringBuffer, jgetf_SELECT(AbSqlColumn__uget_sqlStrings(v_this)));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_append_1__hS(l_stringBuffer, l_columnName);
+    if jexc != 0 {
+        return 0;
+    }
+    jm_append_1__hS(l_stringBuffer, jgetf_FROM(AbSqlColumn__uget_sqlStrings(v_this)));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_append_1__hU(l_stringBuffer, jm_getTableName_0(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_append_1__hS(l_stringBuffer, jgetf_WHERE(AbSqlColumn__uget_sqlStrings(v_this)));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_append_1__hS(l_stringBuffer, l_key);
+    if jexc != 0 {
+        return 0;
+    }
+    jm_append_1__hS(l_stringBuffer, jgetf_EQUAL_QUOTE(AbSqlColumn__uget_sqlStrings(v_this)));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_append_1__hS(l_stringBuffer, l_value);
+    if jexc != 0 {
+        return 0;
+    }
+    jm_append_1__hS(l_stringBuffer, jgetf_CLOSE_QUOTE(AbSqlColumn__uget_sqlStrings(v_this)));
+    if jexc != 0 {
+        return 0;
+    }
+    var l_sqlStatement: Int64 = jm_toString_0(l_stringBuffer);
+    if jexc != 0 {
+        return 0;
+    }
+    while true {
+        var l_largest: Int64 = 0;
+        var l_rset: Int64 = AbSqlColumn__u_executeSQLStatement_1__hS(v_this, l_sqlStatement);
+        if jexc != 0 {
+            break;
+        }
+        while jt(jm_next_0(l_rset)) {
+            var l_intValue: Int64 = jm_getInt_1__hS(l_rset, l_columnName);
+            if jexc != 0 {
+                break;
+            }
+            if l_intValue > l_largest {
+                l_largest = l_intValue;
+            }
+        }
+        if jexc != 0 {
+            break;
+        }
+        var l_largestAsString: Int64 = jm_toString_0(Integer__new_1(l_largest));
+        if jexc != 0 {
+            break;
+        }
+        if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0()))) {
+            jm_delete_2__hII(l_stringBuffer, 0, jm_length_0(l_stringBuffer));
+            if jexc != 0 {
+                break;
+            }
+            jm_append_1__hS(l_stringBuffer, jgetf_SQL_STATEMENT_LABEL(AbSqlColumn__uget_sqlStrings(v_this)));
+            if jexc != 0 {
+                break;
+            }
+            jm_append_1__hS(l_stringBuffer, l_sqlStatement);
+            if jexc != 0 {
+                break;
+            }
+            jm_append_1__hS(l_stringBuffer, AbSqlColumn__uget_LARGEST_INT_VALUE_IN_COLUMN(v_this));
+            if jexc != 0 {
+                break;
+            }
+            jm_append_1__hS(l_stringBuffer, l_largestAsString);
+            if jexc != 0 {
+                break;
+            }
+            jm_putF_3__hSOS(AbSqlColumn__uget_logUtil(v_this), jm_toString_0(l_stringBuffer), v_this, AbSqlColumn__uget_METHOD_GET_LARGETS_INTEGER_IN_COLUMN(v_this));
+            if jexc != 0 {
+                break;
+            }
+        }
+        return l_largestAsString;
+    }
+    if jexc != 0 && jr_catch(jcid_Exception) {
+        var l_e: Int64 = jexc;
+        jexc = 0;
+        if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0()))) {
+            jm_put_4__hSOSU(AbSqlColumn__uget_logUtil(v_this), jr_concat(jr_strOf(AbSqlColumn__uget_FAILED_SQL_STATEMENT(v_this)), l_sqlStatement), v_this, AbSqlColumn__uget_METHOD_GET_LARGETS_INTEGER_IN_COLUMN(v_this), l_e);
+            if jexc != 0 {
+                return 0;
+            }
+        }
+        return AbSqlColumn__uget_INVALID_RESULT(v_this);
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function AbSqlColumn__m_getColumn_1__pS(v_this: Int64, p_columnName: Int64): Int64 {
+    var l_columnName: Int64 = p_columnName;
+    var l_column: Int64 = BasicArrayListD__new_0();
+    if jexc != 0 {
+        return 0;
+    }
+    var l_stringBuffer: Int64 = StringMaker__new_0();
+    if jexc != 0 {
+        return 0;
+    }
+    jm_append_1__hS(l_stringBuffer, jgetf_SELECT(AbSqlColumn__uget_sqlStrings(v_this)));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_append_1__hS(l_stringBuffer, l_columnName);
+    if jexc != 0 {
+        return 0;
+    }
+    jm_append_1__hS(l_stringBuffer, jgetf_FROM(AbSqlColumn__uget_sqlStrings(v_this)));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_append_1__hU(l_stringBuffer, jm_getTableName_0(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    var l_sqlStatement: Int64 = jm_toString_0(l_stringBuffer);
+    if jexc != 0 {
+        return 0;
+    }
+    while true {
+        var l_rset: Int64 = AbSqlColumn__u_executeSQLStatement_1__hS(v_this, l_sqlStatement);
+        if jexc != 0 {
+            break;
+        }
+        while jt(jm_next_0(l_rset)) {
+            var l_field: Int64 = jm_toString_0(jm_getObject_1__hS(l_rset, l_columnName));
+            if jexc != 0 {
+                break;
+            }
+            jm_add_1__hS(l_column, l_field);
+            if jexc != 0 {
+                break;
+            }
+        }
+        if jexc != 0 {
+            break;
+        }
+        if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0()))) {
+            jm_delete_2__hII(l_stringBuffer, 0, jm_length_0(l_stringBuffer));
+            if jexc != 0 {
+                break;
+            }
+            jm_append_1__hS(l_stringBuffer, jgetf_SQL_STATEMENT_LABEL(AbSqlColumn__uget_sqlStrings(v_this)));
+            if jexc != 0 {
+                break;
+            }
+            jm_append_1__hS(l_stringBuffer, l_sqlStatement);
+            if jexc != 0 {
+                break;
+            }
+            jm_append_1__hS(l_stringBuffer, jgetf_COLUMN_VALUE(AbSqlColumn__uget_sqlStrings(v_this)));
+            if jexc != 0 {
+                break;
+            }
+            jm_append_1__hS(l_stringBuffer, jm_toString_0(l_column));
+            if jexc != 0 {
+                break;
+            }
+            jm_putF_3__hSOS(AbSqlColumn__uget_logUtil(v_this), jm_toString_0(l_stringBuffer), v_this, AbSqlColumn__uget_METHOD_GET_COLUMN(v_this));
+            if jexc != 0 {
+                break;
+            }
+        }
+        return l_column;
+    }
+    if jexc != 0 && jr_catch(jcid_Exception) {
+        var l_e: Int64 = jexc;
+        jexc = 0;
+        if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0()))) {
+            jm_put_4__hSOSU(AbSqlColumn__uget_logUtil(v_this), jr_concat(jr_strOf(AbSqlColumn__uget_FAILED_SQL_STATEMENT(v_this)), l_sqlStatement), v_this, AbSqlColumn__uget_METHOD_GET_COLUMN(v_this), l_e);
+            if jexc != 0 {
+                return 0;
+            }
+        }
+        return l_column;
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function AbSqlColumn__m_getColumnWhere_3__pSSS(v_this: Int64, p_columnName: Int64, p_key: Int64, p_value: Int64): Int64 {
+    var l_columnName: Int64 = p_columnName;
+    var l_key: Int64 = p_key;
+    var l_value: Int64 = p_value;
+    var l_stringBuffer: Int64 = StringMaker__new_0();
+    if jexc != 0 {
+        return 0;
+    }
+    jm_append_1__hS(l_stringBuffer, jgetf_SELECT(AbSqlColumn__uget_sqlStrings(v_this)));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_append_1__hS(l_stringBuffer, l_columnName);
+    if jexc != 0 {
+        return 0;
+    }
+    jm_append_1__hS(l_stringBuffer, jgetf_FROM(AbSqlColumn__uget_sqlStrings(v_this)));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_append_1__hU(l_stringBuffer, jm_getTableName_0(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_append_1__hS(l_stringBuffer, jgetf_WHERE(AbSqlColumn__uget_sqlStrings(v_this)));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_append_1__hS(l_stringBuffer, l_key);
+    if jexc != 0 {
+        return 0;
+    }
+    jm_append_1__hS(l_stringBuffer, jgetf_EQUAL_QUOTE(AbSqlColumn__uget_sqlStrings(v_this)));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_append_1__hS(l_stringBuffer, l_value);
+    if jexc != 0 {
+        return 0;
+    }
+    jm_append_1__hS(l_stringBuffer, jgetf_CLOSE_QUOTE(AbSqlColumn__uget_sqlStrings(v_this)));
+    if jexc != 0 {
+        return 0;
+    }
+    var l_sqlStatement: Int64 = jm_toString_0(l_stringBuffer);
+    if jexc != 0 {
+        return 0;
+    }
+    var l_column: Int64 = BasicArrayListD__new_0();
+    if jexc != 0 {
+        return 0;
+    }
+    var l_rset: Int64 = 0;
+    var l_field: Int64 = 0;
+    while true {
+        l_rset = AbSqlColumn__u_executeSQLStatement_1__hS(v_this, l_sqlStatement);
+        if jexc != 0 {
+            break;
+        }
+        while jt(jm_next_0(l_rset)) {
+            l_field = jm_toString_0(jm_getObject_1__hS(l_rset, l_columnName));
+            if jexc != 0 {
+                break;
+            }
+            jm_add_1__hS(l_column, l_field);
+            if jexc != 0 {
+                break;
+            }
+        }
+        if jexc != 0 {
+            break;
+        }
+        if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0()))) {
+            jm_delete_2__hII(l_stringBuffer, 0, jm_length_0(l_stringBuffer));
+            if jexc != 0 {
+                break;
+            }
+            jm_append_1__hS(l_stringBuffer, jgetf_SQL_STATEMENT_LABEL(AbSqlColumn__uget_sqlStrings(v_this)));
+            if jexc != 0 {
+                break;
+            }
+            jm_append_1__hS(l_stringBuffer, l_sqlStatement);
+            if jexc != 0 {
+                break;
+            }
+            jm_append_1__hS(l_stringBuffer, jgetf_COLUMN_VALUE(AbSqlColumn__uget_sqlStrings(v_this)));
+            if jexc != 0 {
+                break;
+            }
+            jm_append_1__hS(l_stringBuffer, jm_toString_0(l_column));
+            if jexc != 0 {
+                break;
+            }
+            jm_putF_3__hSOS(AbSqlColumn__uget_logUtil(v_this), jm_toString_0(l_stringBuffer), v_this, AbSqlColumn__uget_METHOD_GET_COLUMN_WHERE(v_this));
+            if jexc != 0 {
+                break;
+            }
+        }
+        return l_column;
+    }
+    if jexc != 0 && jr_catch(jcid_Exception) {
+        var l_e: Int64 = jexc;
+        jexc = 0;
+        if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0()))) {
+            jm_put_4__hSOSU(AbSqlColumn__uget_logUtil(v_this), jr_concat(jr_strOf(AbSqlColumn__uget_FAILED_SQL_STATEMENT(v_this)), l_sqlStatement), v_this, AbSqlColumn__uget_METHOD_GET_COLUMN_WHERE(v_this), l_e);
+            if jexc != 0 {
+                return 0;
+            }
+        }
+        return l_column;
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+

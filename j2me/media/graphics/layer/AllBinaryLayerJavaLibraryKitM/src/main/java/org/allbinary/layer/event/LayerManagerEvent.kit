@@ -1,0 +1,75 @@
+// jpackage org.allbinary.layer.event
+// jclass LayerManagerEvent extends AllBinaryEventObject
+// jfield LayerManagerEvent layerInterface crud
+var LayerManagerEvent__sinit: Int64 = 0;
+function LayerManagerEvent__clinit(): Int64 {
+    if LayerManagerEvent__sinit != 0 {
+        return 0;
+    }
+    LayerManagerEvent__sinit = 1;
+    AllBinaryEventObject__clinit();
+    return 0;
+}
+function LayerManagerEvent__initFields(v_this: Int64): Int64 {
+    LayerManagerEvent__uset_layerInterface(v_this, AllBinaryLayer__sget_NULL_ALLBINARY_LAYER());
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function LayerManagerEvent__init_2(v_this: Int64, p_layerManager: Int64, p_crud: Int64): Int64 {
+    var l_layerManager: Int64 = p_layerManager;
+    var l_crud: Int64 = p_crud;
+    AllBinaryEventObject__init_1(v_this, l_layerManager);
+    if jexc != 0 {
+        return 0;
+    }
+    LayerManagerEvent__initFields(v_this);
+    LayerManagerEvent__uset_crud(v_this, l_crud);
+    return 0;
+}
+function LayerManagerEvent__new_2(p_layerManager: Int64, p_crud: Int64): Int64 {
+    LayerManagerEvent__clinit();
+    var v_this: Int64 = jnew(jcid_LayerManagerEvent, jsize_LayerManagerEvent);
+    LayerManagerEvent__init_2(v_this, p_layerManager, p_crud);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function LayerManagerEvent__m_getLayerInterface_0(v_this: Int64): Int64 {
+    return LayerManagerEvent__uget_layerInterface(v_this);
+}
+function LayerManagerEvent__m_setLayerInterface_1__pO(v_this: Int64, p_layerInterface: Int64): Int64 {
+    var l_layerInterface: Int64 = p_layerInterface;
+    LayerManagerEvent__uset_layerInterface(v_this, l_layerInterface);
+    return 0;
+}
+function LayerManagerEvent__m_toString_0(v_this: Int64): Int64 {
+    var l_stringBuffer: Int64 = StringMaker__new_0();
+    if jexc != 0 {
+        return 0;
+    }
+    jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("LayerManagerEvent: ~000A")));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("LayerInterface: ")));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_append_1__hS(l_stringBuffer, jm_toString_0(jm_getLayerInterface_0(v_this)));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("~000ACRUD: ")));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_append_1__hS(l_stringBuffer, LayerManagerEvent__uget_crud(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    return jm_toString_0(l_stringBuffer);
+}
+

@@ -1,0 +1,62 @@
+// jpackage org.allbinary.game.layer.capital
+// jclass HudCapital extends Capital
+// jfield HudCapital capitalGraphic
+var HudCapital__sinit: Int64 = 0;
+function HudCapital__clinit(): Int64 {
+    if HudCapital__sinit != 0 {
+        return 0;
+    }
+    HudCapital__sinit = 1;
+    Capital__clinit();
+    return 0;
+}
+function HudCapital__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function HudCapital__init_1(v_this: Int64, p_moneyGraphic: Int64): Int64 {
+    var l_moneyGraphic: Int64 = p_moneyGraphic;
+    Capital__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    HudCapital__initFields(v_this);
+    HudCapital__uset_capitalGraphic(v_this, l_moneyGraphic);
+    return 0;
+}
+function HudCapital__new_1(p_moneyGraphic: Int64): Int64 {
+    HudCapital__clinit();
+    var v_this: Int64 = jnew(jcid_HudCapital, jsize_HudCapital);
+    HudCapital__init_1(v_this, p_moneyGraphic);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function HudCapital__m_removeMoney_1__pI(v_this: Int64, p_points: Int64): Int64 {
+    var l_points: Int64 = p_points;
+    Capital__m_removeMoney_1__hI(v_this, l_points);
+    if jexc != 0 {
+        return 0;
+    }
+    jm_reduce_1__hI(HudCapital__uget_capitalGraphic(v_this), l_points);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function HudCapital__m_getTotalMoney_0(v_this: Int64): Int64 {
+    return jm_get_0(HudCapital__uget_capitalGraphic(v_this));
+}
+function HudCapital__m_addMoney_1__pI(v_this: Int64, p_points: Int64): Int64 {
+    var l_points: Int64 = p_points;
+    Capital__m_addMoney_1__hI(v_this, l_points);
+    if jexc != 0 {
+        return 0;
+    }
+    jm_add_1__hI(HudCapital__uget_capitalGraphic(v_this), l_points);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+

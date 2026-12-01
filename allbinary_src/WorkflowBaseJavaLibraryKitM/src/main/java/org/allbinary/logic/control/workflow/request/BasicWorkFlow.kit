@@ -1,0 +1,348 @@
+// jpackage org.allbinary.logic.control.workflow.request
+// jclass BasicWorkFlow extends Object
+// jfield BasicWorkFlow logUtil commonStrings workFlowDoc workFlowName storeName
+var BasicWorkFlow__sinit: Int64 = 0;
+function BasicWorkFlow__clinit(): Int64 {
+    if BasicWorkFlow__sinit != 0 {
+        return 0;
+    }
+    BasicWorkFlow__sinit = 1;
+    Object__clinit();
+    return 0;
+}
+function BasicWorkFlow__initFields(v_this: Int64): Int64 {
+    BasicWorkFlow__uset_logUtil(v_this, LogUtil__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    BasicWorkFlow__uset_commonStrings(v_this, CommonStrings__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function BasicWorkFlow__init_0(v_this: Int64): Int64 {
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    BasicWorkFlow__initFields(v_this);
+    BasicWorkFlow__uset_workFlowName(v_this, jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()));
+    if jexc != 0 {
+        return 0;
+    }
+    BasicWorkFlow__uset_workFlowDoc(v_this, DomDocumentHelper__s_create_0());
+    if jexc != 0 {
+        return 0;
+    }
+    var l_workFlowNode: Int64 = jm_createElement_1__hU(BasicWorkFlow__uget_workFlowDoc(v_this), jgetf_WORKFLOW(WorkFlowData__s_getInstance_0()));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_appendChild_1__hO(BasicWorkFlow__uget_workFlowDoc(v_this), l_workFlowNode);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function BasicWorkFlow__new_0(): Int64 {
+    BasicWorkFlow__clinit();
+    var v_this: Int64 = jnew(jcid_BasicWorkFlow, jsize_BasicWorkFlow);
+    BasicWorkFlow__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function BasicWorkFlow__init_2(v_this: Int64, p_hashMap: Int64, p_pageContext: Int64): Int64 {
+    var l_hashMap: Int64 = p_hashMap;
+    var l_pageContext: Int64 = p_pageContext;
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    BasicWorkFlow__initFields(v_this);
+    var l_weblisketSession: Int64 = WeblisketSession__new_2(l_hashMap, l_pageContext);
+    if jexc != 0 {
+        return 0;
+    }
+    BasicWorkFlow__uset_storeName(v_this, jm_getStoreName_0(l_weblisketSession));
+    if jexc != 0 {
+        return 0;
+    }
+    var l_requestHashMap: Int64 = jm_toHashMap_0(RequestParams__new_1(l_pageContext));
+    if jexc != 0 {
+        return 0;
+    }
+    BasicWorkFlow__uset_workFlowName(v_this, jm_get_1__hS(l_requestHashMap, jgetf_NAME(WorkFlowData__s_getInstance_0())));
+    if jexc != 0 {
+        return 0;
+    }
+    BasicWorkFlow__uset_workFlowDoc(v_this, DomDocumentHelper__s_create_1__hO(jm_get_1__hS(l_requestHashMap, jgetf_DATA(WorkFlowData__s_getInstance_0()))));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function BasicWorkFlow__new_2(p_hashMap: Int64, p_pageContext: Int64): Int64 {
+    BasicWorkFlow__clinit();
+    var v_this: Int64 = jnew(jcid_BasicWorkFlow, jsize_BasicWorkFlow);
+    BasicWorkFlow__init_2(v_this, p_hashMap, p_pageContext);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function BasicWorkFlow__init_1(v_this: Int64, p_hashMap: Int64): Int64 {
+    var l_hashMap: Int64 = p_hashMap;
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    BasicWorkFlow__initFields(v_this);
+    BasicWorkFlow__uset_workFlowName(v_this, jm_get_1__hS(l_hashMap, jgetf_NAME(WorkFlowData__s_getInstance_0())));
+    if jexc != 0 {
+        return 0;
+    }
+    BasicWorkFlow__uset_storeName(v_this, jm_get_1__hS(l_hashMap, jgetf_NAME(StoreFrontData__s_getInstance_0())));
+    if jexc != 0 {
+        return 0;
+    }
+    BasicWorkFlow__uset_workFlowDoc(v_this, DomDocumentHelper__s_create_1__hO(jm_get_1__hS(l_hashMap, jgetf_DATA(WorkFlowData__s_getInstance_0()))));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function BasicWorkFlow__new_1(p_hashMap: Int64): Int64 {
+    BasicWorkFlow__clinit();
+    var v_this: Int64 = jnew(jcid_BasicWorkFlow, jsize_BasicWorkFlow);
+    BasicWorkFlow__init_1(v_this, p_hashMap);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function BasicWorkFlow__m_getName_0(v_this: Int64): Int64 {
+    return BasicWorkFlow__uget_workFlowName(v_this);
+}
+function BasicWorkFlow__m_getStoreName_0(v_this: Int64): Int64 {
+    return BasicWorkFlow__uget_storeName(v_this);
+}
+function BasicWorkFlow__m_getKey_0(v_this: Int64): Int64 {
+    return jm_getName_0(v_this);
+}
+function BasicWorkFlow__m_toVector_0(v_this: Int64): Int64 {
+    var l_values: Int64 = BasicArrayListD__new_0();
+    if jexc != 0 {
+        return 0;
+    }
+    jm_add_1__hS(l_values, BasicWorkFlow__uget_workFlowName(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_add_1__hS(l_values, BasicWorkFlow__uget_storeName(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_add_1__hS(l_values, XmlDocumentHelper__s_toString_1__hO(BasicWorkFlow__uget_workFlowDoc(v_this)));
+    if jexc != 0 {
+        return 0;
+    }
+    var l_calendar: Int64 = Calendar__s_getInstance_0();
+    if jexc != 0 {
+        return 0;
+    }
+    var l_time: Int64 = jr_newString1(jm_toString_0(Long__new_1(jm_getTimeInMillis_0(l_calendar))));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_add_1__hS(l_values, l_time);
+    if jexc != 0 {
+        return 0;
+    }
+    jm_add_1__hS(l_values, l_time);
+    if jexc != 0 {
+        return 0;
+    }
+    return l_values;
+}
+function BasicWorkFlow__m_toHashMap_0(v_this: Int64): Int64 {
+    var l_hashMap: Int64 = jm_createHashMap_0(StdUtil__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    jm_put_2__hSS(l_hashMap, jgetf_NAME(WorkFlowData__s_getInstance_0()), BasicWorkFlow__uget_workFlowName(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_put_2__hSS(l_hashMap, jgetf_NAME(StoreFrontData__s_getInstance_0()), BasicWorkFlow__uget_storeName(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_put_2__hSS(l_hashMap, jgetf_DATA(WorkFlowData__s_getInstance_0()), XmlDocumentHelper__s_toString_1__hO(BasicWorkFlow__uget_workFlowDoc(v_this)));
+    if jexc != 0 {
+        return 0;
+    }
+    var l_calendar: Int64 = Calendar__s_getInstance_0();
+    if jexc != 0 {
+        return 0;
+    }
+    var l_time: Int64 = jr_newString1(jm_toString_0(Long__new_1(jm_getTimeInMillis_0(l_calendar))));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_put_2__hSS(l_hashMap, jgetf_LASTMODIFIED(EntryData__s_getInstance_0()), l_time);
+    if jexc != 0 {
+        return 0;
+    }
+    return l_hashMap;
+}
+function BasicWorkFlow__m_toXmlNode_1__pO(v_this: Int64, p_document: Int64): Int64 {
+    var l_document: Int64 = p_document;
+    while true {
+        var l_hashMap: Int64 = jm_toHashMap_0(v_this);
+        if jexc != 0 {
+            break;
+        }
+        var l_keySet: Int64 = jm_keySet_0(l_hashMap);
+        if jexc != 0 {
+            break;
+        }
+        var l_node: Int64 = jm_createElement_1__hU(l_document, jgetf_WORKFLOW(WorkFlowData__s_getInstance_0()));
+        if jexc != 0 {
+            break;
+        }
+        var l_nameArray: Int64 = jm_toArray_0(l_keySet);
+        if jexc != 0 {
+            break;
+        }
+        var l_size: Int64 = jr_alen(l_nameArray);
+        {
+            var l_index: Int64 = 0;
+            var v_jfirst_N74795: Bool = true;
+            while true {
+                if !v_jfirst_N74795 {
+                    l_index = ji(l_index + 1);
+                }
+                v_jfirst_N74795 = false;
+                if !(l_index < l_size) {
+                    break;
+                }
+                var l_name: Int64 = jr_aget(l_nameArray, l_index);
+                if jexc != 0 {
+                    break;
+                }
+                var l_value: Int64 = jm_get_1__hS(l_hashMap, l_name);
+                if jexc != 0 {
+                    break;
+                }
+                jm_appendChild_1__hU(l_node, ModDomHelper__s_createNameValueNodes_3__hOSS(l_document, l_name, l_value));
+                if jexc != 0 {
+                    break;
+                }
+            }
+        }
+        if jexc != 0 {
+            break;
+        }
+        return l_node;
+    }
+    if jexc != 0 && jr_catch(jcid_Exception) {
+        var l_e: Int64 = jexc;
+        jexc = 0;
+        if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()))) {
+            jm_put_4__hSOSU(BasicWorkFlow__uget_logUtil(v_this), jgetf_EXCEPTION(BasicWorkFlow__uget_commonStrings(v_this)), v_this, jr_str(jr_lit("toXmlNode()")), l_e);
+            if jexc != 0 {
+                return 0;
+            }
+        }
+        return 0;
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function BasicWorkFlow__m_toXmlDoc_0(v_this: Int64): Int64 {
+    while true {
+        return BasicWorkFlow__uget_workFlowDoc(v_this);
+    }
+    if jexc != 0 && jr_catch(jcid_Exception) {
+        var l_e: Int64 = jexc;
+        jexc = 0;
+        if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()))) {
+            jm_put_4__hSOSU(BasicWorkFlow__uget_logUtil(v_this), jgetf_EXCEPTION(BasicWorkFlow__uget_commonStrings(v_this)), v_this, jr_str(jr_lit("toXmlDoc()")), l_e);
+            if jexc != 0 {
+                return 0;
+            }
+        }
+        return 0;
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function BasicWorkFlow__m_isValid_0(v_this: Int64): Int64 {
+    while true {
+        var l_returnBoolean: Int64 = 1;
+        if BasicWorkFlow__uget_workFlowName(v_this) == 0 {
+            l_returnBoolean = 0;
+        }
+        return l_returnBoolean;
+    }
+    if jexc != 0 && jr_catch(jcid_Exception) {
+        var l_e: Int64 = jexc;
+        jexc = 0;
+        if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()))) {
+            jm_put_4__hSOSU(BasicWorkFlow__uget_logUtil(v_this), jr_str(jr_lit("Failed to validate")), v_this, jgetf_IS_VALID(BasicWorkFlow__uget_commonStrings(v_this)), l_e);
+            if jexc != 0 {
+                return 0;
+            }
+        }
+        return 0;
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function BasicWorkFlow__m_validationInfo_0(v_this: Int64): Int64 {
+    while true {
+        var l_stringBuffer: Int64 = StringMaker__new_0();
+        if jexc != 0 {
+            break;
+        }
+        if BasicWorkFlow__uget_workFlowName(v_this) == 0 {
+            jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("No WorkFlow name specified.")));
+            if jexc != 0 {
+                break;
+            }
+        }
+        return jm_toString_0(l_stringBuffer);
+    }
+    if jexc != 0 && jr_catch(jcid_Exception) {
+        var l_e: Int64 = jexc;
+        jexc = 0;
+        if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0()))) {
+            jm_put_4__hSOSU(BasicWorkFlow__uget_logUtil(v_this), jr_str(jr_lit("Failed to generate validation error info")), v_this, jr_str(jr_lit("validationInfo()")), l_e);
+            if jexc != 0 {
+                return 0;
+            }
+        }
+        return jr_str(jr_lit("Error Getting Validation Info"));
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function BasicWorkFlow__m_toValidationInfoDoc_0(v_this: Int64): Int64 {
+    return 0;
+}
+function BasicWorkFlow__m_toValidationInfoNode_1__pO(v_this: Int64, p_document: Int64): Int64 {
+    var l_document: Int64 = p_document;
+    return 0;
+}
+

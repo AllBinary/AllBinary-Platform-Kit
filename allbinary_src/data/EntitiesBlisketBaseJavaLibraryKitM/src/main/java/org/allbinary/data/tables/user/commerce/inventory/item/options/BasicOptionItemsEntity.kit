@@ -1,0 +1,142 @@
+// jpackage org.allbinary.data.tables.user.commerce.inventory.item.options
+// jclass BasicOptionItemsEntity extends AbSqlBean implements BasicOptionItemsEntityInterface
+// jfield BasicOptionItemsEntity logUtil basicItemData tableName
+var BasicOptionItemsEntity__sinit: Int64 = 0;
+function BasicOptionItemsEntity__clinit(): Int64 {
+    if BasicOptionItemsEntity__sinit != 0 {
+        return 0;
+    }
+    BasicOptionItemsEntity__sinit = 1;
+    AbSqlBean__clinit();
+    return 0;
+}
+function BasicOptionItemsEntity__initFields(v_this: Int64): Int64 {
+    BasicOptionItemsEntity__uset_logUtil(v_this, LogUtil__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    BasicOptionItemsEntity__uset_basicItemData(v_this, BasicItemData__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    BasicOptionItemsEntity__uset_tableName(v_this, jr_str(jr_lit("basicoptionitems")));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function BasicOptionItemsEntity__init_0(v_this: Int64): Int64 {
+    AbSqlBean__init_1(v_this, InventoryDbInitInfo__new_0());
+    if jexc != 0 {
+        return 0;
+    }
+    BasicOptionItemsEntity__initFields(v_this);
+    jm_setTableName_1__hS(v_this, BasicOptionItemsEntity__uget_tableName(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function BasicOptionItemsEntity__new_0(): Int64 {
+    BasicOptionItemsEntity__clinit();
+    var v_this: Int64 = jnew(jcid_BasicOptionItemsEntity, jsize_BasicOptionItemsEntity);
+    BasicOptionItemsEntity__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function BasicOptionItemsEntity__m_insert_1__pO(v_this: Int64, p_values: Int64): Int64 {
+    var l_values: Int64 = p_values;
+    while true {
+        AbSqlBean__m_insert_1__hO(v_this, l_values);
+        if jexc != 0 {
+            break;
+        }
+        if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0()))) {
+            jm_putF_3__hSOU(BasicOptionItemsEntity__uget_logUtil(v_this), jgetf_SUCCESS(BasicOptionItemsEntity__uget_commonStrings(v_this)), v_this, BasicOptionItemsEntity__uget_INSERT(v_this));
+            if jexc != 0 {
+                break;
+            }
+        }
+        break;
+    }
+    if jexc != 0 && jr_catch(jcid_Exception) {
+        var l_e: Int64 = jexc;
+        jexc = 0;
+        if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0()))) {
+            jm_put_4__hSOUU(BasicOptionItemsEntity__uget_logUtil(v_this), jgetf_FAILURE(BasicOptionItemsEntity__uget_commonStrings(v_this)), v_this, BasicOptionItemsEntity__uget_INSERT(v_this), l_e);
+            if jexc != 0 {
+                return 0;
+            }
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function BasicOptionItemsEntity__m_delete_1__pS(v_this: Int64, p_value: Int64): Int64 {
+    var l_value: Int64 = p_value;
+    while true {
+        AbSqlBean__m_deleteWhere_2__hSS(v_this, jgetf_ID(BasicOptionItemsEntity__uget_basicItemData(v_this)), l_value);
+        if jexc != 0 {
+            break;
+        }
+        if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0()))) {
+            jm_putF_3__hSOS(BasicOptionItemsEntity__uget_logUtil(v_this), jgetf_SUCCESS(BasicOptionItemsEntity__uget_commonStrings(v_this)), v_this, jgetf_delete(BasicOptionItemsEntity__uget_commonStrings(v_this)));
+            if jexc != 0 {
+                break;
+            }
+        }
+        break;
+    }
+    if jexc != 0 && jr_catch(jcid_Exception) {
+        var l_e: Int64 = jexc;
+        jexc = 0;
+        if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0()))) {
+            jm_put_4__hSOSU(BasicOptionItemsEntity__uget_logUtil(v_this), jgetf_FAILURE(BasicOptionItemsEntity__uget_commonStrings(v_this)), v_this, jgetf_delete(BasicOptionItemsEntity__uget_commonStrings(v_this)), l_e);
+            if jexc != 0 {
+                return 0;
+            }
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function BasicOptionItemsEntity__m_createTableStatement_0(v_this: Int64): Int64 {
+    var l_stringBuffer: Int64 = StringMaker__new_0();
+    if jexc != 0 {
+        return 0;
+    }
+    jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(l_stringBuffer, jgetf_CREATE_TABLE(BasicOptionItemsEntity__uget_sqlStrings(v_this))), BasicOptionItemsEntity__uget_tableName(v_this)), jgetf_START(BasicOptionItemsEntity__uget_sqlStrings(v_this))), jgetf_ID(BasicOptionItemsEntity__uget_basicItemData(v_this))), jgetf_MAX_BIG_INT_UNSIGNED_NOT_NULL(BasicOptionItemsEntity__uget_sqlTypeStrings(v_this)));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(l_stringBuffer, BasicOptionItemData__sget_OPTION_ONE_TITLE()), jgetf_MAX_CHAR_COLUMN_NOT_NULL(BasicOptionItemsEntity__uget_sqlTypeStrings(v_this))), BasicOptionItemData__sget_DEFAULT_OPTION_ITEM()), jgetf_MAX_BIG_INT_UNSIGNED_NOT_NULL(BasicOptionItemsEntity__uget_sqlTypeStrings(v_this))), BasicOptionItemData__sget_DEFAULT_OPTION_VALUE()), jgetf_MAX_CHAR_COLUMN_NOT_NULL(BasicOptionItemsEntity__uget_sqlTypeStrings(v_this)));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(l_stringBuffer, BasicOptionItemData__sget_OPTION_ONE_ONE_ITEM()), jgetf_MAX_BIG_INT_UNSIGNED_NOT_NULL(BasicOptionItemsEntity__uget_sqlTypeStrings(v_this))), BasicOptionItemData__sget_OPTION_ONE_ONE_VALUE()), jgetf_MAX_CHAR_COLUMN_NOT_NULL(BasicOptionItemsEntity__uget_sqlTypeStrings(v_this))), BasicOptionItemData__sget_OPTION_ONE_TWO_ITEM()), jgetf_MAX_BIG_INT_UNSIGNED_NOT_NULL(BasicOptionItemsEntity__uget_sqlTypeStrings(v_this))), BasicOptionItemData__sget_OPTION_ONE_TWO_VALUE()), jgetf_MAX_CHAR_COLUMN_NOT_NULL(BasicOptionItemsEntity__uget_sqlTypeStrings(v_this))), BasicOptionItemData__sget_OPTION_ONE_THREE_ITEM()), jgetf_MAX_BIG_INT_UNSIGNED_NOT_NULL(BasicOptionItemsEntity__uget_sqlTypeStrings(v_this))), BasicOptionItemData__sget_OPTION_ONE_THREE_VALUE()), jgetf_MAX_CHAR_COLUMN_NOT_NULL(BasicOptionItemsEntity__uget_sqlTypeStrings(v_this))), BasicOptionItemData__sget_OPTION_ONE_FOUR_ITEM()), jgetf_MAX_BIG_INT_UNSIGNED_NOT_NULL(BasicOptionItemsEntity__uget_sqlTypeStrings(v_this))), BasicOptionItemData__sget_OPTION_ONE_FOUR_VALUE()), jgetf_MAX_CHAR_COLUMN_NOT_NULL(BasicOptionItemsEntity__uget_sqlTypeStrings(v_this))), BasicOptionItemData__sget_OPTION_ONE_FIVE_ITEM()), jgetf_MAX_BIG_INT_UNSIGNED_NOT_NULL(BasicOptionItemsEntity__uget_sqlTypeStrings(v_this))), BasicOptionItemData__sget_OPTION_ONE_FIVE_VALUE()), jgetf_MAX_CHAR_COLUMN_NOT_NULL(BasicOptionItemsEntity__uget_sqlTypeStrings(v_this))), BasicOptionItemData__sget_OPTION_ONE_SIX_ITEM()), jgetf_MAX_BIG_INT_UNSIGNED_NOT_NULL(BasicOptionItemsEntity__uget_sqlTypeStrings(v_this))), BasicOptionItemData__sget_OPTION_ONE_SIX_VALUE()), jgetf_MAX_CHAR_COLUMN_NOT_NULL(BasicOptionItemsEntity__uget_sqlTypeStrings(v_this))), BasicOptionItemData__sget_OPTION_ONE_SEVEN_ITEM()), jgetf_MAX_BIG_INT_UNSIGNED_NOT_NULL(BasicOptionItemsEntity__uget_sqlTypeStrings(v_this))), BasicOptionItemData__sget_OPTION_ONE_SEVEN_VALUE()), jgetf_MAX_CHAR_COLUMN_NOT_NULL(BasicOptionItemsEntity__uget_sqlTypeStrings(v_this))), BasicOptionItemData__sget_OPTION_ONE_EIGHT_ITEM()), jgetf_MAX_BIG_INT_UNSIGNED_NOT_NULL(BasicOptionItemsEntity__uget_sqlTypeStrings(v_this))), BasicOptionItemData__sget_OPTION_ONE_EIGHT_VALUE()), jgetf_MAX_CHAR_COLUMN_NOT_NULL(BasicOptionItemsEntity__uget_sqlTypeStrings(v_this))), BasicOptionItemData__sget_OPTION_ONE_NINE_ITEM()), jgetf_MAX_BIG_INT_UNSIGNED_NOT_NULL(BasicOptionItemsEntity__uget_sqlTypeStrings(v_this))), BasicOptionItemData__sget_OPTION_ONE_NINE_VALUE()), jgetf_MAX_CHAR_COLUMN_NOT_NULL(BasicOptionItemsEntity__uget_sqlTypeStrings(v_this))), jgetf_TIMECREATED(EntryData__s_getInstance_0())), jgetf_MAX_BIG_INT_UNSIGNED_NOT_NULL(BasicOptionItemsEntity__uget_sqlTypeStrings(v_this))), jgetf_LASTMODIFIED(EntryData__s_getInstance_0())), jgetf_MAX_BIG_INT_UNSIGNED_NOT_NULL(BasicOptionItemsEntity__uget_sqlTypeStrings(v_this))), jgetf_PRIMARY_KEY(BasicOptionItemsEntity__uget_sqlStrings(v_this))), jgetf_ID(BasicOptionItemsEntity__uget_basicItemData(v_this))), jgetf_END(BasicOptionItemsEntity__uget_sqlStrings(v_this)));
+    if jexc != 0 {
+        return 0;
+    }
+    return jm_toString_0(l_stringBuffer);
+}
+function BasicOptionItemsEntity__m_createTable_0(v_this: Int64): Int64 {
+    return AbSqlBean__m_createTable_1__hO(v_this, jm_createTableStatement_0(v_this));
+}
+function BasicOptionItemsEntity__m_update_1__pO(v_this: Int64, p_updatedValues: Int64): Int64 {
+    var l_updatedValues: Int64 = p_updatedValues;
+    AbSqlBean__m_updateWhere_3__hSOO(v_this, jgetf_ID(BasicOptionItemsEntity__uget_basicItemData(v_this)), jm_get_1__hS(l_updatedValues, jgetf_ID(BasicOptionItemsEntity__uget_basicItemData(v_this))), l_updatedValues);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function BasicOptionItemsEntity__m_dropTable_0(v_this: Int64): Int64 {
+    return AbSqlBean__m_dropTable_0(v_this);
+}
+

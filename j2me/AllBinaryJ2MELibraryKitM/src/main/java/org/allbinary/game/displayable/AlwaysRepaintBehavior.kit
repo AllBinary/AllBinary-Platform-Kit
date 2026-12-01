@@ -1,0 +1,82 @@
+// jpackage org.allbinary.game.displayable
+// jclass AlwaysRepaintBehavior extends RepaintBehavior
+// jfield AlwaysRepaintBehavior NAME
+var AlwaysRepaintBehavior__sinit: Int64 = 0;
+var AlwaysRepaintBehavior__sv_instanceC: Int64 = 0;
+function AlwaysRepaintBehavior__sget_instanceC(): Int64 {
+    AlwaysRepaintBehavior__clinit();
+    return AlwaysRepaintBehavior__sv_instanceC;
+}
+function AlwaysRepaintBehavior__sset_instanceC(v_v: Int64): Int64 {
+    AlwaysRepaintBehavior__clinit();
+    AlwaysRepaintBehavior__sv_instanceC = v_v;
+    return v_v;
+}
+function AlwaysRepaintBehavior__clinit(): Int64 {
+    if AlwaysRepaintBehavior__sinit != 0 {
+        return 0;
+    }
+    AlwaysRepaintBehavior__sinit = 1;
+    RepaintBehavior__clinit();
+    AlwaysRepaintBehavior__sv_instanceC = AlwaysRepaintBehavior__new_0();
+    return 0;
+}
+function AlwaysRepaintBehavior__initFields(v_this: Int64): Int64 {
+    AlwaysRepaintBehavior__uset_NAME(v_this, jr_str(jr_lit("AlwaysRepaintBehavior")));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function AlwaysRepaintBehavior__init_0(v_this: Int64): Int64 {
+    RepaintBehavior__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return AlwaysRepaintBehavior__initFields(v_this);
+}
+function AlwaysRepaintBehavior__new_0(): Int64 {
+    AlwaysRepaintBehavior__clinit();
+    var v_this: Int64 = jnew(jcid_AlwaysRepaintBehavior, jsize_AlwaysRepaintBehavior);
+    AlwaysRepaintBehavior__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function AlwaysRepaintBehavior__s_getInstance_0(): Int64 {
+    AlwaysRepaintBehavior__clinit();
+    return AlwaysRepaintBehavior__sget_instanceC();
+}
+function AlwaysRepaintBehavior__m_repaint_1__pO(v_this: Int64, p_canvas: Int64): Int64 {
+    var l_canvas: Int64 = p_canvas;
+    var l_features: Int64 = Features__s_getInstance_0();
+    if jexc != 0 {
+        return 0;
+    }
+    var l_openGLFeatureFactory: Int64 = OpenGLFeatureFactory__s_getInstance_0();
+    if jexc != 0 {
+        return 0;
+    }
+    if jt(jm_isFeature_1__hU(l_features, jgetf_OPENGL(l_openGLFeatureFactory))) {
+        jm_process_0(DisplayInfoSingleton__s_getInstance_0());
+        if jexc != 0 {
+            return 0;
+        }
+    } else {
+        var l_thread: Int64 = Thread__new_2(RepaintRunnable__new_1(l_canvas), AlwaysRepaintBehavior__uget_NAME(v_this));
+        if jexc != 0 {
+            return 0;
+        }
+        jm_start_0(l_thread);
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    return 0;
+}
+function AlwaysRepaintBehavior__m_onChangeRepaint_1__pO(v_this: Int64, p_canvas: Int64): Int64 {
+    var l_canvas: Int64 = p_canvas;
+    return 0;
+}
+

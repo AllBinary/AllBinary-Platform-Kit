@@ -1,0 +1,333 @@
+// jpackage admin.taghelpers
+// jclass BasicGroupItemsRequestHelper extends ModifyTable
+// jfield BasicGroupItemsRequestHelper logUtil basicItemData request id itemOne itemTwo itemThree itemFour itemFive itemSix itemSeven itemEight itemNine itemTen timeEntered lastModified
+var BasicGroupItemsRequestHelper__sinit: Int64 = 0;
+function BasicGroupItemsRequestHelper__clinit(): Int64 {
+    if BasicGroupItemsRequestHelper__sinit != 0 {
+        return 0;
+    }
+    BasicGroupItemsRequestHelper__sinit = 1;
+    ModifyTable__clinit();
+    return 0;
+}
+function BasicGroupItemsRequestHelper__initFields(v_this: Int64): Int64 {
+    BasicGroupItemsRequestHelper__uset_logUtil(v_this, LogUtil__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    BasicGroupItemsRequestHelper__uset_basicItemData(v_this, BasicItemData__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function BasicGroupItemsRequestHelper__init_2(v_this: Int64, p_hashMap: Int64, p_pageContext: Int64): Int64 {
+    var l_hashMap: Int64 = p_hashMap;
+    var l_pageContext: Int64 = p_pageContext;
+    ModifyTable__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    BasicGroupItemsRequestHelper__initFields(v_this);
+    BasicGroupItemsRequestHelper__uset_request(v_this, jm_getRequest_0(l_pageContext));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_getFormData_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function BasicGroupItemsRequestHelper__new_2(p_hashMap: Int64, p_pageContext: Int64): Int64 {
+    BasicGroupItemsRequestHelper__clinit();
+    var v_this: Int64 = jnew(jcid_BasicGroupItemsRequestHelper, jsize_BasicGroupItemsRequestHelper);
+    BasicGroupItemsRequestHelper__init_2(v_this, p_hashMap, p_pageContext);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function BasicGroupItemsRequestHelper__m_getFormData_0(v_this: Int64): Int64 {
+    BasicGroupItemsRequestHelper__uset_id(v_this, jm_getParameter_1__hS(BasicGroupItemsRequestHelper__uget_request(v_this), jgetf_ID(BasicGroupItemsRequestHelper__uget_basicItemData(v_this))));
+    if jexc != 0 {
+        return 0;
+    }
+    BasicGroupItemsRequestHelper__uset_itemOne(v_this, jm_getParameter_1__hS(BasicGroupItemsRequestHelper__uget_request(v_this), BasicGroupItemData__sget_ITEM_ONE()));
+    if jexc != 0 {
+        return 0;
+    }
+    BasicGroupItemsRequestHelper__uset_itemTwo(v_this, jm_getParameter_1__hS(BasicGroupItemsRequestHelper__uget_request(v_this), BasicGroupItemData__sget_ITEM_TWO()));
+    if jexc != 0 {
+        return 0;
+    }
+    BasicGroupItemsRequestHelper__uset_itemThree(v_this, jm_getParameter_1__hS(BasicGroupItemsRequestHelper__uget_request(v_this), BasicGroupItemData__sget_ITEM_THREE()));
+    if jexc != 0 {
+        return 0;
+    }
+    BasicGroupItemsRequestHelper__uset_itemFour(v_this, jm_getParameter_1__hS(BasicGroupItemsRequestHelper__uget_request(v_this), BasicGroupItemData__sget_ITEM_FOUR()));
+    if jexc != 0 {
+        return 0;
+    }
+    BasicGroupItemsRequestHelper__uset_itemFive(v_this, jm_getParameter_1__hS(BasicGroupItemsRequestHelper__uget_request(v_this), BasicGroupItemData__sget_ITEM_FIVE()));
+    if jexc != 0 {
+        return 0;
+    }
+    BasicGroupItemsRequestHelper__uset_itemSix(v_this, jm_getParameter_1__hS(BasicGroupItemsRequestHelper__uget_request(v_this), BasicGroupItemData__sget_ITEM_SIX()));
+    if jexc != 0 {
+        return 0;
+    }
+    BasicGroupItemsRequestHelper__uset_itemSeven(v_this, jm_getParameter_1__hS(BasicGroupItemsRequestHelper__uget_request(v_this), BasicGroupItemData__sget_ITEM_SEVEN()));
+    if jexc != 0 {
+        return 0;
+    }
+    BasicGroupItemsRequestHelper__uset_itemEight(v_this, jm_getParameter_1__hS(BasicGroupItemsRequestHelper__uget_request(v_this), BasicGroupItemData__sget_ITEM_EIGHT()));
+    if jexc != 0 {
+        return 0;
+    }
+    BasicGroupItemsRequestHelper__uset_itemNine(v_this, jm_getParameter_1__hS(BasicGroupItemsRequestHelper__uget_request(v_this), BasicGroupItemData__sget_ITEM_NINE()));
+    if jexc != 0 {
+        return 0;
+    }
+    BasicGroupItemsRequestHelper__uset_itemTen(v_this, jm_getParameter_1__hS(BasicGroupItemsRequestHelper__uget_request(v_this), BasicGroupItemData__sget_ITEM_TEN()));
+    if jexc != 0 {
+        return 0;
+    }
+    BasicGroupItemsRequestHelper__uset_timeEntered(v_this, jm_getParameter_1__hS(BasicGroupItemsRequestHelper__uget_request(v_this), jgetf_TIMECREATED(EntryData__s_getInstance_0())));
+    if jexc != 0 {
+        return 0;
+    }
+    BasicGroupItemsRequestHelper__uset_lastModified(v_this, jm_getParameter_1__hS(BasicGroupItemsRequestHelper__uget_request(v_this), jgetf_LASTMODIFIED(EntryData__s_getInstance_0())));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function BasicGroupItemsRequestHelper__m_getHashMap_0(v_this: Int64): Int64 {
+    var l_values: Int64 = jm_createHashMap_0(StdUtil__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    jm_put_2__hSS(l_values, jgetf_ID(BasicGroupItemsRequestHelper__uget_basicItemData(v_this)), BasicGroupItemsRequestHelper__uget_id(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_put_2__hSS(l_values, BasicGroupItemData__sget_ITEM_ONE(), BasicGroupItemsRequestHelper__uget_itemOne(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_put_2__hSS(l_values, BasicGroupItemData__sget_ITEM_TWO(), BasicGroupItemsRequestHelper__uget_itemTwo(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_put_2__hSS(l_values, BasicGroupItemData__sget_ITEM_THREE(), BasicGroupItemsRequestHelper__uget_itemThree(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_put_2__hSS(l_values, BasicGroupItemData__sget_ITEM_FOUR(), BasicGroupItemsRequestHelper__uget_itemFour(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_put_2__hSS(l_values, BasicGroupItemData__sget_ITEM_FIVE(), BasicGroupItemsRequestHelper__uget_itemFive(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_put_2__hSS(l_values, BasicGroupItemData__sget_ITEM_SIX(), BasicGroupItemsRequestHelper__uget_itemSix(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_put_2__hSS(l_values, BasicGroupItemData__sget_ITEM_SEVEN(), BasicGroupItemsRequestHelper__uget_itemSeven(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_put_2__hSS(l_values, BasicGroupItemData__sget_ITEM_EIGHT(), BasicGroupItemsRequestHelper__uget_itemEight(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_put_2__hSS(l_values, BasicGroupItemData__sget_ITEM_NINE(), BasicGroupItemsRequestHelper__uget_itemNine(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_put_2__hSS(l_values, BasicGroupItemData__sget_ITEM_TEN(), BasicGroupItemsRequestHelper__uget_itemTen(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    var l_calendar: Int64 = Calendar__s_getInstance_0();
+    if jexc != 0 {
+        return 0;
+    }
+    var l_time: Int64 = jr_newString1(jm_toString_0(Long__new_1(jm_getTimeInMillis_0(l_calendar))));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_put_2__hSS(l_values, jgetf_LASTMODIFIED(EntryData__s_getInstance_0()), l_time);
+    if jexc != 0 {
+        return 0;
+    }
+    return l_values;
+}
+function BasicGroupItemsRequestHelper__m_insert_0(v_this: Int64): Int64 {
+    while true {
+        var l_calendar: Int64 = Calendar__s_getInstance_0();
+        if jexc != 0 {
+            break;
+        }
+        var l_time: Int64 = jr_newString1(jm_toString_0(Long__new_1(jm_getTimeInMillis_0(l_calendar))));
+        if jexc != 0 {
+            break;
+        }
+        var l_values: Int64 = BasicArrayListD__new_0();
+        if jexc != 0 {
+            break;
+        }
+        jm_add_1__hS(l_values, BasicGroupItemsRequestHelper__uget_id(v_this));
+        if jexc != 0 {
+            break;
+        }
+        jm_add_1__hS(l_values, BasicGroupItemsRequestHelper__uget_itemOne(v_this));
+        if jexc != 0 {
+            break;
+        }
+        jm_add_1__hS(l_values, BasicGroupItemsRequestHelper__uget_itemTwo(v_this));
+        if jexc != 0 {
+            break;
+        }
+        jm_add_1__hS(l_values, BasicGroupItemsRequestHelper__uget_itemThree(v_this));
+        if jexc != 0 {
+            break;
+        }
+        jm_add_1__hS(l_values, BasicGroupItemsRequestHelper__uget_itemFour(v_this));
+        if jexc != 0 {
+            break;
+        }
+        jm_add_1__hS(l_values, BasicGroupItemsRequestHelper__uget_itemFive(v_this));
+        if jexc != 0 {
+            break;
+        }
+        jm_add_1__hS(l_values, BasicGroupItemsRequestHelper__uget_itemSix(v_this));
+        if jexc != 0 {
+            break;
+        }
+        jm_add_1__hS(l_values, BasicGroupItemsRequestHelper__uget_itemSeven(v_this));
+        if jexc != 0 {
+            break;
+        }
+        jm_add_1__hS(l_values, BasicGroupItemsRequestHelper__uget_itemEight(v_this));
+        if jexc != 0 {
+            break;
+        }
+        jm_add_1__hS(l_values, BasicGroupItemsRequestHelper__uget_itemNine(v_this));
+        if jexc != 0 {
+            break;
+        }
+        jm_add_1__hS(l_values, BasicGroupItemsRequestHelper__uget_itemTen(v_this));
+        if jexc != 0 {
+            break;
+        }
+        jm_add_1__hS(l_values, l_time);
+        if jexc != 0 {
+            break;
+        }
+        jm_add_1__hS(l_values, l_time);
+        if jexc != 0 {
+            break;
+        }
+        jm_insert_1__hO(jm_getBasicGroupItemsEntityInstance_0(BasicGroupItemsEntityFactory__s_getInstance_0()), l_values);
+        if jexc != 0 {
+            break;
+        }
+        var l_success: Int64 = jr_concat(jr_concat(jr_str(jr_lit("Successfully inserted ")), BasicGroupItemsRequestHelper__uget_id(v_this)), jr_str(jr_lit(" into items table")));
+        if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0()))) {
+            jm_putF_3__hSOS(BasicGroupItemsRequestHelper__uget_logUtil(v_this), l_success, v_this, jr_str(jr_lit("insert()")));
+            if jexc != 0 {
+                break;
+            }
+        }
+        return l_success;
+    }
+    if jexc != 0 && jr_catch(jcid_Exception) {
+        var l_e: Int64 = jexc;
+        jexc = 0;
+        var l_error: Int64 = jr_concat(jr_concat(jr_str(jr_lit("Failed to insert ")), BasicGroupItemsRequestHelper__uget_id(v_this)), jr_str(jr_lit(" into items table")));
+        if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()))) {
+            jm_put_4__hSOSU(BasicGroupItemsRequestHelper__uget_logUtil(v_this), jgetf_EXCEPTION(BasicGroupItemsRequestHelper__uget_commonStrings(v_this)), v_this, jr_str(jr_lit("inserts()")), l_e);
+            if jexc != 0 {
+                return 0;
+            }
+        }
+        return l_error;
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function BasicGroupItemsRequestHelper__m_delete_0(v_this: Int64): Int64 {
+    while true {
+        jm_delete_1__hS(jm_getBasicGroupItemsEntityInstance_0(BasicGroupItemsEntityFactory__s_getInstance_0()), BasicGroupItemsRequestHelper__uget_id(v_this));
+        if jexc != 0 {
+            break;
+        }
+        var l_success: Int64 = jr_str(jr_lit("Successfully deleted"));
+        if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0()))) {
+            jm_putF_3__hSOS(BasicGroupItemsRequestHelper__uget_logUtil(v_this), l_success, v_this, jr_str(jr_lit("delete()")));
+            if jexc != 0 {
+                break;
+            }
+        }
+        return l_success;
+    }
+    if jexc != 0 && jr_catch(jcid_Exception) {
+        var l_e: Int64 = jexc;
+        jexc = 0;
+        var l_error: Int64 = jr_str(jr_lit("Failed to delete"));
+        if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()))) {
+            jm_put_4__hSOSU(BasicGroupItemsRequestHelper__uget_logUtil(v_this), jgetf_EXCEPTION(BasicGroupItemsRequestHelper__uget_commonStrings(v_this)), v_this, jr_str(jr_lit("delete()")), l_e);
+            if jexc != 0 {
+                return 0;
+            }
+        }
+        return l_error;
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function BasicGroupItemsRequestHelper__m_update_0(v_this: Int64): Int64 {
+    while true {
+        var l_success: Int64 = jr_str(jr_lit("Update Pricing Successful"));
+        var l_values: Int64 = jm_getHashMap_0(v_this);
+        if jexc != 0 {
+            break;
+        }
+        jm_update_1__hO(jm_getBasicGroupItemsEntityInstance_0(BasicGroupItemsEntityFactory__s_getInstance_0()), l_values);
+        if jexc != 0 {
+            break;
+        }
+        if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0()))) {
+            jm_putF_3__hSOS(BasicGroupItemsRequestHelper__uget_logUtil(v_this), jm_toString_0(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), BasicGroupItemsRequestHelper__uget_id(v_this)), jgetf_SPACE(CommonSeps__s_getInstance_0())), l_success)), v_this, jr_str(jr_lit("update()")));
+            if jexc != 0 {
+                break;
+            }
+        }
+        return l_success;
+    }
+    if jexc != 0 && jr_catch(jcid_Exception) {
+        var l_e: Int64 = jexc;
+        jexc = 0;
+        var l_error: Int64 = jr_concat(jr_str(jr_lit("Failed to update: ")), BasicGroupItemsRequestHelper__uget_id(v_this));
+        if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()))) {
+            jm_put_4__hSOSU(BasicGroupItemsRequestHelper__uget_logUtil(v_this), jgetf_EXCEPTION(BasicGroupItemsRequestHelper__uget_commonStrings(v_this)), v_this, jr_str(jr_lit("update()")), l_e);
+            if jexc != 0 {
+                return 0;
+            }
+        }
+        return l_error;
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+

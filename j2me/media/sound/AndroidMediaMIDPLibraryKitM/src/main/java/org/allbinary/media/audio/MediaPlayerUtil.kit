@@ -1,0 +1,72 @@
+// jpackage org.allbinary.media.audio
+// jclass MediaPlayerUtil extends Object
+// jfield MediaPlayerUtil logUtil
+var MediaPlayerUtil__sinit: Int64 = 0;
+var MediaPlayerUtil__sv_instance: Int64 = 0;
+function MediaPlayerUtil__sget_instance(): Int64 {
+    MediaPlayerUtil__clinit();
+    return MediaPlayerUtil__sv_instance;
+}
+function MediaPlayerUtil__sset_instance(v_v: Int64): Int64 {
+    MediaPlayerUtil__clinit();
+    MediaPlayerUtil__sv_instance = v_v;
+    return v_v;
+}
+function MediaPlayerUtil__clinit(): Int64 {
+    if MediaPlayerUtil__sinit != 0 {
+        return 0;
+    }
+    MediaPlayerUtil__sinit = 1;
+    Object__clinit();
+    MediaPlayerUtil__sv_instance = MediaPlayerUtil__new_0();
+    return 0;
+}
+function MediaPlayerUtil__initFields(v_this: Int64): Int64 {
+    MediaPlayerUtil__uset_logUtil(v_this, LogUtil__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function MediaPlayerUtil__init_0(v_this: Int64): Int64 {
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return MediaPlayerUtil__initFields(v_this);
+}
+function MediaPlayerUtil__new_0(): Int64 {
+    MediaPlayerUtil__clinit();
+    var v_this: Int64 = jnew(jcid_MediaPlayerUtil, jsize_MediaPlayerUtil);
+    MediaPlayerUtil__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function MediaPlayerUtil__s_getInstance_0(): Int64 {
+    MediaPlayerUtil__clinit();
+    return MediaPlayerUtil__sget_instance();
+}
+function MediaPlayerUtil__m_waitForMediaPlayer_1__pO(v_this: Int64, p_mediaPlayer: Int64): Int64 {
+    var l_mediaPlayer: Int64 = p_mediaPlayer;
+    var l_MESSAGE: Int64 = jr_str(jr_lit("Not Stopped Waiting"));
+    var l_METHOD_NAME: Int64 = jr_str(jr_lit("wait"));
+    var l_index: Int64 = 0;
+    while jt(jm_isPlaying_0(l_mediaPlayer)) && l_index < 50 {
+        jm_putF_3__hSOS(MediaPlayerUtil__uget_logUtil(v_this), l_MESSAGE, v_this, l_METHOD_NAME);
+        if jexc != 0 {
+            break;
+        }
+        Thread__s_sleep_1__hI(100);
+        if jexc != 0 {
+            break;
+        }
+        l_index = ji(l_index + 1);
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+

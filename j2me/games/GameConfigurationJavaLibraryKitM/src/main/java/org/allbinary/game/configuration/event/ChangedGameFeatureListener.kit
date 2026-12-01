@@ -1,0 +1,50 @@
+// jpackage org.allbinary.game.configuration.event
+// jclass ChangedGameFeatureListener extends BaseChangedGameFeatureListener
+var ChangedGameFeatureListener__sinit: Int64 = 0;
+var ChangedGameFeatureListener__sv_gameFeatureListener: Int64 = 0;
+function ChangedGameFeatureListener__sget_gameFeatureListener(): Int64 {
+    ChangedGameFeatureListener__clinit();
+    return ChangedGameFeatureListener__sv_gameFeatureListener;
+}
+function ChangedGameFeatureListener__sset_gameFeatureListener(v_v: Int64): Int64 {
+    ChangedGameFeatureListener__clinit();
+    ChangedGameFeatureListener__sv_gameFeatureListener = v_v;
+    return v_v;
+}
+function ChangedGameFeatureListener__clinit(): Int64 {
+    if ChangedGameFeatureListener__sinit != 0 {
+        return 0;
+    }
+    ChangedGameFeatureListener__sinit = 1;
+    BaseChangedGameFeatureListener__clinit();
+    ChangedGameFeatureListener__sv_gameFeatureListener = ChangedGameFeatureListener__new_0();
+    return 0;
+}
+function ChangedGameFeatureListener__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function ChangedGameFeatureListener__init_0(v_this: Int64): Int64 {
+    BaseChangedGameFeatureListener__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return ChangedGameFeatureListener__initFields(v_this);
+}
+function ChangedGameFeatureListener__new_0(): Int64 {
+    ChangedGameFeatureListener__clinit();
+    var v_this: Int64 = jnew(jcid_ChangedGameFeatureListener, jsize_ChangedGameFeatureListener);
+    ChangedGameFeatureListener__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function ChangedGameFeatureListener__s_getInstance_0(): Int64 {
+    ChangedGameFeatureListener__clinit();
+    return ChangedGameFeatureListener__sget_gameFeatureListener();
+}
+function ChangedGameFeatureListener__m_isChangedGameConfiguration_1__pO(v_this: Int64, p_gameConfiguration: Int64): Int64 {
+    var l_gameConfiguration: Int64 = p_gameConfiguration;
+    return jm_contains_1__hO(ChangedGameFeatureListener__uget_list(v_this), l_gameConfiguration);
+}
+

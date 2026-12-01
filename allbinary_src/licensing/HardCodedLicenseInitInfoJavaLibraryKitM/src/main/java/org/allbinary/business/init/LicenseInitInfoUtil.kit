@@ -1,0 +1,91 @@
+// jpackage org.allbinary.business.init
+// jclass LicenseInitInfoUtil extends Object
+// jfield LicenseInitInfoUtil INITFILENAME ABOUT PRIVACY_POLICY OFFICIAL_ALLBINARY_SERVICES_SERVER
+var LicenseInitInfoUtil__sinit: Int64 = 0;
+var LicenseInitInfoUtil__sv_instance: Int64 = 0;
+function LicenseInitInfoUtil__sget_instance(): Int64 {
+    LicenseInitInfoUtil__clinit();
+    return LicenseInitInfoUtil__sv_instance;
+}
+function LicenseInitInfoUtil__sset_instance(v_v: Int64): Int64 {
+    LicenseInitInfoUtil__clinit();
+    LicenseInitInfoUtil__sv_instance = v_v;
+    return v_v;
+}
+function LicenseInitInfoUtil__clinit(): Int64 {
+    if LicenseInitInfoUtil__sinit != 0 {
+        return 0;
+    }
+    LicenseInitInfoUtil__sinit = 1;
+    Object__clinit();
+    LicenseInitInfoUtil__sv_instance = LicenseInitInfoUtil__new_0();
+    return 0;
+}
+function LicenseInitInfoUtil__initFields(v_this: Int64): Int64 {
+    LicenseInitInfoUtil__uset_INITFILENAME(v_this, jr_str(jr_lit("licenseinitdata.dat")));
+    if jexc != 0 {
+        return 0;
+    }
+    LicenseInitInfoUtil__uset_ABOUT(v_this, jr_str(jr_lit("about")));
+    if jexc != 0 {
+        return 0;
+    }
+    LicenseInitInfoUtil__uset_PRIVACY_POLICY(v_this, jr_str(jr_lit("privacy_policy")));
+    if jexc != 0 {
+        return 0;
+    }
+    LicenseInitInfoUtil__uset_OFFICIAL_ALLBINARY_SERVICES_SERVER(v_this, jr_str(jr_lit("https://services.allbinary.com/LicServ/serverssl.php")));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function LicenseInitInfoUtil__s_getInstance_0(): Int64 {
+    LicenseInitInfoUtil__clinit();
+    return LicenseInitInfoUtil__sget_instance();
+}
+function LicenseInitInfoUtil__m_setFilePath_1__pS(v_this: Int64, p_filePath: Int64): Int64 {
+    var l_filePath: Int64 = p_filePath;
+    return 0;
+}
+function LicenseInitInfoUtil__init_0(v_this: Int64): Int64 {
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    LicenseInitInfoUtil__initFields(v_this);
+    return 0;
+}
+function LicenseInitInfoUtil__new_0(): Int64 {
+    LicenseInitInfoUtil__clinit();
+    var v_this: Int64 = jnew(jcid_LicenseInitInfoUtil, jsize_LicenseInitInfoUtil);
+    LicenseInitInfoUtil__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function LicenseInitInfoUtil__m_write_1__pO(v_this: Int64, p_initData: Int64): Int64 {
+    var l_initData: Int64 = p_initData;
+    return 0;
+}
+function LicenseInitInfoUtil__m_read_0(v_this: Int64): Int64 {
+    return jm_readAgain_1__hI(v_this, 0);
+}
+function LicenseInitInfoUtil__m_readAgain_1__pI(v_this: Int64, p_initializeCounter: Int64): Int64 {
+    var l_initializeCounter: Int64 = p_initializeCounter;
+    var l_licenseInitInfo: Int64 = LicenseInitInfo__new_0();
+    if jexc != 0 {
+        return 0;
+    }
+    jm_clearServers_0(l_licenseInitInfo);
+    if jexc != 0 {
+        return 0;
+    }
+    jm_addServer_1__hS(l_licenseInitInfo, LicenseInitInfoUtil__uget_OFFICIAL_ALLBINARY_SERVICES_SERVER(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    return l_licenseInitInfo;
+}
+

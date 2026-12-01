@@ -1,0 +1,172 @@
+// jpackage org.allbinary.input.automation.robot
+// jclass NullInputRobot extends AbstractInputRobot implements InputRobotInterface
+// jfield NullInputRobot logUtil
+var NullInputRobot__sinit: Int64 = 0;
+var NullInputRobot__sv_LIBRARY_NAME: Int64 = 0;
+function NullInputRobot__sget_LIBRARY_NAME(): Int64 {
+    NullInputRobot__clinit();
+    return NullInputRobot__sv_LIBRARY_NAME;
+}
+function NullInputRobot__sset_LIBRARY_NAME(v_v: Int64): Int64 {
+    NullInputRobot__clinit();
+    NullInputRobot__sv_LIBRARY_NAME = v_v;
+    return v_v;
+}
+var NullInputRobot__sv_NAME: Int64 = 0;
+function NullInputRobot__sget_NAME(): Int64 {
+    NullInputRobot__clinit();
+    return NullInputRobot__sv_NAME;
+}
+function NullInputRobot__sset_NAME(v_v: Int64): Int64 {
+    NullInputRobot__clinit();
+    NullInputRobot__sv_NAME = v_v;
+    return v_v;
+}
+function NullInputRobot__clinit(): Int64 {
+    if NullInputRobot__sinit != 0 {
+        return 0;
+    }
+    NullInputRobot__sinit = 1;
+    AbstractInputRobot__clinit();
+    NullInputRobot__sv_LIBRARY_NAME = jr_str(jr_lit("null"));
+    NullInputRobot__sv_NAME = jr_str(jr_lit("NULL"));
+    return 0;
+}
+function NullInputRobot__initFields(v_this: Int64): Int64 {
+    NullInputRobot__uset_logUtil(v_this, LogUtil__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function NullInputRobot__init_0(v_this: Int64): Int64 {
+    AbstractInputRobot__init_1(v_this, 0);
+    if jexc != 0 {
+        return 0;
+    }
+    NullInputRobot__initFields(v_this);
+    return 0;
+}
+function NullInputRobot__new_0(): Int64 {
+    NullInputRobot__clinit();
+    var v_this: Int64 = jnew(jcid_NullInputRobot, jsize_NullInputRobot);
+    NullInputRobot__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function NullInputRobot__m_getName_0(v_this: Int64): Int64 {
+    return NullInputRobot__sget_NAME();
+}
+function NullInputRobot__m_getHelpSet_0(v_this: Int64): Int64 {
+    return 0;
+}
+function NullInputRobot__m_getMousePoint_0(v_this: Int64): Int64 {
+    return PointFactory__s_getInstance_2__hII(0, 0);
+}
+function NullInputRobot__m_keyPress_1__pO(v_this: Int64, p_keycode: Int64): Int64 {
+    var l_keycode: Int64 = p_keycode;
+    jm_putF_3__hSOS(NullInputRobot__uget_logUtil(v_this), jr_concat(jr_str(jr_lit("KeyCode: ")), jr_strOf(l_keycode)), v_this, jr_str(jr_lit("keyPress")));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function NullInputRobot__m_keyRelease_1__pO(v_this: Int64, p_keycode: Int64): Int64 {
+    var l_keycode: Int64 = p_keycode;
+    jm_putF_3__hSOS(NullInputRobot__uget_logUtil(v_this), jr_concat(jr_str(jr_lit("KeyCode: ")), jr_strOf(l_keycode)), v_this, jr_str(jr_lit("keyRelease")));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function NullInputRobot__m_mouseMove_2__pOO(v_this: Int64, p_x: Int64, p_y: Int64): Int64 {
+    var l_x: Int64 = p_x;
+    var l_y: Int64 = p_y;
+    jm_putF_3__hSOS(NullInputRobot__uget_logUtil(v_this), jr_concat(jr_concat(jr_concat(jr_str(jr_lit("X: ")), jr_strOf(l_x)), jr_str(jr_lit(" Y: "))), jr_strOf(l_y)), v_this, jr_str(jr_lit("mouseMove")));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function NullInputRobot__m_mousePress_1__pO(v_this: Int64, p_buttons: Int64): Int64 {
+    var l_buttons: Int64 = p_buttons;
+    jm_putF_3__hSOS(NullInputRobot__uget_logUtil(v_this), jr_concat(jr_str(jr_lit("Buttons: ")), jr_strOf(l_buttons)), v_this, jr_str(jr_lit("mousePress")));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function NullInputRobot__m_mouseRelease_1__pO(v_this: Int64, p_buttons: Int64): Int64 {
+    var l_buttons: Int64 = p_buttons;
+    jm_putF_3__hSOS(NullInputRobot__uget_logUtil(v_this), jr_concat(jr_str(jr_lit("Buttons: ")), jr_strOf(l_buttons)), v_this, jr_str(jr_lit("mouseRelease")));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function NullInputRobot__m_createScreenCapture_1__pO(v_this: Int64, p_screenRect: Int64): Int64 {
+    var l_screenRect: Int64 = p_screenRect;
+    return 0;
+}
+function NullInputRobot__m_delay_1__pO(v_this: Int64, p_ms: Int64): Int64 {
+    var l_ms: Int64 = p_ms;
+    return 0;
+}
+function NullInputRobot__m_getAutoDelay_0(v_this: Int64): Int64 {
+    return (-1);
+}
+function NullInputRobot__m_getPixelColor_2__pOO(v_this: Int64, p_x: Int64, p_y: Int64): Int64 {
+    var l_x: Int64 = p_x;
+    var l_y: Int64 = p_y;
+    return 0;
+}
+function NullInputRobot__m_isAutoWaitForIdle_0(v_this: Int64): Int64 {
+    return 0;
+}
+function NullInputRobot__m_mouseWheel_1__pO(v_this: Int64, p_wheelAmt: Int64): Int64 {
+    var l_wheelAmt: Int64 = p_wheelAmt;
+    return 0;
+}
+function NullInputRobot__m_setAutoDelay_1__pO(v_this: Int64, p_ms: Int64): Int64 {
+    var l_ms: Int64 = p_ms;
+    return 0;
+}
+function NullInputRobot__m_setAutoWaitForIdle_1__pZ(v_this: Int64, p_isOn: Int64): Int64 {
+    var l_isOn: Int64 = p_isOn;
+    return 0;
+}
+function NullInputRobot__m_toString_0(v_this: Int64): Int64 {
+    return jr_str(jr_lit("DirectXWindowsInputRobot"));
+}
+function NullInputRobot__m_waitForIdle_0(v_this: Int64): Int64 {
+    return 0;
+}
+function NullInputRobot__m_mouseMove_1__pO(v_this: Int64, p_point: Int64): Int64 {
+    var l_point: Int64 = p_point;
+    AbstractInputRobot__m_mouseMove_1__hO(v_this, l_point);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function NullInputRobot__m_mouseMoveToTarget_1__pO(v_this: Int64, p_rectangle: Int64): Int64 {
+    var l_rectangle: Int64 = p_rectangle;
+    AbstractInputRobot__m_mouseMoveToTarget_1__hO(v_this, l_rectangle);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function NullInputRobot__m_mouseMoveToTarget_3__pOOO(v_this: Int64, p_rectangle: Int64, p_x: Int64, p_y: Int64): Int64 {
+    var l_rectangle: Int64 = p_rectangle;
+    var l_x: Int64 = p_x;
+    var l_y: Int64 = p_y;
+    AbstractInputRobot__m_mouseMoveToTarget_3__hOOO(v_this, l_rectangle, l_x, l_y);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+

@@ -1,0 +1,47 @@
+// jpackage org.allbinary.game.layer.weapon
+// jclass DamageWeaponLayer extends WeaponLayer
+var DamageWeaponLayer__sinit: Int64 = 0;
+function DamageWeaponLayer__clinit(): Int64 {
+    if DamageWeaponLayer__sinit != 0 {
+        return 0;
+    }
+    DamageWeaponLayer__sinit = 1;
+    WeaponLayer__clinit();
+    return 0;
+}
+function DamageWeaponLayer__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function DamageWeaponLayer__init_11(v_this: Int64, p_name: Int64, p_remoteInfo: Int64, p_movement: Int64, p_animationInterface: Int64, p_destroyedAnimationInterface: Int64, p_rectangle: Int64, p_viewPosition: Int64, p_username: Int64, p_actorSessionId: Int64, p_id: Int64, p_multiPlayerType: Int64): Int64 {
+    var l_name: Int64 = p_name;
+    var l_remoteInfo: Int64 = p_remoteInfo;
+    var l_movement: Int64 = p_movement;
+    var l_animationInterface: Int64 = p_animationInterface;
+    var l_destroyedAnimationInterface: Int64 = p_destroyedAnimationInterface;
+    var l_rectangle: Int64 = p_rectangle;
+    var l_viewPosition: Int64 = p_viewPosition;
+    var l_username: Int64 = p_username;
+    var l_actorSessionId: Int64 = p_actorSessionId;
+    var l_id: Int64 = p_id;
+    var l_multiPlayerType: Int64 = p_multiPlayerType;
+    WeaponLayer__init_8(v_this, l_name, l_remoteInfo, l_multiPlayerType, l_movement, l_animationInterface, l_destroyedAnimationInterface, l_rectangle, l_viewPosition);
+    if jexc != 0 {
+        return 0;
+    }
+    DamageWeaponLayer__initFields(v_this);
+    jm_setCollidableInferface_1__hO(v_this, CollidableDamageWeaponBehavior__new_1(1));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function DamageWeaponLayer__new_11(p_name: Int64, p_remoteInfo: Int64, p_movement: Int64, p_animationInterface: Int64, p_destroyedAnimationInterface: Int64, p_rectangle: Int64, p_viewPosition: Int64, p_username: Int64, p_actorSessionId: Int64, p_id: Int64, p_multiPlayerType: Int64): Int64 {
+    DamageWeaponLayer__clinit();
+    var v_this: Int64 = jnew(jcid_DamageWeaponLayer, jsize_DamageWeaponLayer);
+    DamageWeaponLayer__init_11(v_this, p_name, p_remoteInfo, p_movement, p_animationInterface, p_destroyedAnimationInterface, p_rectangle, p_viewPosition, p_username, p_actorSessionId, p_id, p_multiPlayerType);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+

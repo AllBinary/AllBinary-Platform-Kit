@@ -1,0 +1,71 @@
+// jpackage org.allbinary.thread
+// jclass ImageThreadPool extends ThreadPool
+// jfield ImageThreadPool logUtil
+var ImageThreadPool__sinit: Int64 = 0;
+var ImageThreadPool__sv_instance: Int64 = 0;
+function ImageThreadPool__sget_instance(): Int64 {
+    ImageThreadPool__clinit();
+    return ImageThreadPool__sv_instance;
+}
+function ImageThreadPool__sset_instance(v_v: Int64): Int64 {
+    ImageThreadPool__clinit();
+    ImageThreadPool__sv_instance = v_v;
+    return v_v;
+}
+function ImageThreadPool__clinit(): Int64 {
+    if ImageThreadPool__sinit != 0 {
+        return 0;
+    }
+    ImageThreadPool__sinit = 1;
+    ThreadPool__clinit();
+    ImageThreadPool__sv_instance = ImageThreadPool__new_3(jr_str(jr_lit("ImageLoader")), 1, ThreadPool__sget_NORMAL_PRIORITY());
+    return 0;
+}
+function ImageThreadPool__initFields(v_this: Int64): Int64 {
+    ImageThreadPool__uset_logUtil(v_this, LogUtil__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function ImageThreadPool__s_getInstance_0(): Int64 {
+    ImageThreadPool__clinit();
+    return ImageThreadPool__sget_instance();
+}
+function ImageThreadPool__init_3(v_this: Int64, p_poolName: Int64, p_numThreads: Int64, p_priority: Int64): Int64 {
+    var l_poolName: Int64 = p_poolName;
+    var l_numThreads: Int64 = p_numThreads;
+    var l_priority: Int64 = p_priority;
+    ThreadPool__init_3(v_this, l_poolName, l_numThreads, l_priority);
+    if jexc != 0 {
+        return 0;
+    }
+    ImageThreadPool__initFields(v_this);
+    return 0;
+}
+function ImageThreadPool__new_3(p_poolName: Int64, p_numThreads: Int64, p_priority: Int64): Int64 {
+    ImageThreadPool__clinit();
+    var v_this: Int64 = jnew(jcid_ImageThreadPool, jsize_ImageThreadPool);
+    ImageThreadPool__init_3(v_this, p_poolName, p_numThreads, p_priority);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function ImageThreadPool__m_runTask_1__pO(v_this: Int64, p_task: Int64): Int64 {
+    var l_task: Int64 = p_task;
+    ThreadPool__m_runTask_1__hO(v_this, l_task);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function ImageThreadPool__m_startTask_1__pO(v_this: Int64, p_task: Int64): Int64 {
+    var l_task: Int64 = p_task;
+    return 0;
+}
+function ImageThreadPool__m_completedTask_1__pO(v_this: Int64, p_task: Int64): Int64 {
+    var l_task: Int64 = p_task;
+    return 0;
+}
+

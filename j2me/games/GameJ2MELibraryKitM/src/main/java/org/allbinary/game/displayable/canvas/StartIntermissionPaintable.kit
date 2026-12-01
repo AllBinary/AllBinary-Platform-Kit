@@ -1,0 +1,211 @@
+// jpackage org.allbinary.game.displayable.canvas
+// jclass StartIntermissionPaintable extends InitUpdatePaintable implements UpdateMyFontInterface
+// jfield StartIntermissionPaintable fontDebugFactory basicSetColorUtil gameCanvas stringArray fontSize font lastWidth updateMyFontProcessor myFontProcessor basicColor color lineYOffsetArray hasChanged anchor fontHeightP BEGIN_LEVEL EMPTY_STRING
+var StartIntermissionPaintable__sinit: Int64 = 0;
+function StartIntermissionPaintable__clinit(): Int64 {
+    if StartIntermissionPaintable__sinit != 0 {
+        return 0;
+    }
+    StartIntermissionPaintable__sinit = 1;
+    InitUpdatePaintable__clinit();
+    return 0;
+}
+function StartIntermissionPaintable__initFields(v_this: Int64): Int64 {
+    StartIntermissionPaintable__uset_fontDebugFactory(v_this, FontDebugFactory__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    StartIntermissionPaintable__uset_basicSetColorUtil(v_this, BasicColorSetUtil__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    StartIntermissionPaintable__uset_updateMyFontProcessor(v_this, UpdateMyFontProcessor__new_1(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    StartIntermissionPaintable__uset_myFontProcessor(v_this, StartIntermissionPaintable__uget_updateMyFontProcessor(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    StartIntermissionPaintable__uset_basicColor(v_this, jgetf_BLACK(BasicColorFactory__s_getInstance_0()));
+    if jexc != 0 {
+        return 0;
+    }
+    StartIntermissionPaintable__uset_lineYOffsetArray(v_this, jgetf_NULL_INT_ARRAY(NullUtil__s_getInstance_0()));
+    if jexc != 0 {
+        return 0;
+    }
+    StartIntermissionPaintable__uset_hasChanged(v_this, 1);
+    if jexc != 0 {
+        return 0;
+    }
+    StartIntermissionPaintable__uset_anchor(v_this, Anchor__sget_TOP_LEFT());
+    if jexc != 0 {
+        return 0;
+    }
+    StartIntermissionPaintable__uset_BEGIN_LEVEL(v_this, jr_str(jr_lit("Begin Level ")));
+    if jexc != 0 {
+        return 0;
+    }
+    StartIntermissionPaintable__uset_EMPTY_STRING(v_this, jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function StartIntermissionPaintable__init_4(v_this: Int64, p_gameCanvas: Int64, p_stringArray: Int64, p_basicColor: Int64, p_font: Int64): Int64 {
+    var l_gameCanvas: Int64 = p_gameCanvas;
+    var l_stringArray: Int64 = p_stringArray;
+    var l_basicColor: Int64 = p_basicColor;
+    var l_font: Int64 = p_font;
+    InitUpdatePaintable__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    StartIntermissionPaintable__initFields(v_this);
+    StartIntermissionPaintable__uset_gameCanvas(v_this, l_gameCanvas);
+    StartIntermissionPaintable__uset_stringArray(v_this, l_stringArray);
+    StartIntermissionPaintable__uset_lastWidth(v_this, jr_newArray(jr_alen(StartIntermissionPaintable__uget_stringArray(v_this))));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_setBasicColorP_1__hO(v_this, l_basicColor);
+    if jexc != 0 {
+        return 0;
+    }
+    StartIntermissionPaintable__uset_color(v_this, jm_intValue_0(l_basicColor));
+    if jexc != 0 {
+        return 0;
+    }
+    StartIntermissionPaintable__uset_fontSize(v_this, jm_getSize_0(l_font));
+    if jexc != 0 {
+        return 0;
+    }
+    StartIntermissionPaintable__uset_font(v_this, l_font);
+    return 0;
+}
+function StartIntermissionPaintable__new_4(p_gameCanvas: Int64, p_stringArray: Int64, p_basicColor: Int64, p_font: Int64): Int64 {
+    StartIntermissionPaintable__clinit();
+    var v_this: Int64 = jnew(jcid_StartIntermissionPaintable, jsize_StartIntermissionPaintable);
+    StartIntermissionPaintable__init_4(v_this, p_gameCanvas, p_stringArray, p_basicColor, p_font);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function StartIntermissionPaintable__m_updateMeasurement_1__pO(v_this: Int64, p_graphics: Int64): Int64 {
+    var l_graphics: Int64 = p_graphics;
+    var l_font: Int64 = jm_getFont_0(l_graphics);
+    if jexc != 0 {
+        return 0;
+    }
+    StartIntermissionPaintable__uset_fontHeightP(v_this, jm_getHeight_0(l_font));
+    if jexc != 0 {
+        return 0;
+    }
+    StartIntermissionPaintable__uset_myFontProcessor(v_this, MyFontProcessor__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function StartIntermissionPaintable__m_paint_1__pO(v_this: Int64, p_graphics: Int64): Int64 {
+    var l_graphics: Int64 = p_graphics;
+    jm_process_1__hO(StartIntermissionPaintable__uget_myFontProcessor(v_this), l_graphics);
+    if jexc != 0 {
+        return 0;
+    }
+    var l_existingFont: Int64 = jm_getFont_0(l_graphics);
+    if jexc != 0 {
+        return 0;
+    }
+    jm_setFont_2__hOO(StartIntermissionPaintable__uget_fontDebugFactory(v_this), StartIntermissionPaintable__uget_font(v_this), l_graphics);
+    if jexc != 0 {
+        return 0;
+    }
+    var l_displayInfo: Int64 = DisplayInfoSingleton__s_getInstance_0();
+    if jexc != 0 {
+        return 0;
+    }
+    jm_setBasicColorP3_3__hOOI(StartIntermissionPaintable__uget_basicSetColorUtil(v_this), l_graphics, StartIntermissionPaintable__uget_basicColor(v_this), StartIntermissionPaintable__uget_color(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    var l_beginWidth: Int64 = 0;
+    {
+        var l_index: Int64 = ji(jr_alen(StartIntermissionPaintable__uget_lineYOffsetArray(v_this)) - 1);
+        var v_jfirst_N83722: Bool = true;
+        while true {
+            if !v_jfirst_N83722 {
+                l_index = ji(l_index - 1);
+            }
+            v_jfirst_N83722 = false;
+            if !jk_ge(l_index, 0) {
+                break;
+            }
+            if jt(StartIntermissionPaintable__uget_hasChanged(v_this)) {
+                jr_aset(StartIntermissionPaintable__uget_lastWidth(v_this), l_index, jishr(jm_stringWidth_1__hS(jm_getFont_0(l_graphics), jr_aget(StartIntermissionPaintable__uget_stringArray(v_this), l_index)), 1));
+                if jexc != 0 {
+                    break;
+                }
+            }
+            l_beginWidth = jr_aget(StartIntermissionPaintable__uget_lastWidth(v_this), l_index);
+            if jexc != 0 {
+                break;
+            }
+            jm_drawString_4__hSIII(l_graphics, jr_aget(StartIntermissionPaintable__uget_stringArray(v_this), l_index), ji(jm_getLastHalfWidth_0(l_displayInfo) - l_beginWidth), ji(jm_getLastHalfHeight_0(l_displayInfo) - jr_aget(StartIntermissionPaintable__uget_lineYOffsetArray(v_this), l_index)), StartIntermissionPaintable__uget_anchor(v_this));
+            if jexc != 0 {
+                break;
+            }
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    StartIntermissionPaintable__uset_hasChanged(v_this, 0);
+    jm_setFont_2__hOO(StartIntermissionPaintable__uget_fontDebugFactory(v_this), l_existingFont, l_graphics);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function StartIntermissionPaintable__m_update_0(v_this: Int64): Int64 {
+    var l_level: Int64 = jm_getCurrentLevel_0(jm_getGameInfo_0(jm_getLayerManager_0(StartIntermissionPaintable__uget_gameCanvas(v_this))));
+    if jexc != 0 {
+        return 0;
+    }
+    jr_aset(StartIntermissionPaintable__uget_stringArray(v_this), 0, jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(StringMaker__new_0(), StartIntermissionPaintable__uget_BEGIN_LEVEL(v_this)), l_level)));
+    if jexc != 0 {
+        return 0;
+    }
+    {
+        var l_index: Int64 = ji(jr_alen(StartIntermissionPaintable__uget_stringArray(v_this)) - 1);
+        var v_jfirst_N84468: Bool = true;
+        while true {
+            if !v_jfirst_N84468 {
+                l_index = ji(l_index - 1);
+            }
+            v_jfirst_N84468 = false;
+            if !jk_ge(l_index, 1) {
+                break;
+            }
+            jr_aset(StartIntermissionPaintable__uget_stringArray(v_this), l_index, StartIntermissionPaintable__uget_EMPTY_STRING(v_this));
+            if jexc != 0 {
+                break;
+            }
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function StartIntermissionPaintable__m_setBasicColorP_1__pO(v_this: Int64, p_basicColor: Int64): Int64 {
+    var l_basicColor: Int64 = p_basicColor;
+    StartIntermissionPaintable__uset_basicColor(v_this, l_basicColor);
+    return 0;
+}
+function StartIntermissionPaintable__m_getBasicColorP_0(v_this: Int64): Int64 {
+    return StartIntermissionPaintable__uget_basicColor(v_this);
+}
+

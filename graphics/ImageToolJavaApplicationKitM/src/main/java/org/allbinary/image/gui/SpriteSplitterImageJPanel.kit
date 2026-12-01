@@ -1,0 +1,760 @@
+// jpackage org.allbinary.image.gui
+// jclass SpriteSplitterImageJPanel extends JPanel implements ImageProcessedVisitor
+// jfield SpriteSplitterImageJPanel logUtil commonStrings commonSeps imageStrings imageProcessorInput result generateJButton heightReductionTextField increaseHeightTextField increaseWidthTextField jLabel1 jLabel2 jLabel3 jLabel4 jLabel5 jLabel6 jLabel7 jLabel8 jPanel1 jPanel2 spriteTypeJComboBox totalAnimationsJComboBox totalFramesJComboBox widthReductionTextField writeOverOriginalJCheckBox
+var SpriteSplitterImageJPanel__sinit: Int64 = 0;
+function SpriteSplitterImageJPanel__clinit(): Int64 {
+    if SpriteSplitterImageJPanel__sinit != 0 {
+        return 0;
+    }
+    SpriteSplitterImageJPanel__sinit = 1;
+    JPanel__clinit();
+    return 0;
+}
+function SpriteSplitterImageJPanel__initFields(v_this: Int64): Int64 {
+    SpriteSplitterImageJPanel__uset_logUtil(v_this, LogUtil__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    SpriteSplitterImageJPanel__uset_commonStrings(v_this, CommonStrings__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    SpriteSplitterImageJPanel__uset_commonSeps(v_this, CommonSeps__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    SpriteSplitterImageJPanel__uset_imageStrings(v_this, ImageStrings__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function SpriteSplitterImageJPanel__init_1(v_this: Int64, p_imageProcessorInput: Int64): Int64 {
+    var l_imageProcessorInput: Int64 = p_imageProcessorInput;
+    JPanel__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    SpriteSplitterImageJPanel__initFields(v_this);
+    SpriteSplitterImageJPanel__u_initComponents_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    SpriteSplitterImageJPanel__uset_imageProcessorInput(v_this, l_imageProcessorInput);
+    return 0;
+}
+function SpriteSplitterImageJPanel__new_1(p_imageProcessorInput: Int64): Int64 {
+    SpriteSplitterImageJPanel__clinit();
+    var v_this: Int64 = jnew(jcid_SpriteSplitterImageJPanel, jsize_SpriteSplitterImageJPanel);
+    SpriteSplitterImageJPanel__init_1(v_this, p_imageProcessorInput);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function SpriteSplitterImageJPanel__m_process_0(v_this: Int64): Int64 {
+    jm_start_0(SpriteSplitterImageJPanel_1__new_1(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function SpriteSplitterImageJPanel__m_initComponents_0(v_this: Int64): Int64 {
+    SpriteSplitterImageJPanel__uset_writeOverOriginalJCheckBox(v_this, JCheckBox__new_0());
+    if jexc != 0 {
+        return 0;
+    }
+    SpriteSplitterImageJPanel__uset_widthReductionTextField(v_this, JTextField__new_0());
+    if jexc != 0 {
+        return 0;
+    }
+    SpriteSplitterImageJPanel__uset_jLabel5(v_this, JLabel__new_0());
+    if jexc != 0 {
+        return 0;
+    }
+    SpriteSplitterImageJPanel__uset_jPanel1(v_this, SpriteSplitterImageJPanel_2__new_1(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    SpriteSplitterImageJPanel__uset_jLabel4(v_this, JLabel__new_0());
+    if jexc != 0 {
+        return 0;
+    }
+    SpriteSplitterImageJPanel__uset_jLabel6(v_this, JLabel__new_0());
+    if jexc != 0 {
+        return 0;
+    }
+    SpriteSplitterImageJPanel__uset_heightReductionTextField(v_this, JTextField__new_0());
+    if jexc != 0 {
+        return 0;
+    }
+    SpriteSplitterImageJPanel__uset_generateJButton(v_this, JButton__new_0());
+    if jexc != 0 {
+        return 0;
+    }
+    SpriteSplitterImageJPanel__uset_jPanel2(v_this, JPanel__new_0());
+    if jexc != 0 {
+        return 0;
+    }
+    SpriteSplitterImageJPanel__uset_jLabel1(v_this, JLabel__new_0());
+    if jexc != 0 {
+        return 0;
+    }
+    SpriteSplitterImageJPanel__uset_totalFramesJComboBox(v_this, JComboBox__new_0());
+    if jexc != 0 {
+        return 0;
+    }
+    var l_size: Int64 = 70;
+    var l_animationStringArray2: Int64 = jr_newArray(ji(l_size - 1));
+    if jexc != 0 {
+        return 0;
+    }
+    {
+        var l_index: Int64 = 1;
+        var v_jfirst_N73253: Bool = true;
+        while true {
+            if !v_jfirst_N73253 {
+                l_index = ji(l_index + 1);
+            }
+            v_jfirst_N73253 = false;
+            if !(l_index < l_size) {
+                break;
+            }
+            jr_aset(l_animationStringArray2, ji(l_index - 1), jr_strOfLong(l_index));
+            if jexc != 0 {
+                break;
+            }
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    jm_setModel_1__hO(SpriteSplitterImageJPanel__uget_totalFramesJComboBox(v_this), DefaultComboBoxModel__new_1(l_animationStringArray2));
+    if jexc != 0 {
+        return 0;
+    }
+    SpriteSplitterImageJPanel__uset_jLabel2(v_this, JLabel__new_0());
+    if jexc != 0 {
+        return 0;
+    }
+    SpriteSplitterImageJPanel__uset_totalAnimationsJComboBox(v_this, JComboBox__new_0());
+    if jexc != 0 {
+        return 0;
+    }
+    var l_animationStringArray: Int64 = jr_newArray(ji(l_size - 1));
+    if jexc != 0 {
+        return 0;
+    }
+    {
+        var l_index_d1: Int64 = 1;
+        var v_jfirst_N73584: Bool = true;
+        while true {
+            if !v_jfirst_N73584 {
+                l_index_d1 = ji(l_index_d1 + 1);
+            }
+            v_jfirst_N73584 = false;
+            if !(l_index_d1 < l_size) {
+                break;
+            }
+            jr_aset(l_animationStringArray, ji(l_index_d1 - 1), jr_strOfLong(l_index_d1));
+            if jexc != 0 {
+                break;
+            }
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    jm_setModel_1__hO(SpriteSplitterImageJPanel__uget_totalAnimationsJComboBox(v_this), DefaultComboBoxModel__new_1(l_animationStringArray));
+    if jexc != 0 {
+        return 0;
+    }
+    SpriteSplitterImageJPanel__uset_jLabel3(v_this, JLabel__new_0());
+    if jexc != 0 {
+        return 0;
+    }
+    SpriteSplitterImageJPanel__uset_spriteTypeJComboBox(v_this, JComboBox__new_0());
+    if jexc != 0 {
+        return 0;
+    }
+    jm_setModel_1__hO(SpriteSplitterImageJPanel__uget_spriteTypeJComboBox(v_this), DefaultComboBoxModel__new_1(jr_arrayOfStack(jk_bp0(jgetf_DIRECTIONAL_ANIMATIONS(SpriteSplitterUtil__s_getInstance_0())) && jk_bp(jgetf_HORIZONTAL_ANIMATIONS(SpriteSplitterUtil__s_getInstance_0())) && jk_bp(jgetf_HORIZONTAL_SPRITE(SpriteSplitterUtil__s_getInstance_0())))));
+    if jexc != 0 {
+        return 0;
+    }
+    SpriteSplitterImageJPanel__uset_jLabel7(v_this, JLabel__new_0());
+    if jexc != 0 {
+        return 0;
+    }
+    SpriteSplitterImageJPanel__uset_increaseWidthTextField(v_this, JTextField__new_0());
+    if jexc != 0 {
+        return 0;
+    }
+    SpriteSplitterImageJPanel__uset_jLabel8(v_this, JLabel__new_0());
+    if jexc != 0 {
+        return 0;
+    }
+    SpriteSplitterImageJPanel__uset_increaseHeightTextField(v_this, JTextField__new_0());
+    if jexc != 0 {
+        return 0;
+    }
+    jm_setText_1__hS(SpriteSplitterImageJPanel__uget_writeOverOriginalJCheckBox(v_this), jr_str(jr_lit("Write Over Original")));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_addActionListener_1__hO(SpriteSplitterImageJPanel__uget_writeOverOriginalJCheckBox(v_this), SpriteSplitterImageJPanel_3__new_1(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_setText_1__hS(SpriteSplitterImageJPanel__uget_widthReductionTextField(v_this), jgetf_ZERO(CommonPhoneStrings__s_getInstance_0()));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_addActionListener_1__hO(SpriteSplitterImageJPanel__uget_widthReductionTextField(v_this), SpriteSplitterImageJPanel_4__new_1(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_setText_1__hS(SpriteSplitterImageJPanel__uget_jLabel5(v_this), jr_str(jr_lit("Less Width:")));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_setText_1__hS(SpriteSplitterImageJPanel__uget_jLabel4(v_this), jr_str(jr_lit("Results:")));
+    if jexc != 0 {
+        return 0;
+    }
+    var l_jPanel1Layout: Int64 = GroupLayout__new_1(SpriteSplitterImageJPanel__uget_jPanel1(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_setLayout_1__hO(SpriteSplitterImageJPanel__uget_jPanel1(v_this), l_jPanel1Layout);
+    if jexc != 0 {
+        return 0;
+    }
+    jm_setHorizontalGroup_1__hU(l_jPanel1Layout, jm_addGroup_1__hU(jm_createParallelGroup_1__hU(l_jPanel1Layout, jgetf_LEADING(GroupLayout__sget_Alignment())), jm_addGap_3__hIII(jm_addComponent_1__hO(jm_createSequentialGroup_0(l_jPanel1Layout), SpriteSplitterImageJPanel__uget_jLabel4(v_this)), 0, 0, Short__sget_MAX_VALUE())));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_setVerticalGroup_1__hU(l_jPanel1Layout, jm_addGroup_1__hU(jm_createParallelGroup_1__hU(l_jPanel1Layout, jgetf_LEADING(GroupLayout__sget_Alignment())), jm_addGap_3__hIII(jm_addComponent_1__hO(jm_createSequentialGroup_0(l_jPanel1Layout), SpriteSplitterImageJPanel__uget_jLabel4(v_this)), 0, 184, Short__sget_MAX_VALUE())));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_setText_1__hS(SpriteSplitterImageJPanel__uget_jLabel6(v_this), jr_str(jr_lit("Less Height:")));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_setText_1__hS(SpriteSplitterImageJPanel__uget_heightReductionTextField(v_this), jgetf_ZERO(CommonPhoneStrings__s_getInstance_0()));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_setText_1__hS(SpriteSplitterImageJPanel__uget_generateJButton(v_this), jr_str(jr_lit("Generate")));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_addActionListener_1__hO(SpriteSplitterImageJPanel__uget_generateJButton(v_this), SpriteSplitterImageJPanel_5__new_1(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_setText_1__hS(SpriteSplitterImageJPanel__uget_jLabel1(v_this), jr_str(jr_lit("Row Total:")));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_setSelectedIndex_1__hI(SpriteSplitterImageJPanel__uget_totalFramesJComboBox(v_this), 1);
+    if jexc != 0 {
+        return 0;
+    }
+    jm_addActionListener_1__hO(SpriteSplitterImageJPanel__uget_totalFramesJComboBox(v_this), SpriteSplitterImageJPanel_6__new_1(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_setText_1__hS(SpriteSplitterImageJPanel__uget_jLabel2(v_this), jr_str(jr_lit("Column Total :")));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_setSelectedIndex_1__hI(SpriteSplitterImageJPanel__uget_totalAnimationsJComboBox(v_this), 3);
+    if jexc != 0 {
+        return 0;
+    }
+    jm_addActionListener_1__hO(SpriteSplitterImageJPanel__uget_totalAnimationsJComboBox(v_this), SpriteSplitterImageJPanel_7__new_1(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_setText_1__hS(SpriteSplitterImageJPanel__uget_jLabel3(v_this), jr_str(jr_lit("Type:")));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_addActionListener_1__hO(SpriteSplitterImageJPanel__uget_spriteTypeJComboBox(v_this), SpriteSplitterImageJPanel_8__new_1(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    var l_jPanel2Layout: Int64 = GroupLayout__new_1(SpriteSplitterImageJPanel__uget_jPanel2(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_setLayout_1__hO(SpriteSplitterImageJPanel__uget_jPanel2(v_this), l_jPanel2Layout);
+    if jexc != 0 {
+        return 0;
+    }
+    jm_setHorizontalGroup_1__hU(l_jPanel2Layout, jm_addGroup_2__hUU(jm_createParallelGroup_1__hU(l_jPanel2Layout, jgetf_LEADING(GroupLayout__sget_Alignment())), jgetf_TRAILING(GroupLayout__sget_Alignment()), jm_addContainerGap_2__hUI(jm_addComponent_4__hOUIU(jm_addPreferredGap_1__hU(jm_addComponent_1__hO(jm_addPreferredGap_1__hU(jm_addComponent_4__hOUIU(jm_addPreferredGap_1__hU(jm_addComponent_1__hO(jm_addPreferredGap_1__hU(jm_addComponent_4__hOUIU(jm_addPreferredGap_1__hU(jm_addComponent_1__hO(jm_addContainerGap_0(jm_createSequentialGroup_0(l_jPanel2Layout)), SpriteSplitterImageJPanel__uget_jLabel1(v_this)), jgetf_RELATED(LayoutStyle__sget_ComponentPlacement())), SpriteSplitterImageJPanel__uget_totalFramesJComboBox(v_this), GroupLayout__sget_PREFERRED_SIZE(), 48, GroupLayout__sget_PREFERRED_SIZE()), jgetf_RELATED(LayoutStyle__sget_ComponentPlacement())), SpriteSplitterImageJPanel__uget_jLabel2(v_this)), jgetf_RELATED(LayoutStyle__sget_ComponentPlacement())), SpriteSplitterImageJPanel__uget_totalAnimationsJComboBox(v_this), GroupLayout__sget_PREFERRED_SIZE(), 39, GroupLayout__sget_PREFERRED_SIZE()), jgetf_RELATED(LayoutStyle__sget_ComponentPlacement())), SpriteSplitterImageJPanel__uget_jLabel3(v_this)), jgetf_RELATED(LayoutStyle__sget_ComponentPlacement())), SpriteSplitterImageJPanel__uget_spriteTypeJComboBox(v_this), GroupLayout__sget_PREFERRED_SIZE(), 172, GroupLayout__sget_PREFERRED_SIZE()), GroupLayout__sget_DEFAULT_SIZE(), Short__sget_MAX_VALUE())));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_setVerticalGroup_1__hU(l_jPanel2Layout, jm_addGroup_1__hU(jm_createParallelGroup_1__hU(l_jPanel2Layout, jgetf_LEADING(GroupLayout__sget_Alignment())), jm_addGroup_1__hU(jm_addContainerGap_2__hUI(jm_createSequentialGroup_0(l_jPanel2Layout), GroupLayout__sget_DEFAULT_SIZE(), Short__sget_MAX_VALUE()), jm_addComponent_4__hOUUU(jm_addComponent_1__hO(jm_addComponent_4__hOUUU(jm_addComponent_1__hO(jm_addComponent_4__hOUUU(jm_addComponent_1__hO(jm_createParallelGroup_1__hI(l_jPanel2Layout, jgetf_BASELINE(GroupLayout__sget_Alignment())), SpriteSplitterImageJPanel__uget_jLabel1(v_this)), SpriteSplitterImageJPanel__uget_totalFramesJComboBox(v_this), GroupLayout__sget_PREFERRED_SIZE(), GroupLayout__sget_DEFAULT_SIZE(), GroupLayout__sget_PREFERRED_SIZE()), SpriteSplitterImageJPanel__uget_jLabel2(v_this)), SpriteSplitterImageJPanel__uget_totalAnimationsJComboBox(v_this), GroupLayout__sget_PREFERRED_SIZE(), GroupLayout__sget_DEFAULT_SIZE(), GroupLayout__sget_PREFERRED_SIZE()), SpriteSplitterImageJPanel__uget_jLabel3(v_this)), SpriteSplitterImageJPanel__uget_spriteTypeJComboBox(v_this), GroupLayout__sget_PREFERRED_SIZE(), GroupLayout__sget_DEFAULT_SIZE(), GroupLayout__sget_PREFERRED_SIZE()))));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_setText_1__hS(SpriteSplitterImageJPanel__uget_jLabel7(v_this), jr_str(jr_lit("More Width:")));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_setText_1__hS(SpriteSplitterImageJPanel__uget_increaseWidthTextField(v_this), jgetf_ZERO(CommonPhoneStrings__s_getInstance_0()));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_addActionListener_1__hO(SpriteSplitterImageJPanel__uget_increaseWidthTextField(v_this), SpriteSplitterImageJPanel_9__new_1(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_setText_1__hS(SpriteSplitterImageJPanel__uget_jLabel8(v_this), jr_str(jr_lit("More Height:")));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_setText_1__hS(SpriteSplitterImageJPanel__uget_increaseHeightTextField(v_this), jgetf_ZERO(CommonPhoneStrings__s_getInstance_0()));
+    if jexc != 0 {
+        return 0;
+    }
+    var l_layout: Int64 = GroupLayout__new_1(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    jm_setLayout_1__hO(v_this, l_layout);
+    if jexc != 0 {
+        return 0;
+    }
+    jm_setHorizontalGroup_1__hU(l_layout, jm_addGroup_1__hU(jm_addGroup_1__hU(jm_createParallelGroup_1__hU(l_layout, jgetf_LEADING(GroupLayout__sget_Alignment())), jm_addGap_3__hIII(jm_addComponent_4__hOUII(jm_createSequentialGroup_0(l_layout), SpriteSplitterImageJPanel__uget_jPanel2(v_this), GroupLayout__sget_PREFERRED_SIZE(), 415, Short__sget_MAX_VALUE()), 78, 78, 78)), jm_addContainerGap_0(jm_addGroup_1__hU(jm_addContainerGap_0(jm_createSequentialGroup_0(l_layout)), jm_addGroup_1__hU(jm_addComponent_4__hOUUI(jm_createParallelGroup_1__hU(l_layout, jgetf_LEADING(GroupLayout__sget_Alignment())), SpriteSplitterImageJPanel__uget_jPanel1(v_this), GroupLayout__sget_DEFAULT_SIZE(), GroupLayout__sget_DEFAULT_SIZE(), Short__sget_MAX_VALUE()), jm_addGap_3__hIII(jm_addGroup_1__hU(jm_createSequentialGroup_0(l_layout), jm_addGroup_1__hU(jm_addGroup_1__hU(jm_createParallelGroup_1__hU(l_layout, jgetf_LEADING(GroupLayout__sget_Alignment())), jm_addComponent_1__hO(jm_addPreferredGap_1__hU(jm_addComponent_1__hO(jm_createSequentialGroup_0(l_layout), SpriteSplitterImageJPanel__uget_writeOverOriginalJCheckBox(v_this)), jgetf_RELATED(LayoutStyle__sget_ComponentPlacement())), SpriteSplitterImageJPanel__uget_generateJButton(v_this))), jm_addComponent_4__hOUIU(jm_addPreferredGap_1__hU(jm_addComponent_1__hO(jm_addPreferredGap_1__hU(jm_addComponent_4__hOUIU(jm_addPreferredGap_1__hU(jm_addComponent_1__hO(jm_addPreferredGap_1__hU(jm_addComponent_4__hOUIU(jm_addPreferredGap_1__hU(jm_addComponent_1__hO(jm_addPreferredGap_1__hU(jm_addComponent_4__hOUIU(jm_addPreferredGap_1__hU(jm_addComponent_1__hO(jm_createSequentialGroup_0(l_layout), SpriteSplitterImageJPanel__uget_jLabel5(v_this)), jgetf_RELATED(LayoutStyle__sget_ComponentPlacement())), SpriteSplitterImageJPanel__uget_widthReductionTextField(v_this), GroupLayout__sget_PREFERRED_SIZE(), 41, GroupLayout__sget_PREFERRED_SIZE()), jgetf_RELATED(LayoutStyle__sget_ComponentPlacement())), SpriteSplitterImageJPanel__uget_jLabel6(v_this)), jgetf_RELATED(LayoutStyle__sget_ComponentPlacement())), SpriteSplitterImageJPanel__uget_heightReductionTextField(v_this), GroupLayout__sget_PREFERRED_SIZE(), 46, GroupLayout__sget_PREFERRED_SIZE()), jgetf_RELATED(LayoutStyle__sget_ComponentPlacement())), SpriteSplitterImageJPanel__uget_jLabel7(v_this)), jgetf_RELATED(LayoutStyle__sget_ComponentPlacement())), SpriteSplitterImageJPanel__uget_increaseWidthTextField(v_this), GroupLayout__sget_PREFERRED_SIZE(), 41, GroupLayout__sget_PREFERRED_SIZE()), jgetf_RELATED(LayoutStyle__sget_ComponentPlacement())), SpriteSplitterImageJPanel__uget_jLabel8(v_this)), jgetf_RELATED(LayoutStyle__sget_ComponentPlacement())), SpriteSplitterImageJPanel__uget_increaseHeightTextField(v_this), GroupLayout__sget_PREFERRED_SIZE(), 46, GroupLayout__sget_PREFERRED_SIZE()))), 0, 0, Short__sget_MAX_VALUE()))))));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_setVerticalGroup_1__hU(l_layout, jm_addGroup_1__hU(jm_createParallelGroup_1__hU(l_layout, jgetf_LEADING(GroupLayout__sget_Alignment())), jm_addComponent_4__hOUUI(jm_addPreferredGap_1__hU(jm_addGroup_1__hU(jm_addPreferredGap_1__hU(jm_addGroup_1__hU(jm_addPreferredGap_1__hU(jm_addComponent_4__hOUUU(jm_createSequentialGroup_0(l_layout), SpriteSplitterImageJPanel__uget_jPanel2(v_this), GroupLayout__sget_PREFERRED_SIZE(), GroupLayout__sget_DEFAULT_SIZE(), GroupLayout__sget_PREFERRED_SIZE()), jgetf_RELATED(LayoutStyle__sget_ComponentPlacement())), jm_addGroup_1__hU(jm_addGroup_1__hU(jm_createParallelGroup_1__hU(l_layout, jgetf_LEADING(GroupLayout__sget_Alignment())), jm_addComponent_4__hOUUU(jm_addComponent_1__hO(jm_addComponent_4__hOUIU(jm_addComponent_1__hO(jm_createParallelGroup_1__hI(l_layout, jgetf_BASELINE(GroupLayout__sget_Alignment())), SpriteSplitterImageJPanel__uget_jLabel7(v_this)), SpriteSplitterImageJPanel__uget_increaseWidthTextField(v_this), GroupLayout__sget_PREFERRED_SIZE(), 22, GroupLayout__sget_PREFERRED_SIZE()), SpriteSplitterImageJPanel__uget_jLabel8(v_this)), SpriteSplitterImageJPanel__uget_increaseHeightTextField(v_this), GroupLayout__sget_PREFERRED_SIZE(), GroupLayout__sget_DEFAULT_SIZE(), GroupLayout__sget_PREFERRED_SIZE())), jm_addComponent_4__hOUUU(jm_addComponent_1__hO(jm_addComponent_4__hOUIU(jm_addComponent_1__hO(jm_createParallelGroup_1__hI(l_layout, jgetf_BASELINE(GroupLayout__sget_Alignment())), SpriteSplitterImageJPanel__uget_jLabel5(v_this)), SpriteSplitterImageJPanel__uget_widthReductionTextField(v_this), GroupLayout__sget_PREFERRED_SIZE(), 22, GroupLayout__sget_PREFERRED_SIZE()), SpriteSplitterImageJPanel__uget_jLabel6(v_this)), SpriteSplitterImageJPanel__uget_heightReductionTextField(v_this), GroupLayout__sget_PREFERRED_SIZE(), GroupLayout__sget_DEFAULT_SIZE(), GroupLayout__sget_PREFERRED_SIZE()))), jgetf_RELATED(LayoutStyle__sget_ComponentPlacement())), jm_addComponent_1__hO(jm_addComponent_1__hO(jm_createParallelGroup_1__hI(l_layout, jgetf_BASELINE(GroupLayout__sget_Alignment())), SpriteSplitterImageJPanel__uget_writeOverOriginalJCheckBox(v_this)), SpriteSplitterImageJPanel__uget_generateJButton(v_this))), jgetf_RELATED(LayoutStyle__sget_ComponentPlacement())), SpriteSplitterImageJPanel__uget_jPanel1(v_this), GroupLayout__sget_DEFAULT_SIZE(), GroupLayout__sget_DEFAULT_SIZE(), Short__sget_MAX_VALUE())));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function SpriteSplitterImageJPanel__m_writeOverOriginalJCheckBoxActionPerformed_1__pO(v_this: Int64, p_evt: Int64): Int64 {
+    var l_evt: Int64 = p_evt;
+    return 0;
+}
+function SpriteSplitterImageJPanel__m_generateJButtonActionPerformed_1__pO(v_this: Int64, p_evt: Int64): Int64 {
+    var l_evt: Int64 = p_evt;
+    jm_process_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function SpriteSplitterImageJPanel__m_spriteTypeJComboBoxActionPerformed_1__pO(v_this: Int64, p_evt: Int64): Int64 {
+    var l_evt: Int64 = p_evt;
+    var l_spriteSplitterUtil: Int64 = SpriteSplitterUtil__s_getInstance_0();
+    if jexc != 0 {
+        return 0;
+    }
+    jm_setText_1__hU(SpriteSplitterImageJPanel__uget_jLabel1(v_this), jr_aget(jgetf_ANIMATIONS_LABELS(l_spriteSplitterUtil), jm_getSelectedIndex_0(SpriteSplitterImageJPanel__uget_spriteTypeJComboBox(v_this))));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_setText_1__hU(SpriteSplitterImageJPanel__uget_jLabel2(v_this), jr_aget(jgetf_ANIMATIONS_LABELS(l_spriteSplitterUtil), ji(jm_getSelectedIndex_0(SpriteSplitterImageJPanel__uget_spriteTypeJComboBox(v_this)) + 1)));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function SpriteSplitterImageJPanel__m_totalAnimationsJComboBoxActionPerformed_1__pO(v_this: Int64, p_evt: Int64): Int64 {
+    var l_evt: Int64 = p_evt;
+    return 0;
+}
+function SpriteSplitterImageJPanel__m_totalFramesJComboBoxActionPerformed_1__pO(v_this: Int64, p_evt: Int64): Int64 {
+    var l_evt: Int64 = p_evt;
+    return 0;
+}
+function SpriteSplitterImageJPanel__m_widthReductionTextFieldActionPerformed_1__pO(v_this: Int64, p_evt: Int64): Int64 {
+    var l_evt: Int64 = p_evt;
+    return 0;
+}
+function SpriteSplitterImageJPanel__m_increaseWidthTextFieldActionPerformed_1__pO(v_this: Int64, p_evt: Int64): Int64 {
+    var l_evt: Int64 = p_evt;
+    return 0;
+}
+function SpriteSplitterImageJPanel__m_getImageProcessorInput_0(v_this: Int64): Int64 {
+    return SpriteSplitterImageJPanel__uget_imageProcessorInput(v_this);
+}
+function SpriteSplitterImageJPanel__m_setImageProcessorInput_1__pO(v_this: Int64, p_imageProcessorInput: Int64): Int64 {
+    var l_imageProcessorInput: Int64 = p_imageProcessorInput;
+    SpriteSplitterImageJPanel__uset_imageProcessorInput(v_this, l_imageProcessorInput);
+    return 0;
+}
+function SpriteSplitterImageJPanel__m_visit_3__pOSI(v_this: Int64, p_generatedBufferedImage: Int64, p_name: Int64, p_index: Int64): Int64 {
+    var l_generatedBufferedImage: Int64 = p_generatedBufferedImage;
+    var l_name: Int64 = p_name;
+    var l_index: Int64 = p_index;
+    jm_putF_3__hSOS(SpriteSplitterImageJPanel__uget_logUtil(v_this), jgetf_VISIT(SpriteSplitterImageJPanel__uget_commonStrings(v_this)), v_this, jgetf_VISIT(SpriteSplitterImageJPanel__uget_commonStrings(v_this)));
+    if jexc != 0 {
+        return 0;
+    }
+    SpriteSplitterImageJPanel__uset_result(v_this, l_generatedBufferedImage);
+    jm_repaint_0(jm_getParent_0(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    var l_file: Int64 = jr_aget(jm_getFiles_0(SpriteSplitterImageJPanel__uget_imageProcessorInput(v_this)), l_index);
+    if jexc != 0 {
+        return 0;
+    }
+    if jt(jnot(jm_isSelected_0(SpriteSplitterImageJPanel__uget_writeOverOriginalJCheckBox(v_this)))) {
+        var l_filePath: Int64 = jm_getAbsolutePath_0(l_file);
+        if jexc != 0 {
+            return 0;
+        }
+        var l_extensionIndex: Int64 = jm_indexOf_1__hS(l_filePath, jgetf_PNG_EXTENSION(SpriteSplitterImageJPanel__uget_imageStrings(v_this)));
+        if jexc != 0 {
+            return 0;
+        }
+        l_filePath = jm_toString_0(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), jm_substring_2__hII(l_filePath, 0, l_extensionIndex)), jgetf_UNDERSCORE(SpriteSplitterImageJPanel__uget_commonSeps(v_this))), l_name), jgetf_PNG_EXTENSION(SpriteSplitterImageJPanel__uget_imageStrings(v_this))));
+        if jexc != 0 {
+            return 0;
+        }
+        l_file = File__new_1(l_filePath);
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    var l_isWritten: Int64 = ImageIO__s_write_3__hOSO(SpriteSplitterImageJPanel__uget_result(v_this), jgetf_PNG(SpriteSplitterImageJPanel__uget_imageStrings(v_this)), l_file);
+    if jexc != 0 {
+        return 0;
+    }
+    jm_putF_3__hSOS(SpriteSplitterImageJPanel__uget_logUtil(v_this), jm_toString_0(jm_appendboolean_1__hZ(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), jr_str(jr_lit("File: "))), jm_toString_1__hO(StringUtil__s_getInstance_0(), l_file)), jr_str(jr_lit(" Wrote: "))), l_isWritten)), v_this, jgetf_RUN(SpriteSplitterImageJPanel__uget_commonStrings(v_this)));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+// jclass SpriteSplitterImageJPanel_1 extends Thread
+// jfield SpriteSplitterImageJPanel_1 jouter
+// jouter SpriteSplitterImageJPanel_1 SpriteSplitterImageJPanel
+function SpriteSplitterImageJPanel_1__clinit(): Int64 {
+    return 0;
+}
+function SpriteSplitterImageJPanel_1__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function SpriteSplitterImageJPanel_1__new_1(p_jouter: Int64): Int64 {
+    var v_this: Int64 = jnew(jcid_SpriteSplitterImageJPanel_1, jsize_SpriteSplitterImageJPanel_1);
+    SpriteSplitterImageJPanel_1__uset_jouter(v_this, p_jouter);
+    Thread__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    SpriteSplitterImageJPanel_1__initFields(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function SpriteSplitterImageJPanel_1__m_run_0(v_this: Int64): Int64 {
+    var l_logUtil: Int64 = LogUtil__s_getInstance_0();
+    if jexc != 0 {
+        return 0;
+    }
+    while true {
+        var l_spriteSplitterUtil: Int64 = SpriteSplitterUtil__s_getInstance_0();
+        if jexc != 0 {
+            break;
+        }
+        var l_spriteType: Int64 = jm_getSelectedItem_0(SpriteSplitterImageJPanel_1__uget_spriteTypeJComboBox(v_this));
+        if jexc != 0 {
+            break;
+        }
+        var l_totalFrames: Int64 = Integer__s_valueOf_1__hO(jm_getSelectedItem_0(SpriteSplitterImageJPanel_1__uget_totalFramesJComboBox(v_this)));
+        if jexc != 0 {
+            break;
+        }
+        var l_totalAnimations: Int64 = Integer__s_valueOf_1__hO(jm_getSelectedItem_0(SpriteSplitterImageJPanel_1__uget_totalAnimationsJComboBox(v_this)));
+        if jexc != 0 {
+            break;
+        }
+        var l_widthReduction: Int64 = Integer__s_valueOf_1__hU(jm_getText_0(SpriteSplitterImageJPanel_1__uget_widthReductionTextField(v_this)));
+        if jexc != 0 {
+            break;
+        }
+        var l_heightReduction: Int64 = Integer__s_valueOf_1__hU(jm_getText_0(SpriteSplitterImageJPanel_1__uget_heightReductionTextField(v_this)));
+        if jexc != 0 {
+            break;
+        }
+        var l_increaseWidth: Int64 = Integer__s_valueOf_1__hU(jm_getText_0(SpriteSplitterImageJPanel_1__uget_increaseWidthTextField(v_this)));
+        if jexc != 0 {
+            break;
+        }
+        var l_increaseHeight: Int64 = Integer__s_valueOf_1__hU(jm_getText_0(SpriteSplitterImageJPanel_1__uget_increaseHeightTextField(v_this)));
+        if jexc != 0 {
+            break;
+        }
+        jm_process_9__hUOOIIIISO(l_spriteSplitterUtil, jm_getImageProcessorInput_0(SpriteSplitterImageJPanel_1__uget_jouter(v_this)), l_totalFrames, l_totalAnimations, l_widthReduction, l_heightReduction, l_increaseWidth, l_increaseHeight, l_spriteType, SpriteSplitterImageJPanel_1__uget_jouter(v_this));
+        if jexc != 0 {
+            break;
+        }
+        break;
+    }
+    if jexc != 0 && jr_catch(jcid_Exception) {
+        var l_e: Int64 = jexc;
+        jexc = 0;
+        jm_put_4__hSOSU(l_logUtil, jgetf_EXCEPTION(SpriteSplitterImageJPanel_1__uget_commonStrings(v_this)), v_this, jgetf_RUN(SpriteSplitterImageJPanel_1__uget_commonStrings(v_this)), l_e);
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+// jclass SpriteSplitterImageJPanel_2 extends JPanel
+// jfield SpriteSplitterImageJPanel_2 jouter
+// jouter SpriteSplitterImageJPanel_2 SpriteSplitterImageJPanel
+function SpriteSplitterImageJPanel_2__clinit(): Int64 {
+    return 0;
+}
+function SpriteSplitterImageJPanel_2__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function SpriteSplitterImageJPanel_2__new_1(p_jouter: Int64): Int64 {
+    var v_this: Int64 = jnew(jcid_SpriteSplitterImageJPanel_2, jsize_SpriteSplitterImageJPanel_2);
+    SpriteSplitterImageJPanel_2__uset_jouter(v_this, p_jouter);
+    JPanel__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    SpriteSplitterImageJPanel_2__initFields(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function SpriteSplitterImageJPanel_2__m_paint_1__pO(v_this: Int64, p_graphics: Int64): Int64 {
+    var l_graphics: Int64 = p_graphics;
+    if SpriteSplitterImageJPanel_2__uget_result(v_this) != 0 {
+        jm_drawImage_6__hUIIUUN(l_graphics, SpriteSplitterImageJPanel_2__uget_result(v_this), 0, 0, jm_getWidth_1__hN(SpriteSplitterImageJPanel_2__uget_result(v_this), 0), jm_getHeight_1__hN(SpriteSplitterImageJPanel_2__uget_result(v_this), 0), 0);
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    return 0;
+}
+// jclass SpriteSplitterImageJPanel_3 extends ActionListener
+// jfield SpriteSplitterImageJPanel_3 jouter
+// jouter SpriteSplitterImageJPanel_3 SpriteSplitterImageJPanel
+function SpriteSplitterImageJPanel_3__clinit(): Int64 {
+    return 0;
+}
+function SpriteSplitterImageJPanel_3__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function SpriteSplitterImageJPanel_3__new_1(p_jouter: Int64): Int64 {
+    var v_this: Int64 = jnew(jcid_SpriteSplitterImageJPanel_3, jsize_SpriteSplitterImageJPanel_3);
+    SpriteSplitterImageJPanel_3__uset_jouter(v_this, p_jouter);
+    ActionListener__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    SpriteSplitterImageJPanel_3__initFields(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function SpriteSplitterImageJPanel_3__m_actionPerformed_1__pO(v_this: Int64, p_evt: Int64): Int64 {
+    var l_evt: Int64 = p_evt;
+    SpriteSplitterImageJPanel_3__u_writeOverOriginalJCheckBoxActionPerformed_1__hU(v_this, l_evt);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+// jclass SpriteSplitterImageJPanel_4 extends ActionListener
+// jfield SpriteSplitterImageJPanel_4 jouter
+// jouter SpriteSplitterImageJPanel_4 SpriteSplitterImageJPanel
+function SpriteSplitterImageJPanel_4__clinit(): Int64 {
+    return 0;
+}
+function SpriteSplitterImageJPanel_4__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function SpriteSplitterImageJPanel_4__new_1(p_jouter: Int64): Int64 {
+    var v_this: Int64 = jnew(jcid_SpriteSplitterImageJPanel_4, jsize_SpriteSplitterImageJPanel_4);
+    SpriteSplitterImageJPanel_4__uset_jouter(v_this, p_jouter);
+    ActionListener__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    SpriteSplitterImageJPanel_4__initFields(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function SpriteSplitterImageJPanel_4__m_actionPerformed_1__pO(v_this: Int64, p_evt: Int64): Int64 {
+    var l_evt: Int64 = p_evt;
+    SpriteSplitterImageJPanel_4__u_widthReductionTextFieldActionPerformed_1__hU(v_this, l_evt);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+// jclass SpriteSplitterImageJPanel_5 extends ActionListener
+// jfield SpriteSplitterImageJPanel_5 jouter
+// jouter SpriteSplitterImageJPanel_5 SpriteSplitterImageJPanel
+function SpriteSplitterImageJPanel_5__clinit(): Int64 {
+    return 0;
+}
+function SpriteSplitterImageJPanel_5__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function SpriteSplitterImageJPanel_5__new_1(p_jouter: Int64): Int64 {
+    var v_this: Int64 = jnew(jcid_SpriteSplitterImageJPanel_5, jsize_SpriteSplitterImageJPanel_5);
+    SpriteSplitterImageJPanel_5__uset_jouter(v_this, p_jouter);
+    ActionListener__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    SpriteSplitterImageJPanel_5__initFields(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function SpriteSplitterImageJPanel_5__m_actionPerformed_1__pO(v_this: Int64, p_evt: Int64): Int64 {
+    var l_evt: Int64 = p_evt;
+    SpriteSplitterImageJPanel_5__u_generateJButtonActionPerformed_1__hU(v_this, l_evt);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+// jclass SpriteSplitterImageJPanel_6 extends ActionListener
+// jfield SpriteSplitterImageJPanel_6 jouter
+// jouter SpriteSplitterImageJPanel_6 SpriteSplitterImageJPanel
+function SpriteSplitterImageJPanel_6__clinit(): Int64 {
+    return 0;
+}
+function SpriteSplitterImageJPanel_6__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function SpriteSplitterImageJPanel_6__new_1(p_jouter: Int64): Int64 {
+    var v_this: Int64 = jnew(jcid_SpriteSplitterImageJPanel_6, jsize_SpriteSplitterImageJPanel_6);
+    SpriteSplitterImageJPanel_6__uset_jouter(v_this, p_jouter);
+    ActionListener__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    SpriteSplitterImageJPanel_6__initFields(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function SpriteSplitterImageJPanel_6__m_actionPerformed_1__pO(v_this: Int64, p_evt: Int64): Int64 {
+    var l_evt: Int64 = p_evt;
+    SpriteSplitterImageJPanel_6__u_totalFramesJComboBoxActionPerformed_1__hU(v_this, l_evt);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+// jclass SpriteSplitterImageJPanel_7 extends ActionListener
+// jfield SpriteSplitterImageJPanel_7 jouter
+// jouter SpriteSplitterImageJPanel_7 SpriteSplitterImageJPanel
+function SpriteSplitterImageJPanel_7__clinit(): Int64 {
+    return 0;
+}
+function SpriteSplitterImageJPanel_7__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function SpriteSplitterImageJPanel_7__new_1(p_jouter: Int64): Int64 {
+    var v_this: Int64 = jnew(jcid_SpriteSplitterImageJPanel_7, jsize_SpriteSplitterImageJPanel_7);
+    SpriteSplitterImageJPanel_7__uset_jouter(v_this, p_jouter);
+    ActionListener__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    SpriteSplitterImageJPanel_7__initFields(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function SpriteSplitterImageJPanel_7__m_actionPerformed_1__pO(v_this: Int64, p_evt: Int64): Int64 {
+    var l_evt: Int64 = p_evt;
+    SpriteSplitterImageJPanel_7__u_totalAnimationsJComboBoxActionPerformed_1__hU(v_this, l_evt);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+// jclass SpriteSplitterImageJPanel_8 extends ActionListener
+// jfield SpriteSplitterImageJPanel_8 jouter
+// jouter SpriteSplitterImageJPanel_8 SpriteSplitterImageJPanel
+function SpriteSplitterImageJPanel_8__clinit(): Int64 {
+    return 0;
+}
+function SpriteSplitterImageJPanel_8__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function SpriteSplitterImageJPanel_8__new_1(p_jouter: Int64): Int64 {
+    var v_this: Int64 = jnew(jcid_SpriteSplitterImageJPanel_8, jsize_SpriteSplitterImageJPanel_8);
+    SpriteSplitterImageJPanel_8__uset_jouter(v_this, p_jouter);
+    ActionListener__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    SpriteSplitterImageJPanel_8__initFields(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function SpriteSplitterImageJPanel_8__m_actionPerformed_1__pO(v_this: Int64, p_evt: Int64): Int64 {
+    var l_evt: Int64 = p_evt;
+    SpriteSplitterImageJPanel_8__u_spriteTypeJComboBoxActionPerformed_1__hU(v_this, l_evt);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+// jclass SpriteSplitterImageJPanel_9 extends ActionListener
+// jfield SpriteSplitterImageJPanel_9 jouter
+// jouter SpriteSplitterImageJPanel_9 SpriteSplitterImageJPanel
+function SpriteSplitterImageJPanel_9__clinit(): Int64 {
+    return 0;
+}
+function SpriteSplitterImageJPanel_9__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function SpriteSplitterImageJPanel_9__new_1(p_jouter: Int64): Int64 {
+    var v_this: Int64 = jnew(jcid_SpriteSplitterImageJPanel_9, jsize_SpriteSplitterImageJPanel_9);
+    SpriteSplitterImageJPanel_9__uset_jouter(v_this, p_jouter);
+    ActionListener__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    SpriteSplitterImageJPanel_9__initFields(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function SpriteSplitterImageJPanel_9__m_actionPerformed_1__pO(v_this: Int64, p_evt: Int64): Int64 {
+    var l_evt: Int64 = p_evt;
+    SpriteSplitterImageJPanel_9__u_increaseWidthTextFieldActionPerformed_1__hU(v_this, l_evt);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+

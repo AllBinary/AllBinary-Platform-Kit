@@ -1,0 +1,55 @@
+// jpackage org.allbinary.media.audio
+// jclass AllBinaryMediaManagerShutdown extends Object
+var AllBinaryMediaManagerShutdown__sinit: Int64 = 0;
+var AllBinaryMediaManagerShutdown__sv_instance: Int64 = 0;
+function AllBinaryMediaManagerShutdown__sget_instance(): Int64 {
+    AllBinaryMediaManagerShutdown__clinit();
+    return AllBinaryMediaManagerShutdown__sv_instance;
+}
+function AllBinaryMediaManagerShutdown__sset_instance(v_v: Int64): Int64 {
+    AllBinaryMediaManagerShutdown__clinit();
+    AllBinaryMediaManagerShutdown__sv_instance = v_v;
+    return v_v;
+}
+function AllBinaryMediaManagerShutdown__clinit(): Int64 {
+    if AllBinaryMediaManagerShutdown__sinit != 0 {
+        return 0;
+    }
+    AllBinaryMediaManagerShutdown__sinit = 1;
+    Object__clinit();
+    AllBinaryMediaManagerShutdown__sv_instance = AllBinaryMediaManagerShutdown__new_0();
+    return 0;
+}
+function AllBinaryMediaManagerShutdown__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function AllBinaryMediaManagerShutdown__init_0(v_this: Int64): Int64 {
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return AllBinaryMediaManagerShutdown__initFields(v_this);
+}
+function AllBinaryMediaManagerShutdown__new_0(): Int64 {
+    AllBinaryMediaManagerShutdown__clinit();
+    var v_this: Int64 = jnew(jcid_AllBinaryMediaManagerShutdown, jsize_AllBinaryMediaManagerShutdown);
+    AllBinaryMediaManagerShutdown__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function AllBinaryMediaManagerShutdown__s_shutdown_1__pO(p_soundsFactoryInterface: Int64): Int64 {
+    AllBinaryMediaManagerShutdown__clinit();
+    var l_soundsFactoryInterface: Int64 = p_soundsFactoryInterface;
+    var l_logUtil: Int64 = LogUtil__s_getInstance_0();
+    if jexc != 0 {
+        return 0;
+    }
+    jm_putF_3__hSOS(l_logUtil, jr_str(jr_lit("No Media Shutdown for Android Process")), AllBinaryMediaManagerShutdown__sget_instance(), jr_str(jr_lit("shutdown")));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+

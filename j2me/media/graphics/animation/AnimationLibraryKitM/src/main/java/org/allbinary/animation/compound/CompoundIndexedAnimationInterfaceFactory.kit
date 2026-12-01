@@ -1,0 +1,42 @@
+// jpackage org.allbinary.animation.compound
+// jclass CompoundIndexedAnimationInterfaceFactory extends CompoundAnimationInterfaceFactory
+var CompoundIndexedAnimationInterfaceFactory__sinit: Int64 = 0;
+function CompoundIndexedAnimationInterfaceFactory__clinit(): Int64 {
+    if CompoundIndexedAnimationInterfaceFactory__sinit != 0 {
+        return 0;
+    }
+    CompoundIndexedAnimationInterfaceFactory__sinit = 1;
+    CompoundAnimationInterfaceFactory__clinit();
+    return 0;
+}
+function CompoundIndexedAnimationInterfaceFactory__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function CompoundIndexedAnimationInterfaceFactory__init_2(v_this: Int64, p_basicAnimationInterfaceFactoryInterfaceArray: Int64, p_animationBehaviorFactory: Int64): Int64 {
+    var l_basicAnimationInterfaceFactoryInterfaceArray: Int64 = p_basicAnimationInterfaceFactoryInterfaceArray;
+    var l_animationBehaviorFactory: Int64 = p_animationBehaviorFactory;
+    CompoundAnimationInterfaceFactory__init_2(v_this, l_basicAnimationInterfaceFactoryInterfaceArray, l_animationBehaviorFactory);
+    if jexc != 0 {
+        return 0;
+    }
+    CompoundIndexedAnimationInterfaceFactory__initFields(v_this);
+    return 0;
+}
+function CompoundIndexedAnimationInterfaceFactory__new_2(p_basicAnimationInterfaceFactoryInterfaceArray: Int64, p_animationBehaviorFactory: Int64): Int64 {
+    CompoundIndexedAnimationInterfaceFactory__clinit();
+    var v_this: Int64 = jnew(jcid_CompoundIndexedAnimationInterfaceFactory, jsize_CompoundIndexedAnimationInterfaceFactory);
+    CompoundIndexedAnimationInterfaceFactory__init_2(v_this, p_basicAnimationInterfaceFactoryInterfaceArray, p_animationBehaviorFactory);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function CompoundIndexedAnimationInterfaceFactory__m_createArray_1__pI(v_this: Int64, p_size: Int64): Int64 {
+    var l_size: Int64 = p_size;
+    return jr_newArray(l_size);
+}
+function CompoundIndexedAnimationInterfaceFactory__m_createAnimation_1__pA(v_this: Int64, p_animationArray: Int64): Int64 {
+    var l_animationArray: Int64 = p_animationArray;
+    return CompoundIndexedAnimation__new_2(l_animationArray, jm_getOrCreateInstance_0(CompoundIndexedAnimationInterfaceFactory__uget_animationBehaviorFactory(v_this)));
+}
+

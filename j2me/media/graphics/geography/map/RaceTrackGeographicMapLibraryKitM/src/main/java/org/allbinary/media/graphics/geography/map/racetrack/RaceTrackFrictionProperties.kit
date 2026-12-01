@@ -1,0 +1,49 @@
+// jpackage org.allbinary.media.graphics.geography.map.racetrack
+// jclass RaceTrackFrictionProperties extends Object
+// jfield RaceTrackFrictionProperties ROAD_FRICTION_NOMINATOR GROUND_FRICTION_NOMINATOR
+var RaceTrackFrictionProperties__sinit: Int64 = 0;
+function RaceTrackFrictionProperties__clinit(): Int64 {
+    if RaceTrackFrictionProperties__sinit != 0 {
+        return 0;
+    }
+    RaceTrackFrictionProperties__sinit = 1;
+    Object__clinit();
+    return 0;
+}
+function RaceTrackFrictionProperties__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function RaceTrackFrictionProperties__init_2(v_this: Int64, p_roadFriction: Int64, p_groundFriction: Int64): Int64 {
+    var l_roadFriction: Int64 = p_roadFriction;
+    var l_groundFriction: Int64 = p_groundFriction;
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    RaceTrackFrictionProperties__initFields(v_this);
+    RaceTrackFrictionProperties__uset_ROAD_FRICTION_NOMINATOR(v_this, ji(FrictionData__s_getFrictionDenominator_0() - l_roadFriction));
+    if jexc != 0 {
+        return 0;
+    }
+    RaceTrackFrictionProperties__uset_GROUND_FRICTION_NOMINATOR(v_this, ji(FrictionData__s_getFrictionDenominator_0() - l_groundFriction));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function RaceTrackFrictionProperties__new_2(p_roadFriction: Int64, p_groundFriction: Int64): Int64 {
+    RaceTrackFrictionProperties__clinit();
+    var v_this: Int64 = jnew(jcid_RaceTrackFrictionProperties, jsize_RaceTrackFrictionProperties);
+    RaceTrackFrictionProperties__init_2(v_this, p_roadFriction, p_groundFriction);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function RaceTrackFrictionProperties__m_getRoadFrictionNominator_0(v_this: Int64): Int64 {
+    return RaceTrackFrictionProperties__uget_ROAD_FRICTION_NOMINATOR(v_this);
+}
+function RaceTrackFrictionProperties__m_getGroundFrictionNominator_0(v_this: Int64): Int64 {
+    return RaceTrackFrictionProperties__uget_GROUND_FRICTION_NOMINATOR(v_this);
+}
+

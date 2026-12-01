@@ -1,0 +1,102 @@
+// jpackage org.allbinary.graphics.form.item.validation
+// jclass TextFieldItemValidator extends ValidatorBase
+// jfield TextFieldItemValidator textFieldItem min max allowOnEmpty
+var TextFieldItemValidator__sinit: Int64 = 0;
+function TextFieldItemValidator__clinit(): Int64 {
+    if TextFieldItemValidator__sinit != 0 {
+        return 0;
+    }
+    TextFieldItemValidator__sinit = 1;
+    ValidatorBase__clinit();
+    return 0;
+}
+function TextFieldItemValidator__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function TextFieldItemValidator__init_4(v_this: Int64, p_textFieldItem: Int64, p_min: Int64, p_max: Int64, p_allowOnEmpty: Int64): Int64 {
+    var l_textFieldItem: Int64 = p_textFieldItem;
+    var l_min: Int64 = p_min;
+    var l_max: Int64 = p_max;
+    var l_allowOnEmpty: Int64 = p_allowOnEmpty;
+    ValidatorBase__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    TextFieldItemValidator__initFields(v_this);
+    TextFieldItemValidator__uset_textFieldItem(v_this, l_textFieldItem);
+    TextFieldItemValidator__uset_min(v_this, l_min);
+    TextFieldItemValidator__uset_max(v_this, l_max);
+    TextFieldItemValidator__uset_allowOnEmpty(v_this, l_allowOnEmpty);
+    return 0;
+}
+function TextFieldItemValidator__new_4(p_textFieldItem: Int64, p_min: Int64, p_max: Int64, p_allowOnEmpty: Int64): Int64 {
+    TextFieldItemValidator__clinit();
+    var v_this: Int64 = jnew(jcid_TextFieldItemValidator, jsize_TextFieldItemValidator);
+    TextFieldItemValidator__init_4(v_this, p_textFieldItem, p_min, p_max, p_allowOnEmpty);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function TextFieldItemValidator__m_isValid_0(v_this: Int64): Int64 {
+    var l_booleanFactory: Int64 = BooleanFactory__s_getInstance_0();
+    if jexc != 0 {
+        return 0;
+    }
+    var l_result: Int64 = jgetf_TRUE(l_booleanFactory);
+    var l_string: Int64 = jm_getString_0(TextFieldItemValidator__uget_textFieldItem(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    var l_textLength: Int64 = jm_length_0(l_string);
+    if jexc != 0 {
+        return 0;
+    }
+    if l_textLength == 0 && jt(TextFieldItemValidator__uget_allowOnEmpty(v_this)) || l_textLength > TextFieldItemValidator__uget_min(v_this) && l_textLength < TextFieldItemValidator__uget_max(v_this) {
+    } else {
+        if l_textLength < TextFieldItemValidator__uget_min(v_this) {
+            l_result = jgetf_FALSE(l_booleanFactory);
+        } else if l_textLength > TextFieldItemValidator__uget_max(v_this) {
+            l_result = jgetf_FALSE(l_booleanFactory);
+        }
+    }
+    return l_result;
+}
+function TextFieldItemValidator__m_toList_0(v_this: Int64): Int64 {
+    var l_list: Int64 = BasicArrayListD__new_0();
+    if jexc != 0 {
+        return 0;
+    }
+    var l_string: Int64 = jm_getString_0(TextFieldItemValidator__uget_textFieldItem(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    var l_textLength: Int64 = jm_length_0(l_string);
+    if jexc != 0 {
+        return 0;
+    }
+    if l_textLength > TextFieldItemValidator__uget_min(v_this) && l_textLength < TextFieldItemValidator__uget_max(v_this) {
+    } else {
+        var l_label: Int64 = jm_getLabel_0(TextFieldItemValidator__uget_textFieldItem(v_this));
+        if jexc != 0 {
+            return 0;
+        }
+        var l_name: Int64 = jm_substring_2__hII(l_label, 0, ji(jm_length_0(l_label) - 2));
+        if jexc != 0 {
+            return 0;
+        }
+        if l_textLength < TextFieldItemValidator__uget_min(v_this) {
+            jm_add_1__hS(l_list, jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), l_name), jr_str(jr_lit(" is to short")))));
+            if jexc != 0 {
+                return 0;
+            }
+        } else if l_textLength > TextFieldItemValidator__uget_max(v_this) {
+            jm_add_1__hS(l_list, jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), l_name), jr_str(jr_lit(" is to long")))));
+            if jexc != 0 {
+                return 0;
+            }
+        }
+    }
+    return l_list;
+}
+

@@ -1,0 +1,47 @@
+// jpackage org.allbinary.logic.visual.transform.info.objectConfig.generator
+// jclass BasicGenerator extends TransformInfoObjectConfigGenerator
+// jfield BasicGenerator logUtil
+var BasicGenerator__sinit: Int64 = 0;
+function BasicGenerator__clinit(): Int64 {
+    if BasicGenerator__sinit != 0 {
+        return 0;
+    }
+    BasicGenerator__sinit = 1;
+    TransformInfoObjectConfigGenerator__clinit();
+    return 0;
+}
+function BasicGenerator__initFields(v_this: Int64): Int64 {
+    BasicGenerator__uset_logUtil(v_this, LogUtil__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function BasicGenerator__init_0(v_this: Int64): Int64 {
+    TransformInfoObjectConfigGenerator__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    BasicGenerator__initFields(v_this);
+    return 0;
+}
+function BasicGenerator__new_0(): Int64 {
+    BasicGenerator__clinit();
+    var v_this: Int64 = jnew(jcid_BasicGenerator, jsize_BasicGenerator);
+    BasicGenerator__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function BasicGenerator__m_process_1__pS(v_this: Int64, p_input: Int64): Int64 {
+    var l_input: Int64 = p_input;
+    if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()))) {
+        jm_putF_3__hSOS(BasicGenerator__uget_logUtil(v_this), jr_str(jr_lit("Processing")), v_this, jgetf_PROCESS(BasicGenerator__uget_commonStrings(v_this)));
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    return l_input;
+}
+

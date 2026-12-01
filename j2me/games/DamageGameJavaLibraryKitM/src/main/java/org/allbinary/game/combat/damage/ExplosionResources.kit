@@ -1,0 +1,64 @@
+// jpackage org.allbinary.game.combat.damage
+// jclass ExplosionResources extends Object
+// jfield ExplosionResources EXPLOSION_90_RESOURCE EXPLOSION_60_RESOURCE HALF_EXPLOSION_RESOURCE THIRD_EXPLOSION_RESOURCE
+var ExplosionResources__sinit: Int64 = 0;
+var ExplosionResources__sv_instance: Int64 = 0;
+function ExplosionResources__sget_instance(): Int64 {
+    ExplosionResources__clinit();
+    return ExplosionResources__sv_instance;
+}
+function ExplosionResources__sset_instance(v_v: Int64): Int64 {
+    ExplosionResources__clinit();
+    ExplosionResources__sv_instance = v_v;
+    return v_v;
+}
+function ExplosionResources__clinit(): Int64 {
+    if ExplosionResources__sinit != 0 {
+        return 0;
+    }
+    ExplosionResources__sinit = 1;
+    Object__clinit();
+    ExplosionResources__sv_instance = ExplosionResources__new_0();
+    return 0;
+}
+function ExplosionResources__initFields(v_this: Int64): Int64 {
+    ExplosionResources__uset_EXPLOSION_90_RESOURCE(v_this, jr_str(jr_lit("/explosion_sprite_90_by_90.png")));
+    if jexc != 0 {
+        return 0;
+    }
+    ExplosionResources__uset_EXPLOSION_60_RESOURCE(v_this, jr_str(jr_lit("/explosion_sprite_60_by_60.png")));
+    if jexc != 0 {
+        return 0;
+    }
+    ExplosionResources__uset_HALF_EXPLOSION_RESOURCE(v_this, jr_str(jr_lit("/explosion_sprite_30_by_30.png")));
+    if jexc != 0 {
+        return 0;
+    }
+    ExplosionResources__uset_THIRD_EXPLOSION_RESOURCE(v_this, jr_str(jr_lit("/explosion_sprite_15_by_15.png")));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function ExplosionResources__s_getInstance_0(): Int64 {
+    ExplosionResources__clinit();
+    return ExplosionResources__sget_instance();
+}
+function ExplosionResources__init_0(v_this: Int64): Int64 {
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    ExplosionResources__initFields(v_this);
+    return 0;
+}
+function ExplosionResources__new_0(): Int64 {
+    ExplosionResources__clinit();
+    var v_this: Int64 = jnew(jcid_ExplosionResources, jsize_ExplosionResources);
+    ExplosionResources__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+

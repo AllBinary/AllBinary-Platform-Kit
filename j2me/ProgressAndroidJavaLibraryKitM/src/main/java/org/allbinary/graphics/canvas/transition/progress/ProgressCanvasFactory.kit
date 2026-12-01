@@ -1,0 +1,56 @@
+// jpackage org.allbinary.graphics.canvas.transition.progress
+// jclass ProgressCanvasFactory extends Object
+var ProgressCanvasFactory__sinit: Int64 = 0;
+var ProgressCanvasFactory__sv_PROGRESS_FORM_SCREEN: Int64 = 0;
+function ProgressCanvasFactory__sget_PROGRESS_FORM_SCREEN(): Int64 {
+    ProgressCanvasFactory__clinit();
+    return ProgressCanvasFactory__sv_PROGRESS_FORM_SCREEN;
+}
+function ProgressCanvasFactory__sset_PROGRESS_FORM_SCREEN(v_v: Int64): Int64 {
+    ProgressCanvasFactory__clinit();
+    ProgressCanvasFactory__sv_PROGRESS_FORM_SCREEN = v_v;
+    return v_v;
+}
+function ProgressCanvasFactory__clinit(): Int64 {
+    if ProgressCanvasFactory__sinit != 0 {
+        return 0;
+    }
+    ProgressCanvasFactory__sinit = 1;
+    Object__clinit();
+    ProgressCanvasFactory__sv_PROGRESS_FORM_SCREEN = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0());
+    return 0;
+}
+function ProgressCanvasFactory__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function ProgressCanvasFactory__init_0(v_this: Int64): Int64 {
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return ProgressCanvasFactory__initFields(v_this);
+}
+function ProgressCanvasFactory__new_0(): Int64 {
+    ProgressCanvasFactory__clinit();
+    var v_this: Int64 = jnew(jcid_ProgressCanvasFactory, jsize_ProgressCanvasFactory);
+    ProgressCanvasFactory__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function ProgressCanvasFactory__s_getInstance_0(): Int64 {
+    ProgressCanvasFactory__clinit();
+    if ProgressCanvasFactory__sget_PROGRESS_FORM_SCREEN() == jgetf_NULL_OBJECT(NullUtil__s_getInstance_0()) {
+        ProgressCanvasFactory__sset_PROGRESS_FORM_SCREEN(AndroidBasicTitleProgressBar__new_3(jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()), jgetf_BLACK(BasicColorFactory__s_getInstance_0()), jgetf_WHITE(BasicColorFactory__s_getInstance_0())));
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    return ProgressCanvasFactory__sget_PROGRESS_FORM_SCREEN();
+}
+function ProgressCanvasFactory__s_getLazyInstance_0(): Int64 {
+    ProgressCanvasFactory__clinit();
+    return NullPaintable__s_getInstance_0();
+}
+

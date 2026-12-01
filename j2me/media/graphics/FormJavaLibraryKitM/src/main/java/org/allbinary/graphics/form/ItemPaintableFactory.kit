@@ -1,0 +1,50 @@
+// jpackage org.allbinary.graphics.form
+// jclass ItemPaintableFactory extends ItemPaintable
+var ItemPaintableFactory__sinit: Int64 = 0;
+var ItemPaintableFactory__sv_instance: Int64 = 0;
+function ItemPaintableFactory__sget_instance(): Int64 {
+    ItemPaintableFactory__clinit();
+    return ItemPaintableFactory__sv_instance;
+}
+function ItemPaintableFactory__sset_instance(v_v: Int64): Int64 {
+    ItemPaintableFactory__clinit();
+    ItemPaintableFactory__sv_instance = v_v;
+    return v_v;
+}
+function ItemPaintableFactory__clinit(): Int64 {
+    if ItemPaintableFactory__sinit != 0 {
+        return 0;
+    }
+    ItemPaintableFactory__sinit = 1;
+    ItemPaintable__clinit();
+    ItemPaintableFactory__sv_instance = ItemPaintableFactory__new_0();
+    return 0;
+}
+function ItemPaintableFactory__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function ItemPaintableFactory__init_0(v_this: Int64): Int64 {
+    ItemPaintable__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return ItemPaintableFactory__initFields(v_this);
+}
+function ItemPaintableFactory__new_0(): Int64 {
+    ItemPaintableFactory__clinit();
+    var v_this: Int64 = jnew(jcid_ItemPaintableFactory, jsize_ItemPaintableFactory);
+    ItemPaintableFactory__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function ItemPaintableFactory__s_getInstance_0(): Int64 {
+    ItemPaintableFactory__clinit();
+    return ItemPaintableFactory__sget_instance();
+}
+function ItemPaintableFactory__m_getInstanceItemPaintable_1__pO(v_this: Int64, p_paintableForm: Int64): Int64 {
+    var l_paintableForm: Int64 = p_paintableForm;
+    return ItemPaintableFactory__sget_instance();
+}
+

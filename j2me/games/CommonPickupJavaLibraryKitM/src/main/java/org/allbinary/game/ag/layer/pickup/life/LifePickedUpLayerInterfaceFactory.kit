@@ -1,0 +1,71 @@
+// jpackage org.allbinary.game.ag.layer.pickup.life
+// jclass LifePickedUpLayerInterfaceFactory extends PickedUpLayerInterfaceFactory implements PickupProcessorInterface
+// jfield LifePickedUpLayerInterfaceFactory pool
+var LifePickedUpLayerInterfaceFactory__sinit: Int64 = 0;
+var LifePickedUpLayerInterfaceFactory__sv_pickedUpLayerInterfaceFactoryInterface: Int64 = 0;
+function LifePickedUpLayerInterfaceFactory__sget_pickedUpLayerInterfaceFactoryInterface(): Int64 {
+    LifePickedUpLayerInterfaceFactory__clinit();
+    return LifePickedUpLayerInterfaceFactory__sv_pickedUpLayerInterfaceFactoryInterface;
+}
+function LifePickedUpLayerInterfaceFactory__sset_pickedUpLayerInterfaceFactoryInterface(v_v: Int64): Int64 {
+    LifePickedUpLayerInterfaceFactory__clinit();
+    LifePickedUpLayerInterfaceFactory__sv_pickedUpLayerInterfaceFactoryInterface = v_v;
+    return v_v;
+}
+function LifePickedUpLayerInterfaceFactory__clinit(): Int64 {
+    if LifePickedUpLayerInterfaceFactory__sinit != 0 {
+        return 0;
+    }
+    LifePickedUpLayerInterfaceFactory__sinit = 1;
+    PickedUpLayerInterfaceFactory__clinit();
+    LifePickedUpLayerInterfaceFactory__sv_pickedUpLayerInterfaceFactoryInterface = CountedPickedUpLayerInterfaceFactory__sget_NULL_COUNTED_PICKUP_LAYER_FACTORY();
+    return 0;
+}
+function LifePickedUpLayerInterfaceFactory__initFields(v_this: Int64): Int64 {
+    LifePickedUpLayerInterfaceFactory__uset_pool(v_this, LifeLayerCircularStaticPool__new_2(LifeLayerFactory__new_0(), 1));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function LifePickedUpLayerInterfaceFactory__s_init_0(): Int64 {
+    LifePickedUpLayerInterfaceFactory__clinit();
+    LifePickedUpLayerInterfaceFactory__sset_pickedUpLayerInterfaceFactoryInterface(LifePickedUpLayerInterfaceFactory__new_0());
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function LifePickedUpLayerInterfaceFactory__init_0(v_this: Int64): Int64 {
+    PickedUpLayerInterfaceFactory__init_3(v_this, jgetf_LIFE(PickedUpLayerTypeFactory__s_getInstance_0()), IconLayerFactory__s_getInstance_3__hUII(jm_getInstance_1__hI(jm_get_1__hS(FeaturedAnimationInterfaceFactoryInterfaceFactory__s_getInstance_0(), jgetf_RESOURCE(LifeResources__s_getInstance_0())), 0), 10, 10), jm_getInstance_1__hI(jm_get_1__hS(FeaturedAnimationInterfaceFactoryInterfaceFactory__s_getInstance_0(), jgetf_RESOURCE(LifeResources__s_getInstance_0())), 0));
+    if jexc != 0 {
+        return 0;
+    }
+    LifePickedUpLayerInterfaceFactory__initFields(v_this);
+    return 0;
+}
+function LifePickedUpLayerInterfaceFactory__new_0(): Int64 {
+    LifePickedUpLayerInterfaceFactory__clinit();
+    var v_this: Int64 = jnew(jcid_LifePickedUpLayerInterfaceFactory, jsize_LifePickedUpLayerInterfaceFactory);
+    LifePickedUpLayerInterfaceFactory__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function LifePickedUpLayerInterfaceFactory__m_getTotal_0(v_this: Int64): Int64 {
+    return 1;
+}
+function LifePickedUpLayerInterfaceFactory__s_getInstance_0(): Int64 {
+    LifePickedUpLayerInterfaceFactory__clinit();
+    return LifePickedUpLayerInterfaceFactory__sget_pickedUpLayerInterfaceFactoryInterface();
+}
+function LifePickedUpLayerInterfaceFactory__m_process_1__pO(v_this: Int64, p_sourceLayerInterface: Int64): Int64 {
+    var l_sourceLayerInterface: Int64 = p_sourceLayerInterface;
+    jm_visit_1__hO(LifePickedUpLayerInterfaceFactory__uget_pool(v_this), l_sourceLayerInterface);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+

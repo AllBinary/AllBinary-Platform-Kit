@@ -1,0 +1,60 @@
+// jpackage org.allbinary.game.configuration
+// jclass GameSpeed extends Object
+var GameSpeed__sinit: Int64 = 0;
+var GameSpeed__sv_instance: Int64 = 0;
+function GameSpeed__sget_instance(): Int64 {
+    GameSpeed__clinit();
+    return GameSpeed__sv_instance;
+}
+function GameSpeed__sset_instance(v_v: Int64): Int64 {
+    GameSpeed__clinit();
+    GameSpeed__sv_instance = v_v;
+    return v_v;
+}
+function GameSpeed__clinit(): Int64 {
+    if GameSpeed__sinit != 0 {
+        return 0;
+    }
+    GameSpeed__sinit = 1;
+    Object__clinit();
+    GameSpeed__sv_instance = GameSpeed__new_0();
+    return 0;
+}
+function GameSpeed__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function GameSpeed__init_0(v_this: Int64): Int64 {
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return GameSpeed__initFields(v_this);
+}
+function GameSpeed__new_0(): Int64 {
+    GameSpeed__clinit();
+    var v_this: Int64 = jnew(jcid_GameSpeed, jsize_GameSpeed);
+    GameSpeed__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function GameSpeed__m_getSpeed_0(v_this: Int64): Int64 {
+    var l_speedGameConfiguration: Int64 = jgetf_SPEED(GameConfigurationCentral__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    return ji(ji(jm_intValue_0(jm_getMaxValue_0(l_speedGameConfiguration)) - jm_intValue_0(jm_getValue_0(l_speedGameConfiguration))) + 1);
+}
+function GameSpeed__m_getDelay_0(v_this: Int64): Int64 {
+    var l_speedGameConfiguration: Int64 = jgetf_SPEED(GameConfigurationCentral__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    return ji(19 * ji(jm_intValue_0(jm_getMaxValue_0(l_speedGameConfiguration)) - jm_intValue_0(jm_getValue_0(l_speedGameConfiguration))));
+}
+function GameSpeed__s_getInstance_0(): Int64 {
+    GameSpeed__clinit();
+    return GameSpeed__sget_instance();
+}
+

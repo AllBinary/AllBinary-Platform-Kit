@@ -1,0 +1,51 @@
+// jpackage org.allbinary.game.view
+// jclass TileLayerPositionIntoViewPosition extends ViewPosition
+// jfield TileLayerPositionIntoViewPosition tiledLayer
+var TileLayerPositionIntoViewPosition__sinit: Int64 = 0;
+function TileLayerPositionIntoViewPosition__clinit(): Int64 {
+    if TileLayerPositionIntoViewPosition__sinit != 0 {
+        return 0;
+    }
+    TileLayerPositionIntoViewPosition__sinit = 1;
+    ViewPosition__clinit();
+    return 0;
+}
+function TileLayerPositionIntoViewPosition__initFields(v_this: Int64): Int64 {
+    TileLayerPositionIntoViewPosition__uset_tiledLayer(v_this, NullLayer__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function TileLayerPositionIntoViewPosition__init_0(v_this: Int64): Int64 {
+    ViewPosition__init_3(v_this, 0, 0, 0);
+    if jexc != 0 {
+        return 0;
+    }
+    TileLayerPositionIntoViewPosition__initFields(v_this);
+    return 0;
+}
+function TileLayerPositionIntoViewPosition__new_0(): Int64 {
+    TileLayerPositionIntoViewPosition__clinit();
+    var v_this: Int64 = jnew(jcid_TileLayerPositionIntoViewPosition, jsize_TileLayerPositionIntoViewPosition);
+    TileLayerPositionIntoViewPosition__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function TileLayerPositionIntoViewPosition__m_getX_0(v_this: Int64): Int64 {
+    return ji(ViewPosition__m_getX_0(v_this) - jm_getXP_0(TileLayerPositionIntoViewPosition__uget_tiledLayer(v_this)));
+}
+function TileLayerPositionIntoViewPosition__m_getY_0(v_this: Int64): Int64 {
+    return ji(ViewPosition__m_getY_0(v_this) - jm_getYP_0(TileLayerPositionIntoViewPosition__uget_tiledLayer(v_this)));
+}
+function TileLayerPositionIntoViewPosition__m_getZ_0(v_this: Int64): Int64 {
+    return ji(ViewPosition__m_getZ_0(v_this) - jm_getZP_0(TileLayerPositionIntoViewPosition__uget_tiledLayer(v_this)));
+}
+function TileLayerPositionIntoViewPosition__m_setTiledLayer_1__pO(v_this: Int64, p_tiledLayer: Int64): Int64 {
+    var l_tiledLayer: Int64 = p_tiledLayer;
+    TileLayerPositionIntoViewPosition__uset_tiledLayer(v_this, l_tiledLayer);
+    return 0;
+}
+

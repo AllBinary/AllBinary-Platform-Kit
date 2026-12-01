@@ -1,0 +1,49 @@
+// jpackage org.allbinary.logic.util.cache
+// jclass BasicArrayListResetablePool extends AbstractArrayListPool
+var BasicArrayListResetablePool__sinit: Int64 = 0;
+function BasicArrayListResetablePool__clinit(): Int64 {
+    if BasicArrayListResetablePool__sinit != 0 {
+        return 0;
+    }
+    BasicArrayListResetablePool__sinit = 1;
+    AbstractArrayListPool__clinit();
+    return 0;
+}
+function BasicArrayListResetablePool__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function BasicArrayListResetablePool__init_1(v_this: Int64, p_cacheableInterfaceFactoryInterface: Int64): Int64 {
+    var l_cacheableInterfaceFactoryInterface: Int64 = p_cacheableInterfaceFactoryInterface;
+    AbstractArrayListPool__init_1(v_this, l_cacheableInterfaceFactoryInterface);
+    if jexc != 0 {
+        return 0;
+    }
+    BasicArrayListResetablePool__initFields(v_this);
+    return 0;
+}
+function BasicArrayListResetablePool__new_1(p_cacheableInterfaceFactoryInterface: Int64): Int64 {
+    BasicArrayListResetablePool__clinit();
+    var v_this: Int64 = jnew(jcid_BasicArrayListResetablePool, jsize_BasicArrayListResetablePool);
+    BasicArrayListResetablePool__init_1(v_this, p_cacheableInterfaceFactoryInterface);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function BasicArrayListResetablePool__m_clear_0(v_this: Int64): Int64 {
+    return 0;
+}
+function BasicArrayListResetablePool__m_remove_1__pO(v_this: Int64, p_key: Int64): Int64 {
+    var l_key: Int64 = p_key;
+    var l_size: Int64 = jm_size_0(BasicArrayListResetablePool__uget_buffers(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    if l_size > 0 {
+        return jm_removeAt_1__hI(BasicArrayListResetablePool__uget_buffers(v_this), ji(l_size - 1));
+    } else {
+        return jm_getInstance_1__hO(BasicArrayListResetablePool__uget_cacheableInterfaceFactoryInterface(v_this), l_key);
+    }
+    return 0;
+}
+

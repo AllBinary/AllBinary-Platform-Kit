@@ -1,0 +1,162 @@
+// jpackage admin.tags
+// jclass OrderHistoryTag extends TableTag
+// jfield OrderHistoryTag logUtil status
+var OrderHistoryTag__sinit: Int64 = 0;
+function OrderHistoryTag__clinit(): Int64 {
+    if OrderHistoryTag__sinit != 0 {
+        return 0;
+    }
+    OrderHistoryTag__sinit = 1;
+    TableTag__clinit();
+    return 0;
+}
+function OrderHistoryTag__initFields(v_this: Int64): Int64 {
+    OrderHistoryTag__uset_logUtil(v_this, LogUtil__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function OrderHistoryTag__init_0(v_this: Int64): Int64 {
+    TableTag__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    OrderHistoryTag__initFields(v_this);
+    jm_setTagHelperFactory_1__hO(v_this, OrderHistoryHelperFactory__new_0());
+    if jexc != 0 {
+        return 0;
+    }
+    jm_setTagRequestHelperFactory_1__hO(v_this, OrderHistoryRequestHelperFactory__new_0());
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function OrderHistoryTag__new_0(): Int64 {
+    OrderHistoryTag__clinit();
+    var v_this: Int64 = jnew(jcid_OrderHistoryTag, jsize_OrderHistoryTag);
+    OrderHistoryTag__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function OrderHistoryTag__m_setStatus_1__pS(v_this: Int64, p_value: Int64): Int64 {
+    var l_value: Int64 = p_value;
+    OrderHistoryTag__uset_status(v_this, l_value);
+    return 0;
+}
+function OrderHistoryTag__m_setOrderStatus_0(v_this: Int64): Int64 {
+    while true {
+        var l_request: Int64 = jm_getRequest_0(OrderHistoryTag__uget_pageContext(v_this));
+        if jexc != 0 {
+            break;
+        }
+        var l_anyType: Int64 = jm_getInstance_2__hUU(OrderHistoryRequestHelperFactory__new_0(), jm_getPropertiesHashMap_0(v_this), OrderHistoryTag__uget_pageContext(v_this));
+        if jexc != 0 {
+            break;
+        }
+        if OrderHistoryTag__uget_status(v_this) == 0 {
+            var l_helperClass: Int64 = jr_classNameOf(l_anyType);
+            if jexc != 0 {
+                break;
+            }
+            var l_method: Int64 = jm_getMethod_2__hSN(l_helperClass, jr_str(jr_lit("setOrderStatus")), 0);
+            if jexc != 0 {
+                break;
+            }
+            var l_result: Int64 = jm_invoke_2__hON(l_method, l_anyType, 0);
+            if jexc != 0 {
+                break;
+            }
+            return l_result;
+        } else {
+            var l_helperClass_d1: Int64 = jr_classNameOf(l_anyType);
+            if jexc != 0 {
+                break;
+            }
+            var l_methodParams: Int64 = jr_arrayOfStack(jk_bp0(jr_classNameOf(OrderHistoryTag__uget_status(v_this))));
+            if jexc != 0 {
+                break;
+            }
+            var l_method_d1: Int64 = jm_getMethod_2__hSA(l_helperClass_d1, jr_str(jr_lit("setOrderStatus")), l_methodParams);
+            if jexc != 0 {
+                break;
+            }
+            var l_methodArgs: Int64 = jr_arrayOfStack(jk_bp0(OrderHistoryTag__uget_status(v_this)));
+            var l_result_d1: Int64 = jm_invoke_2__hOA(l_method_d1, l_anyType, l_methodArgs);
+            if jexc != 0 {
+                break;
+            }
+            return l_result_d1;
+        }
+        break;
+    }
+    if jexc != 0 && jr_catch(jcid_LicensingException) {
+        var l_e: Int64 = jexc;
+        jexc = 0;
+        jthrow(l_e);
+        if jexc != 0 {
+            return 0;
+        }
+    } else if jexc != 0 && jr_catch(jcid_Exception) {
+        var l_e_d1: Int64 = jexc;
+        jexc = 0;
+        var l_error: Int64 = jr_str(jr_lit("Failed to set Order Status"));
+        if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()))) {
+            jm_put_4__hSOSU(OrderHistoryTag__uget_logUtil(v_this), jgetf_EXCEPTION(OrderHistoryTag__uget_commonStrings(v_this)), v_this, jr_str(jr_lit("setOrderStatus()")), l_e_d1);
+            if jexc != 0 {
+                return 0;
+            }
+        }
+        return l_error;
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function OrderHistoryTag__m_doStartTag_0(v_this: Int64): Int64 {
+    while true {
+        if jt(jm_isEnabled_0(v_this)) {
+            if jm_getCommand_0(v_this) != 0 {
+                jm_put_2__hSS(jm_getPropertiesHashMap_0(v_this), OrderHistoryData__sget_STATUS(), OrderHistoryTag__uget_status(v_this));
+                if jexc != 0 {
+                    break;
+                }
+                if jm_compareTo_1__hS(jm_getCommand_0(v_this), OrderHistoryData__sget_SETSTATUS()) == 0 {
+                    jm_setOrderStatus_0(v_this);
+                    if jexc != 0 {
+                        break;
+                    }
+                } else {
+                    return TableTag__m_doStartTag_0(v_this);
+                }
+            }
+        }
+        return OrderHistoryTag__uget_SKIP_BODY(v_this);
+    }
+    if jexc != 0 && jr_catch(jcid_LicensingException) {
+        var l_e: Int64 = jexc;
+        jexc = 0;
+        AbResponseHandler__s_sendJspTagLicensingRedirect_2__hUU(OrderHistoryTag__uget_pageContext(v_this), l_e);
+        if jexc != 0 {
+            return 0;
+        }
+        return OrderHistoryTag__uget_SKIP_BODY(v_this);
+    } else if jexc != 0 && jr_catch(jcid_Exception) {
+        var l_e_d1: Int64 = jexc;
+        jexc = 0;
+        AbResponseHandler__s_sendJspTagRedirect_2__hUU(OrderHistoryTag__uget_pageContext(v_this), l_e_d1);
+        if jexc != 0 {
+            return 0;
+        }
+        return OrderHistoryTag__uget_SKIP_BODY(v_this);
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+

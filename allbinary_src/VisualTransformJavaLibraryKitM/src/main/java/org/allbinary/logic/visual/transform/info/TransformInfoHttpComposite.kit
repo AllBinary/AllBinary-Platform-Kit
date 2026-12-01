@@ -1,0 +1,61 @@
+// jpackage org.allbinary.logic.visual.transform.info
+// jclass TransformInfoHttpComposite extends Object
+// jfield TransformInfoHttpComposite logUtil commonStrings transformInfoInterface
+var TransformInfoHttpComposite__sinit: Int64 = 0;
+function TransformInfoHttpComposite__clinit(): Int64 {
+    if TransformInfoHttpComposite__sinit != 0 {
+        return 0;
+    }
+    TransformInfoHttpComposite__sinit = 1;
+    Object__clinit();
+    return 0;
+}
+function TransformInfoHttpComposite__initFields(v_this: Int64): Int64 {
+    TransformInfoHttpComposite__uset_logUtil(v_this, LogUtil__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    TransformInfoHttpComposite__uset_commonStrings(v_this, CommonStrings__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function TransformInfoHttpComposite__init_1(v_this: Int64, p_transformInfoInterface: Int64): Int64 {
+    var l_transformInfoInterface: Int64 = p_transformInfoInterface;
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    TransformInfoHttpComposite__initFields(v_this);
+    if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()))) {
+        jm_putF_3__hSOS(TransformInfoHttpComposite__uget_logUtil(v_this), jr_concat(jr_str(jr_lit("View Name: ")), jm_getName_0(l_transformInfoInterface)), v_this, jgetf_CONSTRUCTOR(TransformInfoHttpComposite__uget_commonStrings(v_this)));
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    TransformInfoHttpComposite__uset_transformInfoInterface(v_this, l_transformInfoInterface);
+    return 0;
+}
+function TransformInfoHttpComposite__new_1(p_transformInfoInterface: Int64): Int64 {
+    TransformInfoHttpComposite__clinit();
+    var v_this: Int64 = jnew(jcid_TransformInfoHttpComposite, jsize_TransformInfoHttpComposite);
+    TransformInfoHttpComposite__init_1(v_this, p_transformInfoInterface);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function TransformInfoHttpComposite__m_getTransformInfoInterface_0(v_this: Int64): Int64 {
+    return TransformInfoHttpComposite__uget_transformInfoInterface(v_this);
+}
+function TransformInfoHttpComposite__m_getWeblisketSession_0(v_this: Int64): Int64 {
+    return WeblisketSession__new_2(jm_getPropertiesHashMap_0(v_this), jm_getPageContext_0(v_this));
+}
+function TransformInfoHttpComposite__m_getPageContext_0(v_this: Int64): Int64 {
+    return jm_getPageContext_0(TransformInfoHttpComposite__uget_transformInfoInterface(v_this));
+}
+function TransformInfoHttpComposite__m_getPropertiesHashMap_0(v_this: Int64): Int64 {
+    return jm_getPropertiesHashMap_0(TransformInfoHttpComposite__uget_transformInfoInterface(v_this));
+}
+

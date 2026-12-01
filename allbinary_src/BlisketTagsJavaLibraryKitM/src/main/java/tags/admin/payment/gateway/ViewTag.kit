@@ -1,0 +1,72 @@
+// jpackage tags.admin.payment.gateway
+// jclass ViewTag extends StoreValidationTransformTag
+var ViewTag__sinit: Int64 = 0;
+function ViewTag__clinit(): Int64 {
+    if ViewTag__sinit != 0 {
+        return 0;
+    }
+    ViewTag__sinit = 1;
+    StoreValidationTransformTag__clinit();
+    return 0;
+}
+function ViewTag__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function ViewTag__init_0(v_this: Int64): Int64 {
+    StoreValidationTransformTag__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    ViewTag__initFields(v_this);
+    return 0;
+}
+function ViewTag__new_0(): Int64 {
+    ViewTag__clinit();
+    var v_this: Int64 = jnew(jcid_ViewTag, jsize_ViewTag);
+    ViewTag__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function ViewTag__m_doStartTag_0(v_this: Int64): Int64 {
+    while true {
+        if jm_getCommand_0(v_this) != 0 {
+            if jm_compareTo_1__hS(jm_getCommand_0(v_this), GLOBALS2__sget_VIEW()) == 0 {
+                jm_setName_1__hS(v_this, jr_str(jr_lit("Validation Gateway View")));
+                if jexc != 0 {
+                    break;
+                }
+                jm_setObjectFile_1__hS(v_this, jr_str(jr_lit("views.admin.payment.gateway.GatewayValidationView")));
+                if jexc != 0 {
+                    break;
+                }
+            } else {
+                jthrow(Exception__new_1(jr_concat(jr_str(jr_lit("No Such View Command: ")), jr_strOf(jm_getCommand_0(v_this)))));
+                if jexc != 0 {
+                    break;
+                }
+            }
+            return StoreValidationTransformTag__m_doStartTag_0(v_this);
+        }
+        jthrow(Exception__new_1(jr_str(jr_lit("Command Null"))));
+        if jexc != 0 {
+            break;
+        }
+        break;
+    }
+    if jexc != 0 && jr_catch(jcid_Exception) {
+        var l_e: Int64 = jexc;
+        jexc = 0;
+        AbResponseHandler__s_sendJspTagRedirect_2__hUU(ViewTag__uget_pageContext(v_this), l_e);
+        if jexc != 0 {
+            return 0;
+        }
+        return ViewTag__uget_SKIP_BODY(v_this);
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+

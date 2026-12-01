@@ -1,0 +1,133 @@
+// jpackage org.allbinary.osgi.service
+// jclass InputAutomationServiceConsumer extends Object
+// jfield InputAutomationServiceConsumer logUtil commonStrings osgiServiceUtil registryName bundleContext osgiServiceVisitorInterface
+var InputAutomationServiceConsumer__sinit: Int64 = 0;
+function InputAutomationServiceConsumer__clinit(): Int64 {
+    if InputAutomationServiceConsumer__sinit != 0 {
+        return 0;
+    }
+    InputAutomationServiceConsumer__sinit = 1;
+    Object__clinit();
+    return 0;
+}
+function InputAutomationServiceConsumer__initFields(v_this: Int64): Int64 {
+    InputAutomationServiceConsumer__uset_logUtil(v_this, LogUtil__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    InputAutomationServiceConsumer__uset_commonStrings(v_this, CommonStrings__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    InputAutomationServiceConsumer__uset_osgiServiceUtil(v_this, OSGIServiceUtil__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function InputAutomationServiceConsumer__init_3(v_this: Int64, p_registryName: Int64, p_bundleContext: Int64, p_osgiServiceVisitorInterface: Int64): Int64 {
+    var l_registryName: Int64 = p_registryName;
+    var l_bundleContext: Int64 = p_bundleContext;
+    var l_osgiServiceVisitorInterface: Int64 = p_osgiServiceVisitorInterface;
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    InputAutomationServiceConsumer__initFields(v_this);
+    jm_setRegistryName_1__hS(v_this, l_registryName);
+    if jexc != 0 {
+        return 0;
+    }
+    jm_setBundleContext_1__hO(v_this, l_bundleContext);
+    if jexc != 0 {
+        return 0;
+    }
+    jm_setOsgiServiceVisitorInterface_1__hO(v_this, l_osgiServiceVisitorInterface);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function InputAutomationServiceConsumer__new_3(p_registryName: Int64, p_bundleContext: Int64, p_osgiServiceVisitorInterface: Int64): Int64 {
+    InputAutomationServiceConsumer__clinit();
+    var v_this: Int64 = jnew(jcid_InputAutomationServiceConsumer, jsize_InputAutomationServiceConsumer);
+    InputAutomationServiceConsumer__init_3(v_this, p_registryName, p_bundleContext, p_osgiServiceVisitorInterface);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function InputAutomationServiceConsumer__m_process_0(v_this: Int64): Int64 {
+    jm_putF_3__hSOS(InputAutomationServiceConsumer__uget_logUtil(v_this), jgetf_START(InputAutomationServiceConsumer__uget_commonStrings(v_this)), v_this, jgetf_PROCESS(InputAutomationServiceConsumer__uget_commonStrings(v_this)));
+    if jexc != 0 {
+        return 0;
+    }
+    var l_vector: Int64 = jm_getServicesObjectVector_2__hOA(InputAutomationServiceConsumer__uget_osgiServiceUtil(v_this), jm_getBundleContext_0(v_this), jm_getServiceReferences_0(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_putF_3__hSOS(InputAutomationServiceConsumer__uget_logUtil(v_this), jr_concat(jr_concat(jr_str(jr_lit("Processing ")), jr_strOfLong(jm_size_0(l_vector))), jr_str(jr_lit(" Services"))), v_this, jgetf_PROCESS(InputAutomationServiceConsumer__uget_commonStrings(v_this)));
+    if jexc != 0 {
+        return 0;
+    }
+    var l_size: Int64 = jm_size_0(l_vector);
+    if jexc != 0 {
+        return 0;
+    }
+    var l_osgiServiceInterface: Int64 = 0;
+    {
+        var l_index: Int64 = 0;
+        var v_jfirst_N68744: Bool = true;
+        while true {
+            if !v_jfirst_N68744 {
+                l_index = ji(l_index + 1);
+            }
+            v_jfirst_N68744 = false;
+            if !(l_index < l_size) {
+                break;
+            }
+            l_osgiServiceInterface = jm_get_1__hI(l_vector, l_index);
+            if jexc != 0 {
+                break;
+            }
+            if jt(jnot(jm_visit_1__hO(InputAutomationServiceConsumer__u_getOsgiServiceVisitorInterface_0(v_this), l_osgiServiceInterface))) {
+                jthrow(Exception__new_1(jr_concat(jr_str(jr_lit("Unable to process service: ")), jr_strOf(l_osgiServiceInterface))));
+                if jexc != 0 {
+                    break;
+                }
+            }
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function InputAutomationServiceConsumer__m_getServiceReferences_0(v_this: Int64): Int64 {
+    return jm_getServiceReferences_2__hON(jm_getBundleContext_0(v_this), jm_getRegistryName_0(v_this), 0);
+}
+function InputAutomationServiceConsumer__m_getBundleContext_0(v_this: Int64): Int64 {
+    return InputAutomationServiceConsumer__uget_bundleContext(v_this);
+}
+function InputAutomationServiceConsumer__m_setBundleContext_1__pO(v_this: Int64, p_aBundleContext: Int64): Int64 {
+    var l_aBundleContext: Int64 = p_aBundleContext;
+    InputAutomationServiceConsumer__uset_bundleContext(v_this, l_aBundleContext);
+    return 0;
+}
+function InputAutomationServiceConsumer__m_getRegistryName_0(v_this: Int64): Int64 {
+    return InputAutomationServiceConsumer__uget_registryName(v_this);
+}
+function InputAutomationServiceConsumer__m_setRegistryName_1__pS(v_this: Int64, p_registryName: Int64): Int64 {
+    var l_registryName: Int64 = p_registryName;
+    InputAutomationServiceConsumer__uset_registryName(v_this, l_registryName);
+    return 0;
+}
+function InputAutomationServiceConsumer__m_getOsgiServiceVisitorInterface_0(v_this: Int64): Int64 {
+    return InputAutomationServiceConsumer__uget_osgiServiceVisitorInterface(v_this);
+}
+function InputAutomationServiceConsumer__m_setOsgiServiceVisitorInterface_1__pO(v_this: Int64, p_osgiServiceVisitorInterface: Int64): Int64 {
+    var l_osgiServiceVisitorInterface: Int64 = p_osgiServiceVisitorInterface;
+    InputAutomationServiceConsumer__uset_osgiServiceVisitorInterface(v_this, l_osgiServiceVisitorInterface);
+    return 0;
+}
+

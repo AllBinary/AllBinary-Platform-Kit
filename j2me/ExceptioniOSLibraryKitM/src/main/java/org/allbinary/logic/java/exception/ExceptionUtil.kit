@@ -1,0 +1,75 @@
+// jpackage org.allbinary.logic.java.exception
+// jclass ExceptionUtil extends Object
+// jfield ExceptionUtil PRETEND_EXCEPTION NONE
+var ExceptionUtil__sinit: Int64 = 0;
+var ExceptionUtil__sv_instance: Int64 = 0;
+function ExceptionUtil__sget_instance(): Int64 {
+    ExceptionUtil__clinit();
+    return ExceptionUtil__sv_instance;
+}
+function ExceptionUtil__sset_instance(v_v: Int64): Int64 {
+    ExceptionUtil__clinit();
+    ExceptionUtil__sv_instance = v_v;
+    return v_v;
+}
+function ExceptionUtil__clinit(): Int64 {
+    if ExceptionUtil__sinit != 0 {
+        return 0;
+    }
+    ExceptionUtil__sinit = 1;
+    Object__clinit();
+    ExceptionUtil__sv_instance = ExceptionUtil__new_0();
+    return 0;
+}
+function ExceptionUtil__initFields(v_this: Int64): Int64 {
+    ExceptionUtil__uset_PRETEND_EXCEPTION(v_this, Exception__new_1(jr_str(jr_lit("Not Really An Exception"))));
+    if jexc != 0 {
+        return 0;
+    }
+    ExceptionUtil__uset_NONE(v_this, jr_str(jr_lit("No Stack Trace")));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function ExceptionUtil__s_getInstance_0(): Int64 {
+    ExceptionUtil__clinit();
+    return ExceptionUtil__sget_instance();
+}
+function ExceptionUtil__init_0(v_this: Int64): Int64 {
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    ExceptionUtil__initFields(v_this);
+    return 0;
+}
+function ExceptionUtil__new_0(): Int64 {
+    ExceptionUtil__clinit();
+    var v_this: Int64 = jnew(jcid_ExceptionUtil, jsize_ExceptionUtil);
+    ExceptionUtil__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function ExceptionUtil__m_getStackTrace_1__pO(v_this: Int64, p_e: Int64): Int64 {
+    var l_e: Int64 = p_e;
+    var l_bs: Int64 = ByteArrayOutputStream__new_0();
+    if jexc != 0 {
+        return 0;
+    }
+    jm_printStackTrace_0(l_e);
+    if jexc != 0 {
+        return 0;
+    }
+    var l_output: Int64 = jm_toString_0(l_bs);
+    if jexc != 0 {
+        return 0;
+    }
+    if l_output != 0 {
+        return jr_newString1(l_output);
+    }
+    return ExceptionUtil__uget_NONE(v_this);
+}
+

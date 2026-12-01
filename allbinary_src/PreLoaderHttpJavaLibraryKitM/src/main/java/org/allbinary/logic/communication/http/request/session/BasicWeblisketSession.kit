@@ -1,0 +1,170 @@
+// jpackage org.allbinary.logic.communication.http.request.session
+// jclass BasicWeblisketSession extends Object
+// jfield BasicWeblisketSession session pageContext
+var BasicWeblisketSession__sinit: Int64 = 0;
+function BasicWeblisketSession__clinit(): Int64 {
+    if BasicWeblisketSession__sinit != 0 {
+        return 0;
+    }
+    BasicWeblisketSession__sinit = 1;
+    Object__clinit();
+    return 0;
+}
+function BasicWeblisketSession__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function BasicWeblisketSession__init_1(v_this: Int64, p_pageContext: Int64): Int64 {
+    var l_pageContext: Int64 = p_pageContext;
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    BasicWeblisketSession__initFields(v_this);
+    BasicWeblisketSession__uset_pageContext(v_this, l_pageContext);
+    var l_request: Int64 = jm_getRequest_0(l_pageContext);
+    if jexc != 0 {
+        return 0;
+    }
+    BasicWeblisketSession__uset_session(v_this, jm_getSession_1__hZ(l_request, 1));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function BasicWeblisketSession__new_1(p_pageContext: Int64): Int64 {
+    BasicWeblisketSession__clinit();
+    var v_this: Int64 = jnew(jcid_BasicWeblisketSession, jsize_BasicWeblisketSession);
+    BasicWeblisketSession__init_1(v_this, p_pageContext);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function BasicWeblisketSession__m_setRole_1__pO(v_this: Int64, p_aRole: Int64): Int64 {
+    var l_aRole: Int64 = p_aRole;
+    jm_setAttribute_2__hSO(BasicWeblisketSession__uget_session(v_this), jm_toString_0(BasicUserRoleData__sget_NAME()), l_aRole);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function BasicWeblisketSession__m_getRole_0(v_this: Int64): Int64 {
+    return jm_getAttribute_1__hS(BasicWeblisketSession__uget_session(v_this), jm_toString_0(BasicUserRoleData__sget_NAME()));
+}
+function BasicWeblisketSession__m_setPassword_1__pS(v_this: Int64, p_password: Int64): Int64 {
+    var l_password: Int64 = p_password;
+    jm_setAttribute_2__hSS(BasicWeblisketSession__uget_session(v_this), UserData__sget_PASSWORD(), l_password);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function BasicWeblisketSession__m_setUserName_1__pS(v_this: Int64, p_userName: Int64): Int64 {
+    var l_userName: Int64 = p_userName;
+    jm_setAttribute_2__hSS(BasicWeblisketSession__uget_session(v_this), UserData__sget_USERNAME(), l_userName);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function BasicWeblisketSession__m_setPaymentMethod_1__pS(v_this: Int64, p_value: Int64): Int64 {
+    var l_value: Int64 = p_value;
+    jm_setAttribute_2__hSS(BasicWeblisketSession__uget_session(v_this), jm_toString_0(PaymentGatewayData__sget_NAME()), l_value);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function BasicWeblisketSession__m_setAuthenticated_0(v_this: Int64): Int64 {
+    jm_setAttribute_2__hSS(BasicWeblisketSession__uget_session(v_this), WeblisketSessionData__sget_AUTHENTICATED(), jgetf_TRUE_STRING(BooleanFactory__s_getInstance_0()));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function BasicWeblisketSession__m_setAttempts_1__pO(v_this: Int64, p_value: Int64): Int64 {
+    var l_value: Int64 = p_value;
+    jm_setAttribute_2__hSO(BasicWeblisketSession__uget_session(v_this), WeblisketSessionData__sget_ATTEMPTS(), l_value);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function BasicWeblisketSession__m_setTimeout_1__pS(v_this: Int64, p_value: Int64): Int64 {
+    var l_value: Int64 = p_value;
+    jm_setAttribute_2__hUS(BasicWeblisketSession__uget_session(v_this), WeblisketSessionData__sget_TIMEOUT(), l_value);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function BasicWeblisketSession__m_setStoreName_1__pS(v_this: Int64, p_value: Int64): Int64 {
+    var l_value: Int64 = p_value;
+    jm_setAttribute_2__hUS(BasicWeblisketSession__uget_session(v_this), jgetf_NAME(StoreFrontData__s_getInstance_0()), l_value);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function BasicWeblisketSession__m_getWebAppPath_0(v_this: Int64): Int64 {
+    return jm_getAttribute_1__hS(BasicWeblisketSession__uget_session(v_this), GLOBALS2__sget_WEBAPPPATH());
+}
+function BasicWeblisketSession__m_getUserName_0(v_this: Int64): Int64 {
+    return jm_getAttribute_1__hS(BasicWeblisketSession__uget_session(v_this), UserData__sget_USERNAME());
+}
+function BasicWeblisketSession__m_getPassword_0(v_this: Int64): Int64 {
+    return jm_getAttribute_1__hS(BasicWeblisketSession__uget_session(v_this), UserData__sget_PASSWORD());
+}
+function BasicWeblisketSession__m_getPaymentMethod_0(v_this: Int64): Int64 {
+    return jm_getAttribute_1__hS(BasicWeblisketSession__uget_session(v_this), jm_toString_0(PaymentGatewayData__sget_NAME()));
+}
+function BasicWeblisketSession__m_getAuthentication_0(v_this: Int64): Int64 {
+    return jm_getAttribute_1__hS(BasicWeblisketSession__uget_session(v_this), WeblisketSessionData__sget_AUTHENTICATED());
+}
+function BasicWeblisketSession__m_getAttempts_0(v_this: Int64): Int64 {
+    return jm_getAttribute_1__hS(BasicWeblisketSession__uget_session(v_this), WeblisketSessionData__sget_ATTEMPTS());
+}
+function BasicWeblisketSession__m_getTimeout_0(v_this: Int64): Int64 {
+    return jm_getAttribute_1__hU(BasicWeblisketSession__uget_session(v_this), WeblisketSessionData__sget_TIMEOUT());
+}
+function BasicWeblisketSession__m_getStoreName_0(v_this: Int64): Int64 {
+    return jm_getAttribute_1__hU(BasicWeblisketSession__uget_session(v_this), jgetf_NAME(StoreFrontData__s_getInstance_0()));
+}
+function BasicWeblisketSession__m_setAuthenticated_1__pZ(v_this: Int64, p_value: Int64): Int64 {
+    var l_value: Int64 = p_value;
+    jm_setAttribute_2__hSS(BasicWeblisketSession__uget_session(v_this), WeblisketSessionData__sget_AUTHENTICATED(), jgetf_FALSE_STRING(BooleanFactory__s_getInstance_0()));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function BasicWeblisketSession__m_clear_0(v_this: Int64): Int64 {
+    jm_removeAttribute_1__hS(BasicWeblisketSession__uget_session(v_this), WeblisketSessionData__sget_AUTHENTICATED());
+    if jexc != 0 {
+        return 0;
+    }
+    jm_removeAttribute_1__hU(BasicWeblisketSession__uget_session(v_this), WeblisketSessionData__sget_TIMEOUT());
+    if jexc != 0 {
+        return 0;
+    }
+    jm_removeAttribute_1__hS(BasicWeblisketSession__uget_session(v_this), jm_toString_0(BasicUserRoleData__sget_NAME()));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_removeAttribute_1__hS(BasicWeblisketSession__uget_session(v_this), UserData__sget_USERNAME());
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function BasicWeblisketSession__m_getCreationTime_0(v_this: Int64): Int64 {
+    return jm_getCreationTime_0(BasicWeblisketSession__uget_session(v_this));
+}
+function BasicWeblisketSession__m_getLastAccessedTime_0(v_this: Int64): Int64 {
+    var l_lastAccessedTime: Int64 = jm_getLastAccessedTime_0(BasicWeblisketSession__uget_session(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    return l_lastAccessedTime;
+}
+

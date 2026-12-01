@@ -1,0 +1,136 @@
+// jpackage org.allbinary.business.category.hierarchy
+// jclass CategoryHierarchy extends Object implements CategoryHierarchyInterface
+// jfield CategoryHierarchy rootCategoryInterface parentCategoryInterface level
+var CategoryHierarchy__sinit: Int64 = 0;
+function CategoryHierarchy__clinit(): Int64 {
+    if CategoryHierarchy__sinit != 0 {
+        return 0;
+    }
+    CategoryHierarchy__sinit = 1;
+    Object__clinit();
+    return 0;
+}
+function CategoryHierarchy__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function CategoryHierarchy__init_2(v_this: Int64, p_rootCategoryInterface: Int64, p_parentCategoryInterface: Int64): Int64 {
+    var l_rootCategoryInterface: Int64 = p_rootCategoryInterface;
+    var l_parentCategoryInterface: Int64 = p_parentCategoryInterface;
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    CategoryHierarchy__initFields(v_this);
+    CategoryHierarchy__uset_level(v_this, 0);
+    jm_setRoot_1__hO(v_this, l_rootCategoryInterface);
+    if jexc != 0 {
+        return 0;
+    }
+    jm_setParent_1__hO(v_this, l_parentCategoryInterface);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function CategoryHierarchy__new_2(p_rootCategoryInterface: Int64, p_parentCategoryInterface: Int64): Int64 {
+    CategoryHierarchy__clinit();
+    var v_this: Int64 = jnew(jcid_CategoryHierarchy, jsize_CategoryHierarchy);
+    CategoryHierarchy__init_2(v_this, p_rootCategoryInterface, p_parentCategoryInterface);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function CategoryHierarchy__init_3(v_this: Int64, p_rootCategoryInterface: Int64, p_parentCategoryInterface: Int64, p_level: Int64): Int64 {
+    var l_rootCategoryInterface: Int64 = p_rootCategoryInterface;
+    var l_parentCategoryInterface: Int64 = p_parentCategoryInterface;
+    var l_level: Int64 = p_level;
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    CategoryHierarchy__initFields(v_this);
+    CategoryHierarchy__uset_level(v_this, l_level);
+    jm_setRoot_1__hO(v_this, l_rootCategoryInterface);
+    if jexc != 0 {
+        return 0;
+    }
+    jm_setParent_1__hO(v_this, l_parentCategoryInterface);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function CategoryHierarchy__new_3(p_rootCategoryInterface: Int64, p_parentCategoryInterface: Int64, p_level: Int64): Int64 {
+    CategoryHierarchy__clinit();
+    var v_this: Int64 = jnew(jcid_CategoryHierarchy, jsize_CategoryHierarchy);
+    CategoryHierarchy__init_3(v_this, p_rootCategoryInterface, p_parentCategoryInterface, p_level);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function CategoryHierarchy__init_b_3(v_this: Int64, p_rootCategoryInterface: Int64, p_parentCategoryInterface: Int64, p_categoryPropertiesHashMap: Int64): Int64 {
+    var l_rootCategoryInterface: Int64 = p_rootCategoryInterface;
+    var l_parentCategoryInterface: Int64 = p_parentCategoryInterface;
+    var l_categoryPropertiesHashMap: Int64 = p_categoryPropertiesHashMap;
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    CategoryHierarchy__initFields(v_this);
+    var l_levelString: Int64 = jm_getNonNull_1__hO(StringUtil__s_getInstance_0(), jm_get_1__hS(l_categoryPropertiesHashMap, jgetf_LEVEL(CategoryData__s_getInstance_0())));
+    if jexc != 0 {
+        return 0;
+    }
+    CategoryHierarchy__uset_level(v_this, jm_intValue_0(Integer__s_valueOfString_1(l_levelString)));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_setRoot_1__hO(v_this, l_rootCategoryInterface);
+    if jexc != 0 {
+        return 0;
+    }
+    jm_setParent_1__hO(v_this, l_parentCategoryInterface);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function CategoryHierarchy__new_b_3(p_rootCategoryInterface: Int64, p_parentCategoryInterface: Int64, p_categoryPropertiesHashMap: Int64): Int64 {
+    CategoryHierarchy__clinit();
+    var v_this: Int64 = jnew(jcid_CategoryHierarchy, jsize_CategoryHierarchy);
+    CategoryHierarchy__init_b_3(v_this, p_rootCategoryInterface, p_parentCategoryInterface, p_categoryPropertiesHashMap);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function CategoryHierarchy__m_getLevel_0(v_this: Int64): Int64 {
+    return CategoryHierarchy__uget_level(v_this);
+}
+function CategoryHierarchy__m_getLevelString_0(v_this: Int64): Int64 {
+    return jr_strOfLong(CategoryHierarchy__uget_level(v_this));
+}
+function CategoryHierarchy__m_setLevel_1__pI(v_this: Int64, p_level: Int64): Int64 {
+    var l_level: Int64 = p_level;
+    CategoryHierarchy__uset_level(v_this, l_level);
+    return 0;
+}
+function CategoryHierarchy__m_setParent_1__pO(v_this: Int64, p_categoryInterface: Int64): Int64 {
+    var l_categoryInterface: Int64 = p_categoryInterface;
+    CategoryHierarchy__uset_parentCategoryInterface(v_this, l_categoryInterface);
+    return 0;
+}
+function CategoryHierarchy__m_setRoot_1__pO(v_this: Int64, p_categoryInterface: Int64): Int64 {
+    var l_categoryInterface: Int64 = p_categoryInterface;
+    CategoryHierarchy__uset_rootCategoryInterface(v_this, l_categoryInterface);
+    return 0;
+}
+function CategoryHierarchy__m_getRoot_0(v_this: Int64): Int64 {
+    return CategoryHierarchy__uget_rootCategoryInterface(v_this);
+}
+function CategoryHierarchy__m_getParent_0(v_this: Int64): Int64 {
+    return CategoryHierarchy__uget_parentCategoryInterface(v_this);
+}
+

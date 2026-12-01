@@ -1,0 +1,159 @@
+// jpackage org.allbinary.graphics.displayable.screen
+// jclass CommandForm extends Form implements MyCommandInterface MenuListener
+// jfield CommandForm logUtil commonStrings repaintProcessor commandStack
+var CommandForm__sinit: Int64 = 0;
+var CommandForm__sv_NULL_COMMAND_FORM: Int64 = 0;
+function CommandForm__sget_NULL_COMMAND_FORM(): Int64 {
+    CommandForm__clinit();
+    return CommandForm__sv_NULL_COMMAND_FORM;
+}
+function CommandForm__sset_NULL_COMMAND_FORM(v_v: Int64): Int64 {
+    CommandForm__clinit();
+    CommandForm__sv_NULL_COMMAND_FORM = v_v;
+    return v_v;
+}
+function CommandForm__clinit(): Int64 {
+    if CommandForm__sinit != 0 {
+        return 0;
+    }
+    CommandForm__sinit = 1;
+    Form__clinit();
+    CommandForm__sv_NULL_COMMAND_FORM = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0());
+    return 0;
+}
+function CommandForm__initFields(v_this: Int64): Int64 {
+    CommandForm__uset_logUtil(v_this, LogUtil__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    CommandForm__uset_commonStrings(v_this, CommonStrings__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    CommandForm__uset_repaintProcessor(v_this, jm_create_1__hO(ScreenRepaintProcessorFactory__s_getInstance_0(), v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function CommandForm__s_getNullCommandForm_0(): Int64 {
+    CommandForm__clinit();
+    if CommandForm__sget_NULL_COMMAND_FORM() == jgetf_NULL_OBJECT(NullUtil__s_getInstance_0()) {
+        CommandForm__sset_NULL_COMMAND_FORM(CommandForm__new_4(NullCommandListener__sget_NULL_COMMAND_LISTENER(), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()), jgetf_BLACK(BasicColorFactory__s_getInstance_0()), jgetf_WHITE(BasicColorFactory__s_getInstance_0())));
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    return CommandForm__sget_NULL_COMMAND_FORM();
+}
+function CommandForm__init_4(v_this: Int64, p_commandListener: Int64, p_formTitle: Int64, p_backgrounBasicColor: Int64, p_foregroundBasicColor: Int64): Int64 {
+    var l_commandListener: Int64 = p_commandListener;
+    var l_formTitle: Int64 = p_formTitle;
+    var l_backgrounBasicColor: Int64 = p_backgrounBasicColor;
+    var l_foregroundBasicColor: Int64 = p_foregroundBasicColor;
+    Form__init_1(v_this, l_formTitle);
+    if jexc != 0 {
+        return 0;
+    }
+    CommandForm__initFields(v_this);
+    CommandForm__uset_commandStack(v_this, jm_createStack_0(StdUtil__s_getInstance_0()));
+    if jexc != 0 {
+        return 0;
+    }
+    while true {
+        jm_process_0(CommandForm__uget_repaintProcessor(v_this));
+        if jexc != 0 {
+            break;
+        }
+        break;
+    }
+    if jexc != 0 && jr_catch(jcid_Exception) {
+        var l_e: Int64 = jexc;
+        jexc = 0;
+        jm_put_4__hSOSU(CommandForm__uget_logUtil(v_this), jgetf_EXCEPTION(CommandForm__uget_commonStrings(v_this)), v_this, jgetf_CONSTRUCTOR(CommandForm__uget_commonStrings(v_this)), l_e);
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function CommandForm__new_4(p_commandListener: Int64, p_formTitle: Int64, p_backgrounBasicColor: Int64, p_foregroundBasicColor: Int64): Int64 {
+    CommandForm__clinit();
+    var v_this: Int64 = jnew(jcid_CommandForm, jsize_CommandForm);
+    CommandForm__init_4(v_this, p_commandListener, p_formTitle, p_backgrounBasicColor, p_foregroundBasicColor);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function CommandForm__m_initCommands_1__pO(v_this: Int64, p_cmdListener: Int64): Int64 {
+    var l_cmdListener: Int64 = p_cmdListener;
+    return 0;
+}
+function CommandForm__m_open_0(v_this: Int64): Int64 {
+    jm_putF_3__hSOS(CommandForm__uget_logUtil(v_this), jgetf_START(CommandForm__uget_commonStrings(v_this)), v_this, jr_str(jr_lit("open")));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function CommandForm__m_close_0(v_this: Int64): Int64 {
+    jm_putF_3__hSOS(CommandForm__uget_logUtil(v_this), jgetf_START(CommandForm__uget_commonStrings(v_this)), v_this, jgetf_CLOSE(CommandForm__uget_commonStrings(v_this)));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function CommandForm__m_update_0(v_this: Int64): Int64 {
+    jm_process_0(CommandForm__uget_repaintProcessor(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function CommandForm__m_getSourceId_0(v_this: Int64): Int64 {
+    return 0;
+}
+function CommandForm__m_addCommand_1__pO(v_this: Int64, p_command: Int64): Int64 {
+    var l_command: Int64 = p_command;
+    jm_push_1__hO(CommandForm__uget_commandStack(v_this), l_command);
+    if jexc != 0 {
+        return 0;
+    }
+    Form__m_addCommand_1__hO(v_this, l_command);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function CommandForm__m_removeAllCommands_0(v_this: Int64): Int64 {
+    var l_size: Int64 = jm_size_0(CommandForm__uget_commandStack(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    {
+        var l_index: Int64 = 0;
+        var v_jfirst_N77903: Bool = true;
+        while true {
+            if !v_jfirst_N77903 {
+                l_index = ji(l_index + 1);
+            }
+            v_jfirst_N77903 = false;
+            if !(l_index < l_size) {
+                break;
+            }
+            Form__m_removeCommand_1__hO(v_this, jm_pop_0(CommandForm__uget_commandStack(v_this)));
+            if jexc != 0 {
+                break;
+            }
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+

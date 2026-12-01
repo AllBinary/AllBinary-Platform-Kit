@@ -1,0 +1,88 @@
+// jpackage org.allbinary.input.media.image.capture
+// jclass CapturedBufferedImagesCacheSingleton extends Object
+// jfield CapturedBufferedImagesCacheSingleton logUtil
+var CapturedBufferedImagesCacheSingleton__sinit: Int64 = 0;
+var CapturedBufferedImagesCacheSingleton__sv_cacheInterface: Int64 = 0;
+function CapturedBufferedImagesCacheSingleton__sget_cacheInterface(): Int64 {
+    CapturedBufferedImagesCacheSingleton__clinit();
+    return CapturedBufferedImagesCacheSingleton__sv_cacheInterface;
+}
+function CapturedBufferedImagesCacheSingleton__sset_cacheInterface(v_v: Int64): Int64 {
+    CapturedBufferedImagesCacheSingleton__clinit();
+    CapturedBufferedImagesCacheSingleton__sv_cacheInterface = v_v;
+    return v_v;
+}
+function CapturedBufferedImagesCacheSingleton__clinit(): Int64 {
+    if CapturedBufferedImagesCacheSingleton__sinit != 0 {
+        return 0;
+    }
+    CapturedBufferedImagesCacheSingleton__sinit = 1;
+    Object__clinit();
+    CapturedBufferedImagesCacheSingleton__sv_cacheInterface = 0;
+    var l_logUtil: Int64 = LogUtil__s_getInstance_0();
+    if jexc != 0 {
+        return 0;
+    }
+    var l_commonStrings: Int64 = CommonStrings__s_getInstance_0();
+    if jexc != 0 {
+        return 0;
+    }
+    var l_STATIC_BLOCK: Int64 = jr_str(jr_lit("Static Block"));
+    var l_instance: Int64 = jr_str(jr_lit("CapturedBufferedImagesCacheSingleton"));
+    while true {
+        jm_putF_3__hSSS(l_logUtil, jgetf_START(l_commonStrings), l_instance, l_STATIC_BLOCK);
+        if jexc != 0 {
+            break;
+        }
+        CapturedBufferedImagesCacheSingleton__sset_cacheInterface(CacheInterfaceFactory__s_getInstance_2__hUU(jgetf_SET(CacheTypeFactory__s_getInstance_0()), jgetf_ONE_MINUTE_FIVE_MAX(CachePolicyFactory__s_getInstance_0())));
+        if jexc != 0 {
+            break;
+        }
+        jm_putF_3__hSSS(l_logUtil, jgetf_END(l_commonStrings), l_instance, l_STATIC_BLOCK);
+        if jexc != 0 {
+            break;
+        }
+        break;
+    }
+    if jexc != 0 && jr_catch(jcid_Exception) {
+        var l_e: Int64 = jexc;
+        jexc = 0;
+        jm_put_4__hSSSU(l_logUtil, jgetf_EXCEPTION(l_commonStrings), l_instance, l_STATIC_BLOCK, l_e);
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function CapturedBufferedImagesCacheSingleton__initFields(v_this: Int64): Int64 {
+    CapturedBufferedImagesCacheSingleton__uset_logUtil(v_this, LogUtil__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function CapturedBufferedImagesCacheSingleton__init_0(v_this: Int64): Int64 {
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    CapturedBufferedImagesCacheSingleton__initFields(v_this);
+    return 0;
+}
+function CapturedBufferedImagesCacheSingleton__new_0(): Int64 {
+    CapturedBufferedImagesCacheSingleton__clinit();
+    var v_this: Int64 = jnew(jcid_CapturedBufferedImagesCacheSingleton, jsize_CapturedBufferedImagesCacheSingleton);
+    CapturedBufferedImagesCacheSingleton__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function CapturedBufferedImagesCacheSingleton__s_getInstance_0(): Int64 {
+    CapturedBufferedImagesCacheSingleton__clinit();
+    return CapturedBufferedImagesCacheSingleton__sget_cacheInterface();
+}
+

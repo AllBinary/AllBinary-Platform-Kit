@@ -1,0 +1,65 @@
+// jpackage org.allbinary.game.state
+// jclass RaceGameStateFactory extends Object
+// jfield RaceGameStateFactory START_GAME_STATE YELLOW_LIGHT_GAME_STATE RED_LIGHT_GAME_STATE
+var RaceGameStateFactory__sinit: Int64 = 0;
+var RaceGameStateFactory__sv_instance: Int64 = 0;
+function RaceGameStateFactory__sget_instance(): Int64 {
+    RaceGameStateFactory__clinit();
+    return RaceGameStateFactory__sv_instance;
+}
+function RaceGameStateFactory__sset_instance(v_v: Int64): Int64 {
+    RaceGameStateFactory__clinit();
+    RaceGameStateFactory__sv_instance = v_v;
+    return v_v;
+}
+function RaceGameStateFactory__clinit(): Int64 {
+    if RaceGameStateFactory__sinit != 0 {
+        return 0;
+    }
+    RaceGameStateFactory__sinit = 1;
+    Object__clinit();
+    RaceGameStateFactory__sv_instance = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0());
+    return 0;
+}
+function RaceGameStateFactory__initFields(v_this: Int64): Int64 {
+    RaceGameStateFactory__uset_START_GAME_STATE(v_this, jm_createGameState_1__hS(GameStateFactory__s_getInstance_0(), jr_str(jr_lit("START_GAME_STATE"))));
+    if jexc != 0 {
+        return 0;
+    }
+    RaceGameStateFactory__uset_YELLOW_LIGHT_GAME_STATE(v_this, jm_createGameState_1__hS(GameStateFactory__s_getInstance_0(), jr_str(jr_lit("YELLOW_LIGHT_GAME_STATE"))));
+    if jexc != 0 {
+        return 0;
+    }
+    RaceGameStateFactory__uset_RED_LIGHT_GAME_STATE(v_this, jm_createGameState_1__hS(GameStateFactory__s_getInstance_0(), jr_str(jr_lit("RED_LIGHT_GAME_STATE"))));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function RaceGameStateFactory__init_0(v_this: Int64): Int64 {
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return RaceGameStateFactory__initFields(v_this);
+}
+function RaceGameStateFactory__new_0(): Int64 {
+    RaceGameStateFactory__clinit();
+    var v_this: Int64 = jnew(jcid_RaceGameStateFactory, jsize_RaceGameStateFactory);
+    RaceGameStateFactory__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function RaceGameStateFactory__s_getInstance_0(): Int64 {
+    RaceGameStateFactory__clinit();
+    if RaceGameStateFactory__sget_instance() == jgetf_NULL_OBJECT(NullUtil__s_getInstance_0()) {
+        RaceGameStateFactory__sset_instance(RaceGameStateFactory__new_0());
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    return RaceGameStateFactory__sget_instance();
+}
+

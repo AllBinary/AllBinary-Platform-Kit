@@ -1,0 +1,75 @@
+// jpackage org.allbinary.logic.io
+// jclass DataOutputStreamFactory extends Object
+var DataOutputStreamFactory__sinit: Int64 = 0;
+var DataOutputStreamFactory__sv_instance: Int64 = 0;
+function DataOutputStreamFactory__sget_instance(): Int64 {
+    DataOutputStreamFactory__clinit();
+    return DataOutputStreamFactory__sv_instance;
+}
+function DataOutputStreamFactory__sset_instance(v_v: Int64): Int64 {
+    DataOutputStreamFactory__clinit();
+    DataOutputStreamFactory__sv_instance = v_v;
+    return v_v;
+}
+function DataOutputStreamFactory__clinit(): Int64 {
+    if DataOutputStreamFactory__sinit != 0 {
+        return 0;
+    }
+    DataOutputStreamFactory__sinit = 1;
+    Object__clinit();
+    DataOutputStreamFactory__sv_instance = DataOutputStreamFactory__new_0();
+    return 0;
+}
+function DataOutputStreamFactory__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function DataOutputStreamFactory__init_0(v_this: Int64): Int64 {
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return DataOutputStreamFactory__initFields(v_this);
+}
+function DataOutputStreamFactory__new_0(): Int64 {
+    DataOutputStreamFactory__clinit();
+    var v_this: Int64 = jnew(jcid_DataOutputStreamFactory, jsize_DataOutputStreamFactory);
+    DataOutputStreamFactory__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function DataOutputStreamFactory__s_getInstance_0(): Int64 {
+    DataOutputStreamFactory__clinit();
+    return DataOutputStreamFactory__sget_instance();
+}
+function DataOutputStreamFactory__m_getInstanceForAbFile_1__pO(v_this: Int64, p_file: Int64): Int64 {
+    var l_file: Int64 = p_file;
+    var l_idFileOutputStream: Int64 = AbFileOutputStream__s_createFromAbFile_1__hO(l_file);
+    if jexc != 0 {
+        return 0;
+    }
+    var l_idOutData: Int64 = AbDataOutputStream__new_1(l_idFileOutputStream);
+    if jexc != 0 {
+        return 0;
+    }
+    return l_idOutData;
+}
+function DataOutputStreamFactory__m_getInstance_2__pSS(v_this: Int64, p_filePath: Int64, p_fileName: Int64): Int64 {
+    var l_filePath: Int64 = p_filePath;
+    var l_fileName: Int64 = p_fileName;
+    var l_fileStreamFactory: Int64 = FileStreamFactory__s_getInstance_0();
+    if jexc != 0 {
+        return 0;
+    }
+    var l_fileOutputStream: Int64 = jm_getFileOutputStreamInstance_2__hSS(l_fileStreamFactory, l_filePath, l_fileName);
+    if jexc != 0 {
+        return 0;
+    }
+    var l_idOutData: Int64 = AbDataOutputStream__new_1(l_fileOutputStream);
+    if jexc != 0 {
+        return 0;
+    }
+    return l_idOutData;
+}
+

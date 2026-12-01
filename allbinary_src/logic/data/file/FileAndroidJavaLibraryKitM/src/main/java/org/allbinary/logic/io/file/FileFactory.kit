@@ -1,0 +1,81 @@
+// jpackage org.allbinary.logic.io.file
+// jclass FileFactory extends Object
+// jfield FileFactory context
+var FileFactory__sinit: Int64 = 0;
+var FileFactory__sv_SINGLETON: Int64 = 0;
+function FileFactory__sget_SINGLETON(): Int64 {
+    FileFactory__clinit();
+    return FileFactory__sv_SINGLETON;
+}
+function FileFactory__sset_SINGLETON(v_v: Int64): Int64 {
+    FileFactory__clinit();
+    FileFactory__sv_SINGLETON = v_v;
+    return v_v;
+}
+function FileFactory__clinit(): Int64 {
+    if FileFactory__sinit != 0 {
+        return 0;
+    }
+    FileFactory__sinit = 1;
+    Object__clinit();
+    FileFactory__sv_SINGLETON = FileFactory__new_1(jm_getContext_0(ResourceUtil__s_getInstance_0()));
+    return 0;
+}
+function FileFactory__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function FileFactory__init_1(v_this: Int64, p_context: Int64): Int64 {
+    var l_context: Int64 = p_context;
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    FileFactory__initFields(v_this);
+    FileFactory__uset_context(v_this, l_context);
+    return 0;
+}
+function FileFactory__new_1(p_context: Int64): Int64 {
+    FileFactory__clinit();
+    var v_this: Int64 = jnew(jcid_FileFactory, jsize_FileFactory);
+    FileFactory__init_1(v_this, p_context);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function FileFactory__s_getInstance_0(): Int64 {
+    FileFactory__clinit();
+    return FileFactory__sget_SINGLETON();
+}
+function FileFactory__m_isFile_1__pS(v_this: Int64, p_path: Int64): Int64 {
+    var l_path: Int64 = p_path;
+    while true {
+        jm_openFileInput_1__hS(FileFactory__uget_context(v_this), l_path);
+        if jexc != 0 {
+            break;
+        }
+        return 1;
+    }
+    if jexc != 0 && jr_catch(jcid_FileNotFoundException) {
+        var l_e: Int64 = jexc;
+        jexc = 0;
+        return 0;
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function FileFactory__m_getContext_0(v_this: Int64): Int64 {
+    return FileFactory__uget_context(v_this);
+}
+function FileFactory__m_getFile_1__pS(v_this: Int64, p_filePath: Int64): Int64 {
+    var l_filePath: Int64 = p_filePath;
+    return AbFile__s_createAbFileFromRawPath_1__hS(l_filePath);
+}
+function FileFactory__m_getInstance_2__pOS(v_this: Int64, p_file: Int64, p_childFilePath: Int64): Int64 {
+    var l_file: Int64 = p_file;
+    var l_childFilePath: Int64 = p_childFilePath;
+    return AbFile__s_createAbFileWithChild_2__hOS(l_file, l_childFilePath);
+}
+

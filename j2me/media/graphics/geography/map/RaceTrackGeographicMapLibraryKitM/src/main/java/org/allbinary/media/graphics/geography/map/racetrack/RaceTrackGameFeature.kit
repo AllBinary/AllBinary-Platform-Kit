@@ -1,0 +1,55 @@
+// jpackage org.allbinary.media.graphics.geography.map.racetrack
+// jclass RaceTrackGameFeature extends GameFeature
+var RaceTrackGameFeature__sinit: Int64 = 0;
+var RaceTrackGameFeature__sv_MINI_MAP: Int64 = 0;
+function RaceTrackGameFeature__sget_MINI_MAP(): Int64 {
+    RaceTrackGameFeature__clinit();
+    return RaceTrackGameFeature__sv_MINI_MAP;
+}
+function RaceTrackGameFeature__sset_MINI_MAP(v_v: Int64): Int64 {
+    RaceTrackGameFeature__clinit();
+    RaceTrackGameFeature__sv_MINI_MAP = v_v;
+    return v_v;
+}
+var RaceTrackGameFeature__sv_AUTO_FINISH_AI: Int64 = 0;
+function RaceTrackGameFeature__sget_AUTO_FINISH_AI(): Int64 {
+    RaceTrackGameFeature__clinit();
+    return RaceTrackGameFeature__sv_AUTO_FINISH_AI;
+}
+function RaceTrackGameFeature__sset_AUTO_FINISH_AI(v_v: Int64): Int64 {
+    RaceTrackGameFeature__clinit();
+    RaceTrackGameFeature__sv_AUTO_FINISH_AI = v_v;
+    return v_v;
+}
+function RaceTrackGameFeature__clinit(): Int64 {
+    if RaceTrackGameFeature__sinit != 0 {
+        return 0;
+    }
+    RaceTrackGameFeature__sinit = 1;
+    GameFeature__clinit();
+    RaceTrackGameFeature__sv_MINI_MAP = RaceTrackGameFeature__new_1(jr_str(jr_lit("Mini Map")));
+    RaceTrackGameFeature__sv_AUTO_FINISH_AI = RaceTrackGameFeature__new_1(jr_str(jr_lit("Auto Finish AI")));
+    return 0;
+}
+function RaceTrackGameFeature__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function RaceTrackGameFeature__init_1(v_this: Int64, p_name: Int64): Int64 {
+    var l_name: Int64 = p_name;
+    GameFeature__init_1(v_this, l_name);
+    if jexc != 0 {
+        return 0;
+    }
+    RaceTrackGameFeature__initFields(v_this);
+    return 0;
+}
+function RaceTrackGameFeature__new_1(p_name: Int64): Int64 {
+    RaceTrackGameFeature__clinit();
+    var v_this: Int64 = jnew(jcid_RaceTrackGameFeature, jsize_RaceTrackGameFeature);
+    RaceTrackGameFeature__init_1(v_this, p_name);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+

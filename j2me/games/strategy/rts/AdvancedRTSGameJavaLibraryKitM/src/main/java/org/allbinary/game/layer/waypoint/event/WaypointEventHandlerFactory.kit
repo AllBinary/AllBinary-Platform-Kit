@@ -1,0 +1,75 @@
+// jpackage org.allbinary.game.layer.waypoint.event
+// jclass WaypointEventHandlerFactory extends Object
+var WaypointEventHandlerFactory__sinit: Int64 = 0;
+var WaypointEventHandlerFactory__sv_eventHandlerArray: Int64 = 0;
+function WaypointEventHandlerFactory__sget_eventHandlerArray(): Int64 {
+    WaypointEventHandlerFactory__clinit();
+    return WaypointEventHandlerFactory__sv_eventHandlerArray;
+}
+function WaypointEventHandlerFactory__sset_eventHandlerArray(v_v: Int64): Int64 {
+    WaypointEventHandlerFactory__clinit();
+    WaypointEventHandlerFactory__sv_eventHandlerArray = v_v;
+    return v_v;
+}
+function WaypointEventHandlerFactory__clinit(): Int64 {
+    if WaypointEventHandlerFactory__sinit != 0 {
+        return 0;
+    }
+    WaypointEventHandlerFactory__sinit = 1;
+    Object__clinit();
+    WaypointEventHandlerFactory__sv_eventHandlerArray = jr_arrayOfStack(jk_bp0(WaypointEventHandler__new_0()) && jk_bp(WaypointEventHandler__new_0()) && jk_bp(WaypointEventHandler__new_0()) && jk_bp(WaypointEventHandler__new_0()) && jk_bp(WaypointEventHandler__new_0()) && jk_bp(WaypointEventHandler__new_0()) && jk_bp(WaypointEventHandler__new_0()) && jk_bp(WaypointEventHandler__new_0()) && jk_bp(WaypointEventHandler__new_0()) && jk_bp(WaypointEventHandler__new_0()));
+    return 0;
+}
+function WaypointEventHandlerFactory__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function WaypointEventHandlerFactory__init_0(v_this: Int64): Int64 {
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return WaypointEventHandlerFactory__initFields(v_this);
+}
+function WaypointEventHandlerFactory__new_0(): Int64 {
+    WaypointEventHandlerFactory__clinit();
+    var v_this: Int64 = jnew(jcid_WaypointEventHandlerFactory, jsize_WaypointEventHandlerFactory);
+    WaypointEventHandlerFactory__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function WaypointEventHandlerFactory__s_getInstance_1__pO(p_groupInterface: Int64): Int64 {
+    WaypointEventHandlerFactory__clinit();
+    var l_groupInterface: Int64 = p_groupInterface;
+    var l_groupId: Int64 = jm_getGroupId_0(l_groupInterface);
+    if jexc != 0 {
+        return 0;
+    }
+    return jr_aget(WaypointEventHandlerFactory__sget_eventHandlerArray(), l_groupId);
+}
+function WaypointEventHandlerFactory__s_removeAll_0(): Int64 {
+    WaypointEventHandlerFactory__clinit();
+    {
+        var l_index: Int64 = ji(jr_alen(WaypointEventHandlerFactory__sget_eventHandlerArray()) - 1);
+        var v_jfirst_N67895: Bool = true;
+        while true {
+            if !v_jfirst_N67895 {
+                l_index = ji(l_index - 1);
+            }
+            v_jfirst_N67895 = false;
+            if !jk_ge(l_index, 0) {
+                break;
+            }
+            jm_removeAllListeners_0(jr_aget(WaypointEventHandlerFactory__sget_eventHandlerArray(), l_index));
+            if jexc != 0 {
+                break;
+            }
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+

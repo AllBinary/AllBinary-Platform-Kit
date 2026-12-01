@@ -1,0 +1,71 @@
+// jpackage tags.workflow.processing.basic
+// jclass BasicWorkFlowTag extends StoreWorkFlowTag
+// jfield BasicWorkFlowTag logUtil
+var BasicWorkFlowTag__sinit: Int64 = 0;
+function BasicWorkFlowTag__clinit(): Int64 {
+    if BasicWorkFlowTag__sinit != 0 {
+        return 0;
+    }
+    BasicWorkFlowTag__sinit = 1;
+    StoreWorkFlowTag__clinit();
+    return 0;
+}
+function BasicWorkFlowTag__initFields(v_this: Int64): Int64 {
+    BasicWorkFlowTag__uset_logUtil(v_this, LogUtil__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function BasicWorkFlowTag__init_0(v_this: Int64): Int64 {
+    StoreWorkFlowTag__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    BasicWorkFlowTag__initFields(v_this);
+    if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_JSPTAG(LogConfigTypeFactory__s_getInstance_0()))) {
+        jm_putF_3__hSOS(BasicWorkFlowTag__uget_logUtil(v_this), jgetf_START(BasicWorkFlowTag__uget_commonStrings(v_this)), v_this, jgetf_CONSTRUCTOR(BasicWorkFlowTag__uget_commonStrings(v_this)));
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    return 0;
+}
+function BasicWorkFlowTag__new_0(): Int64 {
+    BasicWorkFlowTag__clinit();
+    var v_this: Int64 = jnew(jcid_BasicWorkFlowTag, jsize_BasicWorkFlowTag);
+    BasicWorkFlowTag__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function BasicWorkFlowTag__m_doStartTag_0(v_this: Int64): Int64 {
+    while true {
+        if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_JSPTAG(LogConfigTypeFactory__s_getInstance_0()))) {
+            jm_putF_3__hSOS(BasicWorkFlowTag__uget_logUtil(v_this), jgetf_START(BasicWorkFlowTag__uget_commonStrings(v_this)), v_this, jgetf_DO_START_TAG(BasicWorkFlowTag__uget_tagStrings(v_this)));
+            if jexc != 0 {
+                break;
+            }
+        }
+        jm_put_2__hSS(jm_getPropertiesHashMap_0(v_this), DynamicObjectData__sget_NAME(), jr_str(jr_lit("workflows.template.data.BasicStoreWorkFlow")));
+        if jexc != 0 {
+            break;
+        }
+        return StoreWorkFlowTag__m_doStartTag_0(v_this);
+    }
+    if jexc != 0 && jr_catch(jcid_Exception) {
+        var l_e: Int64 = jexc;
+        jexc = 0;
+        AbResponseHandler__s_sendJspTagRedirect_2__hUU(BasicWorkFlowTag__uget_pageContext(v_this), l_e);
+        if jexc != 0 {
+            return 0;
+        }
+        return BasicWorkFlowTag__uget_SKIP_BODY(v_this);
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+

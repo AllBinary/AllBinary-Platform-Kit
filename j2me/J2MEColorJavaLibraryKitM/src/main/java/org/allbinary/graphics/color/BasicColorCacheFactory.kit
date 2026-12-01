@@ -1,0 +1,78 @@
+// jpackage org.allbinary.graphics.color
+// jclass BasicColorCacheFactory extends Object
+// jfield BasicColorCacheFactory hashtable
+var BasicColorCacheFactory__sinit: Int64 = 0;
+var BasicColorCacheFactory__sv_instance: Int64 = 0;
+function BasicColorCacheFactory__sget_instance(): Int64 {
+    BasicColorCacheFactory__clinit();
+    return BasicColorCacheFactory__sv_instance;
+}
+function BasicColorCacheFactory__sset_instance(v_v: Int64): Int64 {
+    BasicColorCacheFactory__clinit();
+    BasicColorCacheFactory__sv_instance = v_v;
+    return v_v;
+}
+function BasicColorCacheFactory__clinit(): Int64 {
+    if BasicColorCacheFactory__sinit != 0 {
+        return 0;
+    }
+    BasicColorCacheFactory__sinit = 1;
+    Object__clinit();
+    BasicColorCacheFactory__sv_instance = BasicColorCacheFactory__new_0();
+    return 0;
+}
+function BasicColorCacheFactory__initFields(v_this: Int64): Int64 {
+    BasicColorCacheFactory__uset_hashtable(v_this, jm_createHashtable_0(StdUtil__s_getInstance_0()));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function BasicColorCacheFactory__s_getInstance_0(): Int64 {
+    BasicColorCacheFactory__clinit();
+    return BasicColorCacheFactory__sget_instance();
+}
+function BasicColorCacheFactory__init_0(v_this: Int64): Int64 {
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    BasicColorCacheFactory__initFields(v_this);
+    return 0;
+}
+function BasicColorCacheFactory__new_0(): Int64 {
+    BasicColorCacheFactory__clinit();
+    var v_this: Int64 = jnew(jcid_BasicColorCacheFactory, jsize_BasicColorCacheFactory);
+    BasicColorCacheFactory__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function BasicColorCacheFactory__m_add_1__pO(v_this: Int64, p_basicDefaultColor: Int64): Int64 {
+    var l_basicDefaultColor: Int64 = p_basicDefaultColor;
+    jm_put_2__hOO(BasicColorCacheFactory__uget_hashtable(v_this), Integer__new_1(jm_intValue_0(l_basicDefaultColor)), l_basicDefaultColor);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function BasicColorCacheFactory__m_getAndOrCreate_1__pO(v_this: Int64, p_integer: Int64): Int64 {
+    var l_integer: Int64 = p_integer;
+    var l_basicColor: Int64 = jm_get_1__hO(BasicColorCacheFactory__uget_hashtable(v_this), l_integer);
+    if jexc != 0 {
+        return 0;
+    }
+    if l_basicColor == 0 {
+        l_basicColor = jm_createInstance_1__hI(BasicColorFactory__s_getInstance_0(), jm_intValue_0(l_integer));
+        if jexc != 0 {
+            return 0;
+        }
+        jm_put_2__hOO(BasicColorCacheFactory__uget_hashtable(v_this), l_integer, l_basicColor);
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    return l_basicColor;
+}
+

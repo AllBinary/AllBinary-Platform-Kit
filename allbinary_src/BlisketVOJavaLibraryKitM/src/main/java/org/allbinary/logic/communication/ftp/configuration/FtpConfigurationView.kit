@@ -1,0 +1,120 @@
+// jpackage org.allbinary.logic.communication.ftp.configuration
+// jclass FtpConfigurationView extends Object implements DomNodeInterface
+// jfield FtpConfigurationView ftpConfigurationInterface
+var FtpConfigurationView__sinit: Int64 = 0;
+function FtpConfigurationView__clinit(): Int64 {
+    if FtpConfigurationView__sinit != 0 {
+        return 0;
+    }
+    FtpConfigurationView__sinit = 1;
+    Object__clinit();
+    return 0;
+}
+function FtpConfigurationView__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function FtpConfigurationView__init_1(v_this: Int64, p_node: Int64): Int64 {
+    var l_node: Int64 = p_node;
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    FtpConfigurationView__initFields(v_this);
+    jm_setFtpConfigurationInterface_1__hO(v_this, FtpConfiguration__new_0());
+    if jexc != 0 {
+        return 0;
+    }
+    var l_chileNodeList: Int64 = jm_getChildNodes_0(l_node);
+    if jexc != 0 {
+        return 0;
+    }
+    var l_server: Int64 = DomNodeHelper__s_getTextNodeValue_2__hSO(FtpConfigurationData__sget_SERVER(), l_chileNodeList);
+    if jexc != 0 {
+        return 0;
+    }
+    jm_setServer_1__hS(jm_getFtpConfigurationInterface_0(v_this), l_server);
+    if jexc != 0 {
+        return 0;
+    }
+    var l_userName: Int64 = DomNodeHelper__s_getTextNodeValue_2__hSO(FtpConfigurationData__sget_USERNAME(), l_chileNodeList);
+    if jexc != 0 {
+        return 0;
+    }
+    jm_setUserName_1__hS(jm_getFtpConfigurationInterface_0(v_this), l_userName);
+    if jexc != 0 {
+        return 0;
+    }
+    var l_password: Int64 = DomNodeHelper__s_getTextNodeValue_2__hSO(FtpConfigurationData__sget_PASSWORD(), l_chileNodeList);
+    if jexc != 0 {
+        return 0;
+    }
+    jm_setPassword_1__hS(jm_getFtpConfigurationInterface_0(v_this), l_password);
+    if jexc != 0 {
+        return 0;
+    }
+    var l_path: Int64 = DomNodeHelper__s_getTextNodeValue_2__hSO(FtpConfigurationData__sget_PATH(), l_chileNodeList);
+    if jexc != 0 {
+        return 0;
+    }
+    jm_setPath_1__hS(jm_getFtpConfigurationInterface_0(v_this), l_path);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function FtpConfigurationView__new_1(p_node: Int64): Int64 {
+    FtpConfigurationView__clinit();
+    var v_this: Int64 = jnew(jcid_FtpConfigurationView, jsize_FtpConfigurationView);
+    FtpConfigurationView__init_1(v_this, p_node);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function FtpConfigurationView__init_b_1(v_this: Int64, p_ftpConfigurationInterface: Int64): Int64 {
+    var l_ftpConfigurationInterface: Int64 = p_ftpConfigurationInterface;
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    FtpConfigurationView__initFields(v_this);
+    jm_setFtpConfigurationInterface_1__hO(v_this, l_ftpConfigurationInterface);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function FtpConfigurationView__new_b_1(p_ftpConfigurationInterface: Int64): Int64 {
+    FtpConfigurationView__clinit();
+    var v_this: Int64 = jnew(jcid_FtpConfigurationView, jsize_FtpConfigurationView);
+    FtpConfigurationView__init_b_1(v_this, p_ftpConfigurationInterface);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function FtpConfigurationView__m_toXmlNode_1__pO(v_this: Int64, p_document: Int64): Int64 {
+    var l_document: Int64 = p_document;
+    var l_ftpConfigurationMapping: Int64 = FtpConfigurationMapping__new_1(jm_getFtpConfigurationInterface_0(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    var l_hashMap: Int64 = jm_toHashMap_0(l_ftpConfigurationMapping);
+    if jexc != 0 {
+        return 0;
+    }
+    var l_node: Int64 = ModDomHelper__s_createNameValueNodes_3__hOSO(l_document, FtpConfigurationData__sget_NAME(), l_hashMap);
+    if jexc != 0 {
+        return 0;
+    }
+    return l_node;
+}
+function FtpConfigurationView__m_getFtpConfigurationInterface_0(v_this: Int64): Int64 {
+    return FtpConfigurationView__uget_ftpConfigurationInterface(v_this);
+}
+function FtpConfigurationView__m_setFtpConfigurationInterface_1__pO(v_this: Int64, p_ftpConfigurationInterface: Int64): Int64 {
+    var l_ftpConfigurationInterface: Int64 = p_ftpConfigurationInterface;
+    FtpConfigurationView__uset_ftpConfigurationInterface(v_this, l_ftpConfigurationInterface);
+    return 0;
+}
+

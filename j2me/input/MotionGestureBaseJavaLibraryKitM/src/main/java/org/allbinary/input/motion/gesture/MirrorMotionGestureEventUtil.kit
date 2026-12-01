@@ -1,0 +1,100 @@
+// jpackage org.allbinary.input.motion.gesture
+// jclass MirrorMotionGestureEventUtil extends Object
+// jfield MirrorMotionGestureEventUtil motionEventCircularPool
+var MirrorMotionGestureEventUtil__sinit: Int64 = 0;
+var MirrorMotionGestureEventUtil__sv_instance: Int64 = 0;
+function MirrorMotionGestureEventUtil__sget_instance(): Int64 {
+    MirrorMotionGestureEventUtil__clinit();
+    return MirrorMotionGestureEventUtil__sv_instance;
+}
+function MirrorMotionGestureEventUtil__sset_instance(v_v: Int64): Int64 {
+    MirrorMotionGestureEventUtil__clinit();
+    MirrorMotionGestureEventUtil__sv_instance = v_v;
+    return v_v;
+}
+function MirrorMotionGestureEventUtil__clinit(): Int64 {
+    if MirrorMotionGestureEventUtil__sinit != 0 {
+        return 0;
+    }
+    MirrorMotionGestureEventUtil__sinit = 1;
+    Object__clinit();
+    MirrorMotionGestureEventUtil__sv_instance = MirrorMotionGestureEventUtil__new_0();
+    return 0;
+}
+function MirrorMotionGestureEventUtil__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function MirrorMotionGestureEventUtil__init_0(v_this: Int64): Int64 {
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    MirrorMotionGestureEventUtil__initFields(v_this);
+    MirrorMotionGestureEventUtil__uset_motionEventCircularPool(v_this, MotionEventCircularPool__s_createPool_1__hI(Integer__sget_MAX_VALUE()));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function MirrorMotionGestureEventUtil__new_0(): Int64 {
+    MirrorMotionGestureEventUtil__clinit();
+    var v_this: Int64 = jnew(jcid_MirrorMotionGestureEventUtil, jsize_MirrorMotionGestureEventUtil);
+    MirrorMotionGestureEventUtil__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function MirrorMotionGestureEventUtil__m_mirrorVerticle_2__pOI(v_this: Int64, p_motionGestureEvent: Int64, p_halfWidth: Int64): Int64 {
+    var l_motionGestureEvent: Int64 = p_motionGestureEvent;
+    var l_halfWidth: Int64 = p_halfWidth;
+    var l_event: Int64 = jm_getInstance_1__hU(MirrorMotionGestureEventUtil__uget_motionEventCircularPool(v_this), jm_getMotionGesture_0(l_motionGestureEvent));
+    if jexc != 0 {
+        return 0;
+    }
+    var l_previousNewX: Int64 = jm_getNewX_2__hII(v_this, jm_getX_0(jm_getPreviousPoint_0(l_motionGestureEvent)), l_halfWidth);
+    if jexc != 0 {
+        return 0;
+    }
+    var l_currentNewX: Int64 = jm_getNewX_2__hII(v_this, jm_getX_0(jm_getCurrentPoint_0(l_motionGestureEvent)), l_halfWidth);
+    if jexc != 0 {
+        return 0;
+    }
+    var l_pointFactory: Int64 = PointFactory__s_getInstance_0();
+    if jexc != 0 {
+        return 0;
+    }
+    var l_mirroredPreviousPoint: Int64 = jm_createXY_2__hII(l_pointFactory, l_previousNewX, jm_getY_0(jm_getPreviousPoint_0(l_motionGestureEvent)));
+    if jexc != 0 {
+        return 0;
+    }
+    var l_mirroredCurrentPoint: Int64 = jm_createXY_2__hII(l_pointFactory, l_currentNewX, jm_getY_0(jm_getCurrentPoint_0(l_motionGestureEvent)));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_setPreviousPoint_1__hO(l_event, l_mirroredPreviousPoint);
+    if jexc != 0 {
+        return 0;
+    }
+    jm_setCurrentPoint_1__hO(l_event, l_mirroredCurrentPoint);
+    if jexc != 0 {
+        return 0;
+    }
+    return l_event;
+}
+function MirrorMotionGestureEventUtil__m_getNewX_2__pII(v_this: Int64, p_x: Int64, p_halfWidth: Int64): Int64 {
+    var l_x: Int64 = p_x;
+    var l_halfWidth: Int64 = p_halfWidth;
+    var l_newX: Int64 = 0;
+    if l_x > l_halfWidth {
+        l_newX = ji(l_halfWidth - ji(l_x - l_halfWidth));
+    } else {
+        l_newX = ji(l_halfWidth + ji(l_halfWidth - l_x));
+    }
+    return l_newX;
+}
+function MirrorMotionGestureEventUtil__s_getInstance_0(): Int64 {
+    MirrorMotionGestureEventUtil__clinit();
+    return MirrorMotionGestureEventUtil__sget_instance();
+}
+

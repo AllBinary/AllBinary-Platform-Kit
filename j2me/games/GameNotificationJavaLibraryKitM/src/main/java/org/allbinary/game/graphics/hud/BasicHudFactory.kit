@@ -1,0 +1,88 @@
+// jpackage org.allbinary.game.graphics.hud
+// jclass BasicHudFactory extends Object
+// jfield BasicHudFactory DIRECTION_EXCEPTION VERTICAL HORIZONTAL BOTTOMLEFT BOTTOMRIGHT TOPLEFT TOPRIGHT BOTTOMCENTER TOPCENTER ABSOLUTE
+var BasicHudFactory__sinit: Int64 = 0;
+var BasicHudFactory__sv_instance: Int64 = 0;
+function BasicHudFactory__sget_instance(): Int64 {
+    BasicHudFactory__clinit();
+    return BasicHudFactory__sv_instance;
+}
+function BasicHudFactory__sset_instance(v_v: Int64): Int64 {
+    BasicHudFactory__clinit();
+    BasicHudFactory__sv_instance = v_v;
+    return v_v;
+}
+function BasicHudFactory__clinit(): Int64 {
+    if BasicHudFactory__sinit != 0 {
+        return 0;
+    }
+    BasicHudFactory__sinit = 1;
+    Object__clinit();
+    BasicHudFactory__sv_instance = BasicHudFactory__new_0();
+    return 0;
+}
+function BasicHudFactory__initFields(v_this: Int64): Int64 {
+    BasicHudFactory__uset_DIRECTION_EXCEPTION(v_this, jr_str(jr_lit("Only Horizontal Direction is Allowed Currently")));
+    if jexc != 0 {
+        return 0;
+    }
+    BasicHudFactory__uset_VERTICAL(v_this, 0);
+    if jexc != 0 {
+        return 0;
+    }
+    BasicHudFactory__uset_HORIZONTAL(v_this, 1);
+    if jexc != 0 {
+        return 0;
+    }
+    BasicHudFactory__uset_BOTTOMLEFT(v_this, 0);
+    if jexc != 0 {
+        return 0;
+    }
+    BasicHudFactory__uset_BOTTOMRIGHT(v_this, 1);
+    if jexc != 0 {
+        return 0;
+    }
+    BasicHudFactory__uset_TOPLEFT(v_this, 2);
+    if jexc != 0 {
+        return 0;
+    }
+    BasicHudFactory__uset_TOPRIGHT(v_this, 3);
+    if jexc != 0 {
+        return 0;
+    }
+    BasicHudFactory__uset_BOTTOMCENTER(v_this, 4);
+    if jexc != 0 {
+        return 0;
+    }
+    BasicHudFactory__uset_TOPCENTER(v_this, 5);
+    if jexc != 0 {
+        return 0;
+    }
+    BasicHudFactory__uset_ABSOLUTE(v_this, 6);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function BasicHudFactory__s_getInstance_0(): Int64 {
+    BasicHudFactory__clinit();
+    return BasicHudFactory__sget_instance();
+}
+function BasicHudFactory__init_0(v_this: Int64): Int64 {
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    BasicHudFactory__initFields(v_this);
+    return 0;
+}
+function BasicHudFactory__new_0(): Int64 {
+    BasicHudFactory__clinit();
+    var v_this: Int64 = jnew(jcid_BasicHudFactory, jsize_BasicHudFactory);
+    BasicHudFactory__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+

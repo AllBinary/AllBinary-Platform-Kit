@@ -1,0 +1,173 @@
+// jpackage org.allbinary.logic.io.file
+// jclass AbFileSystem extends Object
+// jfield AbFileSystem logUtil commonStrings
+var AbFileSystem__sinit: Int64 = 0;
+var AbFileSystem__sv_instance: Int64 = 0;
+function AbFileSystem__sget_instance(): Int64 {
+    AbFileSystem__clinit();
+    return AbFileSystem__sv_instance;
+}
+function AbFileSystem__sset_instance(v_v: Int64): Int64 {
+    AbFileSystem__clinit();
+    AbFileSystem__sv_instance = v_v;
+    return v_v;
+}
+function AbFileSystem__clinit(): Int64 {
+    if AbFileSystem__sinit != 0 {
+        return 0;
+    }
+    AbFileSystem__sinit = 1;
+    Object__clinit();
+    AbFileSystem__sv_instance = AbFileSystem__new_0();
+    return 0;
+}
+function AbFileSystem__initFields(v_this: Int64): Int64 {
+    AbFileSystem__uset_logUtil(v_this, LogUtil__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    AbFileSystem__uset_commonStrings(v_this, CommonStrings__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function AbFileSystem__init_0(v_this: Int64): Int64 {
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return AbFileSystem__initFields(v_this);
+}
+function AbFileSystem__new_0(): Int64 {
+    AbFileSystem__clinit();
+    var v_this: Int64 = jnew(jcid_AbFileSystem, jsize_AbFileSystem);
+    AbFileSystem__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function AbFileSystem__s_getInstance_0(): Int64 {
+    AbFileSystem__clinit();
+    return AbFileSystem__sget_instance();
+}
+function AbFileSystem__m_isDirectoryOrFile_1__pS(v_this: Int64, p_path: Int64): Int64 {
+    var l_path: Int64 = p_path;
+    var l_file: Int64 = File__new_1(l_path);
+    if jexc != 0 {
+        return 0;
+    }
+    return jb(jt(jm_isDirectory_0(l_file)) || jt(jm_isFile_0(l_file)));
+}
+function AbFileSystem__m_isDirectory_1__pS(v_this: Int64, p_path: Int64): Int64 {
+    var l_path: Int64 = p_path;
+    return jm_isDirectory_0(File__new_1(l_path));
+}
+function AbFileSystem__m_getFilesAsStringArrayForPath_1__pS(v_this: Int64, p_currentDirPath: Int64): Int64 {
+    var l_currentDirPath: Int64 = p_currentDirPath;
+    var l_file: Int64 = File__new_1(l_currentDirPath);
+    if jexc != 0 {
+        return 0;
+    }
+    if jt(jm_exists_0(l_file)) {
+        return jm_list_0(l_file);
+    } else {
+        return jm_getArrayInstance_0(StringUtil__s_getInstance_0());
+    }
+    return 0;
+}
+function AbFileSystem__m_readAsString_1__pS(v_this: Int64, p_fileName: Int64): Int64 {
+    var l_fileName: Int64 = p_fileName;
+    var l_bytes: Int64 = jr_newArray(1000000);
+    if jexc != 0 {
+        return 0;
+    }
+    return jm_readAsString_2__hSA(v_this, l_fileName, l_bytes);
+}
+function AbFileSystem__m_readAsString_2__pSA(v_this: Int64, p_fileName: Int64, p_bytes: Int64): Int64 {
+    var l_fileName: Int64 = p_fileName;
+    var l_bytes: Int64 = p_bytes;
+    var l_closeable: Int64 = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    while true {
+        var l_idFile: Int64 = FileInputStream__new_1(l_fileName);
+        if jexc != 0 {
+            break;
+        }
+        l_closeable = l_idFile;
+        var l_size: Int64 = jm_read_1__hA(l_idFile, l_bytes);
+        if jexc != 0 {
+            break;
+        }
+        if l_size > 0 {
+            return jr_newString3(l_bytes, 0, l_size);
+        }
+        break;
+    }
+    if jexc != 0 && jr_catch(jcid_Exception) {
+        var l_e: Int64 = jexc;
+        jexc = 0;
+        jm_put_4__hSOSU(AbFileSystem__uget_logUtil(v_this), jgetf_EXCEPTION(AbFileSystem__uget_commonStrings(v_this)), v_this, jr_str(jr_lit("readAsString")), l_e);
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    {
+        var v_jsave_N70595: Int64 = jexc;
+        jexc = 0;
+        jm_close_1__hO(v_this, l_closeable);
+        if jexc != 0 {
+            return 0;
+        }
+        if jexc == 0 {
+            jexc = v_jsave_N70595;
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return jgetf_EMPTY_STRING(StringUtil__s_getInstance_0());
+}
+function AbFileSystem__m_close_1__pO(v_this: Int64, p_closeable: Int64): Int64 {
+    var l_closeable: Int64 = p_closeable;
+    while true {
+        if l_closeable != 0 {
+            var l_inputStream: Int64 = l_closeable;
+            jm_close_0(l_inputStream);
+            if jexc != 0 {
+                break;
+            }
+        }
+        return 1;
+    }
+    if jexc != 0 && jr_catch(jcid_Exception) {
+        var l_e: Int64 = jexc;
+        jexc = 0;
+        jm_put_4__hSOSU(AbFileSystem__uget_logUtil(v_this), jgetf_EXCEPTION(AbFileSystem__uget_commonStrings(v_this)), v_this, jgetf_CLOSE(AbFileSystem__uget_commonStrings(v_this)), l_e);
+        if jexc != 0 {
+            return 0;
+        }
+        return 0;
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function AbFileSystem__s_main_1__pA(p_args: Int64): Int64 {
+    AbFileSystem__clinit();
+    var l_args: Int64 = p_args;
+    var l_isDirectory: Int64 = jm_isDirectory_1__hS(AbFileSystem__s_getInstance_0(), jr_str(jr_lit("c:")));
+    if jexc != 0 {
+        return 0;
+    }
+    jr_println(jr_concat(jr_str(jr_lit("isDirectory: ")), jr_strOfBool(l_isDirectory)));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+

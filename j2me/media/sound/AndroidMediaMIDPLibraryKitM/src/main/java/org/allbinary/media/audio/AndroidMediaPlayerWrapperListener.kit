@@ -1,0 +1,475 @@
+// jpackage org.allbinary.media.audio
+// jclass AndroidMediaPlayerWrapperListener extends Object
+// jfield AndroidMediaPlayerWrapperListener logUtil commonStrings androidMediaPlayerWrapper mOnBufferingUpdateListener mOnPreparedListener mOnErrorListener mOnCompletionListener
+var AndroidMediaPlayerWrapperListener__sinit: Int64 = 0;
+function AndroidMediaPlayerWrapperListener__clinit(): Int64 {
+    if AndroidMediaPlayerWrapperListener__sinit != 0 {
+        return 0;
+    }
+    AndroidMediaPlayerWrapperListener__sinit = 1;
+    Object__clinit();
+    return 0;
+}
+function AndroidMediaPlayerWrapperListener__initFields(v_this: Int64): Int64 {
+    AndroidMediaPlayerWrapperListener__uset_logUtil(v_this, LogUtil__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    AndroidMediaPlayerWrapperListener__uset_commonStrings(v_this, CommonStrings__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    AndroidMediaPlayerWrapperListener__uset_androidMediaPlayerWrapper(v_this, AndroidMediaPlayerWrapper__sget_NULL_ANDROID_MEDIA_PLAYER_WRAPPER());
+    if jexc != 0 {
+        return 0;
+    }
+    AndroidMediaPlayerWrapperListener__uset_mOnBufferingUpdateListener(v_this, AndroidMediaPlayerOnBufferingUpdateListener__new_2(v_this, v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    AndroidMediaPlayerWrapperListener__uset_mOnPreparedListener(v_this, AndroidMediaPlayerOnPreparedListener__new_2(v_this, v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    AndroidMediaPlayerWrapperListener__uset_mOnErrorListener(v_this, AndroidMediaPlayerOnErrorListener__new_2(v_this, v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    AndroidMediaPlayerWrapperListener__uset_mOnCompletionListener(v_this, AndroidMediaPlayerOnCompletionListener__new_2(v_this, v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function AndroidMediaPlayerWrapperListener__init_1(v_this: Int64, p_androidMediaPlayerWrapper: Int64): Int64 {
+    var l_androidMediaPlayerWrapper: Int64 = p_androidMediaPlayerWrapper;
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    AndroidMediaPlayerWrapperListener__initFields(v_this);
+    while true {
+        jm_putF_3__hSOS(AndroidMediaPlayerWrapperListener__uget_logUtil(v_this), jgetf_START(AndroidMediaPlayerWrapperListener__uget_commonStrings(v_this)), v_this, jgetf_CONSTRUCTOR(AndroidMediaPlayerWrapperListener__uget_commonStrings(v_this)));
+        if jexc != 0 {
+            break;
+        }
+        AndroidMediaPlayerWrapperListener__uset_androidMediaPlayerWrapper(v_this, l_androidMediaPlayerWrapper);
+        var l_mediaPlayer: Int64 = jm_getMediaPlayer_0(l_androidMediaPlayerWrapper);
+        if jexc != 0 {
+            break;
+        }
+        jm_setOnCompletionListener_1__hO(l_mediaPlayer, AndroidMediaPlayerWrapperListener__uget_mOnCompletionListener(v_this));
+        if jexc != 0 {
+            break;
+        }
+        jm_setOnBufferingUpdateListener_1__hO(l_mediaPlayer, AndroidMediaPlayerWrapperListener__uget_mOnBufferingUpdateListener(v_this));
+        if jexc != 0 {
+            break;
+        }
+        jm_setOnPreparedListener_1__hO(l_mediaPlayer, AndroidMediaPlayerWrapperListener__uget_mOnPreparedListener(v_this));
+        if jexc != 0 {
+            break;
+        }
+        jm_setOnErrorListener_1__hO(l_mediaPlayer, AndroidMediaPlayerWrapperListener__uget_mOnErrorListener(v_this));
+        if jexc != 0 {
+            break;
+        }
+        break;
+    }
+    if jexc != 0 && jr_catch(jcid_Exception) {
+        var l_e: Int64 = jexc;
+        jexc = 0;
+        jm_put_4__hSOSU(AndroidMediaPlayerWrapperListener__uget_logUtil(v_this), jgetf_EXCEPTION(AndroidMediaPlayerWrapperListener__uget_commonStrings(v_this)), v_this, jgetf_CONSTRUCTOR(AndroidMediaPlayerWrapperListener__uget_commonStrings(v_this)), l_e);
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function AndroidMediaPlayerWrapperListener__new_1(p_androidMediaPlayerWrapper: Int64): Int64 {
+    AndroidMediaPlayerWrapperListener__clinit();
+    var v_this: Int64 = jnew(jcid_AndroidMediaPlayerWrapperListener, jsize_AndroidMediaPlayerWrapperListener);
+    AndroidMediaPlayerWrapperListener__init_1(v_this, p_androidMediaPlayerWrapper);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+// jclass MediaPlayerOnBufferingUpdateListener extends Object implements OnBufferingUpdateListener
+// jfield MediaPlayerOnBufferingUpdateListener jouter
+// jouter MediaPlayerOnBufferingUpdateListener AndroidMediaPlayerWrapperListener
+var MediaPlayerOnBufferingUpdateListener__sinit: Int64 = 0;
+function MediaPlayerOnBufferingUpdateListener__clinit(): Int64 {
+    if MediaPlayerOnBufferingUpdateListener__sinit != 0 {
+        return 0;
+    }
+    MediaPlayerOnBufferingUpdateListener__sinit = 1;
+    Object__clinit();
+    return 0;
+}
+function MediaPlayerOnBufferingUpdateListener__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function MediaPlayerOnBufferingUpdateListener__init_1(v_this: Int64, p_jouter: Int64): Int64 {
+    MediaPlayerOnBufferingUpdateListener__uset_jouter(v_this, p_jouter);
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return MediaPlayerOnBufferingUpdateListener__initFields(v_this);
+}
+function MediaPlayerOnBufferingUpdateListener__new_1(p_jouter: Int64): Int64 {
+    MediaPlayerOnBufferingUpdateListener__clinit();
+    var v_this: Int64 = jnew(jcid_MediaPlayerOnBufferingUpdateListener, jsize_MediaPlayerOnBufferingUpdateListener);
+    MediaPlayerOnBufferingUpdateListener__init_1(v_this, p_jouter);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function AndroidMediaPlayerWrapperListener__m_onBufferingUpdate_2__pOI(v_this: Int64, p_mediaPlayer: Int64, p_i: Int64): Int64 {
+    var l_mediaPlayer: Int64 = p_mediaPlayer;
+    var l_i: Int64 = p_i;
+    return 0;
+}
+// jclass MediaPlayerOnPreparedListener extends Object implements OnPreparedListener
+// jfield MediaPlayerOnPreparedListener jouter
+// jouter MediaPlayerOnPreparedListener AndroidMediaPlayerWrapperListener
+var MediaPlayerOnPreparedListener__sinit: Int64 = 0;
+function MediaPlayerOnPreparedListener__clinit(): Int64 {
+    if MediaPlayerOnPreparedListener__sinit != 0 {
+        return 0;
+    }
+    MediaPlayerOnPreparedListener__sinit = 1;
+    Object__clinit();
+    return 0;
+}
+function MediaPlayerOnPreparedListener__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function MediaPlayerOnPreparedListener__init_1(v_this: Int64, p_jouter: Int64): Int64 {
+    MediaPlayerOnPreparedListener__uset_jouter(v_this, p_jouter);
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return MediaPlayerOnPreparedListener__initFields(v_this);
+}
+function MediaPlayerOnPreparedListener__new_1(p_jouter: Int64): Int64 {
+    MediaPlayerOnPreparedListener__clinit();
+    var v_this: Int64 = jnew(jcid_MediaPlayerOnPreparedListener, jsize_MediaPlayerOnPreparedListener);
+    MediaPlayerOnPreparedListener__init_1(v_this, p_jouter);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function AndroidMediaPlayerWrapperListener__m_onPrepared_1__pO(v_this: Int64, p_mp: Int64): Int64 {
+    var l_mp: Int64 = p_mp;
+    return 0;
+}
+// jclass MediaPlayerOnErrorListener extends Object implements OnErrorListener
+// jfield MediaPlayerOnErrorListener jouter
+// jouter MediaPlayerOnErrorListener AndroidMediaPlayerWrapperListener
+var MediaPlayerOnErrorListener__sinit: Int64 = 0;
+function MediaPlayerOnErrorListener__clinit(): Int64 {
+    if MediaPlayerOnErrorListener__sinit != 0 {
+        return 0;
+    }
+    MediaPlayerOnErrorListener__sinit = 1;
+    Object__clinit();
+    return 0;
+}
+function MediaPlayerOnErrorListener__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function MediaPlayerOnErrorListener__init_1(v_this: Int64, p_jouter: Int64): Int64 {
+    MediaPlayerOnErrorListener__uset_jouter(v_this, p_jouter);
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return MediaPlayerOnErrorListener__initFields(v_this);
+}
+function MediaPlayerOnErrorListener__new_1(p_jouter: Int64): Int64 {
+    MediaPlayerOnErrorListener__clinit();
+    var v_this: Int64 = jnew(jcid_MediaPlayerOnErrorListener, jsize_MediaPlayerOnErrorListener);
+    MediaPlayerOnErrorListener__init_1(v_this, p_jouter);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function AndroidMediaPlayerWrapperListener__m_onError_3__pOII(v_this: Int64, p_mp: Int64, p_what: Int64, p_extra: Int64): Int64 {
+    var l_mp: Int64 = p_mp;
+    var l_what: Int64 = p_what;
+    var l_extra: Int64 = p_extra;
+    return 0;
+}
+// jclass MediaPlayerOnCompletionListener extends Object implements OnCompletionListener
+// jfield MediaPlayerOnCompletionListener jouter
+// jouter MediaPlayerOnCompletionListener AndroidMediaPlayerWrapperListener
+var MediaPlayerOnCompletionListener__sinit: Int64 = 0;
+function MediaPlayerOnCompletionListener__clinit(): Int64 {
+    if MediaPlayerOnCompletionListener__sinit != 0 {
+        return 0;
+    }
+    MediaPlayerOnCompletionListener__sinit = 1;
+    Object__clinit();
+    return 0;
+}
+function MediaPlayerOnCompletionListener__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function MediaPlayerOnCompletionListener__init_1(v_this: Int64, p_jouter: Int64): Int64 {
+    MediaPlayerOnCompletionListener__uset_jouter(v_this, p_jouter);
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return MediaPlayerOnCompletionListener__initFields(v_this);
+}
+function MediaPlayerOnCompletionListener__new_1(p_jouter: Int64): Int64 {
+    MediaPlayerOnCompletionListener__clinit();
+    var v_this: Int64 = jnew(jcid_MediaPlayerOnCompletionListener, jsize_MediaPlayerOnCompletionListener);
+    MediaPlayerOnCompletionListener__init_1(v_this, p_jouter);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function AndroidMediaPlayerWrapperListener__m_onCompletion_1__pO(v_this: Int64, p_mp: Int64): Int64 {
+    var l_mp: Int64 = p_mp;
+    return 0;
+}
+// jclass AndroidMediaPlayerOnBufferingUpdateListener extends Object
+// jfield AndroidMediaPlayerOnBufferingUpdateListener jouter ON_BUFFERING_UPDATE androidMediaPlayerWrapperListener
+// jouter AndroidMediaPlayerOnBufferingUpdateListener AndroidMediaPlayerWrapperListener
+var AndroidMediaPlayerOnBufferingUpdateListener__sinit: Int64 = 0;
+function AndroidMediaPlayerOnBufferingUpdateListener__clinit(): Int64 {
+    if AndroidMediaPlayerOnBufferingUpdateListener__sinit != 0 {
+        return 0;
+    }
+    AndroidMediaPlayerOnBufferingUpdateListener__sinit = 1;
+    Object__clinit();
+    return 0;
+}
+function AndroidMediaPlayerOnBufferingUpdateListener__initFields(v_this: Int64): Int64 {
+    AndroidMediaPlayerOnBufferingUpdateListener__uset_ON_BUFFERING_UPDATE(v_this, jr_str(jr_lit("onBufferingUpdate()")));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function AndroidMediaPlayerWrapperListener__init_1(v_this: Int64, p_androidMediaPlayerWrapperListener: Int64): Int64 {
+    var l_androidMediaPlayerWrapperListener: Int64 = p_androidMediaPlayerWrapperListener;
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    AndroidMediaPlayerWrapperListener__initFields(v_this);
+    AndroidMediaPlayerWrapperListener__uset_androidMediaPlayerWrapperListener(v_this, l_androidMediaPlayerWrapperListener);
+    return 0;
+}
+function AndroidMediaPlayerWrapperListener__new_1(p_androidMediaPlayerWrapperListener: Int64): Int64 {
+    AndroidMediaPlayerWrapperListener__clinit();
+    var v_this: Int64 = jnew(jcid_AndroidMediaPlayerWrapperListener, jsize_AndroidMediaPlayerWrapperListener);
+    AndroidMediaPlayerWrapperListener__init_1(v_this, p_androidMediaPlayerWrapperListener);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function AndroidMediaPlayerWrapperListener__m_onBufferingUpdate_2__pOI(v_this: Int64, p_mediaPlayer: Int64, p_i: Int64): Int64 {
+    var l_mediaPlayer: Int64 = p_mediaPlayer;
+    var l_i: Int64 = p_i;
+    var l_logUtil: Int64 = LogUtil__s_getInstance_0();
+    if jexc != 0 {
+        return 0;
+    }
+    jm_putF_3__hSOS(l_logUtil, jm_toString_0(jm_append_1__hS(jm_appendint_1__hI(jm_append_1__hS(StringMaker__new_0(), jr_str(jr_lit("Update buffer: "))), l_i), jr_str(jr_lit("%")))), v_this, AndroidMediaPlayerWrapperListener__uget_ON_BUFFERING_UPDATE(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_update_1__hS(jgetf_androidMediaPlayerWrapper(AndroidMediaPlayerWrapperListener__uget_androidMediaPlayerWrapperListener(v_this)), PlayerListener__sget_DEVICE_UNAVAILABLE());
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+// jclass AndroidMediaPlayerOnPreparedListener extends Object
+// jfield AndroidMediaPlayerOnPreparedListener jouter ON_PREPARE androidMediaPlayerWrapperListener
+// jouter AndroidMediaPlayerOnPreparedListener AndroidMediaPlayerWrapperListener
+var AndroidMediaPlayerOnPreparedListener__sinit: Int64 = 0;
+function AndroidMediaPlayerOnPreparedListener__clinit(): Int64 {
+    if AndroidMediaPlayerOnPreparedListener__sinit != 0 {
+        return 0;
+    }
+    AndroidMediaPlayerOnPreparedListener__sinit = 1;
+    Object__clinit();
+    return 0;
+}
+function AndroidMediaPlayerOnPreparedListener__initFields(v_this: Int64): Int64 {
+    AndroidMediaPlayerOnPreparedListener__uset_ON_PREPARE(v_this, jr_str(jr_lit("onPrepare()")));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function AndroidMediaPlayerWrapperListener__init_1(v_this: Int64, p_androidMediaPlayerWrapperListener: Int64): Int64 {
+    var l_androidMediaPlayerWrapperListener: Int64 = p_androidMediaPlayerWrapperListener;
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    AndroidMediaPlayerWrapperListener__initFields(v_this);
+    AndroidMediaPlayerWrapperListener__uset_androidMediaPlayerWrapperListener(v_this, l_androidMediaPlayerWrapperListener);
+    return 0;
+}
+function AndroidMediaPlayerWrapperListener__new_1(p_androidMediaPlayerWrapperListener: Int64): Int64 {
+    AndroidMediaPlayerWrapperListener__clinit();
+    var v_this: Int64 = jnew(jcid_AndroidMediaPlayerWrapperListener, jsize_AndroidMediaPlayerWrapperListener);
+    AndroidMediaPlayerWrapperListener__init_1(v_this, p_androidMediaPlayerWrapperListener);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function AndroidMediaPlayerWrapperListener__m_onPrepared_1__pO(v_this: Int64, p_mp: Int64): Int64 {
+    var l_mp: Int64 = p_mp;
+    var l_logUtil: Int64 = LogUtil__s_getInstance_0();
+    if jexc != 0 {
+        return 0;
+    }
+    var l_commonStrings: Int64 = CommonStrings__s_getInstance_0();
+    if jexc != 0 {
+        return 0;
+    }
+    jm_putF_3__hSOS(l_logUtil, jgetf_START(l_commonStrings), v_this, AndroidMediaPlayerWrapperListener__uget_ON_PREPARE(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_update_1__hS(jgetf_androidMediaPlayerWrapper(AndroidMediaPlayerWrapperListener__uget_androidMediaPlayerWrapperListener(v_this)), PlayerListener__sget_DEVICE_AVAILABLE());
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+// jclass AndroidMediaPlayerOnErrorListener extends Object
+// jfield AndroidMediaPlayerOnErrorListener jouter ON_ERROR androidMediaPlayerWrapperListener
+// jouter AndroidMediaPlayerOnErrorListener AndroidMediaPlayerWrapperListener
+var AndroidMediaPlayerOnErrorListener__sinit: Int64 = 0;
+function AndroidMediaPlayerOnErrorListener__clinit(): Int64 {
+    if AndroidMediaPlayerOnErrorListener__sinit != 0 {
+        return 0;
+    }
+    AndroidMediaPlayerOnErrorListener__sinit = 1;
+    Object__clinit();
+    return 0;
+}
+function AndroidMediaPlayerOnErrorListener__initFields(v_this: Int64): Int64 {
+    AndroidMediaPlayerOnErrorListener__uset_ON_ERROR(v_this, jr_str(jr_lit("onError()")));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function AndroidMediaPlayerWrapperListener__init_1(v_this: Int64, p_androidMediaPlayerWrapperListener: Int64): Int64 {
+    var l_androidMediaPlayerWrapperListener: Int64 = p_androidMediaPlayerWrapperListener;
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    AndroidMediaPlayerWrapperListener__initFields(v_this);
+    AndroidMediaPlayerWrapperListener__uset_androidMediaPlayerWrapperListener(v_this, l_androidMediaPlayerWrapperListener);
+    return 0;
+}
+function AndroidMediaPlayerWrapperListener__new_1(p_androidMediaPlayerWrapperListener: Int64): Int64 {
+    AndroidMediaPlayerWrapperListener__clinit();
+    var v_this: Int64 = jnew(jcid_AndroidMediaPlayerWrapperListener, jsize_AndroidMediaPlayerWrapperListener);
+    AndroidMediaPlayerWrapperListener__init_1(v_this, p_androidMediaPlayerWrapperListener);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function AndroidMediaPlayerWrapperListener__m_onError_3__pOII(v_this: Int64, p_mp: Int64, p_what: Int64, p_extra: Int64): Int64 {
+    var l_mp: Int64 = p_mp;
+    var l_what: Int64 = p_what;
+    var l_extra: Int64 = p_extra;
+    var l_logUtil: Int64 = LogUtil__s_getInstance_0();
+    if jexc != 0 {
+        return 0;
+    }
+    jm_putF_3__hSOS(l_logUtil, jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(jm_appendint_1__hI(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), jgetf_START_LABEL(CommonLabels__s_getInstance_0())), jr_str(jr_lit("What: "))), l_what), jr_str(jr_lit(" Extra: "))), l_extra)), v_this, AndroidMediaPlayerWrapperListener__uget_ON_ERROR(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_update_1__hS(jgetf_androidMediaPlayerWrapper(AndroidMediaPlayerWrapperListener__uget_androidMediaPlayerWrapperListener(v_this)), PlayerListener__sget_ERROR());
+    if jexc != 0 {
+        return 0;
+    }
+    return 1;
+}
+// jclass AndroidMediaPlayerOnCompletionListener extends Object
+// jfield AndroidMediaPlayerOnCompletionListener jouter ON_COMPLETE androidMediaPlayerWrapperListener
+// jouter AndroidMediaPlayerOnCompletionListener AndroidMediaPlayerWrapperListener
+var AndroidMediaPlayerOnCompletionListener__sinit: Int64 = 0;
+function AndroidMediaPlayerOnCompletionListener__clinit(): Int64 {
+    if AndroidMediaPlayerOnCompletionListener__sinit != 0 {
+        return 0;
+    }
+    AndroidMediaPlayerOnCompletionListener__sinit = 1;
+    Object__clinit();
+    return 0;
+}
+function AndroidMediaPlayerOnCompletionListener__initFields(v_this: Int64): Int64 {
+    AndroidMediaPlayerOnCompletionListener__uset_ON_COMPLETE(v_this, jr_str(jr_lit("onComplete()")));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function AndroidMediaPlayerWrapperListener__init_1(v_this: Int64, p_androidMediaPlayerWrapperListener: Int64): Int64 {
+    var l_androidMediaPlayerWrapperListener: Int64 = p_androidMediaPlayerWrapperListener;
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    AndroidMediaPlayerWrapperListener__initFields(v_this);
+    AndroidMediaPlayerWrapperListener__uset_androidMediaPlayerWrapperListener(v_this, l_androidMediaPlayerWrapperListener);
+    return 0;
+}
+function AndroidMediaPlayerWrapperListener__new_1(p_androidMediaPlayerWrapperListener: Int64): Int64 {
+    AndroidMediaPlayerWrapperListener__clinit();
+    var v_this: Int64 = jnew(jcid_AndroidMediaPlayerWrapperListener, jsize_AndroidMediaPlayerWrapperListener);
+    AndroidMediaPlayerWrapperListener__init_1(v_this, p_androidMediaPlayerWrapperListener);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function AndroidMediaPlayerWrapperListener__m_onCompletion_1__pO(v_this: Int64, p_mp: Int64): Int64 {
+    var l_mp: Int64 = p_mp;
+    var l_logUtil: Int64 = LogUtil__s_getInstance_0();
+    if jexc != 0 {
+        return 0;
+    }
+    var l_commonStrings: Int64 = CommonStrings__s_getInstance_0();
+    if jexc != 0 {
+        return 0;
+    }
+    jm_putF_3__hSOS(l_logUtil, jgetf_START(l_commonStrings), v_this, AndroidMediaPlayerWrapperListener__uget_ON_COMPLETE(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_update_1__hS(jgetf_androidMediaPlayerWrapper(AndroidMediaPlayerWrapperListener__uget_androidMediaPlayerWrapperListener(v_this)), PlayerListener__sget_END_OF_MEDIA());
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+

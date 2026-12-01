@@ -1,0 +1,86 @@
+// jpackage org.allbinary.game.ag.ai
+// jclass ReverseVelocityBoundsVisitor extends Object implements BoundsVisitorInterface
+// jfield ReverseVelocityBoundsVisitor logUtil velocityInterface layerInterface
+var ReverseVelocityBoundsVisitor__sinit: Int64 = 0;
+function ReverseVelocityBoundsVisitor__clinit(): Int64 {
+    if ReverseVelocityBoundsVisitor__sinit != 0 {
+        return 0;
+    }
+    ReverseVelocityBoundsVisitor__sinit = 1;
+    Object__clinit();
+    return 0;
+}
+function ReverseVelocityBoundsVisitor__initFields(v_this: Int64): Int64 {
+    ReverseVelocityBoundsVisitor__uset_logUtil(v_this, LogUtil__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function ReverseVelocityBoundsVisitor__init_1(v_this: Int64, p_layerInterface: Int64): Int64 {
+    var l_layerInterface: Int64 = p_layerInterface;
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    ReverseVelocityBoundsVisitor__initFields(v_this);
+    ReverseVelocityBoundsVisitor__uset_layerInterface(v_this, l_layerInterface);
+    var l_velocityInterfaceCompositeInterface: Int64 = l_layerInterface;
+    ReverseVelocityBoundsVisitor__uset_velocityInterface(v_this, jm_getVelocityProperties_0(l_velocityInterfaceCompositeInterface));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function ReverseVelocityBoundsVisitor__new_1(p_layerInterface: Int64): Int64 {
+    ReverseVelocityBoundsVisitor__clinit();
+    var v_this: Int64 = jnew(jcid_ReverseVelocityBoundsVisitor, jsize_ReverseVelocityBoundsVisitor);
+    ReverseVelocityBoundsVisitor__init_1(v_this, p_layerInterface);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function ReverseVelocityBoundsVisitor__m_getX_0(v_this: Int64): Int64 {
+    return jm_getXP_0(ReverseVelocityBoundsVisitor__uget_layerInterface(v_this));
+}
+function ReverseVelocityBoundsVisitor__m_getY_0(v_this: Int64): Int64 {
+    return jm_getYP_0(ReverseVelocityBoundsVisitor__uget_layerInterface(v_this));
+}
+function ReverseVelocityBoundsVisitor__m_minX_0(v_this: Int64): Int64 {
+    if jm_getUnscaled_0(jm_getVelocityXBasicDecimalP_0(ReverseVelocityBoundsVisitor__uget_velocityInterface(v_this))) < 0 {
+        jm_multiplyint_1__hI(jm_getVelocityXBasicDecimalP_0(ReverseVelocityBoundsVisitor__uget_velocityInterface(v_this)), (-1));
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    return 0;
+}
+function ReverseVelocityBoundsVisitor__m_maxX_0(v_this: Int64): Int64 {
+    if jm_getUnscaled_0(jm_getVelocityXBasicDecimalP_0(ReverseVelocityBoundsVisitor__uget_velocityInterface(v_this))) > 0 {
+        jm_multiplyint_1__hI(jm_getVelocityXBasicDecimalP_0(ReverseVelocityBoundsVisitor__uget_velocityInterface(v_this)), (-1));
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    return 0;
+}
+function ReverseVelocityBoundsVisitor__m_minY_0(v_this: Int64): Int64 {
+    if jm_getUnscaled_0(jm_getVelocityYBasicDecimalP_0(ReverseVelocityBoundsVisitor__uget_velocityInterface(v_this))) < 0 {
+        jm_multiplyint_1__hI(jm_getVelocityYBasicDecimalP_0(ReverseVelocityBoundsVisitor__uget_velocityInterface(v_this)), (-1));
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    return 0;
+}
+function ReverseVelocityBoundsVisitor__m_maxY_0(v_this: Int64): Int64 {
+    if jm_getUnscaled_0(jm_getVelocityYBasicDecimalP_0(ReverseVelocityBoundsVisitor__uget_velocityInterface(v_this))) > 0 {
+        jm_multiplyint_1__hI(jm_getVelocityYBasicDecimalP_0(ReverseVelocityBoundsVisitor__uget_velocityInterface(v_this)), (-1));
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    return 0;
+}
+

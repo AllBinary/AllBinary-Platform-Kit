@@ -1,0 +1,101 @@
+// jpackage org.allbinary.input.media.image.capture
+// jclass CapturedImageInputOutput extends Object implements ImageIOInterface
+// jfield CapturedImageInputOutput logUtil
+var CapturedImageInputOutput__sinit: Int64 = 0;
+function CapturedImageInputOutput__clinit(): Int64 {
+    if CapturedImageInputOutput__sinit != 0 {
+        return 0;
+    }
+    CapturedImageInputOutput__sinit = 1;
+    Object__clinit();
+    return 0;
+}
+function CapturedImageInputOutput__initFields(v_this: Int64): Int64 {
+    CapturedImageInputOutput__uset_logUtil(v_this, LogUtil__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function CapturedImageInputOutput__init_0(v_this: Int64): Int64 {
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return CapturedImageInputOutput__initFields(v_this);
+}
+function CapturedImageInputOutput__new_0(): Int64 {
+    CapturedImageInputOutput__clinit();
+    var v_this: Int64 = jnew(jcid_CapturedImageInputOutput, jsize_CapturedImageInputOutput);
+    CapturedImageInputOutput__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function CapturedImageInputOutput__m_save_1__pO(v_this: Int64, p_frame: Int64): Int64 {
+    var l_frame: Int64 = p_frame;
+    var l_commonStrings: Int64 = CommonStrings__s_getInstance_0();
+    if jexc != 0 {
+        return 0;
+    }
+    var l_capturedBufferedImageCacheable: Int64 = jm_get_1__hO(CapturedBufferedImagesCacheSingleton__s_getInstance_0(), l_frame);
+    if jexc != 0 {
+        return 0;
+    }
+    jm_putF_3__hSOS(CapturedImageInputOutput__uget_logUtil(v_this), jr_concat(jr_str(jr_lit("Saving: ")), jm_toString_0(l_capturedBufferedImageCacheable)), v_this, jgetf_SAVE(l_commonStrings));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_save_2__hUO(v_this, jm_getBufferedImage_0(l_capturedBufferedImageCacheable), l_frame);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function CapturedImageInputOutput__m_save_2__pOO(v_this: Int64, p_bufferedImage: Int64, p_frame: Int64): Int64 {
+    var l_bufferedImage: Int64 = p_bufferedImage;
+    var l_frame: Int64 = p_frame;
+    var l_commonStrings: Int64 = CommonStrings__s_getInstance_0();
+    if jexc != 0 {
+        return 0;
+    }
+    var l_imageUtil: Int64 = ImageUtil__s_getInstance_0();
+    if jexc != 0 {
+        return 0;
+    }
+    var l_filePathStringBuffer: Int64 = StringMaker__new_0();
+    if jexc != 0 {
+        return 0;
+    }
+    jm_append_1__hS(l_filePathStringBuffer, ImageOutputData__sget_SAVE_PATH());
+    if jexc != 0 {
+        return 0;
+    }
+    jm_append_1__hS(l_filePathStringBuffer, LongUtil__s_fillIn_1__hS(jm_toString_0(l_frame)));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_append_1__hS(l_filePathStringBuffer, jm_getExtension_0(jgetf_JPG(MediaDataFactory__s_getInstance_0())));
+    if jexc != 0 {
+        return 0;
+    }
+    var l_filePath: Int64 = jm_toString_0(l_filePathStringBuffer);
+    if jexc != 0 {
+        return 0;
+    }
+    jm_putF_3__hSOS(CapturedImageInputOutput__uget_logUtil(v_this), jr_concat(jr_concat(jr_str(jr_lit("Image File Path: ")), l_filePath), jm_toString_1__hO(l_imageUtil, l_bufferedImage)), v_this, jgetf_SAVE(l_commonStrings));
+    if jexc != 0 {
+        return 0;
+    }
+    var l_imagePersistanceUtil: Int64 = ImagePersistanceUtil__s_getInstance_0();
+    if jexc != 0 {
+        return 0;
+    }
+    jm_saveWithImageIO_2__hSO(l_imagePersistanceUtil, l_filePath, l_bufferedImage);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+

@@ -1,0 +1,60 @@
+// jpackage org.allbinary.physics.movement
+// jclass CustomGravityConstantVelocityMovement extends BasicConstantVelocityMovement
+// jfield CustomGravityConstantVelocityMovement customGravity gravityUtil
+var CustomGravityConstantVelocityMovement__sinit: Int64 = 0;
+function CustomGravityConstantVelocityMovement__clinit(): Int64 {
+    if CustomGravityConstantVelocityMovement__sinit != 0 {
+        return 0;
+    }
+    CustomGravityConstantVelocityMovement__sinit = 1;
+    BasicConstantVelocityMovement__clinit();
+    return 0;
+}
+function CustomGravityConstantVelocityMovement__initFields(v_this: Int64): Int64 {
+    CustomGravityConstantVelocityMovement__uset_gravityUtil(v_this, GravityUtil__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function CustomGravityConstantVelocityMovement__init_2(v_this: Int64, p_speedBasicDecimal: Int64, p_customGravity: Int64): Int64 {
+    var l_speedBasicDecimal: Int64 = p_speedBasicDecimal;
+    var l_customGravity: Int64 = p_customGravity;
+    BasicConstantVelocityMovement__init_2(v_this, l_speedBasicDecimal, VelocityProperties__new_2(ji(jm_getUnscaled_0(l_speedBasicDecimal)), ji(jm_getUnscaled_0(l_speedBasicDecimal))));
+    if jexc != 0 {
+        return 0;
+    }
+    CustomGravityConstantVelocityMovement__initFields(v_this);
+    CustomGravityConstantVelocityMovement__uset_customGravity(v_this, l_customGravity);
+    return 0;
+}
+function CustomGravityConstantVelocityMovement__new_2(p_speedBasicDecimal: Int64, p_customGravity: Int64): Int64 {
+    CustomGravityConstantVelocityMovement__clinit();
+    var v_this: Int64 = jnew(jcid_CustomGravityConstantVelocityMovement, jsize_CustomGravityConstantVelocityMovement);
+    CustomGravityConstantVelocityMovement__init_2(v_this, p_speedBasicDecimal, p_customGravity);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function CustomGravityConstantVelocityMovement__m_process_1__pO(v_this: Int64, p_layer: Int64): Int64 {
+    var l_layer: Int64 = p_layer;
+    BasicConstantVelocityMovement__m_process_1__hO(v_this, l_layer);
+    if jexc != 0 {
+        return 0;
+    }
+    jm_process_2__hUI(CustomGravityConstantVelocityMovement__uget_gravityUtil(v_this), jm_getVelocityProperties_0(v_this), CustomGravityConstantVelocityMovement__uget_customGravity(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    var l_velocityProperties: Int64 = jm_getVelocityProperties_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    jm_limitMaxYForwardVelocity_0(l_velocityProperties);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+

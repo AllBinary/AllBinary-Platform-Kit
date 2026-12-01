@@ -1,0 +1,408 @@
+// jpackage org.allbinary.business.init.db
+// jclass DbInitInfo extends DbConnectionInfo
+// jfield DbInitInfo commonStrings directory httpData GET_URL PACKAGE initFileName hasRead
+var DbInitInfo__sinit: Int64 = 0;
+function DbInitInfo__clinit(): Int64 {
+    if DbInitInfo__sinit != 0 {
+        return 0;
+    }
+    DbInitInfo__sinit = 1;
+    DbConnectionInfo__clinit();
+    return 0;
+}
+function DbInitInfo__initFields(v_this: Int64): Int64 {
+    DbInitInfo__uset_commonStrings(v_this, CommonStrings__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    DbInitInfo__uset_directory(v_this, Directory__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    DbInitInfo__uset_httpData(v_this, HttpData__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    DbInitInfo__uset_GET_URL(v_this, jr_str(jr_lit("getUrl")));
+    if jexc != 0 {
+        return 0;
+    }
+    DbInitInfo__uset_PACKAGE(v_this, jgetf_DBINITPATH(FREEBLISKET_PATH_GLOBALS__s_getInstance_0()));
+    if jexc != 0 {
+        return 0;
+    }
+    DbInitInfo__uset_hasRead(v_this, 0);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function DbInitInfo__init_2(v_this: Int64, p_initFileName: Int64, p_read: Int64): Int64 {
+    var l_initFileName: Int64 = p_initFileName;
+    var l_read: Int64 = p_read;
+    DbConnectionInfo__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    DbInitInfo__initFields(v_this);
+    DbInitInfo__uset_initFileName(v_this, l_initFileName);
+    if jt(l_read) {
+        jm_updateIfNeeded_0(v_this);
+        if jexc != 0 {
+            return 0;
+        }
+    } else {
+        jm_setHasRead_1__hZ(v_this, 1);
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    return 0;
+}
+function DbInitInfo__new_2(p_initFileName: Int64, p_read: Int64): Int64 {
+    DbInitInfo__clinit();
+    var v_this: Int64 = jnew(jcid_DbInitInfo, jsize_DbInitInfo);
+    DbInitInfo__init_2(v_this, p_initFileName, p_read);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function DbInitInfo__m_getUrl_0(v_this: Int64): Int64 {
+    var l_url: Int64 = DbConnectionInfo__m_getUrl_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_PRELOADER(LogConfigTypeFactory__s_getInstance_0()))) {
+        PreLogUtil__s_put_3__hSOS(jr_concat(jgetf_URL_LABEL(DbInitInfo__uget_httpData(v_this)), l_url), v_this, DbInitInfo__uget_GET_URL(v_this));
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    return l_url;
+}
+function DbInitInfo__m_write_0(v_this: Int64): Int64 {
+    var l_PATH: Int64 = AbPath__new_2(jr_concat(URLGLOBALS__s_getWebappPath_0(), DbInitInfo__uget_PACKAGE(v_this)), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_create_1__hO(DbInitInfo__uget_directory(v_this), l_PATH);
+    if jexc != 0 {
+        return 0;
+    }
+    var l_FILEABPATH: Int64 = AbPath__new_2(jr_concat(URLGLOBALS__s_getWebappPath_0(), DbInitInfo__uget_PACKAGE(v_this)), DbInitInfo__uget_initFileName(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    while true {
+        var l_newFile: Int64 = AbFile__s_createAbFileFromAbPath_1__hO(l_FILEABPATH);
+        if jexc != 0 {
+            break;
+        }
+        jm_createNewFile_0(l_newFile);
+        if jexc != 0 {
+            break;
+        }
+        var l_dataOutputStream: Int64 = jm_getInstanceForAbFile_1__hO(DataOutputStreamFactory__s_getInstance_0(), l_newFile);
+        if jexc != 0 {
+            break;
+        }
+        while true {
+            var l_cryptedJdbcDriver: Int64 = jm_getBytes_0(jm_encrypt_1__hU(WeakCrypt__new_1(1), jm_getJdbcDriver_0(v_this)));
+            if jexc != 0 {
+                break;
+            }
+            var l_cryptedName: Int64 = jm_getBytes_0(jm_encrypt_1__hS(WeakCrypt__new_1(2), jm_getName_0(v_this)));
+            if jexc != 0 {
+                break;
+            }
+            var l_cryptedUserName: Int64 = jm_getBytes_0(jm_encrypt_1__hO(WeakCrypt__new_1(3), jm_getUserName_0(v_this)));
+            if jexc != 0 {
+                break;
+            }
+            var l_cryptedPassword: Int64 = jm_getBytes_0(jm_encrypt_1__hO(WeakCrypt__new_1(4), jm_getPassword_0(v_this)));
+            if jexc != 0 {
+                break;
+            }
+            var l_cryptedSchema: Int64 = jm_getBytes_0(jm_encrypt_1__hO(WeakCrypt__new_1(5), jm_getSchema_0(v_this)));
+            if jexc != 0 {
+                break;
+            }
+            var l_cryptedServer: Int64 = jm_getBytes_0(jm_encrypt_1__hO(WeakCrypt__new_1(6), jm_getServer_0(v_this)));
+            if jexc != 0 {
+                break;
+            }
+            var l_cryptedPort: Int64 = jm_getBytes_0(jm_encrypt_1__hO(WeakCrypt__new_1(7), jm_getPort_0(v_this)));
+            if jexc != 0 {
+                break;
+            }
+            jm_writeUTF_1__hS(l_dataOutputStream, DatabaseEncoder__s_encode_1__hA(l_cryptedJdbcDriver));
+            if jexc != 0 {
+                break;
+            }
+            jm_writeUTF_1__hS(l_dataOutputStream, DatabaseEncoder__s_encode_1__hA(l_cryptedName));
+            if jexc != 0 {
+                break;
+            }
+            jm_writeUTF_1__hS(l_dataOutputStream, DatabaseEncoder__s_encode_1__hA(l_cryptedUserName));
+            if jexc != 0 {
+                break;
+            }
+            jm_writeUTF_1__hS(l_dataOutputStream, DatabaseEncoder__s_encode_1__hA(l_cryptedPassword));
+            if jexc != 0 {
+                break;
+            }
+            jm_writeUTF_1__hS(l_dataOutputStream, DatabaseEncoder__s_encode_1__hA(l_cryptedSchema));
+            if jexc != 0 {
+                break;
+            }
+            jm_writeUTF_1__hS(l_dataOutputStream, DatabaseEncoder__s_encode_1__hA(l_cryptedServer));
+            if jexc != 0 {
+                break;
+            }
+            jm_writeUTF_1__hS(l_dataOutputStream, DatabaseEncoder__s_encode_1__hA(l_cryptedPort));
+            if jexc != 0 {
+                break;
+            }
+            DbInitInfo__uset_hasRead(v_this, 0);
+            break;
+        }
+        {
+            var v_jsave_N73701: Int64 = jexc;
+            jexc = 0;
+            jm_close_1__hO(StreamUtil__s_getInstance_0(), l_dataOutputStream);
+            if jexc != 0 {
+                break;
+            }
+            if jexc == 0 {
+                jexc = v_jsave_N73701;
+            }
+        }
+        if jexc != 0 {
+            break;
+        }
+        break;
+    }
+    if jexc != 0 && jr_catch(jcid_Exception) {
+        var l_e: Int64 = jexc;
+        jexc = 0;
+        if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_PRELOADERERROR(LogConfigTypeFactory__s_getInstance_0()))) {
+            PreLogUtil__s_putOE_4__hSOSU(jr_concat(jr_str(jr_lit("Failed Write: ")), jm_toString_0(l_FILEABPATH)), v_this, jr_str(jr_lit("write")), l_e);
+            if jexc != 0 {
+                return 0;
+            }
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function DbInitInfo__m_load_0(v_this: Int64): Int64 {
+    var l_FILEABPATH: Int64 = AbPath__new_2(jr_concat(URLGLOBALS__s_getWebappPath_0(), DbInitInfo__uget_PACKAGE(v_this)), DbInitInfo__uget_initFileName(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    while true {
+        var l_file: Int64 = AbFile__s_createAbFileFromAbPath_1__hO(l_FILEABPATH);
+        if jexc != 0 {
+            break;
+        }
+        if jt(jm_isFile_0(l_file)) {
+            var l_iFile: Int64 = AbFileInputStream__s_createFromAbFile_1__hO(l_file);
+            if jexc != 0 {
+                break;
+            }
+            var l_iData: Int64 = AbDataInputStream__new_1(l_iFile);
+            if jexc != 0 {
+                break;
+            }
+            while true {
+                var l_decryptedJdbcDriver: Int64 = jr_newString1(DatabaseEncoder__s_decode_1__hS(jm_readUTF_0(l_iData)));
+                if jexc != 0 {
+                    break;
+                }
+                var l_decryptedName: Int64 = jr_newString1(DatabaseEncoder__s_decode_1__hS(jm_readUTF_0(l_iData)));
+                if jexc != 0 {
+                    break;
+                }
+                var l_decryptedUserName: Int64 = jr_newString1(DatabaseEncoder__s_decode_1__hS(jm_readUTF_0(l_iData)));
+                if jexc != 0 {
+                    break;
+                }
+                var l_decryptedPassword: Int64 = jr_newString1(DatabaseEncoder__s_decode_1__hS(jm_readUTF_0(l_iData)));
+                if jexc != 0 {
+                    break;
+                }
+                var l_decryptedSchema: Int64 = jr_newString1(DatabaseEncoder__s_decode_1__hS(jm_readUTF_0(l_iData)));
+                if jexc != 0 {
+                    break;
+                }
+                var l_decryptedServer: Int64 = jr_newString1(DatabaseEncoder__s_decode_1__hS(jm_readUTF_0(l_iData)));
+                if jexc != 0 {
+                    break;
+                }
+                var l_decryptedPort: Int64 = jr_newString1(DatabaseEncoder__s_decode_1__hS(jm_readUTF_0(l_iData)));
+                if jexc != 0 {
+                    break;
+                }
+                jm_setJdbcDriver_1__hU(v_this, jm_decrypt_1__hS(WeakCrypt__new_1(1), l_decryptedJdbcDriver));
+                if jexc != 0 {
+                    break;
+                }
+                jm_setName_1__hU(v_this, jm_decrypt_1__hS(WeakCrypt__new_1(2), l_decryptedName));
+                if jexc != 0 {
+                    break;
+                }
+                jm_setUserName_1__hU(v_this, jm_decrypt_1__hS(WeakCrypt__new_1(3), l_decryptedUserName));
+                if jexc != 0 {
+                    break;
+                }
+                jm_setPassword_1__hU(v_this, jm_decrypt_1__hS(WeakCrypt__new_1(4), l_decryptedPassword));
+                if jexc != 0 {
+                    break;
+                }
+                jm_setSchema_1__hU(v_this, jm_decrypt_1__hS(WeakCrypt__new_1(5), l_decryptedSchema));
+                if jexc != 0 {
+                    break;
+                }
+                jm_setServer_1__hU(v_this, jm_decrypt_1__hS(WeakCrypt__new_1(6), l_decryptedServer));
+                if jexc != 0 {
+                    break;
+                }
+                jm_setPort_1__hU(v_this, jm_decrypt_1__hS(WeakCrypt__new_1(7), l_decryptedPort));
+                if jexc != 0 {
+                    break;
+                }
+                var l_stringUtil: Int64 = StringUtil__s_getInstance_0();
+                if jexc != 0 {
+                    break;
+                }
+                break;
+            }
+            {
+                var v_jsave_N75381: Int64 = jexc;
+                jexc = 0;
+                jm_close_1__hO(StreamUtil__s_getInstance_0(), l_iData);
+                if jexc != 0 {
+                    break;
+                }
+                if jexc == 0 {
+                    jexc = v_jsave_N75381;
+                }
+            }
+            if jexc != 0 {
+                break;
+            }
+        } else {
+            DbInitInfo__uset_hasRead(v_this, 0);
+            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_PRELOADER(LogConfigTypeFactory__s_getInstance_0()))) {
+                PreLogUtil__s_put_3__hSOS(jr_concat(jr_str(jr_lit("Not a File - Failed Loading: ")), jm_toString_0(l_FILEABPATH)), v_this, jgetf_LOAD(DbInitInfo__uget_commonStrings(v_this)));
+                if jexc != 0 {
+                    break;
+                }
+            }
+        }
+        break;
+    }
+    if jexc != 0 && jr_catch(jcid_Exception) {
+        var l_e: Int64 = jexc;
+        jexc = 0;
+        if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_PRELOADERERROR(LogConfigTypeFactory__s_getInstance_0()))) {
+            PreLogUtil__s_putOE_4__hSOSU(jr_concat(jr_str(jr_lit("Failed Loading: ")), jm_toString_0(l_FILEABPATH)), v_this, jgetf_LOAD(DbInitInfo__uget_commonStrings(v_this)), l_e);
+            if jexc != 0 {
+                return 0;
+            }
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function DbInitInfo__m_setHasRead_1__pZ(v_this: Int64, p_value: Int64): Int64 {
+    var l_value: Int64 = p_value;
+    DbInitInfo__uset_hasRead(v_this, l_value);
+    return 0;
+}
+function DbInitInfo__m_updateIfNeeded_0(v_this: Int64): Int64 {
+    while true {
+        if jt(jnot(DbInitInfo__uget_hasRead(v_this))) {
+            DbInitInfo__uset_hasRead(v_this, 1);
+            jm_load_0(v_this);
+            if jexc != 0 {
+                break;
+            }
+        }
+        break;
+    }
+    if jexc != 0 && jr_catch(jcid_Exception) {
+        var l_e: Int64 = jexc;
+        jexc = 0;
+        if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_PRELOADERERROR(LogConfigTypeFactory__s_getInstance_0()))) {
+            PreLogUtil__s_putOE_4__hSOSU(jgetf_EXCEPTION(DbInitInfo__uget_commonStrings(v_this)), v_this, jr_str(jr_lit("updateIfNeeded")), l_e);
+            if jexc != 0 {
+                return 0;
+            }
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function DbInitInfo__m_getName_0(v_this: Int64): Int64 {
+    jm_updateIfNeeded_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_PRELOADER(LogConfigTypeFactory__s_getInstance_0()))) {
+        PreLogUtil__s_put_3__hSOS(jr_concat(jr_str(jr_lit("Name: ")), DbConnectionInfo__m_getName_0(v_this)), v_this, jr_str(jr_lit("getName")));
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    return DbConnectionInfo__m_getName_0(v_this);
+}
+function DbInitInfo__m_getUserName_0(v_this: Int64): Int64 {
+    jm_updateIfNeeded_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_PRELOADER(LogConfigTypeFactory__s_getInstance_0()))) {
+        PreLogUtil__s_put_3__hSOS(jr_concat(jr_str(jr_lit("Name: ")), jr_strOf(DbConnectionInfo__m_getUserName_0(v_this))), v_this, jr_str(jr_lit("getUserName")));
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    return DbConnectionInfo__m_getUserName_0(v_this);
+}
+function DbInitInfo__m_getPassword_0(v_this: Int64): Int64 {
+    jm_updateIfNeeded_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return DbConnectionInfo__m_getPassword_0(v_this);
+}
+function DbInitInfo__m_getSchema_0(v_this: Int64): Int64 {
+    jm_updateIfNeeded_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return DbConnectionInfo__m_getSchema_0(v_this);
+}
+function DbInitInfo__m_getServer_0(v_this: Int64): Int64 {
+    jm_updateIfNeeded_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return DbConnectionInfo__m_getServer_0(v_this);
+}
+function DbInitInfo__m_getPort_0(v_this: Int64): Int64 {
+    jm_updateIfNeeded_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return DbConnectionInfo__m_getPort_0(v_this);
+}
+

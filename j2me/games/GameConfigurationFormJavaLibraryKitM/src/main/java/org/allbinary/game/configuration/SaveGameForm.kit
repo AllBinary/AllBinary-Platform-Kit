@@ -1,0 +1,108 @@
+// jpackage org.allbinary.game.configuration
+// jclass SaveGameForm extends CommandForm
+// jfield SaveGameForm meUtil
+var SaveGameForm__sinit: Int64 = 0;
+var SaveGameForm__sv_FORM: Int64 = 0;
+function SaveGameForm__sget_FORM(): Int64 {
+    SaveGameForm__clinit();
+    return SaveGameForm__sv_FORM;
+}
+function SaveGameForm__sset_FORM(v_v: Int64): Int64 {
+    SaveGameForm__clinit();
+    SaveGameForm__sv_FORM = v_v;
+    return v_v;
+}
+function SaveGameForm__clinit(): Int64 {
+    if SaveGameForm__sinit != 0 {
+        return 0;
+    }
+    SaveGameForm__sinit = 1;
+    CommandForm__clinit();
+    SaveGameForm__sv_FORM = CommandForm__s_getNullCommandForm_0();
+    return 0;
+}
+function SaveGameForm__initFields(v_this: Int64): Int64 {
+    SaveGameForm__uset_meUtil(v_this, MIDPUtil__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function SaveGameForm__s_createForm_4__pOSOO(p_commandListener: Int64, p_title: Int64, p_backgrounBasicColor: Int64, p_foregroundBasicColor: Int64): Int64 {
+    SaveGameForm__clinit();
+    var l_commandListener: Int64 = p_commandListener;
+    var l_title: Int64 = p_title;
+    var l_backgrounBasicColor: Int64 = p_backgrounBasicColor;
+    var l_foregroundBasicColor: Int64 = p_foregroundBasicColor;
+    SaveGameForm__sset_FORM(SaveGameForm__new_4(l_commandListener, l_title, l_backgrounBasicColor, l_foregroundBasicColor));
+    if jexc != 0 {
+        return 0;
+    }
+    return SaveGameForm__sget_FORM();
+}
+function SaveGameForm__s_getInstance_0(): Int64 {
+    SaveGameForm__clinit();
+    return SaveGameForm__sget_FORM();
+}
+function SaveGameForm__init_4(v_this: Int64, p_commandListener: Int64, p_title: Int64, p_backgrounBasicColor: Int64, p_foregroundBasicColor: Int64): Int64 {
+    var l_commandListener: Int64 = p_commandListener;
+    var l_title: Int64 = p_title;
+    var l_backgrounBasicColor: Int64 = p_backgrounBasicColor;
+    var l_foregroundBasicColor: Int64 = p_foregroundBasicColor;
+    CommandForm__init_4(v_this, l_commandListener, l_title, l_backgrounBasicColor, l_foregroundBasicColor);
+    if jexc != 0 {
+        return 0;
+    }
+    SaveGameForm__initFields(v_this);
+    jm_putF_3__hSOS(SaveGameForm__uget_logUtil(v_this), jgetf_START(SaveGameForm__uget_commonStrings(v_this)), v_this, jgetf_CONSTRUCTOR(SaveGameForm__uget_commonStrings(v_this)));
+    if jexc != 0 {
+        return 0;
+    }
+    var l_timeString: Int64 = jr_strOfLong(jm_currentTimeMillis_0(ABSystemWrapper__s_getInstance_0()));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_appendItem_2__hOO(SaveGameForm__uget_meUtil(v_this), v_this, TextField__new_4(jr_str(jr_lit("Name: ")), l_timeString, 30, TextField__sget_ANY()));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_initCommands_1__hO(v_this, l_commandListener);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function SaveGameForm__new_4(p_commandListener: Int64, p_title: Int64, p_backgrounBasicColor: Int64, p_foregroundBasicColor: Int64): Int64 {
+    SaveGameForm__clinit();
+    var v_this: Int64 = jnew(jcid_SaveGameForm, jsize_SaveGameForm);
+    SaveGameForm__init_4(v_this, p_commandListener, p_title, p_backgrounBasicColor, p_foregroundBasicColor);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function SaveGameForm__m_initCommands_1__pO(v_this: Int64, p_cmdListener: Int64): Int64 {
+    var l_cmdListener: Int64 = p_cmdListener;
+    var l_gameCommandsFactory: Int64 = GameCommandsFactory__s_getInstance_0();
+    if jexc != 0 {
+        return 0;
+    }
+    jm_removeAllCommands_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    jm_addCommand_1__hU(v_this, jgetf_SAVE(l_gameCommandsFactory));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_addCommand_1__hU(v_this, jgetf_CLOSE_AND_SHOW_GAME_CANVAS(l_gameCommandsFactory));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_setCommandListener_1__hO(v_this, l_cmdListener);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+

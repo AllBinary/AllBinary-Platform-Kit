@@ -1,0 +1,49 @@
+// jpackage org.allbinary.graphics.j2me.workarea.tools
+// jclass GraphicItemBuilder extends Object
+var GraphicItemBuilder__sinit: Int64 = 0;
+function GraphicItemBuilder__clinit(): Int64 {
+    if GraphicItemBuilder__sinit != 0 {
+        return 0;
+    }
+    GraphicItemBuilder__sinit = 1;
+    Object__clinit();
+    return 0;
+}
+function GraphicItemBuilder__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function GraphicItemBuilder__init_0(v_this: Int64): Int64 {
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    GraphicItemBuilder__initFields(v_this);
+    return 0;
+}
+function GraphicItemBuilder__new_0(): Int64 {
+    GraphicItemBuilder__clinit();
+    var v_this: Int64 = jnew(jcid_GraphicItemBuilder, jsize_GraphicItemBuilder);
+    GraphicItemBuilder__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function GraphicItemBuilder__s_getInstance_1__pO(p_node: Int64): Int64 {
+    GraphicItemBuilder__clinit();
+    var l_node: Int64 = p_node;
+    var l_graphicItemName: Int64 = jm_getNodeName_0(l_node);
+    if jexc != 0 {
+        return 0;
+    }
+    if jm_compareTo_1__hS(l_graphicItemName, jgetf_LINES(PointsDomUtil__s_getInstance_0())) == 0 {
+        return LinesGraphicItem__new_1(l_node);
+    } else {
+        jthrow(Exception__new_1(jr_concat(jr_str(jr_lit("Graphic Item Does Not Exist: ")), l_graphicItemName)));
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    return 0;
+}
+

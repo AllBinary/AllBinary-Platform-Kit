@@ -1,0 +1,58 @@
+// jpackage org.allbinary.logic.math
+// jclass J2SEMath extends Object
+var J2SEMath__sinit: Int64 = 0;
+var J2SEMath__sv_instance: Int64 = 0;
+function J2SEMath__sget_instance(): Int64 {
+    J2SEMath__clinit();
+    return J2SEMath__sv_instance;
+}
+function J2SEMath__sset_instance(v_v: Int64): Int64 {
+    J2SEMath__clinit();
+    J2SEMath__sv_instance = v_v;
+    return v_v;
+}
+function J2SEMath__clinit(): Int64 {
+    if J2SEMath__sinit != 0 {
+        return 0;
+    }
+    J2SEMath__sinit = 1;
+    Object__clinit();
+    J2SEMath__sv_instance = J2SEMath__new_0();
+    return 0;
+}
+function J2SEMath__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function J2SEMath__init_0(v_this: Int64): Int64 {
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return J2SEMath__initFields(v_this);
+}
+function J2SEMath__new_0(): Int64 {
+    J2SEMath__clinit();
+    var v_this: Int64 = jnew(jcid_J2SEMath, jsize_J2SEMath);
+    J2SEMath__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function J2SEMath__s_getInstance_0(): Int64 {
+    J2SEMath__clinit();
+    return J2SEMath__sget_instance();
+}
+function J2SEMath__m_round_1__pD(v_this: Int64, p_value: Int64): Int64 {
+    var l_value: Int64 = p_value;
+    return jr_d2i(l_value);
+}
+function J2SEMath__m_abs_1__pD(v_this: Int64, p_value: Int64): Int64 {
+    var l_value: Int64 = p_value;
+    return (if jf(l_value) < jf(jd(0.0)) then jd(0.0 - jf(l_value)) else l_value);
+}
+function J2SEMath__m_absdouble_1__pD(v_this: Int64, p_value: Int64): Int64 {
+    var l_value: Int64 = p_value;
+    return (if jf(l_value) < jf(jd(0.0)) then jd(0.0 - jf(l_value)) else l_value);
+}
+

@@ -1,0 +1,139 @@
+// jpackage org.allbinary.game.resource
+// jclass FeaturedResourceRelativeRelationshipFactory extends FeaturedResourceFactory
+// jfield FeaturedResourceRelativeRelationshipFactory basicArrayListUtil
+var FeaturedResourceRelativeRelationshipFactory__sinit: Int64 = 0;
+var FeaturedResourceRelativeRelationshipFactory__sv_INSTANCE: Int64 = 0;
+function FeaturedResourceRelativeRelationshipFactory__sget_INSTANCE(): Int64 {
+    FeaturedResourceRelativeRelationshipFactory__clinit();
+    return FeaturedResourceRelativeRelationshipFactory__sv_INSTANCE;
+}
+function FeaturedResourceRelativeRelationshipFactory__sset_INSTANCE(v_v: Int64): Int64 {
+    FeaturedResourceRelativeRelationshipFactory__clinit();
+    FeaturedResourceRelativeRelationshipFactory__sv_INSTANCE = v_v;
+    return v_v;
+}
+function FeaturedResourceRelativeRelationshipFactory__clinit(): Int64 {
+    if FeaturedResourceRelativeRelationshipFactory__sinit != 0 {
+        return 0;
+    }
+    FeaturedResourceRelativeRelationshipFactory__sinit = 1;
+    FeaturedResourceFactory__clinit();
+    FeaturedResourceRelativeRelationshipFactory__sv_INSTANCE = FeaturedResourceRelativeRelationshipFactory__new_0();
+    return 0;
+}
+function FeaturedResourceRelativeRelationshipFactory__initFields(v_this: Int64): Int64 {
+    FeaturedResourceRelativeRelationshipFactory__uset_basicArrayListUtil(v_this, BasicArrayListUtil__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function FeaturedResourceRelativeRelationshipFactory__init_0(v_this: Int64): Int64 {
+    FeaturedResourceFactory__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    FeaturedResourceRelativeRelationshipFactory__initFields(v_this);
+    return 0;
+}
+function FeaturedResourceRelativeRelationshipFactory__new_0(): Int64 {
+    FeaturedResourceRelativeRelationshipFactory__clinit();
+    var v_this: Int64 = jnew(jcid_FeaturedResourceRelativeRelationshipFactory, jsize_FeaturedResourceRelativeRelationshipFactory);
+    FeaturedResourceRelativeRelationshipFactory__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function FeaturedResourceRelativeRelationshipFactory__s_getInstance_0(): Int64 {
+    FeaturedResourceRelativeRelationshipFactory__clinit();
+    return FeaturedResourceRelativeRelationshipFactory__sget_INSTANCE();
+}
+function FeaturedResourceRelativeRelationshipFactory__m_getRelativeRelationshipList_2__pSO(v_this: Int64, p_resource: Int64, p_layer: Int64): Int64 {
+    var l_resource: Int64 = p_resource;
+    var l_layer: Int64 = p_layer;
+    var l_featureReleaseList: Int64 = jm_getList_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    var l_size: Int64 = jm_size_0(jm_getList_0(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    {
+        var l_index: Int64 = 0;
+        var v_jfirst_N69844: Bool = true;
+        while true {
+            if !v_jfirst_N69844 {
+                l_index = ji(l_index + 1);
+            }
+            v_jfirst_N69844 = false;
+            if !(l_index < l_size) {
+                break;
+            }
+            var l_featureInterface: Int64 = jr_aget(jgetf_objectArray(l_featureReleaseList), l_index);
+            if jexc != 0 {
+                break;
+            }
+            if jt(jm_isFeature_0(l_featureInterface)) {
+                var l_list: Int64 = jm_getResourceRelativeRelationshipList_1__hS(l_featureInterface, l_resource);
+                if jexc != 0 {
+                    break;
+                }
+                if l_list != jm_getImmutableInstance_0(FeaturedResourceRelativeRelationshipFactory__uget_basicArrayListUtil(v_this)) {
+                    return jm_duplicate_2__hOO(v_this, l_list, l_layer);
+                }
+            }
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    jthrow(Exception__new_1(jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), jr_str(jr_lit("Not available for current feature selection or Resource: "))), l_resource))));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function FeaturedResourceRelativeRelationshipFactory__m_duplicate_2__pOO(v_this: Int64, p_list: Int64, p_layer: Int64): Int64 {
+    var l_list: Int64 = p_list;
+    var l_layer: Int64 = p_layer;
+    var l_pointFactory: Int64 = PointFactory__s_getInstance_0();
+    if jexc != 0 {
+        return 0;
+    }
+    var l_newList: Int64 = BasicArrayListD__new_0();
+    if jexc != 0 {
+        return 0;
+    }
+    var l_size: Int64 = jm_size_0(l_list);
+    if jexc != 0 {
+        return 0;
+    }
+    {
+        var l_index: Int64 = 0;
+        var v_jfirst_N70436: Bool = true;
+        while true {
+            if !v_jfirst_N70436 {
+                l_index = ji(l_index + 1);
+            }
+            v_jfirst_N70436 = false;
+            if !(l_index < l_size) {
+                break;
+            }
+            var l_relativeRelationship: Int64 = jr_aget(jgetf_objectArray(l_list), l_index);
+            if jexc != 0 {
+                break;
+            }
+            jm_add_1__hO(l_newList, RelativeLayerRelationship__new_3(l_layer, jm_createXY_2__hII(l_pointFactory, jm_getX_0(l_relativeRelationship), jm_getY_0(l_relativeRelationship)), jm_getImmutableInstance_0(BasicArrayListUtil__s_getInstance_0())));
+            if jexc != 0 {
+                break;
+            }
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return l_newList;
+}
+

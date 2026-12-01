@@ -1,0 +1,37 @@
+// jpackage workflows.template.data
+// jclass BasicStoreWorkFlow extends BasicWorkFlow implements StoreWorkFlowInterface
+var BasicStoreWorkFlow__sinit: Int64 = 0;
+function BasicStoreWorkFlow__clinit(): Int64 {
+    if BasicStoreWorkFlow__sinit != 0 {
+        return 0;
+    }
+    BasicStoreWorkFlow__sinit = 1;
+    BasicWorkFlow__clinit();
+    return 0;
+}
+function BasicStoreWorkFlow__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function BasicStoreWorkFlow__init_2(v_this: Int64, p_propertiesHashMap: Int64, p_pageContext: Int64): Int64 {
+    var l_propertiesHashMap: Int64 = p_propertiesHashMap;
+    var l_pageContext: Int64 = p_pageContext;
+    BasicWorkFlow__init_2(v_this, l_propertiesHashMap, l_pageContext);
+    if jexc != 0 {
+        return 0;
+    }
+    BasicStoreWorkFlow__initFields(v_this);
+    return 0;
+}
+function BasicStoreWorkFlow__new_2(p_propertiesHashMap: Int64, p_pageContext: Int64): Int64 {
+    BasicStoreWorkFlow__clinit();
+    var v_this: Int64 = jnew(jcid_BasicStoreWorkFlow, jsize_BasicStoreWorkFlow);
+    BasicStoreWorkFlow__init_2(v_this, p_propertiesHashMap, p_pageContext);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function BasicStoreWorkFlow__m_getStoreName_0(v_this: Int64): Int64 {
+    return jm_get_1__hS(jm_getPropertiesHashMap_0(v_this), jgetf_NAME(StoreFrontData__s_getInstance_0()));
+}
+

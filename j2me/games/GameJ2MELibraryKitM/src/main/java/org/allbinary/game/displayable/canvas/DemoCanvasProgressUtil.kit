@@ -1,0 +1,74 @@
+// jpackage org.allbinary.game.displayable.canvas
+// jclass DemoCanvasProgressUtil extends Object
+var DemoCanvasProgressUtil__sinit: Int64 = 0;
+function DemoCanvasProgressUtil__clinit(): Int64 {
+    if DemoCanvasProgressUtil__sinit != 0 {
+        return 0;
+    }
+    DemoCanvasProgressUtil__sinit = 1;
+    Object__clinit();
+    return 0;
+}
+function DemoCanvasProgressUtil__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function DemoCanvasProgressUtil__init_0(v_this: Int64): Int64 {
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return DemoCanvasProgressUtil__initFields(v_this);
+}
+function DemoCanvasProgressUtil__new_0(): Int64 {
+    DemoCanvasProgressUtil__clinit();
+    var v_this: Int64 = jnew(jcid_DemoCanvasProgressUtil, jsize_DemoCanvasProgressUtil);
+    DemoCanvasProgressUtil__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function DemoCanvasProgressUtil__s_showProgress_1__pO(p_demoCanvas: Int64): Int64 {
+    DemoCanvasProgressUtil__clinit();
+    var l_demoCanvas: Int64 = p_demoCanvas;
+    DemoCanvasProgressUtil__s_showProgressOptionallyInTheBackground_2__hOZ(l_demoCanvas, 0);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function DemoCanvasProgressUtil__s_showProgressOptionallyInTheBackground_2__pOZ(p_demoCanvas: Int64, p_background: Int64): Int64 {
+    DemoCanvasProgressUtil__clinit();
+    var l_demoCanvas: Int64 = p_demoCanvas;
+    var l_background: Int64 = p_background;
+    var l_progressCanvas: Int64 = ProgressCanvasFactory__s_getInstance_0();
+    if jexc != 0 {
+        return 0;
+    }
+    jm_startBackground_1__hZ(l_progressCanvas, l_background);
+    if jexc != 0 {
+        return 0;
+    }
+    var l_paintableArray: Int64 = jr_newArray(2);
+    if jexc != 0 {
+        return 0;
+    }
+    jr_aset(l_paintableArray, 0, l_progressCanvas);
+    if jexc != 0 {
+        return 0;
+    }
+    jr_aset(l_paintableArray, 1, jm_getDefaultPaintableInterface_0(l_demoCanvas));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_setDefaultPaintableInterface_1__hO(l_demoCanvas, PaintableComposite__new_1(l_paintableArray));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_setPaintableInterface_1__hU(l_demoCanvas, jm_getDefaultPaintableInterface_0(l_demoCanvas));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+

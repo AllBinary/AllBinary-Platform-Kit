@@ -1,0 +1,69 @@
+// jpackage org.allbinary.business.advertisement
+// jclass GameAdStateFactory extends Object implements GameAdStateFactoryInterface
+// jfield GameAdStateFactory gameAdStateArray gameAdState
+var GameAdStateFactory__sinit: Int64 = 0;
+var GameAdStateFactory__sv_instance: Int64 = 0;
+function GameAdStateFactory__sget_instance(): Int64 {
+    GameAdStateFactory__clinit();
+    return GameAdStateFactory__sv_instance;
+}
+function GameAdStateFactory__sset_instance(v_v: Int64): Int64 {
+    GameAdStateFactory__clinit();
+    GameAdStateFactory__sv_instance = v_v;
+    return v_v;
+}
+function GameAdStateFactory__clinit(): Int64 {
+    if GameAdStateFactory__sinit != 0 {
+        return 0;
+    }
+    GameAdStateFactory__sinit = 1;
+    Object__clinit();
+    GameAdStateFactory__sv_instance = GameAdStateFactory__new_0();
+    return 0;
+}
+function GameAdStateFactory__initFields(v_this: Int64): Int64 {
+    GameAdStateFactory__uset_gameAdStateArray(v_this, jr_arrayOfStack(jk_bp0(GameAdState__new_1(AppNameLicensingAdConfiguration__new_0()))));
+    if jexc != 0 {
+        return 0;
+    }
+    GameAdStateFactory__uset_gameAdState(v_this, jr_aget(GameAdStateFactory__uget_gameAdStateArray(v_this), 0));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function GameAdStateFactory__init_0(v_this: Int64): Int64 {
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return GameAdStateFactory__initFields(v_this);
+}
+function GameAdStateFactory__new_0(): Int64 {
+    GameAdStateFactory__clinit();
+    var v_this: Int64 = jnew(jcid_GameAdStateFactory, jsize_GameAdStateFactory);
+    GameAdStateFactory__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function GameAdStateFactory__s_getInstance_0(): Int64 {
+    GameAdStateFactory__clinit();
+    return GameAdStateFactory__sget_instance();
+}
+function GameAdStateFactory__m_getCurrentInstance_0(v_this: Int64): Int64 {
+    return GameAdStateFactory__uget_gameAdState(v_this);
+}
+function GameAdStateFactory__m_getInstanceForApp_1__pO(v_this: Int64, p_softwareInformation: Int64): Int64 {
+    var l_softwareInformation: Int64 = p_softwareInformation;
+    GameAdStateFactory__uset_gameAdState(v_this, jr_aget(GameAdStateFactory__uget_gameAdStateArray(v_this), 0));
+    if jexc != 0 {
+        return 0;
+    }
+    return jr_aget(GameAdStateFactory__uget_gameAdStateArray(v_this), 0);
+}
+function GameAdStateFactory__m_isEnabled_0(v_this: Int64): Int64 {
+    return 0;
+}
+

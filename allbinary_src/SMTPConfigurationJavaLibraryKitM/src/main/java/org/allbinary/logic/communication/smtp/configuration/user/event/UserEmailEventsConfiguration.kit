@@ -1,0 +1,107 @@
+// jpackage org.allbinary.logic.communication.smtp.configuration.user.event
+// jclass UserEmailEventsConfiguration extends Object implements UserEmailEventsConfigurationInterface
+// jfield UserEmailEventsConfiguration logUtil commonStrings emailEventHashMap
+var UserEmailEventsConfiguration__sinit: Int64 = 0;
+function UserEmailEventsConfiguration__clinit(): Int64 {
+    if UserEmailEventsConfiguration__sinit != 0 {
+        return 0;
+    }
+    UserEmailEventsConfiguration__sinit = 1;
+    Object__clinit();
+    return 0;
+}
+function UserEmailEventsConfiguration__initFields(v_this: Int64): Int64 {
+    UserEmailEventsConfiguration__uset_logUtil(v_this, LogUtil__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    UserEmailEventsConfiguration__uset_commonStrings(v_this, CommonStrings__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function UserEmailEventsConfiguration__init_0(v_this: Int64): Int64 {
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    UserEmailEventsConfiguration__initFields(v_this);
+    jm_init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function UserEmailEventsConfiguration__new_0(): Int64 {
+    UserEmailEventsConfiguration__clinit();
+    var v_this: Int64 = jnew(jcid_UserEmailEventsConfiguration, jsize_UserEmailEventsConfiguration);
+    UserEmailEventsConfiguration__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function UserEmailEventsConfiguration__init_1(v_this: Int64, p_hashMap: Int64): Int64 {
+    var l_hashMap: Int64 = p_hashMap;
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    UserEmailEventsConfiguration__initFields(v_this);
+    jm_init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function UserEmailEventsConfiguration__new_1(p_hashMap: Int64): Int64 {
+    UserEmailEventsConfiguration__clinit();
+    var v_this: Int64 = jnew(jcid_UserEmailEventsConfiguration, jsize_UserEmailEventsConfiguration);
+    UserEmailEventsConfiguration__init_1(v_this, p_hashMap);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function UserEmailEventsConfiguration__m_init_0(v_this: Int64): Int64 {
+    UserEmailEventsConfiguration__uset_emailEventHashMap(v_this, jm_createHashMap_0(StdUtil__s_getInstance_0()));
+    if jexc != 0 {
+        return 0;
+    }
+    if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_EMAILLOGGING(LogConfigTypeFactory__s_getInstance_0()))) {
+        jm_putF_3__hSOS(UserEmailEventsConfiguration__uget_logUtil(v_this), jgetf_CONSTRUCTOR(UserEmailEventsConfiguration__uget_commonStrings(v_this)), v_this, jr_str(jr_lit(" Constructor")));
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    return 0;
+}
+function UserEmailEventsConfiguration__m_getEventConfigurationHashMap_0(v_this: Int64): Int64 {
+    return UserEmailEventsConfiguration__uget_emailEventHashMap(v_this);
+}
+function UserEmailEventsConfiguration__m_addUserEmailEventConfiguration_1__pO(v_this: Int64, p_userEmailEventConfigurationInterface: Int64): Int64 {
+    var l_userEmailEventConfigurationInterface: Int64 = p_userEmailEventConfigurationInterface;
+    if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_EMAILLOGGING(LogConfigTypeFactory__s_getInstance_0()))) {
+        jm_putF_3__hSOS(UserEmailEventsConfiguration__uget_logUtil(v_this), jr_concat(jr_str(jr_lit("Adding: ")), jm_log_0(l_userEmailEventConfigurationInterface)), v_this, jr_str(jr_lit("addUserEmailEventConfiguration")));
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    jm_put_2__hSO(UserEmailEventsConfiguration__uget_emailEventHashMap(v_this), jm_getName_0(l_userEmailEventConfigurationInterface), l_userEmailEventConfigurationInterface);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function UserEmailEventsConfiguration__m_getEventListener_3__pOOO(v_this: Int64, p_abeClientInformation: Int64, p_userEmailEventNameData: Int64, p_userInterface: Int64): Int64 {
+    var l_abeClientInformation: Int64 = p_abeClientInformation;
+    var l_userEmailEventNameData: Int64 = p_userEmailEventNameData;
+    var l_userInterface: Int64 = p_userInterface;
+    var l_userEmailEventConfigurationInterface: Int64 = jm_get_1__hS(UserEmailEventsConfiguration__uget_emailEventHashMap(v_this), jm_toString_0(l_userEmailEventNameData));
+    if jexc != 0 {
+        return 0;
+    }
+    return UserEmailEventListenerFactory__s_getInstance_3__hOOO(l_abeClientInformation, l_userEmailEventConfigurationInterface, l_userInterface);
+}
+

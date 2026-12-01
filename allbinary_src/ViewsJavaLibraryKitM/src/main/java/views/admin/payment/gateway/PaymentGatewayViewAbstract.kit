@@ -1,0 +1,62 @@
+// jpackage views.admin.payment.gateway
+// jclass PaymentGatewayViewAbstract extends TransformInfoHttpComposite
+// jfield PaymentGatewayViewAbstract paymentGatewayPrimaryKey
+var PaymentGatewayViewAbstract__sinit: Int64 = 0;
+function PaymentGatewayViewAbstract__clinit(): Int64 {
+    if PaymentGatewayViewAbstract__sinit != 0 {
+        return 0;
+    }
+    PaymentGatewayViewAbstract__sinit = 1;
+    TransformInfoHttpComposite__clinit();
+    return 0;
+}
+function PaymentGatewayViewAbstract__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function PaymentGatewayViewAbstract__init_1(v_this: Int64, p_transformInfoInterface: Int64): Int64 {
+    var l_transformInfoInterface: Int64 = p_transformInfoInterface;
+    TransformInfoHttpComposite__init_1(v_this, l_transformInfoInterface);
+    if jexc != 0 {
+        return 0;
+    }
+    PaymentGatewayViewAbstract__initFields(v_this);
+    jm_getFormData_1__hO(v_this, jm_getRequest_0(jm_getPageContext_0(v_this)));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function PaymentGatewayViewAbstract__new_1(p_transformInfoInterface: Int64): Int64 {
+    PaymentGatewayViewAbstract__clinit();
+    var v_this: Int64 = jnew(jcid_PaymentGatewayViewAbstract, jsize_PaymentGatewayViewAbstract);
+    PaymentGatewayViewAbstract__init_1(v_this, p_transformInfoInterface);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function PaymentGatewayViewAbstract__m_getFormData_1__pO(v_this: Int64, p_request: Int64): Int64 {
+    var l_request: Int64 = p_request;
+    var l_storeName: Int64 = jm_getStoreName_0(jm_getWeblisketSession_0(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    var l_gatewayName: Int64 = jm_getParameter_1__hS(l_request, jm_toString_0(PaymentGatewayData__sget_NAME()));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_setPaymentGatewayPrimaryKey_1__hO(v_this, PaymentGatewayPrimaryKey__new_2(l_storeName, l_gatewayName));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function PaymentGatewayViewAbstract__m_getPaymentGatewayPrimaryKey_0(v_this: Int64): Int64 {
+    return PaymentGatewayViewAbstract__uget_paymentGatewayPrimaryKey(v_this);
+}
+function PaymentGatewayViewAbstract__m_setPaymentGatewayPrimaryKey_1__pO(v_this: Int64, p_paymentGatewayPrimaryKey: Int64): Int64 {
+    var l_paymentGatewayPrimaryKey: Int64 = p_paymentGatewayPrimaryKey;
+    PaymentGatewayViewAbstract__uset_paymentGatewayPrimaryKey(v_this, l_paymentGatewayPrimaryKey);
+    return 0;
+}
+

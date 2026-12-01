@@ -1,0 +1,38 @@
+// jpackage org.allbinary.logic.visual.transform
+// jclass StoreTransformer extends BasicTransformer
+var StoreTransformer__sinit: Int64 = 0;
+function StoreTransformer__clinit(): Int64 {
+    if StoreTransformer__sinit != 0 {
+        return 0;
+    }
+    StoreTransformer__sinit = 1;
+    BasicTransformer__clinit();
+    return 0;
+}
+function StoreTransformer__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function StoreTransformer__init_2(v_this: Int64, p_abeClientInformation: Int64, p_transformInfoInterface: Int64): Int64 {
+    var l_abeClientInformation: Int64 = p_abeClientInformation;
+    var l_transformInfoInterface: Int64 = p_transformInfoInterface;
+    BasicTransformer__init_2(v_this, l_abeClientInformation, l_transformInfoInterface);
+    if jexc != 0 {
+        return 0;
+    }
+    StoreTransformer__initFields(v_this);
+    jm_setURIResolver_1__hO(v_this, StoreUriResolver__new_2(jm_getTransformInfoInterface_0(v_this), jm_getURIResolver_0(v_this)));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function StoreTransformer__new_2(p_abeClientInformation: Int64, p_transformInfoInterface: Int64): Int64 {
+    StoreTransformer__clinit();
+    var v_this: Int64 = jnew(jcid_StoreTransformer, jsize_StoreTransformer);
+    StoreTransformer__init_2(v_this, p_abeClientInformation, p_transformInfoInterface);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+

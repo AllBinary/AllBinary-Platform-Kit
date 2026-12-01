@@ -1,0 +1,52 @@
+// jpackage org.allbinary.input.gyro
+// jclass SingleSensorGameUpdateProcessor extends SensorGameUpdateProcessor
+// jfield SingleSensorGameUpdateProcessor accelerometerSensorUpdateProcessor gyroSensorUpdateProcessor
+var SingleSensorGameUpdateProcessor__sinit: Int64 = 0;
+function SingleSensorGameUpdateProcessor__clinit(): Int64 {
+    if SingleSensorGameUpdateProcessor__sinit != 0 {
+        return 0;
+    }
+    SingleSensorGameUpdateProcessor__sinit = 1;
+    SensorGameUpdateProcessor__clinit();
+    return 0;
+}
+function SingleSensorGameUpdateProcessor__initFields(v_this: Int64): Int64 {
+    SingleSensorGameUpdateProcessor__uset_accelerometerSensorUpdateProcessor(v_this, AccelerometerSensorUpdateProcessor__new_0());
+    if jexc != 0 {
+        return 0;
+    }
+    SingleSensorGameUpdateProcessor__uset_gyroSensorUpdateProcessor(v_this, GyroSensorUpdateProcessor__new_0());
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function SingleSensorGameUpdateProcessor__init_0(v_this: Int64): Int64 {
+    SensorGameUpdateProcessor__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return SingleSensorGameUpdateProcessor__initFields(v_this);
+}
+function SingleSensorGameUpdateProcessor__new_0(): Int64 {
+    SingleSensorGameUpdateProcessor__clinit();
+    var v_this: Int64 = jnew(jcid_SingleSensorGameUpdateProcessor, jsize_SingleSensorGameUpdateProcessor);
+    SingleSensorGameUpdateProcessor__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function SingleSensorGameUpdateProcessor__m_process_1__pO(v_this: Int64, p_anyType: Int64): Int64 {
+    var l_anyType: Int64 = p_anyType;
+    jm_setNoSensors_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function SingleSensorGameUpdateProcessor__m_sendNotifications_1__pO(v_this: Int64, p_anyType: Int64): Int64 {
+    var l_anyType: Int64 = p_anyType;
+    return 0;
+}
+

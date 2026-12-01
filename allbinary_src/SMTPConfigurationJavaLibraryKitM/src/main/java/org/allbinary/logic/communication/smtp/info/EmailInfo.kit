@@ -1,0 +1,107 @@
+// jpackage org.allbinary.logic.communication.smtp.info
+// jclass EmailInfo extends Object
+// jfield EmailInfo logUtil basicEmailInfo htmlAttachment contentBase
+var EmailInfo__sinit: Int64 = 0;
+function EmailInfo__clinit(): Int64 {
+    if EmailInfo__sinit != 0 {
+        return 0;
+    }
+    EmailInfo__sinit = 1;
+    Object__clinit();
+    return 0;
+}
+function EmailInfo__initFields(v_this: Int64): Int64 {
+    EmailInfo__uset_logUtil(v_this, LogUtil__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function EmailInfo__init_1(v_this: Int64, p_basicEmailInfo: Int64): Int64 {
+    var l_basicEmailInfo: Int64 = p_basicEmailInfo;
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    EmailInfo__initFields(v_this);
+    if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_EMAILLOGGING(LogConfigTypeFactory__s_getInstance_0()))) {
+        var l_commonStrings: Int64 = CommonStrings__s_getInstance_0();
+        if jexc != 0 {
+            return 0;
+        }
+        jm_putF_3__hSOS(EmailInfo__uget_logUtil(v_this), jgetf_START(l_commonStrings), v_this, jgetf_CONSTRUCTOR(l_commonStrings));
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    jm_init_3__hONN(v_this, l_basicEmailInfo, 0, 0);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function EmailInfo__new_1(p_basicEmailInfo: Int64): Int64 {
+    EmailInfo__clinit();
+    var v_this: Int64 = jnew(jcid_EmailInfo, jsize_EmailInfo);
+    EmailInfo__init_1(v_this, p_basicEmailInfo);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function EmailInfo__init_3(v_this: Int64, p_basicEmailInfo: Int64, p_htmlAttachment: Int64, p_contentBase: Int64): Int64 {
+    var l_basicEmailInfo: Int64 = p_basicEmailInfo;
+    var l_htmlAttachment: Int64 = p_htmlAttachment;
+    var l_contentBase: Int64 = p_contentBase;
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    EmailInfo__initFields(v_this);
+    if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_EMAILLOGGING(LogConfigTypeFactory__s_getInstance_0()))) {
+        var l_commonStrings: Int64 = CommonStrings__s_getInstance_0();
+        if jexc != 0 {
+            return 0;
+        }
+        jm_putF_3__hSOS(EmailInfo__uget_logUtil(v_this), jgetf_START(l_commonStrings), v_this, jgetf_CONSTRUCTOR(l_commonStrings));
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    jm_init_3__hONN(v_this, l_basicEmailInfo, 0, 0);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function EmailInfo__new_3(p_basicEmailInfo: Int64, p_htmlAttachment: Int64, p_contentBase: Int64): Int64 {
+    EmailInfo__clinit();
+    var v_this: Int64 = jnew(jcid_EmailInfo, jsize_EmailInfo);
+    EmailInfo__init_3(v_this, p_basicEmailInfo, p_htmlAttachment, p_contentBase);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function EmailInfo__m_init_3__pOSS(v_this: Int64, p_basicEmailInfo: Int64, p_htmlAttachment: Int64, p_contentBase: Int64): Int64 {
+    var l_basicEmailInfo: Int64 = p_basicEmailInfo;
+    var l_htmlAttachment: Int64 = p_htmlAttachment;
+    var l_contentBase: Int64 = p_contentBase;
+    EmailInfo__uset_basicEmailInfo(v_this, l_basicEmailInfo);
+    EmailInfo__uset_htmlAttachment(v_this, l_htmlAttachment);
+    EmailInfo__uset_contentBase(v_this, l_contentBase);
+    return 0;
+}
+function EmailInfo__m_getBasicEmailInfo_0(v_this: Int64): Int64 {
+    return EmailInfo__uget_basicEmailInfo(v_this);
+}
+function EmailInfo__m_getHtmlAttachment_0(v_this: Int64): Int64 {
+    return EmailInfo__uget_htmlAttachment(v_this);
+}
+function EmailInfo__m_getContentBase_0(v_this: Int64): Int64 {
+    return EmailInfo__uget_contentBase(v_this);
+}
+function EmailInfo__m_toString_0(v_this: Int64): Int64 {
+    return jr_concat(jr_str(jr_lit("Email Info: ~000A ")), jm_toString_0(jm_getBasicEmailInfo_0(v_this)));
+}
+

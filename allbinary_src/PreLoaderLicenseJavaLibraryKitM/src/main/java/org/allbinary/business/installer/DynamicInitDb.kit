@@ -1,0 +1,60 @@
+// jpackage org.allbinary.business.installer
+// jclass DynamicInitDb extends InitDb
+var DynamicInitDb__sinit: Int64 = 0;
+function DynamicInitDb__clinit(): Int64 {
+    if DynamicInitDb__sinit != 0 {
+        return 0;
+    }
+    DynamicInitDb__sinit = 1;
+    InitDb__clinit();
+    return 0;
+}
+function DynamicInitDb__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function DynamicInitDb__init_1(v_this: Int64, p_abeClientInformation: Int64): Int64 {
+    var l_abeClientInformation: Int64 = p_abeClientInformation;
+    InitDb__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    DynamicInitDb__initFields(v_this);
+    jm_setHelper_1__hU(v_this, InitDbHelperFactory__s_getInstance_1__hO(l_abeClientInformation));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function DynamicInitDb__new_1(p_abeClientInformation: Int64): Int64 {
+    DynamicInitDb__clinit();
+    var v_this: Int64 = jnew(jcid_DynamicInitDb, jsize_DynamicInitDb);
+    DynamicInitDb__init_1(v_this, p_abeClientInformation);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function DynamicInitDb__init_2(v_this: Int64, p_abeClientInformation: Int64, p_databaseConnectionInfoInterface: Int64): Int64 {
+    var l_abeClientInformation: Int64 = p_abeClientInformation;
+    var l_databaseConnectionInfoInterface: Int64 = p_databaseConnectionInfoInterface;
+    InitDb__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    DynamicInitDb__initFields(v_this);
+    jm_setHelper_1__hU(v_this, InitDbHelperFactory__s_getInstance_2__hOO(l_abeClientInformation, l_databaseConnectionInfoInterface));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function DynamicInitDb__new_2(p_abeClientInformation: Int64, p_databaseConnectionInfoInterface: Int64): Int64 {
+    DynamicInitDb__clinit();
+    var v_this: Int64 = jnew(jcid_DynamicInitDb, jsize_DynamicInitDb);
+    DynamicInitDb__init_2(v_this, p_abeClientInformation, p_databaseConnectionInfoInterface);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+

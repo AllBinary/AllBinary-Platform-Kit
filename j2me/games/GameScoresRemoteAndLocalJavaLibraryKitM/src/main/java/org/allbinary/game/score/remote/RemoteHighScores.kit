@@ -1,0 +1,237 @@
+// jpackage org.allbinary.game.score.remote
+// jclass RemoteHighScores extends HighScores
+// jfield RemoteHighScores logUtil enumerationUtil abeClientInformation softwareInformation ascending ASCENDING
+var RemoteHighScores__sinit: Int64 = 0;
+var RemoteHighScores__sv_hashTable: Int64 = 0;
+function RemoteHighScores__sget_hashTable(): Int64 {
+    RemoteHighScores__clinit();
+    return RemoteHighScores__sv_hashTable;
+}
+function RemoteHighScores__sset_hashTable(v_v: Int64): Int64 {
+    RemoteHighScores__clinit();
+    RemoteHighScores__sv_hashTable = v_v;
+    return v_v;
+}
+function RemoteHighScores__clinit(): Int64 {
+    if RemoteHighScores__sinit != 0 {
+        return 0;
+    }
+    RemoteHighScores__sinit = 1;
+    HighScores__clinit();
+    RemoteHighScores__sv_hashTable = jm_createHashtable_0(StdUtil__s_getInstance_0());
+    return 0;
+}
+function RemoteHighScores__initFields(v_this: Int64): Int64 {
+    RemoteHighScores__uset_logUtil(v_this, LogUtil__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    RemoteHighScores__uset_enumerationUtil(v_this, EnumerationUtil__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    RemoteHighScores__uset_ASCENDING(v_this, jr_str(jr_lit("ASCENDING")));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function RemoteHighScores__init_7(v_this: Int64, p_abeClientInformation: Int64, p_softwareInformation: Int64, p_gameInfo: Int64, p_heading: Int64, p_columnTwoHeading: Int64, p_ascending: Int64, p_preload: Int64): Int64 {
+    var l_abeClientInformation: Int64 = p_abeClientInformation;
+    var l_softwareInformation: Int64 = p_softwareInformation;
+    var l_gameInfo: Int64 = p_gameInfo;
+    var l_heading: Int64 = p_heading;
+    var l_columnTwoHeading: Int64 = p_columnTwoHeading;
+    var l_ascending: Int64 = p_ascending;
+    var l_preload: Int64 = p_preload;
+    HighScores__init_3(v_this, jm_toString_0(l_gameInfo), l_heading, l_columnTwoHeading);
+    if jexc != 0 {
+        return 0;
+    }
+    RemoteHighScores__initFields(v_this);
+    RemoteHighScores__uset_abeClientInformation(v_this, l_abeClientInformation);
+    RemoteHighScores__uset_softwareInformation(v_this, l_softwareInformation);
+    jm_setAscending_1__hO(v_this, l_ascending);
+    if jexc != 0 {
+        return 0;
+    }
+    if jt(l_preload) {
+        jm_process_3__hOOO(RemoteHighScoresProcessorFactory__s_getInstance_0(), v_this, RemoteHighScores__uget_abeClientInformation(v_this), l_gameInfo);
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    return 0;
+}
+function RemoteHighScores__new_7(p_abeClientInformation: Int64, p_softwareInformation: Int64, p_gameInfo: Int64, p_heading: Int64, p_columnTwoHeading: Int64, p_ascending: Int64, p_preload: Int64): Int64 {
+    RemoteHighScores__clinit();
+    var v_this: Int64 = jnew(jcid_RemoteHighScores, jsize_RemoteHighScores);
+    RemoteHighScores__init_7(v_this, p_abeClientInformation, p_softwareInformation, p_gameInfo, p_heading, p_columnTwoHeading, p_ascending, p_preload);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function RemoteHighScores__s_getInstance_6__pOOOSSO(p_abeClientInformation: Int64, p_softwareInformation: Int64, p_gameInfo: Int64, p_heading: Int64, p_columnTwoHeading: Int64, p_isAscending: Int64): Int64 {
+    RemoteHighScores__clinit();
+    var l_abeClientInformation: Int64 = p_abeClientInformation;
+    var l_softwareInformation: Int64 = p_softwareInformation;
+    var l_gameInfo: Int64 = p_gameInfo;
+    var l_heading: Int64 = p_heading;
+    var l_columnTwoHeading: Int64 = p_columnTwoHeading;
+    var l_isAscending: Int64 = p_isAscending;
+    return RemoteHighScores__s_getInstancePreload_7__hOOOSSOZ(l_abeClientInformation, l_softwareInformation, l_gameInfo, l_heading, l_columnTwoHeading, l_isAscending, 1);
+}
+function RemoteHighScores__s_getInstancePreload_7__pOOOSSOZ(p_abeClientInformation: Int64, p_softwareInformation: Int64, p_gameInfo: Int64, p_heading: Int64, p_columnTwoHeading: Int64, p_isAscending: Int64, p_preload: Int64): Int64 {
+    RemoteHighScores__clinit();
+    var l_abeClientInformation: Int64 = p_abeClientInformation;
+    var l_softwareInformation: Int64 = p_softwareInformation;
+    var l_gameInfo: Int64 = p_gameInfo;
+    var l_heading: Int64 = p_heading;
+    var l_columnTwoHeading: Int64 = p_columnTwoHeading;
+    var l_isAscending: Int64 = p_isAscending;
+    var l_preload: Int64 = p_preload;
+    var l_logUtil: Int64 = LogUtil__s_getInstance_0();
+    if jexc != 0 {
+        return 0;
+    }
+    while true {
+        var l_highScores: Int64 = jm_get_1__hO(RemoteHighScores__sget_hashTable(), l_gameInfo);
+        if jexc != 0 {
+            break;
+        }
+        if l_highScores == 0 {
+            l_highScores = RemoteHighScores__new_7(l_abeClientInformation, l_softwareInformation, l_gameInfo, l_heading, l_columnTwoHeading, l_isAscending, l_preload);
+            if jexc != 0 {
+                break;
+            }
+            jm_put_2__hOO(RemoteHighScores__sget_hashTable(), l_gameInfo, l_highScores);
+            if jexc != 0 {
+                break;
+            }
+        }
+        return l_highScores;
+    }
+    if jexc != 0 && jr_catch(jcid_Exception) {
+        var l_e: Int64 = jexc;
+        jexc = 0;
+        var l_commonStrings: Int64 = CommonStrings__s_getInstance_0();
+        if jexc != 0 {
+            return 0;
+        }
+        jm_put_4__hSUSU(l_logUtil, jgetf_EXCEPTION(l_commonStrings), RemoteErrorHighScoresSingletonFactory__s_getInstance_0(), jgetf_GET_INSTANCE(l_commonStrings), l_e);
+        if jexc != 0 {
+            return 0;
+        }
+        return RemoteErrorHighScoresSingletonFactory__s_getInstance_0();
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function RemoteHighScores__m_addHighScore_1__pO(v_this: Int64, p_newHighScore: Int64): Int64 {
+    var l_newHighScore: Int64 = p_newHighScore;
+    jm_process_3__hOOO(RemoteHighScoresSubmissionProcessorFactory__s_getInstance_0(), v_this, RemoteHighScores__uget_abeClientInformation(v_this), l_newHighScore);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function RemoteHighScores__m_update_1__pO(v_this: Int64, p_hashtable: Int64): Int64 {
+    var l_hashtable: Int64 = p_hashtable;
+    jm_clear_0(jm_getList_0(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    var l_vector: Int64 = jm_get_1__hO(l_hashtable, jgetf_HIGH_SCORES(RemoteHighScoresData__s_getInstance_0()));
+    if jexc != 0 {
+        return 0;
+    }
+    if l_vector != 0 {
+        var l_size: Int64 = jm_size_0(l_vector);
+        if jexc != 0 {
+            return 0;
+        }
+        {
+            var l_index: Int64 = 0;
+            var v_jfirst_N72817: Bool = true;
+            while true {
+                if !v_jfirst_N72817 {
+                    l_index = ji(l_index + 1);
+                }
+                v_jfirst_N72817 = false;
+                if !(l_index < l_size) {
+                    break;
+                }
+                var l_highScoreVector: Int64 = jm_get_1__hI(l_vector, l_index);
+                if jexc != 0 {
+                    break;
+                }
+                var l_displayName: Int64 = jm_get_1__hI(l_highScoreVector, 0);
+                if jexc != 0 {
+                    break;
+                }
+                var l_score: Int64 = jm_get_1__hI(l_highScoreVector, 1);
+                if jexc != 0 {
+                    break;
+                }
+                var l_longScore: Int64 = Long__s_parseLong_1__hS(l_score);
+                if jexc != 0 {
+                    break;
+                }
+                var l_highScore: Int64 = HighScore__new_4((-1), l_displayName, 0, l_longScore);
+                if jexc != 0 {
+                    break;
+                }
+                jm_add_1__hO(jm_getList_0(v_this), l_highScore);
+                if jexc != 0 {
+                    break;
+                }
+            }
+        }
+        if jexc != 0 {
+            return 0;
+        }
+    } else {
+        var l_NEXT_ELEMENT: Int64 = jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), jgetf_NEXT(CommonLabels__s_getInstance_0())), jr_str(jr_lit("Element: "))));
+        if jexc != 0 {
+            return 0;
+        }
+        var l_commonStrings: Int64 = CommonStrings__s_getInstance_0();
+        if jexc != 0 {
+            return 0;
+        }
+        var l_enumeration: Int64 = jm_elements_0(l_hashtable);
+        if jexc != 0 {
+            return 0;
+        }
+        var l_nextElement: Int64 = 0;
+        while jt(jm_hasMoreElements_1__hO(RemoteHighScores__uget_enumerationUtil(v_this), l_enumeration)) {
+            l_nextElement = jm_nextElement_1__hO(RemoteHighScores__uget_enumerationUtil(v_this), l_enumeration);
+            if jexc != 0 {
+                break;
+            }
+            jm_putF_3__hSOS(RemoteHighScores__uget_logUtil(v_this), jr_concat(l_NEXT_ELEMENT, jr_strOf(l_nextElement)), v_this, jgetf_PROCESS(l_commonStrings));
+            if jexc != 0 {
+                break;
+            }
+        }
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    return 0;
+}
+function RemoteHighScores__m_setAscending_1__pO(v_this: Int64, p_ascending: Int64): Int64 {
+    var l_ascending: Int64 = p_ascending;
+    RemoteHighScores__uset_ascending(v_this, l_ascending);
+    return 0;
+}
+function RemoteHighScores__m_getAscending_0(v_this: Int64): Int64 {
+    return RemoteHighScores__uget_ascending(v_this);
+}
+function RemoteHighScores__m_getSoftwareInformation_0(v_this: Int64): Int64 {
+    return RemoteHighScores__uget_softwareInformation(v_this);
+}
+

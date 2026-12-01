@@ -1,0 +1,49 @@
+// jpackage org.allbinary.logic.io.file.filter
+// jclass BasicFileFilterUtil extends Object
+var BasicFileFilterUtil__sinit: Int64 = 0;
+function BasicFileFilterUtil__clinit(): Int64 {
+    if BasicFileFilterUtil__sinit != 0 {
+        return 0;
+    }
+    BasicFileFilterUtil__sinit = 1;
+    Object__clinit();
+    return 0;
+}
+function BasicFileFilterUtil__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function BasicFileFilterUtil__init_0(v_this: Int64): Int64 {
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    BasicFileFilterUtil__initFields(v_this);
+    return 0;
+}
+function BasicFileFilterUtil__new_0(): Int64 {
+    BasicFileFilterUtil__clinit();
+    var v_this: Int64 = jnew(jcid_BasicFileFilterUtil, jsize_BasicFileFilterUtil);
+    BasicFileFilterUtil__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function BasicFileFilterUtil__s_getInstance_1__pS(p_extension: Int64): Int64 {
+    BasicFileFilterUtil__clinit();
+    var l_extension: Int64 = p_extension;
+    var l_vector: Int64 = BasicArrayListD__new_0();
+    if jexc != 0 {
+        return 0;
+    }
+    jm_add_1__hS(l_vector, l_extension);
+    if jexc != 0 {
+        return 0;
+    }
+    var l_includeFileExtensionsBooleanFileVisitor: Int64 = IncludeFileExtensionsBooleanFileVisitor__new_1(l_vector);
+    if jexc != 0 {
+        return 0;
+    }
+    return VisitorFileFilter__new_1(l_includeFileExtensionsBooleanFileVisitor);
+}
+

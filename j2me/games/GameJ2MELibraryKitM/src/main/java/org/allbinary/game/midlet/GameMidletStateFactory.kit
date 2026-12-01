@@ -1,0 +1,68 @@
+// jpackage org.allbinary.game.midlet
+// jclass GameMidletStateFactory extends Object
+// jfield GameMidletStateFactory logUtil currentGameState
+var GameMidletStateFactory__sinit: Int64 = 0;
+var GameMidletStateFactory__sv_INSTANCE: Int64 = 0;
+function GameMidletStateFactory__sget_INSTANCE(): Int64 {
+    GameMidletStateFactory__clinit();
+    return GameMidletStateFactory__sv_INSTANCE;
+}
+function GameMidletStateFactory__sset_INSTANCE(v_v: Int64): Int64 {
+    GameMidletStateFactory__clinit();
+    GameMidletStateFactory__sv_INSTANCE = v_v;
+    return v_v;
+}
+function GameMidletStateFactory__clinit(): Int64 {
+    if GameMidletStateFactory__sinit != 0 {
+        return 0;
+    }
+    GameMidletStateFactory__sinit = 1;
+    Object__clinit();
+    GameMidletStateFactory__sv_INSTANCE = GameMidletStateFactory__new_0();
+    return 0;
+}
+function GameMidletStateFactory__initFields(v_this: Int64): Int64 {
+    GameMidletStateFactory__uset_logUtil(v_this, LogUtil__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    GameMidletStateFactory__uset_currentGameState(v_this, jgetf_NO_GAME_STATE(GameStateFactory__s_getInstance_0()));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function GameMidletStateFactory__init_0(v_this: Int64): Int64 {
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    GameMidletStateFactory__initFields(v_this);
+    return 0;
+}
+function GameMidletStateFactory__new_0(): Int64 {
+    GameMidletStateFactory__clinit();
+    var v_this: Int64 = jnew(jcid_GameMidletStateFactory, jsize_GameMidletStateFactory);
+    GameMidletStateFactory__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function GameMidletStateFactory__s_getInstance_0(): Int64 {
+    GameMidletStateFactory__clinit();
+    return GameMidletStateFactory__sget_INSTANCE();
+}
+function GameMidletStateFactory__m_getCurrentGameState_0(v_this: Int64): Int64 {
+    return GameMidletStateFactory__uget_currentGameState(v_this);
+}
+function GameMidletStateFactory__m_setCurrentGameState_1__pO(v_this: Int64, p_currentGameState: Int64): Int64 {
+    var l_currentGameState: Int64 = p_currentGameState;
+    jm_putF_3__hSOS(GameMidletStateFactory__uget_logUtil(v_this), jm_toString_0(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), jgetf_CURRENT(CommonLabels__s_getInstance_0())), jr_str(jr_lit(" GameState: "))), jm_toString_1__hO(StringUtil__s_getInstance_0(), l_currentGameState))), v_this, jr_str(jr_lit("setCurrentGameState")));
+    if jexc != 0 {
+        return 0;
+    }
+    GameMidletStateFactory__uset_currentGameState(v_this, l_currentGameState);
+    return 0;
+}
+

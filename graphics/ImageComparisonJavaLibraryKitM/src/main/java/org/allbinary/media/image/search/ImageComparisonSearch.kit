@@ -1,0 +1,148 @@
+// jpackage org.allbinary.media.image.search
+// jclass ImageComparisonSearch extends Object
+// jfield ImageComparisonSearch logUtil commonStrings isSameHeight isSameWidth pixelsThatMatch pixelsIgnored imageHeight imageWidth tolerance nonMatchingPixelVector bufferedImages matchingPercent
+var ImageComparisonSearch__sinit: Int64 = 0;
+function ImageComparisonSearch__clinit(): Int64 {
+    if ImageComparisonSearch__sinit != 0 {
+        return 0;
+    }
+    ImageComparisonSearch__sinit = 1;
+    Object__clinit();
+    return 0;
+}
+function ImageComparisonSearch__initFields(v_this: Int64): Int64 {
+    ImageComparisonSearch__uset_logUtil(v_this, LogUtil__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    ImageComparisonSearch__uset_commonStrings(v_this, CommonStrings__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    ImageComparisonSearch__uset_matchingPercent(v_this, jd2f(jl2d((-1))));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function ImageComparisonSearch__init_3(v_this: Int64, p_bufferedImage: Int64, p_bufferedImage2: Int64, p_tolerance: Int64): Int64 {
+    var l_bufferedImage: Int64 = p_bufferedImage;
+    var l_bufferedImage2: Int64 = p_bufferedImage2;
+    var l_tolerance: Int64 = p_tolerance;
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    ImageComparisonSearch__initFields(v_this);
+    ImageComparisonSearch__uset_nonMatchingPixelVector(v_this, BasicArrayListD__new_0());
+    if jexc != 0 {
+        return 0;
+    }
+    jm_setBufferedImages_1__hA(v_this, jr_newArray(2));
+    if jexc != 0 {
+        return 0;
+    }
+    jr_aset(jm_getBufferedImages_0(v_this), 0, l_bufferedImage);
+    if jexc != 0 {
+        return 0;
+    }
+    jr_aset(jm_getBufferedImages_0(v_this), 1, l_bufferedImage2);
+    if jexc != 0 {
+        return 0;
+    }
+    ImageComparisonSearch__uset_imageHeight(v_this, jm_getHeight_0(l_bufferedImage));
+    if jexc != 0 {
+        return 0;
+    }
+    ImageComparisonSearch__uset_imageWidth(v_this, jm_getWidth_0(l_bufferedImage));
+    if jexc != 0 {
+        return 0;
+    }
+    if jm_getHeight_0(l_bufferedImage) != jm_getHeight_0(l_bufferedImage2) {
+        ImageComparisonSearch__uset_isSameHeight(v_this, 0);
+        if ImageComparisonSearch__uget_imageHeight(v_this) > jm_getHeight_0(l_bufferedImage2) {
+            ImageComparisonSearch__uset_imageHeight(v_this, jm_getHeight_0(l_bufferedImage2));
+            if jexc != 0 {
+                return 0;
+            }
+        }
+    } else {
+        ImageComparisonSearch__uset_isSameHeight(v_this, 1);
+    }
+    if jm_getWidth_0(l_bufferedImage) != jm_getWidth_0(l_bufferedImage2) {
+        ImageComparisonSearch__uset_isSameWidth(v_this, 0);
+        if ImageComparisonSearch__uget_imageWidth(v_this) > jm_getWidth_0(l_bufferedImage2) {
+            ImageComparisonSearch__uset_imageWidth(v_this, jm_getWidth_0(l_bufferedImage2));
+            if jexc != 0 {
+                return 0;
+            }
+        }
+    } else {
+        ImageComparisonSearch__uset_isSameWidth(v_this, 1);
+    }
+    if jt(jnot(ImageComparisonSearch__uget_isSameWidth(v_this))) || jt(jnot(ImageComparisonSearch__uget_isSameHeight(v_this))) {
+        var l_imageUtil: Int64 = ImageUtil__s_getInstance_0();
+        if jexc != 0 {
+            return 0;
+        }
+        jm_putF_3__hSOS(ImageComparisonSearch__uget_logUtil(v_this), jr_str(jr_lit("Images were not the same size? Most likely a resolution change.")), v_this, jgetf_CONSTRUCTOR(ImageComparisonSearch__uget_commonStrings(v_this)));
+        if jexc != 0 {
+            return 0;
+        }
+        jm_putF_3__hSOS(ImageComparisonSearch__uget_logUtil(v_this), jr_concat(jr_str(jr_lit("1: ")), jm_toString_1__hO(l_imageUtil, l_bufferedImage)), v_this, jgetf_CONSTRUCTOR(ImageComparisonSearch__uget_commonStrings(v_this)));
+        if jexc != 0 {
+            return 0;
+        }
+        jm_putF_3__hSOS(ImageComparisonSearch__uget_logUtil(v_this), jr_concat(jr_str(jr_lit("2: ")), jm_toString_1__hO(l_imageUtil, l_bufferedImage2)), v_this, jgetf_CONSTRUCTOR(ImageComparisonSearch__uget_commonStrings(v_this)));
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    return 0;
+}
+function ImageComparisonSearch__new_3(p_bufferedImage: Int64, p_bufferedImage2: Int64, p_tolerance: Int64): Int64 {
+    ImageComparisonSearch__clinit();
+    var v_this: Int64 = jnew(jcid_ImageComparisonSearch, jsize_ImageComparisonSearch);
+    ImageComparisonSearch__init_3(v_this, p_bufferedImage, p_bufferedImage2, p_tolerance);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function ImageComparisonSearch__m_getMatchingPercent_0(v_this: Int64): Int64 {
+    if jf(ImageComparisonSearch__uget_matchingPercent(v_this)) == jf(jd2f(jl2d((-1)))) {
+        ImageComparisonSearch__uset_matchingPercent(v_this, jd2f(jd(jf(jd2f(jl2d(ImageComparisonSearch__uget_pixelsThatMatch(v_this)))) / jf(jd2f(jl2d(ji(ImageComparisonSearch__uget_imageWidth(v_this) * ImageComparisonSearch__uget_imageHeight(v_this))))))));
+    }
+    return ImageComparisonSearch__uget_matchingPercent(v_this);
+}
+function ImageComparisonSearch__m_add_1__pO(v_this: Int64, p_pixel: Int64): Int64 {
+    var l_pixel: Int64 = p_pixel;
+    jm_add_1__hO(ImageComparisonSearch__uget_nonMatchingPixelVector(v_this), l_pixel);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function ImageComparisonSearch__m_getNonMatchingPixelVector_0(v_this: Int64): Int64 {
+    return ImageComparisonSearch__uget_nonMatchingPixelVector(v_this);
+}
+function ImageComparisonSearch__m_toString_0(v_this: Int64): Int64 {
+    return jr_concat(jr_concat(jr_concat(jr_concat(jr_concat(jr_concat(jr_concat(jr_concat(jr_str(jr_lit("ImageComparisonInfo: ")), jr_str(jr_lit(" Number Of Matching Pixels: "))), jr_strOfLong(ImageComparisonSearch__uget_pixelsThatMatch(v_this))), jr_str(jr_lit("~000ANumber Of Non-Matching Pixels: "))), jr_strOfLong(jm_size_0(jm_getNonMatchingPixelVector_0(v_this)))), jr_str(jr_lit("~000ANumber Of Pixels Ignored: "))), jr_strOfLong(ImageComparisonSearch__uget_pixelsIgnored(v_this))), jr_str(jr_lit("~000AMatching Percentage: "))), jr_strOfFloat(jm_getMatchingPercent_0(v_this)));
+}
+function ImageComparisonSearch__m_getBufferedImages_0(v_this: Int64): Int64 {
+    return ImageComparisonSearch__uget_bufferedImages(v_this);
+}
+function ImageComparisonSearch__m_setBufferedImages_1__pA(v_this: Int64, p_bufferedImages: Int64): Int64 {
+    var l_bufferedImages: Int64 = p_bufferedImages;
+    ImageComparisonSearch__uset_bufferedImages(v_this, l_bufferedImages);
+    return 0;
+}
+function ImageComparisonSearch__m_getTolerance_0(v_this: Int64): Int64 {
+    return ImageComparisonSearch__uget_tolerance(v_this);
+}
+function ImageComparisonSearch__m_setTolerance_1__pI(v_this: Int64, p_tolerance: Int64): Int64 {
+    var l_tolerance: Int64 = p_tolerance;
+    ImageComparisonSearch__uset_tolerance(v_this, l_tolerance);
+    return 0;
+}
+

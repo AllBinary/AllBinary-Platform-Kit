@@ -1,0 +1,144 @@
+// jpackage org.allbinary.game.ag.ai.scroller
+// jclass HorizontalScreenPatrolAI extends BasicAI
+// jfield HorizontalScreenPatrolAI keyDirection displayInfoSingleton firingX firedIndex MAX_FIRE timeDelayHelper secondaryPlayerQueue sound
+var HorizontalScreenPatrolAI__sinit: Int64 = 0;
+var HorizontalScreenPatrolAI__sv_SOUND: Int64 = 0;
+function HorizontalScreenPatrolAI__sget_SOUND(): Int64 {
+    HorizontalScreenPatrolAI__clinit();
+    return HorizontalScreenPatrolAI__sv_SOUND;
+}
+function HorizontalScreenPatrolAI__sset_SOUND(v_v: Int64): Int64 {
+    HorizontalScreenPatrolAI__clinit();
+    HorizontalScreenPatrolAI__sv_SOUND = v_v;
+    return v_v;
+}
+function HorizontalScreenPatrolAI__clinit(): Int64 {
+    if HorizontalScreenPatrolAI__sinit != 0 {
+        return 0;
+    }
+    HorizontalScreenPatrolAI__sinit = 1;
+    BasicAI__clinit();
+    HorizontalScreenPatrolAI__sv_SOUND = jm_getAt_1__hI(SmallIntegerSingletonFactory__s_getInstance_0(), 433);
+    return 0;
+}
+function HorizontalScreenPatrolAI__initFields(v_this: Int64): Int64 {
+    HorizontalScreenPatrolAI__uset_keyDirection(v_this, Canvas__sget_LEFT());
+    if jexc != 0 {
+        return 0;
+    }
+    HorizontalScreenPatrolAI__uset_displayInfoSingleton(v_this, DisplayInfoSingleton__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    HorizontalScreenPatrolAI__uset_firingX(v_this, jm_getLastHalfWidth_0(HorizontalScreenPatrolAI__uget_displayInfoSingleton(v_this)));
+    if jexc != 0 {
+        return 0;
+    }
+    HorizontalScreenPatrolAI__uset_firedIndex(v_this, 0);
+    if jexc != 0 {
+        return 0;
+    }
+    HorizontalScreenPatrolAI__uset_MAX_FIRE(v_this, 28);
+    if jexc != 0 {
+        return 0;
+    }
+    HorizontalScreenPatrolAI__uset_timeDelayHelper(v_this, TimeDelayHelper__new_1(240));
+    if jexc != 0 {
+        return 0;
+    }
+    HorizontalScreenPatrolAI__uset_secondaryPlayerQueue(v_this, SecondaryPlayerQueueFactory__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function HorizontalScreenPatrolAI__init_3(v_this: Int64, p_hashtable: Int64, p_ownerLayerInterface: Int64, p_gameInput: Int64): Int64 {
+    var l_hashtable: Int64 = p_hashtable;
+    var l_ownerLayerInterface: Int64 = p_ownerLayerInterface;
+    var l_gameInput: Int64 = p_gameInput;
+    BasicAI__init_2(v_this, l_ownerLayerInterface, l_gameInput);
+    if jexc != 0 {
+        return 0;
+    }
+    HorizontalScreenPatrolAI__initFields(v_this);
+    HorizontalScreenPatrolAI__uset_sound(v_this, jm_get_1__hO(l_hashtable, HorizontalScreenPatrolAI__sget_SOUND()));
+    if jexc != 0 {
+        return 0;
+    }
+    if HorizontalScreenPatrolAI__uget_sound(v_this) == 0 {
+        jthrow(Exception__new_1(jr_str(jr_lit("No Sound Provided!!"))));
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    return 0;
+}
+function HorizontalScreenPatrolAI__new_3(p_hashtable: Int64, p_ownerLayerInterface: Int64, p_gameInput: Int64): Int64 {
+    HorizontalScreenPatrolAI__clinit();
+    var v_this: Int64 = jnew(jcid_HorizontalScreenPatrolAI, jsize_HorizontalScreenPatrolAI);
+    HorizontalScreenPatrolAI__init_3(v_this, p_hashtable, p_ownerLayerInterface, p_gameInput);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function HorizontalScreenPatrolAI__m_processAI_1__pO(v_this: Int64, p_allBinaryLayerManager: Int64): Int64 {
+    var l_allBinaryLayerManager: Int64 = p_allBinaryLayerManager;
+    BasicAI__m_processKeyAI_1__hI(v_this, HorizontalScreenPatrolAI__uget_keyDirection(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    if jt(jm_isTimeTNT_0(HorizontalScreenPatrolAI__uget_timeDelayHelper(v_this))) {
+        var l_layerInterface: Int64 = jm_getOwnerLayerInterface_0(v_this);
+        if jexc != 0 {
+            return 0;
+        }
+        var l_currentOwnerLayerX: Int64 = jm_getXP_0(l_layerInterface);
+        if jexc != 0 {
+            return 0;
+        }
+        if l_currentOwnerLayerX < ji(0 - jm_getWidth_0(l_layerInterface)) {
+            var l_y: Int64 = jm_getAbsoluteNextIntAllowZero_1__hI(MyRandomFactory__s_getInstance_0(), 50);
+            if jexc != 0 {
+                return 0;
+            }
+            jm_setPosition_3__hIII(l_layerInterface, ji(ji(jm_getLastWidth_0(HorizontalScreenPatrolAI__uget_displayInfoSingleton(v_this)) + jm_getWidth_0(l_layerInterface)) + 50), l_y, jm_getZP_0(l_layerInterface));
+            if jexc != 0 {
+                return 0;
+            }
+            HorizontalScreenPatrolAI__uset_firedIndex(v_this, 0);
+            HorizontalScreenPatrolAI__uset_firingX(v_this, ji(jm_getLastHalfWidth_0(HorizontalScreenPatrolAI__uget_displayInfoSingleton(v_this)) + jm_getNextInt_1__hI(MyRandomFactory__s_getInstance_0(), jm_getLastHalfWidth_0(HorizontalScreenPatrolAI__uget_displayInfoSingleton(v_this)))));
+            if jexc != 0 {
+                return 0;
+            }
+            jm_add_1__hO(HorizontalScreenPatrolAI__uget_secondaryPlayerQueue(v_this), HorizontalScreenPatrolAI__uget_sound(v_this));
+            if jexc != 0 {
+                return 0;
+            }
+        }
+        if l_currentOwnerLayerX < HorizontalScreenPatrolAI__uget_firingX(v_this) && l_currentOwnerLayerX > ji(0 - jm_getWidth_0(l_layerInterface)) {
+            BasicAI__m_processKeyAI_1__hI(v_this, Canvas__sget_KEY_NUM1());
+            if jexc != 0 {
+                return 0;
+            }
+            var l_gameLayerManager: Int64 = l_allBinaryLayerManager;
+            var l_FIRE: Int64 = jishr(ji(jm_getCurrentLevel_0(jm_getGameInfo_0(l_gameLayerManager)) + 12), 2);
+            if jexc != 0 {
+                return 0;
+            }
+            if l_FIRE > HorizontalScreenPatrolAI__uget_MAX_FIRE(v_this) {
+                l_FIRE = HorizontalScreenPatrolAI__uget_MAX_FIRE(v_this);
+            }
+            if HorizontalScreenPatrolAI__uget_firedIndex(v_this) > l_FIRE {
+                HorizontalScreenPatrolAI__uset_firedIndex(v_this, 0);
+                HorizontalScreenPatrolAI__uset_firingX(v_this, Integer__sget_MIN_VALUE());
+            }
+            HorizontalScreenPatrolAI__uset_firedIndex(v_this, ji(HorizontalScreenPatrolAI__uget_firedIndex(v_this) + 1));
+        }
+    }
+    return 0;
+}
+function HorizontalScreenPatrolAI__m_nextDirection_0(v_this: Int64): Int64 {
+    return 0;
+}
+

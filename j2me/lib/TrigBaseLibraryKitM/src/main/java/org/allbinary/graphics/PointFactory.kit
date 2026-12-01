@@ -1,0 +1,66 @@
+// jpackage org.allbinary.graphics
+// jclass PointFactory extends Object
+// jfield PointFactory ZERO_ZERO
+var PointFactory__sinit: Int64 = 0;
+var PointFactory__sv_instance: Int64 = 0;
+function PointFactory__sget_instance(): Int64 {
+    PointFactory__clinit();
+    return PointFactory__sv_instance;
+}
+function PointFactory__sset_instance(v_v: Int64): Int64 {
+    PointFactory__clinit();
+    PointFactory__sv_instance = v_v;
+    return v_v;
+}
+function PointFactory__clinit(): Int64 {
+    if PointFactory__sinit != 0 {
+        return 0;
+    }
+    PointFactory__sinit = 1;
+    Object__clinit();
+    PointFactory__sv_instance = PointFactory__new_0();
+    return 0;
+}
+function PointFactory__initFields(v_this: Int64): Int64 {
+    PointFactory__uset_ZERO_ZERO(v_this, jm_createXYZ_3__hIII(v_this, 0, 0, 0));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function PointFactory__s_getInstance_0(): Int64 {
+    PointFactory__clinit();
+    return PointFactory__sget_instance();
+}
+function PointFactory__m_init_0(v_this: Int64): Int64 {
+    return 0;
+}
+function PointFactory__init_0(v_this: Int64): Int64 {
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    PointFactory__initFields(v_this);
+    return 0;
+}
+function PointFactory__new_0(): Int64 {
+    PointFactory__clinit();
+    var v_this: Int64 = jnew(jcid_PointFactory, jsize_PointFactory);
+    PointFactory__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function PointFactory__m_createXY_2__pII(v_this: Int64, p_x: Int64, p_y: Int64): Int64 {
+    var l_x: Int64 = p_x;
+    var l_y: Int64 = p_y;
+    return GPoint__new_3(l_x, l_y, 0);
+}
+function PointFactory__m_createXYZ_3__pIII(v_this: Int64, p_x: Int64, p_y: Int64, p_z: Int64): Int64 {
+    var l_x: Int64 = p_x;
+    var l_y: Int64 = p_y;
+    var l_z: Int64 = p_z;
+    return GPoint__new_3(l_x, l_y, l_z);
+}
+

@@ -1,0 +1,118 @@
+// jpackage org.allbinary.android
+// jclass AndroidServicesUtil extends Object
+// jfield AndroidServicesUtil logUtil resourceUtil SERVICE_LIMIT_MAX IS_SERVICE_RUNNING SERVICE_NOT_FOUND_RUNNING
+var AndroidServicesUtil__sinit: Int64 = 0;
+var AndroidServicesUtil__sv_instance: Int64 = 0;
+function AndroidServicesUtil__sget_instance(): Int64 {
+    AndroidServicesUtil__clinit();
+    return AndroidServicesUtil__sv_instance;
+}
+function AndroidServicesUtil__sset_instance(v_v: Int64): Int64 {
+    AndroidServicesUtil__clinit();
+    AndroidServicesUtil__sv_instance = v_v;
+    return v_v;
+}
+function AndroidServicesUtil__clinit(): Int64 {
+    if AndroidServicesUtil__sinit != 0 {
+        return 0;
+    }
+    AndroidServicesUtil__sinit = 1;
+    Object__clinit();
+    AndroidServicesUtil__sv_instance = AndroidServicesUtil__new_0();
+    return 0;
+}
+function AndroidServicesUtil__initFields(v_this: Int64): Int64 {
+    AndroidServicesUtil__uset_logUtil(v_this, LogUtil__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    AndroidServicesUtil__uset_resourceUtil(v_this, ResourceUtil__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    AndroidServicesUtil__uset_SERVICE_LIMIT_MAX(v_this, 1000);
+    if jexc != 0 {
+        return 0;
+    }
+    AndroidServicesUtil__uset_IS_SERVICE_RUNNING(v_this, jr_str(jr_lit("isServiceRunning")));
+    if jexc != 0 {
+        return 0;
+    }
+    AndroidServicesUtil__uset_SERVICE_NOT_FOUND_RUNNING(v_this, jr_str(jr_lit("Service not found Running: ")));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function AndroidServicesUtil__init_0(v_this: Int64): Int64 {
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return AndroidServicesUtil__initFields(v_this);
+}
+function AndroidServicesUtil__new_0(): Int64 {
+    AndroidServicesUtil__clinit();
+    var v_this: Int64 = jnew(jcid_AndroidServicesUtil, jsize_AndroidServicesUtil);
+    AndroidServicesUtil__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function AndroidServicesUtil__s_getInstance_0(): Int64 {
+    AndroidServicesUtil__clinit();
+    return AndroidServicesUtil__sget_instance();
+}
+function AndroidServicesUtil__m_isServiceRunning_1__pS(v_this: Int64, p_name: Int64): Int64 {
+    var l_name: Int64 = p_name;
+    var l_activityManager: Int64 = jm_getSystemService_1__hU(jm_getContext_0(AndroidServicesUtil__uget_resourceUtil(v_this)), Context__sget_ACTIVITY_SERVICE());
+    if jexc != 0 {
+        return 0;
+    }
+    var l_runningServicesList: Int64 = jm_getRunningServices_1__hI(l_activityManager, AndroidServicesUtil__uget_SERVICE_LIMIT_MAX(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    var l_runningServiceInfo: Int64 = 0;
+    var l_serviceComponent: Int64 = 0;
+    var l_serviceName: Int64 = 0;
+    var l_size: Int64 = jm_size_0(l_runningServicesList);
+    if jexc != 0 {
+        return 0;
+    }
+    {
+        var l_index: Int64 = 0;
+        var v_jfirst_N77343: Bool = true;
+        while true {
+            if !v_jfirst_N77343 {
+                l_index = ji(l_index + 1);
+            }
+            v_jfirst_N77343 = false;
+            if !(l_index < l_size) {
+                break;
+            }
+            l_runningServiceInfo = jm_get_1__hI(l_runningServicesList, l_index);
+            if jexc != 0 {
+                break;
+            }
+            l_serviceComponent = jgetf_service(l_runningServiceInfo);
+            l_serviceName = jm_toString_0(l_serviceComponent);
+            if jexc != 0 {
+                break;
+            }
+            if jk_ge(jm_indexOf_1__hS(l_serviceName, l_name), 0) {
+                return 1;
+            }
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    jm_putF_3__hSOS(AndroidServicesUtil__uget_logUtil(v_this), jr_concat(AndroidServicesUtil__uget_SERVICE_NOT_FOUND_RUNNING(v_this), l_name), v_this, AndroidServicesUtil__uget_IS_SERVICE_RUNNING(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+

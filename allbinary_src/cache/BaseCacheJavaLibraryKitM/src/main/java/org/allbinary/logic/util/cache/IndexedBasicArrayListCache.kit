@@ -1,0 +1,124 @@
+// jpackage org.allbinary.logic.util.cache
+// jclass IndexedBasicArrayListCache extends BaseBasicArrayListCache implements CacheInterface
+// jfield IndexedBasicArrayListCache commonStrings size index
+var IndexedBasicArrayListCache__sinit: Int64 = 0;
+function IndexedBasicArrayListCache__clinit(): Int64 {
+    if IndexedBasicArrayListCache__sinit != 0 {
+        return 0;
+    }
+    IndexedBasicArrayListCache__sinit = 1;
+    BaseBasicArrayListCache__clinit();
+    return 0;
+}
+function IndexedBasicArrayListCache__initFields(v_this: Int64): Int64 {
+    IndexedBasicArrayListCache__uset_commonStrings(v_this, CommonStrings__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    IndexedBasicArrayListCache__uset_size(v_this, 0);
+    if jexc != 0 {
+        return 0;
+    }
+    IndexedBasicArrayListCache__uset_index(v_this, 0);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function IndexedBasicArrayListCache__s_createCache_1__pI(p_size: Int64): Int64 {
+    IndexedBasicArrayListCache__clinit();
+    var l_size: Int64 = p_size;
+    var l_indexedBasicArrayListCache: Int64 = IndexedBasicArrayListCache__new_0();
+    if jexc != 0 {
+        return 0;
+    }
+    jm_init_1__hI(l_indexedBasicArrayListCache, l_size);
+    if jexc != 0 {
+        return 0;
+    }
+    return l_indexedBasicArrayListCache;
+}
+function IndexedBasicArrayListCache__init_0(v_this: Int64): Int64 {
+    BaseBasicArrayListCache__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    IndexedBasicArrayListCache__initFields(v_this);
+    return 0;
+}
+function IndexedBasicArrayListCache__new_0(): Int64 {
+    IndexedBasicArrayListCache__clinit();
+    var v_this: Int64 = jnew(jcid_IndexedBasicArrayListCache, jsize_IndexedBasicArrayListCache);
+    IndexedBasicArrayListCache__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function IndexedBasicArrayListCache__m_init_1__pI(v_this: Int64, p_size: Int64): Int64 {
+    var l_size: Int64 = p_size;
+    if IndexedBasicArrayListCache__uget_size(v_this) < l_size {
+        jm_ensureCapacity_1__hI(IndexedBasicArrayListCache__uget_list(v_this), l_size);
+        if jexc != 0 {
+            return 0;
+        }
+        {
+            var l_index: Int64 = ji(l_size - 1);
+            var v_jfirst_N67157: Bool = true;
+            while true {
+                if !v_jfirst_N67157 {
+                    l_index = ji(l_index - 1);
+                }
+                v_jfirst_N67157 = false;
+                if !jk_ge(l_index, IndexedBasicArrayListCache__uget_size(v_this)) {
+                    break;
+                }
+                jm_addDefault_0(v_this);
+                if jexc != 0 {
+                    break;
+                }
+            }
+        }
+        if jexc != 0 {
+            return 0;
+        }
+        IndexedBasicArrayListCache__uset_size(v_this, l_size);
+    }
+    return 0;
+}
+function IndexedBasicArrayListCache__m_getAt_1__pI(v_this: Int64, p_index: Int64): Int64 {
+    var l_index: Int64 = p_index;
+    return jr_aget(jgetf_objectArray(IndexedBasicArrayListCache__uget_list(v_this)), l_index);
+}
+function IndexedBasicArrayListCache__m_addDefault_0(v_this: Int64): Int64 {
+    return 0;
+}
+function IndexedBasicArrayListCache__m_addObject_1__pO(v_this: Int64, p_anyType: Int64): Int64 {
+    var l_anyType: Int64 = p_anyType;
+    jm_add_1__hO(IndexedBasicArrayListCache__uget_list(v_this), l_anyType);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function IndexedBasicArrayListCache__m_add_1__pO(v_this: Int64, p_cacheableInterface: Int64): Int64 {
+    var l_cacheableInterface: Int64 = p_cacheableInterface;
+    jm_add_1__hO(IndexedBasicArrayListCache__uget_list(v_this), l_cacheableInterface);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function IndexedBasicArrayListCache__m_addArray_1__pA(v_this: Int64, p_cacheableInterfaces: Int64): Int64 {
+    var l_cacheableInterfaces: Int64 = p_cacheableInterfaces;
+    jthrow(Exception__new_1(jr_str(jr_lit("No Imple"))));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function IndexedBasicArrayListCache__m_clear_0(v_this: Int64): Int64 {
+    IndexedBasicArrayListCache__uset_index(v_this, 0);
+    return 0;
+}
+

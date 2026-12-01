@@ -1,0 +1,54 @@
+// jpackage org.allbinary.logic.java.character
+// jclass CharArrayFactory extends Object
+// jfield CharArrayFactory zeroCharArray
+var CharArrayFactory__sinit: Int64 = 0;
+var CharArrayFactory__sv_instance: Int64 = 0;
+function CharArrayFactory__sget_instance(): Int64 {
+    CharArrayFactory__clinit();
+    return CharArrayFactory__sv_instance;
+}
+function CharArrayFactory__sset_instance(v_v: Int64): Int64 {
+    CharArrayFactory__clinit();
+    CharArrayFactory__sv_instance = v_v;
+    return v_v;
+}
+function CharArrayFactory__clinit(): Int64 {
+    if CharArrayFactory__sinit != 0 {
+        return 0;
+    }
+    CharArrayFactory__sinit = 1;
+    Object__clinit();
+    CharArrayFactory__sv_instance = CharArrayFactory__new_0();
+    return 0;
+}
+function CharArrayFactory__initFields(v_this: Int64): Int64 {
+    CharArrayFactory__uset_zeroCharArray(v_this, jr_newArray(0));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function CharArrayFactory__init_0(v_this: Int64): Int64 {
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return CharArrayFactory__initFields(v_this);
+}
+function CharArrayFactory__new_0(): Int64 {
+    CharArrayFactory__clinit();
+    var v_this: Int64 = jnew(jcid_CharArrayFactory, jsize_CharArrayFactory);
+    CharArrayFactory__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function CharArrayFactory__s_getInstance_0(): Int64 {
+    CharArrayFactory__clinit();
+    return CharArrayFactory__sget_instance();
+}
+function CharArrayFactory__m_getZeroCharArray_0(v_this: Int64): Int64 {
+    return CharArrayFactory__uget_zeroCharArray(v_this);
+}
+

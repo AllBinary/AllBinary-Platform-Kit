@@ -1,0 +1,70 @@
+// jpackage admin.taghelpers
+// jclass StoreFrontHelper extends TagHelper
+// jfield StoreFrontHelper storeFrontInterface currentLocation currentHomeLocation
+var StoreFrontHelper__sinit: Int64 = 0;
+function StoreFrontHelper__clinit(): Int64 {
+    if StoreFrontHelper__sinit != 0 {
+        return 0;
+    }
+    StoreFrontHelper__sinit = 1;
+    TagHelper__clinit();
+    return 0;
+}
+function StoreFrontHelper__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function StoreFrontHelper__init_2(v_this: Int64, p_hashMap: Int64, p_pageContext: Int64): Int64 {
+    var l_hashMap: Int64 = p_hashMap;
+    var l_pageContext: Int64 = p_pageContext;
+    TagHelper__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    StoreFrontHelper__initFields(v_this);
+    var l_storeName: Int64 = jm_get_1__hS(l_hashMap, jgetf_NAME(StoreFrontData__s_getInstance_0()));
+    if jexc != 0 {
+        return 0;
+    }
+    if l_storeName != 0 {
+        StoreFrontHelper__uset_storeFrontInterface(v_this, StoreFrontFactory__s_getInstance_1__hS(l_storeName));
+        if jexc != 0 {
+            return 0;
+        }
+        StoreFrontHelper__uset_currentLocation(v_this, jm_all_1__hS(Replace__new_2(jgetf_SPACE(CommonSeps__s_getInstance_0()), jr_str(jr_lit("%20"))), jr_concat(jm_getCurrentHostName_0(StoreFrontHelper__uget_storeFrontInterface(v_this)), jm_getCurrentHostNamePath_0(StoreFrontHelper__uget_storeFrontInterface(v_this)))));
+        if jexc != 0 {
+            return 0;
+        }
+        StoreFrontHelper__uset_currentHomeLocation(v_this, jm_all_1__hS(Replace__new_2(jgetf_SPACE(CommonSeps__s_getInstance_0()), jr_str(jr_lit("%20"))), jr_concat(jm_getCurrentHomeHostName_0(StoreFrontHelper__uget_storeFrontInterface(v_this)), jm_getCurrentHomeHostNamePath_0(StoreFrontHelper__uget_storeFrontInterface(v_this)))));
+        if jexc != 0 {
+            return 0;
+        }
+    } else {
+        var l_stringUtil: Int64 = StringUtil__s_getInstance_0();
+        if jexc != 0 {
+            return 0;
+        }
+        StoreFrontHelper__uset_storeFrontInterface(v_this, StoreFront__new_0());
+        if jexc != 0 {
+            return 0;
+        }
+        StoreFrontHelper__uset_currentLocation(v_this, jgetf_EMPTY_STRING(l_stringUtil));
+        StoreFrontHelper__uset_currentHomeLocation(v_this, jgetf_EMPTY_STRING(l_stringUtil));
+    }
+    return 0;
+}
+function StoreFrontHelper__new_2(p_hashMap: Int64, p_pageContext: Int64): Int64 {
+    StoreFrontHelper__clinit();
+    var v_this: Int64 = jnew(jcid_StoreFrontHelper, jsize_StoreFrontHelper);
+    StoreFrontHelper__init_2(v_this, p_hashMap, p_pageContext);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function StoreFrontHelper__m_getCurrentLocation_0(v_this: Int64): Int64 {
+    return StoreFrontHelper__uget_currentLocation(v_this);
+}
+function StoreFrontHelper__m_getCurrentHomeLocation_0(v_this: Int64): Int64 {
+    return StoreFrontHelper__uget_currentHomeLocation(v_this);
+}
+

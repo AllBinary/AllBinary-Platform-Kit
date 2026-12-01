@@ -1,0 +1,101 @@
+// jpackage org.allbinary.game.displayable.canvas
+// jclass BufferedGameCanvasPaintHelper extends ProcessPaintable
+// jfield BufferedGameCanvasPaintHelper gameCanvas offScreenImage previousImage circularIndexUtil drawCircularIndexUtil anchor
+var BufferedGameCanvasPaintHelper__sinit: Int64 = 0;
+var BufferedGameCanvasPaintHelper__sv_MAX_IMAGES: Int64 = 0;
+function BufferedGameCanvasPaintHelper__sget_MAX_IMAGES(): Int64 {
+    BufferedGameCanvasPaintHelper__clinit();
+    return BufferedGameCanvasPaintHelper__sv_MAX_IMAGES;
+}
+function BufferedGameCanvasPaintHelper__sset_MAX_IMAGES(v_v: Int64): Int64 {
+    BufferedGameCanvasPaintHelper__clinit();
+    BufferedGameCanvasPaintHelper__sv_MAX_IMAGES = v_v;
+    return v_v;
+}
+function BufferedGameCanvasPaintHelper__clinit(): Int64 {
+    if BufferedGameCanvasPaintHelper__sinit != 0 {
+        return 0;
+    }
+    BufferedGameCanvasPaintHelper__sinit = 1;
+    ProcessPaintable__clinit();
+    BufferedGameCanvasPaintHelper__sv_MAX_IMAGES = 4;
+    return 0;
+}
+function BufferedGameCanvasPaintHelper__initFields(v_this: Int64): Int64 {
+    BufferedGameCanvasPaintHelper__uset_gameCanvas(v_this, NullCanvas__sget_NULL_CANVAS());
+    if jexc != 0 {
+        return 0;
+    }
+    BufferedGameCanvasPaintHelper__uset_offScreenImage(v_this, jr_newArray(BufferedGameCanvasPaintHelper__sget_MAX_IMAGES()));
+    if jexc != 0 {
+        return 0;
+    }
+    BufferedGameCanvasPaintHelper__uset_previousImage(v_this, NullImage__sget_NULL_IMAGE());
+    if jexc != 0 {
+        return 0;
+    }
+    BufferedGameCanvasPaintHelper__uset_circularIndexUtil(v_this, CircularIndexUtil__s_createInstance_1__hI(BufferedGameCanvasPaintHelper__sget_MAX_IMAGES()));
+    if jexc != 0 {
+        return 0;
+    }
+    BufferedGameCanvasPaintHelper__uset_drawCircularIndexUtil(v_this, CircularIndexUtil__s_createInstanceAt_2__hII(ji(BufferedGameCanvasPaintHelper__sget_MAX_IMAGES() - 1), BufferedGameCanvasPaintHelper__sget_MAX_IMAGES()));
+    if jexc != 0 {
+        return 0;
+    }
+    BufferedGameCanvasPaintHelper__uset_anchor(v_this, Anchor__sget_TOP_LEFT());
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function BufferedGameCanvasPaintHelper__init_1(v_this: Int64, p_gameCanvas: Int64): Int64 {
+    var l_gameCanvas: Int64 = p_gameCanvas;
+    ProcessPaintable__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    BufferedGameCanvasPaintHelper__initFields(v_this);
+    jthrow(Exception__new_1(jr_str(jr_lit("No Longer Used"))));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function BufferedGameCanvasPaintHelper__new_1(p_gameCanvas: Int64): Int64 {
+    BufferedGameCanvasPaintHelper__clinit();
+    var v_this: Int64 = jnew(jcid_BufferedGameCanvasPaintHelper, jsize_BufferedGameCanvasPaintHelper);
+    BufferedGameCanvasPaintHelper__init_1(v_this, p_gameCanvas);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function BufferedGameCanvasPaintHelper__m_process_0(v_this: Int64): Int64 {
+    var l_myCanvas: Int64 = BufferedGameCanvasPaintHelper__uget_gameCanvas(v_this);
+    jm_draw_1__hU(l_myCanvas, jm_getGraphics_0(jr_aget(BufferedGameCanvasPaintHelper__uget_offScreenImage(v_this), jm_getIndex_0(BufferedGameCanvasPaintHelper__uget_circularIndexUtil(v_this)))));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_next_0(BufferedGameCanvasPaintHelper__uget_circularIndexUtil(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_next_0(BufferedGameCanvasPaintHelper__uget_drawCircularIndexUtil(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function BufferedGameCanvasPaintHelper__m_paint_1__pO(v_this: Int64, p_graphics: Int64): Int64 {
+    var l_graphics: Int64 = p_graphics;
+    BufferedGameCanvasPaintHelper__uset_previousImage(v_this, jr_aget(BufferedGameCanvasPaintHelper__uget_offScreenImage(v_this), jm_getIndex_0(BufferedGameCanvasPaintHelper__uget_drawCircularIndexUtil(v_this))));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_drawImage_4__hOIII(l_graphics, BufferedGameCanvasPaintHelper__uget_previousImage(v_this), 0, 0, BufferedGameCanvasPaintHelper__uget_anchor(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+

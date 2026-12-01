@@ -1,0 +1,143 @@
+// jpackage org.allbinary.game.layer.resources
+// jclass OnDemandLoader extends Object
+// jfield OnDemandLoader onDemandResourcesFactory gameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory resourceAnimationInterfaceFactoryInterfaceFactory
+var OnDemandLoader__sinit: Int64 = 0;
+function OnDemandLoader__clinit(): Int64 {
+    if OnDemandLoader__sinit != 0 {
+        return 0;
+    }
+    OnDemandLoader__sinit = 1;
+    Object__clinit();
+    return 0;
+}
+function OnDemandLoader__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function OnDemandLoader__init_3(v_this: Int64, p_onDemandResourcesFactory: Int64, p_gameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory: Int64, p_resourceAnimationInterfaceFactoryInterfaceFactory: Int64): Int64 {
+    var l_onDemandResourcesFactory: Int64 = p_onDemandResourcesFactory;
+    var l_gameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory: Int64 = p_gameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory;
+    var l_resourceAnimationInterfaceFactoryInterfaceFactory: Int64 = p_resourceAnimationInterfaceFactoryInterfaceFactory;
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    OnDemandLoader__initFields(v_this);
+    OnDemandLoader__uset_onDemandResourcesFactory(v_this, l_onDemandResourcesFactory);
+    OnDemandLoader__uset_gameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory(v_this, l_gameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory);
+    OnDemandLoader__uset_resourceAnimationInterfaceFactoryInterfaceFactory(v_this, l_resourceAnimationInterfaceFactoryInterfaceFactory);
+    return 0;
+}
+function OnDemandLoader__new_3(p_onDemandResourcesFactory: Int64, p_gameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory: Int64, p_resourceAnimationInterfaceFactoryInterfaceFactory: Int64): Int64 {
+    OnDemandLoader__clinit();
+    var v_this: Int64 = jnew(jcid_OnDemandLoader, jsize_OnDemandLoader);
+    OnDemandLoader__init_3(v_this, p_onDemandResourcesFactory, p_gameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory, p_resourceAnimationInterfaceFactoryInterfaceFactory);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function OnDemandLoader__m_init_3__pOIS(v_this: Int64, p_imageCache: Int64, p_level: Int64, p_loadingString: Int64): Int64 {
+    var l_imageCache: Int64 = p_imageCache;
+    var l_level: Int64 = p_level;
+    var l_loadingString: Int64 = p_loadingString;
+    var l_resourceLoadingLevelFactory: Int64 = ResourceLoadingLevelFactory__s_getInstance_0();
+    if jexc != 0 {
+        return 0;
+    }
+    if jt(jm_isFeature_1__hU(Features__s_getInstance_0(), jgetf_LOAD_ALL(MainFeatureFactory__s_getInstance_0()))) {
+        if jt(jm_isInitialized_0(OnDemandLoader__uget_resourceAnimationInterfaceFactoryInterfaceFactory(v_this))) {
+            return 0;
+        }
+        jm_initAll_2__hOS(v_this, l_imageCache, l_loadingString);
+        if jexc != 0 {
+            return 0;
+        }
+    } else if l_level != jm_getLevel_0(jgetf_LOAD_ALL(l_resourceLoadingLevelFactory)) {
+        var l_layerPlacementInterfaceBasicArrayListFactoryInterface: Int64 = jm_getInstance_1__hI(OnDemandLoader__uget_gameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory(v_this), l_level);
+        if jexc != 0 {
+            return 0;
+        }
+        jm_initLevel_4__hOOIS(v_this, l_layerPlacementInterfaceBasicArrayListFactoryInterface, l_imageCache, l_level, l_loadingString);
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    return 0;
+}
+function OnDemandLoader__m_initAll_2__pOS(v_this: Int64, p_imageCache: Int64, p_loadingString: Int64): Int64 {
+    var l_imageCache: Int64 = p_imageCache;
+    var l_loadingString: Int64 = p_loadingString;
+    var l_index: Int64 = 0;
+    var l_portion: Int64 = 120;
+    var l_onDemandResources: Int64 = 0;
+    {
+        var l_onDemandIndex: Int64 = jm_size_0(OnDemandLoader__uget_onDemandResourcesFactory(v_this));
+        var v_jfirst_N70714: Bool = true;
+        while true {
+            v_jfirst_N70714 = false;
+            if !jk_ge(jr_predec(&l_onDemandIndex), 0) {
+                break;
+            }
+            l_onDemandResources = jm_removeAt_1(OnDemandLoader__uget_onDemandResourcesFactory(v_this), l_onDemandIndex);
+            if jexc != 0 {
+                break;
+            }
+            if l_onDemandResources != OnDemandResources__sget_NULL_ON_DEMAND_RESOURCES() {
+                l_index = jm_initAt_5__hOOISI(l_onDemandResources, l_imageCache, OnDemandLoader__uget_resourceAnimationInterfaceFactoryInterfaceFactory(v_this), l_portion, l_loadingString, l_index);
+                if jexc != 0 {
+                    break;
+                }
+            }
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function OnDemandLoader__m_initLevel_4__pOOIS(v_this: Int64, p_layerPlacementInterfaceBasicArrayListFactoryInterface: Int64, p_imageCache: Int64, p_level: Int64, p_loadingString: Int64): Int64 {
+    var l_layerPlacementInterfaceBasicArrayListFactoryInterface: Int64 = p_layerPlacementInterfaceBasicArrayListFactoryInterface;
+    var l_imageCache: Int64 = p_imageCache;
+    var l_level: Int64 = p_level;
+    var l_loadingString: Int64 = p_loadingString;
+    var l_commonStrings: Int64 = CommonStrings__s_getInstance_0();
+    if jexc != 0 {
+        return 0;
+    }
+    var l_portion: Int64 = 120;
+    var l_index: Int64 = 0;
+    var l_onDemandArray: Int64 = jm_getOnDemandResources_0(l_layerPlacementInterfaceBasicArrayListFactoryInterface);
+    if jexc != 0 {
+        return 0;
+    }
+    PreLogUtil__s_put_3__hSOS(jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(StringMaker__new_0(), jgetf_START(l_commonStrings)), jr_alen(l_onDemandArray))), v_this, jr_str(jr_lit("initLevel")));
+    if jexc != 0 {
+        return 0;
+    }
+    var l_onDemandResources: Int64 = 0;
+    {
+        var l_onDemandIndex: Int64 = jr_alen(l_onDemandArray);
+        var v_jfirst_N71338: Bool = true;
+        while true {
+            v_jfirst_N71338 = false;
+            if !jk_ge(jr_predec(&l_onDemandIndex), 0) {
+                break;
+            }
+            l_onDemandResources = jm_removeAt_1(OnDemandLoader__uget_onDemandResourcesFactory(v_this), jr_aget(l_onDemandArray, l_onDemandIndex));
+            if jexc != 0 {
+                break;
+            }
+            if l_onDemandResources != OnDemandResources__sget_NULL_ON_DEMAND_RESOURCES() {
+                l_index = jm_initAt_5__hOOISI(l_onDemandResources, l_imageCache, OnDemandLoader__uget_resourceAnimationInterfaceFactoryInterfaceFactory(v_this), l_portion, l_loadingString, l_index);
+                if jexc != 0 {
+                    break;
+                }
+            }
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+

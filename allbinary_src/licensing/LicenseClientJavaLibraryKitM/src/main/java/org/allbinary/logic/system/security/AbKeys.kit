@@ -1,0 +1,89 @@
+// jpackage org.allbinary.logic.system.security
+// jclass AbKeys extends Object
+// jfield AbKeys logUtil
+var AbKeys__sinit: Int64 = 0;
+var AbKeys__sv_instance: Int64 = 0;
+function AbKeys__sget_instance(): Int64 {
+    AbKeys__clinit();
+    return AbKeys__sv_instance;
+}
+function AbKeys__sset_instance(v_v: Int64): Int64 {
+    AbKeys__clinit();
+    AbKeys__sv_instance = v_v;
+    return v_v;
+}
+function AbKeys__clinit(): Int64 {
+    if AbKeys__sinit != 0 {
+        return 0;
+    }
+    AbKeys__sinit = 1;
+    Object__clinit();
+    AbKeys__sv_instance = AbKeys__new_0();
+    return 0;
+}
+function AbKeys__initFields(v_this: Int64): Int64 {
+    AbKeys__uset_logUtil(v_this, LogUtil__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function AbKeys__s_getInstance_0(): Int64 {
+    AbKeys__clinit();
+    return AbKeys__sget_instance();
+}
+function AbKeys__init_0(v_this: Int64): Int64 {
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    AbKeys__initFields(v_this);
+    return 0;
+}
+function AbKeys__new_0(): Int64 {
+    AbKeys__clinit();
+    var v_this: Int64 = jnew(jcid_AbKeys, jsize_AbKeys);
+    AbKeys__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function AbKeys__m_getKey_2__pOS(v_this: Int64, p_abeClientInformation: Int64, p_keyName: Int64): Int64 {
+    var l_abeClientInformation: Int64 = p_abeClientInformation;
+    var l_keyName: Int64 = p_keyName;
+    while true {
+        jm_putF_3__hSOS(AbKeys__uget_logUtil(v_this), jr_concat(jr_str(jr_lit("Getting Key: ")), l_keyName), v_this, jr_str(jr_lit("getKey")));
+        if jexc != 0 {
+            break;
+        }
+        if jm_compareTo_1__hS(l_keyName, jr_str(jr_lit("DirectX 8"))) == 0 || jm_compareTo_1__hS(l_keyName, jr_str(jr_lit("DirectX"))) == 0 || jm_compareTo_1__hS(l_keyName, jr_str(jr_lit("Low Level"))) == 0 || jm_compareTo_1__hS(l_keyName, jr_str(jr_lit("System Drivers"))) == 0 {
+            return jr_str(jr_lit("Temp For Input Library"));
+        }
+        return jm_getKey_1__hS(jm_getLicenseInstance_1__hO(AbeLicenseInterfaceFactory__s_getInstance_0(), l_abeClientInformation), l_keyName);
+    }
+    if jexc != 0 && jr_catch(jcid_LicensingException) {
+        var l_e: Int64 = jexc;
+        jexc = 0;
+        jthrow(l_e);
+        if jexc != 0 {
+            return 0;
+        }
+    } else if jexc != 0 && jr_catch(jcid_Exception) {
+        var l_e_d1: Int64 = jexc;
+        jexc = 0;
+        jm_put_4__hSOSU(AbKeys__uget_logUtil(v_this), jr_str(jr_lit("Licensing Failure")), v_this, jr_str(jr_lit("getKey()")), l_e_d1);
+        if jexc != 0 {
+            return 0;
+        }
+        jthrow(LicensingException__new_1(jr_str(jr_lit("Unknown License Failure"))));
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+

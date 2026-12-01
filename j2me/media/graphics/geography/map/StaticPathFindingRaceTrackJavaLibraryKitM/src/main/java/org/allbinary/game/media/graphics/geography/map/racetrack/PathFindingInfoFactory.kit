@@ -1,0 +1,72 @@
+// jpackage org.allbinary.game.media.graphics.geography.map.racetrack
+// jclass PathFindingInfoFactory extends BasePathFindingInfoFactory
+var PathFindingInfoFactory__sinit: Int64 = 0;
+var PathFindingInfoFactory__sv_instance: Int64 = 0;
+function PathFindingInfoFactory__sget_instance(): Int64 {
+    PathFindingInfoFactory__clinit();
+    return PathFindingInfoFactory__sv_instance;
+}
+function PathFindingInfoFactory__sset_instance(v_v: Int64): Int64 {
+    PathFindingInfoFactory__clinit();
+    PathFindingInfoFactory__sv_instance = v_v;
+    return v_v;
+}
+function PathFindingInfoFactory__clinit(): Int64 {
+    if PathFindingInfoFactory__sinit != 0 {
+        return 0;
+    }
+    PathFindingInfoFactory__sinit = 1;
+    BasePathFindingInfoFactory__clinit();
+    PathFindingInfoFactory__sv_instance = PathFindingInfoFactory__new_0();
+    return 0;
+}
+function PathFindingInfoFactory__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function PathFindingInfoFactory__s_getInstance_0(): Int64 {
+    PathFindingInfoFactory__clinit();
+    return PathFindingInfoFactory__sget_instance();
+}
+function PathFindingInfoFactory__init_0(v_this: Int64): Int64 {
+    BasePathFindingInfoFactory__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    PathFindingInfoFactory__initFields(v_this);
+    return 0;
+}
+function PathFindingInfoFactory__new_0(): Int64 {
+    PathFindingInfoFactory__clinit();
+    var v_this: Int64 = jnew(jcid_PathFindingInfoFactory, jsize_PathFindingInfoFactory);
+    PathFindingInfoFactory__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function PathFindingInfoFactory__m_getInstancePathFindingInfo_2__pOA(v_this: Int64, p_geographicMapInterface: Int64, p_graphArray: Int64): Int64 {
+    var l_geographicMapInterface: Int64 = p_geographicMapInterface;
+    var l_graphArray: Int64 = p_graphArray;
+    var l_commonStrings: Int64 = CommonStrings__s_getInstance_0();
+    if jexc != 0 {
+        return 0;
+    }
+    PreLogUtil__s_put_3__hSOS(jgetf_START(l_commonStrings), v_this, jgetf_GET_INSTANCE(l_commonStrings));
+    if jexc != 0 {
+        return 0;
+    }
+    var l_pathFindingInfo: Int64 = PathFindingInfo__new_3(PathFindingNodeCostInfoFactoryBase__new_0(), BasicArrayListS__new_1(1), BasicArrayListS__new_1(1));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_init_0(RaceTrackRoadsGeographicMapCellHistoryFactory__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    jm_init_3__hOOA(v_this, l_geographicMapInterface, l_pathFindingInfo, l_graphArray);
+    if jexc != 0 {
+        return 0;
+    }
+    return l_pathFindingInfo;
+}
+

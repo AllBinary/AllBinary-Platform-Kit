@@ -1,0 +1,72 @@
+// jpackage org.allbinary.game.combat.destroy.event
+// jclass DestroyEventCircularStaticPool extends Object
+// jfield DestroyEventCircularStaticPool EVENT_POOL
+var DestroyEventCircularStaticPool__sinit: Int64 = 0;
+var DestroyEventCircularStaticPool__sv_instance: Int64 = 0;
+function DestroyEventCircularStaticPool__sget_instance(): Int64 {
+    DestroyEventCircularStaticPool__clinit();
+    return DestroyEventCircularStaticPool__sv_instance;
+}
+function DestroyEventCircularStaticPool__sset_instance(v_v: Int64): Int64 {
+    DestroyEventCircularStaticPool__clinit();
+    DestroyEventCircularStaticPool__sv_instance = v_v;
+    return v_v;
+}
+function DestroyEventCircularStaticPool__clinit(): Int64 {
+    if DestroyEventCircularStaticPool__sinit != 0 {
+        return 0;
+    }
+    DestroyEventCircularStaticPool__sinit = 1;
+    Object__clinit();
+    DestroyEventCircularStaticPool__sv_instance = DestroyEventCircularStaticPool__new_0();
+    return 0;
+}
+function DestroyEventCircularStaticPool__initFields(v_this: Int64): Int64 {
+    DestroyEventCircularStaticPool__uset_EVENT_POOL(v_this, AllBinaryEventCircularPool__new_1(20));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function DestroyEventCircularStaticPool__s_getInstance_0(): Int64 {
+    DestroyEventCircularStaticPool__clinit();
+    return DestroyEventCircularStaticPool__sget_instance();
+}
+function DestroyEventCircularStaticPool__init_0(v_this: Int64): Int64 {
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    DestroyEventCircularStaticPool__initFields(v_this);
+    return 0;
+}
+function DestroyEventCircularStaticPool__new_0(): Int64 {
+    DestroyEventCircularStaticPool__clinit();
+    var v_this: Int64 = jnew(jcid_DestroyEventCircularStaticPool, jsize_DestroyEventCircularStaticPool);
+    DestroyEventCircularStaticPool__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function DestroyEventCircularStaticPool__m_init_1__pO(v_this: Int64, p_combatGameCanvas: Int64): Int64 {
+    var l_combatGameCanvas: Int64 = p_combatGameCanvas;
+    jm_initAllBinaryEventCircularPool_1__hO(DestroyEventCircularStaticPool__uget_EVENT_POOL(v_this), DestroyEventFactory__new_1(l_combatGameCanvas));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function DestroyEventCircularStaticPool__m_getInstanceForLayer_1__pO(v_this: Int64, p_layerInterface: Int64): Int64 {
+    var l_layerInterface: Int64 = p_layerInterface;
+    var l_destroyedEvent: Int64 = jm_getNextInstance_0(DestroyEventCircularStaticPool__uget_EVENT_POOL(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_setLayerInterfaceForCircularStaticPool_1__hO(l_destroyedEvent, l_layerInterface);
+    if jexc != 0 {
+        return 0;
+    }
+    return l_destroyedEvent;
+}
+

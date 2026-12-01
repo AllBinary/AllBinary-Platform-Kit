@@ -1,0 +1,54 @@
+// jpackage org.allbinary.input.automation.module.generic
+// jclass GenericModuleFactory extends AbstractInputAutomationFactory
+var GenericModuleFactory__sinit: Int64 = 0;
+var GenericModuleFactory__sv_NAME: Int64 = 0;
+function GenericModuleFactory__sget_NAME(): Int64 {
+    GenericModuleFactory__clinit();
+    return GenericModuleFactory__sv_NAME;
+}
+function GenericModuleFactory__sset_NAME(v_v: Int64): Int64 {
+    GenericModuleFactory__clinit();
+    GenericModuleFactory__sv_NAME = v_v;
+    return v_v;
+}
+function GenericModuleFactory__clinit(): Int64 {
+    if GenericModuleFactory__sinit != 0 {
+        return 0;
+    }
+    GenericModuleFactory__sinit = 1;
+    AbstractInputAutomationFactory__clinit();
+    GenericModuleFactory__sv_NAME = jr_concat(jr_str(jr_lit("Generic")), InputAutomationModuleData__sget_MODULE_NAME_END());
+    return 0;
+}
+function GenericModuleFactory__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function GenericModuleFactory__init_0(v_this: Int64): Int64 {
+    AbstractInputAutomationFactory__init_2(v_this, GenericModuleFactory__uget_NAME(v_this), GenericModuleConfigurationJPanel__new_0());
+    if jexc != 0 {
+        return 0;
+    }
+    GenericModuleFactory__initFields(v_this);
+    return 0;
+}
+function GenericModuleFactory__new_0(): Int64 {
+    GenericModuleFactory__clinit();
+    var v_this: Int64 = jnew(jcid_GenericModuleFactory, jsize_GenericModuleFactory);
+    GenericModuleFactory__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function GenericModuleFactory__m_getInstance_0(v_this: Int64): Int64 {
+    var l_genericProfile: Int64 = jm_getSelectedGenericProfile_0(jm_getConfigurationJPanel_0(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    var l_inputAutomationActionInterface: Int64 = GenericInputAutomationAction__new_0();
+    if jexc != 0 {
+        return 0;
+    }
+    return GenericInputAutomationWorker__new_4(l_inputAutomationActionInterface, l_genericProfile, NoMotionRectangleConstraints__new_0(), NoImageComparatorConstraints__new_0());
+}
+

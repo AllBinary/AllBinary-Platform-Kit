@@ -1,0 +1,100 @@
+// jpackage org.allbinary.business.user.commerce.shipping
+// jclass ShippingMethods extends Object implements ShippingMethodsInterface
+// jfield ShippingMethods logUtil commonStrings shippingVector defaultShippingMethodInterface
+var ShippingMethods__sinit: Int64 = 0;
+function ShippingMethods__clinit(): Int64 {
+    if ShippingMethods__sinit != 0 {
+        return 0;
+    }
+    ShippingMethods__sinit = 1;
+    Object__clinit();
+    return 0;
+}
+function ShippingMethods__initFields(v_this: Int64): Int64 {
+    ShippingMethods__uset_logUtil(v_this, LogUtil__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    ShippingMethods__uset_commonStrings(v_this, CommonStrings__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function ShippingMethods__init_2(v_this: Int64, p_abeClientInformation: Int64, p_storeFrontInterface: Int64): Int64 {
+    var l_abeClientInformation: Int64 = p_abeClientInformation;
+    var l_storeFrontInterface: Int64 = p_storeFrontInterface;
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    ShippingMethods__initFields(v_this);
+    ShippingMethods__uset_defaultShippingMethodInterface(v_this, jm_getDefaultInstance_0(ShippingMethodsFactory__new_2(l_abeClientInformation, l_storeFrontInterface)));
+    if jexc != 0 {
+        return 0;
+    }
+    ShippingMethods__uset_shippingVector(v_this, jm_getInstance_0(ShippingMethodsFactory__new_2(l_abeClientInformation, l_storeFrontInterface)));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function ShippingMethods__new_2(p_abeClientInformation: Int64, p_storeFrontInterface: Int64): Int64 {
+    ShippingMethods__clinit();
+    var v_this: Int64 = jnew(jcid_ShippingMethods, jsize_ShippingMethods);
+    ShippingMethods__init_2(v_this, p_abeClientInformation, p_storeFrontInterface);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function ShippingMethods__m_get_0(v_this: Int64): Int64 {
+    return ShippingMethods__uget_shippingVector(v_this);
+}
+function ShippingMethods__m_getShippingInterface_1__pS(v_this: Int64, p_name: Int64): Int64 {
+    var l_name: Int64 = p_name;
+    var l_shipping: Int64 = 0;
+    var l_size: Int64 = jm_size_0(ShippingMethods__uget_shippingVector(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    {
+        var l_index: Int64 = 0;
+        var v_jfirst_N70384: Bool = true;
+        while true {
+            if !v_jfirst_N70384 {
+                l_index = ji(l_index + 1);
+            }
+            v_jfirst_N70384 = false;
+            if !(l_index < l_size) {
+                break;
+            }
+            l_shipping = jm_get_1__hI(ShippingMethods__uget_shippingVector(v_this), l_index);
+            if jexc != 0 {
+                break;
+            }
+            if jm_compareTo_1__hS(l_name, jm_getName_0(l_shipping)) == 0 {
+                return l_shipping;
+            }
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    var l_error: Int64 = jr_concat(jr_str(jr_lit("Error Finding Shipping: ")), l_name);
+    if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SHIPPINGERROR(LogConfigTypeFactory__s_getInstance_0()))) {
+        jm_putF_3__hSOS(ShippingMethods__uget_logUtil(v_this), jgetf_EXCEPTION(ShippingMethods__uget_commonStrings(v_this)), v_this, jr_str(jr_lit("getShippingInterface(String name)")));
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    jthrow(Exception__new_1(l_error));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function ShippingMethods__m_getDefault_0(v_this: Int64): Int64 {
+    return ShippingMethods__uget_defaultShippingMethodInterface(v_this);
+}
+

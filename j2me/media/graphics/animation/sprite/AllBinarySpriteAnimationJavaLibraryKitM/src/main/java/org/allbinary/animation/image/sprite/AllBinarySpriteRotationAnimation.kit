@@ -1,0 +1,109 @@
+// jpackage org.allbinary.animation.image.sprite
+// jclass AllBinarySpriteRotationAnimation extends HackRotationSpriteIndexedAnimation
+var AllBinarySpriteRotationAnimation__sinit: Int64 = 0;
+function AllBinarySpriteRotationAnimation__clinit(): Int64 {
+    if AllBinarySpriteRotationAnimation__sinit != 0 {
+        return 0;
+    }
+    AllBinarySpriteRotationAnimation__sinit = 1;
+    HackRotationSpriteIndexedAnimation__clinit();
+    return 0;
+}
+function AllBinarySpriteRotationAnimation__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function AllBinarySpriteRotationAnimation__init_3(v_this: Int64, p_sprite: Int64, p_image: Int64, p_animationBehavior: Int64): Int64 {
+    var l_sprite: Int64 = p_sprite;
+    var l_image: Int64 = p_image;
+    var l_animationBehavior: Int64 = p_animationBehavior;
+    HackRotationSpriteIndexedAnimation__init_4(v_this, l_sprite, l_image, AngleInfo__s_getInstance_1__hI(jr_i16(jidiv(jgetf_TOTAL_ANGLE(AngleFactory__s_getInstance_0()), jm_getRawFrameCount_0(l_sprite)))), l_animationBehavior);
+    if jexc != 0 {
+        return 0;
+    }
+    AllBinarySpriteRotationAnimation__initFields(v_this);
+    jm_adjustAngle_1__hU(AllBinarySpriteRotationAnimation__uget_angleInfo(v_this), jm_getFrame_0(AllBinarySpriteRotationAnimation__uget_sprite(v_this)));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function AllBinarySpriteRotationAnimation__new_3(p_sprite: Int64, p_image: Int64, p_animationBehavior: Int64): Int64 {
+    AllBinarySpriteRotationAnimation__clinit();
+    var v_this: Int64 = jnew(jcid_AllBinarySpriteRotationAnimation, jsize_AllBinarySpriteRotationAnimation);
+    AllBinarySpriteRotationAnimation__init_3(v_this, p_sprite, p_image, p_animationBehavior);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function AllBinarySpriteRotationAnimation__m_nextRotation_0(v_this: Int64): Int64 {
+    jm_nextFrame_0(AllBinarySpriteRotationAnimation__uget_sprite(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_adjustAngle_1__hU(AllBinarySpriteRotationAnimation__uget_angleInfo(v_this), jm_getFrame_0(AllBinarySpriteRotationAnimation__uget_sprite(v_this)));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function AllBinarySpriteRotationAnimation__m_previousRotation_0(v_this: Int64): Int64 {
+    jm_prevFrame_0(AllBinarySpriteRotationAnimation__uget_sprite(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_adjustAngle_1__hU(AllBinarySpriteRotationAnimation__uget_angleInfo(v_this), jm_getFrame_0(AllBinarySpriteRotationAnimation__uget_sprite(v_this)));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function AllBinarySpriteRotationAnimation__m_setFrameByDirection_1__pO(v_this: Int64, p_direction: Int64): Int64 {
+    var l_direction: Int64 = p_direction;
+    var l_angle: Int64 = jm_getFrameAngle_1__hO(AllBinarySpriteRotationAnimation__uget_directionUtil(v_this), l_direction);
+    if jexc != 0 {
+        return 0;
+    }
+    jm_adjustFrameToAngle_1__hO(v_this, l_angle);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function AllBinarySpriteRotationAnimation__m_setFrameToAngle_1__pO(v_this: Int64, p_angle: Int64): Int64 {
+    var l_angle: Int64 = p_angle;
+    jm_adjustFrameToAngle_1__hO(v_this, l_angle);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function AllBinarySpriteRotationAnimation__m_setFrame_1__pI(v_this: Int64, p_index: Int64): Int64 {
+    var l_index: Int64 = p_index;
+    jm_setFrame_1__hI(AllBinarySpriteRotationAnimation__uget_sprite(v_this), l_index);
+    if jexc != 0 {
+        return 0;
+    }
+    jm_adjustAngle_1__hI(AllBinarySpriteRotationAnimation__uget_angleInfo(v_this), jm_getFrame_0(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function AllBinarySpriteRotationAnimation__m_adjustFrameToAngle_1__pO(v_this: Int64, p_angle: Int64): Int64 {
+    var l_angle: Int64 = p_angle;
+    jm_adjustFrame_1__hI(v_this, jm_getValue_0(l_angle));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function AllBinarySpriteRotationAnimation__m_adjustFrame_1__pI(v_this: Int64, p_angle: Int64): Int64 {
+    var l_angle: Int64 = p_angle;
+    jm_setFrame_1__hI(v_this, jm_getFrameForAngle_2__hII(AllBinarySpriteRotationAnimation__uget_frameUtil(v_this), l_angle, jm_getAngleIncrement_0(jm_getAngleIncrementInfo_0(AllBinarySpriteRotationAnimation__uget_angleInfo(v_this)))));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+

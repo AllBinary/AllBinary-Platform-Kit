@@ -1,0 +1,71 @@
+// jpackage org.allbinary.media.audio
+// jclass SoundStrings extends Object
+// jfield SoundStrings STOP_ALL CLOSE_ALL SOUND INIT_SOUND STOPPING_SOUND CLOSING_SOUND
+var SoundStrings__sinit: Int64 = 0;
+var SoundStrings__sv_instance: Int64 = 0;
+function SoundStrings__sget_instance(): Int64 {
+    SoundStrings__clinit();
+    return SoundStrings__sv_instance;
+}
+function SoundStrings__sset_instance(v_v: Int64): Int64 {
+    SoundStrings__clinit();
+    SoundStrings__sv_instance = v_v;
+    return v_v;
+}
+function SoundStrings__clinit(): Int64 {
+    if SoundStrings__sinit != 0 {
+        return 0;
+    }
+    SoundStrings__sinit = 1;
+    Object__clinit();
+    SoundStrings__sv_instance = SoundStrings__new_0();
+    return 0;
+}
+function SoundStrings__initFields(v_this: Int64): Int64 {
+    SoundStrings__uset_STOP_ALL(v_this, jr_str(jr_lit("stopAll")));
+    if jexc != 0 {
+        return 0;
+    }
+    SoundStrings__uset_CLOSE_ALL(v_this, jr_str(jr_lit("closeAll")));
+    if jexc != 0 {
+        return 0;
+    }
+    SoundStrings__uset_SOUND(v_this, jr_str(jr_lit(" Sound: ")));
+    if jexc != 0 {
+        return 0;
+    }
+    SoundStrings__uset_INIT_SOUND(v_this, jr_str(jr_lit("Initializing Sound: ")));
+    if jexc != 0 {
+        return 0;
+    }
+    SoundStrings__uset_STOPPING_SOUND(v_this, jr_str(jr_lit("Stopping Sound: ")));
+    if jexc != 0 {
+        return 0;
+    }
+    SoundStrings__uset_CLOSING_SOUND(v_this, jr_str(jr_lit("Closing Sound: ")));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function SoundStrings__init_0(v_this: Int64): Int64 {
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return SoundStrings__initFields(v_this);
+}
+function SoundStrings__new_0(): Int64 {
+    SoundStrings__clinit();
+    var v_this: Int64 = jnew(jcid_SoundStrings, jsize_SoundStrings);
+    SoundStrings__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function SoundStrings__s_getInstance_0(): Int64 {
+    SoundStrings__clinit();
+    return SoundStrings__sget_instance();
+}
+

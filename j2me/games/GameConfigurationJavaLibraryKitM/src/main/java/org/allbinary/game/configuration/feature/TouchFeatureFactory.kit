@@ -1,0 +1,64 @@
+// jpackage org.allbinary.game.configuration.feature
+// jclass TouchFeatureFactory extends Object
+// jfield TouchFeatureFactory TOUCH_ENABLED SHOW_SCREEN_BUTTONS AUTO_HIDE_SHOW_SCREEN_BUTTONS HIDE_SCREEN_BUTTONS
+var TouchFeatureFactory__sinit: Int64 = 0;
+var TouchFeatureFactory__sv_instance: Int64 = 0;
+function TouchFeatureFactory__sget_instance(): Int64 {
+    TouchFeatureFactory__clinit();
+    return TouchFeatureFactory__sv_instance;
+}
+function TouchFeatureFactory__sset_instance(v_v: Int64): Int64 {
+    TouchFeatureFactory__clinit();
+    TouchFeatureFactory__sv_instance = v_v;
+    return v_v;
+}
+function TouchFeatureFactory__clinit(): Int64 {
+    if TouchFeatureFactory__sinit != 0 {
+        return 0;
+    }
+    TouchFeatureFactory__sinit = 1;
+    Object__clinit();
+    TouchFeatureFactory__sv_instance = TouchFeatureFactory__new_0();
+    return 0;
+}
+function TouchFeatureFactory__initFields(v_this: Int64): Int64 {
+    TouchFeatureFactory__uset_TOUCH_ENABLED(v_this, TouchFeature__new_1(jr_str(jr_lit("Touch Enabled"))));
+    if jexc != 0 {
+        return 0;
+    }
+    TouchFeatureFactory__uset_SHOW_SCREEN_BUTTONS(v_this, TouchFeature__new_1(jr_str(jr_lit("Show"))));
+    if jexc != 0 {
+        return 0;
+    }
+    TouchFeatureFactory__uset_AUTO_HIDE_SHOW_SCREEN_BUTTONS(v_this, TouchFeature__new_1(jr_str(jr_lit("Auto Hide (One Level)"))));
+    if jexc != 0 {
+        return 0;
+    }
+    TouchFeatureFactory__uset_HIDE_SCREEN_BUTTONS(v_this, TouchFeature__new_1(jr_str(jr_lit("Hide"))));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function TouchFeatureFactory__s_getInstance_0(): Int64 {
+    TouchFeatureFactory__clinit();
+    return TouchFeatureFactory__sget_instance();
+}
+function TouchFeatureFactory__init_0(v_this: Int64): Int64 {
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    TouchFeatureFactory__initFields(v_this);
+    return 0;
+}
+function TouchFeatureFactory__new_0(): Int64 {
+    TouchFeatureFactory__clinit();
+    var v_this: Int64 = jnew(jcid_TouchFeatureFactory, jsize_TouchFeatureFactory);
+    TouchFeatureFactory__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+

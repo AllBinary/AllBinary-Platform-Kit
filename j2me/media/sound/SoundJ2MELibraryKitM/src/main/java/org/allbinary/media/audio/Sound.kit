@@ -1,0 +1,81 @@
+// jpackage org.allbinary.media.audio
+// jclass Sound extends Object implements SoundInterface Runnable
+// jfield Sound resource player
+var Sound__sinit: Int64 = 0;
+function Sound__clinit(): Int64 {
+    if Sound__sinit != 0 {
+        return 0;
+    }
+    Sound__sinit = 1;
+    Object__clinit();
+    return 0;
+}
+function Sound__initFields(v_this: Int64): Int64 {
+    Sound__uset_player(v_this, NoPlayer__sget_NO_PLAYER());
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function Sound__init_1(v_this: Int64, p_resource: Int64): Int64 {
+    var l_resource: Int64 = p_resource;
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    Sound__initFields(v_this);
+    Sound__uset_resource(v_this, l_resource);
+    return 0;
+}
+function Sound__new_1(p_resource: Int64): Int64 {
+    Sound__clinit();
+    var v_this: Int64 = jnew(jcid_Sound, jsize_Sound);
+    Sound__init_1(v_this, p_resource);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function Sound__m_getResource_0(v_this: Int64): Int64 {
+    return Sound__uget_resource(v_this);
+}
+function Sound__m_getPlayerP_0(v_this: Int64): Int64 {
+    return Sound__uget_player(v_this);
+}
+function Sound__m_setPlayerP_1__pO(v_this: Int64, p_player: Int64): Int64 {
+    var l_player: Int64 = p_player;
+    Sound__uset_player(v_this, l_player);
+    return 0;
+}
+function Sound__m_init_0(v_this: Int64): Int64 {
+    return 0;
+}
+function Sound__m_getDuration_0(v_this: Int64): Int64 {
+    return (-1);
+}
+function Sound__m_run_0(v_this: Int64): Int64 {
+    while true {
+        jm_start_0(Sound__uget_player(v_this));
+        if jexc != 0 {
+            break;
+        }
+        break;
+    }
+    if jexc != 0 && jr_catch(jcid_Exception) {
+        var l_e: Int64 = jexc;
+        jexc = 0;
+        var l_commonStrings: Int64 = CommonStrings__s_getInstance_0();
+        if jexc != 0 {
+            return 0;
+        }
+        PreLogUtil__s_put_3__hSOS(jgetf_EXCEPTION(l_commonStrings), v_this, jgetf_RUN(l_commonStrings));
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+

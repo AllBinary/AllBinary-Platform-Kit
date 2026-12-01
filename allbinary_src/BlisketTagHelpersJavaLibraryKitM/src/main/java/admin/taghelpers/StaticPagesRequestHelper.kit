@@ -1,0 +1,216 @@
+// jpackage admin.taghelpers
+// jclass StaticPagesRequestHelper extends AbContext implements TagHelperInterface
+// jfield StaticPagesRequestHelper logUtil abeClientInformation request storeName searchParams xslFile
+var StaticPagesRequestHelper__sinit: Int64 = 0;
+function StaticPagesRequestHelper__clinit(): Int64 {
+    if StaticPagesRequestHelper__sinit != 0 {
+        return 0;
+    }
+    StaticPagesRequestHelper__sinit = 1;
+    AbContext__clinit();
+    return 0;
+}
+function StaticPagesRequestHelper__initFields(v_this: Int64): Int64 {
+    StaticPagesRequestHelper__uset_logUtil(v_this, LogUtil__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    StaticPagesRequestHelper__uset_abeClientInformation(v_this, ServiceClientInformationInterfaceFactory__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function StaticPagesRequestHelper__init_2(v_this: Int64, p_propertiesHashMap: Int64, p_pageContext: Int64): Int64 {
+    var l_propertiesHashMap: Int64 = p_propertiesHashMap;
+    var l_pageContext: Int64 = p_pageContext;
+    AbContext__init_2(v_this, l_propertiesHashMap, l_pageContext);
+    if jexc != 0 {
+        return 0;
+    }
+    StaticPagesRequestHelper__initFields(v_this);
+    StaticPagesRequestHelper__uset_request(v_this, jm_getRequest_0(l_pageContext));
+    if jexc != 0 {
+        return 0;
+    }
+    StaticPagesRequestHelper__uset_xslFile(v_this, jm_get_1__hS(l_propertiesHashMap, jgetf_TEMPLATEFILENAME(TransformInfoData__s_getInstance_0())));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_getFormData_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function StaticPagesRequestHelper__new_2(p_propertiesHashMap: Int64, p_pageContext: Int64): Int64 {
+    StaticPagesRequestHelper__clinit();
+    var v_this: Int64 = jnew(jcid_StaticPagesRequestHelper, jsize_StaticPagesRequestHelper);
+    StaticPagesRequestHelper__init_2(v_this, p_propertiesHashMap, p_pageContext);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function StaticPagesRequestHelper__m_getFormData_0(v_this: Int64): Int64 {
+    StaticPagesRequestHelper__uset_storeName(v_this, jm_getParameter_1__hS(StaticPagesRequestHelper__uget_request(v_this), jgetf_NAME(StoreFrontData__s_getInstance_0())));
+    if jexc != 0 {
+        return 0;
+    }
+    StaticPagesRequestHelper__uset_searchParams(v_this, SearchParams__new_1(StaticPagesRequestHelper__uget_request(v_this)));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function StaticPagesRequestHelper__m_email_0(v_this: Int64): Int64 {
+    while true {
+        if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_EMAILLOGGING(LogConfigTypeFactory__s_getInstance_0()))) {
+            jm_putF_3__hSOS(StaticPagesRequestHelper__uget_logUtil(v_this), jr_str(jr_lit("Generated Static Pages Notification Email")), v_this, jr_str(jr_lit("email")));
+            if jexc != 0 {
+                break;
+            }
+        }
+        var l_storeFrontInterface: Int64 = StoreFrontFactory__s_getInstance_1__hS(StaticPagesRequestHelper__uget_storeName(v_this));
+        if jexc != 0 {
+            break;
+        }
+        var l_adminEmailSubject: Int64 = jr_str(jr_lit("Generated Static Pages Email Notification"));
+        var l_adminEmailTextBody: Int64 = jr_concat(jr_str(jr_lit("Generated static pages for store: ")), StaticPagesRequestHelper__uget_storeName(v_this));
+        var l_adminBasicEmailInfo: Int64 = AdminEmailInfo__new_2(l_adminEmailSubject, l_adminEmailTextBody);
+        if jexc != 0 {
+            break;
+        }
+        var l_storeAdminBasicEmailInfo: Int64 = StoreEmailInfo__new_3(l_storeFrontInterface, l_adminEmailSubject, l_adminEmailTextBody);
+        if jexc != 0 {
+            break;
+        }
+        var l_storeAdminEmailInfo: Int64 = EmailInfo__new_1(l_storeAdminBasicEmailInfo);
+        if jexc != 0 {
+            break;
+        }
+        var l_adminEmailInfo: Int64 = EmailInfo__new_1(l_adminBasicEmailInfo);
+        if jexc != 0 {
+            break;
+        }
+        var l_adminUserEmailEventHandler: Int64 = jm_getInstance_2__hOU(AdminUserEmailEventHandlerSingletons__s_getInstance_0(), StaticPagesRequestHelper__uget_abeClientInformation(v_this), UserEmailEventNameData__sget_STOREGENERATINGSTATICPAGES());
+        if jexc != 0 {
+            break;
+        }
+        var l_storeAdminUserEmailEventHandler: Int64 = jm_getInstance_3__hUOO(StoreAdminUserEmailEventHandlerSingletons__s_getInstance_0(), UserEmailEventNameData__sget_STOREGENERATINGSTATICPAGES(), StaticPagesRequestHelper__uget_abeClientInformation(v_this), l_storeFrontInterface);
+        if jexc != 0 {
+            break;
+        }
+        jm_receiveEmailInfo_2__hUO(l_storeAdminUserEmailEventHandler, UserEmailEventNameData__sget_STOREGENERATINGSTATICPAGES(), l_storeAdminEmailInfo);
+        if jexc != 0 {
+            break;
+        }
+        jm_receiveEmailInfo_2__hUO(l_adminUserEmailEventHandler, UserEmailEventNameData__sget_STOREGENERATINGSTATICPAGES(), l_adminEmailInfo);
+        if jexc != 0 {
+            break;
+        }
+        break;
+    }
+    if jexc != 0 && jr_catch(jcid_Exception) {
+        var l_e: Int64 = jexc;
+        jexc = 0;
+        if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_EMAILLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0()))) {
+            jm_put_4__hSOSU(StaticPagesRequestHelper__uget_logUtil(v_this), jgetf_FAILURE(StaticPagesRequestHelper__uget_commonStrings(v_this)), v_this, jr_str(jr_lit("email")), l_e);
+            if jexc != 0 {
+                return 0;
+            }
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function StaticPagesRequestHelper__m_generateStaticPages_0(v_this: Int64): Int64 {
+    while true {
+        var l_contentType: Int64 = jm_get_1__hO(AcceptableResponseGenerator__s_getInstance_0(), StaticPagesRequestHelper__uget_request(v_this));
+        if jexc != 0 {
+            break;
+        }
+        var l_searchRequest: Int64 = SearchRequest__new_6(0, StaticPagesRequestHelper__uget_searchParams(v_this), StaticPagesRequestHelper__uget_xslFile(v_this), l_contentType, jm_getPropertiesHashMap_0(v_this), jm_getPageContext_0(v_this));
+        if jexc != 0 {
+            break;
+        }
+        var l_success: Int64 = jm_generateAll_1__hS(ProductListingFactory__s_getInstance_1__hO(l_searchRequest), StaticPagesRequestHelper__uget_storeName(v_this));
+        if jexc != 0 {
+            break;
+        }
+        jm_email_0(v_this);
+        if jexc != 0 {
+            break;
+        }
+        if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0()))) {
+            jm_putF_3__hSOS(StaticPagesRequestHelper__uget_logUtil(v_this), l_success, v_this, jr_str(jr_lit("generateStaticPages()")));
+            if jexc != 0 {
+                break;
+            }
+        }
+        return l_success;
+    }
+    if jexc != 0 && jr_catch(jcid_Exception) {
+        var l_e: Int64 = jexc;
+        jexc = 0;
+        var l_error: Int64 = jr_str(jr_lit("Failed to generate staticpages table"));
+        if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()))) {
+            jm_put_4__hUOSU(StaticPagesRequestHelper__uget_logUtil(v_this), jgetf_EXCEPTION(StaticPagesRequestHelper__uget_commonStrings(v_this)), v_this, jr_str(jr_lit("generateStaticPages()")), l_e);
+            if jexc != 0 {
+                return 0;
+            }
+        }
+        return l_error;
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function StaticPagesRequestHelper__m_makePublic_0(v_this: Int64): Int64 {
+    while true {
+        var l_storeFrontInterface: Int64 = StoreFrontFactory__s_getInstance_1__hS(StaticPagesRequestHelper__uget_storeName(v_this));
+        if jexc != 0 {
+            break;
+        }
+        var l_fromAbPath: Int64 = AbPath__new_2(jr_concat(jm_getTestHtmlPath_0(l_storeFrontInterface), jm_getStaticPath_0(l_storeFrontInterface)), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()));
+        if jexc != 0 {
+            break;
+        }
+        var l_toAbPath: Int64 = AbPath__new_2(jr_concat(jr_concat(jr_concat(URLGLOBALS__s_getWebappPath_0(), jm_getName_0(l_storeFrontInterface)), jgetf_SEPARATOR(AbPathData__s_getInstance_0())), jm_getStaticPath_0(l_storeFrontInterface)), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()));
+        if jexc != 0 {
+            break;
+        }
+        jm_copy_2__hOO(FileUtil__s_getInstance_0(), l_fromAbPath, l_toAbPath);
+        if jexc != 0 {
+            break;
+        }
+        var l_success: Int64 = jr_str(jr_lit("Made Public"));
+        if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0()))) {
+            jm_putF_3__hSOS(StaticPagesRequestHelper__uget_logUtil(v_this), l_success, v_this, jr_str(jr_lit("makePublic()")));
+            if jexc != 0 {
+                break;
+            }
+        }
+        return l_success;
+    }
+    if jexc != 0 && jr_catch(jcid_Exception) {
+        var l_e: Int64 = jexc;
+        jexc = 0;
+        var l_error: Int64 = jr_str(jr_lit("Failed to makePublic"));
+        if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()))) {
+            jm_put_4__hUOSU(StaticPagesRequestHelper__uget_logUtil(v_this), jgetf_EXCEPTION(StaticPagesRequestHelper__uget_commonStrings(v_this)), v_this, jr_str(jr_lit("makePublic()")), l_e);
+            if jexc != 0 {
+                return 0;
+            }
+        }
+        return l_error;
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+

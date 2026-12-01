@@ -1,0 +1,84 @@
+// jpackage org.allbinary.logic.visual.transform.info
+// jclass TransformInfoHttpSearch extends TransformInfoHttp
+var TransformInfoHttpSearch__sinit: Int64 = 0;
+function TransformInfoHttpSearch__clinit(): Int64 {
+    if TransformInfoHttpSearch__sinit != 0 {
+        return 0;
+    }
+    TransformInfoHttpSearch__sinit = 1;
+    TransformInfoHttp__clinit();
+    return 0;
+}
+function TransformInfoHttpSearch__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function TransformInfoHttpSearch__init_1(v_this: Int64, p_searchRequest: Int64): Int64 {
+    var l_searchRequest: Int64 = p_searchRequest;
+    TransformInfoHttp__init_2(v_this, jm_getPropertiesHashMap_0(l_searchRequest), jm_getPageContext_0(l_searchRequest));
+    if jexc != 0 {
+        return 0;
+    }
+    TransformInfoHttpSearch__initFields(v_this);
+    if jm_getName_0(jm_getStoreFront_0(l_searchRequest)) != 0 {
+        jm_setStoreName_1__hS(v_this, jm_getName_0(jm_getStoreFront_0(l_searchRequest)));
+        if jexc != 0 {
+            return 0;
+        }
+    } else {
+        jm_setStoreName_1__hS(v_this, jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()));
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    var l_dataFileName: Int64 = jm_getXslFile_0(l_searchRequest);
+    if jexc != 0 {
+        return 0;
+    }
+    jm_setTemplateFile_1__hS(v_this, l_dataFileName);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function TransformInfoHttpSearch__new_1(p_searchRequest: Int64): Int64 {
+    TransformInfoHttpSearch__clinit();
+    var v_this: Int64 = jnew(jcid_TransformInfoHttpSearch, jsize_TransformInfoHttpSearch);
+    TransformInfoHttpSearch__init_1(v_this, p_searchRequest);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function TransformInfoHttpSearch__m_getPath_0(v_this: Int64): Int64 {
+    var l_stringBuffer: Int64 = StringMaker__new_0();
+    if jexc != 0 {
+        return 0;
+    }
+    jm_append_1__hS(l_stringBuffer, URLGLOBALS__s_getMainPath_0());
+    if jexc != 0 {
+        return 0;
+    }
+    jm_append_1__hS(l_stringBuffer, jgetf_XSLPATH(FREEBLISKET_PATH_GLOBALS__s_getInstance_0()));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_append_1__hU(l_stringBuffer, jm_getStoreName_0(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_append_1__hS(l_stringBuffer, jgetf_SEPARATOR(AbPathData__s_getInstance_0()));
+    if jexc != 0 {
+        return 0;
+    }
+    return jm_toString_0(l_stringBuffer);
+}
+function TransformInfoHttpSearch__m_getTemplateFilePath_0(v_this: Int64): Int64 {
+    return AbPath__new_2(jm_getPath_0(v_this), jm_getTemplateFile_0(v_this));
+}
+function TransformInfoHttpSearch__m_getObjectConfigFilePath_0(v_this: Int64): Int64 {
+    return AbPath__new_2(jm_getPath_0(v_this), jm_getObjectConfigFile_0(v_this));
+}
+function TransformInfoHttpSearch__m_getDataFilePath_0(v_this: Int64): Int64 {
+    return AbPath__new_2(jm_getPath_0(v_this), jm_getDataFile_0(v_this));
+}
+

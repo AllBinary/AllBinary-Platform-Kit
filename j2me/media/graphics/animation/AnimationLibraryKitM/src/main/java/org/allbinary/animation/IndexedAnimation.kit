@@ -1,0 +1,114 @@
+// jpackage org.allbinary.animation
+// jclass IndexedAnimation extends Animation implements IndexedAnimationInterface
+// jfield IndexedAnimation logUtil commonStrings animationBehaviorP
+var IndexedAnimation__sinit: Int64 = 0;
+function IndexedAnimation__clinit(): Int64 {
+    if IndexedAnimation__sinit != 0 {
+        return 0;
+    }
+    IndexedAnimation__sinit = 1;
+    Animation__clinit();
+    return 0;
+}
+function IndexedAnimation__initFields(v_this: Int64): Int64 {
+    IndexedAnimation__uset_logUtil(v_this, LogUtil__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    IndexedAnimation__uset_commonStrings(v_this, CommonStrings__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function IndexedAnimation__init_1(v_this: Int64, p_animationBehavior: Int64): Int64 {
+    var l_animationBehavior: Int64 = p_animationBehavior;
+    Animation__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    IndexedAnimation__initFields(v_this);
+    IndexedAnimation__uset_animationBehaviorP(v_this, l_animationBehavior);
+    return 0;
+}
+function IndexedAnimation__new_1(p_animationBehavior: Int64): Int64 {
+    IndexedAnimation__clinit();
+    var v_this: Int64 = jnew(jcid_IndexedAnimation, jsize_IndexedAnimation);
+    IndexedAnimation__init_1(v_this, p_animationBehavior);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function IndexedAnimation__m_getAnimationBehavior_0(v_this: Int64): Int64 {
+    return IndexedAnimation__uget_animationBehaviorP(v_this);
+}
+function IndexedAnimation__m_reset_0(v_this: Int64): Int64 {
+    jm_reset_0(IndexedAnimation__uget_animationBehaviorP(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_setFrame_1__hI(v_this, 0);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function IndexedAnimation__m_setFrame_1__pI(v_this: Int64, p_index: Int64): Int64 {
+    var l_index: Int64 = p_index;
+    return 0;
+}
+function IndexedAnimation__m_getFrame_0(v_this: Int64): Int64 {
+    return 0;
+}
+function IndexedAnimation__m_getAnimationSize_0(v_this: Int64): Int64 {
+    jthrow(Exception__new_1(jgetf_NOT_IMPLEMENTED(IndexedAnimation__uget_commonStrings(v_this))));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function IndexedAnimation__m_getSize_0(v_this: Int64): Int64 {
+    return 0;
+}
+function IndexedAnimation__m_previousFrame_0(v_this: Int64): Int64 {
+    return 0;
+}
+function IndexedAnimation__m_isLastFrame_0(v_this: Int64): Int64 {
+    if jm_getFrame_0(v_this) == ji(jm_getSize_0(v_this) - 1) {
+        return 1;
+    } else {
+        return 0;
+    }
+    return 0;
+}
+function IndexedAnimation__m_setSequence_1__pA(v_this: Int64, p_sequence: Int64): Int64 {
+    var l_sequence: Int64 = p_sequence;
+    return 0;
+}
+function IndexedAnimation__m_getSequence_0(v_this: Int64): Int64 {
+    return PrimitiveIntUtil__s_getArrayInstance_0();
+}
+function IndexedAnimation__m_setState_1__pO(v_this: Int64, p_indexedAnimation: Int64): Int64 {
+    var l_indexedAnimation: Int64 = p_indexedAnimation;
+    jm_setFrame_1__hI(v_this, jm_getFrame_0(l_indexedAnimation));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_setDx_1__hI(v_this, jm_getDx_0(l_indexedAnimation));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_setDy_1__hI(v_this, jm_getDy_0(l_indexedAnimation));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function IndexedAnimation__m_getWidth_0(v_this: Int64): Int64 {
+    return 0;
+}
+function IndexedAnimation__m_getHeight_0(v_this: Int64): Int64 {
+    return 0;
+}
+

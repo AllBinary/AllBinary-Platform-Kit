@@ -1,0 +1,68 @@
+// jpackage org.allbinary.animation.special
+// jclass SpecialAnimation extends IndexedAnimation implements SpecialAnimationInterface
+var SpecialAnimation__sinit: Int64 = 0;
+var SpecialAnimation__sv_NULL_SPECIAL_ANIMATION: Int64 = 0;
+function SpecialAnimation__sget_NULL_SPECIAL_ANIMATION(): Int64 {
+    SpecialAnimation__clinit();
+    return SpecialAnimation__sv_NULL_SPECIAL_ANIMATION;
+}
+function SpecialAnimation__sset_NULL_SPECIAL_ANIMATION(v_v: Int64): Int64 {
+    SpecialAnimation__clinit();
+    SpecialAnimation__sv_NULL_SPECIAL_ANIMATION = v_v;
+    return v_v;
+}
+function SpecialAnimation__clinit(): Int64 {
+    if SpecialAnimation__sinit != 0 {
+        return 0;
+    }
+    SpecialAnimation__sinit = 1;
+    IndexedAnimation__clinit();
+    SpecialAnimation__sv_NULL_SPECIAL_ANIMATION = SpecialAnimation__new_1(IndexedAnimationBehavior__new_2(1, 250));
+    return 0;
+}
+function SpecialAnimation__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function SpecialAnimation__s_getInstance_0(): Int64 {
+    SpecialAnimation__clinit();
+    return SpecialAnimation__sget_NULL_SPECIAL_ANIMATION();
+}
+function SpecialAnimation__init_1(v_this: Int64, p_animationBehavior: Int64): Int64 {
+    var l_animationBehavior: Int64 = p_animationBehavior;
+    IndexedAnimation__init_1(v_this, l_animationBehavior);
+    if jexc != 0 {
+        return 0;
+    }
+    SpecialAnimation__initFields(v_this);
+    return 0;
+}
+function SpecialAnimation__new_1(p_animationBehavior: Int64): Int64 {
+    SpecialAnimation__clinit();
+    var v_this: Int64 = jnew(jcid_SpecialAnimation, jsize_SpecialAnimation);
+    SpecialAnimation__init_1(v_this, p_animationBehavior);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function SpecialAnimation__m_nextFrame_0(v_this: Int64): Int64 {
+    var l_indexedAnimationBehavior: Int64 = SpecialAnimation__uget_animationBehaviorP(v_this);
+    jsetf_loopIndex(l_indexedAnimationBehavior, ji(jgetf_loopIndex(l_indexedAnimationBehavior) + 1));
+    return 0;
+}
+function SpecialAnimation__m_setLastFrame_0(v_this: Int64): Int64 {
+    return 0;
+}
+function SpecialAnimation__m_isComplete_0(v_this: Int64): Int64 {
+    return 0;
+}
+function SpecialAnimation__m_open_0(v_this: Int64): Int64 {
+    return 0;
+}
+function SpecialAnimation__m_close_0(v_this: Int64): Int64 {
+    return 0;
+}
+function SpecialAnimation__m_process_0(v_this: Int64): Int64 {
+    return 0;
+}
+

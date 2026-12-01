@@ -1,0 +1,90 @@
+// jpackage org.allbinary.logic.control.search
+// jclass TableSearchRequest extends Object
+// jfield TableSearchRequest xslFile pageName contentType keywords searchParams
+var TableSearchRequest__sinit: Int64 = 0;
+function TableSearchRequest__clinit(): Int64 {
+    if TableSearchRequest__sinit != 0 {
+        return 0;
+    }
+    TableSearchRequest__sinit = 1;
+    Object__clinit();
+    return 0;
+}
+function TableSearchRequest__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function TableSearchRequest__init_4(v_this: Int64, p_keywords: Int64, p_searchParams: Int64, p_xslFile: Int64, p_contentType: Int64): Int64 {
+    var l_keywords: Int64 = p_keywords;
+    var l_searchParams: Int64 = p_searchParams;
+    var l_xslFile: Int64 = p_xslFile;
+    var l_contentType: Int64 = p_contentType;
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    TableSearchRequest__initFields(v_this);
+    TableSearchRequest__uset_keywords(v_this, l_keywords);
+    TableSearchRequest__uset_searchParams(v_this, l_searchParams);
+    TableSearchRequest__uset_xslFile(v_this, l_xslFile);
+    TableSearchRequest__uset_pageName(v_this, TableSearchRequest__uget_pageName(v_this));
+    TableSearchRequest__uset_contentType(v_this, l_contentType);
+    return 0;
+}
+function TableSearchRequest__new_4(p_keywords: Int64, p_searchParams: Int64, p_xslFile: Int64, p_contentType: Int64): Int64 {
+    TableSearchRequest__clinit();
+    var v_this: Int64 = jnew(jcid_TableSearchRequest, jsize_TableSearchRequest);
+    TableSearchRequest__init_4(v_this, p_keywords, p_searchParams, p_xslFile, p_contentType);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function TableSearchRequest__m_setKeywords_1__pS(v_this: Int64, p_value: Int64): Int64 {
+    var l_value: Int64 = p_value;
+    TableSearchRequest__uset_keywords(v_this, l_value);
+    return 0;
+}
+function TableSearchRequest__m_setParams_1__pO(v_this: Int64, p_searchParams: Int64): Int64 {
+    var l_searchParams: Int64 = p_searchParams;
+    TableSearchRequest__uset_searchParams(v_this, l_searchParams);
+    return 0;
+}
+function TableSearchRequest__m_setXslFile_1__pS(v_this: Int64, p_value: Int64): Int64 {
+    var l_value: Int64 = p_value;
+    TableSearchRequest__uset_xslFile(v_this, l_value);
+    return 0;
+}
+function TableSearchRequest__m_setFileBaseName_1__pS(v_this: Int64, p_value: Int64): Int64 {
+    var l_value: Int64 = p_value;
+    TableSearchRequest__uset_pageName(v_this, l_value);
+    return 0;
+}
+function TableSearchRequest__m_setContentType_1__pS(v_this: Int64, p_value: Int64): Int64 {
+    var l_value: Int64 = p_value;
+    TableSearchRequest__uset_contentType(v_this, l_value);
+    return 0;
+}
+function TableSearchRequest__m_getKeywords_0(v_this: Int64): Int64 {
+    return TableSearchRequest__uget_keywords(v_this);
+}
+function TableSearchRequest__m_getParams_0(v_this: Int64): Int64 {
+    return TableSearchRequest__uget_searchParams(v_this);
+}
+function TableSearchRequest__m_getXslFile_0(v_this: Int64): Int64 {
+    var l_path: Int64 = jr_concat(jr_concat(URLGLOBALS__s_getMainPath_0(), jgetf_XSLPATH(FREEBLISKET_PATH_GLOBALS__s_getInstance_0())), TableSearchRequest__uget_xslFile(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    return l_path;
+}
+function TableSearchRequest__m_getFileBaseName_0(v_this: Int64): Int64 {
+    return TableSearchRequest__uget_pageName(v_this);
+}
+function TableSearchRequest__m_getContentType_0(v_this: Int64): Int64 {
+    return TableSearchRequest__uget_contentType(v_this);
+}
+function TableSearchRequest__m_getFileBaseNameNode_1__pO(v_this: Int64, p_document: Int64): Int64 {
+    var l_document: Int64 = p_document;
+    return ModDomHelper__s_createNameValueNodes_3__hOSO(l_document, SearchData__sget_FILENAME(), jm_getFileBaseName_0(v_this));
+}
+

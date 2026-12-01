@@ -1,0 +1,146 @@
+// jpackage org.allbinary.game.ag.ai
+// jclass NumberOnOwnGroupSequenceAIFactory extends Object
+// jfield NumberOnOwnGroupSequenceAIFactory logUtil
+var NumberOnOwnGroupSequenceAIFactory__sinit: Int64 = 0;
+function NumberOnOwnGroupSequenceAIFactory__clinit(): Int64 {
+    if NumberOnOwnGroupSequenceAIFactory__sinit != 0 {
+        return 0;
+    }
+    NumberOnOwnGroupSequenceAIFactory__sinit = 1;
+    Object__clinit();
+    return 0;
+}
+function NumberOnOwnGroupSequenceAIFactory__initFields(v_this: Int64): Int64 {
+    NumberOnOwnGroupSequenceAIFactory__uset_logUtil(v_this, LogUtil__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function NumberOnOwnGroupSequenceAIFactory__init_0(v_this: Int64): Int64 {
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return NumberOnOwnGroupSequenceAIFactory__initFields(v_this);
+}
+function NumberOnOwnGroupSequenceAIFactory__new_0(): Int64 {
+    NumberOnOwnGroupSequenceAIFactory__clinit();
+    var v_this: Int64 = jnew(jcid_NumberOnOwnGroupSequenceAIFactory, jsize_NumberOnOwnGroupSequenceAIFactory);
+    NumberOnOwnGroupSequenceAIFactory__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function NumberOnOwnGroupSequenceAIFactory__m_getInstance_4__pOAOO(v_this: Int64, p_hashtable: Int64, p_artificialIntelligenceInterface: Int64, p_ownerLayerInterface: Int64, p_gameInput: Int64): Int64 {
+    var l_hashtable: Int64 = p_hashtable;
+    var l_artificialIntelligenceInterface: Int64 = p_artificialIntelligenceInterface;
+    var l_ownerLayerInterface: Int64 = p_ownerLayerInterface;
+    var l_gameInput: Int64 = p_gameInput;
+    var l_integerArray: Int64 = jgetf_NUMBER_ON_SAME_TEAM_SEQUENCE(NumberInSameGroupSequence__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    var l_list: Int64 = BasicArrayListD__new_0();
+    if jexc != 0 {
+        return 0;
+    }
+    {
+        var l_index: Int64 = 0;
+        var v_jfirst_N71220: Bool = true;
+        while true {
+            if !v_jfirst_N71220 {
+                l_index = ji(l_index + 1);
+            }
+            v_jfirst_N71220 = false;
+            if !(l_index < jr_alen(l_integerArray)) {
+                break;
+            }
+            var l_integerCanBeNull: Int64 = jm_get_1__hO(l_hashtable, jr_aget(l_integerArray, l_index));
+            if jexc != 0 {
+                break;
+            }
+            if l_integerCanBeNull == 0 {
+                break;
+            }
+            jm_add_1__hO(l_list, l_integerCanBeNull);
+            if jexc != 0 {
+                break;
+            }
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    var l_stringBuffer: Int64 = StringMaker__new_0();
+    if jexc != 0 {
+        return 0;
+    }
+    jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("Total AI Properties: ")));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_appendint_1__hI(l_stringBuffer, jm_size_0(l_list));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_append_1__hS(l_stringBuffer, jr_str(jr_lit(" == Total AI: ")));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_appendint_1__hI(l_stringBuffer, jr_alen(l_artificialIntelligenceInterface));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_append_1__hS(l_stringBuffer, jr_str(jr_lit(" + 1")));
+    if jexc != 0 {
+        return 0;
+    }
+    var l_commonStrings: Int64 = CommonStrings__s_getInstance_0();
+    if jexc != 0 {
+        return 0;
+    }
+    jm_putF_3__hSOS(NumberOnOwnGroupSequenceAIFactory__uget_logUtil(v_this), jm_toString_0(l_stringBuffer), v_this, jgetf_GET_INSTANCE(l_commonStrings));
+    if jexc != 0 {
+        return 0;
+    }
+    if ji(jr_alen(l_artificialIntelligenceInterface) - 1) > jm_size_0(l_list) {
+        jthrow(Exception__new_1(jr_str(jr_lit("Not enough AI properties."))));
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    if ji(jr_alen(l_artificialIntelligenceInterface) - 1) < jm_size_0(l_list) {
+        jthrow(Exception__new_1(jr_str(jr_lit("Too Many AI properties."))));
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    var l_numberOnSameTeam: Int64 = jr_newArray(jm_size_0(l_list));
+    if jexc != 0 {
+        return 0;
+    }
+    {
+        var l_index_d1: Int64 = 0;
+        var v_jfirst_N71984: Bool = true;
+        while true {
+            if !v_jfirst_N71984 {
+                l_index_d1 = ji(l_index_d1 + 1);
+            }
+            v_jfirst_N71984 = false;
+            if !(l_index_d1 < jr_alen(l_numberOnSameTeam)) {
+                break;
+            }
+            jr_aset(l_numberOnSameTeam, l_index_d1, jr_aget(jgetf_objectArray(l_list), l_index_d1));
+            if jexc != 0 {
+                break;
+            }
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return NumberOnOwnGroupSequenceAI__new_4(l_numberOnSameTeam, l_artificialIntelligenceInterface, l_ownerLayerInterface, l_gameInput);
+}
+

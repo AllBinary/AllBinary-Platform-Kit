@@ -1,0 +1,90 @@
+// jpackage org.allbinary.graphics.draw
+// jclass CanvasDrawLineString extends Object implements UpdateMyFontInterface
+// jfield CanvasDrawLineString drawStringUtil myFontProcessor x y fontHeight
+var CanvasDrawLineString__sinit: Int64 = 0;
+var CanvasDrawLineString__sv_NULL_CANVAS_DRAW_LINE_STRING: Int64 = 0;
+function CanvasDrawLineString__sget_NULL_CANVAS_DRAW_LINE_STRING(): Int64 {
+    CanvasDrawLineString__clinit();
+    return CanvasDrawLineString__sv_NULL_CANVAS_DRAW_LINE_STRING;
+}
+function CanvasDrawLineString__sset_NULL_CANVAS_DRAW_LINE_STRING(v_v: Int64): Int64 {
+    CanvasDrawLineString__clinit();
+    CanvasDrawLineString__sv_NULL_CANVAS_DRAW_LINE_STRING = v_v;
+    return v_v;
+}
+function CanvasDrawLineString__clinit(): Int64 {
+    if CanvasDrawLineString__sinit != 0 {
+        return 0;
+    }
+    CanvasDrawLineString__sinit = 1;
+    Object__clinit();
+    CanvasDrawLineString__sv_NULL_CANVAS_DRAW_LINE_STRING = CanvasDrawLineString__new_2(0, 0);
+    return 0;
+}
+function CanvasDrawLineString__initFields(v_this: Int64): Int64 {
+    CanvasDrawLineString__uset_drawStringUtil(v_this, DrawStringUtil__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    CanvasDrawLineString__uset_myFontProcessor(v_this, UpdateMyFontProcessor__new_1(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    CanvasDrawLineString__uset_fontHeight(v_this, 0);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function CanvasDrawLineString__init_2(v_this: Int64, p_x: Int64, p_y: Int64): Int64 {
+    var l_x: Int64 = p_x;
+    var l_y: Int64 = p_y;
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    CanvasDrawLineString__initFields(v_this);
+    CanvasDrawLineString__uset_x(v_this, l_x);
+    CanvasDrawLineString__uset_y(v_this, l_y);
+    return 0;
+}
+function CanvasDrawLineString__new_2(p_x: Int64, p_y: Int64): Int64 {
+    CanvasDrawLineString__clinit();
+    var v_this: Int64 = jnew(jcid_CanvasDrawLineString, jsize_CanvasDrawLineString);
+    CanvasDrawLineString__init_2(v_this, p_x, p_y);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function CanvasDrawLineString__m_updateMeasurement_1__pO(v_this: Int64, p_graphics: Int64): Int64 {
+    var l_graphics: Int64 = p_graphics;
+    var l_font: Int64 = jm_getFont_0(l_graphics);
+    if jexc != 0 {
+        return 0;
+    }
+    CanvasDrawLineString__uset_fontHeight(v_this, jm_getHeight_0(l_font));
+    if jexc != 0 {
+        return 0;
+    }
+    CanvasDrawLineString__uset_myFontProcessor(v_this, MyFontProcessor__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function CanvasDrawLineString__m_paint_3__pOSI(v_this: Int64, p_graphics: Int64, p_string: Int64, p_line: Int64): Int64 {
+    var l_graphics: Int64 = p_graphics;
+    var l_string: Int64 = p_string;
+    var l_line: Int64 = p_line;
+    jm_process_1__hO(CanvasDrawLineString__uget_myFontProcessor(v_this), l_graphics);
+    if jexc != 0 {
+        return 0;
+    }
+    jm_drawCenterString_6__hOSIIII(CanvasDrawLineString__uget_drawStringUtil(v_this), l_graphics, l_string, 0, jm_length_0(l_string), CanvasDrawLineString__uget_x(v_this), ji(CanvasDrawLineString__uget_y(v_this) + ji(l_line * CanvasDrawLineString__uget_fontHeight(v_this))));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+

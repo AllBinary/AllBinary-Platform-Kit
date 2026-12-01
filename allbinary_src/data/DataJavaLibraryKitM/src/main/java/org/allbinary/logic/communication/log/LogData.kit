@@ -1,0 +1,56 @@
+// jpackage org.allbinary.logic.communication.log
+// jclass LogData extends Object
+// jfield LogData MAX extension backupFileExt ALLBINARY NAME DESCRIPTION
+var LogData__sinit: Int64 = 0;
+function LogData__clinit(): Int64 {
+    if LogData__sinit != 0 {
+        return 0;
+    }
+    LogData__sinit = 1;
+    Object__clinit();
+    return 0;
+}
+function LogData__initFields(v_this: Int64): Int64 {
+    LogData__uset_MAX(v_this, 5000000);
+    if jexc != 0 {
+        return 0;
+    }
+    LogData__uset_extension(v_this, jr_str(jr_lit("log")));
+    if jexc != 0 {
+        return 0;
+    }
+    LogData__uset_backupFileExt(v_this, jr_concat(jr_concat(jr_concat(jgetf_EXTENSION_SEP(AbPathData__s_getInstance_0()), jr_str(jr_lit("bak"))), jgetf_EXTENSION_SEP(AbPathData__s_getInstance_0())), jr_str(jr_lit("txt"))));
+    if jexc != 0 {
+        return 0;
+    }
+    LogData__uset_ALLBINARY(v_this, jr_str(jr_lit("allbinary")));
+    if jexc != 0 {
+        return 0;
+    }
+    LogData__uset_NAME(v_this, jr_str(jr_lit("LOG_NAME")));
+    if jexc != 0 {
+        return 0;
+    }
+    LogData__uset_DESCRIPTION(v_this, jr_str(jr_lit("LOG_DESCRIPTION")));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function LogData__init_0(v_this: Int64): Int64 {
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return LogData__initFields(v_this);
+}
+function LogData__new_0(): Int64 {
+    LogData__clinit();
+    var v_this: Int64 = jnew(jcid_LogData, jsize_LogData);
+    LogData__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+

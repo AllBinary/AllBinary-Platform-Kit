@@ -1,0 +1,120 @@
+// jpackage org.allbinary.graphics
+// jclass Rectangle extends Object
+// jfield Rectangle point width height
+var Rectangle__sinit: Int64 = 0;
+function Rectangle__clinit(): Int64 {
+    if Rectangle__sinit != 0 {
+        return 0;
+    }
+    Rectangle__sinit = 1;
+    Object__clinit();
+    return 0;
+}
+function Rectangle__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function Rectangle__init_3(v_this: Int64, p_point: Int64, p_width: Int64, p_height: Int64): Int64 {
+    var l_point: Int64 = p_point;
+    var l_width: Int64 = p_width;
+    var l_height: Int64 = p_height;
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    Rectangle__initFields(v_this);
+    Rectangle__uset_point(v_this, l_point);
+    Rectangle__uset_width(v_this, l_width);
+    Rectangle__uset_height(v_this, l_height);
+    return 0;
+}
+function Rectangle__new_3(p_point: Int64, p_width: Int64, p_height: Int64): Int64 {
+    Rectangle__clinit();
+    var v_this: Int64 = jnew(jcid_Rectangle, jsize_Rectangle);
+    Rectangle__init_3(v_this, p_point, p_width, p_height);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function Rectangle__m_getPoint_0(v_this: Int64): Int64 {
+    return Rectangle__uget_point(v_this);
+}
+function Rectangle__m_setPoint_1__pO(v_this: Int64, p_point: Int64): Int64 {
+    var l_point: Int64 = p_point;
+    Rectangle__uset_point(v_this, l_point);
+    return 0;
+}
+function Rectangle__m_getMaxX_0(v_this: Int64): Int64 {
+    return ji(jm_getX_0(Rectangle__uget_point(v_this)) + Rectangle__uget_width(v_this));
+}
+function Rectangle__m_getMaxY_0(v_this: Int64): Int64 {
+    return ji(jm_getY_0(Rectangle__uget_point(v_this)) + Rectangle__uget_height(v_this));
+}
+function Rectangle__m_getWidth_0(v_this: Int64): Int64 {
+    return Rectangle__uget_width(v_this);
+}
+function Rectangle__m_setWidth_1__pI(v_this: Int64, p_width: Int64): Int64 {
+    var l_width: Int64 = p_width;
+    Rectangle__uset_width(v_this, l_width);
+    return 0;
+}
+function Rectangle__m_getHeight_0(v_this: Int64): Int64 {
+    return Rectangle__uget_height(v_this);
+}
+function Rectangle__m_setHeight_1__pI(v_this: Int64, p_height: Int64): Int64 {
+    var l_height: Int64 = p_height;
+    Rectangle__uset_height(v_this, l_height);
+    return 0;
+}
+function Rectangle__m_toString_0(v_this: Int64): Int64 {
+    var l_stringBuffer: Int64 = StringMaker__new_0();
+    if jexc != 0 {
+        return 0;
+    }
+    jm_append_1__hS(l_stringBuffer, jm_toString_0(jm_getPoint_0(v_this)));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_append_1__hS(l_stringBuffer, jgetf_SPACE(CommonSeps__s_getInstance_0()));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_append_1__hS(l_stringBuffer, jgetf_WIDTH_LABEL(CommonLabels__s_getInstance_0()));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_appendint_1__hI(l_stringBuffer, jm_getWidth_0(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_append_1__hS(l_stringBuffer, jgetf_SPACE(CommonSeps__s_getInstance_0()));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_append_1__hS(l_stringBuffer, jgetf_HEIGHT_LABEL(CommonLabels__s_getInstance_0()));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_appendint_1__hI(l_stringBuffer, jm_getHeight_0(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_append_1__hS(l_stringBuffer, jr_str(jr_lit(" MaxX: ")));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_appendint_1__hI(l_stringBuffer, jm_getMaxX_0(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_append_1__hS(l_stringBuffer, jr_str(jr_lit(" MaxY: ")));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_appendint_1__hI(l_stringBuffer, jm_getMaxY_0(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    return jm_toString_0(l_stringBuffer);
+}
+

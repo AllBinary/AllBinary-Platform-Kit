@@ -1,0 +1,87 @@
+// jpackage org.allbinary.graphics.displayable.screen
+// jclass WebCommandProcessor extends Object
+// jfield WebCommandProcessor logUtil aboutCommandProcessor list
+var WebCommandProcessor__sinit: Int64 = 0;
+var WebCommandProcessor__sv_instance: Int64 = 0;
+function WebCommandProcessor__sget_instance(): Int64 {
+    WebCommandProcessor__clinit();
+    return WebCommandProcessor__sv_instance;
+}
+function WebCommandProcessor__sset_instance(v_v: Int64): Int64 {
+    WebCommandProcessor__clinit();
+    WebCommandProcessor__sv_instance = v_v;
+    return v_v;
+}
+function WebCommandProcessor__clinit(): Int64 {
+    if WebCommandProcessor__sinit != 0 {
+        return 0;
+    }
+    WebCommandProcessor__sinit = 1;
+    Object__clinit();
+    WebCommandProcessor__sv_instance = WebCommandProcessor__new_0();
+    return 0;
+}
+function WebCommandProcessor__initFields(v_this: Int64): Int64 {
+    WebCommandProcessor__uset_logUtil(v_this, LogUtil__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    WebCommandProcessor__uset_aboutCommandProcessor(v_this, AboutCommandProcessor__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    WebCommandProcessor__uset_list(v_this, BasicArrayListD__new_0());
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function WebCommandProcessor__init_0(v_this: Int64): Int64 {
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return WebCommandProcessor__initFields(v_this);
+}
+function WebCommandProcessor__new_0(): Int64 {
+    WebCommandProcessor__clinit();
+    var v_this: Int64 = jnew(jcid_WebCommandProcessor, jsize_WebCommandProcessor);
+    WebCommandProcessor__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function WebCommandProcessor__s_getInstance_0(): Int64 {
+    WebCommandProcessor__clinit();
+    return WebCommandProcessor__sget_instance();
+}
+function WebCommandProcessor__m_process_3__pOOO(v_this: Int64, p_midletCommandListener: Int64, p_command: Int64, p_canvas: Int64): Int64 {
+    var l_midletCommandListener: Int64 = p_midletCommandListener;
+    var l_command: Int64 = p_command;
+    var l_canvas: Int64 = p_canvas;
+    while true {
+        jm_removeAt_1__hI(WebCommandProcessor__uget_list(v_this), 0);
+        if jexc != 0 {
+            break;
+        }
+        break;
+    }
+    if jexc != 0 && jr_catch(jcid_Exception) {
+        var l_e: Int64 = jexc;
+        jexc = 0;
+        var l_commonStrings: Int64 = CommonStrings__s_getInstance_0();
+        if jexc != 0 {
+            return 0;
+        }
+        jm_put_4__hSOSU(WebCommandProcessor__uget_logUtil(v_this), jgetf_EXCEPTION(l_commonStrings), v_this, jgetf_PROCESS(l_commonStrings), l_e);
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+

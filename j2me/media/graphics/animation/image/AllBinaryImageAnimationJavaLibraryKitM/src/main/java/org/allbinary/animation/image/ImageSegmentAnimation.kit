@@ -1,0 +1,125 @@
+// jpackage org.allbinary.animation.image
+// jclass ImageSegmentAnimation extends ImageAnimation
+// jfield ImageSegmentAnimation startX startY drawWidth drawHeight circularIndexUtil sequenceArray
+var ImageSegmentAnimation__sinit: Int64 = 0;
+function ImageSegmentAnimation__clinit(): Int64 {
+    if ImageSegmentAnimation__sinit != 0 {
+        return 0;
+    }
+    ImageSegmentAnimation__sinit = 1;
+    ImageAnimation__clinit();
+    return 0;
+}
+function ImageSegmentAnimation__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function ImageSegmentAnimation__init_3(v_this: Int64, p_image: Int64, p_sequenceArray: Int64, p_animationBehavior: Int64): Int64 {
+    var l_image: Int64 = p_image;
+    var l_sequenceArray: Int64 = p_sequenceArray;
+    var l_animationBehavior: Int64 = p_animationBehavior;
+    ImageAnimation__init_2(v_this, l_image, l_animationBehavior);
+    if jexc != 0 {
+        return 0;
+    }
+    ImageSegmentAnimation__initFields(v_this);
+    ImageSegmentAnimation__uset_startX(v_this, 0);
+    ImageSegmentAnimation__uset_startY(v_this, 0);
+    ImageSegmentAnimation__uset_drawWidth(v_this, jm_getWidth_0(jm_getImage_0(v_this)));
+    if jexc != 0 {
+        return 0;
+    }
+    ImageSegmentAnimation__uset_drawHeight(v_this, jm_getHeight_0(jm_getImage_0(v_this)));
+    if jexc != 0 {
+        return 0;
+    }
+    ImageSegmentAnimation__uset_circularIndexUtil(v_this, CircularIndexUtil__s_createInstance_1__hI(ImageSegmentAnimation__uget_drawHeight(v_this)));
+    if jexc != 0 {
+        return 0;
+    }
+    ImageSegmentAnimation__uset_sequenceArray(v_this, l_sequenceArray);
+    return 0;
+}
+function ImageSegmentAnimation__new_3(p_image: Int64, p_sequenceArray: Int64, p_animationBehavior: Int64): Int64 {
+    ImageSegmentAnimation__clinit();
+    var v_this: Int64 = jnew(jcid_ImageSegmentAnimation, jsize_ImageSegmentAnimation);
+    ImageSegmentAnimation__init_3(v_this, p_image, p_sequenceArray, p_animationBehavior);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function ImageSegmentAnimation__m_nextFrame_0(v_this: Int64): Int64 {
+    jm_next_0(ImageSegmentAnimation__uget_circularIndexUtil(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function ImageSegmentAnimation__m_previousFrame_0(v_this: Int64): Int64 {
+    jm_previous_0(ImageSegmentAnimation__uget_circularIndexUtil(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function ImageSegmentAnimation__m_setFrame_1__pI(v_this: Int64, p_index: Int64): Int64 {
+    var l_index: Int64 = p_index;
+    jm_setIndex_1__hI(ImageSegmentAnimation__uget_circularIndexUtil(v_this), l_index);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function ImageSegmentAnimation__m_getFrame_0(v_this: Int64): Int64 {
+    return jm_getIndex_0(ImageSegmentAnimation__uget_circularIndexUtil(v_this));
+}
+function ImageSegmentAnimation__m_getSize_0(v_this: Int64): Int64 {
+    return jm_getSize_0(ImageSegmentAnimation__uget_circularIndexUtil(v_this));
+}
+function ImageSegmentAnimation__m_setSequence_1__pA(v_this: Int64, p_sequenceArray: Int64): Int64 {
+    var l_sequenceArray: Int64 = p_sequenceArray;
+    ImageSegmentAnimation__uset_sequenceArray(v_this, l_sequenceArray);
+    return 0;
+}
+function ImageSegmentAnimation__m_getSequence_0(v_this: Int64): Int64 {
+    return ImageSegmentAnimation__uget_sequenceArray(v_this);
+}
+function ImageSegmentAnimation__m_paintXY_3__pOII(v_this: Int64, p_graphics: Int64, p_x: Int64, p_y: Int64): Int64 {
+    var l_graphics: Int64 = p_graphics;
+    var l_x: Int64 = p_x;
+    var l_y: Int64 = p_y;
+    return 0;
+}
+function ImageSegmentAnimation__m_getStartX_0(v_this: Int64): Int64 {
+    return ImageSegmentAnimation__uget_startX(v_this);
+}
+function ImageSegmentAnimation__m_setStartX_1__pI(v_this: Int64, p_startX: Int64): Int64 {
+    var l_startX: Int64 = p_startX;
+    ImageSegmentAnimation__uset_startX(v_this, l_startX);
+    return 0;
+}
+function ImageSegmentAnimation__m_getStartY_0(v_this: Int64): Int64 {
+    return ImageSegmentAnimation__uget_startY(v_this);
+}
+function ImageSegmentAnimation__m_setStartY_1__pI(v_this: Int64, p_startY: Int64): Int64 {
+    var l_startY: Int64 = p_startY;
+    ImageSegmentAnimation__uset_startY(v_this, l_startY);
+    return 0;
+}
+function ImageSegmentAnimation__m_getDrawWidth_0(v_this: Int64): Int64 {
+    return ImageSegmentAnimation__uget_drawWidth(v_this);
+}
+function ImageSegmentAnimation__m_setDrawWidth_1__pI(v_this: Int64, p_drawWidth: Int64): Int64 {
+    var l_drawWidth: Int64 = p_drawWidth;
+    ImageSegmentAnimation__uset_drawWidth(v_this, l_drawWidth);
+    return 0;
+}
+function ImageSegmentAnimation__m_getDrawHeight_0(v_this: Int64): Int64 {
+    return ImageSegmentAnimation__uget_drawHeight(v_this);
+}
+function ImageSegmentAnimation__m_setDrawHeight_1__pI(v_this: Int64, p_drawHeight: Int64): Int64 {
+    var l_drawHeight: Int64 = p_drawHeight;
+    ImageSegmentAnimation__uset_drawHeight(v_this, l_drawHeight);
+    return 0;
+}
+

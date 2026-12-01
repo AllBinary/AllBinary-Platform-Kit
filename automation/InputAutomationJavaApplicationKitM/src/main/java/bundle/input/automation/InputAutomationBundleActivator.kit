@@ -1,0 +1,144 @@
+// jpackage bundle.input.automation
+// jclass InputAutomationBundleActivator extends Object implements BundleActivator InputAutomationBundleActivatorListenerInterface
+// jfield InputAutomationBundleActivator logUtil commonStrings
+var InputAutomationBundleActivator__sinit: Int64 = 0;
+var InputAutomationBundleActivator__sv_moduleManagementThread: Int64 = 0;
+function InputAutomationBundleActivator__sget_moduleManagementThread(): Int64 {
+    InputAutomationBundleActivator__clinit();
+    return InputAutomationBundleActivator__sv_moduleManagementThread;
+}
+function InputAutomationBundleActivator__sset_moduleManagementThread(v_v: Int64): Int64 {
+    InputAutomationBundleActivator__clinit();
+    InputAutomationBundleActivator__sv_moduleManagementThread = v_v;
+    return v_v;
+}
+var InputAutomationBundleActivator__sv_bundleContext: Int64 = 0;
+function InputAutomationBundleActivator__sget_bundleContext(): Int64 {
+    InputAutomationBundleActivator__clinit();
+    return InputAutomationBundleActivator__sv_bundleContext;
+}
+function InputAutomationBundleActivator__sset_bundleContext(v_v: Int64): Int64 {
+    InputAutomationBundleActivator__clinit();
+    InputAutomationBundleActivator__sv_bundleContext = v_v;
+    return v_v;
+}
+function InputAutomationBundleActivator__clinit(): Int64 {
+    if InputAutomationBundleActivator__sinit != 0 {
+        return 0;
+    }
+    InputAutomationBundleActivator__sinit = 1;
+    Object__clinit();
+    return 0;
+}
+function InputAutomationBundleActivator__initFields(v_this: Int64): Int64 {
+    InputAutomationBundleActivator__uset_logUtil(v_this, LogUtil__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    InputAutomationBundleActivator__uset_commonStrings(v_this, CommonStrings__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function InputAutomationBundleActivator__init_0(v_this: Int64): Int64 {
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return InputAutomationBundleActivator__initFields(v_this);
+}
+function InputAutomationBundleActivator__new_0(): Int64 {
+    InputAutomationBundleActivator__clinit();
+    var v_this: Int64 = jnew(jcid_InputAutomationBundleActivator, jsize_InputAutomationBundleActivator);
+    InputAutomationBundleActivator__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function InputAutomationBundleActivator__s_getBundleContext_0(): Int64 {
+    InputAutomationBundleActivator__clinit();
+    return InputAutomationBundleActivator__sget_bundleContext();
+}
+function InputAutomationBundleActivator__m_start_1__pO(v_this: Int64, p_bundleContext: Int64): Int64 {
+    var l_bundleContext: Int64 = p_bundleContext;
+    while true {
+        jm_putF_3__hSOS(InputAutomationBundleActivator__uget_logUtil(v_this), jgetf_START(InputAutomationBundleActivator__uget_commonStrings(v_this)), v_this, jgetf_START(InputAutomationBundleActivator__uget_commonStrings(v_this)));
+        if jexc != 0 {
+            break;
+        }
+        InputAutomationBundleActivator__uset_bundleContext(v_this, l_bundleContext);
+        InputAutomationBundleActivator__sset_moduleManagementThread(Thread__new_1(InputAutomationNewBundleRunnable__new_1(v_this)));
+        if jexc != 0 {
+            break;
+        }
+        jm_start_0(InputAutomationBundleActivator__sget_moduleManagementThread());
+        if jexc != 0 {
+            break;
+        }
+        InputAutomationJFrame__s_create_1__hO(v_this);
+        if jexc != 0 {
+            break;
+        }
+        break;
+    }
+    if jexc != 0 && jr_catch(jcid_Exception) {
+        var l_e: Int64 = jexc;
+        jexc = 0;
+        jm_put_4__hSOSU(InputAutomationBundleActivator__uget_logUtil(v_this), jgetf_EXCEPTION(InputAutomationBundleActivator__uget_commonStrings(v_this)), v_this, jgetf_START(InputAutomationBundleActivator__uget_commonStrings(v_this)), l_e);
+        if jexc != 0 {
+            return 0;
+        }
+        jthrow(l_e);
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function InputAutomationBundleActivator__m_registerAsService_0(v_this: Int64): Int64 {
+    OSGIActivatorUtil__s_registerAsService_3__hOUS(jm_getBundleContext_0(v_this), InputAutomationServiceFactory__s_getInstance_0(), jm_getName_0(jr_str(jr_lit("InputAutomationConfigurationModuleChangeListener"))));
+    if jexc != 0 {
+        return 0;
+    }
+    OSGIActivatorUtil__s_registerAsService_3__hOUS(jm_getBundleContext_0(v_this), InputAutomationServiceFactory__s_getInstance_0(), jm_getName_0(jr_str(jr_lit("InputAutomationRobotChangeListener"))));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function InputAutomationBundleActivator__m_useServices_0(v_this: Int64): Int64 {
+    jm_process_0(InputAutomationRobotServiceConsumer__new_1(jm_getBundleContext_0(v_this)));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_process_0(InputAutomationModuleServiceConsumer__new_1(jm_getBundleContext_0(v_this)));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function InputAutomationBundleActivator__m_stop_1__pO(v_this: Int64, p_context: Int64): Int64 {
+    var l_context: Int64 = p_context;
+    jm_putF_3__hSOS(InputAutomationBundleActivator__uget_logUtil(v_this), jgetf_START(InputAutomationBundleActivator__uget_commonStrings(v_this)), v_this, jr_str(jr_lit("stop")));
+    if jexc != 0 {
+        return 0;
+    }
+    if InputAutomationJFrame__s_getInstance_0() != 0 {
+        InputAutomationJFrame__s_destroy_0();
+        if jexc != 0 {
+            return 0;
+        }
+    } else {
+        jm_putF_3__hSOS(InputAutomationBundleActivator__uget_logUtil(v_this), jr_str(jr_lit("Nothing to stop")), v_this, jr_str(jr_lit("stop")));
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    return 0;
+}
+

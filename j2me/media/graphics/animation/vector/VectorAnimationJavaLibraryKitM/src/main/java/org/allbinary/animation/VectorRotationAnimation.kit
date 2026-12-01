@@ -1,0 +1,87 @@
+// jpackage org.allbinary.animation
+// jclass VectorRotationAnimation extends VectorBaseRotationAnimation
+var VectorRotationAnimation__sinit: Int64 = 0;
+function VectorRotationAnimation__clinit(): Int64 {
+    if VectorRotationAnimation__sinit != 0 {
+        return 0;
+    }
+    VectorRotationAnimation__sinit = 1;
+    VectorBaseRotationAnimation__clinit();
+    return 0;
+}
+function VectorRotationAnimation__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function VectorRotationAnimation__init_3(v_this: Int64, p_currentPoints: Int64, p_basicColor: Int64, p_animationBehavior: Int64): Int64 {
+    var l_currentPoints: Int64 = p_currentPoints;
+    var l_basicColor: Int64 = p_basicColor;
+    var l_animationBehavior: Int64 = p_animationBehavior;
+    VectorBaseRotationAnimation__init_4(v_this, AngleInfo__s_getInstance_1__hI(jr_i16(jidiv(jgetf_TOTAL_ANGLE(AngleFactory__s_getInstance_0()), jr_alen(l_currentPoints)))), l_currentPoints, l_basicColor, l_animationBehavior);
+    if jexc != 0 {
+        return 0;
+    }
+    VectorRotationAnimation__initFields(v_this);
+    jm_adjustAngle_1__hI(VectorRotationAnimation__uget_angleInfo(v_this), jm_getFrame_0(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function VectorRotationAnimation__new_3(p_currentPoints: Int64, p_basicColor: Int64, p_animationBehavior: Int64): Int64 {
+    VectorRotationAnimation__clinit();
+    var v_this: Int64 = jnew(jcid_VectorRotationAnimation, jsize_VectorRotationAnimation);
+    VectorRotationAnimation__init_3(v_this, p_currentPoints, p_basicColor, p_animationBehavior);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function VectorRotationAnimation__m_setFrameByDirection_1__pO(v_this: Int64, p_direction: Int64): Int64 {
+    var l_direction: Int64 = p_direction;
+    var l_angle: Int64 = jm_getFrameAngle_1__hO(VectorRotationAnimation__uget_directionUtil(v_this), l_direction);
+    if jexc != 0 {
+        return 0;
+    }
+    jm_adjustFrameToAngle_1__hO(v_this, l_angle);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function VectorRotationAnimation__m_setFrameToAngle_1__pO(v_this: Int64, p_angle: Int64): Int64 {
+    var l_angle: Int64 = p_angle;
+    jm_adjustFrameToAngle_1__hO(v_this, l_angle);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function VectorRotationAnimation__m_setFrame_1__pI(v_this: Int64, p_index: Int64): Int64 {
+    var l_index: Int64 = p_index;
+    VectorBaseRotationAnimation__m_setFrame_1__hI(v_this, l_index);
+    if jexc != 0 {
+        return 0;
+    }
+    jm_adjustAngle_1__hI(VectorRotationAnimation__uget_angleInfo(v_this), jm_getFrame_0(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function VectorRotationAnimation__m_adjustFrame_1__pI(v_this: Int64, p_newAngle: Int64): Int64 {
+    var l_newAngle: Int64 = p_newAngle;
+    jm_setFrame_1__hI(v_this, jm_getFrameForAngle_2__hII(VectorRotationAnimation__uget_frameUtil(v_this), l_newAngle, jm_getAngleIncrement_0(jm_getAngleIncrementInfo_0(VectorRotationAnimation__uget_angleInfo(v_this)))));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function VectorRotationAnimation__m_adjustFrameToAngle_1__pO(v_this: Int64, p_newAngle: Int64): Int64 {
+    var l_newAngle: Int64 = p_newAngle;
+    jm_adjustFrame_1__hI(v_this, jm_getValue_0(l_newAngle));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+

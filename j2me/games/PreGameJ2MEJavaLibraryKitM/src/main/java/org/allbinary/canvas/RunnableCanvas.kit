@@ -1,0 +1,383 @@
+// jpackage org.allbinary.canvas
+// jclass RunnableCanvas extends MyCanvas implements RunnableInterface
+// jfield RunnableCanvas nullUtil stdUtil systemWrapper tsUtil thread currentThread running loopTimeHelper runnableCanvasRefreshHelper commonLabels threadObjectUtil SET_RUNNING IS_RUNNING THREAD NOT_EQUAL PAUSE_SLEEP START_PAUSE END_PAUSE PROCESS_LOOP_SLEEP pauseWait notified
+var RunnableCanvas__sinit: Int64 = 0;
+function RunnableCanvas__clinit(): Int64 {
+    if RunnableCanvas__sinit != 0 {
+        return 0;
+    }
+    RunnableCanvas__sinit = 1;
+    MyCanvas__clinit();
+    return 0;
+}
+function RunnableCanvas__initFields(v_this: Int64): Int64 {
+    RunnableCanvas__uset_nullUtil(v_this, NullUtil__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    RunnableCanvas__uset_stdUtil(v_this, StdUtil__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    RunnableCanvas__uset_systemWrapper(v_this, ABSystemWrapper__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    RunnableCanvas__uset_tsUtil(v_this, TsUtil__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    RunnableCanvas__uset_thread(v_this, NullThread__sget_NULL_THREAD());
+    if jexc != 0 {
+        return 0;
+    }
+    RunnableCanvas__uset_currentThread(v_this, NullThread__sget_NULL_THREAD());
+    if jexc != 0 {
+        return 0;
+    }
+    RunnableCanvas__uset_loopTimeHelper(v_this, TimeDelayHelper__new_1(jgetf_WAIT(NullWaitGameRunnable__s_getInstance_0())));
+    if jexc != 0 {
+        return 0;
+    }
+    RunnableCanvas__uset_runnableCanvasRefreshHelper(v_this, Processor__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    RunnableCanvas__uset_commonLabels(v_this, CommonLabels__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    RunnableCanvas__uset_threadObjectUtil(v_this, ThreadObjectUtil__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    RunnableCanvas__uset_SET_RUNNING(v_this, jr_str(jr_lit("setRunning")));
+    if jexc != 0 {
+        return 0;
+    }
+    RunnableCanvas__uset_IS_RUNNING(v_this, jr_str(jr_lit("isRunning")));
+    if jexc != 0 {
+        return 0;
+    }
+    RunnableCanvas__uset_THREAD(v_this, jr_str(jr_lit("Thread: ")));
+    if jexc != 0 {
+        return 0;
+    }
+    RunnableCanvas__uset_NOT_EQUAL(v_this, jr_str(jr_lit(" != ")));
+    if jexc != 0 {
+        return 0;
+    }
+    RunnableCanvas__uset_PAUSE_SLEEP(v_this, jr_str(jr_lit("pause sleep")));
+    if jexc != 0 {
+        return 0;
+    }
+    RunnableCanvas__uset_START_PAUSE(v_this, jr_str(jr_lit("start pause - game thread sleep at: ")));
+    if jexc != 0 {
+        return 0;
+    }
+    RunnableCanvas__uset_END_PAUSE(v_this, jr_str(jr_lit("end pause - game thread sleep at: ")));
+    if jexc != 0 {
+        return 0;
+    }
+    RunnableCanvas__uset_PROCESS_LOOP_SLEEP(v_this, jr_str(jr_lit("processLoopSleep")));
+    if jexc != 0 {
+        return 0;
+    }
+    RunnableCanvas__uset_pauseWait(v_this, 0);
+    if jexc != 0 {
+        return 0;
+    }
+    RunnableCanvas__uset_notified(v_this, 0);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function RunnableCanvas__init_3(v_this: Int64, p_commandListener: Int64, p_childNameList: Int64, p_hasParam: Int64): Int64 {
+    var l_commandListener: Int64 = p_commandListener;
+    var l_childNameList: Int64 = p_childNameList;
+    var l_hasParam: Int64 = p_hasParam;
+    MyCanvas__init_2(v_this, jgetf_UNKNOWN(CommonStrings__s_getInstance_0()), l_childNameList);
+    if jexc != 0 {
+        return 0;
+    }
+    RunnableCanvas__initFields(v_this);
+    jm_putF_3__hSOS(RunnableCanvas__uget_logUtil(v_this), jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(StringMaker__new_0(), jr_str(jr_lit("RunnableCanvas delay: "))), jgetf_delay(RunnableCanvas__uget_loopTimeHelper(v_this)))), v_this, jgetf_CONSTRUCTOR(RunnableCanvas__uget_commonStrings(v_this)));
+    if jexc != 0 {
+        return 0;
+    }
+    RunnableCanvas__uset_runnableCanvasRefreshHelper(v_this, RunnableCanvasRefreshHelper__new_1(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    if l_commandListener != 0 {
+        jm_initCommands_1__hO(v_this, l_commandListener);
+        if jexc != 0 {
+            return 0;
+        }
+    } else if jt(l_hasParam) {
+        jm_putF_3__hSOS(RunnableCanvas__uget_logUtil(v_this), jr_str(jr_lit("commandListener was null")), v_this, jr_str(jr_lit("initCommands")));
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    return 0;
+}
+function RunnableCanvas__new_3(p_commandListener: Int64, p_childNameList: Int64, p_hasParam: Int64): Int64 {
+    RunnableCanvas__clinit();
+    var v_this: Int64 = jnew(jcid_RunnableCanvas, jsize_RunnableCanvas);
+    RunnableCanvas__init_3(v_this, p_commandListener, p_childNameList, p_hasParam);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function RunnableCanvas__m_initCommands_1__pO(v_this: Int64, p_cmdListener: Int64): Int64 {
+    var l_cmdListener: Int64 = p_cmdListener;
+    jm_putF_3__hSOS(RunnableCanvas__uget_logUtil(v_this), jgetf_NOT_IMPLEMENTED(RunnableCanvas__uget_commonStrings(v_this)), v_this, jr_str(jr_lit("initCommands")));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function RunnableCanvas__m_isMainCanvas_0(v_this: Int64): Int64 {
+    if jm_getCustomCommandListener_0(v_this) != 0 {
+        return 1;
+    } else {
+        return 0;
+    }
+    return 0;
+}
+function RunnableCanvas__m_setThread_1__pO(v_this: Int64, p_thread: Int64): Int64 {
+    var l_thread: Int64 = p_thread;
+    RunnableCanvas__uset_thread(v_this, l_thread);
+    return 0;
+}
+function RunnableCanvas__m_setRunning_1__pZ(v_this: Int64, p_running: Int64): Int64 {
+    var l_running: Int64 = p_running;
+    RunnableCanvas__uset_running(v_this, l_running);
+    if jt(jnot(RunnableCanvas__uget_running(v_this))) {
+        RunnableCanvas__uset_thread(v_this, NullThread__sget_NULL_THREAD());
+        {
+            jm_notifyObject_1__hO(RunnableCanvas__uget_threadObjectUtil(v_this), v_this);
+            if jexc != 0 {
+                return 0;
+            }
+        }
+    }
+    jm_putF_3__hSOS(RunnableCanvas__uget_logUtil(v_this), jm_toString_0(jm_appendboolean_1__hZ(jm_append_1__hS(StringMaker__new_0(), RunnableCanvas__uget_IS_RUNNING(v_this)), RunnableCanvas__uget_running(v_this))), v_this, RunnableCanvas__uget_SET_RUNNING(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function RunnableCanvas__m_isRunning_0(v_this: Int64): Int64 {
+    if RunnableCanvas__uget_thread(v_this) == RunnableCanvas__uget_currentThread(v_this) {
+        return RunnableCanvas__uget_running(v_this);
+    } else {
+        var l_stringBuffer: Int64 = StringMaker__new_0();
+        if jexc != 0 {
+            return 0;
+        }
+        jm_append_1__hS(l_stringBuffer, RunnableCanvas__uget_THREAD(v_this));
+        if jexc != 0 {
+            return 0;
+        }
+        if RunnableCanvas__uget_thread(v_this) != 0 {
+            jm_append_1__hS(l_stringBuffer, jm_toString_0(RunnableCanvas__uget_thread(v_this)));
+            if jexc != 0 {
+                return 0;
+            }
+        }
+        jm_append_1__hS(l_stringBuffer, RunnableCanvas__uget_NOT_EQUAL(v_this));
+        if jexc != 0 {
+            return 0;
+        }
+        if RunnableCanvas__uget_currentThread(v_this) != 0 {
+            jm_append_1__hS(l_stringBuffer, jm_toString_1__hO(StringUtil__s_getInstance_0(), RunnableCanvas__uget_currentThread(v_this)));
+            if jexc != 0 {
+                return 0;
+            }
+        }
+        jm_putF_3__hSOS(RunnableCanvas__uget_logUtil(v_this), jm_toString_0(l_stringBuffer), v_this, RunnableCanvas__uget_IS_RUNNING(v_this));
+        if jexc != 0 {
+            return 0;
+        }
+        return 0;
+    }
+    return 0;
+}
+function RunnableCanvas__m_getLoopTimeHelperP_0(v_this: Int64): Int64 {
+    return RunnableCanvas__uget_loopTimeHelper(v_this);
+}
+function RunnableCanvas__m_setWait_1__pI(v_this: Int64, p_wait: Int64): Int64 {
+    var l_wait: Int64 = p_wait;
+    jsetf_delay(RunnableCanvas__uget_loopTimeHelper(v_this), l_wait);
+    RunnableCanvas__uset_pauseWait(v_this, jlmul(l_wait, 3));
+    jm_putF_3__hSOS(RunnableCanvas__uget_logUtil(v_this), jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(StringMaker__new_0(), jr_str(jr_lit("setWait - delay: "))), jgetf_delay(RunnableCanvas__uget_loopTimeHelper(v_this)))), v_this, jgetf_CONSTRUCTOR(RunnableCanvas__uget_commonStrings(v_this)));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function RunnableCanvas__m_getWait_0(v_this: Int64): Int64 {
+    return jgetf_delay(RunnableCanvas__uget_loopTimeHelper(v_this));
+}
+function RunnableCanvas__m_setCurrentThread_0(v_this: Int64): Int64 {
+    RunnableCanvas__uset_currentThread(v_this, Thread__s_currentThread_0());
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function RunnableCanvas__m_setCurrentThreadFake_0(v_this: Int64): Int64 {
+    RunnableCanvas__uset_currentThread(v_this, RunnableCanvas__uget_thread(v_this));
+    return 0;
+}
+function RunnableCanvas__m_showNotify_0(v_this: Int64): Int64 {
+    while true {
+        jm_stopWaiting_0(v_this);
+        if jexc != 0 {
+            break;
+        }
+        break;
+    }
+    if jexc != 0 && jr_catch(jcid_Exception) {
+        var l_e: Int64 = jexc;
+        jexc = 0;
+        jm_put_4__hSOSU(RunnableCanvas__uget_logUtil(v_this), jgetf_EXCEPTION(RunnableCanvas__uget_commonStrings(v_this)), v_this, jr_str(jr_lit("showNotify")), l_e);
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function RunnableCanvas__m_stopWaiting_0(v_this: Int64): Int64 {
+    RunnableCanvas__uset_notified(v_this, 1);
+    {
+        jm_notifyObject_1__hO(RunnableCanvas__uget_threadObjectUtil(v_this), v_this);
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    jm_repaint_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function RunnableCanvas__m_waitOnNotify_1__pL(v_this: Int64, p_wait: Int64): Int64 {
+    var l_wait: Int64 = p_wait;
+    if jt(jnot(RunnableCanvas__uget_notified(v_this))) {
+        if l_wait > 0 {
+            jm_waitObjectFor_2__hOL(RunnableCanvas__uget_threadObjectUtil(v_this), v_this, l_wait);
+            if jexc != 0 {
+                return 0;
+            }
+        } else {
+            jm_waitObject_1__hO(RunnableCanvas__uget_threadObjectUtil(v_this), v_this);
+            if jexc != 0 {
+                return 0;
+            }
+        }
+    }
+    return 0;
+}
+function RunnableCanvas__m_processSleep_0(v_this: Int64): Int64 {
+    Thread__s_sleep_1__hL(RunnableCanvas__uget_pauseWait(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function RunnableCanvas__m_isPausable_0(v_this: Int64): Int64 {
+    return 0;
+}
+function RunnableCanvas__m_processGameSleep_1__pL(v_this: Int64, p_sleep: Int64): Int64 {
+    var l_sleep: Int64 = p_sleep;
+    Thread__s_sleep_1__hL(l_sleep);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function RunnableCanvas__m_processLoopSleep_0(v_this: Int64): Int64 {
+    jm_process_0(RunnableCanvas__uget_runnableCanvasRefreshHelper(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    if jt(jm_isPaused_0(v_this)) {
+        var l_stringMaker: Int64 = StringMaker__new_0();
+        if jexc != 0 {
+            return 0;
+        }
+        if jt(jm_isRunning_0(v_this)) && jt(jnot(jm_isSingleThread_0(v_this))) {
+            jm_delete_2__hII(l_stringMaker, 0, jm_length_0(l_stringMaker));
+            if jexc != 0 {
+                return 0;
+            }
+            var l_currentTimeMillis: Int64 = jm_currentTimeMillis_0(RunnableCanvas__uget_systemWrapper(v_this));
+            if jexc != 0 {
+                return 0;
+            }
+            jm_putF_3__hSOS(RunnableCanvas__uget_logUtil(v_this), jm_toString_0(jm_appendlong_1__hL(jm_append_1__hS(jm_appendlong_1__hL(jm_append_1__hS(l_stringMaker, RunnableCanvas__uget_START_PAUSE(v_this)), l_currentTimeMillis), RunnableCanvas__uget_PAUSE_SLEEP(v_this)), RunnableCanvas__uget_pauseWait(v_this))), v_this, RunnableCanvas__uget_PROCESS_LOOP_SLEEP(v_this));
+            if jexc != 0 {
+                return 0;
+            }
+            while jt(jm_isPaused_0(v_this)) && jt(jm_isRunning_0(v_this)) && jt(jnot(jm_isSingleThread_0(v_this))) {
+                jm_processSleep_0(v_this);
+                if jexc != 0 {
+                    break;
+                }
+                if jt(jnot(jm_isPausable_0(v_this))) {
+                    jm_delete_2__hII(l_stringMaker, 0, jm_length_0(l_stringMaker));
+                    if jexc != 0 {
+                        break;
+                    }
+                    jm_putF_3__hSOS(RunnableCanvas__uget_logUtil(v_this), jm_toString_0(jm_appendlong_1__hL(jm_append_1__hS(l_stringMaker, RunnableCanvas__uget_END_PAUSE(v_this)), l_currentTimeMillis)), v_this, RunnableCanvas__uget_PROCESS_LOOP_SLEEP(v_this));
+                    if jexc != 0 {
+                        break;
+                    }
+                    return 0;
+                }
+            }
+            if jexc != 0 {
+                return 0;
+            }
+        }
+    }
+    var l_elapsedTime: Int64 = jm_getElapsedTNT_0(RunnableCanvas__uget_loopTimeHelper(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    var l_wait: Int64 = jgetf_delay(RunnableCanvas__uget_loopTimeHelper(v_this));
+    if l_elapsedTime > l_wait {
+        l_elapsedTime = l_wait;
+    } else {
+        jm_processGameSleep_1__hL(v_this, jlsub(l_wait, l_elapsedTime));
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    return 0;
+}
+function RunnableCanvas__m_isSingleThread_0(v_this: Int64): Int64 {
+    return 0;
+}
+function RunnableCanvas__m_run_0(v_this: Int64): Int64 {
+    jm_setCurrentThread_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function RunnableCanvas__m_end2_0(v_this: Int64): Int64 {
+    return 0;
+}
+function RunnableCanvas__m_getType_0(v_this: Int64): Int64 {
+    return (-1);
+}
+

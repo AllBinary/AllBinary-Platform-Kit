@@ -1,0 +1,105 @@
+// jpackage org.allbinary.input
+// jclass AllBinarySensorManager extends Object
+// jfield AllBinarySensorManager logUtil commonStrings ORIENTATION_SENSOR_INPUT ORIENTATION_TYPE list
+var AllBinarySensorManager__sinit: Int64 = 0;
+var AllBinarySensorManager__sv_instance: Int64 = 0;
+function AllBinarySensorManager__sget_instance(): Int64 {
+    AllBinarySensorManager__clinit();
+    return AllBinarySensorManager__sv_instance;
+}
+function AllBinarySensorManager__sset_instance(v_v: Int64): Int64 {
+    AllBinarySensorManager__clinit();
+    AllBinarySensorManager__sv_instance = v_v;
+    return v_v;
+}
+function AllBinarySensorManager__clinit(): Int64 {
+    if AllBinarySensorManager__sinit != 0 {
+        return 0;
+    }
+    AllBinarySensorManager__sinit = 1;
+    Object__clinit();
+    AllBinarySensorManager__sv_instance = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0());
+    return 0;
+}
+function AllBinarySensorManager__initFields(v_this: Int64): Int64 {
+    AllBinarySensorManager__uset_logUtil(v_this, LogUtil__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    AllBinarySensorManager__uset_commonStrings(v_this, CommonStrings__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    AllBinarySensorManager__uset_ORIENTATION_SENSOR_INPUT(v_this, jr_str(jr_lit("Orientation Sensor Input")));
+    if jexc != 0 {
+        return 0;
+    }
+    AllBinarySensorManager__uset_ORIENTATION_TYPE(v_this, jr_str(jr_lit("Orientation Type")));
+    if jexc != 0 {
+        return 0;
+    }
+    AllBinarySensorManager__uset_list(v_this, BasicArrayListD__new_0());
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function AllBinarySensorManager__s_getInstance_0(): Int64 {
+    AllBinarySensorManager__clinit();
+    if AllBinarySensorManager__sget_instance() == jgetf_NULL_OBJECT(NullUtil__s_getInstance_0()) {
+        AllBinarySensorManager__sset_instance(AllBinarySensorManager__new_0());
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    return AllBinarySensorManager__sget_instance();
+}
+function AllBinarySensorManager__init_0(v_this: Int64): Int64 {
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    AllBinarySensorManager__initFields(v_this);
+    while true {
+        GyroSensorFactory__s_init_0();
+        if jexc != 0 {
+            break;
+        }
+        AccelerometerSensorFactory__s_init_0();
+        if jexc != 0 {
+            break;
+        }
+        break;
+    }
+    if jexc != 0 && jr_catch(jcid_Exception) {
+        var l_e: Int64 = jexc;
+        jexc = 0;
+        jm_put_4__hSOSU(AllBinarySensorManager__uget_logUtil(v_this), jgetf_EXCEPTION(AllBinarySensorManager__uget_commonStrings(v_this)), v_this, jgetf_CONSTRUCTOR(AllBinarySensorManager__uget_commonStrings(v_this)), l_e);
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function AllBinarySensorManager__new_0(): Int64 {
+    AllBinarySensorManager__clinit();
+    var v_this: Int64 = jnew(jcid_AllBinarySensorManager, jsize_AllBinarySensorManager);
+    AllBinarySensorManager__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function AllBinarySensorManager__m_init_0(v_this: Int64): Int64 {
+    return 0;
+}
+function AllBinarySensorManager__m_getSensorNamesList_0(v_this: Int64): Int64 {
+    return AllBinarySensorManager__uget_list(v_this);
+}
+function AllBinarySensorManager__m_shutdown_0(v_this: Int64): Int64 {
+    return 0;
+}
+

@@ -1,0 +1,172 @@
+// jpackage org.allbinary.game.paint.help
+// jclass BasicInputMappingHelpPaintable extends HelpPaintable
+// jfield BasicInputMappingHelpPaintable gameInputMappingArray NONE
+var BasicInputMappingHelpPaintable__sinit: Int64 = 0;
+function BasicInputMappingHelpPaintable__clinit(): Int64 {
+    if BasicInputMappingHelpPaintable__sinit != 0 {
+        return 0;
+    }
+    BasicInputMappingHelpPaintable__sinit = 1;
+    HelpPaintable__clinit();
+    return 0;
+}
+function BasicInputMappingHelpPaintable__initFields(v_this: Int64): Int64 {
+    BasicInputMappingHelpPaintable__uset_NONE(v_this, jgetf_NONE(GameKeyFactory__s_getInstance_0()));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function BasicInputMappingHelpPaintable__init_2(v_this: Int64, p_gameInputMappingArray: Int64, p_basicColor: Int64): Int64 {
+    var l_gameInputMappingArray: Int64 = p_gameInputMappingArray;
+    var l_basicColor: Int64 = p_basicColor;
+    HelpPaintable__init_3(v_this, jr_str(jr_lit("Help Screen")), jgetf_BLACK(BasicColorFactory__s_getInstance_0()), l_basicColor);
+    if jexc != 0 {
+        return 0;
+    }
+    BasicInputMappingHelpPaintable__initFields(v_this);
+    BasicInputMappingHelpPaintable__uset_gameInputMappingArray(v_this, l_gameInputMappingArray);
+    jm_update_2__hOO(v_this, BasicInputMappingHelpPaintable__uget_NONE(v_this), BasicInputMappingHelpPaintable__uget_NONE(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function BasicInputMappingHelpPaintable__new_2(p_gameInputMappingArray: Int64, p_basicColor: Int64): Int64 {
+    BasicInputMappingHelpPaintable__clinit();
+    var v_this: Int64 = jnew(jcid_BasicInputMappingHelpPaintable, jsize_BasicInputMappingHelpPaintable);
+    BasicInputMappingHelpPaintable__init_2(v_this, p_gameInputMappingArray, p_basicColor);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function BasicInputMappingHelpPaintable__m_update_2__pOO(v_this: Int64, p_selectedGameKey: Int64, p_selectedInput: Int64): Int64 {
+    var l_selectedGameKey: Int64 = p_selectedGameKey;
+    var l_selectedInput: Int64 = p_selectedInput;
+    var l_gameKeyMapping: Int64 = jm_getPersistentInputMappingInstance_0(PlatformInputMappingFactory__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    var l_EQUAL: Int64 = jr_str(jr_lit(" = "));
+    var l_stringMaker: Int64 = StringMaker__new_0();
+    if jexc != 0 {
+        return 0;
+    }
+    var l_size: Int64 = jr_alen(BasicInputMappingHelpPaintable__uget_gameInputMappingArray(v_this));
+    var l_keyInfo: Int64 = jr_newArray(l_size);
+    if jexc != 0 {
+        return 0;
+    }
+    var l_gameInputMapping: Int64 = 0;
+    var l_gameKey: Int64 = 0;
+    var l_list: Int64 = 0;
+    {
+        var l_index: Int64 = 0;
+        var v_jfirst_N69665: Bool = true;
+        while true {
+            if !v_jfirst_N69665 {
+                l_index = ji(l_index + 1);
+            }
+            v_jfirst_N69665 = false;
+            if !(l_index < l_size) {
+                break;
+            }
+            l_gameInputMapping = jr_aget(BasicInputMappingHelpPaintable__uget_gameInputMappingArray(v_this), l_index);
+            if jexc != 0 {
+                break;
+            }
+            l_gameKey = jm_getGameKey_0(l_gameInputMapping);
+            if jexc != 0 {
+                break;
+            }
+            l_list = jm_getMappedInput_1__hO(jm_getInputMapping_0(l_gameKeyMapping), l_gameKey);
+            if jexc != 0 {
+                break;
+            }
+            jm_delete_2__hII(l_stringMaker, 0, jm_length_0(l_stringMaker));
+            if jexc != 0 {
+                break;
+            }
+            jr_aset(l_keyInfo, l_index, jm_toString_0(jm_append_1(jm_append_1__hS(jm_append_1__hS(l_stringMaker, jm_getName_0(l_gameInputMapping)), l_EQUAL), jr_strOf(jm_get_1__hO(v_this, l_list)))));
+            if jexc != 0 {
+                break;
+            }
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    HelpPaintable__m_setInputInfoP_1__hA(v_this, l_keyInfo);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function BasicInputMappingHelpPaintable__m_get_1__pO(v_this: Int64, p_keyList: Int64): Int64 {
+    var l_keyList: Int64 = p_keyList;
+    var l_commonSeps: Int64 = CommonSeps__s_getInstance_0();
+    if jexc != 0 {
+        return 0;
+    }
+    var l_stringBuffer: Int64 = StringMaker__new_0();
+    if jexc != 0 {
+        return 0;
+    }
+    var l_AND: Int64 = jr_str(jr_lit("and "));
+    var l_key: Int64 = 0;
+    var l_size: Int64 = jm_size_0(l_keyList);
+    if jexc != 0 {
+        return 0;
+    }
+    {
+        var l_index: Int64 = 0;
+        var v_jfirst_N70340: Bool = true;
+        while true {
+            if !v_jfirst_N70340 {
+                l_index = ji(l_index + 1);
+            }
+            v_jfirst_N70340 = false;
+            if !(l_index < l_size) {
+                break;
+            }
+            l_key = jr_aget(jgetf_objectArray(l_keyList), l_index);
+            if jexc != 0 {
+                break;
+            }
+            jm_append_1__hS(l_stringBuffer, jm_getName_0(l_key));
+            if jexc != 0 {
+                break;
+            }
+            if ji(l_index + 1) < jm_size_0(l_keyList) {
+                if jm_size_0(l_keyList) == 2 {
+                    jm_append_1__hS(jm_append_1__hS(l_stringBuffer, jgetf_SPACE(l_commonSeps)), l_AND);
+                    if jexc != 0 {
+                        break;
+                    }
+                } else {
+                    if ji(l_index + 2) == jm_size_0(l_keyList) {
+                        jm_append_1__hS(l_stringBuffer, jgetf_COMMA_SEP(l_commonSeps));
+                        if jexc != 0 {
+                            break;
+                        }
+                        jm_append_1__hS(l_stringBuffer, l_AND);
+                        if jexc != 0 {
+                            break;
+                        }
+                    } else {
+                        jm_append_1__hS(l_stringBuffer, jgetf_COMMA_SEP(l_commonSeps));
+                        if jexc != 0 {
+                            break;
+                        }
+                    }
+                }
+            }
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return jm_toString_0(l_stringBuffer);
+}
+

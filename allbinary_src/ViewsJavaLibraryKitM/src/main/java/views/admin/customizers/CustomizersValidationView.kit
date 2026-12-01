@@ -1,0 +1,93 @@
+// jpackage views.admin.customizers
+// jclass CustomizersValidationView extends CustomizersView implements ValidationComponentInterface
+// jfield CustomizersValidationView logUtil
+var CustomizersValidationView__sinit: Int64 = 0;
+function CustomizersValidationView__clinit(): Int64 {
+    if CustomizersValidationView__sinit != 0 {
+        return 0;
+    }
+    CustomizersValidationView__sinit = 1;
+    CustomizersView__clinit();
+    return 0;
+}
+function CustomizersValidationView__initFields(v_this: Int64): Int64 {
+    CustomizersValidationView__uset_logUtil(v_this, LogUtil__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function CustomizersValidationView__init_1(v_this: Int64, p_transformInfoInterface: Int64): Int64 {
+    var l_transformInfoInterface: Int64 = p_transformInfoInterface;
+    CustomizersView__init_1(v_this, l_transformInfoInterface);
+    if jexc != 0 {
+        return 0;
+    }
+    CustomizersValidationView__initFields(v_this);
+    return 0;
+}
+function CustomizersValidationView__new_1(p_transformInfoInterface: Int64): Int64 {
+    CustomizersValidationView__clinit();
+    var v_this: Int64 = jnew(jcid_CustomizersValidationView, jsize_CustomizersValidationView);
+    CustomizersValidationView__init_1(v_this, p_transformInfoInterface);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function CustomizersValidationView__m_isValid_0(v_this: Int64): Int64 {
+    while true {
+        if jm_size_0(CustomizersValidationView__uget_customizersVector(v_this)) > 0 {
+            return 1;
+        } else {
+            return 0;
+        }
+        break;
+    }
+    if jexc != 0 && jr_catch(jcid_Exception) {
+        var l_e: Int64 = jexc;
+        jexc = 0;
+        if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0()))) {
+            jm_put_4__hSOSU(CustomizersValidationView__uget_logUtil(v_this), jr_str(jr_lit("Failed to validate")), v_this, jgetf_IS_VALID(CustomizersValidationView__uget_commonStrings(v_this)), l_e);
+            if jexc != 0 {
+                return 0;
+            }
+        }
+        return 0;
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function CustomizersValidationView__m_validationInfo_0(v_this: Int64): Int64 {
+    while true {
+        return jr_str(jr_lit("No Customizers"));
+    }
+    if jexc != 0 && jr_catch(jcid_Exception) {
+        var l_e: Int64 = jexc;
+        jexc = 0;
+        if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0()))) {
+            jm_put_4__hSOSU(CustomizersValidationView__uget_logUtil(v_this), jr_str(jr_lit("Failed to generate validation error info")), v_this, jr_str(jr_lit("validationInfo()")), l_e);
+            if jexc != 0 {
+                return 0;
+            }
+        }
+        return jr_str(jr_lit("Error Getting Validation Info"));
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function CustomizersValidationView__m_toValidationInfoDoc_0(v_this: Int64): Int64 {
+    return 0;
+}
+function CustomizersValidationView__m_toValidationInfoNode_1__pO(v_this: Int64, p_document: Int64): Int64 {
+    var l_document: Int64 = p_document;
+    return 0;
+}
+function CustomizersValidationView__m_getTransformInfoInterface_0(v_this: Int64): Int64 {
+    return CustomizersView__m_getTransformInfoInterface_0(v_this);
+}
+

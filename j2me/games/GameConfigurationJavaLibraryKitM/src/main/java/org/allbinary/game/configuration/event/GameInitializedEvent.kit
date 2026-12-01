@@ -1,0 +1,62 @@
+// jpackage org.allbinary.game.configuration.event
+// jclass GameInitializedEvent extends AllBinaryEventObject
+// jfield GameInitializedEvent resourceLoadingLevel level
+var GameInitializedEvent__sinit: Int64 = 0;
+function GameInitializedEvent__clinit(): Int64 {
+    if GameInitializedEvent__sinit != 0 {
+        return 0;
+    }
+    GameInitializedEvent__sinit = 1;
+    AllBinaryEventObject__clinit();
+    return 0;
+}
+function GameInitializedEvent__initFields(v_this: Int64): Int64 {
+    GameInitializedEvent__uset_resourceLoadingLevel(v_this, jgetf_LEVEL(ResourceLoadingLevelFactory__s_getInstance_0()));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function GameInitializedEvent__init_1(v_this: Int64, p_anyType: Int64): Int64 {
+    var l_anyType: Int64 = p_anyType;
+    AllBinaryEventObject__init_1(v_this, l_anyType);
+    if jexc != 0 {
+        return 0;
+    }
+    GameInitializedEvent__initFields(v_this);
+    return 0;
+}
+function GameInitializedEvent__new_1(p_anyType: Int64): Int64 {
+    GameInitializedEvent__clinit();
+    var v_this: Int64 = jnew(jcid_GameInitializedEvent, jsize_GameInitializedEvent);
+    GameInitializedEvent__init_1(v_this, p_anyType);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function GameInitializedEvent__m_setLevel_1__pI(v_this: Int64, p_level: Int64): Int64 {
+    var l_level: Int64 = p_level;
+    GameInitializedEvent__uset_level(v_this, l_level);
+    GameInitializedEvent__uset_resourceLoadingLevel(v_this, jgetf_LEVEL(ResourceLoadingLevelFactory__s_getInstance_0()));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function GameInitializedEvent__m_getLevel_0(v_this: Int64): Int64 {
+    return GameInitializedEvent__uget_level(v_this);
+}
+function GameInitializedEvent__m_setResourceLoadingLevel_1__pO(v_this: Int64, p_resourceLoadingLevel: Int64): Int64 {
+    var l_resourceLoadingLevel: Int64 = p_resourceLoadingLevel;
+    GameInitializedEvent__uset_resourceLoadingLevel(v_this, l_resourceLoadingLevel);
+    GameInitializedEvent__uset_level(v_this, jm_getLevel_0(GameInitializedEvent__uget_resourceLoadingLevel(v_this)));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function GameInitializedEvent__m_getResourceLoadingLevel_0(v_this: Int64): Int64 {
+    return GameInitializedEvent__uget_resourceLoadingLevel(v_this);
+}
+

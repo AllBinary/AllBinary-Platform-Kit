@@ -1,0 +1,61 @@
+// jpackage org.allbinary.business.init.db
+// jclass InventoryDbInitInfo extends DbInitInfo
+var InventoryDbInitInfo__sinit: Int64 = 0;
+var InventoryDbInitInfo__sv_INITFILE: Int64 = 0;
+function InventoryDbInitInfo__sget_INITFILE(): Int64 {
+    InventoryDbInitInfo__clinit();
+    return InventoryDbInitInfo__sv_INITFILE;
+}
+function InventoryDbInitInfo__sset_INITFILE(v_v: Int64): Int64 {
+    InventoryDbInitInfo__clinit();
+    InventoryDbInitInfo__sv_INITFILE = v_v;
+    return v_v;
+}
+function InventoryDbInitInfo__clinit(): Int64 {
+    if InventoryDbInitInfo__sinit != 0 {
+        return 0;
+    }
+    InventoryDbInitInfo__sinit = 1;
+    DbInitInfo__clinit();
+    InventoryDbInitInfo__sv_INITFILE = jr_str(jr_lit("inventorydbinitdata.dat"));
+    return 0;
+}
+function InventoryDbInitInfo__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function InventoryDbInitInfo__init_0(v_this: Int64): Int64 {
+    DbInitInfo__init_2(v_this, InventoryDbInitInfo__uget_INITFILE(v_this), 1);
+    if jexc != 0 {
+        return 0;
+    }
+    InventoryDbInitInfo__initFields(v_this);
+    return 0;
+}
+function InventoryDbInitInfo__new_0(): Int64 {
+    InventoryDbInitInfo__clinit();
+    var v_this: Int64 = jnew(jcid_InventoryDbInitInfo, jsize_InventoryDbInitInfo);
+    InventoryDbInitInfo__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function InventoryDbInitInfo__init_1(v_this: Int64, p_read: Int64): Int64 {
+    var l_read: Int64 = p_read;
+    DbInitInfo__init_2(v_this, InventoryDbInitInfo__uget_INITFILE(v_this), l_read);
+    if jexc != 0 {
+        return 0;
+    }
+    InventoryDbInitInfo__initFields(v_this);
+    return 0;
+}
+function InventoryDbInitInfo__new_1(p_read: Int64): Int64 {
+    InventoryDbInitInfo__clinit();
+    var v_this: Int64 = jnew(jcid_InventoryDbInitInfo, jsize_InventoryDbInitInfo);
+    InventoryDbInitInfo__init_1(v_this, p_read);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+

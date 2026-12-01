@@ -1,0 +1,107 @@
+// jpackage org.allbinary.game.input
+// jclass TextNotificationUtil extends Object
+// jfield TextNotificationUtil TWO FALSE gameNotificationEventHandler
+var TextNotificationUtil__sinit: Int64 = 0;
+var TextNotificationUtil__sv_instance: Int64 = 0;
+function TextNotificationUtil__sget_instance(): Int64 {
+    TextNotificationUtil__clinit();
+    return TextNotificationUtil__sv_instance;
+}
+function TextNotificationUtil__sset_instance(v_v: Int64): Int64 {
+    TextNotificationUtil__clinit();
+    TextNotificationUtil__sv_instance = v_v;
+    return v_v;
+}
+function TextNotificationUtil__clinit(): Int64 {
+    if TextNotificationUtil__sinit != 0 {
+        return 0;
+    }
+    TextNotificationUtil__sinit = 1;
+    Object__clinit();
+    TextNotificationUtil__sv_instance = TextNotificationUtil__new_0();
+    return 0;
+}
+function TextNotificationUtil__initFields(v_this: Int64): Int64 {
+    TextNotificationUtil__uset_TWO(v_this, jm_getAt_1__hI(SmallIntegerSingletonFactory__s_getInstance_0(), 2));
+    if jexc != 0 {
+        return 0;
+    }
+    TextNotificationUtil__uset_FALSE(v_this, jgetf_FALSE(BooleanFactory__s_getInstance_0()));
+    if jexc != 0 {
+        return 0;
+    }
+    TextNotificationUtil__uset_gameNotificationEventHandler(v_this, GameNotificationEventHandler__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function TextNotificationUtil__init_0(v_this: Int64): Int64 {
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return TextNotificationUtil__initFields(v_this);
+}
+function TextNotificationUtil__new_0(): Int64 {
+    TextNotificationUtil__clinit();
+    var v_this: Int64 = jnew(jcid_TextNotificationUtil, jsize_TextNotificationUtil);
+    TextNotificationUtil__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function TextNotificationUtil__s_getInstance_0(): Int64 {
+    TextNotificationUtil__clinit();
+    return TextNotificationUtil__sget_instance();
+}
+function TextNotificationUtil__m_fireError_1__pS(v_this: Int64, p_message: Int64): Int64 {
+    var l_message: Int64 = p_message;
+    jm_add_1__hU(PrimaryPlayerQueueFactory__s_getInstance_0(), ErrorSound__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    jm_fire_1__hS(v_this, l_message);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function TextNotificationUtil__m_fireNew_1__pS(v_this: Int64, p_message: Int64): Int64 {
+    var l_message: Int64 = p_message;
+    jm_add_1__hU(PrimaryPlayerQueueFactory__s_getInstance_0(), SelectSound__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    jm_fire_1__hS(v_this, l_message);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function TextNotificationUtil__m_fireSuccess_1__pS(v_this: Int64, p_message: Int64): Int64 {
+    var l_message: Int64 = p_message;
+    jm_add_1__hU(PrimaryPlayerQueueFactory__s_getInstance_0(), SelectSound__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    jm_fire_1__hS(v_this, l_message);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function TextNotificationUtil__m_fire_1__pS(v_this: Int64, p_message: Int64): Int64 {
+    var l_message: Int64 = p_message;
+    var l_gameNotificationEvent: Int64 = GameNotificationEvent__new_5(v_this, l_message, TextNotificationUtil__uget_TWO(v_this), jgetf_RED(BasicColorFactory__s_getInstance_0()), TextNotificationUtil__uget_FALSE(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_fireEvent_1__hO(TextNotificationUtil__uget_gameNotificationEventHandler(v_this), l_gameNotificationEvent);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+

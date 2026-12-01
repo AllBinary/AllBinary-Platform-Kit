@@ -1,0 +1,76 @@
+// jpackage org.allbinary.data.tables.user.commerce.inventory.item.options
+// jclass XmlOptionItemsEntityFactory extends Object
+// jfield XmlOptionItemsEntityFactory logUtil
+var XmlOptionItemsEntityFactory__sinit: Int64 = 0;
+var XmlOptionItemsEntityFactory__sv_instance: Int64 = 0;
+function XmlOptionItemsEntityFactory__sget_instance(): Int64 {
+    XmlOptionItemsEntityFactory__clinit();
+    return XmlOptionItemsEntityFactory__sv_instance;
+}
+function XmlOptionItemsEntityFactory__sset_instance(v_v: Int64): Int64 {
+    XmlOptionItemsEntityFactory__clinit();
+    XmlOptionItemsEntityFactory__sv_instance = v_v;
+    return v_v;
+}
+function XmlOptionItemsEntityFactory__clinit(): Int64 {
+    if XmlOptionItemsEntityFactory__sinit != 0 {
+        return 0;
+    }
+    XmlOptionItemsEntityFactory__sinit = 1;
+    Object__clinit();
+    XmlOptionItemsEntityFactory__sv_instance = XmlOptionItemsEntityFactory__new_0();
+    return 0;
+}
+function XmlOptionItemsEntityFactory__initFields(v_this: Int64): Int64 {
+    XmlOptionItemsEntityFactory__uset_logUtil(v_this, LogUtil__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function XmlOptionItemsEntityFactory__s_getInstance_0(): Int64 {
+    XmlOptionItemsEntityFactory__clinit();
+    return XmlOptionItemsEntityFactory__sget_instance();
+}
+function XmlOptionItemsEntityFactory__init_0(v_this: Int64): Int64 {
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    XmlOptionItemsEntityFactory__initFields(v_this);
+    return 0;
+}
+function XmlOptionItemsEntityFactory__new_0(): Int64 {
+    XmlOptionItemsEntityFactory__clinit();
+    var v_this: Int64 = jnew(jcid_XmlOptionItemsEntityFactory, jsize_XmlOptionItemsEntityFactory);
+    XmlOptionItemsEntityFactory__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function XmlOptionItemsEntityFactory__m_getXmlOptionItemsEntityInstance_0(v_this: Int64): Int64 {
+    while true {
+        return XmlOptionItemsEntity__new_0();
+    }
+    if jexc != 0 && jr_catch(jcid_Exception) {
+        var l_e: Int64 = jexc;
+        jexc = 0;
+        var l_commonStrings: Int64 = CommonStrings__s_getInstance_0();
+        if jexc != 0 {
+            return 0;
+        }
+        if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_ENTITYFACTORYERROR(LogConfigTypeFactory__s_getInstance_0()))) {
+            jm_put_4__hSOSU(XmlOptionItemsEntityFactory__uget_logUtil(v_this), jgetf_EXCEPTION(l_commonStrings), v_this, jgetf_GET_INSTANCE(l_commonStrings), l_e);
+            if jexc != 0 {
+                return 0;
+            }
+        }
+        return 0;
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+

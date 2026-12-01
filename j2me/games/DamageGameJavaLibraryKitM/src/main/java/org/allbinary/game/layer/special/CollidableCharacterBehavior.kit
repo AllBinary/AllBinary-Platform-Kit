@@ -1,0 +1,67 @@
+// jpackage org.allbinary.game.layer.special
+// jclass CollidableCharacterBehavior extends CollidableDestroyableDamageableBehavior
+var CollidableCharacterBehavior__sinit: Int64 = 0;
+function CollidableCharacterBehavior__clinit(): Int64 {
+    if CollidableCharacterBehavior__sinit != 0 {
+        return 0;
+    }
+    CollidableCharacterBehavior__sinit = 1;
+    CollidableDestroyableDamageableBehavior__clinit();
+    return 0;
+}
+function CollidableCharacterBehavior__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function CollidableCharacterBehavior__init_1(v_this: Int64, p_collidable: Int64): Int64 {
+    var l_collidable: Int64 = p_collidable;
+    CollidableDestroyableDamageableBehavior__init_1(v_this, l_collidable);
+    if jexc != 0 {
+        return 0;
+    }
+    CollidableCharacterBehavior__initFields(v_this);
+    return 0;
+}
+function CollidableCharacterBehavior__new_1(p_collidable: Int64): Int64 {
+    CollidableCharacterBehavior__clinit();
+    var v_this: Int64 = jnew(jcid_CollidableCharacterBehavior, jsize_CollidableCharacterBehavior);
+    CollidableCharacterBehavior__init_1(v_this, p_collidable);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function CollidableCharacterBehavior__m_collide_2__pOO(v_this: Int64, p_ownerLayer: Int64, p_collidableInterfaceCompositeInterface: Int64): Int64 {
+    var l_ownerLayer: Int64 = p_ownerLayer;
+    var l_collidableInterfaceCompositeInterface: Int64 = p_collidableInterfaceCompositeInterface;
+    var l_collisionTypeFactory: Int64 = CollisionTypeFactory__s_getInstance_0();
+    if jexc != 0 {
+        return 0;
+    }
+    var l_collisionType: Int64 = jm_getCollisionTypeWith_1__hO(jm_getCollidableInferface_0(l_collidableInterfaceCompositeInterface), l_ownerLayer);
+    if jexc != 0 {
+        return 0;
+    }
+    if l_collisionType == jgetf_PICKUP(l_collisionTypeFactory) {
+        var l_collidableDestroyableDamageableLayer: Int64 = l_ownerLayer;
+        jm_doPickupLayer_1__hO(jm_getPickupBehavior_0(l_collidableDestroyableDamageableLayer), l_collidableInterfaceCompositeInterface);
+        if jexc != 0 {
+            return 0;
+        }
+    } else {
+        CollidableDestroyableDamageableBehavior__m_collide_2__hOO(v_this, l_ownerLayer, l_collidableInterfaceCompositeInterface);
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    return 0;
+}
+function CollidableCharacterBehavior__m_collideInterface_2__pOO(v_this: Int64, p_ownerLayer: Int64, p_collidableInterfaceCompositeInterface: Int64): Int64 {
+    var l_ownerLayer: Int64 = p_ownerLayer;
+    var l_collidableInterfaceCompositeInterface: Int64 = p_collidableInterfaceCompositeInterface;
+    ForcedLogUtil__s_log_2__hSO(jgetf_NOT_IMPLEMENTED(CollidableCharacterBehavior__uget_commonStrings(v_this)), v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+

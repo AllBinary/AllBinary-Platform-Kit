@@ -1,0 +1,133 @@
+// jpackage org.allbinary.game.identification
+// jclass GroupFactory extends Object
+// jfield GroupFactory logUtil NULL_GROUP_ARRAY list index
+var GroupFactory__sinit: Int64 = 0;
+var GroupFactory__sv_instance: Int64 = 0;
+function GroupFactory__sget_instance(): Int64 {
+    GroupFactory__clinit();
+    return GroupFactory__sv_instance;
+}
+function GroupFactory__sset_instance(v_v: Int64): Int64 {
+    GroupFactory__clinit();
+    GroupFactory__sv_instance = v_v;
+    return v_v;
+}
+function GroupFactory__clinit(): Int64 {
+    if GroupFactory__sinit != 0 {
+        return 0;
+    }
+    GroupFactory__sinit = 1;
+    Object__clinit();
+    GroupFactory__sv_instance = GroupFactory__new_0();
+    return 0;
+}
+function GroupFactory__initFields(v_this: Int64): Int64 {
+    GroupFactory__uset_logUtil(v_this, LogUtil__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    GroupFactory__uset_NULL_GROUP_ARRAY(v_this, jr_newArray(0));
+    if jexc != 0 {
+        return 0;
+    }
+    GroupFactory__uset_list(v_this, BasicArrayListD__new_0());
+    if jexc != 0 {
+        return 0;
+    }
+    GroupFactory__uset_index(v_this, 0);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function GroupFactory__init_0(v_this: Int64): Int64 {
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return GroupFactory__initFields(v_this);
+}
+function GroupFactory__new_0(): Int64 {
+    GroupFactory__clinit();
+    var v_this: Int64 = jnew(jcid_GroupFactory, jsize_GroupFactory);
+    GroupFactory__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function GroupFactory__s_getInstance_0(): Int64 {
+    GroupFactory__clinit();
+    return GroupFactory__sget_instance();
+}
+function GroupFactory__m_getNextGroup_0(v_this: Int64): Int64 {
+    var l_group: Int64 = jr_aget(jgetf_objectArray(GroupFactory__uget_list(v_this)), GroupFactory__uget_index(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    GroupFactory__uset_index(v_this, ji(GroupFactory__uget_index(v_this) + 1));
+    return l_group;
+}
+function GroupFactory__m_getNextGroupByName_1__pS(v_this: Int64, p_name: Int64): Int64 {
+    var l_name: Int64 = p_name;
+    var l_group: Int64 = jm_getNextGroup_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    jm_setName_1__hS(l_group, l_name);
+    if jexc != 0 {
+        return 0;
+    }
+    return l_group;
+}
+function GroupFactory__m_init_2__pIA(v_this: Int64, p_groups: Int64, p_nameArray: Int64): Int64 {
+    var l_groups: Int64 = p_groups;
+    var l_nameArray: Int64 = p_nameArray;
+    var l_stringMaker: Int64 = StringMaker__new_0();
+    if jexc != 0 {
+        return 0;
+    }
+    var l_stringUtil: Int64 = StringUtil__s_getInstance_0();
+    if jexc != 0 {
+        return 0;
+    }
+    var l_TEAM: Int64 = jr_str(jr_lit("Team "));
+    jm_clear_0(GroupFactory__uget_list(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    GroupFactory__uset_index(v_this, 0);
+    var l_size: Int64 = jm_size_0(GroupFactory__uget_list(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    var l_name: Int64 = 0;
+    while l_size < l_groups {
+        l_name = jgetf_EMPTY_STRING(l_stringUtil);
+        if l_size < jr_alen(l_nameArray) {
+            l_name = jr_aget(l_nameArray, l_size);
+            if jexc != 0 {
+                break;
+            }
+        } else {
+            jm_delete_2__hII(l_stringMaker, 0, jm_length_0(l_stringMaker));
+            if jexc != 0 {
+                break;
+            }
+            l_name = jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(l_stringMaker, l_TEAM), l_size));
+            if jexc != 0 {
+                break;
+            }
+        }
+        jm_add_1__hO(GroupFactory__uget_list(v_this), Group__new_2(l_name, jr_i16(ji(l_size + 3))));
+        if jexc != 0 {
+            break;
+        }
+        l_size = ji(l_size + 1);
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+

@@ -1,0 +1,66 @@
+// jpackage org.allbinary.servlet
+// jclass BlisketServletUtil extends Object
+var BlisketServletUtil__sinit: Int64 = 0;
+var BlisketServletUtil__sv_instance: Int64 = 0;
+function BlisketServletUtil__sget_instance(): Int64 {
+    BlisketServletUtil__clinit();
+    return BlisketServletUtil__sv_instance;
+}
+function BlisketServletUtil__sset_instance(v_v: Int64): Int64 {
+    BlisketServletUtil__clinit();
+    BlisketServletUtil__sv_instance = v_v;
+    return v_v;
+}
+function BlisketServletUtil__clinit(): Int64 {
+    if BlisketServletUtil__sinit != 0 {
+        return 0;
+    }
+    BlisketServletUtil__sinit = 1;
+    Object__clinit();
+    BlisketServletUtil__sv_instance = BlisketServletUtil__new_0();
+    return 0;
+}
+function BlisketServletUtil__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function BlisketServletUtil__init_0(v_this: Int64): Int64 {
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return BlisketServletUtil__initFields(v_this);
+}
+function BlisketServletUtil__new_0(): Int64 {
+    BlisketServletUtil__clinit();
+    var v_this: Int64 = jnew(jcid_BlisketServletUtil, jsize_BlisketServletUtil);
+    BlisketServletUtil__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function BlisketServletUtil__s_getInstance_0(): Int64 {
+    BlisketServletUtil__clinit();
+    return BlisketServletUtil__sget_instance();
+}
+function BlisketServletUtil__m_init_1__pO(v_this: Int64, p_request: Int64): Int64 {
+    var l_request: Int64 = p_request;
+    var l_urlGlobals: Int64 = AppUrlGlobals__new_0();
+    if jexc != 0 {
+        return 0;
+    }
+    jm_setWebappPath_1__hU(l_urlGlobals, jm_getRealPath_1__hS(jm_getServletContext_0(l_request), jgetf_SEPARATOR(AbPathData__s_getInstance_0())));
+    if jexc != 0 {
+        return 0;
+    }
+    URLGLOBALS__s_init_1__hO(l_urlGlobals);
+    if jexc != 0 {
+        return 0;
+    }
+    WebappClassLoaderInfo__s_setLoader_1__hU(jm_getClassLoader_0(BlisketServletUtil__u_getClass_0(v_this)));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+

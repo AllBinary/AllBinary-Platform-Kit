@@ -1,0 +1,145 @@
+// jpackage org.allbinary.media.audio
+// jclass BasicPlayer extends Object implements Player Controllable2
+// jfield BasicPlayer commonStrings listenersList stateP loopCountP
+var BasicPlayer__sinit: Int64 = 0;
+var BasicPlayer__sv_CONTROL_TYPE: Int64 = 0;
+function BasicPlayer__sget_CONTROL_TYPE(): Int64 {
+    BasicPlayer__clinit();
+    return BasicPlayer__sv_CONTROL_TYPE;
+}
+function BasicPlayer__sset_CONTROL_TYPE(v_v: Int64): Int64 {
+    BasicPlayer__clinit();
+    BasicPlayer__sv_CONTROL_TYPE = v_v;
+    return v_v;
+}
+function BasicPlayer__clinit(): Int64 {
+    if BasicPlayer__sinit != 0 {
+        return 0;
+    }
+    BasicPlayer__sinit = 1;
+    Object__clinit();
+    BasicPlayer__sv_CONTROL_TYPE = jr_str(jr_lit("ToneControl"));
+    return 0;
+}
+function BasicPlayer__initFields(v_this: Int64): Int64 {
+    BasicPlayer__uset_commonStrings(v_this, CommonStrings__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    BasicPlayer__uset_listenersList(v_this, BasicArrayListD__new_0());
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function BasicPlayer__init_0(v_this: Int64): Int64 {
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    BasicPlayer__initFields(v_this);
+    jm_setLoopCount_1__hI(v_this, 0);
+    if jexc != 0 {
+        return 0;
+    }
+    jm_setState_1__hI(v_this, Player__sget_UNREALIZED());
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function BasicPlayer__new_0(): Int64 {
+    BasicPlayer__clinit();
+    var v_this: Int64 = jnew(jcid_BasicPlayer, jsize_BasicPlayer);
+    BasicPlayer__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function BasicPlayer__m_getContentType_0(v_this: Int64): Int64 {
+    return jgetf_EMPTY_STRING(StringUtil__s_getInstance_0());
+}
+function BasicPlayer__m_getControl_1__pS(v_this: Int64, p_controlType: Int64): Int64 {
+    var l_controlType: Int64 = p_controlType;
+    return NullControl__new_0();
+}
+function BasicPlayer__m_getControls_0(v_this: Int64): Int64 {
+    return jr_newArray(0);
+}
+function BasicPlayer__m_close_0(v_this: Int64): Int64 {
+    return 0;
+}
+function BasicPlayer__m_addPlayerListener_1__pO(v_this: Int64, p_playerListener: Int64): Int64 {
+    var l_playerListener: Int64 = p_playerListener;
+    if jt(jnot(jm_contains_1__hO(BasicPlayer__uget_listenersList(v_this), l_playerListener))) {
+        jm_add_1__hO(BasicPlayer__uget_listenersList(v_this), l_playerListener);
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    return 0;
+}
+function BasicPlayer__m_removePlayerListener_1__pO(v_this: Int64, p_playerListener: Int64): Int64 {
+    var l_playerListener: Int64 = p_playerListener;
+    jm_remove_1__hO(BasicPlayer__uget_listenersList(v_this), l_playerListener);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function BasicPlayer__m_getState_0(v_this: Int64): Int64 {
+    return BasicPlayer__uget_stateP(v_this);
+}
+function BasicPlayer__m_setState_1__pI(v_this: Int64, p_state: Int64): Int64 {
+    var l_state: Int64 = p_state;
+    BasicPlayer__uset_stateP(v_this, l_state);
+    return 0;
+}
+function BasicPlayer__m_getDuration_0(v_this: Int64): Int64 {
+    return 0;
+}
+function BasicPlayer__m_getMediaTime_0(v_this: Int64): Int64 {
+    return 0;
+}
+function BasicPlayer__m_deallocate_0(v_this: Int64): Int64 {
+    return 0;
+}
+function BasicPlayer__m_prefetch_0(v_this: Int64): Int64 {
+    return 0;
+}
+function BasicPlayer__m_realize_0(v_this: Int64): Int64 {
+    return 0;
+}
+function BasicPlayer__m_setLoopCount_1__pI(v_this: Int64, p_count: Int64): Int64 {
+    var l_count: Int64 = p_count;
+    BasicPlayer__uset_loopCountP(v_this, l_count);
+    return 0;
+}
+function BasicPlayer__m_getLoopCount_0(v_this: Int64): Int64 {
+    return BasicPlayer__uget_loopCountP(v_this);
+}
+function BasicPlayer__m_setMediaTime_1__pL(v_this: Int64, p_now: Int64): Int64 {
+    var l_now: Int64 = p_now;
+    return 0;
+}
+function BasicPlayer__m_start_0(v_this: Int64): Int64 {
+    jm_setState_1__hU(v_this, Player__sget_STARTED());
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function BasicPlayer__m_stop_0(v_this: Int64): Int64 {
+    jm_setState_1__hI(v_this, Player__sget_PREFETCHED());
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function BasicPlayer__m_setVolume_2__pII(v_this: Int64, p_leftVolume: Int64, p_rightVolume: Int64): Int64 {
+    var l_leftVolume: Int64 = p_leftVolume;
+    var l_rightVolume: Int64 = p_rightVolume;
+    return 0;
+}
+

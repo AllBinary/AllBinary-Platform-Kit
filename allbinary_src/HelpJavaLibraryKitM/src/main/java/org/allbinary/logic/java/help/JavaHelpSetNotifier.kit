@@ -1,0 +1,92 @@
+// jpackage org.allbinary.logic.java.help
+// jclass JavaHelpSetNotifier extends Object
+var JavaHelpSetNotifier__sinit: Int64 = 0;
+var JavaHelpSetNotifier__sv_vector: Int64 = 0;
+function JavaHelpSetNotifier__sget_vector(): Int64 {
+    JavaHelpSetNotifier__clinit();
+    return JavaHelpSetNotifier__sv_vector;
+}
+function JavaHelpSetNotifier__sset_vector(v_v: Int64): Int64 {
+    JavaHelpSetNotifier__clinit();
+    JavaHelpSetNotifier__sv_vector = v_v;
+    return v_v;
+}
+function JavaHelpSetNotifier__clinit(): Int64 {
+    if JavaHelpSetNotifier__sinit != 0 {
+        return 0;
+    }
+    JavaHelpSetNotifier__sinit = 1;
+    Object__clinit();
+    JavaHelpSetNotifier__sv_vector = BasicArrayListD__new_0();
+    return 0;
+}
+function JavaHelpSetNotifier__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function JavaHelpSetNotifier__init_0(v_this: Int64): Int64 {
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    JavaHelpSetNotifier__initFields(v_this);
+    return 0;
+}
+function JavaHelpSetNotifier__new_0(): Int64 {
+    JavaHelpSetNotifier__clinit();
+    var v_this: Int64 = jnew(jcid_JavaHelpSetNotifier, jsize_JavaHelpSetNotifier);
+    JavaHelpSetNotifier__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function JavaHelpSetNotifier__s_get_0(): Int64 {
+    JavaHelpSetNotifier__clinit();
+    return JavaHelpSetNotifier__sget_vector();
+}
+function JavaHelpSetNotifier__s_isNotified_1__pO(p_helpSet: Int64): Int64 {
+    JavaHelpSetNotifier__clinit();
+    var l_helpSet: Int64 = p_helpSet;
+    var l_isNotified: Int64 = 0;
+    var l_url: Int64 = jm_getHelpSetURL_0(l_helpSet);
+    if jexc != 0 {
+        return 0;
+    }
+    var l_size: Int64 = jm_size_0(JavaHelpSetNotifier__sget_vector());
+    if jexc != 0 {
+        return 0;
+    }
+    var l_urlArray: Int64 = jm_toArray_0(JavaHelpSetNotifier__sget_vector());
+    if jexc != 0 {
+        return 0;
+    }
+    {
+        var l_i: Int64 = 0;
+        var v_jfirst_N67186: Bool = true;
+        while true {
+            if !v_jfirst_N67186 {
+                l_i = ji(l_i + 1);
+            }
+            v_jfirst_N67186 = false;
+            if !(l_i < l_size) {
+                break;
+            }
+            var l_nextURL: Int64 = jr_aget(l_urlArray, l_i);
+            if jexc != 0 {
+                break;
+            }
+            if jm_compareTo_1__hS(jm_toString_0(l_url), jm_toString_0(l_nextURL)) == 0 {
+                l_isNotified = 1;
+            }
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    jm_add_1__hO(JavaHelpSetNotifier__sget_vector(), l_url);
+    if jexc != 0 {
+        return 0;
+    }
+    return l_isNotified;
+}
+

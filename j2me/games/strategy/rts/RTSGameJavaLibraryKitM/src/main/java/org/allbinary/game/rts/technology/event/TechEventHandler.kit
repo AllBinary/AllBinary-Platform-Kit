@@ -1,0 +1,57 @@
+// jpackage org.allbinary.game.rts.technology.event
+// jclass TechEventHandler extends BasicEventHandler
+var TechEventHandler__sinit: Int64 = 0;
+var TechEventHandler__sv_eventHandler: Int64 = 0;
+function TechEventHandler__sget_eventHandler(): Int64 {
+    TechEventHandler__clinit();
+    return TechEventHandler__sv_eventHandler;
+}
+function TechEventHandler__sset_eventHandler(v_v: Int64): Int64 {
+    TechEventHandler__clinit();
+    TechEventHandler__sv_eventHandler = v_v;
+    return v_v;
+}
+function TechEventHandler__clinit(): Int64 {
+    if TechEventHandler__sinit != 0 {
+        return 0;
+    }
+    TechEventHandler__sinit = 1;
+    BasicEventHandler__clinit();
+    TechEventHandler__sv_eventHandler = TechEventHandler__new_0();
+    return 0;
+}
+function TechEventHandler__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function TechEventHandler__init_0(v_this: Int64): Int64 {
+    BasicEventHandler__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    TechEventHandler__initFields(v_this);
+    return 0;
+}
+function TechEventHandler__new_0(): Int64 {
+    TechEventHandler__clinit();
+    var v_this: Int64 = jnew(jcid_TechEventHandler, jsize_TechEventHandler);
+    TechEventHandler__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function TechEventHandler__s_getInstance_0(): Int64 {
+    TechEventHandler__clinit();
+    return TechEventHandler__sget_eventHandler();
+}
+function TechEventHandler__m_process_2__pOO(v_this: Int64, p_eventObject: Int64, p_eventListenerInterface: Int64): Int64 {
+    var l_eventObject: Int64 = p_eventObject;
+    var l_eventListenerInterface: Int64 = p_eventListenerInterface;
+    var l_techEventListenerInterface: Int64 = l_eventListenerInterface;
+    jm_onTechEvent_1__hO(l_techEventListenerInterface, l_eventObject);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+

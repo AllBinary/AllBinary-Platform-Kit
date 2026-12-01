@@ -1,0 +1,52 @@
+// jpackage org.allbinary.graphics.color
+// jclass BasicColorArrayIndexer extends Object
+// jfield BasicColorArrayIndexer basicColorArray circularIndexUtil
+var BasicColorArrayIndexer__sinit: Int64 = 0;
+function BasicColorArrayIndexer__clinit(): Int64 {
+    if BasicColorArrayIndexer__sinit != 0 {
+        return 0;
+    }
+    BasicColorArrayIndexer__sinit = 1;
+    Object__clinit();
+    return 0;
+}
+function BasicColorArrayIndexer__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function BasicColorArrayIndexer__init_1(v_this: Int64, p_basicColorArray: Int64): Int64 {
+    var l_basicColorArray: Int64 = p_basicColorArray;
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    BasicColorArrayIndexer__initFields(v_this);
+    BasicColorArrayIndexer__uset_basicColorArray(v_this, l_basicColorArray);
+    BasicColorArrayIndexer__uset_circularIndexUtil(v_this, CircularIndexUtil__s_createInstance_1__hI(jr_alen(BasicColorArrayIndexer__uget_basicColorArray(v_this))));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function BasicColorArrayIndexer__new_1(p_basicColorArray: Int64): Int64 {
+    BasicColorArrayIndexer__clinit();
+    var v_this: Int64 = jnew(jcid_BasicColorArrayIndexer, jsize_BasicColorArrayIndexer);
+    BasicColorArrayIndexer__init_1(v_this, p_basicColorArray);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function BasicColorArrayIndexer__m_next_0(v_this: Int64): Int64 {
+    jm_next_0(BasicColorArrayIndexer__uget_circularIndexUtil(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function BasicColorArrayIndexer__m_get_0(v_this: Int64): Int64 {
+    return jr_aget(BasicColorArrayIndexer__uget_basicColorArray(v_this), jm_getIndex_0(BasicColorArrayIndexer__uget_circularIndexUtil(v_this)));
+}
+function BasicColorArrayIndexer__m_getBasicColorArray_0(v_this: Int64): Int64 {
+    return BasicColorArrayIndexer__uget_basicColorArray(v_this);
+}
+

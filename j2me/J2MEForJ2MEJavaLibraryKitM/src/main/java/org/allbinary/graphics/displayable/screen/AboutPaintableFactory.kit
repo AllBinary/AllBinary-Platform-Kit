@@ -1,0 +1,61 @@
+// jpackage org.allbinary.graphics.displayable.screen
+// jclass AboutPaintableFactory extends Object
+// jfield AboutPaintableFactory paintableArray
+var AboutPaintableFactory__sinit: Int64 = 0;
+var AboutPaintableFactory__sv_instance: Int64 = 0;
+function AboutPaintableFactory__sget_instance(): Int64 {
+    AboutPaintableFactory__clinit();
+    return AboutPaintableFactory__sv_instance;
+}
+function AboutPaintableFactory__sset_instance(v_v: Int64): Int64 {
+    AboutPaintableFactory__clinit();
+    AboutPaintableFactory__sv_instance = v_v;
+    return v_v;
+}
+function AboutPaintableFactory__clinit(): Int64 {
+    if AboutPaintableFactory__sinit != 0 {
+        return 0;
+    }
+    AboutPaintableFactory__sinit = 1;
+    Object__clinit();
+    AboutPaintableFactory__sv_instance = AboutPaintableFactory__new_0();
+    return 0;
+}
+function AboutPaintableFactory__initFields(v_this: Int64): Int64 {
+    AboutPaintableFactory__uset_paintableArray(v_this, jr_arrayOfStack(jk_bp0(NullPaintable__s_getInstance_0())));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function AboutPaintableFactory__s_getInstance_0(): Int64 {
+    AboutPaintableFactory__clinit();
+    return AboutPaintableFactory__sget_instance();
+}
+function AboutPaintableFactory__init_0(v_this: Int64): Int64 {
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    AboutPaintableFactory__initFields(v_this);
+    var l_INFO: Int64 = jr_arrayOfStack(jk_bp0(jr_str(jr_lit("Built with the"))) && jk_bp(jr_str(jr_lit("AllBinary Platform"))) && jk_bp(jgetf_EMPTY_STRING(StringUtil__s_getInstance_0())) && jk_bp(jr_str(jr_lit("Comments or Questions:"))) && jk_bp(jr_str(jr_lit("support@allbinary.com"))));
+    if jexc != 0 {
+        return 0;
+    }
+    var l_DEVELOPERS: Int64 = jr_arrayOfStack(jk_bp0(jr_str(jr_lit("Developed By:"))) && jk_bp(jr_str(jr_lit("Travis Berthelot"))));
+    AboutPaintableFactory__uset_paintableArray(v_this, jm_getPaintableArrayInstance_0(AboutPaintable__s_getInstance_2__hAA(l_INFO, l_DEVELOPERS)));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function AboutPaintableFactory__new_0(): Int64 {
+    AboutPaintableFactory__clinit();
+    var v_this: Int64 = jnew(jcid_AboutPaintableFactory, jsize_AboutPaintableFactory);
+    AboutPaintableFactory__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+

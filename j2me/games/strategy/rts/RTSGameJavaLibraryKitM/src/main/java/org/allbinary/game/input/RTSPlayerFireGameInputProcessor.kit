@@ -1,0 +1,42 @@
+// jpackage org.allbinary.game.input
+// jclass RTSPlayerFireGameInputProcessor extends RTSPlayerGameInputProcessor
+var RTSPlayerFireGameInputProcessor__sinit: Int64 = 0;
+function RTSPlayerFireGameInputProcessor__clinit(): Int64 {
+    if RTSPlayerFireGameInputProcessor__sinit != 0 {
+        return 0;
+    }
+    RTSPlayerFireGameInputProcessor__sinit = 1;
+    RTSPlayerGameInputProcessor__clinit();
+    return 0;
+}
+function RTSPlayerFireGameInputProcessor__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function RTSPlayerFireGameInputProcessor__init_1(v_this: Int64, p_rtsPlayerGameInput: Int64): Int64 {
+    var l_rtsPlayerGameInput: Int64 = p_rtsPlayerGameInput;
+    RTSPlayerGameInputProcessor__init_1(v_this, l_rtsPlayerGameInput);
+    if jexc != 0 {
+        return 0;
+    }
+    RTSPlayerFireGameInputProcessor__initFields(v_this);
+    return 0;
+}
+function RTSPlayerFireGameInputProcessor__new_1(p_rtsPlayerGameInput: Int64): Int64 {
+    RTSPlayerFireGameInputProcessor__clinit();
+    var v_this: Int64 = jnew(jcid_RTSPlayerFireGameInputProcessor, jsize_RTSPlayerFireGameInputProcessor);
+    RTSPlayerFireGameInputProcessor__init_1(v_this, p_rtsPlayerGameInput);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function RTSPlayerFireGameInputProcessor__m_processEvent_2__pOO(v_this: Int64, p_allbinaryLayerManager: Int64, p_gameKeyEvent: Int64): Int64 {
+    var l_allbinaryLayerManager: Int64 = p_allbinaryLayerManager;
+    var l_gameKeyEvent: Int64 = p_gameKeyEvent;
+    jm_addForRemoval_1__hO(RTSPlayerFireGameInputProcessor__uget_rtsPlayerGameInput(v_this), l_gameKeyEvent);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+

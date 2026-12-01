@@ -1,0 +1,102 @@
+// jpackage org.allbinary.game.identification
+// jclass CompositeGroup extends Object
+// jfield CompositeGroup logUtil groupInterface list
+var CompositeGroup__sinit: Int64 = 0;
+function CompositeGroup__clinit(): Int64 {
+    if CompositeGroup__sinit != 0 {
+        return 0;
+    }
+    CompositeGroup__sinit = 1;
+    Object__clinit();
+    return 0;
+}
+function CompositeGroup__initFields(v_this: Int64): Int64 {
+    CompositeGroup__uset_logUtil(v_this, LogUtil__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    CompositeGroup__uset_list(v_this, BasicArrayListD__new_0());
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function CompositeGroup__init_1(v_this: Int64, p_groupInterface: Int64): Int64 {
+    var l_groupInterface: Int64 = p_groupInterface;
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    CompositeGroup__initFields(v_this);
+    CompositeGroup__uset_groupInterface(v_this, l_groupInterface);
+    return 0;
+}
+function CompositeGroup__new_1(p_groupInterface: Int64): Int64 {
+    CompositeGroup__clinit();
+    var v_this: Int64 = jnew(jcid_CompositeGroup, jsize_CompositeGroup);
+    CompositeGroup__init_1(v_this, p_groupInterface);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function CompositeGroup__m_clear_0(v_this: Int64): Int64 {
+    jm_clear_0(CompositeGroup__uget_list(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function CompositeGroup__m_add_1__pO(v_this: Int64, p_groupInterface: Int64): Int64 {
+    var l_groupInterface: Int64 = p_groupInterface;
+    var l_commonStrings: Int64 = CommonStrings__s_getInstance_0();
+    if jexc != 0 {
+        return 0;
+    }
+    var l_groupCommonFactory: Int64 = GroupCommonFactory__s_getInstance_0();
+    if jexc != 0 {
+        return 0;
+    }
+    var l_stringBuffer: Int64 = StringMaker__new_0();
+    if jexc != 0 {
+        return 0;
+    }
+    jm_append_1__hS(l_stringBuffer, jgetf_ADDING_LABEL(l_groupCommonFactory));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_append_1__hS(l_stringBuffer, jm_toString_0(l_groupInterface));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_append_1__hS(l_stringBuffer, jgetf_TO_LABEL(l_groupCommonFactory));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_append_1__hS(l_stringBuffer, jm_toString_1__hO(StringUtil__s_getInstance_0(), CompositeGroup__uget_groupInterface(v_this)));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_putF_3__hSOS(CompositeGroup__uget_logUtil(v_this), jm_toString_0(l_stringBuffer), v_this, jgetf_ADD(l_commonStrings));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_add_1__hO(CompositeGroup__uget_list(v_this), l_groupInterface);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function CompositeGroup__m_isInGroup_1__pO(v_this: Int64, p_groupInterface: Int64): Int64 {
+    var l_groupInterface: Int64 = p_groupInterface;
+    if jt(jm_contains_1__hO(CompositeGroup__uget_list(v_this), l_groupInterface)) {
+        return 1;
+    } else {
+        return 0;
+    }
+    return 0;
+}
+function CompositeGroup__m_getGroup_0(v_this: Int64): Int64 {
+    return CompositeGroup__uget_groupInterface(v_this);
+}
+

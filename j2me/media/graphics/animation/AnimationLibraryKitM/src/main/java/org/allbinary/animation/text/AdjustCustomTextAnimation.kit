@@ -1,0 +1,66 @@
+// jpackage org.allbinary.animation.text
+// jclass AdjustCustomTextAnimation extends CustomTextAnimation
+// jfield AdjustCustomTextAnimation dx dy
+var AdjustCustomTextAnimation__sinit: Int64 = 0;
+function AdjustCustomTextAnimation__clinit(): Int64 {
+    if AdjustCustomTextAnimation__sinit != 0 {
+        return 0;
+    }
+    AdjustCustomTextAnimation__sinit = 1;
+    CustomTextAnimation__clinit();
+    return 0;
+}
+function AdjustCustomTextAnimation__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function AdjustCustomTextAnimation__init_5(v_this: Int64, p_text: Int64, p_fontSize: Int64, p_dx: Int64, p_dy: Int64, p_animationBehavior: Int64): Int64 {
+    var l_text: Int64 = p_text;
+    var l_fontSize: Int64 = p_fontSize;
+    var l_dx: Int64 = p_dx;
+    var l_dy: Int64 = p_dy;
+    var l_animationBehavior: Int64 = p_animationBehavior;
+    CustomTextAnimation__init_3(v_this, l_text, l_fontSize, l_animationBehavior);
+    if jexc != 0 {
+        return 0;
+    }
+    AdjustCustomTextAnimation__initFields(v_this);
+    AdjustCustomTextAnimation__uset_dx(v_this, l_dx);
+    AdjustCustomTextAnimation__uset_dy(v_this, l_dy);
+    return 0;
+}
+function AdjustCustomTextAnimation__new_5(p_text: Int64, p_fontSize: Int64, p_dx: Int64, p_dy: Int64, p_animationBehavior: Int64): Int64 {
+    AdjustCustomTextAnimation__clinit();
+    var v_this: Int64 = jnew(jcid_AdjustCustomTextAnimation, jsize_AdjustCustomTextAnimation);
+    AdjustCustomTextAnimation__init_5(v_this, p_text, p_fontSize, p_dx, p_dy, p_animationBehavior);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function AdjustCustomTextAnimation__m_getDx_0(v_this: Int64): Int64 {
+    return AdjustCustomTextAnimation__uget_dx(v_this);
+}
+function AdjustCustomTextAnimation__m_setDx_1__pI(v_this: Int64, p_dx: Int64): Int64 {
+    var l_dx: Int64 = p_dx;
+    AdjustCustomTextAnimation__uset_dx(v_this, l_dx);
+    return 0;
+}
+function AdjustCustomTextAnimation__m_getDy_0(v_this: Int64): Int64 {
+    return AdjustCustomTextAnimation__uget_dy(v_this);
+}
+function AdjustCustomTextAnimation__m_setDy_1__pI(v_this: Int64, p_dy: Int64): Int64 {
+    var l_dy: Int64 = p_dy;
+    AdjustCustomTextAnimation__uset_dy(v_this, l_dy);
+    return 0;
+}
+function AdjustCustomTextAnimation__m_paintXY_3__pOII(v_this: Int64, p_graphics: Int64, p_x: Int64, p_y: Int64): Int64 {
+    var l_graphics: Int64 = p_graphics;
+    var l_x: Int64 = p_x;
+    var l_y: Int64 = p_y;
+    CustomTextAnimation__m_paintXY_3__hOII(v_this, l_graphics, ji(l_x + AdjustCustomTextAnimation__uget_dx(v_this)), ji(l_y + AdjustCustomTextAnimation__uget_dy(v_this)));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+

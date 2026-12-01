@@ -1,0 +1,76 @@
+// jpackage org.allbinary.input.automation.actions.script.condition.processors.input
+// jclass KeyCharDefaultComboBoxModelFactory extends Object
+var KeyCharDefaultComboBoxModelFactory__sinit: Int64 = 0;
+function KeyCharDefaultComboBoxModelFactory__clinit(): Int64 {
+    if KeyCharDefaultComboBoxModelFactory__sinit != 0 {
+        return 0;
+    }
+    KeyCharDefaultComboBoxModelFactory__sinit = 1;
+    Object__clinit();
+    return 0;
+}
+function KeyCharDefaultComboBoxModelFactory__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function KeyCharDefaultComboBoxModelFactory__init_0(v_this: Int64): Int64 {
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    KeyCharDefaultComboBoxModelFactory__initFields(v_this);
+    return 0;
+}
+function KeyCharDefaultComboBoxModelFactory__new_0(): Int64 {
+    KeyCharDefaultComboBoxModelFactory__clinit();
+    var v_this: Int64 = jnew(jcid_KeyCharDefaultComboBoxModelFactory, jsize_KeyCharDefaultComboBoxModelFactory);
+    KeyCharDefaultComboBoxModelFactory__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function KeyCharDefaultComboBoxModelFactory__s_getInstance_0(): Int64 {
+    KeyCharDefaultComboBoxModelFactory__clinit();
+    var l_defaultComboBoxModel: Int64 = DefaultComboBoxModel__new_0();
+    if jexc != 0 {
+        return 0;
+    }
+    var l_keyArray: Int64 = KeySingletonFactory__s_getArray_0();
+    if jexc != 0 {
+        return 0;
+    }
+    {
+        var l_index: Int64 = 0;
+        var v_jfirst_N66921: Bool = true;
+        while true {
+            if !v_jfirst_N66921 {
+                l_index = ji(l_index + 1);
+            }
+            v_jfirst_N66921 = false;
+            if !(l_index < jr_alen(l_keyArray)) {
+                break;
+            }
+            var l_nextKey: Int64 = jr_aget(l_keyArray, l_index);
+            if jexc != 0 {
+                break;
+            }
+            var l_keyStroke: Int64 = KeyStroke__s_getKeyStroke_2__hII(jm_intValue_0(l_nextKey), 0);
+            if jexc != 0 {
+                break;
+            }
+            var l_keyChar: Int64 = KeyStrokeMap__s_getChar_1__hO(l_keyStroke);
+            if jexc != 0 {
+                break;
+            }
+            jm_addElement_1__hS(l_defaultComboBoxModel, jr_strOfChar(l_keyChar));
+            if jexc != 0 {
+                break;
+            }
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return l_defaultComboBoxModel;
+}
+

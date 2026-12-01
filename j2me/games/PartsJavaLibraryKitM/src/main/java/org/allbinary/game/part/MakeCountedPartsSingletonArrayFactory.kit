@@ -1,0 +1,169 @@
+// jpackage org.allbinary.game.part
+// jclass MakeCountedPartsSingletonArrayFactory extends Object
+// jfield MakeCountedPartsSingletonArrayFactory logUtil list
+var MakeCountedPartsSingletonArrayFactory__sinit: Int64 = 0;
+var MakeCountedPartsSingletonArrayFactory__sv_instance: Int64 = 0;
+function MakeCountedPartsSingletonArrayFactory__sget_instance(): Int64 {
+    MakeCountedPartsSingletonArrayFactory__clinit();
+    return MakeCountedPartsSingletonArrayFactory__sv_instance;
+}
+function MakeCountedPartsSingletonArrayFactory__sset_instance(v_v: Int64): Int64 {
+    MakeCountedPartsSingletonArrayFactory__clinit();
+    MakeCountedPartsSingletonArrayFactory__sv_instance = v_v;
+    return v_v;
+}
+function MakeCountedPartsSingletonArrayFactory__clinit(): Int64 {
+    if MakeCountedPartsSingletonArrayFactory__sinit != 0 {
+        return 0;
+    }
+    MakeCountedPartsSingletonArrayFactory__sinit = 1;
+    Object__clinit();
+    MakeCountedPartsSingletonArrayFactory__sv_instance = MakeCountedPartsSingletonArrayFactory__new_0();
+    return 0;
+}
+function MakeCountedPartsSingletonArrayFactory__initFields(v_this: Int64): Int64 {
+    MakeCountedPartsSingletonArrayFactory__uset_logUtil(v_this, LogUtil__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    MakeCountedPartsSingletonArrayFactory__uset_list(v_this, jm_getImmutableInstance_0(BasicArrayListUtil__s_getInstance_0()));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function MakeCountedPartsSingletonArrayFactory__init_0(v_this: Int64): Int64 {
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return MakeCountedPartsSingletonArrayFactory__initFields(v_this);
+}
+function MakeCountedPartsSingletonArrayFactory__new_0(): Int64 {
+    MakeCountedPartsSingletonArrayFactory__clinit();
+    var v_this: Int64 = jnew(jcid_MakeCountedPartsSingletonArrayFactory, jsize_MakeCountedPartsSingletonArrayFactory);
+    MakeCountedPartsSingletonArrayFactory__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function MakeCountedPartsSingletonArrayFactory__s_getInstance_0(): Int64 {
+    MakeCountedPartsSingletonArrayFactory__clinit();
+    return MakeCountedPartsSingletonArrayFactory__sget_instance();
+}
+function MakeCountedPartsSingletonArrayFactory__m_getUpdated_1__pA(v_this: Int64, p_partInterfaceArray: Int64): Int64 {
+    var l_partInterfaceArray: Int64 = p_partInterfaceArray;
+    MakeCountedPartsSingletonArrayFactory__uset_list(v_this, BasicArrayListD__new_0());
+    if jexc != 0 {
+        return 0;
+    }
+    {
+        var l_index: Int64 = 0;
+        var v_jfirst_N69594: Bool = true;
+        while true {
+            if !v_jfirst_N69594 {
+                l_index = ji(l_index + 1);
+            }
+            v_jfirst_N69594 = false;
+            if !(l_index < jr_alen(l_partInterfaceArray)) {
+                break;
+            }
+            jm_add_1__hO(MakeCountedPartsSingletonArrayFactory__uget_list(v_this), jr_aget(l_partInterfaceArray, l_index));
+            if jexc != 0 {
+                break;
+            }
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    var l_countedBasicArrayList: Int64 = jm_getList_0(CountedPickedUpLayerInterfaceFactoryPool__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    var l_layerInterfaceFactoryInterface: Int64 = 0;
+    var l_size: Int64 = jm_size_0(l_countedBasicArrayList);
+    if jexc != 0 {
+        return 0;
+    }
+    {
+        var l_index_d1: Int64 = 0;
+        var v_jfirst_N69846: Bool = true;
+        while true {
+            if !v_jfirst_N69846 {
+                l_index_d1 = ji(l_index_d1 + 1);
+            }
+            v_jfirst_N69846 = false;
+            if !(l_index_d1 < l_size) {
+                break;
+            }
+            l_layerInterfaceFactoryInterface = jr_aget(jgetf_objectArray(l_countedBasicArrayList), l_index_d1);
+            if jexc != 0 {
+                break;
+            }
+            jm_add_1__hO(MakeCountedPartsSingletonArrayFactory__uget_list(v_this), CountedLayerInterfaceFactoryPart__new_2(0, l_layerInterfaceFactoryInterface));
+            if jexc != 0 {
+                break;
+            }
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    var l_stringBuffer: Int64 = StringMaker__new_0();
+    if jexc != 0 {
+        return 0;
+    }
+    jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("Total Parts: ")));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_appendint_1__hI(l_stringBuffer, jm_size_0(MakeCountedPartsSingletonArrayFactory__uget_list(v_this)));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_append_1__hS(l_stringBuffer, jr_str(jr_lit(" Counted: ")));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_appendint_1__hI(l_stringBuffer, jm_size_0(l_countedBasicArrayList));
+    if jexc != 0 {
+        return 0;
+    }
+    var l_commonStrings: Int64 = CommonStrings__s_getInstance_0();
+    if jexc != 0 {
+        return 0;
+    }
+    jm_putF_3__hSOS(MakeCountedPartsSingletonArrayFactory__uget_logUtil(v_this), jm_toString_0(l_stringBuffer), v_this, jgetf_GET_INSTANCE(l_commonStrings));
+    if jexc != 0 {
+        return 0;
+    }
+    var l_newPartInterfaceArray: Int64 = jr_newArray(jm_size_0(MakeCountedPartsSingletonArrayFactory__uget_list(v_this)));
+    if jexc != 0 {
+        return 0;
+    }
+    var l_newSize: Int64 = jr_alen(l_newPartInterfaceArray);
+    {
+        var l_index_d2: Int64 = 0;
+        var v_jfirst_N70449: Bool = true;
+        while true {
+            if !v_jfirst_N70449 {
+                l_index_d2 = ji(l_index_d2 + 1);
+            }
+            v_jfirst_N70449 = false;
+            if !(l_index_d2 < l_newSize) {
+                break;
+            }
+            jr_aset(l_newPartInterfaceArray, l_index_d2, jm_get_1__hI(MakeCountedPartsSingletonArrayFactory__uget_list(v_this), l_index_d2));
+            if jexc != 0 {
+                break;
+            }
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return l_newPartInterfaceArray;
+}
+

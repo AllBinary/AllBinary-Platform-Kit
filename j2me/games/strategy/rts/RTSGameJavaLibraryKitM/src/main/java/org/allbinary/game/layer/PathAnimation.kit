@@ -1,0 +1,182 @@
+// jpackage org.allbinary.game.layer
+// jclass PathAnimation extends Animation
+// jfield PathAnimation logUtil linePathAnimation pathFindingLayer allBinaryGameLayerManagerP startColor middleColor endColor
+var PathAnimation__sinit: Int64 = 0;
+function PathAnimation__clinit(): Int64 {
+    if PathAnimation__sinit != 0 {
+        return 0;
+    }
+    PathAnimation__sinit = 1;
+    Animation__clinit();
+    return 0;
+}
+function PathAnimation__initFields(v_this: Int64): Int64 {
+    PathAnimation__uset_logUtil(v_this, LogUtil__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    PathAnimation__uset_allBinaryGameLayerManagerP(v_this, AllBinaryGameLayerManager__s_getNullInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    PathAnimation__uset_startColor(v_this, jgetf_RED(BasicColorFactory__s_getInstance_0()));
+    if jexc != 0 {
+        return 0;
+    }
+    PathAnimation__uset_middleColor(v_this, jgetf_BLUE(BasicColorFactory__s_getInstance_0()));
+    if jexc != 0 {
+        return 0;
+    }
+    PathAnimation__uset_endColor(v_this, jgetf_GREEN(BasicColorFactory__s_getInstance_0()));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function PathAnimation__init_2(v_this: Int64, p_pathFindingLayer: Int64, p_linePathAnimation: Int64): Int64 {
+    var l_pathFindingLayer: Int64 = p_pathFindingLayer;
+    var l_linePathAnimation: Int64 = p_linePathAnimation;
+    Animation__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    PathAnimation__initFields(v_this);
+    PathAnimation__uset_pathFindingLayer(v_this, l_pathFindingLayer);
+    PathAnimation__uset_linePathAnimation(v_this, l_linePathAnimation);
+    return 0;
+}
+function PathAnimation__new_2(p_pathFindingLayer: Int64, p_linePathAnimation: Int64): Int64 {
+    PathAnimation__clinit();
+    var v_this: Int64 = jnew(jcid_PathAnimation, jsize_PathAnimation);
+    PathAnimation__init_2(v_this, p_pathFindingLayer, p_linePathAnimation);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function PathAnimation__m_setAllBinaryGameLayerManager_1__pO(v_this: Int64, p_allBinaryGameLayerManager: Int64): Int64 {
+    var l_allBinaryGameLayerManager: Int64 = p_allBinaryGameLayerManager;
+    PathAnimation__uset_allBinaryGameLayerManagerP(v_this, l_allBinaryGameLayerManager);
+    return 0;
+}
+function PathAnimation__m_nextFrame_0(v_this: Int64): Int64 {
+    return 0;
+}
+function PathAnimation__m_paintXY_3__pOII(v_this: Int64, p_graphics: Int64, p_x: Int64, p_y: Int64): Int64 {
+    var l_graphics: Int64 = p_graphics;
+    var l_x: Int64 = p_x;
+    var l_y: Int64 = p_y;
+    while true {
+        var l_waypointBehaviorBase: Int64 = jm_getWaypointBehavior_0(PathAnimation__uget_pathFindingLayer(v_this));
+        if jexc != 0 {
+            break;
+        }
+        if l_waypointBehaviorBase != 0 {
+            var l_geographicMapCellHistory: Int64 = jm_getCurrentGeographicMapCellHistory_0(l_waypointBehaviorBase);
+            if jexc != 0 {
+                break;
+            }
+            var l_list: Int64 = jm_getTracked_0(l_geographicMapCellHistory);
+            if jexc != 0 {
+                break;
+            }
+            var l_size: Int64 = jm_size_0(l_list);
+            if jexc != 0 {
+                break;
+            }
+            if l_size > 0 {
+                var l_geographicMapCompositeInterface: Int64 = PathAnimation__uget_allBinaryGameLayerManagerP(v_this);
+                var l_geographicMapInterface: Int64 = jr_aget(jm_getGeographicMapInterface_0(l_geographicMapCompositeInterface), 0);
+                if jexc != 0 {
+                    break;
+                }
+                var l_tiledLayer: Int64 = jm_getAllBinaryTiledLayer_0(l_geographicMapInterface);
+                if jexc != 0 {
+                    break;
+                }
+                var l_geographicMapCellPosition: Int64 = SimpleGeographicMapCellPositionFactory__sget_NULL_GEOGRAPHIC_MAP_CELL_POSITION();
+                var l_nextPoint: Int64 = 0;
+                var l_point: Int64 = 0;
+                var l_start: Int64 = ji(l_size - 2);
+                {
+                    var l_index: Int64 = 0;
+                    var v_jfirst_N76923: Bool = true;
+                    while true {
+                        if !v_jfirst_N76923 {
+                            l_index = ji(l_index + 1);
+                        }
+                        v_jfirst_N76923 = false;
+                        if !(l_index < ji(l_size - 1)) {
+                            break;
+                        }
+                        if l_index == l_start {
+                            jm_setBasicColorP_1__hO(v_this, PathAnimation__uget_startColor(v_this));
+                            if jexc != 0 {
+                                break;
+                            }
+                            jm_setBasicColorP3_3__hOUI(PathAnimation__uget_basicSetColorUtil(v_this), l_graphics, jm_getBasicColorP_0(v_this), jm_getColor_0(v_this));
+                            if jexc != 0 {
+                                break;
+                            }
+                        } else if jt(jm_isVisited_1__hO(l_geographicMapCellHistory, l_geographicMapCellPosition)) {
+                            jm_setBasicColorP_1__hO(v_this, PathAnimation__uget_endColor(v_this));
+                            if jexc != 0 {
+                                break;
+                            }
+                            jm_setBasicColorP3_3__hOUI(PathAnimation__uget_basicSetColorUtil(v_this), l_graphics, jm_getBasicColorP_0(v_this), jm_getColor_0(v_this));
+                            if jexc != 0 {
+                                break;
+                            }
+                        } else {
+                            jm_setBasicColorP_1__hO(v_this, PathAnimation__uget_middleColor(v_this));
+                            if jexc != 0 {
+                                break;
+                            }
+                            jm_setBasicColorP3_3__hOUI(PathAnimation__uget_basicSetColorUtil(v_this), l_graphics, jm_getBasicColorP_0(v_this), jm_getColor_0(v_this));
+                            if jexc != 0 {
+                                break;
+                            }
+                        }
+                        l_geographicMapCellPosition = jm_get_1__hI(l_list, l_index);
+                        if jexc != 0 {
+                            break;
+                        }
+                        l_point = jm_getMidPoint_0(l_geographicMapCellPosition);
+                        if jexc != 0 {
+                            break;
+                        }
+                        l_geographicMapCellPosition = jm_get_1__hI(l_list, ji(l_index + 1));
+                        if jexc != 0 {
+                            break;
+                        }
+                        l_nextPoint = jm_getMidPoint_0(l_geographicMapCellPosition);
+                        if jexc != 0 {
+                            break;
+                        }
+                        jm_paint_4__hOOOO(PathAnimation__uget_linePathAnimation(v_this), l_graphics, l_point, l_nextPoint, l_tiledLayer);
+                        if jexc != 0 {
+                            break;
+                        }
+                    }
+                }
+                if jexc != 0 {
+                    break;
+                }
+            }
+        }
+        break;
+    }
+    if jexc != 0 && jr_catch(jcid_Exception) {
+        var l_e: Int64 = jexc;
+        jexc = 0;
+        jm_putF_3__hSOS(PathAnimation__uget_logUtil(v_this), jr_str(jr_lit("Cleared Target")), v_this, jgetf_PAINT(CanvasStrings__s_getInstance_0()));
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+

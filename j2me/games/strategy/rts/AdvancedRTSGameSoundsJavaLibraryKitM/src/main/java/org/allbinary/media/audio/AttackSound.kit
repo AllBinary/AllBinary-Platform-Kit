@@ -1,0 +1,47 @@
+// jpackage org.allbinary.media.audio
+// jclass AttackSound extends CompositeSound
+var AttackSound__sinit: Int64 = 0;
+var AttackSound__sv_soundInterface: Int64 = 0;
+function AttackSound__sget_soundInterface(): Int64 {
+    AttackSound__clinit();
+    return AttackSound__sv_soundInterface;
+}
+function AttackSound__sset_soundInterface(v_v: Int64): Int64 {
+    AttackSound__clinit();
+    AttackSound__sv_soundInterface = v_v;
+    return v_v;
+}
+function AttackSound__clinit(): Int64 {
+    if AttackSound__sinit != 0 {
+        return 0;
+    }
+    AttackSound__sinit = 1;
+    CompositeSound__clinit();
+    AttackSound__sv_soundInterface = AttackSound__new_0();
+    return 0;
+}
+function AttackSound__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function AttackSound__init_0(v_this: Int64): Int64 {
+    CompositeSound__init_1(v_this, jr_str(jr_lit("resource:/wav/attack.wav")));
+    if jexc != 0 {
+        return 0;
+    }
+    AttackSound__initFields(v_this);
+    return 0;
+}
+function AttackSound__new_0(): Int64 {
+    AttackSound__clinit();
+    var v_this: Int64 = jnew(jcid_AttackSound, jsize_AttackSound);
+    AttackSound__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function AttackSound__s_getInstance_0(): Int64 {
+    AttackSound__clinit();
+    return AttackSound__sget_soundInterface();
+}
+

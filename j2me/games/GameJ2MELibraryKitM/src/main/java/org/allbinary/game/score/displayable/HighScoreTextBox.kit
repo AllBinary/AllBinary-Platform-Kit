@@ -1,0 +1,191 @@
+// jpackage org.allbinary.game.score.displayable
+// jclass HighScoreTextBox extends CustomTextBox
+// jfield HighScoreTextBox virtualKeyboardEventHandler highScoreUtil pleaseWait paintable submitted
+var HighScoreTextBox__sinit: Int64 = 0;
+function HighScoreTextBox__clinit(): Int64 {
+    if HighScoreTextBox__sinit != 0 {
+        return 0;
+    }
+    HighScoreTextBox__sinit = 1;
+    CustomTextBox__clinit();
+    return 0;
+}
+function HighScoreTextBox__initFields(v_this: Int64): Int64 {
+    HighScoreTextBox__uset_virtualKeyboardEventHandler(v_this, VirtualKeyboardEventHandler__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    HighScoreTextBox__uset_pleaseWait(v_this, SimpleTextPaintable__new_2(jgetf_PLEASE_WAIT(HighScoreTextBox__uget_commonStrings(v_this)), jgetf_WHITE(BasicColorFactory__s_getInstance_0())));
+    if jexc != 0 {
+        return 0;
+    }
+    HighScoreTextBox__uset_paintable(v_this, NullPaintable__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    HighScoreTextBox__uset_submitted(v_this, 0);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function HighScoreTextBox__init_9(v_this: Int64, p_highScoresFactoryInterface: Int64, p_highScoresHelper: Int64, p_abeClientInformation: Int64, p_gameInfo: Int64, p_cmdListener: Int64, p_name: Int64, p_highScore: Int64, p_backgrounBasicColor: Int64, p_foregroundBasicColor: Int64): Int64 {
+    var l_highScoresFactoryInterface: Int64 = p_highScoresFactoryInterface;
+    var l_highScoresHelper: Int64 = p_highScoresHelper;
+    var l_abeClientInformation: Int64 = p_abeClientInformation;
+    var l_gameInfo: Int64 = p_gameInfo;
+    var l_cmdListener: Int64 = p_cmdListener;
+    var l_name: Int64 = p_name;
+    var l_highScore: Int64 = p_highScore;
+    var l_backgrounBasicColor: Int64 = p_backgrounBasicColor;
+    var l_foregroundBasicColor: Int64 = p_foregroundBasicColor;
+    CustomTextBox__init_8(v_this, l_cmdListener, jr_str(jr_lit("New High Score Enter Name:")), l_name, 12, TextField__sget_ANY(), Font__s_getDefaultFont_0(), l_backgrounBasicColor, l_foregroundBasicColor);
+    if jexc != 0 {
+        return 0;
+    }
+    HighScoreTextBox__initFields(v_this);
+    HighScoreTextBox__uset_highScoreUtil(v_this, HighScoreUtil__new_7(l_highScoresFactoryInterface, l_highScoresHelper, l_abeClientInformation, l_gameInfo, l_cmdListener, l_name, l_highScore));
+    if jexc != 0 {
+        return 0;
+    }
+    var l_operatingSystemInterface: Int64 = jm_getOperatingSystemInstance_0(OperatingSystemFactory__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    if jt(jm_isOverScan_0(l_operatingSystemInterface)) {
+        var l_username: Int64 = jm_getUserName_0(InApplicationPurchaseFactory__s_getInstance_0());
+        if jexc != 0 {
+            return 0;
+        }
+        jm_setString_1__hS(jm_getTextFieldItem_0(v_this), l_username);
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    return 0;
+}
+function HighScoreTextBox__new_9(p_highScoresFactoryInterface: Int64, p_highScoresHelper: Int64, p_abeClientInformation: Int64, p_gameInfo: Int64, p_cmdListener: Int64, p_name: Int64, p_highScore: Int64, p_backgrounBasicColor: Int64, p_foregroundBasicColor: Int64): Int64 {
+    HighScoreTextBox__clinit();
+    var v_this: Int64 = jnew(jcid_HighScoreTextBox, jsize_HighScoreTextBox);
+    HighScoreTextBox__init_9(v_this, p_highScoresFactoryInterface, p_highScoresHelper, p_abeClientInformation, p_gameInfo, p_cmdListener, p_name, p_highScore, p_backgrounBasicColor, p_foregroundBasicColor);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function HighScoreTextBox__m_initCommands_1__pO(v_this: Int64, p_cmdListener: Int64): Int64 {
+    var l_cmdListener: Int64 = p_cmdListener;
+    jm_removeAllCommands_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    jm_addCommands_1__hO(PostGameCommandFactory__s_getInstance_0(), v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    jm_addCommand_1__hU(v_this, HighScoreUtil__sget_SUBMIT_TEXTBOX_COMMAND());
+    if jexc != 0 {
+        return 0;
+    }
+    jm_setCommandListener_1__hO(v_this, l_cmdListener);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function HighScoreTextBox__m_open_0(v_this: Int64): Int64 {
+    jm_open_0(HighScoreTextBox__uget_virtualKeyboardEventHandler(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    HighScoreTextBox__uset_paintable(v_this, NullPaintable__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    CustomTextBox__m_open_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function HighScoreTextBox__m_close_0(v_this: Int64): Int64 {
+    jm_close_0(HighScoreTextBox__uget_virtualKeyboardEventHandler(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    HighScoreTextBox__uset_paintable(v_this, HighScoreTextBox__uget_pleaseWait(v_this));
+    jm_onChangeRepaint_1__hO(HighScoreTextBox__uget_repaintBehavior(v_this), v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    CustomTextBox__m_close_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    jm_removeCommand_1__hU(v_this, HighScoreUtil__sget_SUBMIT_TEXTBOX_COMMAND());
+    if jexc != 0 {
+        return 0;
+    }
+    jm_update_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    if jt(HighScoreTextBox__uget_submitted(v_this)) {
+        jm_saveHighScore_0(HighScoreTextBox__uget_highScoreUtil(v_this));
+        if jexc != 0 {
+            return 0;
+        }
+    } else {
+    }
+    HighScoreTextBox__uset_paintable(v_this, NullPaintable__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    jm_onChangeRepaint_1__hO(HighScoreTextBox__uget_repaintBehavior(v_this), v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function HighScoreTextBox__m_update_0(v_this: Int64): Int64 {
+    var l_name: Int64 = jm_getString_0(jm_getTextFieldItem_0(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_update_1__hS(HighScoreTextBox__uget_highScoreUtil(v_this), l_name);
+    if jexc != 0 {
+        return 0;
+    }
+    CustomTextBox__m_update_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function HighScoreTextBox__m_paint_1__pO(v_this: Int64, p_graphics: Int64): Int64 {
+    var l_graphics: Int64 = p_graphics;
+    CustomTextBox__m_paint_1__hO(v_this, l_graphics);
+    if jexc != 0 {
+        return 0;
+    }
+    jm_paint_1__hO(HighScoreTextBox__uget_paintable(v_this), l_graphics);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function HighScoreTextBox__m_saveHighScore_0(v_this: Int64): Int64 {
+    jm_saveHighScore_0(HighScoreTextBox__uget_highScoreUtil(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function HighScoreTextBox__m_submit_0(v_this: Int64): Int64 {
+    jm_submit_1__hO(HighScoreTextBox__uget_highScoreUtil(v_this), v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+

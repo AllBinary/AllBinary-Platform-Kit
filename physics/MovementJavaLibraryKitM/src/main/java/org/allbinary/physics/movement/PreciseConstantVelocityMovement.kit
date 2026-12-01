@@ -1,0 +1,82 @@
+// jpackage org.allbinary.physics.movement
+// jclass PreciseConstantVelocityMovement extends BasicConstantVelocityMovement
+// jfield PreciseConstantVelocityMovement accumulatedX accumulatedY accumulatedZ factorValue
+var PreciseConstantVelocityMovement__sinit: Int64 = 0;
+function PreciseConstantVelocityMovement__clinit(): Int64 {
+    if PreciseConstantVelocityMovement__sinit != 0 {
+        return 0;
+    }
+    PreciseConstantVelocityMovement__sinit = 1;
+    BasicConstantVelocityMovement__clinit();
+    return 0;
+}
+function PreciseConstantVelocityMovement__initFields(v_this: Int64): Int64 {
+    PreciseConstantVelocityMovement__uset_factorValue(v_this, jgetf_DEFAULT_SCALE_VALUE(ScaleFactorFactory__s_getInstance_0()));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function PreciseConstantVelocityMovement__init_2(v_this: Int64, p_basicDecimal: Int64, p_velocityProperties: Int64): Int64 {
+    var l_basicDecimal: Int64 = p_basicDecimal;
+    var l_velocityProperties: Int64 = p_velocityProperties;
+    BasicConstantVelocityMovement__init_2(v_this, l_basicDecimal, l_velocityProperties);
+    if jexc != 0 {
+        return 0;
+    }
+    PreciseConstantVelocityMovement__initFields(v_this);
+    return 0;
+}
+function PreciseConstantVelocityMovement__new_2(p_basicDecimal: Int64, p_velocityProperties: Int64): Int64 {
+    PreciseConstantVelocityMovement__clinit();
+    var v_this: Int64 = jnew(jcid_PreciseConstantVelocityMovement, jsize_PreciseConstantVelocityMovement);
+    PreciseConstantVelocityMovement__init_2(v_this, p_basicDecimal, p_velocityProperties);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function PreciseConstantVelocityMovement__m_init_3__pOII(v_this: Int64, p_speedBasicDecimal: Int64, p_angle: Int64, p_otherAngle: Int64): Int64 {
+    var l_speedBasicDecimal: Int64 = p_speedBasicDecimal;
+    var l_angle: Int64 = p_angle;
+    var l_otherAngle: Int64 = p_otherAngle;
+    return 0;
+}
+function PreciseConstantVelocityMovement__m_process_1__pO(v_this: Int64, p_layer: Int64): Int64 {
+    var l_layer: Int64 = p_layer;
+    var l_mathUtil: Int64 = MathUtil__s_getInstance_0();
+    if jexc != 0 {
+        return 0;
+    }
+    var l_velocityProperties: Int64 = jm_getVelocityProperties_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    PreciseConstantVelocityMovement__uset_accumulatedX(v_this, ji(jladd(PreciseConstantVelocityMovement__uget_accumulatedX(v_this), jm_getUnscaled_0(jm_getVelocityXBasicDecimalP_0(l_velocityProperties)))));
+    if jexc != 0 {
+        return 0;
+    }
+    PreciseConstantVelocityMovement__uset_accumulatedY(v_this, ji(jladd(PreciseConstantVelocityMovement__uget_accumulatedY(v_this), jm_getUnscaled_0(jm_getVelocityYBasicDecimalP_0(l_velocityProperties)))));
+    if jexc != 0 {
+        return 0;
+    }
+    PreciseConstantVelocityMovement__uset_accumulatedZ(v_this, ji(jladd(PreciseConstantVelocityMovement__uget_accumulatedZ(v_this), jm_getUnscaled_0(jm_getVelocityZBasicDecimalP_0(l_velocityProperties)))));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_moveDXYZ_3__hIII(l_layer, jidiv(PreciseConstantVelocityMovement__uget_accumulatedX(v_this), PreciseConstantVelocityMovement__uget_factorValue(v_this)), jidiv(PreciseConstantVelocityMovement__uget_accumulatedY(v_this), PreciseConstantVelocityMovement__uget_factorValue(v_this)), jidiv(PreciseConstantVelocityMovement__uget_accumulatedZ(v_this), PreciseConstantVelocityMovement__uget_factorValue(v_this)));
+    if jexc != 0 {
+        return 0;
+    }
+    if jm_abs_1__hI(l_mathUtil, PreciseConstantVelocityMovement__uget_accumulatedX(v_this)) > PreciseConstantVelocityMovement__uget_factorValue(v_this) {
+        PreciseConstantVelocityMovement__uset_accumulatedX(v_this, 0);
+    }
+    if jm_abs_1__hI(l_mathUtil, PreciseConstantVelocityMovement__uget_accumulatedY(v_this)) > PreciseConstantVelocityMovement__uget_factorValue(v_this) {
+        PreciseConstantVelocityMovement__uset_accumulatedY(v_this, 0);
+    }
+    if jm_abs_1__hI(l_mathUtil, PreciseConstantVelocityMovement__uget_accumulatedZ(v_this)) > PreciseConstantVelocityMovement__uget_factorValue(v_this) {
+        PreciseConstantVelocityMovement__uset_accumulatedZ(v_this, 0);
+    }
+    return 0;
+}
+

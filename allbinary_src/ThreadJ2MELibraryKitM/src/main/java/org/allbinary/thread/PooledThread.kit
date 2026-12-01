@@ -1,0 +1,130 @@
+// jpackage org.allbinary.thread
+// jclass PooledThread extends Thread
+// jfield PooledThread logUtil commonStrings threadObjectUtil threadPool INTERRUPT_EXCEPTION
+var PooledThread__sinit: Int64 = 0;
+function PooledThread__clinit(): Int64 {
+    if PooledThread__sinit != 0 {
+        return 0;
+    }
+    PooledThread__sinit = 1;
+    Thread__clinit();
+    return 0;
+}
+function PooledThread__initFields(v_this: Int64): Int64 {
+    PooledThread__uset_logUtil(v_this, LogUtil__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    PooledThread__uset_commonStrings(v_this, CommonStrings__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    PooledThread__uset_threadObjectUtil(v_this, ThreadObjectUtil__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    PooledThread__uset_INTERRUPT_EXCEPTION(v_this, jr_str(jr_lit("Exit InterruptedException")));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function PooledThread__init_1(v_this: Int64, p_threadPool: Int64): Int64 {
+    var l_threadPool: Int64 = p_threadPool;
+    Thread__init_1(v_this, jm_createName_0(l_threadPool));
+    if jexc != 0 {
+        return 0;
+    }
+    PooledThread__initFields(v_this);
+    jm_putF_3__hSOS(PooledThread__uget_logUtil(v_this), jgetf_CONSTRUCTOR(PooledThread__uget_commonStrings(v_this)), v_this, jgetf_CONSTRUCTOR(PooledThread__uget_commonStrings(v_this)));
+    if jexc != 0 {
+        return 0;
+    }
+    PooledThread__uset_threadPool(v_this, l_threadPool);
+    return 0;
+}
+function PooledThread__new_1(p_threadPool: Int64): Int64 {
+    PooledThread__clinit();
+    var v_this: Int64 = jnew(jcid_PooledThread, jsize_PooledThread);
+    PooledThread__init_1(v_this, p_threadPool);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function PooledThread__m_run_0(v_this: Int64): Int64 {
+    jm_threadStarted_0(PooledThread__uget_threadPool(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    while jt(1) {
+        var l_task2: Int64 = jgetf_NULL_PRIORITY_RUNNABLE(PooledThread__uget_threadObjectUtil(v_this));
+        while true {
+            l_task2 = jm_getTask_0(PooledThread__uget_threadPool(v_this));
+            if jexc != 0 {
+                break;
+            }
+            jsetf_runningTask(PooledThread__uget_threadPool(v_this), 1);
+            jm_startTask_1__hO(PooledThread__uget_threadPool(v_this), l_task2);
+            if jexc != 0 {
+                break;
+            }
+            break;
+        }
+        if jexc != 0 && jr_catch(jcid_InterruptedException) {
+            var l_ex: Int64 = jexc;
+            jexc = 0;
+            var l_logUtil: Int64 = LogUtil__s_getInstance_0();
+            if jexc != 0 {
+                break;
+            }
+            jm_putF_3__hSOS(l_logUtil, PooledThread__uget_INTERRUPT_EXCEPTION(v_this), v_this, jgetf_RUN(PooledThread__uget_commonStrings(v_this)));
+            if jexc != 0 {
+                break;
+            }
+            break;
+        }
+        if jexc != 0 {
+            break;
+        }
+        if l_task2 == jgetf_NULL_PRIORITY_RUNNABLE(PooledThread__uget_threadObjectUtil(v_this)) {
+            break;
+        }
+        while true {
+            jm_run_0(l_task2);
+            if jexc != 0 {
+                break;
+            }
+            jm_completedTask_1__hO(PooledThread__uget_threadPool(v_this), l_task2);
+            if jexc != 0 {
+                break;
+            }
+            jsetf_runningTask(PooledThread__uget_threadPool(v_this), 0);
+            break;
+        }
+        if jexc != 0 && jr_catch(jcid_Exception) {
+            var l_e: Int64 = jexc;
+            jexc = 0;
+            var l_logUtil_d1: Int64 = LogUtil__s_getInstance_0();
+            if jexc != 0 {
+                break;
+            }
+            jm_put_4__hSOSU(l_logUtil_d1, jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), jgetf_EXCEPTION_LABEL(PooledThread__uget_commonStrings(v_this))), jm_toString_1__hO(StringUtil__s_getInstance_0(), l_task2))), v_this, jgetf_RUN(PooledThread__uget_commonStrings(v_this)), l_e);
+            if jexc != 0 {
+                break;
+            }
+        }
+        if jexc != 0 {
+            break;
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    jm_threadStopped_0(PooledThread__uget_threadPool(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+

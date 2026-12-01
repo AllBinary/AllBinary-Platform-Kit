@@ -1,0 +1,95 @@
+// jpackage org.allbinary.input.automation.module
+// jclass DefaultListModelHelper extends Object
+// jfield DefaultListModelHelper defaultListModel vector
+var DefaultListModelHelper__sinit: Int64 = 0;
+function DefaultListModelHelper__clinit(): Int64 {
+    if DefaultListModelHelper__sinit != 0 {
+        return 0;
+    }
+    DefaultListModelHelper__sinit = 1;
+    Object__clinit();
+    return 0;
+}
+function DefaultListModelHelper__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function DefaultListModelHelper__init_0(v_this: Int64): Int64 {
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    DefaultListModelHelper__initFields(v_this);
+    DefaultListModelHelper__uset_vector(v_this, BasicArrayListD__new_0());
+    if jexc != 0 {
+        return 0;
+    }
+    DefaultListModelHelper__uset_defaultListModel(v_this, DefaultListModel__new_0());
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function DefaultListModelHelper__new_0(): Int64 {
+    DefaultListModelHelper__clinit();
+    var v_this: Int64 = jnew(jcid_DefaultListModelHelper, jsize_DefaultListModelHelper);
+    DefaultListModelHelper__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function DefaultListModelHelper__m_initDefaultModelList_0(v_this: Int64): Int64 {
+    DefaultListModelHelper__uset_defaultListModel(v_this, DefaultListModel__new_0());
+    if jexc != 0 {
+        return 0;
+    }
+    var l_size: Int64 = jm_size_0(DefaultListModelHelper__uget_vector(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    {
+        var l_index: Int64 = 0;
+        var v_jfirst_N67593: Bool = true;
+        while true {
+            if !v_jfirst_N67593 {
+                l_index = ji(l_index + 1);
+            }
+            v_jfirst_N67593 = false;
+            if !(l_index < l_size) {
+                break;
+            }
+            var l_moduleName: Int64 = jm_get_1__hI(DefaultListModelHelper__uget_vector(v_this), l_index);
+            if jexc != 0 {
+                break;
+            }
+            jm_addElement_1__hS(DefaultListModelHelper__uget_defaultListModel(v_this), l_moduleName);
+            if jexc != 0 {
+                break;
+            }
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function DefaultListModelHelper__m_getListModel_0(v_this: Int64): Int64 {
+    return DefaultListModelHelper__uget_defaultListModel(v_this);
+}
+function DefaultListModelHelper__m_add_1__pS(v_this: Int64, p_string: Int64): Int64 {
+    var l_string: Int64 = p_string;
+    jm_add_1__hS(DefaultListModelHelper__uget_vector(v_this), l_string);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function DefaultListModelHelper__m_remove_1__pS(v_this: Int64, p_string: Int64): Int64 {
+    var l_string: Int64 = p_string;
+    jm_remove_1__hS(DefaultListModelHelper__uget_vector(v_this), l_string);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+

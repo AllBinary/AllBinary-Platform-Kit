@@ -1,0 +1,57 @@
+// jpackage org.allbinary.graphics.displayable.event
+// jclass LastDisplayChangeEventHandler extends BasicEventHandler
+var LastDisplayChangeEventHandler__sinit: Int64 = 0;
+var LastDisplayChangeEventHandler__sv_SINGLETON: Int64 = 0;
+function LastDisplayChangeEventHandler__sget_SINGLETON(): Int64 {
+    LastDisplayChangeEventHandler__clinit();
+    return LastDisplayChangeEventHandler__sv_SINGLETON;
+}
+function LastDisplayChangeEventHandler__sset_SINGLETON(v_v: Int64): Int64 {
+    LastDisplayChangeEventHandler__clinit();
+    LastDisplayChangeEventHandler__sv_SINGLETON = v_v;
+    return v_v;
+}
+function LastDisplayChangeEventHandler__clinit(): Int64 {
+    if LastDisplayChangeEventHandler__sinit != 0 {
+        return 0;
+    }
+    LastDisplayChangeEventHandler__sinit = 1;
+    BasicEventHandler__clinit();
+    LastDisplayChangeEventHandler__sv_SINGLETON = LastDisplayChangeEventHandler__new_0();
+    return 0;
+}
+function LastDisplayChangeEventHandler__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function LastDisplayChangeEventHandler__s_getInstance_0(): Int64 {
+    LastDisplayChangeEventHandler__clinit();
+    return LastDisplayChangeEventHandler__sget_SINGLETON();
+}
+function LastDisplayChangeEventHandler__init_0(v_this: Int64): Int64 {
+    BasicEventHandler__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    LastDisplayChangeEventHandler__initFields(v_this);
+    return 0;
+}
+function LastDisplayChangeEventHandler__new_0(): Int64 {
+    LastDisplayChangeEventHandler__clinit();
+    var v_this: Int64 = jnew(jcid_LastDisplayChangeEventHandler, jsize_LastDisplayChangeEventHandler);
+    LastDisplayChangeEventHandler__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function LastDisplayChangeEventHandler__m_process_2__pOO(v_this: Int64, p_eventObject: Int64, p_eventListenerInterface: Int64): Int64 {
+    var l_eventObject: Int64 = p_eventObject;
+    var l_eventListenerInterface: Int64 = p_eventListenerInterface;
+    var l_displayChangeEventListener: Int64 = l_eventListenerInterface;
+    jm_onDisplayChangeEvent_1__hO(l_displayChangeEventListener, l_eventObject);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+

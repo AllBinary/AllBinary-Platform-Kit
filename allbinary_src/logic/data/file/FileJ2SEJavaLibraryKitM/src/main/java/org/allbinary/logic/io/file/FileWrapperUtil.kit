@@ -1,0 +1,95 @@
+// jpackage org.allbinary.logic.io.file
+// jclass FileWrapperUtil extends Object
+var FileWrapperUtil__sinit: Int64 = 0;
+function FileWrapperUtil__clinit(): Int64 {
+    if FileWrapperUtil__sinit != 0 {
+        return 0;
+    }
+    FileWrapperUtil__sinit = 1;
+    Object__clinit();
+    return 0;
+}
+function FileWrapperUtil__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function FileWrapperUtil__init_0(v_this: Int64): Int64 {
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return FileWrapperUtil__initFields(v_this);
+}
+function FileWrapperUtil__new_0(): Int64 {
+    FileWrapperUtil__clinit();
+    var v_this: Int64 = jnew(jcid_FileWrapperUtil, jsize_FileWrapperUtil);
+    FileWrapperUtil__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function FileWrapperUtil__s_wrapFiles_1__pA(p_files: Int64): Int64 {
+    FileWrapperUtil__clinit();
+    var l_files: Int64 = p_files;
+    while true {
+        var l_abFileArray: Int64 = jr_newArray(jr_alen(l_files));
+        if jexc != 0 {
+            break;
+        }
+        {
+            var l_index: Int64 = ji(jr_alen(l_files) - 1);
+            var v_jfirst_N67319: Bool = true;
+            while true {
+                if !v_jfirst_N67319 {
+                    l_index = ji(l_index - 1);
+                }
+                v_jfirst_N67319 = false;
+                if !jk_ge(l_index, 0) {
+                    break;
+                }
+                jr_aset(l_abFileArray, l_index, AbFile__new_1(jr_aget(l_files, l_index)));
+                if jexc != 0 {
+                    break;
+                }
+            }
+        }
+        if jexc != 0 {
+            break;
+        }
+        return l_abFileArray;
+    }
+    if jexc != 0 && jr_catch(jcid_Exception) {
+        var l_e: Int64 = jexc;
+        jexc = 0;
+        PreLogUtil__s_putSE_4__hSSSU(jr_str(jr_lit("Exception Wrapping Files")), jr_str(jr_lit("FileWrapperUtil")), jr_str(jr_lit("wrapFiles")), l_e);
+        if jexc != 0 {
+            return 0;
+        }
+        return jr_newArray(0);
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function FileWrapperUtil__s_wrapFile_1__pO(p_file: Int64): Int64 {
+    FileWrapperUtil__clinit();
+    var l_file: Int64 = p_file;
+    while true {
+        return AbFile__new_1(l_file);
+    }
+    if jexc != 0 && jr_catch(jcid_Exception) {
+        var l_e: Int64 = jexc;
+        jexc = 0;
+        PreLogUtil__s_putSE_4__hSSSU(jr_str(jr_lit("Exception Wrapping File")), jr_str(jr_lit("FileWrapperUtil")), jr_str(jr_lit("wrapFile")), l_e);
+        if jexc != 0 {
+            return 0;
+        }
+        return AbFile__sget_NULL_FILE();
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+

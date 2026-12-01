@@ -1,0 +1,47 @@
+// jpackage org.allbinary.media.audio
+// jclass WorkSound extends CompositeSound
+var WorkSound__sinit: Int64 = 0;
+var WorkSound__sv_soundInterface: Int64 = 0;
+function WorkSound__sget_soundInterface(): Int64 {
+    WorkSound__clinit();
+    return WorkSound__sv_soundInterface;
+}
+function WorkSound__sset_soundInterface(v_v: Int64): Int64 {
+    WorkSound__clinit();
+    WorkSound__sv_soundInterface = v_v;
+    return v_v;
+}
+function WorkSound__clinit(): Int64 {
+    if WorkSound__sinit != 0 {
+        return 0;
+    }
+    WorkSound__sinit = 1;
+    CompositeSound__clinit();
+    WorkSound__sv_soundInterface = WorkSound__new_0();
+    return 0;
+}
+function WorkSound__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function WorkSound__init_0(v_this: Int64): Int64 {
+    CompositeSound__init_1(v_this, jr_str(jr_lit("resource:/wav/work.wav")));
+    if jexc != 0 {
+        return 0;
+    }
+    WorkSound__initFields(v_this);
+    return 0;
+}
+function WorkSound__new_0(): Int64 {
+    WorkSound__clinit();
+    var v_this: Int64 = jnew(jcid_WorkSound, jsize_WorkSound);
+    WorkSound__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function WorkSound__s_getInstance_0(): Int64 {
+    WorkSound__clinit();
+    return WorkSound__sget_soundInterface();
+}
+

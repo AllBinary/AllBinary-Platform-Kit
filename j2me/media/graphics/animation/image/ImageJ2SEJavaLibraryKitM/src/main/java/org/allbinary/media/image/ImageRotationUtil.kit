@@ -1,0 +1,128 @@
+// jpackage org.allbinary.media.image
+// jclass ImageRotationUtil extends Object
+// jfield ImageRotationUtil imageJ2SERotationUtil
+var ImageRotationUtil__sinit: Int64 = 0;
+var ImageRotationUtil__sv_instance: Int64 = 0;
+function ImageRotationUtil__sget_instance(): Int64 {
+    ImageRotationUtil__clinit();
+    return ImageRotationUtil__sv_instance;
+}
+function ImageRotationUtil__sset_instance(v_v: Int64): Int64 {
+    ImageRotationUtil__clinit();
+    ImageRotationUtil__sv_instance = v_v;
+    return v_v;
+}
+function ImageRotationUtil__clinit(): Int64 {
+    if ImageRotationUtil__sinit != 0 {
+        return 0;
+    }
+    ImageRotationUtil__sinit = 1;
+    Object__clinit();
+    ImageRotationUtil__sv_instance = ImageRotationUtil__new_0();
+    return 0;
+}
+function ImageRotationUtil__initFields(v_this: Int64): Int64 {
+    ImageRotationUtil__uset_imageJ2SERotationUtil(v_this, ImageJ2SERotationUtil__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function ImageRotationUtil__s_getInstance_0(): Int64 {
+    ImageRotationUtil__clinit();
+    return ImageRotationUtil__sget_instance();
+}
+function ImageRotationUtil__init_0(v_this: Int64): Int64 {
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    ImageRotationUtil__initFields(v_this);
+    return 0;
+}
+function ImageRotationUtil__new_0(): Int64 {
+    ImageRotationUtil__clinit();
+    var v_this: Int64 = jnew(jcid_ImageRotationUtil, jsize_ImageRotationUtil);
+    ImageRotationUtil__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function ImageRotationUtil__m_rotateImage_3__pOOI(v_this: Int64, p_originalImage: Int64, p_image: Int64, p_totalAngle: Int64): Int64 {
+    var l_originalImage: Int64 = p_originalImage;
+    var l_image: Int64 = p_image;
+    var l_totalAngle: Int64 = p_totalAngle;
+    if jt(jm_isMutable_0(l_image)) {
+        var l_j2seImage: Int64 = l_image;
+        var l_newBufferedImage: Int64 = jm_getImage_0(l_j2seImage);
+        if jexc != 0 {
+            return 0;
+        }
+        var l_originalAwtImage: Int64 = 0;
+        if jt(jm_isMutable_0(l_originalImage)) {
+            var l_originalJ2SEImage: Int64 = l_originalImage;
+            l_originalAwtImage = jm_getImage_0(l_originalJ2SEImage);
+            if jexc != 0 {
+                return 0;
+            }
+        } else {
+            var l_originalJ2SEImage_d1: Int64 = l_originalImage;
+            l_originalAwtImage = jm_getImage_0(l_originalJ2SEImage_d1);
+            if jexc != 0 {
+                return 0;
+            }
+        }
+        jm_rotateImage_3__hOOI(ImageRotationUtil__uget_imageJ2SERotationUtil(v_this), l_originalAwtImage, l_newBufferedImage, l_totalAngle);
+        if jexc != 0 {
+            return 0;
+        }
+    } else {
+        PreLogUtil__s_putOE_4__hSOSO(jr_str(jr_lit("Not Mutable")), v_this, jr_str(jr_lit("getRotatedImage")), Exception__new_0());
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    return 0;
+}
+function ImageRotationUtil__m_createRotatedImage_2__pOI(v_this: Int64, p_originalImage: Int64, p_rotationInDegrees: Int64): Int64 {
+    var l_originalImage: Int64 = p_originalImage;
+    var l_rotationInDegrees: Int64 = p_rotationInDegrees;
+    var l_image: Int64 = jm_createImageWH_2__hII(ImageCreationUtil__s_getInstance_0(), jm_getWidth_0(l_originalImage), jm_getHeight_0(l_originalImage));
+    if jexc != 0 {
+        return 0;
+    }
+    if jt(jm_isMutable_0(l_image)) {
+        var l_originalAwtImage: Int64 = 0;
+        if jt(jm_isMutable_0(l_originalImage)) {
+            var l_originalJ2SEImage: Int64 = l_originalImage;
+            l_originalAwtImage = jm_getImage_0(l_originalJ2SEImage);
+            if jexc != 0 {
+                return 0;
+            }
+        } else {
+            var l_originalJ2SEImage_d1: Int64 = l_originalImage;
+            l_originalAwtImage = jm_getImage_0(l_originalJ2SEImage_d1);
+            if jexc != 0 {
+                return 0;
+            }
+        }
+        var l_j2seImage: Int64 = l_image;
+        var l_newBufferedImage: Int64 = jm_getImage_0(l_j2seImage);
+        if jexc != 0 {
+            return 0;
+        }
+        var l_bufferedImage: Int64 = jm_createRotatedImage_3__hOOI(ImageRotationUtil__uget_imageJ2SERotationUtil(v_this), l_originalAwtImage, l_newBufferedImage, l_rotationInDegrees);
+        if jexc != 0 {
+            return 0;
+        }
+        return l_image;
+    } else {
+        jthrow(Exception__new_1(jr_str(jr_lit("Not Mutable"))));
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    return 0;
+}
+

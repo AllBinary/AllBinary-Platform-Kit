@@ -1,0 +1,183 @@
+// jpackage org.allbinary.data.tables.generator
+// jclass IdGeneratorEntity extends AbSqlBean implements IdGeneratorEntityInterface
+// jfield IdGeneratorEntity logUtil tableName tableData NAME VALUE
+var IdGeneratorEntity__sinit: Int64 = 0;
+function IdGeneratorEntity__clinit(): Int64 {
+    if IdGeneratorEntity__sinit != 0 {
+        return 0;
+    }
+    IdGeneratorEntity__sinit = 1;
+    AbSqlBean__clinit();
+    return 0;
+}
+function IdGeneratorEntity__initFields(v_this: Int64): Int64 {
+    IdGeneratorEntity__uset_logUtil(v_this, LogUtil__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    IdGeneratorEntity__uset_tableName(v_this, jr_str(jr_lit("idgenerator")));
+    if jexc != 0 {
+        return 0;
+    }
+    IdGeneratorEntity__uset_NAME(v_this, jr_str(jr_lit("NAME")));
+    if jexc != 0 {
+        return 0;
+    }
+    IdGeneratorEntity__uset_VALUE(v_this, jr_str(jr_lit("VALUE")));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function IdGeneratorEntity__init_0(v_this: Int64): Int64 {
+    AbSqlBean__init_1(v_this, UserDbInitInfo__new_0());
+    if jexc != 0 {
+        return 0;
+    }
+    IdGeneratorEntity__initFields(v_this);
+    IdGeneratorEntity__uset_tableData(v_this, jm_toString_0(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), jgetf_CREATE_TABLE(IdGeneratorEntity__uget_sqlStrings(v_this))), IdGeneratorEntity__uget_tableName(v_this)), jgetf_START(IdGeneratorEntity__uget_sqlStrings(v_this))), IdGeneratorEntity__uget_NAME(v_this)), jgetf_MAX_CHAR_COLUMN_NOT_NULL(IdGeneratorEntity__uget_sqlTypeStrings(v_this))), IdGeneratorEntity__uget_VALUE(v_this)), jgetf_MAX_BIG_INT_UNSIGNED_NOT_NULL(IdGeneratorEntity__uget_sqlTypeStrings(v_this))), jgetf_PRIMARY_KEY(IdGeneratorEntity__uget_sqlStrings(v_this))), IdGeneratorEntity__uget_NAME(v_this)), jgetf_END(IdGeneratorEntity__uget_sqlStrings(v_this)))));
+    if jexc != 0 {
+        return 0;
+    }
+    AbSqlBean__m_setTableName_1__hS(v_this, IdGeneratorEntity__uget_tableName(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function IdGeneratorEntity__new_0(): Int64 {
+    IdGeneratorEntity__clinit();
+    var v_this: Int64 = jnew(jcid_IdGeneratorEntity, jsize_IdGeneratorEntity);
+    IdGeneratorEntity__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function IdGeneratorEntity__m_get_1__pS(v_this: Int64, p_name: Int64): Int64 {
+    var l_name: Int64 = p_name;
+    var l_keysAndValues: Int64 = jm_createHashMap_0(StdUtil__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    jm_put_2__hSS(l_keysAndValues, IdGeneratorEntity__uget_NAME(v_this), l_name);
+    if jexc != 0 {
+        return 0;
+    }
+    var l_hashMap: Int64 = AbSqlBean__m_getRow_1__hO(v_this, l_keysAndValues);
+    if jexc != 0 {
+        return 0;
+    }
+    if jm_compareTo_1__hS(jm_get_1__hS(l_hashMap, IdGeneratorEntity__uget_NAME(v_this)), l_name) != 0 {
+        jthrow(Exception__new_1(jr_str(jr_lit("results do not match"))));
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    var l_value: Int64 = jm_get_1__hS(l_hashMap, IdGeneratorEntity__uget_VALUE(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    return Long__s_parseLong_1__hS(l_value);
+}
+function IdGeneratorEntity__m_insert_1__pO(v_this: Int64, p_values: Int64): Int64 {
+    var l_values: Int64 = p_values;
+    while true {
+        AbSqlBean__m_insert_1__hO(v_this, l_values);
+        if jexc != 0 {
+            break;
+        }
+        jm_putF_3__hSOU(IdGeneratorEntity__uget_logUtil(v_this), jgetf_SUCCESS(IdGeneratorEntity__uget_commonStrings(v_this)), v_this, IdGeneratorEntity__uget_INSERT(v_this));
+        if jexc != 0 {
+            break;
+        }
+        break;
+    }
+    if jexc != 0 && jr_catch(jcid_Exception) {
+        var l_e: Int64 = jexc;
+        jexc = 0;
+        jm_put_4__hSOUU(IdGeneratorEntity__uget_logUtil(v_this), jgetf_FAILURE(IdGeneratorEntity__uget_commonStrings(v_this)), v_this, IdGeneratorEntity__uget_INSERT(v_this), l_e);
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function IdGeneratorEntity__m_delete_1__pS(v_this: Int64, p_value: Int64): Int64 {
+    var l_value: Int64 = p_value;
+    while true {
+        AbSqlBean__m_deleteWhere_2__hSS(v_this, IdGeneratorEntity__uget_NAME(v_this), l_value);
+        if jexc != 0 {
+            break;
+        }
+        jm_putF_3__hSOS(IdGeneratorEntity__uget_logUtil(v_this), jgetf_SUCCESS(IdGeneratorEntity__uget_commonStrings(v_this)), v_this, jgetf_delete(IdGeneratorEntity__uget_commonStrings(v_this)));
+        if jexc != 0 {
+            break;
+        }
+        break;
+    }
+    if jexc != 0 && jr_catch(jcid_Exception) {
+        var l_e: Int64 = jexc;
+        jexc = 0;
+        jm_put_4__hSOSU(IdGeneratorEntity__uget_logUtil(v_this), jgetf_FAILURE(IdGeneratorEntity__uget_commonStrings(v_this)), v_this, jgetf_delete(IdGeneratorEntity__uget_commonStrings(v_this)), l_e);
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function IdGeneratorEntity__m_update_2__pSO(v_this: Int64, p_name: Int64, p_value: Int64): Int64 {
+    var l_name: Int64 = p_name;
+    var l_value: Int64 = p_value;
+    var l_map: Int64 = jm_createHashMap_0(StdUtil__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    jm_put_2__hSS(l_map, IdGeneratorEntity__uget_NAME(v_this), l_name);
+    if jexc != 0 {
+        return 0;
+    }
+    jm_put_2__hSS(l_map, IdGeneratorEntity__uget_VALUE(v_this), jm_toString_0(l_value));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_update_1__hO(v_this, l_map);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function IdGeneratorEntity__m_update_1__pO(v_this: Int64, p_hashMap: Int64): Int64 {
+    var l_hashMap: Int64 = p_hashMap;
+    AbSqlBean__m_updateWhere_3__hSOO(v_this, IdGeneratorEntity__uget_NAME(v_this), jm_get_1__hS(l_hashMap, IdGeneratorEntity__uget_NAME(v_this)), l_hashMap);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function IdGeneratorEntity__m_createTable_0(v_this: Int64): Int64 {
+    var l_returnStr: Int64 = AbSqlBean__m_createTable_1__hS(v_this, IdGeneratorEntity__uget_tableData(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    return l_returnStr;
+}
+function IdGeneratorEntity__m_dropTable_0(v_this: Int64): Int64 {
+    return AbSqlBean__m_dropTable_0(v_this);
+}
+function IdGeneratorEntity__m_deleteWhere_2__pSS(v_this: Int64, p_key: Int64, p_value: Int64): Int64 {
+    var l_key: Int64 = p_key;
+    var l_value: Int64 = p_value;
+    AbSqlBean__m_deleteWhere_2__hSS(v_this, l_key, l_value);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+

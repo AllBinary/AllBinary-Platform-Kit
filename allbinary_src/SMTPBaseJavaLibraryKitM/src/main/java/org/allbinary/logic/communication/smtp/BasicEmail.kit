@@ -1,0 +1,65 @@
+// jpackage org.allbinary.logic.communication.smtp
+// jclass BasicEmail extends Object implements EmailInterface
+// jfield BasicEmail email
+var BasicEmail__sinit: Int64 = 0;
+function BasicEmail__clinit(): Int64 {
+    if BasicEmail__sinit != 0 {
+        return 0;
+    }
+    BasicEmail__sinit = 1;
+    Object__clinit();
+    return 0;
+}
+function BasicEmail__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function BasicEmail__init_2(v_this: Int64, p_emailInfo: Int64, p_to: Int64): Int64 {
+    var l_emailInfo: Int64 = p_emailInfo;
+    var l_to: Int64 = p_to;
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    BasicEmail__initFields(v_this);
+    var l_basicEmailInfo: Int64 = jm_getBasicEmailInfo_0(l_emailInfo);
+    if jexc != 0 {
+        return 0;
+    }
+    BasicEmail__uset_email(v_this, AbEmail__new_7(jm_getSmtpServer_0(jm_getEmailServerConfigurationInterface_0(l_basicEmailInfo)), jm_getAccountName_0(jm_getEmailServerConfigurationInterface_0(l_basicEmailInfo)), l_to, jm_getSubject_0(l_basicEmailInfo), jm_getTextBody_0(l_basicEmailInfo), jm_getHtmlAttachment_0(l_emailInfo), jm_getContentBase_0(l_emailInfo)));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function BasicEmail__new_2(p_emailInfo: Int64, p_to: Int64): Int64 {
+    BasicEmail__clinit();
+    var v_this: Int64 = jnew(jcid_BasicEmail, jsize_BasicEmail);
+    BasicEmail__init_2(v_this, p_emailInfo, p_to);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function BasicEmail__m_getEmail_0(v_this: Int64): Int64 {
+    return jm_getEmail_0(BasicEmail__uget_email(v_this));
+}
+function BasicEmail__m_getMimeMessage_0(v_this: Int64): Int64 {
+    return jm_getMimeMessage_0(BasicEmail__uget_email(v_this));
+}
+function BasicEmail__m_getDebugInfo_0(v_this: Int64): Int64 {
+    return jm_getDebugInfo_0(BasicEmail__uget_email(v_this));
+}
+function BasicEmail__m_log_0(v_this: Int64): Int64 {
+    return jm_log_0(BasicEmail__uget_email(v_this));
+}
+function BasicEmail__m_toHashMap_0(v_this: Int64): Int64 {
+    return jm_toHashMap_0(BasicEmail__uget_email(v_this));
+}
+function BasicEmail__m_toXmlNode_1__pO(v_this: Int64, p_document: Int64): Int64 {
+    var l_document: Int64 = p_document;
+    return jm_toXmlNode_1__hO(BasicEmail__uget_email(v_this), l_document);
+}
+function BasicEmail__m_toXmlDoc_0(v_this: Int64): Int64 {
+    return jm_toXmlDoc_0(BasicEmail__uget_email(v_this));
+}
+

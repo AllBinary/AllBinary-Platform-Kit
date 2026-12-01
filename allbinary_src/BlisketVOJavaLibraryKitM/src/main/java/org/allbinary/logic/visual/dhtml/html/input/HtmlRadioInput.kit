@@ -1,0 +1,48 @@
+// jpackage org.allbinary.logic.visual.dhtml.html.input
+// jclass HtmlRadioInput extends HtmlValueInput
+// jfield HtmlRadioInput CHECKED
+var HtmlRadioInput__sinit: Int64 = 0;
+function HtmlRadioInput__clinit(): Int64 {
+    if HtmlRadioInput__sinit != 0 {
+        return 0;
+    }
+    HtmlRadioInput__sinit = 1;
+    HtmlValueInput__clinit();
+    return 0;
+}
+function HtmlRadioInput__initFields(v_this: Int64): Int64 {
+    HtmlRadioInput__uset_CHECKED(v_this, jr_str(jr_lit("checked")));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function HtmlRadioInput__init_4(v_this: Int64, p_before: Int64, p_name: Int64, p_value: Int64, p_after: Int64): Int64 {
+    var l_before: Int64 = p_before;
+    var l_name: Int64 = p_name;
+    var l_value: Int64 = p_value;
+    var l_after: Int64 = p_after;
+    HtmlValueInput__init_5(v_this, l_before, jgetf_RADIO(HtmlInputData__s_getInstance_0()), l_name, l_value, l_after);
+    if jexc != 0 {
+        return 0;
+    }
+    HtmlRadioInput__initFields(v_this);
+    return 0;
+}
+function HtmlRadioInput__new_4(p_before: Int64, p_name: Int64, p_value: Int64, p_after: Int64): Int64 {
+    HtmlRadioInput__clinit();
+    var v_this: Int64 = jnew(jcid_HtmlRadioInput, jsize_HtmlRadioInput);
+    HtmlRadioInput__init_4(v_this, p_before, p_name, p_value, p_after);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function HtmlRadioInput__m_setSelected_0(v_this: Int64): Int64 {
+    HtmlValueInput__m_addAttribute_2__hSS(v_this, HtmlRadioInput__uget_CHECKED(v_this), jgetf_TRUE_STRING(BooleanFactory__s_getInstance_0()));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+

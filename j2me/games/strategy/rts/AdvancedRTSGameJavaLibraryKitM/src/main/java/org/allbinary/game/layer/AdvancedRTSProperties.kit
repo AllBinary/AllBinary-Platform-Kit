@@ -1,0 +1,49 @@
+// jpackage org.allbinary.game.layer
+// jclass AdvancedRTSProperties extends Object
+// jfield AdvancedRTSProperties shakeListener vibration duration waypointBehaviorBase
+var AdvancedRTSProperties__sinit: Int64 = 0;
+function AdvancedRTSProperties__clinit(): Int64 {
+    if AdvancedRTSProperties__sinit != 0 {
+        return 0;
+    }
+    AdvancedRTSProperties__sinit = 1;
+    Object__clinit();
+    return 0;
+}
+function AdvancedRTSProperties__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function AdvancedRTSProperties__s_createPropertiesSimulated_0(): Int64 {
+    AdvancedRTSProperties__clinit();
+    return AdvancedRTSProperties__new_4(NoShakeAnimationListener__sget_NO_SHAKE_ANIMATION_LISTENER(), AllBinaryNoVibration__sget_NO_VIBRATION(), 0, WaypointBehaviorBase__new_0());
+}
+function AdvancedRTSProperties__s_createProperties_0(): Int64 {
+    AdvancedRTSProperties__clinit();
+    return AdvancedRTSProperties__new_4(ShakeAnimationListenerFactory__s_getInstance_0(), AllBinaryVibration__s_getInstance_0(), ji(jm_intValue_0(jm_getValue_0(jgetf_VIBRATION(GameConfigurationCentral__s_getInstance_0()))) * 100), WaypointBehaviorBase__new_0());
+}
+function AdvancedRTSProperties__init_4(v_this: Int64, p_shakeListener: Int64, p_vibration: Int64, p_duration: Int64, p_waypointBehaviorBase: Int64): Int64 {
+    var l_shakeListener: Int64 = p_shakeListener;
+    var l_vibration: Int64 = p_vibration;
+    var l_duration: Int64 = p_duration;
+    var l_waypointBehaviorBase: Int64 = p_waypointBehaviorBase;
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    AdvancedRTSProperties__initFields(v_this);
+    AdvancedRTSProperties__uset_shakeListener(v_this, l_shakeListener);
+    AdvancedRTSProperties__uset_vibration(v_this, l_vibration);
+    AdvancedRTSProperties__uset_duration(v_this, l_duration);
+    AdvancedRTSProperties__uset_waypointBehaviorBase(v_this, l_waypointBehaviorBase);
+    return 0;
+}
+function AdvancedRTSProperties__new_4(p_shakeListener: Int64, p_vibration: Int64, p_duration: Int64, p_waypointBehaviorBase: Int64): Int64 {
+    AdvancedRTSProperties__clinit();
+    var v_this: Int64 = jnew(jcid_AdvancedRTSProperties, jsize_AdvancedRTSProperties);
+    AdvancedRTSProperties__init_4(v_this, p_shakeListener, p_vibration, p_duration, p_waypointBehaviorBase);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+

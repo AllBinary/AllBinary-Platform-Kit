@@ -1,0 +1,52 @@
+// jpackage org.allbinary.game.displayable.canvas
+// jclass CanvasUtil extends Object
+var CanvasUtil__sinit: Int64 = 0;
+function CanvasUtil__clinit(): Int64 {
+    if CanvasUtil__sinit != 0 {
+        return 0;
+    }
+    CanvasUtil__sinit = 1;
+    Object__clinit();
+    return 0;
+}
+function CanvasUtil__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function CanvasUtil__init_0(v_this: Int64): Int64 {
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    CanvasUtil__initFields(v_this);
+    return 0;
+}
+function CanvasUtil__new_0(): Int64 {
+    CanvasUtil__clinit();
+    var v_this: Int64 = jnew(jcid_CanvasUtil, jsize_CanvasUtil);
+    CanvasUtil__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function CanvasUtil__s_getKeyName_1__pI(p_key: Int64): Int64 {
+    CanvasUtil__clinit();
+    var l_key: Int64 = p_key;
+    var l_commonPhoneStrings: Int64 = CommonPhoneStrings__s_getInstance_0();
+    if jexc != 0 {
+        return 0;
+    }
+    if l_key == Canvas__sget_UP() {
+        return jgetf_UP(l_commonPhoneStrings);
+    } else if l_key == Canvas__sget_DOWN() {
+        return jgetf_DOWN(l_commonPhoneStrings);
+    } else if l_key == Canvas__sget_RIGHT() {
+        return jgetf_RIGHT(l_commonPhoneStrings);
+    } else if l_key == Canvas__sget_LEFT() {
+        return jgetf_LEFT(l_commonPhoneStrings);
+    } else if l_key == Canvas__sget_FIRE() {
+        return jgetf_FIRE(l_commonPhoneStrings);
+    }
+    return jr_str(jr_lit("UNKNOWN KEY"));
+}
+

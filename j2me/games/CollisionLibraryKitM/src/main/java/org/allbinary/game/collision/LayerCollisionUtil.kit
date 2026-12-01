@@ -1,0 +1,72 @@
+// jpackage org.allbinary.game.collision
+// jclass LayerCollisionUtil extends Object
+// jfield LayerCollisionUtil collisionProcessor
+var LayerCollisionUtil__sinit: Int64 = 0;
+var LayerCollisionUtil__sv_instance: Int64 = 0;
+function LayerCollisionUtil__sget_instance(): Int64 {
+    LayerCollisionUtil__clinit();
+    return LayerCollisionUtil__sv_instance;
+}
+function LayerCollisionUtil__sset_instance(v_v: Int64): Int64 {
+    LayerCollisionUtil__clinit();
+    LayerCollisionUtil__sv_instance = v_v;
+    return v_v;
+}
+function LayerCollisionUtil__clinit(): Int64 {
+    if LayerCollisionUtil__sinit != 0 {
+        return 0;
+    }
+    LayerCollisionUtil__sinit = 1;
+    Object__clinit();
+    LayerCollisionUtil__sv_instance = LayerCollisionUtil__new_0();
+    return 0;
+}
+function LayerCollisionUtil__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function LayerCollisionUtil__s_getInstance_0(): Int64 {
+    LayerCollisionUtil__clinit();
+    return LayerCollisionUtil__sget_instance();
+}
+function LayerCollisionUtil__init_0(v_this: Int64): Int64 {
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    LayerCollisionUtil__initFields(v_this);
+    var l_features: Int64 = Features__s_getInstance_0();
+    if jexc != 0 {
+        return 0;
+    }
+    var l_gameFeatureFactory: Int64 = GameFeatureFactory__s_getInstance_0();
+    if jexc != 0 {
+        return 0;
+    }
+    if jt(jm_isAnyThreed_0(OpenGLFeatureUtil__s_getInstance_0())) && jt(jnot(jm_isFeature_1__hU(l_features, jgetf_COLLISIONS_FORCED_TWO_DIMENSIONAL(l_gameFeatureFactory)))) {
+        LayerCollisionUtil__uset_collisionProcessor(v_this, CollisionThreedProcessor__new_0());
+        if jexc != 0 {
+            return 0;
+        }
+    } else {
+        LayerCollisionUtil__uset_collisionProcessor(v_this, Collision2DProcessor__new_0());
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    return 0;
+}
+function LayerCollisionUtil__new_0(): Int64 {
+    LayerCollisionUtil__clinit();
+    var v_this: Int64 = jnew(jcid_LayerCollisionUtil, jsize_LayerCollisionUtil);
+    LayerCollisionUtil__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function LayerCollisionUtil__m_isCollision_2__pOO(v_this: Int64, p_myLayer: Int64, p_myLayer2: Int64): Int64 {
+    var l_myLayer: Int64 = p_myLayer;
+    var l_myLayer2: Int64 = p_myLayer2;
+    return jm_isCollision_2__hOO(LayerCollisionUtil__uget_collisionProcessor(v_this), l_myLayer, l_myLayer2);
+}
+

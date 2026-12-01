@@ -1,0 +1,60 @@
+// jpackage org.allbinary.game.paint
+// jclass ColorFillPaintableFactory extends Object
+var ColorFillPaintableFactory__sinit: Int64 = 0;
+var ColorFillPaintableFactory__sv_instance: Int64 = 0;
+function ColorFillPaintableFactory__sget_instance(): Int64 {
+    ColorFillPaintableFactory__clinit();
+    return ColorFillPaintableFactory__sv_instance;
+}
+function ColorFillPaintableFactory__sset_instance(v_v: Int64): Int64 {
+    ColorFillPaintableFactory__clinit();
+    ColorFillPaintableFactory__sv_instance = v_v;
+    return v_v;
+}
+function ColorFillPaintableFactory__clinit(): Int64 {
+    if ColorFillPaintableFactory__sinit != 0 {
+        return 0;
+    }
+    ColorFillPaintableFactory__sinit = 1;
+    Object__clinit();
+    ColorFillPaintableFactory__sv_instance = ColorFillPaintableFactory__new_0();
+    return 0;
+}
+function ColorFillPaintableFactory__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function ColorFillPaintableFactory__init_0(v_this: Int64): Int64 {
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return ColorFillPaintableFactory__initFields(v_this);
+}
+function ColorFillPaintableFactory__new_0(): Int64 {
+    ColorFillPaintableFactory__clinit();
+    var v_this: Int64 = jnew(jcid_ColorFillPaintableFactory, jsize_ColorFillPaintableFactory);
+    ColorFillPaintableFactory__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function ColorFillPaintableFactory__s_getInstance_0(): Int64 {
+    ColorFillPaintableFactory__clinit();
+    return ColorFillPaintableFactory__sget_instance();
+}
+function ColorFillPaintableFactory__m_getInstance_2__pOZ(v_this: Int64, p_basicColor: Int64, p_forThreedCanvas: Int64): Int64 {
+    var l_basicColor: Int64 = p_basicColor;
+    var l_forThreedCanvas: Int64 = p_forThreedCanvas;
+    var l_operatingSystem: Int64 = jm_getOperatingSystemInstance_0(OperatingSystemFactory__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    if jt(jm_isOverScan_0(l_operatingSystem)) {
+        return OverScanColorFillPaintable__new_1(l_basicColor);
+    } else {
+        return ColorFillPaintable__new_1(l_basicColor);
+    }
+    return 0;
+}
+

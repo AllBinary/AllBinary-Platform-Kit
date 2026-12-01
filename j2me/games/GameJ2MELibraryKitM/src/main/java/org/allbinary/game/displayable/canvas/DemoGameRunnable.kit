@@ -1,0 +1,79 @@
+// jpackage org.allbinary.game.displayable.canvas
+// jclass DemoGameRunnable extends GameRunnable
+// jfield DemoGameRunnable logUtil demoCanvas gameTickTimeDelayHelper
+var DemoGameRunnable__sinit: Int64 = 0;
+function DemoGameRunnable__clinit(): Int64 {
+    if DemoGameRunnable__sinit != 0 {
+        return 0;
+    }
+    DemoGameRunnable__sinit = 1;
+    GameRunnable__clinit();
+    return 0;
+}
+function DemoGameRunnable__initFields(v_this: Int64): Int64 {
+    DemoGameRunnable__uset_logUtil(v_this, LogUtil__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    DemoGameRunnable__uset_gameTickTimeDelayHelper(v_this, GameTickTimeDelayHelperFactory__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function DemoGameRunnable__init_1(v_this: Int64, p_demoCanvas: Int64): Int64 {
+    var l_demoCanvas: Int64 = p_demoCanvas;
+    GameRunnable__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    DemoGameRunnable__initFields(v_this);
+    DemoGameRunnable__uset_demoCanvas(v_this, l_demoCanvas);
+    return 0;
+}
+function DemoGameRunnable__new_1(p_demoCanvas: Int64): Int64 {
+    DemoGameRunnable__clinit();
+    var v_this: Int64 = jnew(jcid_DemoGameRunnable, jsize_DemoGameRunnable);
+    DemoGameRunnable__init_1(v_this, p_demoCanvas);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function DemoGameRunnable__m_run_0(v_this: Int64): Int64 {
+    while true {
+        jm_setStartTime_1__hL(jm_getLoopTimeHelperP_0(DemoGameRunnable__uget_demoCanvas(v_this)), jm_setStartTime_0(DemoGameRunnable__uget_gameTickTimeDelayHelper(v_this)));
+        if jexc != 0 {
+            break;
+        }
+        jm_processGame_0(DemoGameRunnable__uget_demoCanvas(v_this));
+        if jexc != 0 {
+            break;
+        }
+        break;
+    }
+    if jexc != 0 && jr_catch(jcid_Exception) {
+        var l_e: Int64 = jexc;
+        jexc = 0;
+        var l_commonStrings: Int64 = CommonStrings__s_getInstance_0();
+        if jexc != 0 {
+            return 0;
+        }
+        jm_put_4__hSOSU(DemoGameRunnable__uget_logUtil(v_this), jgetf_EXCEPTION(l_commonStrings), v_this, jgetf_RUN(l_commonStrings), l_e);
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function DemoGameRunnable__m_processLoopSleep_0(v_this: Int64): Int64 {
+    jm_processLoopSleep_0(DemoGameRunnable__uget_demoCanvas(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+

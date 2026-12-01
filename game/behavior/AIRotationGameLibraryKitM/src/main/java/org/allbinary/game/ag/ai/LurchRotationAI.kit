@@ -1,0 +1,90 @@
+// jpackage org.allbinary.game.ag.ai
+// jclass LurchRotationAI extends LurchAI
+// jfield LurchRotationAI rotationAnimationInterface
+var LurchRotationAI__sinit: Int64 = 0;
+function LurchRotationAI__clinit(): Int64 {
+    if LurchRotationAI__sinit != 0 {
+        return 0;
+    }
+    LurchRotationAI__sinit = 1;
+    LurchAI__clinit();
+    return 0;
+}
+function LurchRotationAI__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function LurchRotationAI__init_2(v_this: Int64, p_ownerLayerInterface: Int64, p_gameInput: Int64): Int64 {
+    var l_ownerLayerInterface: Int64 = p_ownerLayerInterface;
+    var l_gameInput: Int64 = p_gameInput;
+    LurchAI__init_2(v_this, l_ownerLayerInterface, l_gameInput);
+    if jexc != 0 {
+        return 0;
+    }
+    LurchRotationAI__initFields(v_this);
+    var l_rotationAnimationInterfaceCompositeInterface: Int64 = jm_getOwnerLayerInterface_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    LurchRotationAI__uset_rotationAnimationInterface(v_this, jm_getRotationAnimationInterface_0(l_rotationAnimationInterfaceCompositeInterface));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_update_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function LurchRotationAI__new_2(p_ownerLayerInterface: Int64, p_gameInput: Int64): Int64 {
+    LurchRotationAI__clinit();
+    var v_this: Int64 = jnew(jcid_LurchRotationAI, jsize_LurchRotationAI);
+    LurchRotationAI__init_2(v_this, p_ownerLayerInterface, p_gameInput);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function LurchRotationAI__m_reverse_0(v_this: Int64): Int64 {
+    LurchAI__m_reverse_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    jm_update_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function LurchRotationAI__m_update_0(v_this: Int64): Int64 {
+    if LurchRotationAI__uget_currentRelativeAngle(v_this) == 0 {
+        var l_rotationAnimationInterface: Int64 = LurchRotationAI__uget_rotationAnimationInterface(v_this);
+        var l_angleIncrementInfo: Int64 = jm_getAngleIncrementInfo_0(jm_getAngleInfoP_0(l_rotationAnimationInterface));
+        if jexc != 0 {
+            return 0;
+        }
+        var l_rotationAnimationInterfaceCompositeInterface: Int64 = jm_getOwnerLayerInterface_0(v_this);
+        if jexc != 0 {
+            return 0;
+        }
+        jm_setFrame_1__hI(l_rotationAnimationInterfaceCompositeInterface, jm_intValue_0(jgetf_RIGHT_FRAME(l_angleIncrementInfo)));
+        if jexc != 0 {
+            return 0;
+        }
+    } else if LurchRotationAI__uget_currentRelativeAngle(v_this) == 180 {
+        var l_rotationAnimationInterface_d1: Int64 = LurchRotationAI__uget_rotationAnimationInterface(v_this);
+        var l_angleIncrementInfo_d1: Int64 = jm_getAngleIncrementInfo_0(jm_getAngleInfoP_0(l_rotationAnimationInterface_d1));
+        if jexc != 0 {
+            return 0;
+        }
+        var l_rotationAnimationInterfaceCompositeInterface_d1: Int64 = jm_getOwnerLayerInterface_0(v_this);
+        if jexc != 0 {
+            return 0;
+        }
+        jm_setFrame_1__hI(l_rotationAnimationInterfaceCompositeInterface_d1, jm_intValue_0(jgetf_LEFT_FRAME(l_angleIncrementInfo_d1)));
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    return 0;
+}
+

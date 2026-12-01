@@ -1,0 +1,61 @@
+// jpackage org.allbinary.data.generator
+// jclass OrderHistoryIdGenerator extends UniqueIdGenerator
+// jfield OrderHistoryIdGenerator IDFILE
+var OrderHistoryIdGenerator__sinit: Int64 = 0;
+function OrderHistoryIdGenerator__clinit(): Int64 {
+    if OrderHistoryIdGenerator__sinit != 0 {
+        return 0;
+    }
+    OrderHistoryIdGenerator__sinit = 1;
+    UniqueIdGenerator__clinit();
+    return 0;
+}
+function OrderHistoryIdGenerator__initFields(v_this: Int64): Int64 {
+    OrderHistoryIdGenerator__uset_IDFILE(v_this, jr_str(jr_lit("orderhistoryId")));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function OrderHistoryIdGenerator__init_0(v_this: Int64): Int64 {
+    UniqueIdGenerator__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    OrderHistoryIdGenerator__initFields(v_this);
+    var l_stringBuffer: Int64 = StringMaker__new_0();
+    if jexc != 0 {
+        return 0;
+    }
+    jm_append_1__hS(l_stringBuffer, URLGLOBALS__s_getMainPath_0());
+    if jexc != 0 {
+        return 0;
+    }
+    jm_append_1__hS(l_stringBuffer, jgetf_INIT_PATH(PATH_GLOBALS__s_getInstance_0()));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_append_1__hS(l_stringBuffer, OrderHistoryIdGenerator__uget_IDFILE(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_append_1__hS(l_stringBuffer, UniqueIdGenerator__sget_EXT());
+    if jexc != 0 {
+        return 0;
+    }
+    UniqueIdGenerator__m_setFile_2__hSS(v_this, jm_toString_0(l_stringBuffer), OrderHistoryIdGenerator__uget_IDFILE(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function OrderHistoryIdGenerator__new_0(): Int64 {
+    OrderHistoryIdGenerator__clinit();
+    var v_this: Int64 = jnew(jcid_OrderHistoryIdGenerator, jsize_OrderHistoryIdGenerator);
+    OrderHistoryIdGenerator__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+

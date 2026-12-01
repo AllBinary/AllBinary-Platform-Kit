@@ -1,0 +1,312 @@
+// jpackage org.allbinary.canvas
+// jclass BaseGameStatistics extends Object
+// jfield BaseGameStatistics timeDelayHelper updateDelayHelper totalRefreshes totalFrames gameTickTimeDelayHelper DEFAULT_SCALE_FACTOR NOT EMPTY_STRING STRING_ARRAY SPACE_CHAR PLUS_CHAR X_CHAR CHAR_ARRAY primitiveLongSingleton
+var BaseGameStatistics__sinit: Int64 = 0;
+function BaseGameStatistics__clinit(): Int64 {
+    if BaseGameStatistics__sinit != 0 {
+        return 0;
+    }
+    BaseGameStatistics__sinit = 1;
+    Object__clinit();
+    return 0;
+}
+function BaseGameStatistics__initFields(v_this: Int64): Int64 {
+    BaseGameStatistics__uset_timeDelayHelper(v_this, TimeDelayHelper__new_1(Integer__sget_MAX_VALUE()));
+    if jexc != 0 {
+        return 0;
+    }
+    BaseGameStatistics__uset_updateDelayHelper(v_this, TimeDelayHelper__new_1(2000));
+    if jexc != 0 {
+        return 0;
+    }
+    BaseGameStatistics__uset_gameTickTimeDelayHelper(v_this, GameTickTimeDelayHelperFactory__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    BaseGameStatistics__uset_DEFAULT_SCALE_FACTOR(v_this, jgetf_DEFAULT_SCALE_FACTOR(ScaleFactorFactory__s_getInstance_0()));
+    if jexc != 0 {
+        return 0;
+    }
+    BaseGameStatistics__uset_NOT(v_this, jr_str(jr_lit("Not enough Time to Calculate")));
+    if jexc != 0 {
+        return 0;
+    }
+    BaseGameStatistics__uset_EMPTY_STRING(v_this, jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()));
+    if jexc != 0 {
+        return 0;
+    }
+    BaseGameStatistics__uset_STRING_ARRAY(v_this, jr_arrayOfStack(jk_bp0(jr_str(jr_lit(" Total Time: "))) && jk_bp(BaseGameStatistics__uget_EMPTY_STRING(v_this)) && jk_bp(jr_str(jr_lit(" Total Frames: "))) && jk_bp(BaseGameStatistics__uget_EMPTY_STRING(v_this)) && jk_bp(jr_str(jr_lit(" Frames/10 Sec: "))) && jk_bp(BaseGameStatistics__uget_EMPTY_STRING(v_this)) && jk_bp(jr_str(jr_lit(" Total Paints: "))) && jk_bp(BaseGameStatistics__uget_EMPTY_STRING(v_this)) && jk_bp(jr_str(jr_lit(" Paints/10 Sec: "))) && jk_bp(BaseGameStatistics__uget_EMPTY_STRING(v_this))));
+    if jexc != 0 {
+        return 0;
+    }
+    BaseGameStatistics__uset_SPACE_CHAR(v_this, 32);
+    if jexc != 0 {
+        return 0;
+    }
+    BaseGameStatistics__uset_PLUS_CHAR(v_this, 43);
+    if jexc != 0 {
+        return 0;
+    }
+    BaseGameStatistics__uset_X_CHAR(v_this, 88);
+    if jexc != 0 {
+        return 0;
+    }
+    BaseGameStatistics__uset_CHAR_ARRAY(v_this, jr_arrayOfStack(jk_bp0(jr_arrayOfStack(jk_bp0(70) && jk_bp(114) && jk_bp(97) && jk_bp(109) && jk_bp(101) && jk_bp(115) && jk_bp(47) && jk_bp(49) && jk_bp(48) && jk_bp(32) && jk_bp(83) && jk_bp(101) && jk_bp(99) && jk_bp(58))) && jk_bp(jr_arrayOfStack(jk_bp0(88) && jk_bp(88))) && jk_bp(jr_arrayOfStack(jk_bp0(80) && jk_bp(97) && jk_bp(105) && jk_bp(110) && jk_bp(116) && jk_bp(115) && jk_bp(47) && jk_bp(49) && jk_bp(48) && jk_bp(32) && jk_bp(83) && jk_bp(101) && jk_bp(99) && jk_bp(58))) && jk_bp(jr_arrayOfStack(jk_bp0(88) && jk_bp(88)))));
+    if jexc != 0 {
+        return 0;
+    }
+    BaseGameStatistics__uset_primitiveLongSingleton(v_this, PrimitiveLongSingleton__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function BaseGameStatistics__init_0(v_this: Int64): Int64 {
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    BaseGameStatistics__initFields(v_this);
+    return 0;
+}
+function BaseGameStatistics__new_0(): Int64 {
+    BaseGameStatistics__clinit();
+    var v_this: Int64 = jnew(jcid_BaseGameStatistics, jsize_BaseGameStatistics);
+    BaseGameStatistics__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function BaseGameStatistics__m_init_0(v_this: Int64): Int64 {
+    jm_setStartTimeTNT_0(BaseGameStatistics__uget_timeDelayHelper(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    BaseGameStatistics__uset_totalRefreshes(v_this, 0);
+    BaseGameStatistics__uset_totalFrames(v_this, 0);
+    return 0;
+}
+function BaseGameStatistics__m_add_1__pS(v_this: Int64, p_string: Int64): Int64 {
+    var l_string: Int64 = p_string;
+    return 0;
+}
+function BaseGameStatistics__m_process_0(v_this: Int64): Int64 {
+    return 0;
+}
+function BaseGameStatistics__m_nextFrame_0(v_this: Int64): Int64 {
+    BaseGameStatistics__uset_totalFrames(v_this, jladd(BaseGameStatistics__uget_totalFrames(v_this), 1));
+    return 0;
+}
+function BaseGameStatistics__m_nextRefresh_0(v_this: Int64): Int64 {
+    BaseGameStatistics__uset_totalRefreshes(v_this, jladd(BaseGameStatistics__uget_totalRefreshes(v_this), 1));
+    return 0;
+}
+function BaseGameStatistics__m_getRefreshRate_0(v_this: Int64): Int64 {
+    var l_elapsed: Int64 = jm_getElapsed_1__hL(BaseGameStatistics__uget_timeDelayHelper(v_this), jgetf_startTime(BaseGameStatistics__uget_gameTickTimeDelayHelper(v_this)));
+    if jexc != 0 {
+        return 0;
+    }
+    if l_elapsed > 1 {
+        var l_time: Int64 = jr_i16(jldiv(BaseGameStatistics__uget_totalRefreshes(v_this), jlshr(l_elapsed, BaseGameStatistics__uget_DEFAULT_SCALE_FACTOR(v_this))));
+        return l_time;
+    } else {
+        return 0;
+    }
+    return 0;
+}
+function BaseGameStatistics__m_getTimeDelayHelper_0(v_this: Int64): Int64 {
+    return BaseGameStatistics__uget_timeDelayHelper(v_this);
+}
+function BaseGameStatistics__m_to2DCharArray_0(v_this: Int64): Int64 {
+    var l_totalTime: Int64 = jm_getElapsed_1__hL(BaseGameStatistics__uget_timeDelayHelper(v_this), jgetf_startTime(BaseGameStatistics__uget_gameTickTimeDelayHelper(v_this)));
+    if jexc != 0 {
+        return 0;
+    }
+    l_totalTime = jlshr(l_totalTime, BaseGameStatistics__uget_DEFAULT_SCALE_FACTOR(v_this));
+    if l_totalTime > 0 && jt(jm_isTime_1__hL(BaseGameStatistics__uget_updateDelayHelper(v_this), jgetf_startTime(BaseGameStatistics__uget_gameTickTimeDelayHelper(v_this)))) {
+        var l_framesPerSec: Int64 = ji(jldiv(BaseGameStatistics__uget_totalFrames(v_this), l_totalTime));
+        if l_framesPerSec < 10 {
+            jr_aset(jr_aget(BaseGameStatistics__uget_CHAR_ARRAY(v_this), 1), 0, BaseGameStatistics__uget_SPACE_CHAR(v_this));
+            if jexc != 0 {
+                return 0;
+            }
+            jr_aset(jr_aget(BaseGameStatistics__uget_CHAR_ARRAY(v_this), 1), 1, jr_aget(jgetf_NUMBER_CHAR_ARRAY(BaseGameStatistics__uget_primitiveLongSingleton(v_this)), l_framesPerSec));
+            if jexc != 0 {
+                return 0;
+            }
+        } else if l_framesPerSec < 100 {
+            var l_tens: Int64 = jidiv(l_framesPerSec, 10);
+            var l_removeTens: Int64 = ji(l_tens * 10);
+            jr_aset(jr_aget(BaseGameStatistics__uget_CHAR_ARRAY(v_this), 1), 0, jr_aget(jgetf_NUMBER_CHAR_ARRAY(BaseGameStatistics__uget_primitiveLongSingleton(v_this)), l_tens));
+            if jexc != 0 {
+                return 0;
+            }
+            jr_aset(jr_aget(BaseGameStatistics__uget_CHAR_ARRAY(v_this), 1), 1, jr_aget(jgetf_NUMBER_CHAR_ARRAY(BaseGameStatistics__uget_primitiveLongSingleton(v_this)), ji(l_framesPerSec - l_removeTens)));
+            if jexc != 0 {
+                return 0;
+            }
+        } else {
+            jr_aset(jr_aget(BaseGameStatistics__uget_CHAR_ARRAY(v_this), 1), 0, BaseGameStatistics__uget_PLUS_CHAR(v_this));
+            if jexc != 0 {
+                return 0;
+            }
+            jr_aset(jr_aget(BaseGameStatistics__uget_CHAR_ARRAY(v_this), 1), 1, BaseGameStatistics__uget_PLUS_CHAR(v_this));
+            if jexc != 0 {
+                return 0;
+            }
+        }
+        var l_refreshesPerSec: Int64 = ji(jldiv(BaseGameStatistics__uget_totalRefreshes(v_this), l_totalTime));
+        if l_refreshesPerSec < 10 {
+            jr_aset(jr_aget(BaseGameStatistics__uget_CHAR_ARRAY(v_this), 3), 0, BaseGameStatistics__uget_X_CHAR(v_this));
+            if jexc != 0 {
+                return 0;
+            }
+            jr_aset(jr_aget(BaseGameStatistics__uget_CHAR_ARRAY(v_this), 3), 1, jr_aget(jgetf_NUMBER_CHAR_ARRAY(BaseGameStatistics__uget_primitiveLongSingleton(v_this)), l_refreshesPerSec));
+            if jexc != 0 {
+                return 0;
+            }
+        } else if l_refreshesPerSec < 100 {
+            var l_tens_d1: Int64 = jidiv(l_refreshesPerSec, 10);
+            var l_removeTens_d1: Int64 = ji(l_tens_d1 * 10);
+            jr_aset(jr_aget(BaseGameStatistics__uget_CHAR_ARRAY(v_this), 3), 0, jr_aget(jgetf_NUMBER_CHAR_ARRAY(BaseGameStatistics__uget_primitiveLongSingleton(v_this)), jidiv(l_refreshesPerSec, 10)));
+            if jexc != 0 {
+                return 0;
+            }
+            jr_aset(jr_aget(BaseGameStatistics__uget_CHAR_ARRAY(v_this), 3), 1, jr_aget(jgetf_NUMBER_CHAR_ARRAY(BaseGameStatistics__uget_primitiveLongSingleton(v_this)), ji(l_refreshesPerSec - l_removeTens_d1)));
+            if jexc != 0 {
+                return 0;
+            }
+        } else {
+            jr_aset(jr_aget(BaseGameStatistics__uget_CHAR_ARRAY(v_this), 3), 0, BaseGameStatistics__uget_PLUS_CHAR(v_this));
+            if jexc != 0 {
+                return 0;
+            }
+            jr_aset(jr_aget(BaseGameStatistics__uget_CHAR_ARRAY(v_this), 3), 1, BaseGameStatistics__uget_PLUS_CHAR(v_this));
+            if jexc != 0 {
+                return 0;
+            }
+        }
+    }
+    return BaseGameStatistics__uget_CHAR_ARRAY(v_this);
+}
+function BaseGameStatistics__m_toStringArray_0(v_this: Int64): Int64 {
+    var l_totalTime: Int64 = jm_getElapsed_1__hL(BaseGameStatistics__uget_timeDelayHelper(v_this), jgetf_startTime(BaseGameStatistics__uget_gameTickTimeDelayHelper(v_this)));
+    if jexc != 0 {
+        return 0;
+    }
+    l_totalTime = jldiv(l_totalTime, 10000);
+    if l_totalTime > 0 {
+        jr_aset(BaseGameStatistics__uget_STRING_ARRAY(v_this), 1, jr_strOfLong(l_totalTime));
+        if jexc != 0 {
+            return 0;
+        }
+        jr_aset(BaseGameStatistics__uget_STRING_ARRAY(v_this), 3, jr_strOfLong(BaseGameStatistics__uget_totalFrames(v_this)));
+        if jexc != 0 {
+            return 0;
+        }
+        jr_aset(BaseGameStatistics__uget_STRING_ARRAY(v_this), 5, jr_strOfLong(jldiv(BaseGameStatistics__uget_totalFrames(v_this), l_totalTime)));
+        if jexc != 0 {
+            return 0;
+        }
+        jr_aset(BaseGameStatistics__uget_STRING_ARRAY(v_this), 7, jr_strOfLong(BaseGameStatistics__uget_totalRefreshes(v_this)));
+        if jexc != 0 {
+            return 0;
+        }
+        jr_aset(BaseGameStatistics__uget_STRING_ARRAY(v_this), 9, jr_strOfLong(jldiv(BaseGameStatistics__uget_totalRefreshes(v_this), l_totalTime)));
+        if jexc != 0 {
+            return 0;
+        }
+    } else {
+        var l_string: Int64 = BaseGameStatistics__uget_EMPTY_STRING(v_this);
+        jr_aset(BaseGameStatistics__uget_STRING_ARRAY(v_this), 1, l_string);
+        if jexc != 0 {
+            return 0;
+        }
+        jr_aset(BaseGameStatistics__uget_STRING_ARRAY(v_this), 3, l_string);
+        if jexc != 0 {
+            return 0;
+        }
+        jr_aset(BaseGameStatistics__uget_STRING_ARRAY(v_this), 5, l_string);
+        if jexc != 0 {
+            return 0;
+        }
+        jr_aset(BaseGameStatistics__uget_STRING_ARRAY(v_this), 7, l_string);
+        if jexc != 0 {
+            return 0;
+        }
+        jr_aset(BaseGameStatistics__uget_STRING_ARRAY(v_this), 9, l_string);
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    return BaseGameStatistics__uget_STRING_ARRAY(v_this);
+}
+function BaseGameStatistics__m_toStringAt_1__pL(v_this: Int64, p_totalTime: Int64): Int64 {
+    var l_totalTime: Int64 = p_totalTime;
+    var l_stringBuffer: Int64 = StringMaker__new_0();
+    if jexc != 0 {
+        return 0;
+    }
+    jm_append_1__hS(l_stringBuffer, jr_aget(BaseGameStatistics__uget_STRING_ARRAY(v_this), 0));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_appendlong_1__hL(l_stringBuffer, l_totalTime);
+    if jexc != 0 {
+        return 0;
+    }
+    jm_append_1__hS(l_stringBuffer, jr_aget(BaseGameStatistics__uget_STRING_ARRAY(v_this), 2));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_appendlong_1__hL(l_stringBuffer, BaseGameStatistics__uget_totalFrames(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_append_1__hS(l_stringBuffer, jr_aget(BaseGameStatistics__uget_STRING_ARRAY(v_this), 4));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_appendlong_1__hL(l_stringBuffer, jldiv(BaseGameStatistics__uget_totalFrames(v_this), l_totalTime));
+    if jexc != 0 {
+        return 0;
+    }
+    if BaseGameStatistics__uget_totalRefreshes(v_this) > 0 {
+        jm_append_1__hS(l_stringBuffer, jr_aget(BaseGameStatistics__uget_STRING_ARRAY(v_this), 6));
+        if jexc != 0 {
+            return 0;
+        }
+        jm_appendlong_1__hL(l_stringBuffer, BaseGameStatistics__uget_totalRefreshes(v_this));
+        if jexc != 0 {
+            return 0;
+        }
+        jm_append_1__hS(l_stringBuffer, jr_aget(BaseGameStatistics__uget_STRING_ARRAY(v_this), 8));
+        if jexc != 0 {
+            return 0;
+        }
+        jm_appendlong_1__hL(l_stringBuffer, jldiv(BaseGameStatistics__uget_totalRefreshes(v_this), l_totalTime));
+        if jexc != 0 {
+            return 0;
+        }
+        jm_append_1__hS(l_stringBuffer, jgetf_NEW_LINE(CommonSeps__s_getInstance_0()));
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    return jm_toString_0(l_stringBuffer);
+}
+function BaseGameStatistics__m_toString_0(v_this: Int64): Int64 {
+    var l_totalTime: Int64 = jm_getElapsed_1__hL(BaseGameStatistics__uget_timeDelayHelper(v_this), jgetf_startTime(BaseGameStatistics__uget_gameTickTimeDelayHelper(v_this)));
+    if jexc != 0 {
+        return 0;
+    }
+    l_totalTime = jldiv(l_totalTime, 1000);
+    if l_totalTime > 0 {
+        return jm_toStringAt_1__hL(v_this, l_totalTime);
+    } else {
+        return BaseGameStatistics__uget_NOT(v_this);
+    }
+    return 0;
+}
+

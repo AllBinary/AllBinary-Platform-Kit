@@ -1,0 +1,77 @@
+// jpackage org.allbinary.animation.caption
+// jclass CaptionAnimation extends Animation
+// jfield CaptionAnimation animationInterface overlayAnimationInterface captionDx captionDy dx dy
+var CaptionAnimation__sinit: Int64 = 0;
+function CaptionAnimation__clinit(): Int64 {
+    if CaptionAnimation__sinit != 0 {
+        return 0;
+    }
+    CaptionAnimation__sinit = 1;
+    Animation__clinit();
+    return 0;
+}
+function CaptionAnimation__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function CaptionAnimation__init_6(v_this: Int64, p_animationInterface: Int64, p_overlayAnimationInterface: Int64, p_captionDx: Int64, p_captionDy: Int64, p_dx: Int64, p_dy: Int64): Int64 {
+    var l_animationInterface: Int64 = p_animationInterface;
+    var l_overlayAnimationInterface: Int64 = p_overlayAnimationInterface;
+    var l_captionDx: Int64 = p_captionDx;
+    var l_captionDy: Int64 = p_captionDy;
+    var l_dx: Int64 = p_dx;
+    var l_dy: Int64 = p_dy;
+    Animation__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    CaptionAnimation__initFields(v_this);
+    CaptionAnimation__uset_animationInterface(v_this, l_animationInterface);
+    CaptionAnimation__uset_overlayAnimationInterface(v_this, l_overlayAnimationInterface);
+    CaptionAnimation__uset_captionDx(v_this, l_captionDx);
+    CaptionAnimation__uset_captionDy(v_this, l_captionDy);
+    CaptionAnimation__uset_dx(v_this, l_dx);
+    CaptionAnimation__uset_dy(v_this, l_dy);
+    return 0;
+}
+function CaptionAnimation__new_6(p_animationInterface: Int64, p_overlayAnimationInterface: Int64, p_captionDx: Int64, p_captionDy: Int64, p_dx: Int64, p_dy: Int64): Int64 {
+    CaptionAnimation__clinit();
+    var v_this: Int64 = jnew(jcid_CaptionAnimation, jsize_CaptionAnimation);
+    CaptionAnimation__init_6(v_this, p_animationInterface, p_overlayAnimationInterface, p_captionDx, p_captionDy, p_dx, p_dy);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function CaptionAnimation__m_nextFrame_0(v_this: Int64): Int64 {
+    return 0;
+}
+function CaptionAnimation__m_paintXY_3__pOII(v_this: Int64, p_graphics: Int64, p_x: Int64, p_y: Int64): Int64 {
+    var l_graphics: Int64 = p_graphics;
+    var l_x: Int64 = p_x;
+    var l_y: Int64 = p_y;
+    jm_paintXY_3__hOII(CaptionAnimation__uget_animationInterface(v_this), l_graphics, ji(l_x + CaptionAnimation__uget_captionDx(v_this)), ji(l_y + CaptionAnimation__uget_captionDy(v_this)));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_paintXY_3__hOII(CaptionAnimation__uget_overlayAnimationInterface(v_this), l_graphics, ji(ji(l_x + CaptionAnimation__uget_captionDx(v_this)) + CaptionAnimation__uget_dx(v_this)), ji(ji(l_y + CaptionAnimation__uget_captionDy(v_this)) + CaptionAnimation__uget_dy(v_this)));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function CaptionAnimation__m_paintThreedXYZ_4__pOIII(v_this: Int64, p_graphics: Int64, p_x: Int64, p_y: Int64, p_z: Int64): Int64 {
+    var l_graphics: Int64 = p_graphics;
+    var l_x: Int64 = p_x;
+    var l_y: Int64 = p_y;
+    var l_z: Int64 = p_z;
+    jm_paintThreedXYZ_4__hOIII(CaptionAnimation__uget_animationInterface(v_this), l_graphics, ji(l_x + CaptionAnimation__uget_captionDx(v_this)), ji(l_y + CaptionAnimation__uget_captionDy(v_this)), l_z);
+    if jexc != 0 {
+        return 0;
+    }
+    jm_paintThreedXYZ_4__hOIII(CaptionAnimation__uget_overlayAnimationInterface(v_this), l_graphics, ji(ji(l_x + CaptionAnimation__uget_captionDx(v_this)) + CaptionAnimation__uget_dx(v_this)), ji(ji(l_y + CaptionAnimation__uget_captionDy(v_this)) + CaptionAnimation__uget_dy(v_this)), l_z);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+

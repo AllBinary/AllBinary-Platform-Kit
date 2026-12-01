@@ -1,0 +1,79 @@
+// jpackage org.allbinary.graphics.j2me
+// jclass StatusFactory extends Object
+// jfield StatusFactory logUtil SETSTATUS STATUS_LABEL
+var StatusFactory__sinit: Int64 = 0;
+var StatusFactory__sv_instance: Int64 = 0;
+function StatusFactory__sget_instance(): Int64 {
+    StatusFactory__clinit();
+    return StatusFactory__sv_instance;
+}
+function StatusFactory__sset_instance(v_v: Int64): Int64 {
+    StatusFactory__clinit();
+    StatusFactory__sv_instance = v_v;
+    return v_v;
+}
+function StatusFactory__clinit(): Int64 {
+    if StatusFactory__sinit != 0 {
+        return 0;
+    }
+    StatusFactory__sinit = 1;
+    Object__clinit();
+    StatusFactory__sv_instance = StatusFactory__new_0();
+    return 0;
+}
+function StatusFactory__initFields(v_this: Int64): Int64 {
+    StatusFactory__uset_logUtil(v_this, LogUtil__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    StatusFactory__uset_SETSTATUS(v_this, jr_str(jr_lit("setStatus")));
+    if jexc != 0 {
+        return 0;
+    }
+    StatusFactory__uset_STATUS_LABEL(v_this, jr_str(jr_lit("Status: ")));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function StatusFactory__init_0(v_this: Int64): Int64 {
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return StatusFactory__initFields(v_this);
+}
+function StatusFactory__new_0(): Int64 {
+    StatusFactory__clinit();
+    var v_this: Int64 = jnew(jcid_StatusFactory, jsize_StatusFactory);
+    StatusFactory__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function StatusFactory__s_getInstance_0(): Int64 {
+    StatusFactory__clinit();
+    return StatusFactory__sget_instance();
+}
+function StatusFactory__m_setStatusNoLog_1__pS(v_this: Int64, p_status: Int64): Int64 {
+    var l_status: Int64 = p_status;
+    jm_setText_1__hS(MyFrame__sget_statusJLabel(), l_status);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function StatusFactory__m_setStatus_1__pS(v_this: Int64, p_status: Int64): Int64 {
+    var l_status: Int64 = p_status;
+    jm_setStatusNoLog_1__hS(v_this, l_status);
+    if jexc != 0 {
+        return 0;
+    }
+    jm_putF_3__hSOS(StatusFactory__uget_logUtil(v_this), jr_concat(StatusFactory__uget_STATUS_LABEL(v_this), l_status), v_this, StatusFactory__uget_SETSTATUS(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+

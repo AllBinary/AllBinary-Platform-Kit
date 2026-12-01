@@ -1,0 +1,46 @@
+// jpackage org.allbinary.game.layer.capital
+// jclass Capital extends Object
+// jfield Capital value
+var Capital__sinit: Int64 = 0;
+function Capital__clinit(): Int64 {
+    if Capital__sinit != 0 {
+        return 0;
+    }
+    Capital__sinit = 1;
+    Object__clinit();
+    return 0;
+}
+function Capital__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function Capital__init_0(v_this: Int64): Int64 {
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    Capital__initFields(v_this);
+    return 0;
+}
+function Capital__new_0(): Int64 {
+    Capital__clinit();
+    var v_this: Int64 = jnew(jcid_Capital, jsize_Capital);
+    Capital__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function Capital__m_getTotalMoney_0(v_this: Int64): Int64 {
+    return Capital__uget_value(v_this);
+}
+function Capital__m_removeMoney_1__pI(v_this: Int64, p_points: Int64): Int64 {
+    var l_points: Int64 = p_points;
+    Capital__uset_value(v_this, ji(Capital__uget_value(v_this) - l_points));
+    return 0;
+}
+function Capital__m_addMoney_1__pI(v_this: Int64, p_points: Int64): Int64 {
+    var l_points: Int64 = p_points;
+    Capital__uset_value(v_this, ji(Capital__uget_value(v_this) + l_points));
+    return 0;
+}
+

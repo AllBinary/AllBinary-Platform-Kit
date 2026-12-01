@@ -1,0 +1,55 @@
+// jpackage org.allbinary.game.ag.layer.pickup.health
+// jclass HealLayerCircularStaticPool extends AllBinaryLayerCircularPool
+var HealLayerCircularStaticPool__sinit: Int64 = 0;
+function HealLayerCircularStaticPool__clinit(): Int64 {
+    if HealLayerCircularStaticPool__sinit != 0 {
+        return 0;
+    }
+    HealLayerCircularStaticPool__sinit = 1;
+    AllBinaryLayerCircularPool__clinit();
+    return 0;
+}
+function HealLayerCircularStaticPool__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function HealLayerCircularStaticPool__init_2(v_this: Int64, p_allbinaryLayerFactoryInterface: Int64, p_total: Int64): Int64 {
+    var l_allbinaryLayerFactoryInterface: Int64 = p_allbinaryLayerFactoryInterface;
+    var l_total: Int64 = p_total;
+    AllBinaryLayerCircularPool__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    HealLayerCircularStaticPool__initFields(v_this);
+    AllBinaryLayerCircularPool__m_initAllBinaryLayerCircularPool_2__hOI(v_this, l_allbinaryLayerFactoryInterface, l_total);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function HealLayerCircularStaticPool__new_2(p_allbinaryLayerFactoryInterface: Int64, p_total: Int64): Int64 {
+    HealLayerCircularStaticPool__clinit();
+    var v_this: Int64 = jnew(jcid_HealLayerCircularStaticPool, jsize_HealLayerCircularStaticPool);
+    HealLayerCircularStaticPool__init_2(v_this, p_allbinaryLayerFactoryInterface, p_total);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function HealLayerCircularStaticPool__m_visit_1__pO(v_this: Int64, p_sourceLayerInterface: Int64): Int64 {
+    var l_sourceLayerInterface: Int64 = p_sourceLayerInterface;
+    var l_healLayer: Int64 = jm_getNextInstance_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    var l_healthInterfaceCompositeInterface: Int64 = l_sourceLayerInterface;
+    var l_healthInterface: Int64 = jm_getHealthInterface_0(l_healthInterfaceCompositeInterface);
+    if jexc != 0 {
+        return 0;
+    }
+    jm_visit_1__hO(l_healLayer, l_healthInterface);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+

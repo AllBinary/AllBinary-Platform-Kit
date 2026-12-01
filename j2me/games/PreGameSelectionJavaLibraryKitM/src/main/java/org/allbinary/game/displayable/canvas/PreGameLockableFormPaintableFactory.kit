@@ -1,0 +1,39 @@
+// jpackage org.allbinary.game.displayable.canvas
+// jclass PreGameLockableFormPaintableFactory extends ItemPaintableFactory
+// jfield PreGameLockableFormPaintableFactory lockedIndex
+var PreGameLockableFormPaintableFactory__sinit: Int64 = 0;
+function PreGameLockableFormPaintableFactory__clinit(): Int64 {
+    if PreGameLockableFormPaintableFactory__sinit != 0 {
+        return 0;
+    }
+    PreGameLockableFormPaintableFactory__sinit = 1;
+    ItemPaintableFactory__clinit();
+    return 0;
+}
+function PreGameLockableFormPaintableFactory__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function PreGameLockableFormPaintableFactory__init_1(v_this: Int64, p_lockedIndex: Int64): Int64 {
+    var l_lockedIndex: Int64 = p_lockedIndex;
+    ItemPaintableFactory__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    PreGameLockableFormPaintableFactory__initFields(v_this);
+    PreGameLockableFormPaintableFactory__uset_lockedIndex(v_this, l_lockedIndex);
+    return 0;
+}
+function PreGameLockableFormPaintableFactory__new_1(p_lockedIndex: Int64): Int64 {
+    PreGameLockableFormPaintableFactory__clinit();
+    var v_this: Int64 = jnew(jcid_PreGameLockableFormPaintableFactory, jsize_PreGameLockableFormPaintableFactory);
+    PreGameLockableFormPaintableFactory__init_1(v_this, p_lockedIndex);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function PreGameLockableFormPaintableFactory__m_getInstanceItemPaintable_1__pO(v_this: Int64, p_paintableForm: Int64): Int64 {
+    var l_paintableForm: Int64 = p_paintableForm;
+    return PreGameLockablePaintable__new_2(l_paintableForm, PreGameLockableFormPaintableFactory__uget_lockedIndex(v_this));
+}
+

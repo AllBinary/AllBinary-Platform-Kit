@@ -1,0 +1,107 @@
+// jpackage org.allbinary.game.collision.layer
+// jclass AllBinaryCollisionManager extends Object
+var AllBinaryCollisionManager__sinit: Int64 = 0;
+var AllBinaryCollisionManager__sv_allBinaryCollisionManager: Int64 = 0;
+function AllBinaryCollisionManager__sget_allBinaryCollisionManager(): Int64 {
+    AllBinaryCollisionManager__clinit();
+    return AllBinaryCollisionManager__sv_allBinaryCollisionManager;
+}
+function AllBinaryCollisionManager__sset_allBinaryCollisionManager(v_v: Int64): Int64 {
+    AllBinaryCollisionManager__clinit();
+    AllBinaryCollisionManager__sv_allBinaryCollisionManager = v_v;
+    return v_v;
+}
+function AllBinaryCollisionManager__clinit(): Int64 {
+    if AllBinaryCollisionManager__sinit != 0 {
+        return 0;
+    }
+    AllBinaryCollisionManager__sinit = 1;
+    Object__clinit();
+    AllBinaryCollisionManager__sv_allBinaryCollisionManager = AllBinaryCollisionManager__new_0();
+    return 0;
+}
+function AllBinaryCollisionManager__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function AllBinaryCollisionManager__init_0(v_this: Int64): Int64 {
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    AllBinaryCollisionManager__initFields(v_this);
+    return 0;
+}
+function AllBinaryCollisionManager__new_0(): Int64 {
+    AllBinaryCollisionManager__clinit();
+    var v_this: Int64 = jnew(jcid_AllBinaryCollisionManager, jsize_AllBinaryCollisionManager);
+    AllBinaryCollisionManager__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function AllBinaryCollisionManager__s_getInstance_0(): Int64 {
+    AllBinaryCollisionManager__clinit();
+    return AllBinaryCollisionManager__sget_allBinaryCollisionManager();
+}
+function AllBinaryCollisionManager__m_process_3__pOOI(v_this: Int64, p_layerManager: Int64, p_collidableInterfaceCompositeInterface: Int64, p_startIndex: Int64): Int64 {
+    var l_layerManager: Int64 = p_layerManager;
+    var l_collidableInterfaceCompositeInterface: Int64 = p_collidableInterfaceCompositeInterface;
+    var l_startIndex: Int64 = p_startIndex;
+    var l_size: Int64 = jm_getSize_0(l_layerManager);
+    if jexc != 0 {
+        return 0;
+    }
+    {
+        var l_index: Int64 = ji(l_startIndex + 1);
+        var v_jfirst_N69963: Bool = true;
+        while true {
+            if !v_jfirst_N69963 {
+                l_index = ji(l_index + 1);
+            }
+            v_jfirst_N69963 = false;
+            if !(l_index < l_size) {
+                break;
+            }
+            var l_collidableInterfaceCompositeInterface2: Int64 = jm_getLayerAt_1__hI(l_layerManager, l_index);
+            if jexc != 0 {
+                break;
+            }
+            jm_collide_3__hOOO(v_this, l_layerManager, l_collidableInterfaceCompositeInterface, l_collidableInterfaceCompositeInterface2);
+            if jexc != 0 {
+                break;
+            }
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function AllBinaryCollisionManager__m_collide_3__pOOO(v_this: Int64, p_layerManager: Int64, p_collidableInterfaceCompositeInterface: Int64, p_collidableInterfaceCompositeInterface2: Int64): Int64 {
+    var l_layerManager: Int64 = p_layerManager;
+    var l_collidableInterfaceCompositeInterface: Int64 = p_collidableInterfaceCompositeInterface;
+    var l_collidableInterfaceCompositeInterface2: Int64 = p_collidableInterfaceCompositeInterface2;
+    var l_collidableBase2: Int64 = jm_getCollidableInferface_0(l_collidableInterfaceCompositeInterface2);
+    if jexc != 0 {
+        return 0;
+    }
+    var l_collidableBase: Int64 = jm_getCollidableInferface_0(l_collidableInterfaceCompositeInterface);
+    if jexc != 0 {
+        return 0;
+    }
+    if jt(jm_isCollidable_1__hO(l_collidableBase2, l_collidableInterfaceCompositeInterface)) {
+        if jt(jm_isCollisionInterface_2__hOO(l_collidableBase, l_collidableInterfaceCompositeInterface, l_collidableInterfaceCompositeInterface2)) {
+            jm_collideInterface_2__hOO(l_collidableBase, l_collidableInterfaceCompositeInterface, l_collidableInterfaceCompositeInterface2);
+            if jexc != 0 {
+                return 0;
+            }
+            jm_collideInterface_2__hOO(l_collidableBase2, l_collidableInterfaceCompositeInterface, l_collidableInterfaceCompositeInterface);
+            if jexc != 0 {
+                return 0;
+            }
+        }
+    }
+    return 0;
+}
+

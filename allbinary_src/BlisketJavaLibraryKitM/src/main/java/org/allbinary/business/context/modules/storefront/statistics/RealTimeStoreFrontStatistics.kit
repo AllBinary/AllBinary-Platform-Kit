@@ -1,0 +1,62 @@
+// jpackage org.allbinary.business.context.modules.storefront.statistics
+// jclass RealTimeStoreFrontStatistics extends Object implements StoreFrontStatisticsInterface
+// jfield RealTimeStoreFrontStatistics storeFrontAdvertisementsStatisticsInterface storeFrontUsersStatisticsInterface storeFrontInventoryStatisticsInterface storeFrontOrderHistoryStatisticsInterface
+var RealTimeStoreFrontStatistics__sinit: Int64 = 0;
+function RealTimeStoreFrontStatistics__clinit(): Int64 {
+    if RealTimeStoreFrontStatistics__sinit != 0 {
+        return 0;
+    }
+    RealTimeStoreFrontStatistics__sinit = 1;
+    Object__clinit();
+    return 0;
+}
+function RealTimeStoreFrontStatistics__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function RealTimeStoreFrontStatistics__init_1(v_this: Int64, p_storeFrontInterface: Int64): Int64 {
+    var l_storeFrontInterface: Int64 = p_storeFrontInterface;
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    RealTimeStoreFrontStatistics__initFields(v_this);
+    RealTimeStoreFrontStatistics__uset_storeFrontAdvertisementsStatisticsInterface(v_this, StoreFrontAdvertisementsStatistics__new_1(l_storeFrontInterface));
+    if jexc != 0 {
+        return 0;
+    }
+    RealTimeStoreFrontStatistics__uset_storeFrontUsersStatisticsInterface(v_this, StoreFrontUsersStatistics__new_1(l_storeFrontInterface));
+    if jexc != 0 {
+        return 0;
+    }
+    RealTimeStoreFrontStatistics__uset_storeFrontInventoryStatisticsInterface(v_this, StoreFrontInventoryStatistics__new_1(l_storeFrontInterface));
+    if jexc != 0 {
+        return 0;
+    }
+    RealTimeStoreFrontStatistics__uset_storeFrontOrderHistoryStatisticsInterface(v_this, StoreFrontOrdersHistoryStatistics__new_1(l_storeFrontInterface));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function RealTimeStoreFrontStatistics__new_1(p_storeFrontInterface: Int64): Int64 {
+    RealTimeStoreFrontStatistics__clinit();
+    var v_this: Int64 = jnew(jcid_RealTimeStoreFrontStatistics, jsize_RealTimeStoreFrontStatistics);
+    RealTimeStoreFrontStatistics__init_1(v_this, p_storeFrontInterface);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function RealTimeStoreFrontStatistics__m_getAdvertisements_0(v_this: Int64): Int64 {
+    return RealTimeStoreFrontStatistics__uget_storeFrontAdvertisementsStatisticsInterface(v_this);
+}
+function RealTimeStoreFrontStatistics__m_getUsers_0(v_this: Int64): Int64 {
+    return RealTimeStoreFrontStatistics__uget_storeFrontUsersStatisticsInterface(v_this);
+}
+function RealTimeStoreFrontStatistics__m_getInventory_0(v_this: Int64): Int64 {
+    return RealTimeStoreFrontStatistics__uget_storeFrontInventoryStatisticsInterface(v_this);
+}
+function RealTimeStoreFrontStatistics__m_getOrders_0(v_this: Int64): Int64 {
+    return RealTimeStoreFrontStatistics__uget_storeFrontOrderHistoryStatisticsInterface(v_this);
+}
+

@@ -1,0 +1,119 @@
+// jpackage org.allbinary.logic.visual.dhtml.style.css.property
+// jclass CssProperty extends Object implements DomNodeInterface
+// jfield CssProperty logUtil propertyName cssPropertyValues
+var CssProperty__sinit: Int64 = 0;
+function CssProperty__clinit(): Int64 {
+    if CssProperty__sinit != 0 {
+        return 0;
+    }
+    CssProperty__sinit = 1;
+    Object__clinit();
+    return 0;
+}
+function CssProperty__initFields(v_this: Int64): Int64 {
+    CssProperty__uset_logUtil(v_this, LogUtil__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function CssProperty__init_1(v_this: Int64, p_name: Int64): Int64 {
+    var l_name: Int64 = p_name;
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    CssProperty__initFields(v_this);
+    CssProperty__uset_propertyName(v_this, l_name);
+    CssProperty__uset_cssPropertyValues(v_this, CssPropertyValues__new_0());
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function CssProperty__new_1(p_name: Int64): Int64 {
+    CssProperty__clinit();
+    var v_this: Int64 = jnew(jcid_CssProperty, jsize_CssProperty);
+    CssProperty__init_1(v_this, p_name);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function CssProperty__init_b_1(v_this: Int64, p_node: Int64): Int64 {
+    var l_node: Int64 = p_node;
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    CssProperty__initFields(v_this);
+    var l_propertyNode: Int64 = DomSearchHelper__s_getNode_2__hSU(DomData__sget_VALUE(), jm_getChildNodes_0(l_node));
+    if jexc != 0 {
+        return 0;
+    }
+    CssProperty__uset_propertyName(v_this, DomNodeHelper__s_getTextNodeValue_1__hO(l_propertyNode));
+    if jexc != 0 {
+        return 0;
+    }
+    if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_STYLE(LogConfigTypeFactory__s_getInstance_0()))) {
+        jm_putF_3__hSOS(CssProperty__uget_logUtil(v_this), jr_concat(jr_str(jr_lit("Name: ")), jm_getName_0(v_this)), v_this, jr_str(jr_lit("CssProperty()")));
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    var l_propertyValuesNode: Int64 = DomSearchHelper__s_getNode_2__hUU(jgetf_VALUES(CssPropertyData__s_getInstance_0()), jm_getChildNodes_0(l_node));
+    if jexc != 0 {
+        return 0;
+    }
+    CssProperty__uset_cssPropertyValues(v_this, CssPropertyValues__new_1(l_propertyValuesNode));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function CssProperty__new_b_1(p_node: Int64): Int64 {
+    CssProperty__clinit();
+    var v_this: Int64 = jnew(jcid_CssProperty, jsize_CssProperty);
+    CssProperty__init_b_1(v_this, p_node);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function CssProperty__m_getName_0(v_this: Int64): Int64 {
+    return CssProperty__uget_propertyName(v_this);
+}
+function CssProperty__m_toHashMap_0(v_this: Int64): Int64 {
+    var l_hashMap: Int64 = jm_createHashMap_0(StdUtil__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    jm_put_2__hSS(l_hashMap, jgetf_NAME(CssPropertyData__s_getInstance_0()), CssProperty__uget_propertyName(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    return l_hashMap;
+}
+function CssProperty__m_toXmlNode_1__pO(v_this: Int64, p_document: Int64): Int64 {
+    var l_document: Int64 = p_document;
+    var l_hashMap: Int64 = jm_toHashMap_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()))) {
+        jm_putF_3__hSOS(CssProperty__uget_logUtil(v_this), jr_concat(jr_str(jr_lit("CssView HashMap: ")), jm_toString_0(l_hashMap)), v_this, jr_str(jr_lit("toXmlNode()")));
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    var l_node: Int64 = ModDomHelper__s_createNameValueNodes_3__hOSS(l_document, jgetf_NAME(CssPropertyData__s_getInstance_0()), CssProperty__uget_propertyName(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_appendChild_1__hU(l_node, jm_toXmlNode_1__hO(CssProperty__uget_cssPropertyValues(v_this), l_document));
+    if jexc != 0 {
+        return 0;
+    }
+    return l_node;
+}
+

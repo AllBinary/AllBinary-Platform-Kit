@@ -1,0 +1,126 @@
+// jpackage org.allbinary.game.midlet
+// jclass DemoGameMidlet extends GameMidlet
+var DemoGameMidlet__sinit: Int64 = 0;
+function DemoGameMidlet__clinit(): Int64 {
+    if DemoGameMidlet__sinit != 0 {
+        return 0;
+    }
+    DemoGameMidlet__sinit = 1;
+    GameMidlet__clinit();
+    return 0;
+}
+function DemoGameMidlet__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function DemoGameMidlet__init_1(v_this: Int64, p_clientInformationFactory: Int64): Int64 {
+    var l_clientInformationFactory: Int64 = p_clientInformationFactory;
+    GameMidlet__init_1(v_this, l_clientInformationFactory);
+    if jexc != 0 {
+        return 0;
+    }
+    DemoGameMidlet__initFields(v_this);
+    return 0;
+}
+function DemoGameMidlet__new_1(p_clientInformationFactory: Int64): Int64 {
+    DemoGameMidlet__clinit();
+    var v_this: Int64 = jnew(jcid_DemoGameMidlet, jsize_DemoGameMidlet);
+    DemoGameMidlet__init_1(v_this, p_clientInformationFactory);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function DemoGameMidlet__m_isContinue_0(v_this: Int64): Int64 {
+    var l_hashtable: Int64 = jm_getStartStateHashtable_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    if l_hashtable != 0 && jm_size_0(l_hashtable) > 0 {
+        return 1;
+    } else {
+        return 0;
+    }
+    return 0;
+}
+function DemoGameMidlet__m_getHighestLevel_0(v_this: Int64): Int64 {
+    return 1;
+}
+function DemoGameMidlet__m_createDemoGameCanvasRunnableInterface_0(v_this: Int64): Int64 {
+    jm_putF_3__hSOS(DemoGameMidlet__uget_logUtil(v_this), jgetf_NOT_IMPLEMENTED(DemoGameMidlet__uget_commonStrings(v_this)), v_this, jgetf_CREATE(DemoGameMidlet__uget_commonStrings(v_this)));
+    if jexc != 0 {
+        return 0;
+    }
+    return NullGameCanvasRunnable__sget_NULL_GAME_CANVAS_RUNNABLE();
+}
+function DemoGameMidlet__m_createGameCanvasRunnable_1__pO(v_this: Int64, p_allBinaryGameLayerManager: Int64): Int64 {
+    var l_allBinaryGameLayerManager: Int64 = p_allBinaryGameLayerManager;
+    jthrow(Exception__new_1(jgetf_NOT_IMPLEMENTED(DemoGameMidlet__uget_commonStrings(v_this))));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function DemoGameMidlet__m_createGameCanvasRunnableInterface_0(v_this: Int64): Int64 {
+    return jm_createGameCanvasRunnable_1__hU(v_this, jm_createGameLayerManager_0(v_this));
+}
+function DemoGameMidlet__m_demoSetup_0(v_this: Int64): Int64 {
+    return 0;
+}
+function DemoGameMidlet__m_postDemoSetup_0(v_this: Int64): Int64 {
+    return 0;
+}
+function DemoGameMidlet__m_setDemo_0(v_this: Int64): Int64 {
+    jm_putF_3__hSOS(DemoGameMidlet__uget_logUtil(v_this), jgetf_START(DemoGameMidlet__uget_commonStrings(v_this)), v_this, jr_str(jr_lit("setDemo")));
+    if jexc != 0 {
+        return 0;
+    }
+    var l_progressCanvas: Int64 = ProgressCanvasFactory__s_getInstance_0();
+    if jexc != 0 {
+        return 0;
+    }
+    jm_start_0(l_progressCanvas);
+    if jexc != 0 {
+        return 0;
+    }
+    jm_runTask_1__hO(PrimaryThreadPool__s_getInstance_0(), DemoRunnable__new_1(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function DemoGameMidlet__m_createGame_0(v_this: Int64): Int64 {
+    var l_CREATE_GAME: Int64 = jr_str(jr_lit("createGame"));
+    jm_putF_3__hSOS(DemoGameMidlet__uget_logUtil(v_this), jgetf_START(DemoGameMidlet__uget_commonStrings(v_this)), v_this, l_CREATE_GAME);
+    if jexc != 0 {
+        return 0;
+    }
+    var l_progressCanvas: Int64 = ProgressCanvasFactory__s_getInstance_0();
+    if jexc != 0 {
+        return 0;
+    }
+    jm_start_0(l_progressCanvas);
+    if jexc != 0 {
+        return 0;
+    }
+    var l_hashtable: Int64 = jm_getStartStateHashtable_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    jm_setStartStateHashtable_1__hU(v_this, jgetf_NULL_TABLE(StdUtil__s_getInstance_0()));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_runTask_1__hO(PrimaryThreadPool__s_getInstance_0(), CreateGameRunnable__new_2(v_this, l_hashtable));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_putF_3__hSOS(DemoGameMidlet__uget_logUtil(v_this), jgetf_END(DemoGameMidlet__uget_commonStrings(v_this)), v_this, l_CREATE_GAME);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function DemoGameMidlet__m_isReady_0(v_this: Int64): Int64 {
+    return 1;
+}
+

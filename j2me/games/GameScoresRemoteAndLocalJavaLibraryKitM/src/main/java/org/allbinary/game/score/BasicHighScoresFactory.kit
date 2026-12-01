@@ -1,0 +1,189 @@
+// jpackage org.allbinary.game.score
+// jclass BasicHighScoresFactory extends HighScoresBase
+// jfield BasicHighScoresFactory logUtil abeClientInformation softwareInformation highScoresArray TOP SCORES PERSONAL_HIGH_SCORES WORLD_TOP_SCORES FETCH
+var BasicHighScoresFactory__sinit: Int64 = 0;
+function BasicHighScoresFactory__clinit(): Int64 {
+    if BasicHighScoresFactory__sinit != 0 {
+        return 0;
+    }
+    BasicHighScoresFactory__sinit = 1;
+    HighScoresBase__clinit();
+    return 0;
+}
+function BasicHighScoresFactory__initFields(v_this: Int64): Int64 {
+    BasicHighScoresFactory__uset_logUtil(v_this, LogUtil__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    BasicHighScoresFactory__uset_highScoresArray(v_this, jr_newArray(2));
+    if jexc != 0 {
+        return 0;
+    }
+    BasicHighScoresFactory__uset_TOP(v_this, jr_str(jr_lit("Top")));
+    if jexc != 0 {
+        return 0;
+    }
+    BasicHighScoresFactory__uset_SCORES(v_this, jr_str(jr_lit("Scores")));
+    if jexc != 0 {
+        return 0;
+    }
+    BasicHighScoresFactory__uset_PERSONAL_HIGH_SCORES(v_this, jr_str(jr_lit("Personal Top Scores")));
+    if jexc != 0 {
+        return 0;
+    }
+    BasicHighScoresFactory__uset_WORLD_TOP_SCORES(v_this, jr_str(jr_lit("World Top Scores")));
+    if jexc != 0 {
+        return 0;
+    }
+    BasicHighScoresFactory__uset_FETCH(v_this, jr_str(jr_lit("fetchHighScores")));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function BasicHighScoresFactory__init_2(v_this: Int64, p_abeClientInformation: Int64, p_softwareInformation: Int64): Int64 {
+    var l_abeClientInformation: Int64 = p_abeClientInformation;
+    var l_softwareInformation: Int64 = p_softwareInformation;
+    HighScoresBase__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    BasicHighScoresFactory__initFields(v_this);
+    BasicHighScoresFactory__uset_abeClientInformation(v_this, l_abeClientInformation);
+    BasicHighScoresFactory__uset_softwareInformation(v_this, l_softwareInformation);
+    return 0;
+}
+function BasicHighScoresFactory__new_2(p_abeClientInformation: Int64, p_softwareInformation: Int64): Int64 {
+    BasicHighScoresFactory__clinit();
+    var v_this: Int64 = jnew(jcid_BasicHighScoresFactory, jsize_BasicHighScoresFactory);
+    BasicHighScoresFactory__init_2(v_this, p_abeClientInformation, p_softwareInformation);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function BasicHighScoresFactory__m_fetchHighScores_2__pOO(v_this: Int64, p_gameInfo: Int64, p_highScoresResultsListener: Int64): Int64 {
+    var l_gameInfo: Int64 = p_gameInfo;
+    var l_highScoresResultsListener: Int64 = p_highScoresResultsListener;
+    jm_putF_3__hSOS(BasicHighScoresFactory__uget_logUtil(v_this), jr_str(jr_lit("Getting Remote/Local HighScores")), v_this, BasicHighScoresFactory__uget_FETCH(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_fetchHighScoresPreload_3__hOOZ(v_this, l_gameInfo, l_highScoresResultsListener, 1);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function BasicHighScoresFactory__m_fetchHighScoresPreload_3__pOOZ(v_this: Int64, p_gameInfo: Int64, p_highScoresResultsListener: Int64, p_preload: Int64): Int64 {
+    var l_gameInfo: Int64 = p_gameInfo;
+    var l_highScoresResultsListener: Int64 = p_highScoresResultsListener;
+    var l_preload: Int64 = p_preload;
+    jm_runTask_1__hO(SecondaryThreadPool__s_getInstance_0(), BasicHighScoresFactory_1__new_4(v_this, l_gameInfo, l_preload, l_highScoresResultsListener));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function BasicHighScoresFactory__m_createHighScoresHelper_0(v_this: Int64): Int64 {
+    return HighScoresHelper2__new_0();
+}
+function BasicHighScoresFactory__s_loaded_1__pI(p_index2: Int64): Int64 {
+    BasicHighScoresFactory__clinit();
+    var l_index2: Int64 = p_index2;
+    if jk_ge(l_index2, 0) {
+        return 1;
+    }
+    return 0;
+}
+// jclass BasicHighScoresFactory_1 extends ARunnable
+// jfield BasicHighScoresFactory_1 jouter c_gameInfo c_preload c_highScoresResultsListener
+// jouter BasicHighScoresFactory_1 BasicHighScoresFactory
+function BasicHighScoresFactory_1__clinit(): Int64 {
+    return 0;
+}
+function BasicHighScoresFactory_1__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function BasicHighScoresFactory_1__new_4(p_jouter: Int64, p_c_gameInfo: Int64, p_c_preload: Int64, p_c_highScoresResultsListener: Int64): Int64 {
+    var v_this: Int64 = jnew(jcid_BasicHighScoresFactory_1, jsize_BasicHighScoresFactory_1);
+    BasicHighScoresFactory_1__uset_jouter(v_this, p_jouter);
+    BasicHighScoresFactory_1__uset_c_gameInfo(v_this, p_c_gameInfo);
+    BasicHighScoresFactory_1__uset_c_preload(v_this, p_c_preload);
+    BasicHighScoresFactory_1__uset_c_highScoresResultsListener(v_this, p_c_highScoresResultsListener);
+    ARunnable__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    BasicHighScoresFactory_1__initFields(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function BasicHighScoresFactory_1__m_run_0(v_this: Int64): Int64 {
+    var l_logUtil: Int64 = LogUtil__s_getInstance_0();
+    if jexc != 0 {
+        return 0;
+    }
+    while true {
+        jm_putF_3__hSOS(l_logUtil, jgetf_START(BasicHighScoresFactory_1__uget_commonStrings(v_this)), v_this, BasicHighScoresFactory_1__uget_FETCH(v_this));
+        if jexc != 0 {
+            break;
+        }
+        jr_aset(BasicHighScoresFactory_1__uget_highScoresArray(v_this), 0, RecordStoreHighScores__s_getInstance_6__hOOSSSO(BasicHighScoresFactory_1__uget_abeClientInformation(v_this), BasicHighScoresFactory_1__uget_c_gameInfo(v_this), BasicHighScoresFactory_1__uget_TOP(v_this), BasicHighScoresFactory_1__uget_PERSONAL_HIGH_SCORES(v_this), BasicHighScoresFactory_1__uget_SCORES(v_this), ScoreComparator__new_1(1)));
+        if jexc != 0 {
+            break;
+        }
+        var l_gameType: Int64 = jm_getGameType_0(BasicHighScoresFactory_1__uget_c_gameInfo(v_this));
+        if jexc != 0 {
+            break;
+        }
+        var l_gameTypeFactory: Int64 = GameTypeFactory__s_getInstance_0();
+        if jexc != 0 {
+            break;
+        }
+        var l_gameInfo2: Int64 = BasicHighScoresFactory_1__uget_c_gameInfo(v_this);
+        if l_gameType == jgetf_SINGLE_PLAYER(l_gameTypeFactory) || l_gameType == jgetf_BOT(l_gameTypeFactory) {
+            l_gameInfo2 = jgetf_SINGLE_PLAYER_SERVER(BasicHighScoresGameInfoFactory__s_getInstance_0());
+            if jexc != 0 {
+                break;
+            }
+        } else if l_gameType == jgetf_MULTI_PLAYER(l_gameTypeFactory) {
+            l_gameInfo2 = jgetf_MULTI_PLAYER_SERVER(BasicHighScoresGameInfoFactory__s_getInstance_0());
+            if jexc != 0 {
+                break;
+            }
+        }
+        jr_aset(BasicHighScoresFactory_1__uget_highScoresArray(v_this), 1, RemoteHighScores__s_getInstancePreload_7__hOOOSSUZ(BasicHighScoresFactory_1__uget_abeClientInformation(v_this), BasicHighScoresFactory_1__uget_softwareInformation(v_this), l_gameInfo2, BasicHighScoresFactory_1__uget_WORLD_TOP_SCORES(v_this), BasicHighScoresFactory_1__uget_SCORES(v_this), jgetf_FALSE(BooleanFactory__s_getInstance_0()), BasicHighScoresFactory_1__uget_c_preload(v_this)));
+        if jexc != 0 {
+            break;
+        }
+        jm_putF_3__hSOS(l_logUtil, jgetf_END(BasicHighScoresFactory_1__uget_commonStrings(v_this)), v_this, BasicHighScoresFactory_1__uget_FETCH(v_this));
+        if jexc != 0 {
+            break;
+        }
+        jsetf_highScoresArray(LastFetchHighScoresFactory__s_getInstance_0(), BasicHighScoresFactory_1__uget_highScoresArray(v_this));
+        if jexc != 0 {
+            break;
+        }
+        jm_setHighScoresArray_1__hA(BasicHighScoresFactory_1__uget_c_highScoresResultsListener(v_this), BasicHighScoresFactory_1__uget_highScoresArray(v_this));
+        if jexc != 0 {
+            break;
+        }
+        break;
+    }
+    if jexc != 0 && jr_catch(jcid_Exception) {
+        var l_e: Int64 = jexc;
+        jexc = 0;
+        jm_put_4__hSOSU(l_logUtil, jgetf_EXCEPTION(BasicHighScoresFactory_1__uget_commonStrings(v_this)), v_this, BasicHighScoresFactory_1__uget_FETCH(v_this), l_e);
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+

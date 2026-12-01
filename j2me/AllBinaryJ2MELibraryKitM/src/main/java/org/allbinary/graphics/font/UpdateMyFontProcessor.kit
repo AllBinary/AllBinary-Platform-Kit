@@ -1,0 +1,43 @@
+// jpackage org.allbinary.graphics.font
+// jclass UpdateMyFontProcessor extends MyFontProcessor
+// jfield UpdateMyFontProcessor updateMeasurementProcessor
+var UpdateMyFontProcessor__sinit: Int64 = 0;
+function UpdateMyFontProcessor__clinit(): Int64 {
+    if UpdateMyFontProcessor__sinit != 0 {
+        return 0;
+    }
+    UpdateMyFontProcessor__sinit = 1;
+    MyFontProcessor__clinit();
+    return 0;
+}
+function UpdateMyFontProcessor__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function UpdateMyFontProcessor__init_1(v_this: Int64, p_keyValueDrawCharArray: Int64): Int64 {
+    var l_keyValueDrawCharArray: Int64 = p_keyValueDrawCharArray;
+    MyFontProcessor__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    UpdateMyFontProcessor__initFields(v_this);
+    UpdateMyFontProcessor__uset_updateMeasurementProcessor(v_this, l_keyValueDrawCharArray);
+    return 0;
+}
+function UpdateMyFontProcessor__new_1(p_keyValueDrawCharArray: Int64): Int64 {
+    UpdateMyFontProcessor__clinit();
+    var v_this: Int64 = jnew(jcid_UpdateMyFontProcessor, jsize_UpdateMyFontProcessor);
+    UpdateMyFontProcessor__init_1(v_this, p_keyValueDrawCharArray);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function UpdateMyFontProcessor__m_process_1__pO(v_this: Int64, p_graphics: Int64): Int64 {
+    var l_graphics: Int64 = p_graphics;
+    jm_updateMeasurement_1__hO(UpdateMyFontProcessor__uget_updateMeasurementProcessor(v_this), l_graphics);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+

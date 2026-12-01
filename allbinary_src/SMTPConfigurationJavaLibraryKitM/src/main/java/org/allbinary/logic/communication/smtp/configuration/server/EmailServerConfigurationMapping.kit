@@ -1,0 +1,68 @@
+// jpackage org.allbinary.logic.communication.smtp.configuration.server
+// jclass EmailServerConfigurationMapping extends Object implements TableMappingInterface
+// jfield EmailServerConfigurationMapping emailServerConfigurationInterface
+var EmailServerConfigurationMapping__sinit: Int64 = 0;
+function EmailServerConfigurationMapping__clinit(): Int64 {
+    if EmailServerConfigurationMapping__sinit != 0 {
+        return 0;
+    }
+    EmailServerConfigurationMapping__sinit = 1;
+    Object__clinit();
+    return 0;
+}
+function EmailServerConfigurationMapping__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function EmailServerConfigurationMapping__init_1(v_this: Int64, p_emailServerConfigurationInterface: Int64): Int64 {
+    var l_emailServerConfigurationInterface: Int64 = p_emailServerConfigurationInterface;
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    EmailServerConfigurationMapping__initFields(v_this);
+    EmailServerConfigurationMapping__uset_emailServerConfigurationInterface(v_this, l_emailServerConfigurationInterface);
+    return 0;
+}
+function EmailServerConfigurationMapping__new_1(p_emailServerConfigurationInterface: Int64): Int64 {
+    EmailServerConfigurationMapping__clinit();
+    var v_this: Int64 = jnew(jcid_EmailServerConfigurationMapping, jsize_EmailServerConfigurationMapping);
+    EmailServerConfigurationMapping__init_1(v_this, p_emailServerConfigurationInterface);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function EmailServerConfigurationMapping__m_toHashMap_0(v_this: Int64): Int64 {
+    var l_hashMap: Int64 = jm_createHashMap_0(StdUtil__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    jm_put_2__hSS(l_hashMap, EmailServerConfigurationData__sget_SERVER(), jm_getSmtpServer_0(EmailServerConfigurationMapping__uget_emailServerConfigurationInterface(v_this)));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_put_2__hSS(l_hashMap, EmailServerConfigurationData__sget_ACCOUNT(), jm_getAccountName_0(EmailServerConfigurationMapping__uget_emailServerConfigurationInterface(v_this)));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_put_2__hSS(l_hashMap, EmailServerConfigurationData__sget_PASSWORD(), jm_getPassword_0(EmailServerConfigurationMapping__uget_emailServerConfigurationInterface(v_this)));
+    if jexc != 0 {
+        return 0;
+    }
+    return l_hashMap;
+}
+function EmailServerConfigurationMapping__m_getKey_0(v_this: Int64): Int64 {
+    return EmailServerConfigurationData__sget_NAME();
+}
+function EmailServerConfigurationMapping__m_toVector_0(v_this: Int64): Int64 {
+    var l_vector: Int64 = BasicArrayListD__new_0();
+    if jexc != 0 {
+        return 0;
+    }
+    jm_add_1__hS(l_vector, jm_getSmtpServer_0(EmailServerConfigurationMapping__uget_emailServerConfigurationInterface(v_this)));
+    if jexc != 0 {
+        return 0;
+    }
+    return l_vector;
+}
+

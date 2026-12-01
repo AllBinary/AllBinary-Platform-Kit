@@ -1,0 +1,128 @@
+// jpackage org.allbinary.game.input.form
+// jclass AssignWaypointsUtil extends Object
+// jfield AssignWaypointsUtil logUtil WAYPOINT_EVENT
+var AssignWaypointsUtil__sinit: Int64 = 0;
+var AssignWaypointsUtil__sv_instance: Int64 = 0;
+function AssignWaypointsUtil__sget_instance(): Int64 {
+    AssignWaypointsUtil__clinit();
+    return AssignWaypointsUtil__sv_instance;
+}
+function AssignWaypointsUtil__sset_instance(v_v: Int64): Int64 {
+    AssignWaypointsUtil__clinit();
+    AssignWaypointsUtil__sv_instance = v_v;
+    return v_v;
+}
+function AssignWaypointsUtil__clinit(): Int64 {
+    if AssignWaypointsUtil__sinit != 0 {
+        return 0;
+    }
+    AssignWaypointsUtil__sinit = 1;
+    Object__clinit();
+    AssignWaypointsUtil__sv_instance = AssignWaypointsUtil__new_0();
+    return 0;
+}
+function AssignWaypointsUtil__initFields(v_this: Int64): Int64 {
+    AssignWaypointsUtil__uset_logUtil(v_this, LogUtil__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    AssignWaypointsUtil__uset_WAYPOINT_EVENT(v_this, RTSLayerEvent__new_1(NullPathFindingLayer__sget_NULL_PATH_FINDING_LAYER()));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function AssignWaypointsUtil__init_0(v_this: Int64): Int64 {
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return AssignWaypointsUtil__initFields(v_this);
+}
+function AssignWaypointsUtil__new_0(): Int64 {
+    AssignWaypointsUtil__clinit();
+    var v_this: Int64 = jnew(jcid_AssignWaypointsUtil, jsize_AssignWaypointsUtil);
+    AssignWaypointsUtil__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function AssignWaypointsUtil__s_getInstance_0(): Int64 {
+    AssignWaypointsUtil__clinit();
+    return AssignWaypointsUtil__sget_instance();
+}
+function AssignWaypointsUtil__m_set_2__pOO(v_this: Int64, p_unitLayer: Int64, p_ownerAdvancedRTSGameLayer: Int64): Int64 {
+    var l_unitLayer: Int64 = p_unitLayer;
+    var l_ownerAdvancedRTSGameLayer: Int64 = p_ownerAdvancedRTSGameLayer;
+    while true {
+        var l_list: Int64 = jm_getOwnedWaypointList_0(jm_getWaypointBehavior_0(l_ownerAdvancedRTSGameLayer));
+        if jexc != 0 {
+            break;
+        }
+        var l_unitWaypointBehavior: Int64 = jm_getWaypointBehavior_0(l_unitLayer);
+        if jexc != 0 {
+            break;
+        }
+        {
+            var l_index: Int64 = ji(jm_size_0(l_list) - 1);
+            var v_jfirst_N79143: Bool = true;
+            while true {
+                if !v_jfirst_N79143 {
+                    l_index = ji(l_index - 1);
+                }
+                v_jfirst_N79143 = false;
+                if !jk_ge(l_index, 0) {
+                    break;
+                }
+                var l_ownedWaypointLayer: Int64 = jm_get_1__hI(l_list, l_index);
+                if jexc != 0 {
+                    break;
+                }
+                jm_setRtsLayer_1__hO(AssignWaypointsUtil__uget_WAYPOINT_EVENT(v_this), l_ownedWaypointLayer);
+                if jexc != 0 {
+                    break;
+                }
+                jm_onWaypointEvent_1__hO(l_unitWaypointBehavior, AssignWaypointsUtil__uget_WAYPOINT_EVENT(v_this));
+                if jexc != 0 {
+                    break;
+                }
+            }
+        }
+        if jexc != 0 {
+            break;
+        }
+        var l_waypointLayer: Int64 = jm_getWaypointLayer_0(PrimaryWaypointHelper__s_getInstance_0());
+        if jexc != 0 {
+            break;
+        }
+        if l_waypointLayer != NullPathFindingLayer__sget_NULL_PATH_FINDING_LAYER() {
+            jm_setRtsLayer_1__hO(AssignWaypointsUtil__uget_WAYPOINT_EVENT(v_this), l_waypointLayer);
+            if jexc != 0 {
+                break;
+            }
+            jm_onWaypointEvent_1__hO(l_unitWaypointBehavior, AssignWaypointsUtil__uget_WAYPOINT_EVENT(v_this));
+            if jexc != 0 {
+                break;
+            }
+        }
+        break;
+    }
+    if jexc != 0 && jr_catch(jcid_Exception) {
+        var l_e: Int64 = jexc;
+        jexc = 0;
+        var l_commonStrings: Int64 = CommonStrings__s_getInstance_0();
+        if jexc != 0 {
+            return 0;
+        }
+        jm_put_4__hSOSU(AssignWaypointsUtil__uget_logUtil(v_this), jgetf_EXCEPTION(l_commonStrings), v_this, jr_str(jr_lit("set")), l_e);
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+

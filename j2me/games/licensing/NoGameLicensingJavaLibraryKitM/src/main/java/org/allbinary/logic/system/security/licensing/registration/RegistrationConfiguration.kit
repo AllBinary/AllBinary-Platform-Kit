@@ -1,0 +1,73 @@
+// jpackage org.allbinary.logic.system.security.licensing.registration
+// jclass RegistrationConfiguration extends Object
+// jfield RegistrationConfiguration registrationCode NAME
+var RegistrationConfiguration__sinit: Int64 = 0;
+var RegistrationConfiguration__sv_SINGLETON: Int64 = 0;
+function RegistrationConfiguration__sget_SINGLETON(): Int64 {
+    RegistrationConfiguration__clinit();
+    return RegistrationConfiguration__sv_SINGLETON;
+}
+function RegistrationConfiguration__sset_SINGLETON(v_v: Int64): Int64 {
+    RegistrationConfiguration__clinit();
+    RegistrationConfiguration__sv_SINGLETON = v_v;
+    return v_v;
+}
+function RegistrationConfiguration__clinit(): Int64 {
+    if RegistrationConfiguration__sinit != 0 {
+        return 0;
+    }
+    RegistrationConfiguration__sinit = 1;
+    Object__clinit();
+    RegistrationConfiguration__sv_SINGLETON = RegistrationConfiguration__new_0();
+    return 0;
+}
+function RegistrationConfiguration__initFields(v_this: Int64): Int64 {
+    RegistrationConfiguration__uset_registrationCode(v_this, jr_str(jr_lit("No Registration Code")));
+    if jexc != 0 {
+        return 0;
+    }
+    RegistrationConfiguration__uset_NAME(v_this, jr_str(jr_lit("registrationid")));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function RegistrationConfiguration__init_0(v_this: Int64): Int64 {
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    RegistrationConfiguration__initFields(v_this);
+    return 0;
+}
+function RegistrationConfiguration__new_0(): Int64 {
+    RegistrationConfiguration__clinit();
+    var v_this: Int64 = jnew(jcid_RegistrationConfiguration, jsize_RegistrationConfiguration);
+    RegistrationConfiguration__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function RegistrationConfiguration__s_getInstance_0(): Int64 {
+    RegistrationConfiguration__clinit();
+    return RegistrationConfiguration__sget_SINGLETON();
+}
+function RegistrationConfiguration__m_read_0(v_this: Int64): Int64 {
+    return 0;
+}
+function RegistrationConfiguration__m_write_0(v_this: Int64): Int64 {
+    return 0;
+}
+function RegistrationConfiguration__m_toString_0(v_this: Int64): Int64 {
+    return jm_toString_0(jm_append_1(jm_append_1__hS(StringMaker__new_0(), jr_str(jr_lit("Registration Code: "))), jr_strOf(jm_getRegistrationCode_0(v_this))));
+}
+function RegistrationConfiguration__m_setRegistrationCode_1__pS(v_this: Int64, p_registrationCode: Int64): Int64 {
+    var l_registrationCode: Int64 = p_registrationCode;
+    RegistrationConfiguration__uset_registrationCode(v_this, l_registrationCode);
+    return 0;
+}
+function RegistrationConfiguration__m_getRegistrationCode_0(v_this: Int64): Int64 {
+    return RegistrationConfiguration__uget_registrationCode(v_this);
+}
+

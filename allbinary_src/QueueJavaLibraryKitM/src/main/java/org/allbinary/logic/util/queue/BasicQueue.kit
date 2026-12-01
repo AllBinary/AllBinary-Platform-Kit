@@ -1,0 +1,64 @@
+// jpackage org.allbinary.logic.util.queue
+// jclass BasicQueue extends Object
+// jfield BasicQueue queueVector
+var BasicQueue__sinit: Int64 = 0;
+function BasicQueue__clinit(): Int64 {
+    if BasicQueue__sinit != 0 {
+        return 0;
+    }
+    BasicQueue__sinit = 1;
+    Object__clinit();
+    return 0;
+}
+function BasicQueue__initFields(v_this: Int64): Int64 {
+    BasicQueue__uset_queueVector(v_this, BasicArrayListD__new_0());
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function BasicQueue__init_0(v_this: Int64): Int64 {
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    BasicQueue__initFields(v_this);
+    return 0;
+}
+function BasicQueue__new_0(): Int64 {
+    BasicQueue__clinit();
+    var v_this: Int64 = jnew(jcid_BasicQueue, jsize_BasicQueue);
+    BasicQueue__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function BasicQueue__m_offer_1__pO(v_this: Int64, p_anyType: Int64): Int64 {
+    var l_anyType: Int64 = p_anyType;
+    jm_add_1__hO(BasicQueue__uget_queueVector(v_this), l_anyType);
+    if jexc != 0 {
+        return 0;
+    }
+    return 1;
+}
+function BasicQueue__m_remove_1__pO(v_this: Int64, p_anyType: Int64): Int64 {
+    var l_anyType: Int64 = p_anyType;
+    jm_remove_1__hO(BasicQueue__uget_queueVector(v_this), l_anyType);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function BasicQueue__m_removeLast_0(v_this: Int64): Int64 {
+    var l_anyType: Int64 = jm_get_1__hI(BasicQueue__uget_queueVector(v_this), ji(jm_size_0(BasicQueue__uget_queueVector(v_this)) - 1));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_remove_1__hO(BasicQueue__uget_queueVector(v_this), l_anyType);
+    if jexc != 0 {
+        return 0;
+    }
+    return l_anyType;
+}
+

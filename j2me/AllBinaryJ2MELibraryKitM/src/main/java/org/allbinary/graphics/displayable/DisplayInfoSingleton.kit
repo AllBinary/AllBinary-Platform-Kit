@@ -1,0 +1,833 @@
+// jpackage org.allbinary.graphics.displayable
+// jclass DisplayInfoSingleton extends Object
+// jfield DisplayInfoSingleton logUtil commonLabels commonSeps commonStrings ORIENTATION ADJUSTING_FOR_SCALING_IN_PORTRAIT ADJUSTING_FOR_SCALING_IN_LANDSCAPE last lastHalf full top left xOffset yOffset scaleLargestTo WIDTH HEIGHT CUSTOM_WIDTH CUSTOM_HEIGHT scalableListener displayRatio ratio SET_LAST_SIZE_METHOD_NAME FULL_WIDTH FULL_HEIGHT LAST_WIDTH LAST_HEIGHT PORTRAIT LANDSCAPE displayChangeEvent FIRE_METHOD_NAME REASON UPDATE_FROM_ORIENTATION_CHANGE list DISPLAY_INFO FULL LAST LAST_HALF
+var DisplayInfoSingleton__sinit: Int64 = 0;
+var DisplayInfoSingleton__sv_SINGLETON: Int64 = 0;
+function DisplayInfoSingleton__sget_SINGLETON(): Int64 {
+    DisplayInfoSingleton__clinit();
+    return DisplayInfoSingleton__sv_SINGLETON;
+}
+function DisplayInfoSingleton__sset_SINGLETON(v_v: Int64): Int64 {
+    DisplayInfoSingleton__clinit();
+    DisplayInfoSingleton__sv_SINGLETON = v_v;
+    return v_v;
+}
+function DisplayInfoSingleton__clinit(): Int64 {
+    if DisplayInfoSingleton__sinit != 0 {
+        return 0;
+    }
+    DisplayInfoSingleton__sinit = 1;
+    Object__clinit();
+    DisplayInfoSingleton__sv_SINGLETON = DisplayInfoSingleton__new_0();
+    return 0;
+}
+function DisplayInfoSingleton__initFields(v_this: Int64): Int64 {
+    DisplayInfoSingleton__uset_logUtil(v_this, LogUtil__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    DisplayInfoSingleton__uset_commonLabels(v_this, CommonLabels__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    DisplayInfoSingleton__uset_commonSeps(v_this, CommonSeps__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    DisplayInfoSingleton__uset_commonStrings(v_this, CommonStrings__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    DisplayInfoSingleton__uset_ORIENTATION(v_this, jr_str(jr_lit("ORIENTATION")));
+    if jexc != 0 {
+        return 0;
+    }
+    DisplayInfoSingleton__uset_ADJUSTING_FOR_SCALING_IN_PORTRAIT(v_this, jr_str(jr_lit("Adjusting for Scaling in portrait display ratio: ")));
+    if jexc != 0 {
+        return 0;
+    }
+    DisplayInfoSingleton__uset_ADJUSTING_FOR_SCALING_IN_LANDSCAPE(v_this, jr_str(jr_lit("Adjusting for Scaling in landscape display ratio: ")));
+    if jexc != 0 {
+        return 0;
+    }
+    DisplayInfoSingleton__uset_last(v_this, jr_newArray(4));
+    if jexc != 0 {
+        return 0;
+    }
+    DisplayInfoSingleton__uset_lastHalf(v_this, jr_newArray(4));
+    if jexc != 0 {
+        return 0;
+    }
+    DisplayInfoSingleton__uset_full(v_this, jr_newArray(4));
+    if jexc != 0 {
+        return 0;
+    }
+    DisplayInfoSingleton__uset_WIDTH(v_this, 0);
+    if jexc != 0 {
+        return 0;
+    }
+    DisplayInfoSingleton__uset_HEIGHT(v_this, 1);
+    if jexc != 0 {
+        return 0;
+    }
+    DisplayInfoSingleton__uset_CUSTOM_WIDTH(v_this, 2);
+    if jexc != 0 {
+        return 0;
+    }
+    DisplayInfoSingleton__uset_CUSTOM_HEIGHT(v_this, 3);
+    if jexc != 0 {
+        return 0;
+    }
+    DisplayInfoSingleton__uset_scalableListener(v_this, BaseScalable__new_0());
+    if jexc != 0 {
+        return 0;
+    }
+    DisplayInfoSingleton__uset_ratio(v_this, jd(1.0));
+    if jexc != 0 {
+        return 0;
+    }
+    DisplayInfoSingleton__uset_SET_LAST_SIZE_METHOD_NAME(v_this, jr_str(jr_lit("setLastSize")));
+    if jexc != 0 {
+        return 0;
+    }
+    DisplayInfoSingleton__uset_FULL_WIDTH(v_this, jr_str(jr_lit(" FullWidth: ")));
+    if jexc != 0 {
+        return 0;
+    }
+    DisplayInfoSingleton__uset_FULL_HEIGHT(v_this, jr_str(jr_lit(" FullHeight: ")));
+    if jexc != 0 {
+        return 0;
+    }
+    DisplayInfoSingleton__uset_LAST_WIDTH(v_this, jr_str(jr_lit("LastWidth: ")));
+    if jexc != 0 {
+        return 0;
+    }
+    DisplayInfoSingleton__uset_LAST_HEIGHT(v_this, jr_str(jr_lit(" LastHeight: ")));
+    if jexc != 0 {
+        return 0;
+    }
+    DisplayInfoSingleton__uset_PORTRAIT(v_this, jr_str(jr_lit("Portrait")));
+    if jexc != 0 {
+        return 0;
+    }
+    DisplayInfoSingleton__uset_LANDSCAPE(v_this, jr_str(jr_lit("Landscape")));
+    if jexc != 0 {
+        return 0;
+    }
+    DisplayInfoSingleton__uset_displayChangeEvent(v_this, DisplayChangeEvent__new_1(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    DisplayInfoSingleton__uset_FIRE_METHOD_NAME(v_this, jr_str(jr_lit("fire")));
+    if jexc != 0 {
+        return 0;
+    }
+    DisplayInfoSingleton__uset_REASON(v_this, jr_str(jr_lit("reason: ")));
+    if jexc != 0 {
+        return 0;
+    }
+    DisplayInfoSingleton__uset_UPDATE_FROM_ORIENTATION_CHANGE(v_this, jr_str(jr_lit("Updating from Orientation Change ")));
+    if jexc != 0 {
+        return 0;
+    }
+    DisplayInfoSingleton__uset_list(v_this, BasicArrayListD__new_0());
+    if jexc != 0 {
+        return 0;
+    }
+    DisplayInfoSingleton__uset_DISPLAY_INFO(v_this, jr_str(jr_lit("Display Info: ")));
+    if jexc != 0 {
+        return 0;
+    }
+    DisplayInfoSingleton__uset_FULL(v_this, jr_str(jr_lit("full")));
+    if jexc != 0 {
+        return 0;
+    }
+    DisplayInfoSingleton__uset_LAST(v_this, jr_str(jr_lit("last")));
+    if jexc != 0 {
+        return 0;
+    }
+    DisplayInfoSingleton__uset_LAST_HALF(v_this, jr_str(jr_lit("lastHalf")));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function DisplayInfoSingleton__s_getInstance_0(): Int64 {
+    DisplayInfoSingleton__clinit();
+    return DisplayInfoSingleton__sget_SINGLETON();
+}
+function DisplayInfoSingleton__init_0(v_this: Int64): Int64 {
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    DisplayInfoSingleton__initFields(v_this);
+    var l_size: Int64 = jr_alen(DisplayInfoSingleton__uget_last(v_this));
+    {
+        var l_index: Int64 = 0;
+        var v_jfirst_N78942: Bool = true;
+        while true {
+            if !v_jfirst_N78942 {
+                l_index = ji(l_index + 1);
+            }
+            v_jfirst_N78942 = false;
+            if !(l_index < l_size) {
+                break;
+            }
+            jr_aset(DisplayInfoSingleton__uget_last(v_this), l_index, 0);
+            if jexc != 0 {
+                break;
+            }
+            jr_aset(DisplayInfoSingleton__uget_lastHalf(v_this), l_index, 0);
+            if jexc != 0 {
+                break;
+            }
+            jr_aset(DisplayInfoSingleton__uget_full(v_this), l_index, 0);
+            if jexc != 0 {
+                break;
+            }
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    if jt(AndroidUtil__s_isAndroid_0()) {
+        DisplayInfoSingleton__uset_scaleLargestTo(v_this, jd(640.0));
+    } else {
+        DisplayInfoSingleton__uset_scaleLargestTo(v_this, jd(1080.0));
+    }
+    return 0;
+}
+function DisplayInfoSingleton__new_0(): Int64 {
+    DisplayInfoSingleton__clinit();
+    var v_this: Int64 = jnew(jcid_DisplayInfoSingleton, jsize_DisplayInfoSingleton);
+    DisplayInfoSingleton__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function DisplayInfoSingleton__m_getLastHalf_0(v_this: Int64): Int64 {
+    return DisplayInfoSingleton__uget_lastHalf(v_this);
+}
+function DisplayInfoSingleton__m_getLast_0(v_this: Int64): Int64 {
+    return DisplayInfoSingleton__uget_last(v_this);
+}
+function DisplayInfoSingleton__m_getFull_0(v_this: Int64): Int64 {
+    return DisplayInfoSingleton__uget_full(v_this);
+}
+function DisplayInfoSingleton__m_getScaleLargestTo_0(v_this: Int64): Int64 {
+    return DisplayInfoSingleton__uget_scaleLargestTo(v_this);
+}
+function DisplayInfoSingleton__m_setScaleLargestTo_1__pI(v_this: Int64, p_scaleLargestTo: Int64): Int64 {
+    var l_scaleLargestTo: Int64 = p_scaleLargestTo;
+    DisplayInfoSingleton__uset_scaleLargestTo(v_this, jd2f(jl2d(l_scaleLargestTo)));
+    return 0;
+}
+function DisplayInfoSingleton__m_setLastSize_3__pIIS(v_this: Int64, p_aLastWidth: Int64, p_aLastHeight: Int64, p_reason: Int64): Int64 {
+    var l_aLastWidth: Int64 = p_aLastWidth;
+    var l_aLastHeight: Int64 = p_aLastHeight;
+    var l_reason: Int64 = p_reason;
+    if jr_aget(DisplayInfoSingleton__uget_full(v_this), DisplayInfoSingleton__uget_WIDTH(v_this)) != l_aLastWidth || jr_aget(DisplayInfoSingleton__uget_full(v_this), DisplayInfoSingleton__uget_HEIGHT(v_this)) != l_aLastHeight {
+        jm_setLastSizeForce_3__hIIS(v_this, l_aLastWidth, l_aLastHeight, l_reason);
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    return 0;
+}
+function DisplayInfoSingleton__m_setLastSizeForce_3__pIIS(v_this: Int64, p_aLastWidth: Int64, p_aLastHeight: Int64, p_reason: Int64): Int64 {
+    var l_aLastWidth: Int64 = p_aLastWidth;
+    var l_aLastHeight: Int64 = p_aLastHeight;
+    var l_reason: Int64 = p_reason;
+    var l_stringMaker: Int64 = StringMaker__new_0();
+    if jexc != 0 {
+        return 0;
+    }
+    jm_putF_3__hSOS(DisplayInfoSingleton__uget_logUtil(v_this), jm_toString_0(jm_append_1__hS(jm_append_1__hS(l_stringMaker, jgetf_START_LABEL(CommonLabels__s_getInstance_0())), l_reason)), v_this, DisplayInfoSingleton__uget_SET_LAST_SIZE_METHOD_NAME(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    var l_aFullWidth: Int64 = l_aLastWidth;
+    var l_aFullHeight: Int64 = l_aLastHeight;
+    jm_delete_2__hII(l_stringMaker, 0, jm_length_0(l_stringMaker));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_putF_3__hSOS(DisplayInfoSingleton__uget_logUtil(v_this), jm_toString_0(jm_append_1__hS(jm_appendint_1__hI(jm_append_1__hS(jm_appendint_1__hI(jm_append_1__hS(l_stringMaker, DisplayInfoSingleton__uget_FULL_WIDTH(v_this)), l_aFullWidth), DisplayInfoSingleton__uget_FULL_HEIGHT(v_this)), l_aFullHeight), jm_toString_0(v_this))), v_this, DisplayInfoSingleton__uget_SET_LAST_SIZE_METHOD_NAME(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    var l_operatingSystemInterface: Int64 = jm_getOperatingSystemInstance_0(OperatingSystemFactory__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    if jt(jm_isOverScan_0(l_operatingSystemInterface)) {
+        l_aLastWidth = jidiv(ji(l_aLastWidth * jm_getOverScanXPercent_0(l_operatingSystemInterface)), 100);
+        if jexc != 0 {
+            return 0;
+        }
+        l_aLastHeight = jidiv(ji(l_aLastHeight * jm_getOverScanYPercent_0(l_operatingSystemInterface)), 100);
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    if jt(jm_isScalable_0(l_operatingSystemInterface)) {
+        if jt(jm_isPortraitWH_2__hII(v_this, l_aLastWidth, l_aLastHeight)) {
+            if jf(jd2f(jl2d(l_aLastHeight))) > jf(DisplayInfoSingleton__uget_scaleLargestTo(v_this)) {
+                DisplayInfoSingleton__uset_displayRatio(v_this, jd2f(jd(jf(DisplayInfoSingleton__uget_scaleLargestTo(v_this)) / jf(jd2f(jl2d(l_aLastHeight))))));
+                DisplayInfoSingleton__uset_ratio(v_this, jd2f(jd(jf(jd2f(jl2d(l_aLastHeight))) / jf(DisplayInfoSingleton__uget_scaleLargestTo(v_this)))));
+                jm_delete_2__hII(l_stringMaker, 0, jm_length_0(l_stringMaker));
+                if jexc != 0 {
+                    return 0;
+                }
+                jm_putF_3__hSOS(DisplayInfoSingleton__uget_logUtil(v_this), jm_toString_0(jm_appendfloat_1__hD(jm_append_1__hS(l_stringMaker, DisplayInfoSingleton__uget_ADJUSTING_FOR_SCALING_IN_PORTRAIT(v_this)), DisplayInfoSingleton__uget_displayRatio(v_this))), v_this, DisplayInfoSingleton__uget_SET_LAST_SIZE_METHOD_NAME(v_this));
+                if jexc != 0 {
+                    return 0;
+                }
+                l_aLastWidth = jr_d2i(jd2f(jd(jf(jd2f(jl2d(l_aLastWidth))) * jf(DisplayInfoSingleton__uget_displayRatio(v_this)))));
+                l_aLastHeight = jr_d2i(jd2f(jd(jf(jd2f(jl2d(l_aLastHeight))) * jf(DisplayInfoSingleton__uget_displayRatio(v_this)))));
+                jm_scale_1__hD(DisplayInfoSingleton__uget_scalableListener(v_this), DisplayInfoSingleton__uget_ratio(v_this));
+                if jexc != 0 {
+                    return 0;
+                }
+            } else {
+                DisplayInfoSingleton__uset_ratio(v_this, jd(1.0));
+                jm_scale_1__hD(DisplayInfoSingleton__uget_scalableListener(v_this), DisplayInfoSingleton__uget_ratio(v_this));
+                if jexc != 0 {
+                    return 0;
+                }
+            }
+        } else {
+            if jf(jd2f(jl2d(l_aLastWidth))) > jf(DisplayInfoSingleton__uget_scaleLargestTo(v_this)) {
+                DisplayInfoSingleton__uset_displayRatio(v_this, jd2f(jd(jf(DisplayInfoSingleton__uget_scaleLargestTo(v_this)) / jf(jd2f(jl2d(l_aLastWidth))))));
+                DisplayInfoSingleton__uset_ratio(v_this, jd2f(jd(jf(jd2f(jl2d(l_aLastWidth))) / jf(DisplayInfoSingleton__uget_scaleLargestTo(v_this)))));
+                jm_delete_2__hII(l_stringMaker, 0, jm_length_0(l_stringMaker));
+                if jexc != 0 {
+                    return 0;
+                }
+                jm_putF_3__hSOS(DisplayInfoSingleton__uget_logUtil(v_this), jm_toString_0(jm_appendfloat_1__hD(jm_append_1__hS(l_stringMaker, DisplayInfoSingleton__uget_ADJUSTING_FOR_SCALING_IN_LANDSCAPE(v_this)), DisplayInfoSingleton__uget_displayRatio(v_this))), v_this, DisplayInfoSingleton__uget_SET_LAST_SIZE_METHOD_NAME(v_this));
+                if jexc != 0 {
+                    return 0;
+                }
+                l_aLastWidth = jr_d2i(jd2f(jd(jf(jd2f(jl2d(l_aLastWidth))) * jf(DisplayInfoSingleton__uget_displayRatio(v_this)))));
+                l_aLastHeight = jr_d2i(jd2f(jd(jf(jd2f(jl2d(l_aLastHeight))) * jf(DisplayInfoSingleton__uget_displayRatio(v_this)))));
+                jm_scale_1__hD(DisplayInfoSingleton__uget_scalableListener(v_this), DisplayInfoSingleton__uget_ratio(v_this));
+                if jexc != 0 {
+                    return 0;
+                }
+            } else {
+                DisplayInfoSingleton__uset_ratio(v_this, jd(1.0));
+                jm_scale_1__hD(DisplayInfoSingleton__uget_scalableListener(v_this), DisplayInfoSingleton__uget_ratio(v_this));
+                if jexc != 0 {
+                    return 0;
+                }
+            }
+        }
+    }
+    jm_delete_2__hII(l_stringMaker, 0, jm_length_0(l_stringMaker));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_putF_3__hSOS(DisplayInfoSingleton__uget_logUtil(v_this), jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(jm_appendint_1__hI(jm_append_1__hS(l_stringMaker, DisplayInfoSingleton__uget_LAST_WIDTH(v_this)), l_aLastWidth), DisplayInfoSingleton__uget_LAST_HEIGHT(v_this)), l_aLastHeight)), v_this, DisplayInfoSingleton__uget_SET_LAST_SIZE_METHOD_NAME(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    DisplayInfoSingleton__uset_xOffset(v_this, ji(l_aFullWidth - l_aLastWidth));
+    DisplayInfoSingleton__uset_yOffset(v_this, ji(l_aFullHeight - l_aLastHeight));
+    DisplayInfoSingleton__uset_left(v_this, jm_getLeft_1__hI(DisplayInfoSingleton__uget_scalableListener(v_this), DisplayInfoSingleton__uget_xOffset(v_this)));
+    if jexc != 0 {
+        return 0;
+    }
+    DisplayInfoSingleton__uset_top(v_this, jm_getTop_1__hI(DisplayInfoSingleton__uget_scalableListener(v_this), DisplayInfoSingleton__uget_yOffset(v_this)));
+    if jexc != 0 {
+        return 0;
+    }
+    jr_aset(DisplayInfoSingleton__uget_full(v_this), DisplayInfoSingleton__uget_WIDTH(v_this), l_aFullWidth);
+    if jexc != 0 {
+        return 0;
+    }
+    jr_aset(DisplayInfoSingleton__uget_full(v_this), DisplayInfoSingleton__uget_HEIGHT(v_this), l_aFullHeight);
+    if jexc != 0 {
+        return 0;
+    }
+    jr_aset(DisplayInfoSingleton__uget_last(v_this), DisplayInfoSingleton__uget_WIDTH(v_this), l_aLastWidth);
+    if jexc != 0 {
+        return 0;
+    }
+    jr_aset(DisplayInfoSingleton__uget_lastHalf(v_this), DisplayInfoSingleton__uget_WIDTH(v_this), jishr(jr_aget(DisplayInfoSingleton__uget_last(v_this), DisplayInfoSingleton__uget_WIDTH(v_this)), 1));
+    if jexc != 0 {
+        return 0;
+    }
+    jr_aset(DisplayInfoSingleton__uget_last(v_this), DisplayInfoSingleton__uget_HEIGHT(v_this), l_aLastHeight);
+    if jexc != 0 {
+        return 0;
+    }
+    jr_aset(DisplayInfoSingleton__uget_lastHalf(v_this), DisplayInfoSingleton__uget_HEIGHT(v_this), jishr(jr_aget(DisplayInfoSingleton__uget_last(v_this), DisplayInfoSingleton__uget_HEIGHT(v_this)), 1));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_setCustom_3__hIID(SWTJOGLProcessor__s_getInstance_0(), l_aLastWidth, l_aLastHeight, DisplayInfoSingleton__uget_ratio(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_add_1__hS(v_this, DisplayInfoSingleton__uget_SET_LAST_SIZE_METHOD_NAME(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function DisplayInfoSingleton__m_isPortraitWH_2__pII(v_this: Int64, p_lastWidth: Int64, p_lastHeight: Int64): Int64 {
+    var l_lastWidth: Int64 = p_lastWidth;
+    var l_lastHeight: Int64 = p_lastHeight;
+    if l_lastHeight > l_lastWidth {
+        return 1;
+    } else {
+        return 0;
+    }
+    return 0;
+}
+function DisplayInfoSingleton__m_isPortrait_0(v_this: Int64): Int64 {
+    return jm_isPortraitWH_2__hII(v_this, jr_aget(DisplayInfoSingleton__uget_last(v_this), DisplayInfoSingleton__uget_WIDTH(v_this)), jr_aget(DisplayInfoSingleton__uget_last(v_this), DisplayInfoSingleton__uget_HEIGHT(v_this)));
+}
+function DisplayInfoSingleton__m_add_1__pS(v_this: Int64, p_reason: Int64): Int64 {
+    var l_reason: Int64 = p_reason;
+    var l_stringMaker: Int64 = StringMaker__new_0();
+    if jexc != 0 {
+        return 0;
+    }
+    jm_putF_3__hSOS(DisplayInfoSingleton__uget_logUtil(v_this), jm_toString_0(jm_append_1__hS(jm_append_1__hS(l_stringMaker, DisplayInfoSingleton__uget_REASON(v_this)), l_reason)), v_this, DisplayInfoSingleton__uget_FIRE_METHOD_NAME(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_delete_2__hII(l_stringMaker, 0, jm_length_0(l_stringMaker));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_putF_3__hOOS(DisplayInfoSingleton__uget_logUtil(v_this), jm_toStringAppend_1__hO(v_this, l_stringMaker), v_this, DisplayInfoSingleton__uget_FIRE_METHOD_NAME(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_add_1__hS(DisplayInfoSingleton__uget_list(v_this), l_reason);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function DisplayInfoSingleton__m_process_0(v_this: Int64): Int64 {
+    while true {
+        if jm_size_0(DisplayInfoSingleton__uget_list(v_this)) > 0 {
+            jm_processForced_0(v_this);
+            if jexc != 0 {
+                break;
+            }
+        }
+        jm_clear_0(DisplayInfoSingleton__uget_list(v_this));
+        if jexc != 0 {
+            break;
+        }
+        break;
+    }
+    if jexc != 0 && jr_catch(jcid_Exception) {
+        var l_e: Int64 = jexc;
+        jexc = 0;
+        PreLogUtil__s_putOE_4__hSOSU(jgetf_EXCEPTION(DisplayInfoSingleton__uget_commonStrings(v_this)), v_this, DisplayInfoSingleton__uget_FIRE_METHOD_NAME(v_this), l_e);
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function DisplayInfoSingleton__m_processForced_0(v_this: Int64): Int64 {
+    while true {
+        var l_swtJOGLProcessor: Int64 = SWTJOGLProcessor__s_getInstance_0();
+        if jexc != 0 {
+            break;
+        }
+        jm_clear_0(l_swtJOGLProcessor);
+        if jexc != 0 {
+            break;
+        }
+        jm_fireEvent_1__hO(DisplayChangeEventHandler__s_getInstance_0(), DisplayInfoSingleton__uget_displayChangeEvent(v_this));
+        if jexc != 0 {
+            break;
+        }
+        jm_fireEvent_1__hO(LastDisplayChangeEventHandler__s_getInstance_0(), DisplayInfoSingleton__uget_displayChangeEvent(v_this));
+        if jexc != 0 {
+            break;
+        }
+        jm_onSurfaceChanged_0(l_swtJOGLProcessor);
+        if jexc != 0 {
+            break;
+        }
+        break;
+    }
+    if jexc != 0 && jr_catch(jcid_Exception) {
+        var l_e: Int64 = jexc;
+        jexc = 0;
+        PreLogUtil__s_putOE_4__hSOSU(jgetf_EXCEPTION(DisplayInfoSingleton__uget_commonStrings(v_this)), v_this, DisplayInfoSingleton__uget_FIRE_METHOD_NAME(v_this), l_e);
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function DisplayInfoSingleton__m_update_2__pOS(v_this: Int64, p_displayable: Int64, p_reason: Int64): Int64 {
+    var l_displayable: Int64 = p_displayable;
+    var l_reason: Int64 = p_reason;
+    var l_aLastWidth: Int64 = jm_getWidth_0(l_displayable);
+    if jexc != 0 {
+        return 0;
+    }
+    var l_aLastHeight: Int64 = jm_getHeight_0(l_displayable);
+    if jexc != 0 {
+        return 0;
+    }
+    var l_aFullWidth: Int64 = l_aLastWidth;
+    var l_aFullHeight: Int64 = l_aLastHeight;
+    var l_stringMaker: Int64 = StringMaker__new_0();
+    if jexc != 0 {
+        return 0;
+    }
+    jm_putF_3__hSOS(DisplayInfoSingleton__uget_logUtil(v_this), jm_toString_0(jm_append_1__hS(jm_append_1__hS(jm_appendint_1__hI(jm_append_1__hS(jm_appendint_1__hI(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(l_stringMaker, jgetf_START_LABEL(CommonLabels__s_getInstance_0())), l_reason), DisplayInfoSingleton__uget_LAST_WIDTH(v_this)), l_aLastWidth), DisplayInfoSingleton__uget_LAST_HEIGHT(v_this)), l_aLastHeight), jgetf_SPACE(DisplayInfoSingleton__uget_commonSeps(v_this))), jm_toString_0(v_this))), v_this, jgetf_UPDATE(DisplayInfoSingleton__uget_commonStrings(v_this)));
+    if jexc != 0 {
+        return 0;
+    }
+    if l_aLastWidth > 0 && l_aLastHeight > 0 {
+        var l_features: Int64 = Features__s_getInstance_0();
+        if jexc != 0 {
+            return 0;
+        }
+        var l_openGLFeatureFactory: Int64 = OpenGLFeatureFactory__s_getInstance_0();
+        if jexc != 0 {
+            return 0;
+        }
+        if jt(jnot(jm_isDefault_1__hU(l_features, jgetf_OPENGL(l_openGLFeatureFactory)))) || jr_aget(DisplayInfoSingleton__uget_last(v_this), DisplayInfoSingleton__uget_WIDTH(v_this)) != l_aLastWidth || jr_aget(DisplayInfoSingleton__uget_last(v_this), DisplayInfoSingleton__uget_HEIGHT(v_this)) != l_aLastHeight {
+            jm_delete_2__hII(l_stringMaker, 0, jm_length_0(l_stringMaker));
+            if jexc != 0 {
+                return 0;
+            }
+            jm_putF_3__hSOS(DisplayInfoSingleton__uget_logUtil(v_this), jm_toString_0(jm_append_1__hS(l_stringMaker, DisplayInfoSingleton__uget_UPDATE_FROM_ORIENTATION_CHANGE(v_this))), v_this, jgetf_UPDATE(DisplayInfoSingleton__uget_commonStrings(v_this)));
+            if jexc != 0 {
+                return 0;
+            }
+            var l_operatingSystemInterface: Int64 = jm_getOperatingSystemInstance_0(OperatingSystemFactory__s_getInstance_0());
+            if jexc != 0 {
+                return 0;
+            }
+            if jt(jm_isOverScan_0(l_operatingSystemInterface)) {
+                l_aLastWidth = jidiv(ji(l_aLastWidth * jm_getOverScanXPercent_0(l_operatingSystemInterface)), 100);
+                if jexc != 0 {
+                    return 0;
+                }
+                l_aLastHeight = jidiv(ji(l_aLastHeight * jm_getOverScanYPercent_0(l_operatingSystemInterface)), 100);
+                if jexc != 0 {
+                    return 0;
+                }
+            }
+            if jt(jm_isScalable_0(l_operatingSystemInterface)) {
+                if jt(jm_isPortraitWH_2__hII(v_this, l_aLastWidth, l_aLastHeight)) {
+                    if jf(jd2f(jl2d(l_aLastHeight))) > jf(DisplayInfoSingleton__uget_scaleLargestTo(v_this)) {
+                        DisplayInfoSingleton__uset_displayRatio(v_this, jd2f(jd(jf(DisplayInfoSingleton__uget_scaleLargestTo(v_this)) / jf(jd2f(jl2d(l_aLastHeight))))));
+                        DisplayInfoSingleton__uset_ratio(v_this, jd2f(jd(jf(jd2f(jl2d(l_aLastHeight))) / jf(DisplayInfoSingleton__uget_scaleLargestTo(v_this)))));
+                        jm_delete_2__hII(l_stringMaker, 0, jm_length_0(l_stringMaker));
+                        if jexc != 0 {
+                            return 0;
+                        }
+                        jm_putF_3__hSOS(DisplayInfoSingleton__uget_logUtil(v_this), jm_toString_0(jm_appendfloat_1__hD(jm_append_1__hS(l_stringMaker, DisplayInfoSingleton__uget_ADJUSTING_FOR_SCALING_IN_PORTRAIT(v_this)), DisplayInfoSingleton__uget_displayRatio(v_this))), v_this, jgetf_UPDATE(DisplayInfoSingleton__uget_commonStrings(v_this)));
+                        if jexc != 0 {
+                            return 0;
+                        }
+                        l_aLastWidth = jr_d2i(jd2f(jd(jf(jd2f(jl2d(l_aLastWidth))) * jf(DisplayInfoSingleton__uget_displayRatio(v_this)))));
+                        l_aLastHeight = jr_d2i(jd2f(jd(jf(jd2f(jl2d(l_aLastHeight))) * jf(DisplayInfoSingleton__uget_displayRatio(v_this)))));
+                        jm_scale_1__hD(DisplayInfoSingleton__uget_scalableListener(v_this), DisplayInfoSingleton__uget_ratio(v_this));
+                        if jexc != 0 {
+                            return 0;
+                        }
+                    } else {
+                        DisplayInfoSingleton__uset_ratio(v_this, jd(1.0));
+                        jm_scale_1__hD(DisplayInfoSingleton__uget_scalableListener(v_this), DisplayInfoSingleton__uget_ratio(v_this));
+                        if jexc != 0 {
+                            return 0;
+                        }
+                    }
+                } else {
+                    if jf(jd2f(jl2d(l_aLastWidth))) > jf(DisplayInfoSingleton__uget_scaleLargestTo(v_this)) {
+                        DisplayInfoSingleton__uset_displayRatio(v_this, jd2f(jd(jf(DisplayInfoSingleton__uget_scaleLargestTo(v_this)) / jf(jd2f(jl2d(l_aLastWidth))))));
+                        DisplayInfoSingleton__uset_ratio(v_this, jd2f(jd(jf(jd2f(jl2d(l_aLastWidth))) / jf(DisplayInfoSingleton__uget_scaleLargestTo(v_this)))));
+                        jm_delete_2__hII(l_stringMaker, 0, jm_length_0(l_stringMaker));
+                        if jexc != 0 {
+                            return 0;
+                        }
+                        jm_putF_3__hSOS(DisplayInfoSingleton__uget_logUtil(v_this), jm_toString_0(jm_appendfloat_1__hD(jm_append_1__hS(l_stringMaker, DisplayInfoSingleton__uget_ADJUSTING_FOR_SCALING_IN_LANDSCAPE(v_this)), DisplayInfoSingleton__uget_displayRatio(v_this))), v_this, jgetf_UPDATE(DisplayInfoSingleton__uget_commonStrings(v_this)));
+                        if jexc != 0 {
+                            return 0;
+                        }
+                        l_aLastWidth = jr_d2i(jd2f(jd(jf(jd2f(jl2d(l_aLastWidth))) * jf(DisplayInfoSingleton__uget_displayRatio(v_this)))));
+                        l_aLastHeight = jr_d2i(jd2f(jd(jf(jd2f(jl2d(l_aLastHeight))) * jf(DisplayInfoSingleton__uget_displayRatio(v_this)))));
+                        jm_scale_1__hD(DisplayInfoSingleton__uget_scalableListener(v_this), DisplayInfoSingleton__uget_ratio(v_this));
+                        if jexc != 0 {
+                            return 0;
+                        }
+                    } else {
+                        DisplayInfoSingleton__uset_ratio(v_this, jd(1.0));
+                        jm_scale_1__hD(DisplayInfoSingleton__uget_scalableListener(v_this), DisplayInfoSingleton__uget_ratio(v_this));
+                        if jexc != 0 {
+                            return 0;
+                        }
+                    }
+                }
+            }
+            jm_delete_2__hII(l_stringMaker, 0, jm_length_0(l_stringMaker));
+            if jexc != 0 {
+                return 0;
+            }
+            jm_putF_3__hSOS(DisplayInfoSingleton__uget_logUtil(v_this), jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(jm_appendint_1__hI(jm_append_1__hS(jm_append_1__hS(l_stringMaker, DisplayInfoSingleton__uget_UPDATE_FROM_ORIENTATION_CHANGE(v_this)), DisplayInfoSingleton__uget_LAST_WIDTH(v_this)), l_aLastWidth), DisplayInfoSingleton__uget_LAST_HEIGHT(v_this)), l_aLastHeight)), v_this, jgetf_UPDATE(DisplayInfoSingleton__uget_commonStrings(v_this)));
+            if jexc != 0 {
+                return 0;
+            }
+            DisplayInfoSingleton__uset_xOffset(v_this, ji(l_aFullWidth - l_aLastWidth));
+            DisplayInfoSingleton__uset_yOffset(v_this, ji(l_aFullHeight - l_aLastHeight));
+            DisplayInfoSingleton__uset_left(v_this, jm_getLeft_1__hI(DisplayInfoSingleton__uget_scalableListener(v_this), DisplayInfoSingleton__uget_xOffset(v_this)));
+            if jexc != 0 {
+                return 0;
+            }
+            DisplayInfoSingleton__uset_top(v_this, jm_getTop_1__hI(DisplayInfoSingleton__uget_scalableListener(v_this), DisplayInfoSingleton__uget_yOffset(v_this)));
+            if jexc != 0 {
+                return 0;
+            }
+            jr_aset(DisplayInfoSingleton__uget_full(v_this), DisplayInfoSingleton__uget_WIDTH(v_this), l_aFullWidth);
+            if jexc != 0 {
+                return 0;
+            }
+            jr_aset(DisplayInfoSingleton__uget_full(v_this), DisplayInfoSingleton__uget_HEIGHT(v_this), l_aFullHeight);
+            if jexc != 0 {
+                return 0;
+            }
+            jr_aset(DisplayInfoSingleton__uget_last(v_this), DisplayInfoSingleton__uget_WIDTH(v_this), l_aLastWidth);
+            if jexc != 0 {
+                return 0;
+            }
+            jr_aset(DisplayInfoSingleton__uget_lastHalf(v_this), DisplayInfoSingleton__uget_WIDTH(v_this), jishr(jr_aget(DisplayInfoSingleton__uget_last(v_this), DisplayInfoSingleton__uget_WIDTH(v_this)), 1));
+            if jexc != 0 {
+                return 0;
+            }
+            jr_aset(DisplayInfoSingleton__uget_last(v_this), DisplayInfoSingleton__uget_HEIGHT(v_this), l_aLastHeight);
+            if jexc != 0 {
+                return 0;
+            }
+            jr_aset(DisplayInfoSingleton__uget_lastHalf(v_this), DisplayInfoSingleton__uget_HEIGHT(v_this), jishr(jr_aget(DisplayInfoSingleton__uget_last(v_this), DisplayInfoSingleton__uget_HEIGHT(v_this)), 1));
+            if jexc != 0 {
+                return 0;
+            }
+            jm_setCustom_3__hIID(SWTJOGLProcessor__s_getInstance_0(), l_aLastWidth, l_aLastHeight, DisplayInfoSingleton__uget_ratio(v_this));
+            if jexc != 0 {
+                return 0;
+            }
+            jm_add_1__hS(v_this, jgetf_UPDATE(DisplayInfoSingleton__uget_commonStrings(v_this)));
+            if jexc != 0 {
+                return 0;
+            }
+        }
+    }
+    return 0;
+}
+function DisplayInfoSingleton__m_toString_0(v_this: Int64): Int64 {
+    var l_stringBuffer: Int64 = StringMaker__new_0();
+    if jexc != 0 {
+        return 0;
+    }
+    return jm_toStringAppend_1__hO(v_this, l_stringBuffer);
+}
+function DisplayInfoSingleton__m_toStringAppend_1__pO(v_this: Int64, p_stringBuffer: Int64): Int64 {
+    var l_stringBuffer: Int64 = p_stringBuffer;
+    jm_append_1__hS(l_stringBuffer, DisplayInfoSingleton__uget_DISPLAY_INFO(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_append_1__hS(l_stringBuffer, DisplayInfoSingleton__uget_FULL(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_append_1__hS(l_stringBuffer, jgetf_WIDTH_LABEL(DisplayInfoSingleton__uget_commonLabels(v_this)));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_appendint_1__hI(l_stringBuffer, jr_aget(DisplayInfoSingleton__uget_full(v_this), DisplayInfoSingleton__uget_WIDTH(v_this)));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_append_1__hS(l_stringBuffer, jgetf_SPACE(DisplayInfoSingleton__uget_commonSeps(v_this)));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_append_1__hS(l_stringBuffer, DisplayInfoSingleton__uget_FULL(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_append_1__hS(l_stringBuffer, jgetf_HEIGHT_LABEL(DisplayInfoSingleton__uget_commonLabels(v_this)));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_appendint_1__hI(l_stringBuffer, jr_aget(DisplayInfoSingleton__uget_full(v_this), DisplayInfoSingleton__uget_HEIGHT(v_this)));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_append_1__hS(l_stringBuffer, jgetf_SPACE(DisplayInfoSingleton__uget_commonSeps(v_this)));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_append_1__hS(l_stringBuffer, DisplayInfoSingleton__uget_LAST(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_append_1__hS(l_stringBuffer, jgetf_WIDTH_LABEL(DisplayInfoSingleton__uget_commonLabels(v_this)));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_appendint_1__hI(l_stringBuffer, jr_aget(DisplayInfoSingleton__uget_last(v_this), DisplayInfoSingleton__uget_WIDTH(v_this)));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_append_1__hS(l_stringBuffer, jgetf_SPACE(DisplayInfoSingleton__uget_commonSeps(v_this)));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_append_1__hS(l_stringBuffer, DisplayInfoSingleton__uget_LAST(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_append_1__hS(l_stringBuffer, jgetf_HEIGHT_LABEL(DisplayInfoSingleton__uget_commonLabels(v_this)));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_appendint_1__hI(l_stringBuffer, jr_aget(DisplayInfoSingleton__uget_last(v_this), DisplayInfoSingleton__uget_HEIGHT(v_this)));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_append_1__hS(l_stringBuffer, jgetf_SPACE(DisplayInfoSingleton__uget_commonSeps(v_this)));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_append_1__hS(l_stringBuffer, DisplayInfoSingleton__uget_LAST_HALF(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_append_1__hS(l_stringBuffer, jgetf_WIDTH_LABEL(DisplayInfoSingleton__uget_commonLabels(v_this)));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_appendint_1__hI(l_stringBuffer, jr_aget(DisplayInfoSingleton__uget_lastHalf(v_this), DisplayInfoSingleton__uget_WIDTH(v_this)));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_append_1__hS(l_stringBuffer, jgetf_SPACE(DisplayInfoSingleton__uget_commonSeps(v_this)));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_append_1__hS(l_stringBuffer, DisplayInfoSingleton__uget_LAST_HALF(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_append_1__hS(l_stringBuffer, jgetf_HEIGHT_LABEL(DisplayInfoSingleton__uget_commonLabels(v_this)));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_appendint_1__hI(l_stringBuffer, jr_aget(DisplayInfoSingleton__uget_lastHalf(v_this), DisplayInfoSingleton__uget_HEIGHT(v_this)));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_append_1__hS(l_stringBuffer, jgetf_SPACE(DisplayInfoSingleton__uget_commonSeps(v_this)));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_append_1(l_stringBuffer, jr_strOf((if jt(jm_isPortrait_0(v_this)) then DisplayInfoSingleton__uget_PORTRAIT(v_this) else DisplayInfoSingleton__uget_LANDSCAPE(v_this))));
+    if jexc != 0 {
+        return 0;
+    }
+    return jm_toString_0(l_stringBuffer);
+}
+function DisplayInfoSingleton__m_getTop_0(v_this: Int64): Int64 {
+    return DisplayInfoSingleton__uget_top(v_this);
+}
+function DisplayInfoSingleton__m_getLeft_0(v_this: Int64): Int64 {
+    return DisplayInfoSingleton__uget_left(v_this);
+}
+function DisplayInfoSingleton__m_getLastWidth_0(v_this: Int64): Int64 {
+    return jr_aget(DisplayInfoSingleton__uget_last(v_this), DisplayInfoSingleton__uget_WIDTH(v_this));
+}
+function DisplayInfoSingleton__m_getLastHeight_0(v_this: Int64): Int64 {
+    return jr_aget(DisplayInfoSingleton__uget_last(v_this), DisplayInfoSingleton__uget_HEIGHT(v_this));
+}
+function DisplayInfoSingleton__m_getLastHalfWidth_0(v_this: Int64): Int64 {
+    return jr_aget(DisplayInfoSingleton__uget_lastHalf(v_this), DisplayInfoSingleton__uget_WIDTH(v_this));
+}
+function DisplayInfoSingleton__m_getLastHalfHeight_0(v_this: Int64): Int64 {
+    return jr_aget(DisplayInfoSingleton__uget_lastHalf(v_this), DisplayInfoSingleton__uget_HEIGHT(v_this));
+}
+function DisplayInfoSingleton__m_getCustomLastWidth_0(v_this: Int64): Int64 {
+    return jr_aget(DisplayInfoSingleton__uget_last(v_this), DisplayInfoSingleton__uget_CUSTOM_WIDTH(v_this));
+}
+function DisplayInfoSingleton__m_getCustomLastHeight_0(v_this: Int64): Int64 {
+    return jr_aget(DisplayInfoSingleton__uget_last(v_this), DisplayInfoSingleton__uget_CUSTOM_HEIGHT(v_this));
+}
+function DisplayInfoSingleton__m_getRawLastWidth_0(v_this: Int64): Int64 {
+    return jr_aget(DisplayInfoSingleton__uget_last(v_this), DisplayInfoSingleton__uget_WIDTH(v_this));
+}
+function DisplayInfoSingleton__m_getRawLastHeight_0(v_this: Int64): Int64 {
+    return jr_aget(DisplayInfoSingleton__uget_last(v_this), DisplayInfoSingleton__uget_HEIGHT(v_this));
+}
+function DisplayInfoSingleton__m_setCustom_2__pII(v_this: Int64, p_width: Int64, p_height: Int64): Int64 {
+    var l_width: Int64 = p_width;
+    var l_height: Int64 = p_height;
+    jr_aset(DisplayInfoSingleton__uget_last(v_this), DisplayInfoSingleton__uget_CUSTOM_WIDTH(v_this), l_width);
+    if jexc != 0 {
+        return 0;
+    }
+    jr_aset(DisplayInfoSingleton__uget_lastHalf(v_this), DisplayInfoSingleton__uget_CUSTOM_WIDTH(v_this), jishr(jr_aget(DisplayInfoSingleton__uget_last(v_this), DisplayInfoSingleton__uget_CUSTOM_WIDTH(v_this)), 1));
+    if jexc != 0 {
+        return 0;
+    }
+    jr_aset(DisplayInfoSingleton__uget_last(v_this), DisplayInfoSingleton__uget_CUSTOM_HEIGHT(v_this), l_height);
+    if jexc != 0 {
+        return 0;
+    }
+    jr_aset(DisplayInfoSingleton__uget_lastHalf(v_this), DisplayInfoSingleton__uget_CUSTOM_HEIGHT(v_this), jishr(jr_aget(DisplayInfoSingleton__uget_last(v_this), DisplayInfoSingleton__uget_CUSTOM_HEIGHT(v_this)), 1));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function DisplayInfoSingleton__m_setScalableListener_1__pO(v_this: Int64, p_scalableListener: Int64): Int64 {
+    var l_scalableListener: Int64 = p_scalableListener;
+    DisplayInfoSingleton__uset_scalableListener(v_this, l_scalableListener);
+    return 0;
+}
+function DisplayInfoSingleton__m_getScalableListener_0(v_this: Int64): Int64 {
+    return DisplayInfoSingleton__uget_scalableListener(v_this);
+}
+function DisplayInfoSingleton__m_getRatio_0(v_this: Int64): Int64 {
+    return DisplayInfoSingleton__uget_ratio(v_this);
+}
+function DisplayInfoSingleton__m_getDisplayRatio_0(v_this: Int64): Int64 {
+    return DisplayInfoSingleton__uget_displayRatio(v_this);
+}
+function DisplayInfoSingleton__m_setOffset_2__pII(v_this: Int64, p_left: Int64, p_top: Int64): Int64 {
+    var l_left: Int64 = p_left;
+    var l_top: Int64 = p_top;
+    DisplayInfoSingleton__uset_left(v_this, l_left);
+    return 0;
+}
+function DisplayInfoSingleton__m_getxOffset_0(v_this: Int64): Int64 {
+    return DisplayInfoSingleton__uget_xOffset(v_this);
+}
+function DisplayInfoSingleton__m_getyOffset_0(v_this: Int64): Int64 {
+    return DisplayInfoSingleton__uget_yOffset(v_this);
+}
+

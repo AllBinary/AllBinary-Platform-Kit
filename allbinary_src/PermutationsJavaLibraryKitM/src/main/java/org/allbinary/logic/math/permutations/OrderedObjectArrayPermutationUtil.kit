@@ -1,0 +1,231 @@
+// jpackage org.allbinary.logic.math.permutations
+// jclass OrderedObjectArrayPermutationUtil extends Object
+// jfield OrderedObjectArrayPermutationUtil TOTAL_ITERATIONS_TABLE FINISHED
+var OrderedObjectArrayPermutationUtil__sinit: Int64 = 0;
+var OrderedObjectArrayPermutationUtil__sv_instance: Int64 = 0;
+function OrderedObjectArrayPermutationUtil__sget_instance(): Int64 {
+    OrderedObjectArrayPermutationUtil__clinit();
+    return OrderedObjectArrayPermutationUtil__sv_instance;
+}
+function OrderedObjectArrayPermutationUtil__sset_instance(v_v: Int64): Int64 {
+    OrderedObjectArrayPermutationUtil__clinit();
+    OrderedObjectArrayPermutationUtil__sv_instance = v_v;
+    return v_v;
+}
+function OrderedObjectArrayPermutationUtil__clinit(): Int64 {
+    if OrderedObjectArrayPermutationUtil__sinit != 0 {
+        return 0;
+    }
+    OrderedObjectArrayPermutationUtil__sinit = 1;
+    Object__clinit();
+    OrderedObjectArrayPermutationUtil__sv_instance = OrderedObjectArrayPermutationUtil__new_0();
+    return 0;
+}
+function OrderedObjectArrayPermutationUtil__initFields(v_this: Int64): Int64 {
+    OrderedObjectArrayPermutationUtil__uset_TOTAL_ITERATIONS_TABLE(v_this, jr_str(jr_lit("Total Iterations: ")));
+    if jexc != 0 {
+        return 0;
+    }
+    OrderedObjectArrayPermutationUtil__uset_FINISHED(v_this, jr_str(jr_lit("~000AFINISHED")));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function OrderedObjectArrayPermutationUtil__s_getInstance_0(): Int64 {
+    OrderedObjectArrayPermutationUtil__clinit();
+    return OrderedObjectArrayPermutationUtil__sget_instance();
+}
+function OrderedObjectArrayPermutationUtil__init_0(v_this: Int64): Int64 {
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    OrderedObjectArrayPermutationUtil__initFields(v_this);
+    return 0;
+}
+function OrderedObjectArrayPermutationUtil__new_0(): Int64 {
+    OrderedObjectArrayPermutationUtil__clinit();
+    var v_this: Int64 = jnew(jcid_OrderedObjectArrayPermutationUtil, jsize_OrderedObjectArrayPermutationUtil);
+    OrderedObjectArrayPermutationUtil__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function OrderedObjectArrayPermutationUtil__m_getNext_1__pA(v_this: Int64, p_data: Int64): Int64 {
+    var l_data: Int64 = p_data;
+    var l_length: Int64 = jr_alen(l_data);
+    var l_i: Int64 = ji(l_length - 1);
+    var l_tsUtil: Int64 = TsUtil__s_getInstance_0();
+    if jexc != 0 {
+        return 0;
+    }
+    while jk_ge(jm_hashCode_1__hO(l_tsUtil, jr_aget(l_data, ji(l_i - 1))), jm_hashCode_1__hO(l_tsUtil, jr_aget(l_data, l_i))) {
+        l_i = ji(l_i - 1);
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    var l_j: Int64 = l_length;
+    while jk_le(jm_hashCode_1__hO(l_tsUtil, jr_aget(l_data, ji(l_j - 1))), jm_hashCode_1__hO(l_tsUtil, jr_aget(l_data, ji(l_i - 1)))) {
+        l_j = ji(l_j - 1);
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    jm_swap_3__hAII(v_this, l_data, ji(l_i - 1), ji(l_j - 1));
+    if jexc != 0 {
+        return 0;
+    }
+    l_i = ji(l_i + 1);
+    l_j = l_length;
+    while l_i < l_j {
+        jm_swap_3__hAII(v_this, l_data, ji(l_i - 1), ji(l_j - 1));
+        if jexc != 0 {
+            break;
+        }
+        l_i = ji(l_i + 1);
+        l_j = ji(l_j - 1);
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function OrderedObjectArrayPermutationUtil__m_swap_3__pAII(v_this: Int64, p_data: Int64, p_a: Int64, p_b: Int64): Int64 {
+    var l_data: Int64 = p_data;
+    var l_a: Int64 = p_a;
+    var l_b: Int64 = p_b;
+    var l_temp: Int64 = jr_aget(l_data, l_a);
+    if jexc != 0 {
+        return 0;
+    }
+    jr_aset(l_data, l_a, jr_aget(l_data, l_b));
+    if jexc != 0 {
+        return 0;
+    }
+    jr_aset(l_data, l_b, l_temp);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function OrderedObjectArrayPermutationUtil__m_factorial_1__pI(v_this: Int64, p_dataLength: Int64): Int64 {
+    var l_dataLength: Int64 = p_dataLength;
+    var l_temp: Int64 = 1;
+    if l_dataLength > 1 {
+        {
+            var l_i: Int64 = 1;
+            var v_jfirst_N68042: Bool = true;
+            while true {
+                if !v_jfirst_N68042 {
+                    l_i = ji(l_i + 1);
+                }
+                v_jfirst_N68042 = false;
+                if !jk_le(l_i, l_dataLength) {
+                    break;
+                }
+                l_temp = jlmul(l_temp, l_i);
+            }
+        }
+    }
+    return l_temp;
+}
+function OrderedObjectArrayPermutationUtil__m_generate_2__pAO(v_this: Int64, p_data: Int64, p_visitor: Int64): Int64 {
+    var l_data: Int64 = p_data;
+    var l_visitor: Int64 = p_visitor;
+    var l_iterations: Int64 = jm_factorial_1__hI(v_this, jr_alen(l_data));
+    if jexc != 0 {
+        return 0;
+    }
+    jr_print(OrderedObjectArrayPermutationUtil__uget_TOTAL_ITERATIONS_TABLE(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    jr_println(jr_strOfLong(l_iterations));
+    if jexc != 0 {
+        return 0;
+    }
+    {
+        var l_count: Int64 = 0;
+        var v_jfirst_N68332: Bool = true;
+        while true {
+            if !v_jfirst_N68332 {
+                l_count = jladd(l_count, 1);
+            }
+            v_jfirst_N68332 = false;
+            if !(l_count < jlsub(l_iterations, 1)) {
+                break;
+            }
+            jm_getNext_1__hA(v_this, l_data);
+            if jexc != 0 {
+                break;
+            }
+            jm_visit_1__hO(l_visitor, v_this);
+            if jexc != 0 {
+                break;
+            }
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    jr_println(OrderedObjectArrayPermutationUtil__uget_FINISHED(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function OrderedObjectArrayPermutationUtil__s_main_1__pA(p_args: Int64): Int64 {
+    OrderedObjectArrayPermutationUtil__clinit();
+    var l_args: Int64 = p_args;
+    var l_TOTAL: Int64 = 7;
+    var l_data: Int64 = jr_newArray(l_TOTAL);
+    if jexc != 0 {
+        return 0;
+    }
+    {
+        var l_i: Int64 = 0;
+        var v_jfirst_N68684: Bool = true;
+        while true {
+            if !v_jfirst_N68684 {
+                l_i = ji(l_i + 1);
+            }
+            v_jfirst_N68684 = false;
+            if !(l_i < l_TOTAL) {
+                break;
+            }
+            jr_aset(l_data, l_i, ComparableObject__new_0());
+            if jexc != 0 {
+                break;
+            }
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    Arrays__s_sortObjects_1(l_data);
+    if jexc != 0 {
+        return 0;
+    }
+    var l_permutationVisitor: Int64 = ObjectPermutationVisitor__new_1(l_data);
+    if jexc != 0 {
+        return 0;
+    }
+    var l_ORIGINAL_DATA_LABEL: Int64 = jr_str(jr_lit("Original Data: "));
+    jr_print(l_ORIGINAL_DATA_LABEL);
+    if jexc != 0 {
+        return 0;
+    }
+    jm_visit_1__hA(l_permutationVisitor, l_data);
+    if jexc != 0 {
+        return 0;
+    }
+    jm_generate_2__hAO(OrderedObjectArrayPermutationUtil__s_getInstance_0(), l_data, l_permutationVisitor);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+

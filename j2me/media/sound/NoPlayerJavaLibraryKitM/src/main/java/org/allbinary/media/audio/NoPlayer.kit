@@ -1,0 +1,56 @@
+// jpackage org.allbinary.media.audio
+// jclass NoPlayer extends BasicPlayer
+var NoPlayer__sinit: Int64 = 0;
+var NoPlayer__sv_NO_PLAYER: Int64 = 0;
+function NoPlayer__sget_NO_PLAYER(): Int64 {
+    NoPlayer__clinit();
+    return NoPlayer__sv_NO_PLAYER;
+}
+function NoPlayer__sset_NO_PLAYER(v_v: Int64): Int64 {
+    NoPlayer__clinit();
+    NoPlayer__sv_NO_PLAYER = v_v;
+    return v_v;
+}
+function NoPlayer__clinit(): Int64 {
+    if NoPlayer__sinit != 0 {
+        return 0;
+    }
+    NoPlayer__sinit = 1;
+    BasicPlayer__clinit();
+    NoPlayer__sv_NO_PLAYER = NoPlayer__new_0();
+    return 0;
+}
+function NoPlayer__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function NoPlayer__init_0(v_this: Int64): Int64 {
+    BasicPlayer__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    NoPlayer__initFields(v_this);
+    return 0;
+}
+function NoPlayer__new_0(): Int64 {
+    NoPlayer__clinit();
+    var v_this: Int64 = jnew(jcid_NoPlayer, jsize_NoPlayer);
+    NoPlayer__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function NoPlayer__m_close_0(v_this: Int64): Int64 {
+    return 0;
+}
+function NoPlayer__m_getContentType_0(v_this: Int64): Int64 {
+    return jgetf_NULL_STRING(StringUtil__s_getInstance_0());
+}
+function NoPlayer__m_getControl_1__pS(v_this: Int64, p_controlType: Int64): Int64 {
+    var l_controlType: Int64 = p_controlType;
+    return NullControl__new_0();
+}
+function NoPlayer__m_getControls_0(v_this: Int64): Int64 {
+    return jr_newArray(0);
+}
+

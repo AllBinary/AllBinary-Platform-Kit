@@ -1,0 +1,67 @@
+// jpackage org.allbinary.game.ag.ai.scroller
+// jclass TimedFireAI extends BasicAI
+// jfield TimedFireAI maxFireDelayTimeHelper delay
+var TimedFireAI__sinit: Int64 = 0;
+var TimedFireAI__sv_TIME: Int64 = 0;
+function TimedFireAI__sget_TIME(): Int64 {
+    TimedFireAI__clinit();
+    return TimedFireAI__sv_TIME;
+}
+function TimedFireAI__sset_TIME(v_v: Int64): Int64 {
+    TimedFireAI__clinit();
+    TimedFireAI__sv_TIME = v_v;
+    return v_v;
+}
+function TimedFireAI__clinit(): Int64 {
+    if TimedFireAI__sinit != 0 {
+        return 0;
+    }
+    TimedFireAI__sinit = 1;
+    BasicAI__clinit();
+    TimedFireAI__sv_TIME = jm_getAt_1__hI(SmallIntegerSingletonFactory__s_getInstance_0(), 1);
+    return 0;
+}
+function TimedFireAI__initFields(v_this: Int64): Int64 {
+    TimedFireAI__uset_maxFireDelayTimeHelper(v_this, TimeDelayHelper__new_1(0));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function TimedFireAI__init_3(v_this: Int64, p_delay: Int64, p_ownerLayerInterface: Int64, p_gameInput: Int64): Int64 {
+    var l_delay: Int64 = p_delay;
+    var l_ownerLayerInterface: Int64 = p_ownerLayerInterface;
+    var l_gameInput: Int64 = p_gameInput;
+    BasicAI__init_2(v_this, l_ownerLayerInterface, l_gameInput);
+    if jexc != 0 {
+        return 0;
+    }
+    TimedFireAI__initFields(v_this);
+    TimedFireAI__uset_delay(v_this, l_delay);
+    return 0;
+}
+function TimedFireAI__new_3(p_delay: Int64, p_ownerLayerInterface: Int64, p_gameInput: Int64): Int64 {
+    TimedFireAI__clinit();
+    var v_this: Int64 = jnew(jcid_TimedFireAI, jsize_TimedFireAI);
+    TimedFireAI__init_3(v_this, p_delay, p_ownerLayerInterface, p_gameInput);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function TimedFireAI__m_processAI_1__pO(v_this: Int64, p_allBinaryLayerManager: Int64): Int64 {
+    var l_allBinaryLayerManager: Int64 = p_allBinaryLayerManager;
+    var l_timeFiredInterface: Int64 = jm_getOwnerLayerInterface_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    if jt(jm_isTime_1__hL(TimedFireAI__uget_maxFireDelayTimeHelper(v_this), jgetf_startTime(GameTickTimeDelayHelperFactory__s_getInstance_0()))) && jladd(jm_getLastFireTime_0(l_timeFiredInterface), jgetf_delay(TimedFireAI__uget_maxFireDelayTimeHelper(v_this))) < jm_getStartTime_0(TimedFireAI__uget_maxFireDelayTimeHelper(v_this)) {
+        BasicAI__m_processKeyAI_1__hI(v_this, Canvas__sget_KEY_NUM1());
+        if jexc != 0 {
+            return 0;
+        }
+        jsetf_delay(TimedFireAI__uget_maxFireDelayTimeHelper(v_this), TimedFireAI__uget_delay(v_this));
+    }
+    return 0;
+}
+

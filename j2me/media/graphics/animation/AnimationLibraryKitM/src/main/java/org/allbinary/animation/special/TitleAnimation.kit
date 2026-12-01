@@ -1,0 +1,257 @@
+// jpackage org.allbinary.animation.special
+// jclass TitleAnimation extends SpecialAnimation
+// jfield TitleAnimation systemWrapper deltaX deltaY deltaZ basicColorArray dxArray dyArray widthP animationInterfaceArray sizeP y lastFrameStartTime displayInfoSingleton CLEAR_COLOR
+var TitleAnimation__sinit: Int64 = 0;
+function TitleAnimation__clinit(): Int64 {
+    if TitleAnimation__sinit != 0 {
+        return 0;
+    }
+    TitleAnimation__sinit = 1;
+    SpecialAnimation__clinit();
+    return 0;
+}
+function TitleAnimation__initFields(v_this: Int64): Int64 {
+    TitleAnimation__uset_systemWrapper(v_this, ABSystemWrapper__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    TitleAnimation__uset_displayInfoSingleton(v_this, DisplayInfoSingleton__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    TitleAnimation__uset_CLEAR_COLOR(v_this, jgetf_CLEAR_COLOR(BasicColorFactory__s_getInstance_0()));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function TitleAnimation__s_createAnimation_6__pAAAAII(p_animationInterfaceArray: Int64, p_basicColorArray: Int64, p_dxArray: Int64, p_dyArray: Int64, p_y: Int64, p_width: Int64): Int64 {
+    TitleAnimation__clinit();
+    var l_animationInterfaceArray: Int64 = p_animationInterfaceArray;
+    var l_basicColorArray: Int64 = p_basicColorArray;
+    var l_dxArray: Int64 = p_dxArray;
+    var l_dyArray: Int64 = p_dyArray;
+    var l_y: Int64 = p_y;
+    var l_width: Int64 = p_width;
+    return TitleAnimation__new_7(l_animationInterfaceArray, l_basicColorArray, l_dxArray, l_dyArray, l_y, l_width, IndexedAnimationBehavior__new_2(1, 250));
+}
+function TitleAnimation__init_7(v_this: Int64, p_animationInterfaceArray: Int64, p_basicColorArray: Int64, p_dxArray: Int64, p_dyArray: Int64, p_y: Int64, p_width: Int64, p_animationBehavior: Int64): Int64 {
+    var l_animationInterfaceArray: Int64 = p_animationInterfaceArray;
+    var l_basicColorArray: Int64 = p_basicColorArray;
+    var l_dxArray: Int64 = p_dxArray;
+    var l_dyArray: Int64 = p_dyArray;
+    var l_y: Int64 = p_y;
+    var l_width: Int64 = p_width;
+    var l_animationBehavior: Int64 = p_animationBehavior;
+    SpecialAnimation__init_1(v_this, l_animationBehavior);
+    if jexc != 0 {
+        return 0;
+    }
+    TitleAnimation__initFields(v_this);
+    TitleAnimation__uset_lastFrameStartTime(v_this, jm_currentTimeMillis_0(TitleAnimation__uget_systemWrapper(v_this)));
+    if jexc != 0 {
+        return 0;
+    }
+    TitleAnimation__uset_animationInterfaceArray(v_this, l_animationInterfaceArray);
+    TitleAnimation__uset_sizeP(v_this, jr_alen(TitleAnimation__uget_animationInterfaceArray(v_this)));
+    TitleAnimation__uset_basicColorArray(v_this, l_basicColorArray);
+    TitleAnimation__uset_dxArray(v_this, l_dxArray);
+    TitleAnimation__uset_dyArray(v_this, l_dyArray);
+    TitleAnimation__uset_y(v_this, l_y);
+    TitleAnimation__uset_widthP(v_this, l_width);
+    jm_reset_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function TitleAnimation__new_7(p_animationInterfaceArray: Int64, p_basicColorArray: Int64, p_dxArray: Int64, p_dyArray: Int64, p_y: Int64, p_width: Int64, p_animationBehavior: Int64): Int64 {
+    TitleAnimation__clinit();
+    var v_this: Int64 = jnew(jcid_TitleAnimation, jsize_TitleAnimation);
+    TitleAnimation__init_7(v_this, p_animationInterfaceArray, p_basicColorArray, p_dxArray, p_dyArray, p_y, p_width, p_animationBehavior);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function TitleAnimation__m_nextFrame_0(v_this: Int64): Int64 {
+    var l_currentTime: Int64 = jm_currentTimeMillis_0(TitleAnimation__uget_systemWrapper(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    var l_totalTimeElapsed: Int64 = jlsub(l_currentTime, TitleAnimation__uget_lastFrameStartTime(v_this));
+    var l_indexedAnimationBehavior: Int64 = jm_getAnimationBehavior_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    if l_totalTimeElapsed > jgetf_frameDelayTime(l_indexedAnimationBehavior) {
+        jm_previousFrame_0(v_this);
+        if jexc != 0 {
+            return 0;
+        }
+        TitleAnimation__uset_lastFrameStartTime(v_this, l_currentTime);
+    }
+    if jm_getFrame_0(jr_aget(TitleAnimation__uget_animationInterfaceArray(v_this), 0)) == 0 {
+        jsetf_loopIndex(l_indexedAnimationBehavior, ji(jgetf_loopIndex(l_indexedAnimationBehavior) + 1));
+    }
+    return 0;
+}
+function TitleAnimation__m_isComplete_0(v_this: Int64): Int64 {
+    var l_indexedAnimationBehavior: Int64 = jm_getAnimationBehavior_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    if jgetf_loopTotal(l_indexedAnimationBehavior) == (-1) || jgetf_loopIndex(l_indexedAnimationBehavior) < jgetf_loopTotal(l_indexedAnimationBehavior) || jm_getFrame_0(v_this) != 0 {
+        return 0;
+    } else {
+        return 1;
+    }
+    return 0;
+}
+function TitleAnimation__m_setSequence_1__pA(v_this: Int64, p_sequence: Int64): Int64 {
+    var l_sequence: Int64 = p_sequence;
+    return 0;
+}
+function TitleAnimation__m_getSequence_0(v_this: Int64): Int64 {
+    return PrimitiveIntUtil__s_getArrayInstance_0();
+}
+function TitleAnimation__m_getSize_0(v_this: Int64): Int64 {
+    return jm_getSize_0(jr_aget(TitleAnimation__uget_animationInterfaceArray(v_this), 0));
+}
+function TitleAnimation__m_getFrame_0(v_this: Int64): Int64 {
+    return jm_getFrame_0(jr_aget(TitleAnimation__uget_animationInterfaceArray(v_this), 0));
+}
+function TitleAnimation__m_setFrame_1__pI(v_this: Int64, p_frame: Int64): Int64 {
+    var l_frame: Int64 = p_frame;
+    {
+        var l_index: Int64 = 0;
+        var v_jfirst_N71363: Bool = true;
+        while true {
+            if !v_jfirst_N71363 {
+                l_index = ji(l_index + 1);
+            }
+            v_jfirst_N71363 = false;
+            if !(l_index < TitleAnimation__uget_sizeP(v_this)) {
+                break;
+            }
+            jm_setFrame_1__hI(jr_aget(TitleAnimation__uget_animationInterfaceArray(v_this), l_index), l_frame);
+            if jexc != 0 {
+                break;
+            }
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function TitleAnimation__m_setLastFrame_0(v_this: Int64): Int64 {
+    jm_setFrame_1__hI(v_this, ji(jm_getSize_0(v_this) - 1));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function TitleAnimation__m_reset_0(v_this: Int64): Int64 {
+    jm_setLastFrame_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    var l_indexedAnimationBehavior: Int64 = jm_getAnimationBehavior_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    jm_reset_0(l_indexedAnimationBehavior);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function TitleAnimation__m_previousFrame_0(v_this: Int64): Int64 {
+    {
+        var l_index: Int64 = 0;
+        var v_jfirst_N71755: Bool = true;
+        while true {
+            if !v_jfirst_N71755 {
+                l_index = ji(l_index + 1);
+            }
+            v_jfirst_N71755 = false;
+            if !(l_index < TitleAnimation__uget_sizeP(v_this)) {
+                break;
+            }
+            jm_previousFrame_0(jr_aget(TitleAnimation__uget_animationInterfaceArray(v_this), l_index));
+            if jexc != 0 {
+                break;
+            }
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function TitleAnimation__m_paintFrameXY_4__pOIII(v_this: Int64, p_graphics: Int64, p_frame: Int64, p_x: Int64, p_y: Int64): Int64 {
+    var l_graphics: Int64 = p_graphics;
+    var l_frame: Int64 = p_frame;
+    var l_x: Int64 = p_x;
+    var l_y: Int64 = p_y;
+    jm_setFrame_1__hI(v_this, l_frame);
+    if jexc != 0 {
+        return 0;
+    }
+    jm_paintXY_3__hOII(v_this, l_graphics, l_x, l_y);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function TitleAnimation__m_paintXY_3__pOII(v_this: Int64, p_graphics: Int64, p_ax: Int64, p_ay: Int64): Int64 {
+    var l_graphics: Int64 = p_graphics;
+    var l_ax: Int64 = p_ax;
+    var l_ay: Int64 = p_ay;
+    var l_x: Int64 = 0;
+    if TitleAnimation__uget_widthP(v_this) != Integer__sget_MIN_VALUE() {
+        l_x = jidiv(ji(jm_getLastWidth_0(TitleAnimation__uget_displayInfoSingleton(v_this)) - TitleAnimation__uget_widthP(v_this)), 2);
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    var l_deltaX: Int64 = 0;
+    var l_deltaY: Int64 = 0;
+    {
+        var l_index: Int64 = 0;
+        var v_jfirst_N72338: Bool = true;
+        while true {
+            if !v_jfirst_N72338 {
+                l_index = ji(l_index + 1);
+            }
+            v_jfirst_N72338 = false;
+            if !(l_index < TitleAnimation__uget_sizeP(v_this)) {
+                break;
+            }
+            l_deltaX = ji(jr_aget(TitleAnimation__uget_dxArray(v_this), l_index) + l_x);
+            if jexc != 0 {
+                break;
+            }
+            l_deltaY = ji(jr_aget(TitleAnimation__uget_dyArray(v_this), l_index) + TitleAnimation__uget_y(v_this));
+            if jexc != 0 {
+                break;
+            }
+            if jr_aget(TitleAnimation__uget_basicColorArray(v_this), l_index) != TitleAnimation__uget_CLEAR_COLOR(v_this) {
+                jm_setBasicColorP_2__hOO(TitleAnimation__uget_basicSetColorUtil(v_this), l_graphics, jr_aget(TitleAnimation__uget_basicColorArray(v_this), l_index));
+                if jexc != 0 {
+                    break;
+                }
+            }
+            jm_paintXY_3__hOII(jr_aget(TitleAnimation__uget_animationInterfaceArray(v_this), l_index), l_graphics, l_deltaX, l_deltaY);
+            if jexc != 0 {
+                break;
+            }
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+

@@ -1,0 +1,75 @@
+// jpackage org.allbinary.logic.java.number
+// jclass LongUtil extends Object
+var LongUtil__sinit: Int64 = 0;
+function LongUtil__clinit(): Int64 {
+    if LongUtil__sinit != 0 {
+        return 0;
+    }
+    LongUtil__sinit = 1;
+    Object__clinit();
+    return 0;
+}
+function LongUtil__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function LongUtil__init_0(v_this: Int64): Int64 {
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    LongUtil__initFields(v_this);
+    return 0;
+}
+function LongUtil__new_0(): Int64 {
+    LongUtil__clinit();
+    var v_this: Int64 = jnew(jcid_LongUtil, jsize_LongUtil);
+    LongUtil__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function LongUtil__s_fillIn_1__pS(p_end: Int64): Int64 {
+    LongUtil__clinit();
+    var l_end: Int64 = p_end;
+    var l_frameStringBuffer: Int64 = StringMaker__new_0();
+    if jexc != 0 {
+        return 0;
+    }
+    if jm_length_0(l_frameStringBuffer) < LongData__sget_MAX_LONG_LENGTH() {
+        var l_commonPhoneStrings: Int64 = CommonPhoneStrings__s_getInstance_0();
+        if jexc != 0 {
+            return 0;
+        }
+        var l_size: Int64 = ji(LongData__sget_MAX_LONG_LENGTH() - jm_length_0(l_frameStringBuffer));
+        if jexc != 0 {
+            return 0;
+        }
+        {
+            var l_index: Int64 = 0;
+            var v_jfirst_N66401: Bool = true;
+            while true {
+                if !v_jfirst_N66401 {
+                    l_index = ji(l_index + 1);
+                }
+                v_jfirst_N66401 = false;
+                if !(l_index < l_size) {
+                    break;
+                }
+                jm_append_1__hS(l_frameStringBuffer, jgetf_ZERO(l_commonPhoneStrings));
+                if jexc != 0 {
+                    break;
+                }
+            }
+        }
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    jm_append_1__hS(l_frameStringBuffer, l_end);
+    if jexc != 0 {
+        return 0;
+    }
+    return jm_toString_0(l_frameStringBuffer);
+}
+

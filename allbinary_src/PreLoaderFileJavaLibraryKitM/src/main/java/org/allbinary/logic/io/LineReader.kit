@@ -1,0 +1,144 @@
+// jpackage org.allbinary.logic.io
+// jclass LineReader extends Object
+// jfield LineReader logUtil commonStrings fileName string index idFile idData
+var LineReader__sinit: Int64 = 0;
+function LineReader__clinit(): Int64 {
+    if LineReader__sinit != 0 {
+        return 0;
+    }
+    LineReader__sinit = 1;
+    Object__clinit();
+    return 0;
+}
+function LineReader__initFields(v_this: Int64): Int64 {
+    LineReader__uset_logUtil(v_this, LogUtil__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    LineReader__uset_commonStrings(v_this, CommonStrings__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    LineReader__uset_index(v_this, 0);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function LineReader__init_1(v_this: Int64, p_fileName: Int64): Int64 {
+    var l_fileName: Int64 = p_fileName;
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    LineReader__initFields(v_this);
+    while true {
+        var l_bytes: Int64 = jr_newArray(100000);
+        if jexc != 0 {
+            break;
+        }
+        LineReader__uset_fileName(v_this, l_fileName);
+        LineReader__uset_idFile(v_this, AbFileInputStream__new_1(l_fileName));
+        if jexc != 0 {
+            break;
+        }
+        jm_read_1__hA(LineReader__uget_idFile(v_this), l_bytes);
+        if jexc != 0 {
+            break;
+        }
+        LineReader__uset_string(v_this, jr_newString1(l_bytes));
+        if jexc != 0 {
+            break;
+        }
+        break;
+    }
+    if jexc != 0 && jr_catch(jcid_Exception) {
+        var l_e: Int64 = jexc;
+        jexc = 0;
+        jm_put_4__hSOSU(LineReader__uget_logUtil(v_this), jr_concat(jr_str(jr_lit("File: ")), l_fileName), v_this, jr_str(jr_lit("LineReader")), l_e);
+        if jexc != 0 {
+            return 0;
+        }
+        {
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function LineReader__new_1(p_fileName: Int64): Int64 {
+    LineReader__clinit();
+    var v_this: Int64 = jnew(jcid_LineReader, jsize_LineReader);
+    LineReader__init_1(v_this, p_fileName);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function LineReader__m_hasNext_0(v_this: Int64): Int64 {
+    while true {
+        var l_nextIndex: Int64 = jm_indexOf_2__hSI(LineReader__uget_string(v_this), jgetf_NEW_LINE(CommonSeps__s_getInstance_0()), LineReader__uget_index(v_this));
+        if jexc != 0 {
+            break;
+        }
+        if l_nextIndex == (-1) {
+            return 0;
+        }
+        return 1;
+    }
+    if jexc != 0 && jr_catch(jcid_Exception) {
+        var l_e: Int64 = jexc;
+        jexc = 0;
+        jm_put_4__hSOSU(LineReader__uget_logUtil(v_this), jgetf_EXCEPTION(LineReader__uget_commonStrings(v_this)), v_this, jr_str(jr_lit("hasNext")), l_e);
+        if jexc != 0 {
+            return 0;
+        }
+        {
+        }
+        return 0;
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function LineReader__m_next_0(v_this: Int64): Int64 {
+    while true {
+        var l_nextIndex: Int64 = jm_indexOf_2__hSI(LineReader__uget_string(v_this), jgetf_NEW_LINE(CommonSeps__s_getInstance_0()), LineReader__uget_index(v_this));
+        if jexc != 0 {
+            break;
+        }
+        if l_nextIndex == (-1) {
+            jthrow(Exception__new_1(jr_str(jr_lit("next() should have been called first"))));
+            if jexc != 0 {
+                break;
+            }
+        }
+        var l_temp: Int64 = jm_substring_2__hII(LineReader__uget_string(v_this), LineReader__uget_index(v_this), l_nextIndex);
+        if jexc != 0 {
+            break;
+        }
+        LineReader__uset_index(v_this, ji(l_nextIndex + 1));
+        return l_temp;
+    }
+    if jexc != 0 && jr_catch(jcid_Exception) {
+        var l_e: Int64 = jexc;
+        jexc = 0;
+        jm_put_4__hSOSU(LineReader__uget_logUtil(v_this), jgetf_EXCEPTION(LineReader__uget_commonStrings(v_this)), v_this, jr_str(jr_lit("next")), l_e);
+        if jexc != 0 {
+            return 0;
+        }
+        {
+        }
+        jthrow(l_e);
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+

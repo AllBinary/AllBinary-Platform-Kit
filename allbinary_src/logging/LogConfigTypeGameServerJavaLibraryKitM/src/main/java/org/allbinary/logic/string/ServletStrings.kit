@@ -1,0 +1,59 @@
+// jpackage org.allbinary.logic.string
+// jclass ServletStrings extends Object
+// jfield ServletStrings DOPOST DOGET REQUEST_EXCEPTION
+var ServletStrings__sinit: Int64 = 0;
+var ServletStrings__sv_instance: Int64 = 0;
+function ServletStrings__sget_instance(): Int64 {
+    ServletStrings__clinit();
+    return ServletStrings__sv_instance;
+}
+function ServletStrings__sset_instance(v_v: Int64): Int64 {
+    ServletStrings__clinit();
+    ServletStrings__sv_instance = v_v;
+    return v_v;
+}
+function ServletStrings__clinit(): Int64 {
+    if ServletStrings__sinit != 0 {
+        return 0;
+    }
+    ServletStrings__sinit = 1;
+    Object__clinit();
+    ServletStrings__sv_instance = ServletStrings__new_0();
+    return 0;
+}
+function ServletStrings__initFields(v_this: Int64): Int64 {
+    ServletStrings__uset_DOPOST(v_this, jr_str(jr_lit("doPost")));
+    if jexc != 0 {
+        return 0;
+    }
+    ServletStrings__uset_DOGET(v_this, jr_str(jr_lit("doGet")));
+    if jexc != 0 {
+        return 0;
+    }
+    ServletStrings__uset_REQUEST_EXCEPTION(v_this, jr_str(jr_lit("Request Failed")));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function ServletStrings__init_0(v_this: Int64): Int64 {
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return ServletStrings__initFields(v_this);
+}
+function ServletStrings__new_0(): Int64 {
+    ServletStrings__clinit();
+    var v_this: Int64 = jnew(jcid_ServletStrings, jsize_ServletStrings);
+    ServletStrings__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function ServletStrings__s_getInstance_0(): Int64 {
+    ServletStrings__clinit();
+    return ServletStrings__sget_instance();
+}
+

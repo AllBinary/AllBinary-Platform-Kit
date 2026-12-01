@@ -1,0 +1,65 @@
+// jpackage org.allbinary.game.ag.ai
+// jclass ArrayAI extends BasicAI
+// jfield ArrayAI artificialIntelligenceInterfaceArray
+var ArrayAI__sinit: Int64 = 0;
+function ArrayAI__clinit(): Int64 {
+    if ArrayAI__sinit != 0 {
+        return 0;
+    }
+    ArrayAI__sinit = 1;
+    BasicAI__clinit();
+    return 0;
+}
+function ArrayAI__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function ArrayAI__init_3(v_this: Int64, p_artificialIntelligenceInterface: Int64, p_ownerLayerInterface: Int64, p_gameInput: Int64): Int64 {
+    var l_artificialIntelligenceInterface: Int64 = p_artificialIntelligenceInterface;
+    var l_ownerLayerInterface: Int64 = p_ownerLayerInterface;
+    var l_gameInput: Int64 = p_gameInput;
+    BasicAI__init_2(v_this, l_ownerLayerInterface, l_gameInput);
+    if jexc != 0 {
+        return 0;
+    }
+    ArrayAI__initFields(v_this);
+    ArrayAI__uset_artificialIntelligenceInterfaceArray(v_this, l_artificialIntelligenceInterface);
+    return 0;
+}
+function ArrayAI__new_3(p_artificialIntelligenceInterface: Int64, p_ownerLayerInterface: Int64, p_gameInput: Int64): Int64 {
+    ArrayAI__clinit();
+    var v_this: Int64 = jnew(jcid_ArrayAI, jsize_ArrayAI);
+    ArrayAI__init_3(v_this, p_artificialIntelligenceInterface, p_ownerLayerInterface, p_gameInput);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function ArrayAI__m_processAI_1__pO(v_this: Int64, p_allBinaryLayerManager: Int64): Int64 {
+    var l_allBinaryLayerManager: Int64 = p_allBinaryLayerManager;
+    var l_size: Int64 = jr_alen(ArrayAI__uget_artificialIntelligenceInterfaceArray(v_this));
+    {
+        var l_index: Int64 = 0;
+        var v_jfirst_N70194: Bool = true;
+        while true {
+            if !v_jfirst_N70194 {
+                l_index = ji(l_index + 1);
+            }
+            v_jfirst_N70194 = false;
+            if !(l_index < l_size) {
+                break;
+            }
+            jm_processAI_1__hO(jr_aget(ArrayAI__uget_artificialIntelligenceInterfaceArray(v_this), l_index), l_allBinaryLayerManager);
+            if jexc != 0 {
+                break;
+            }
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function ArrayAI__m_getArtificialIntelligenceInterface_0(v_this: Int64): Int64 {
+    return ArrayAI__uget_artificialIntelligenceInterfaceArray(v_this);
+}
+

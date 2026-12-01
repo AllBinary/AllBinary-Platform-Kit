@@ -1,0 +1,54 @@
+// jpackage org.allbinary.game.ag.ai.sequence
+// jclass NumberLayersSequenceAI extends SequenceAI
+// jfield NumberLayersSequenceAI numberOfLayersLeft
+var NumberLayersSequenceAI__sinit: Int64 = 0;
+function NumberLayersSequenceAI__clinit(): Int64 {
+    if NumberLayersSequenceAI__sinit != 0 {
+        return 0;
+    }
+    NumberLayersSequenceAI__sinit = 1;
+    SequenceAI__clinit();
+    return 0;
+}
+function NumberLayersSequenceAI__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function NumberLayersSequenceAI__init_4(v_this: Int64, p_numberOfEnemiesLeft: Int64, p_artificialIntelligenceInterface: Int64, p_ownerLayerInterface: Int64, p_gameInput: Int64): Int64 {
+    var l_numberOfEnemiesLeft: Int64 = p_numberOfEnemiesLeft;
+    var l_artificialIntelligenceInterface: Int64 = p_artificialIntelligenceInterface;
+    var l_ownerLayerInterface: Int64 = p_ownerLayerInterface;
+    var l_gameInput: Int64 = p_gameInput;
+    SequenceAI__init_3(v_this, l_artificialIntelligenceInterface, l_ownerLayerInterface, l_gameInput);
+    if jexc != 0 {
+        return 0;
+    }
+    NumberLayersSequenceAI__initFields(v_this);
+    NumberLayersSequenceAI__uset_numberOfLayersLeft(v_this, l_numberOfEnemiesLeft);
+    return 0;
+}
+function NumberLayersSequenceAI__new_4(p_numberOfEnemiesLeft: Int64, p_artificialIntelligenceInterface: Int64, p_ownerLayerInterface: Int64, p_gameInput: Int64): Int64 {
+    NumberLayersSequenceAI__clinit();
+    var v_this: Int64 = jnew(jcid_NumberLayersSequenceAI, jsize_NumberLayersSequenceAI);
+    NumberLayersSequenceAI__init_4(v_this, p_numberOfEnemiesLeft, p_artificialIntelligenceInterface, p_ownerLayerInterface, p_gameInput);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function NumberLayersSequenceAI__m_processAI_1__pO(v_this: Int64, p_allBinaryLayerManager: Int64): Int64 {
+    var l_allBinaryLayerManager: Int64 = p_allBinaryLayerManager;
+    if jm_getIndex_0(v_this) == 0 {
+        if jm_getSize_0(l_allBinaryLayerManager) < NumberLayersSequenceAI__uget_numberOfLayersLeft(v_this) {
+            jm_setIndex_1__hI(v_this, 1);
+            if jexc != 0 {
+                return 0;
+            }
+        }
+    }
+    SequenceAI__m_processAI_1__hO(v_this, l_allBinaryLayerManager);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+

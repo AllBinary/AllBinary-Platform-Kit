@@ -1,0 +1,179 @@
+// jpackage org.allbinary.logic.communication.smtp.queue
+// jclass BasicEmailQueue extends BasicQueue implements EmailQueueInterface
+// jfield BasicEmailQueue logUtil
+var BasicEmailQueue__sinit: Int64 = 0;
+var BasicEmailQueue__sv_instance: Int64 = 0;
+function BasicEmailQueue__sget_instance(): Int64 {
+    BasicEmailQueue__clinit();
+    return BasicEmailQueue__sv_instance;
+}
+function BasicEmailQueue__sset_instance(v_v: Int64): Int64 {
+    BasicEmailQueue__clinit();
+    BasicEmailQueue__sv_instance = v_v;
+    return v_v;
+}
+var BasicEmailQueue__sv_basicEmailQueue: Int64 = 0;
+function BasicEmailQueue__sget_basicEmailQueue(): Int64 {
+    BasicEmailQueue__clinit();
+    return BasicEmailQueue__sv_basicEmailQueue;
+}
+function BasicEmailQueue__sset_basicEmailQueue(v_v: Int64): Int64 {
+    BasicEmailQueue__clinit();
+    BasicEmailQueue__sv_basicEmailQueue = v_v;
+    return v_v;
+}
+function BasicEmailQueue__clinit(): Int64 {
+    if BasicEmailQueue__sinit != 0 {
+        return 0;
+    }
+    BasicEmailQueue__sinit = 1;
+    BasicQueue__clinit();
+    BasicEmailQueue__sv_instance = BasicEmailQueue__new_0();
+    return 0;
+}
+function BasicEmailQueue__initFields(v_this: Int64): Int64 {
+    BasicEmailQueue__uset_logUtil(v_this, LogUtil__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function BasicEmailQueue__init_0(v_this: Int64): Int64 {
+    BasicQueue__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    BasicEmailQueue__initFields(v_this);
+    return 0;
+}
+function BasicEmailQueue__new_0(): Int64 {
+    BasicEmailQueue__clinit();
+    var v_this: Int64 = jnew(jcid_BasicEmailQueue, jsize_BasicEmailQueue);
+    BasicEmailQueue__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function BasicEmailQueue__s_getInstance_0(): Int64 {
+    BasicEmailQueue__clinit();
+    if BasicEmailQueue__sget_basicEmailQueue() == 0 {
+        BasicEmailQueue__sset_basicEmailQueue(BasicEmailQueue__new_0());
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    return BasicEmailQueue__sget_basicEmailQueue();
+}
+function BasicEmailQueue__m_offer_1__pO(v_this: Int64, p_emailInterface: Int64): Int64 {
+    var l_emailInterface: Int64 = p_emailInterface;
+    jm_offer_1__hO(v_this, l_emailInterface);
+    if jexc != 0 {
+        return 0;
+    }
+    jm_post_1__hO(v_this, l_emailInterface);
+    if jexc != 0 {
+        return 0;
+    }
+    return 1;
+}
+function BasicEmailQueue__m_remove_1__pO(v_this: Int64, p_emailInterface: Int64): Int64 {
+    var l_emailInterface: Int64 = p_emailInterface;
+    jm_remove_1__hO(v_this, l_emailInterface);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function BasicEmailQueue__m_remove_0(v_this: Int64): Int64 {
+    return 0;
+}
+function BasicEmailQueue__m_post_1__pO(v_this: Int64, p_emailInterface: Int64): Int64 {
+    var l_emailInterface: Int64 = p_emailInterface;
+    if jt(jm_send_1__hO(v_this, l_emailInterface)) {
+        jm_remove_1__hO(v_this, l_emailInterface);
+        if jexc != 0 {
+            return 0;
+        }
+        jm_processAllUnsent_0(v_this);
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    return 0;
+}
+function BasicEmailQueue__m_processAllUnsent_0(v_this: Int64): Int64 {
+    var l_size: Int64 = jm_size_0(BasicEmailQueue__uget_queueVector(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    {
+        var l_index: Int64 = 0;
+        var v_jfirst_N69105: Bool = true;
+        while true {
+            if !v_jfirst_N69105 {
+                l_index = ji(l_index + 1);
+            }
+            v_jfirst_N69105 = false;
+            if !(l_index < l_size) {
+                break;
+            }
+            var l_emailInterface: Int64 = jm_get_1__hI(BasicEmailQueue__uget_queueVector(v_this), l_index);
+            if jexc != 0 {
+                break;
+            }
+            if jt(jm_send_1__hO(v_this, l_emailInterface)) {
+                jm_remove_1__hO(v_this, l_emailInterface);
+                if jexc != 0 {
+                    break;
+                }
+                jm_processAllUnsent_0(v_this);
+                if jexc != 0 {
+                    break;
+                }
+            }
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function BasicEmailQueue__m_send_1__pO(v_this: Int64, p_emailInterface: Int64): Int64 {
+    var l_emailInterface: Int64 = p_emailInterface;
+    while true {
+        if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_EMAILLOGGING(LogConfigTypeFactory__s_getInstance_0()))) {
+            jm_putF_3__hSOS(BasicEmailQueue__uget_logUtil(v_this), jr_concat(jr_str(jr_lit("Sending: ")), jm_log_0(l_emailInterface)), v_this, jr_str(jr_lit("send")));
+            if jexc != 0 {
+                break;
+            }
+        }
+        Transport__s_send_1__hU(jm_getMimeMessage_0(l_emailInterface));
+        if jexc != 0 {
+            break;
+        }
+        if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_EMAILLOGGING(LogConfigTypeFactory__s_getInstance_0()))) {
+            jm_putF_3__hSOS(BasicEmailQueue__uget_logUtil(v_this), jr_concat(jr_str(jr_lit("Email Send Debug: ")), jm_getDebugInfo_0(l_emailInterface)), v_this, jr_str(jr_lit("send")));
+            if jexc != 0 {
+                break;
+            }
+        }
+        return 1;
+    }
+    if jexc != 0 && jr_catch(jcid_Exception) {
+        var l_e: Int64 = jexc;
+        jexc = 0;
+        if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_EMAILLOGGING(LogConfigTypeFactory__s_getInstance_0()))) {
+            jm_put_4__hSOSU(BasicEmailQueue__uget_logUtil(v_this), jr_concat(jr_str(jr_lit("Failed Email Send Debug: ")), jm_getDebugInfo_0(l_emailInterface)), v_this, jr_str(jr_lit("send")), l_e);
+            if jexc != 0 {
+                return 0;
+            }
+        }
+        return 0;
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+

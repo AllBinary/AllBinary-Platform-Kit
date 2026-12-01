@@ -1,0 +1,61 @@
+// jpackage org.allbinary.data.tables.user.commerce.inventory.order
+// jclass OrderHistoryEntityFactory extends Object
+var OrderHistoryEntityFactory__sinit: Int64 = 0;
+function OrderHistoryEntityFactory__clinit(): Int64 {
+    if OrderHistoryEntityFactory__sinit != 0 {
+        return 0;
+    }
+    OrderHistoryEntityFactory__sinit = 1;
+    Object__clinit();
+    return 0;
+}
+function OrderHistoryEntityFactory__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function OrderHistoryEntityFactory__init_0(v_this: Int64): Int64 {
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    OrderHistoryEntityFactory__initFields(v_this);
+    return 0;
+}
+function OrderHistoryEntityFactory__new_0(): Int64 {
+    OrderHistoryEntityFactory__clinit();
+    var v_this: Int64 = jnew(jcid_OrderHistoryEntityFactory, jsize_OrderHistoryEntityFactory);
+    OrderHistoryEntityFactory__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function OrderHistoryEntityFactory__s_getInstance_0(): Int64 {
+    OrderHistoryEntityFactory__clinit();
+    var l_logUtil: Int64 = LogUtil__s_getInstance_0();
+    if jexc != 0 {
+        return 0;
+    }
+    while true {
+        return OrderHistoryEntity__new_0();
+    }
+    if jexc != 0 && jr_catch(jcid_Exception) {
+        var l_e: Int64 = jexc;
+        jexc = 0;
+        var l_commonStrings: Int64 = CommonStrings__s_getInstance_0();
+        if jexc != 0 {
+            return 0;
+        }
+        if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_ENTITYFACTORYERROR(LogConfigTypeFactory__s_getInstance_0()))) {
+            jm_put_4__hSSSU(l_logUtil, jgetf_EXCEPTION(l_commonStrings), jr_str(jr_lit("OrderHistoryEntityFactory")), jgetf_GET_INSTANCE(l_commonStrings), l_e);
+            if jexc != 0 {
+                return 0;
+            }
+        }
+        return 0;
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+

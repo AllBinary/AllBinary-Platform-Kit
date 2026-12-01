@@ -1,0 +1,213 @@
+// jpackage org.allbinary.business.init.db
+// jclass DbConnectionInfo extends Object implements DatabaseConnectionInfoInterface
+// jfield DbConnectionInfo jdbcDriver name userName password schema server port url host SCHEMA_SEP USER_NAME_KEY PASSWORD_KEY
+var DbConnectionInfo__sinit: Int64 = 0;
+function DbConnectionInfo__clinit(): Int64 {
+    if DbConnectionInfo__sinit != 0 {
+        return 0;
+    }
+    DbConnectionInfo__sinit = 1;
+    Object__clinit();
+    return 0;
+}
+function DbConnectionInfo__initFields(v_this: Int64): Int64 {
+    DbConnectionInfo__uset_SCHEMA_SEP(v_this, jr_str(jr_lit("://")));
+    if jexc != 0 {
+        return 0;
+    }
+    DbConnectionInfo__uset_USER_NAME_KEY(v_this, jr_str(jr_lit("?user=")));
+    if jexc != 0 {
+        return 0;
+    }
+    DbConnectionInfo__uset_PASSWORD_KEY(v_this, jr_str(jr_lit("&password=")));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function DbConnectionInfo__init_0(v_this: Int64): Int64 {
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    DbConnectionInfo__initFields(v_this);
+    return 0;
+}
+function DbConnectionInfo__new_0(): Int64 {
+    DbConnectionInfo__clinit();
+    var v_this: Int64 = jnew(jcid_DbConnectionInfo, jsize_DbConnectionInfo);
+    DbConnectionInfo__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function DbConnectionInfo__m_updateUrl_0(v_this: Int64): Int64 {
+    jm_updateHost_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    var l_stringBuffer: Int64 = StringMaker__new_0();
+    if jexc != 0 {
+        return 0;
+    }
+    jm_append_1(l_stringBuffer, jr_strOf(jm_getHost_0(v_this)));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_append_1__hS(l_stringBuffer, jm_getName_0(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_append_1(l_stringBuffer, jr_strOf(jm_getUserNameKey_0(v_this)));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_append_1(l_stringBuffer, jr_strOf(jm_getUserName_0(v_this)));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_append_1(l_stringBuffer, jr_strOf(jm_getPasswordKey_0(v_this)));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_append_1(l_stringBuffer, jr_strOf(jm_getPassword_0(v_this)));
+    if jexc != 0 {
+        return 0;
+    }
+    DbConnectionInfo__uset_url(v_this, jm_toString_0(l_stringBuffer));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function DbConnectionInfo__m_getUrl_0(v_this: Int64): Int64 {
+    return DbConnectionInfo__uget_url(v_this);
+}
+function DbConnectionInfo__m_getJdbcDriver_0(v_this: Int64): Int64 {
+    return DbConnectionInfo__uget_jdbcDriver(v_this);
+}
+function DbConnectionInfo__m_getName_0(v_this: Int64): Int64 {
+    return DbConnectionInfo__uget_name(v_this);
+}
+function DbConnectionInfo__m_getUserName_0(v_this: Int64): Int64 {
+    return DbConnectionInfo__uget_userName(v_this);
+}
+function DbConnectionInfo__m_getPassword_0(v_this: Int64): Int64 {
+    return DbConnectionInfo__uget_password(v_this);
+}
+function DbConnectionInfo__m_updateHost_0(v_this: Int64): Int64 {
+    var l_stringBuffer: Int64 = StringMaker__new_0();
+    if jexc != 0 {
+        return 0;
+    }
+    jm_append_1(l_stringBuffer, jr_strOf(jm_getSchema_0(v_this)));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_append_1__hS(l_stringBuffer, DbConnectionInfo__uget_SCHEMA_SEP(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_append_1(l_stringBuffer, jr_strOf(jm_getServer_0(v_this)));
+    if jexc != 0 {
+        return 0;
+    }
+    if jm_getPort_0(v_this) != 0 && jm_length_0(jm_getPort_0(v_this)) > 1 {
+        jm_append_1__hS(l_stringBuffer, jgetf_COLON(CommonSeps__s_getInstance_0()));
+        if jexc != 0 {
+            return 0;
+        }
+        jm_append_1(l_stringBuffer, jr_strOf(jm_getPort_0(v_this)));
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    jm_append_1__hS(l_stringBuffer, jgetf_SEPARATOR(AbPathData__s_getInstance_0()));
+    if jexc != 0 {
+        return 0;
+    }
+    DbConnectionInfo__uset_host(v_this, jm_toString_0(l_stringBuffer));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function DbConnectionInfo__m_getHost_0(v_this: Int64): Int64 {
+    return DbConnectionInfo__uget_host(v_this);
+}
+function DbConnectionInfo__m_getSchema_0(v_this: Int64): Int64 {
+    return DbConnectionInfo__uget_schema(v_this);
+}
+function DbConnectionInfo__m_getServer_0(v_this: Int64): Int64 {
+    return DbConnectionInfo__uget_server(v_this);
+}
+function DbConnectionInfo__m_getPort_0(v_this: Int64): Int64 {
+    return DbConnectionInfo__uget_port(v_this);
+}
+function DbConnectionInfo__m_setJdbcDriver_1__pS(v_this: Int64, p_value: Int64): Int64 {
+    var l_value: Int64 = p_value;
+    DbConnectionInfo__uset_jdbcDriver(v_this, l_value);
+    return 0;
+}
+function DbConnectionInfo__m_setName_1__pS(v_this: Int64, p_value: Int64): Int64 {
+    var l_value: Int64 = p_value;
+    DbConnectionInfo__uset_name(v_this, l_value);
+    jm_updateUrl_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function DbConnectionInfo__m_setUserName_1__pS(v_this: Int64, p_value: Int64): Int64 {
+    var l_value: Int64 = p_value;
+    DbConnectionInfo__uset_userName(v_this, l_value);
+    jm_updateUrl_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function DbConnectionInfo__m_setPassword_1__pS(v_this: Int64, p_value: Int64): Int64 {
+    var l_value: Int64 = p_value;
+    DbConnectionInfo__uset_password(v_this, l_value);
+    jm_updateUrl_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function DbConnectionInfo__m_setSchema_1__pS(v_this: Int64, p_value: Int64): Int64 {
+    var l_value: Int64 = p_value;
+    DbConnectionInfo__uset_schema(v_this, l_value);
+    jm_updateUrl_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function DbConnectionInfo__m_setServer_1__pS(v_this: Int64, p_value: Int64): Int64 {
+    var l_value: Int64 = p_value;
+    DbConnectionInfo__uset_server(v_this, l_value);
+    jm_updateUrl_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function DbConnectionInfo__m_setPort_1__pS(v_this: Int64, p_value: Int64): Int64 {
+    var l_value: Int64 = p_value;
+    DbConnectionInfo__uset_port(v_this, l_value);
+    jm_updateUrl_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function DbConnectionInfo__m_getUserNameKey_0(v_this: Int64): Int64 {
+    return DbConnectionInfo__uget_USER_NAME_KEY(v_this);
+}
+function DbConnectionInfo__m_getPasswordKey_0(v_this: Int64): Int64 {
+    return DbConnectionInfo__uget_PASSWORD_KEY(v_this);
+}
+

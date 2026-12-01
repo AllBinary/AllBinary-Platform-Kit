@@ -1,0 +1,72 @@
+// jpackage org.allbinary.android.input.motion
+// jclass AnalogControllerConfigurationFactory extends Object
+// jfield AnalogControllerConfigurationFactory SCALE_FACTOR SCALE_VALUE available analogControllerConfigurationEvent
+var AnalogControllerConfigurationFactory__sinit: Int64 = 0;
+var AnalogControllerConfigurationFactory__sv_instance: Int64 = 0;
+function AnalogControllerConfigurationFactory__sget_instance(): Int64 {
+    AnalogControllerConfigurationFactory__clinit();
+    return AnalogControllerConfigurationFactory__sv_instance;
+}
+function AnalogControllerConfigurationFactory__sset_instance(v_v: Int64): Int64 {
+    AnalogControllerConfigurationFactory__clinit();
+    AnalogControllerConfigurationFactory__sv_instance = v_v;
+    return v_v;
+}
+function AnalogControllerConfigurationFactory__clinit(): Int64 {
+    if AnalogControllerConfigurationFactory__sinit != 0 {
+        return 0;
+    }
+    AnalogControllerConfigurationFactory__sinit = 1;
+    Object__clinit();
+    AnalogControllerConfigurationFactory__sv_instance = AnalogControllerConfigurationFactory__new_0();
+    return 0;
+}
+function AnalogControllerConfigurationFactory__initFields(v_this: Int64): Int64 {
+    AnalogControllerConfigurationFactory__uset_SCALE_FACTOR(v_this, jgetf_DEFAULT_SCALE_FACTOR(ScaleFactorFactory__s_getInstance_0()));
+    if jexc != 0 {
+        return 0;
+    }
+    AnalogControllerConfigurationFactory__uset_SCALE_VALUE(v_this, jgetf_DEFAULT_SCALE_VALUE(ScaleFactorFactory__s_getInstance_0()));
+    if jexc != 0 {
+        return 0;
+    }
+    AnalogControllerConfigurationFactory__uset_analogControllerConfigurationEvent(v_this, AnalogControllerConfigurationEvent__new_1(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function AnalogControllerConfigurationFactory__s_getInstance_0(): Int64 {
+    AnalogControllerConfigurationFactory__clinit();
+    return AnalogControllerConfigurationFactory__sget_instance();
+}
+function AnalogControllerConfigurationFactory__init_0(v_this: Int64): Int64 {
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    AnalogControllerConfigurationFactory__initFields(v_this);
+    return 0;
+}
+function AnalogControllerConfigurationFactory__new_0(): Int64 {
+    AnalogControllerConfigurationFactory__clinit();
+    var v_this: Int64 = jnew(jcid_AnalogControllerConfigurationFactory, jsize_AnalogControllerConfigurationFactory);
+    AnalogControllerConfigurationFactory__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function AnalogControllerConfigurationFactory__m_isAvailable_0(v_this: Int64): Int64 {
+    return AnalogControllerConfigurationFactory__uget_available(v_this);
+}
+function AnalogControllerConfigurationFactory__m_setAvailable_1__pZ(v_this: Int64, p_available: Int64): Int64 {
+    var l_available: Int64 = p_available;
+    AnalogControllerConfigurationFactory__uset_available(v_this, l_available);
+    jm_fireEvent_1__hO(AnalogControllerConfigurationEventHandler__s_getInstance_0(), AnalogControllerConfigurationFactory__uget_analogControllerConfigurationEvent(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+

@@ -1,0 +1,796 @@
+// jpackage org.allbinary.image.gui
+// jclass ResizeImageJPanel extends JPanel implements ImageProcessorInputCompositeInterface
+// jfield ResizeImageJPanel logUtil commonStrings imageProcessorInput aboveJButton adjustFor16AboveJButton adjustFor16BelowJButton floatPercentJTextField jComboBox1 jLabel1 jLabel2 jLabel3 jTextField1 jTextField2 updateJButton
+var ResizeImageJPanel__sinit: Int64 = 0;
+function ResizeImageJPanel__clinit(): Int64 {
+    if ResizeImageJPanel__sinit != 0 {
+        return 0;
+    }
+    ResizeImageJPanel__sinit = 1;
+    JPanel__clinit();
+    return 0;
+}
+function ResizeImageJPanel__initFields(v_this: Int64): Int64 {
+    ResizeImageJPanel__uset_logUtil(v_this, LogUtil__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    ResizeImageJPanel__uset_commonStrings(v_this, CommonStrings__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function ResizeImageJPanel__init_1(v_this: Int64, p_imageProcessorInput: Int64): Int64 {
+    var l_imageProcessorInput: Int64 = p_imageProcessorInput;
+    JPanel__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    ResizeImageJPanel__initFields(v_this);
+    ResizeImageJPanel__u_initComponents_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    ResizeImageJPanel__uset_imageProcessorInput(v_this, l_imageProcessorInput);
+    var l_numberStringArray: Int64 = jr_newArray(101);
+    if jexc != 0 {
+        return 0;
+    }
+    jr_aset(l_numberStringArray, 0, jr_strOfLong((-1)));
+    if jexc != 0 {
+        return 0;
+    }
+    {
+        var l_index: Int64 = 1;
+        var v_jfirst_N72797: Bool = true;
+        while true {
+            if !v_jfirst_N72797 {
+                l_index = ji(l_index + 1);
+            }
+            v_jfirst_N72797 = false;
+            if !(l_index < 100) {
+                break;
+            }
+            jr_aset(l_numberStringArray, l_index, jr_strOfLong(l_index));
+            if jexc != 0 {
+                break;
+            }
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    jm_setModel_1__hO(ResizeImageJPanel__uget_jComboBox1(v_this), DefaultComboBoxModel__new_1(l_numberStringArray));
+    if jexc != 0 {
+        return 0;
+    }
+    var l_araster: Int64 = jm_getAlphaRaster_0(jr_aget(jm_getBufferedImageArray_0(ResizeImageJPanel__uget_imageProcessorInput(v_this)), 0));
+    if jexc != 0 {
+        return 0;
+    }
+    if l_araster == 0 {
+        jr_println(jr_str(jr_lit("there is no Alpha channel!!!!!!!!!")));
+        if jexc != 0 {
+            return 0;
+        }
+    } else {
+        jr_println(jr_str(jr_lit("Alpha channel found !")));
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    return 0;
+}
+function ResizeImageJPanel__new_1(p_imageProcessorInput: Int64): Int64 {
+    ResizeImageJPanel__clinit();
+    var v_this: Int64 = jnew(jcid_ResizeImageJPanel, jsize_ResizeImageJPanel);
+    ResizeImageJPanel__init_1(v_this, p_imageProcessorInput);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function ResizeImageJPanel__m_process_0(v_this: Int64): Int64 {
+    jm_start_0(ResizeImageJPanel_1__new_1(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function ResizeImageJPanel__m_update_0(v_this: Int64): Int64 {
+    jm_start_0(ResizeImageJPanel_2__new_1(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function ResizeImageJPanel__m_updateFor16Above_0(v_this: Int64): Int64 {
+    jm_start_0(ResizeImageJPanel_3__new_1(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function ResizeImageJPanel__m_updateFor16Below_0(v_this: Int64): Int64 {
+    jm_start_0(ResizeImageJPanel_4__new_1(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function ResizeImageJPanel__m_getImageProcessorInput_0(v_this: Int64): Int64 {
+    return ResizeImageJPanel__uget_imageProcessorInput(v_this);
+}
+function ResizeImageJPanel__m_setImageProcessorInput_1__pO(v_this: Int64, p_imageProcessorInput: Int64): Int64 {
+    var l_imageProcessorInput: Int64 = p_imageProcessorInput;
+    ResizeImageJPanel__uset_imageProcessorInput(v_this, l_imageProcessorInput);
+    return 0;
+}
+function ResizeImageJPanel__m_initComponents_0(v_this: Int64): Int64 {
+    ResizeImageJPanel__uset_jLabel1(v_this, JLabel__new_0());
+    if jexc != 0 {
+        return 0;
+    }
+    ResizeImageJPanel__uset_jComboBox1(v_this, JComboBox__new_0());
+    if jexc != 0 {
+        return 0;
+    }
+    ResizeImageJPanel__uset_aboveJButton(v_this, JButton__new_0());
+    if jexc != 0 {
+        return 0;
+    }
+    ResizeImageJPanel__uset_jTextField1(v_this, JTextField__new_0());
+    if jexc != 0 {
+        return 0;
+    }
+    ResizeImageJPanel__uset_jLabel2(v_this, JLabel__new_0());
+    if jexc != 0 {
+        return 0;
+    }
+    ResizeImageJPanel__uset_jLabel3(v_this, JLabel__new_0());
+    if jexc != 0 {
+        return 0;
+    }
+    ResizeImageJPanel__uset_jTextField2(v_this, JTextField__new_0());
+    if jexc != 0 {
+        return 0;
+    }
+    ResizeImageJPanel__uset_updateJButton(v_this, JButton__new_0());
+    if jexc != 0 {
+        return 0;
+    }
+    ResizeImageJPanel__uset_floatPercentJTextField(v_this, JTextField__new_0());
+    if jexc != 0 {
+        return 0;
+    }
+    ResizeImageJPanel__uset_adjustFor16AboveJButton(v_this, JButton__new_0());
+    if jexc != 0 {
+        return 0;
+    }
+    ResizeImageJPanel__uset_adjustFor16BelowJButton(v_this, JButton__new_0());
+    if jexc != 0 {
+        return 0;
+    }
+    jm_setText_1__hS(ResizeImageJPanel__uget_jLabel1(v_this), jr_str(jr_lit("Percent:")));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_setModel_1__hO(ResizeImageJPanel__uget_jComboBox1(v_this), DefaultComboBoxModel__new_1(jr_arrayOfStack(jk_bp0(jr_str(jr_lit("Item 1"))) && jk_bp(jr_str(jr_lit("Item 2"))) && jk_bp(jr_str(jr_lit("Item 3"))) && jk_bp(jr_str(jr_lit("Item 4"))))));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_setText_1__hS(ResizeImageJPanel__uget_aboveJButton(v_this), jr_str(jr_lit("Process")));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_addActionListener_1__hO(ResizeImageJPanel__uget_aboveJButton(v_this), ResizeImageJPanel_5__new_1(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_setText_1__hS(ResizeImageJPanel__uget_jLabel2(v_this), jr_str(jr_lit("Width:")));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_setText_1__hS(ResizeImageJPanel__uget_jLabel3(v_this), jr_str(jr_lit("Height:")));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_setText_1__hS(ResizeImageJPanel__uget_updateJButton(v_this), jr_str(jr_lit("Update")));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_addActionListener_1__hO(ResizeImageJPanel__uget_updateJButton(v_this), ResizeImageJPanel_6__new_1(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_setText_1__hS(ResizeImageJPanel__uget_floatPercentJTextField(v_this), jr_str(jr_lit("-1.000000")));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_setMinimumSize_1__hO(ResizeImageJPanel__uget_floatPercentJTextField(v_this), Dimension__new_2(120, 22));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_setText_1__hS(ResizeImageJPanel__uget_adjustFor16AboveJButton(v_this), jr_str(jr_lit("Adjust for 16 Above")));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_addActionListener_1__hO(ResizeImageJPanel__uget_adjustFor16AboveJButton(v_this), ResizeImageJPanel_7__new_1(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_setText_1__hS(ResizeImageJPanel__uget_adjustFor16BelowJButton(v_this), jr_str(jr_lit("Adjust for 16 Below")));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_addActionListener_1__hO(ResizeImageJPanel__uget_adjustFor16BelowJButton(v_this), ResizeImageJPanel_8__new_1(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    var l_layout: Int64 = GroupLayout__new_1(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    jm_setLayout_1__hO(v_this, l_layout);
+    if jexc != 0 {
+        return 0;
+    }
+    jm_setHorizontalGroup_1__hU(l_layout, jm_addGroup_1__hU(jm_addGroup_1__hU(jm_createParallelGroup_1__hU(l_layout, jgetf_LEADING(GroupLayout__sget_Alignment())), jm_addContainerGap_2__hUI(jm_addGroup_1__hU(jm_addPreferredGap_1__hU(jm_addGroup_1__hU(jm_addPreferredGap_1__hU(jm_addGroup_1__hU(jm_addContainerGap_0(jm_createSequentialGroup_0(l_layout)), jm_addComponent_1__hO(jm_addComponent_1__hO(jm_addComponent_1__hO(jm_createParallelGroup_1__hU(l_layout, jgetf_LEADING(GroupLayout__sget_Alignment())), ResizeImageJPanel__uget_jLabel1(v_this)), ResizeImageJPanel__uget_jLabel2(v_this)), ResizeImageJPanel__uget_jLabel3(v_this))), jgetf_RELATED(LayoutStyle__sget_ComponentPlacement())), jm_addComponent_1__hO(jm_addComponent_1__hO(jm_addComponent_4__hOIUI(jm_createParallelGroup_2__hUZ(l_layout, jgetf_LEADING(GroupLayout__sget_Alignment()), 0), ResizeImageJPanel__uget_jComboBox1(v_this), 0, GroupLayout__sget_DEFAULT_SIZE(), Short__sget_MAX_VALUE()), ResizeImageJPanel__uget_jTextField1(v_this)), ResizeImageJPanel__uget_jTextField2(v_this))), jgetf_UNRELATED(LayoutStyle__sget_ComponentPlacement())), jm_addComponent_1__hO(jm_addComponent_1__hO(jm_addComponent_4__hOUUU(jm_createParallelGroup_1__hU(l_layout, jgetf_LEADING(GroupLayout__sget_Alignment())), ResizeImageJPanel__uget_floatPercentJTextField(v_this), GroupLayout__sget_PREFERRED_SIZE(), GroupLayout__sget_DEFAULT_SIZE(), GroupLayout__sget_PREFERRED_SIZE()), ResizeImageJPanel__uget_adjustFor16AboveJButton(v_this)), ResizeImageJPanel__uget_adjustFor16BelowJButton(v_this))), GroupLayout__sget_DEFAULT_SIZE(), Short__sget_MAX_VALUE())), jm_addGap_3__hIII(jm_addComponent_1__hO(jm_addPreferredGap_1__hU(jm_addComponent_1__hO(jm_createSequentialGroup_0(l_layout), ResizeImageJPanel__uget_updateJButton(v_this)), jgetf_RELATED(LayoutStyle__sget_ComponentPlacement())), ResizeImageJPanel__uget_aboveJButton(v_this)), 0, 250, Short__sget_MAX_VALUE())));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_setVerticalGroup_1__hU(l_layout, jm_addGroup_1__hU(jm_createParallelGroup_1__hU(l_layout, jgetf_LEADING(GroupLayout__sget_Alignment())), jm_addContainerGap_2__hII(jm_addGroup_1__hU(jm_addGap_3__hIII(jm_addGroup_1__hU(jm_addPreferredGap_1__hU(jm_addGroup_1__hU(jm_addPreferredGap_1__hU(jm_addGroup_1__hU(jm_addContainerGap_0(jm_createSequentialGroup_0(l_layout)), jm_addComponent_4__hOUUU(jm_addComponent_4__hOUUU(jm_addComponent_1__hO(jm_createParallelGroup_1__hU(l_layout, jgetf_BASELINE(GroupLayout__sget_Alignment())), ResizeImageJPanel__uget_jLabel1(v_this)), ResizeImageJPanel__uget_jComboBox1(v_this), GroupLayout__sget_PREFERRED_SIZE(), GroupLayout__sget_DEFAULT_SIZE(), GroupLayout__sget_PREFERRED_SIZE()), ResizeImageJPanel__uget_floatPercentJTextField(v_this), GroupLayout__sget_PREFERRED_SIZE(), GroupLayout__sget_DEFAULT_SIZE(), GroupLayout__sget_PREFERRED_SIZE())), jgetf_RELATED(LayoutStyle__sget_ComponentPlacement())), jm_addComponent_1__hO(jm_addComponent_1__hO(jm_addComponent_4__hOUUU(jm_createParallelGroup_1__hU(l_layout, jgetf_BASELINE(GroupLayout__sget_Alignment())), ResizeImageJPanel__uget_jTextField1(v_this), GroupLayout__sget_PREFERRED_SIZE(), GroupLayout__sget_DEFAULT_SIZE(), GroupLayout__sget_PREFERRED_SIZE()), ResizeImageJPanel__uget_jLabel2(v_this)), ResizeImageJPanel__uget_adjustFor16AboveJButton(v_this))), jgetf_RELATED(LayoutStyle__sget_ComponentPlacement())), jm_addComponent_1__hO(jm_addComponent_4__hOUUU(jm_addComponent_1__hO(jm_createParallelGroup_1__hU(l_layout, jgetf_BASELINE(GroupLayout__sget_Alignment())), ResizeImageJPanel__uget_jLabel3(v_this)), ResizeImageJPanel__uget_jTextField2(v_this), GroupLayout__sget_PREFERRED_SIZE(), GroupLayout__sget_DEFAULT_SIZE(), GroupLayout__sget_PREFERRED_SIZE()), ResizeImageJPanel__uget_adjustFor16BelowJButton(v_this))), 18, 18, 18), jm_addComponent_1__hO(jm_addComponent_1__hO(jm_createParallelGroup_1__hU(l_layout, jgetf_BASELINE(GroupLayout__sget_Alignment())), ResizeImageJPanel__uget_aboveJButton(v_this)), ResizeImageJPanel__uget_updateJButton(v_this))), 175, Short__sget_MAX_VALUE())));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function ResizeImageJPanel__m_aboveJButtonActionPerformed_1__pO(v_this: Int64, p_evt: Int64): Int64 {
+    var l_evt: Int64 = p_evt;
+    jm_process_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function ResizeImageJPanel__m_updateJButtonActionPerformed_1__pO(v_this: Int64, p_evt: Int64): Int64 {
+    var l_evt: Int64 = p_evt;
+    jm_update_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function ResizeImageJPanel__m_adjustFor16AboveJButtonActionPerformed_1__pO(v_this: Int64, p_evt: Int64): Int64 {
+    var l_evt: Int64 = p_evt;
+    jm_updateFor16Above_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function ResizeImageJPanel__m_adjustFor16BelowJButtonActionPerformed_1__pO(v_this: Int64, p_evt: Int64): Int64 {
+    var l_evt: Int64 = p_evt;
+    jm_updateFor16Below_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+// jclass ResizeImageJPanel_1 extends Thread
+// jfield ResizeImageJPanel_1 jouter
+// jouter ResizeImageJPanel_1 ResizeImageJPanel
+function ResizeImageJPanel_1__clinit(): Int64 {
+    return 0;
+}
+function ResizeImageJPanel_1__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function ResizeImageJPanel_1__new_1(p_jouter: Int64): Int64 {
+    var v_this: Int64 = jnew(jcid_ResizeImageJPanel_1, jsize_ResizeImageJPanel_1);
+    ResizeImageJPanel_1__uset_jouter(v_this, p_jouter);
+    Thread__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    ResizeImageJPanel_1__initFields(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function ResizeImageJPanel_1__m_run_0(v_this: Int64): Int64 {
+    var l_logUtil: Int64 = LogUtil__s_getInstance_0();
+    if jexc != 0 {
+        return 0;
+    }
+    while true {
+        var l_imageUtil: Int64 = ImageUtil__s_getInstance_0();
+        if jexc != 0 {
+            break;
+        }
+        var l_percent: Int64 = Integer__s_valueOf_1__hO(jm_getSelectedItem_0(ResizeImageJPanel_1__uget_jComboBox1(v_this)));
+        if jexc != 0 {
+            break;
+        }
+        var l_percentAsFloat: Int64 = Float__s_parseFloat_1__hU(jm_getText_0(ResizeImageJPanel_1__uget_floatPercentJTextField(v_this)));
+        if jexc != 0 {
+            break;
+        }
+        var l_imageProcessorInput: Int64 = jm_getImageProcessorInput_0(ResizeImageJPanel_1__uget_jouter(v_this));
+        if jexc != 0 {
+            break;
+        }
+        var l_files: Int64 = jm_getFiles_0(l_imageProcessorInput);
+        if jexc != 0 {
+            break;
+        }
+        var l_generatedBufferedImageArray: Int64 = 0;
+        if jm_intValue_0(l_percentAsFloat) != (-1) {
+            l_generatedBufferedImageArray = jm_createBufferedImage2_3__hUOZ(l_imageUtil, jm_getBufferedImageArray_0(l_imageProcessorInput), l_percentAsFloat, 1);
+            if jexc != 0 {
+                break;
+            }
+        } else if jm_intValue_0(l_percent) != (-1) {
+            l_generatedBufferedImageArray = jm_createBufferedImageForResize_3__hUOZ(l_imageUtil, jm_getBufferedImageArray_0(l_imageProcessorInput), l_percent, 1);
+            if jexc != 0 {
+                break;
+            }
+        } else {
+            var l_width: Int64 = Integer__s_valueOf_1__hO(jm_getText_0(ResizeImageJPanel_1__uget_jTextField1(v_this)));
+            if jexc != 0 {
+                break;
+            }
+            var l_height: Int64 = Integer__s_valueOf_1__hO(jm_getText_0(ResizeImageJPanel_1__uget_jTextField2(v_this)));
+            if jexc != 0 {
+                break;
+            }
+            l_generatedBufferedImageArray = jm_createBufferedImage3_4__hUOOZ(l_imageUtil, jm_getBufferedImageArray_0(l_imageProcessorInput), l_width, l_height, 1);
+            if jexc != 0 {
+                break;
+            }
+        }
+        var l_araster: Int64 = jm_getAlphaRaster_0(jr_aget(l_generatedBufferedImageArray, 0));
+        if jexc != 0 {
+            break;
+        }
+        if l_araster == 0 {
+            jr_println(jr_str(jr_lit("No Alpha Channel In Result")));
+            if jexc != 0 {
+                break;
+            }
+        } else {
+            jr_println(jr_str(jr_lit("Found Alpha Channel In Result")));
+            if jexc != 0 {
+                break;
+            }
+        }
+        var l_imagePersistanceUtil: Int64 = ImagePersistanceUtil__s_getInstance_0();
+        if jexc != 0 {
+            break;
+        }
+        {
+            var l_index: Int64 = 0;
+            var v_jfirst_N74331: Bool = true;
+            while true {
+                if !v_jfirst_N74331 {
+                    l_index = ji(l_index + 1);
+                }
+                v_jfirst_N74331 = false;
+                if !(l_index < jr_alen(l_generatedBufferedImageArray)) {
+                    break;
+                }
+                jm_saveWithBatik_2__hUO(l_imagePersistanceUtil, FileWrapperUtil__s_wrapFile_1__hO(jr_aget(l_files, l_index)), jr_aget(l_generatedBufferedImageArray, l_index));
+                if jexc != 0 {
+                    break;
+                }
+            }
+        }
+        if jexc != 0 {
+            break;
+        }
+        jm_repaint_0(jm_getParent_0(ResizeImageJPanel_1__uget_jouter(v_this)));
+        if jexc != 0 {
+            break;
+        }
+        break;
+    }
+    if jexc != 0 && jr_catch(jcid_Exception) {
+        var l_e: Int64 = jexc;
+        jexc = 0;
+        jm_put_4__hSOSU(l_logUtil, jgetf_EXCEPTION(ResizeImageJPanel_1__uget_commonStrings(v_this)), v_this, jgetf_RUN(ResizeImageJPanel_1__uget_commonStrings(v_this)), l_e);
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+// jclass ResizeImageJPanel_2 extends Thread
+// jfield ResizeImageJPanel_2 jouter
+// jouter ResizeImageJPanel_2 ResizeImageJPanel
+function ResizeImageJPanel_2__clinit(): Int64 {
+    return 0;
+}
+function ResizeImageJPanel_2__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function ResizeImageJPanel_2__new_1(p_jouter: Int64): Int64 {
+    var v_this: Int64 = jnew(jcid_ResizeImageJPanel_2, jsize_ResizeImageJPanel_2);
+    ResizeImageJPanel_2__uset_jouter(v_this, p_jouter);
+    Thread__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    ResizeImageJPanel_2__initFields(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function ResizeImageJPanel_2__m_run_0(v_this: Int64): Int64 {
+    var l_logUtil: Int64 = LogUtil__s_getInstance_0();
+    if jexc != 0 {
+        return 0;
+    }
+    while true {
+        var l_imageProcessorInput: Int64 = jm_getImageProcessorInput_0(ResizeImageJPanel_2__uget_jouter(v_this));
+        if jexc != 0 {
+            break;
+        }
+        var l_size: Int64 = jr_alen(jm_getBufferedImageArray_0(l_imageProcessorInput));
+        if jexc != 0 {
+            break;
+        }
+        var l_bufferedImageArray: Int64 = jm_getBufferedImageArray_0(l_imageProcessorInput);
+        if jexc != 0 {
+            break;
+        }
+        var l_bufferedImage: Int64 = 0;
+        {
+            var l_index: Int64 = 0;
+            var v_jfirst_N74955: Bool = true;
+            while true {
+                if !v_jfirst_N74955 {
+                    l_index = ji(l_index + 1);
+                }
+                v_jfirst_N74955 = false;
+                if !(l_index < l_size) {
+                    break;
+                }
+                l_bufferedImage = jr_aget(l_bufferedImageArray, 0);
+                if jexc != 0 {
+                    break;
+                }
+                jm_setText_1__hS(ResizeImageJPanel_2__uget_jTextField1(v_this), jr_strOfLong(jm_getWidth_0(l_bufferedImage)));
+                if jexc != 0 {
+                    break;
+                }
+                jm_setText_1__hS(ResizeImageJPanel_2__uget_jTextField2(v_this), jr_strOfLong(jm_getHeight_0(l_bufferedImage)));
+                if jexc != 0 {
+                    break;
+                }
+            }
+        }
+        if jexc != 0 {
+            break;
+        }
+        jm_repaint_0(jm_getParent_0(ResizeImageJPanel_2__uget_jouter(v_this)));
+        if jexc != 0 {
+            break;
+        }
+        break;
+    }
+    if jexc != 0 && jr_catch(jcid_Exception) {
+        var l_e: Int64 = jexc;
+        jexc = 0;
+        jm_put_4__hSOSU(l_logUtil, jgetf_EXCEPTION(ResizeImageJPanel_2__uget_commonStrings(v_this)), v_this, jgetf_RUN(ResizeImageJPanel_2__uget_commonStrings(v_this)), l_e);
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+// jclass ResizeImageJPanel_3 extends Thread
+// jfield ResizeImageJPanel_3 jouter
+// jouter ResizeImageJPanel_3 ResizeImageJPanel
+function ResizeImageJPanel_3__clinit(): Int64 {
+    return 0;
+}
+function ResizeImageJPanel_3__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function ResizeImageJPanel_3__new_1(p_jouter: Int64): Int64 {
+    var v_this: Int64 = jnew(jcid_ResizeImageJPanel_3, jsize_ResizeImageJPanel_3);
+    ResizeImageJPanel_3__uset_jouter(v_this, p_jouter);
+    Thread__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    ResizeImageJPanel_3__initFields(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function ResizeImageJPanel_3__m_run_0(v_this: Int64): Int64 {
+    var l_logUtil: Int64 = LogUtil__s_getInstance_0();
+    if jexc != 0 {
+        return 0;
+    }
+    while true {
+        var l_imageProcessorInput: Int64 = jm_getImageProcessorInput_0(ResizeImageJPanel_3__uget_jouter(v_this));
+        if jexc != 0 {
+            break;
+        }
+        var l_size: Int64 = jr_alen(jm_getBufferedImageArray_0(l_imageProcessorInput));
+        if jexc != 0 {
+            break;
+        }
+        var l_bufferedImageArray: Int64 = jm_getBufferedImageArray_0(l_imageProcessorInput);
+        if jexc != 0 {
+            break;
+        }
+        var l_bufferedImage: Int64 = 0;
+        {
+            var l_index: Int64 = 0;
+            var v_jfirst_N75654: Bool = true;
+            while true {
+                if !v_jfirst_N75654 {
+                    l_index = ji(l_index + 1);
+                }
+                v_jfirst_N75654 = false;
+                if !(l_index < l_size) {
+                    break;
+                }
+                l_bufferedImage = jr_aget(l_bufferedImageArray, 0);
+                if jexc != 0 {
+                    break;
+                }
+                jm_setText_1__hS(ResizeImageJPanel_3__uget_jTextField1(v_this), jr_strOfLong(ji(jidiv(jm_getWidth_0(l_bufferedImage), 16) * 16)));
+                if jexc != 0 {
+                    break;
+                }
+                jm_setText_1__hS(ResizeImageJPanel_3__uget_jTextField2(v_this), jr_strOfLong(ji(jidiv(jm_getHeight_0(l_bufferedImage), 16) * 16)));
+                if jexc != 0 {
+                    break;
+                }
+            }
+        }
+        if jexc != 0 {
+            break;
+        }
+        jm_repaint_0(jm_getParent_0(ResizeImageJPanel_3__uget_jouter(v_this)));
+        if jexc != 0 {
+            break;
+        }
+        break;
+    }
+    if jexc != 0 && jr_catch(jcid_Exception) {
+        var l_e: Int64 = jexc;
+        jexc = 0;
+        jm_put_4__hSOSU(l_logUtil, jgetf_EXCEPTION(ResizeImageJPanel_3__uget_commonStrings(v_this)), v_this, jgetf_RUN(ResizeImageJPanel_3__uget_commonStrings(v_this)), l_e);
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+// jclass ResizeImageJPanel_4 extends Thread
+// jfield ResizeImageJPanel_4 jouter
+// jouter ResizeImageJPanel_4 ResizeImageJPanel
+function ResizeImageJPanel_4__clinit(): Int64 {
+    return 0;
+}
+function ResizeImageJPanel_4__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function ResizeImageJPanel_4__new_1(p_jouter: Int64): Int64 {
+    var v_this: Int64 = jnew(jcid_ResizeImageJPanel_4, jsize_ResizeImageJPanel_4);
+    ResizeImageJPanel_4__uset_jouter(v_this, p_jouter);
+    Thread__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    ResizeImageJPanel_4__initFields(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function ResizeImageJPanel_4__m_run_0(v_this: Int64): Int64 {
+    var l_logUtil: Int64 = LogUtil__s_getInstance_0();
+    if jexc != 0 {
+        return 0;
+    }
+    while true {
+        var l_imageProcessorInput: Int64 = jm_getImageProcessorInput_0(ResizeImageJPanel_4__uget_jouter(v_this));
+        if jexc != 0 {
+            break;
+        }
+        var l_size: Int64 = jr_alen(jm_getBufferedImageArray_0(l_imageProcessorInput));
+        if jexc != 0 {
+            break;
+        }
+        var l_bufferedImageArray: Int64 = jm_getBufferedImageArray_0(l_imageProcessorInput);
+        if jexc != 0 {
+            break;
+        }
+        var l_bufferedImage: Int64 = 0;
+        {
+            var l_index: Int64 = 0;
+            var v_jfirst_N76389: Bool = true;
+            while true {
+                if !v_jfirst_N76389 {
+                    l_index = ji(l_index + 1);
+                }
+                v_jfirst_N76389 = false;
+                if !(l_index < l_size) {
+                    break;
+                }
+                l_bufferedImage = jr_aget(l_bufferedImageArray, 0);
+                if jexc != 0 {
+                    break;
+                }
+                jm_setText_1__hS(ResizeImageJPanel_4__uget_jTextField1(v_this), jr_strOfLong(ji(ji(jidiv(jm_getWidth_0(l_bufferedImage), 16) + 1) * 16)));
+                if jexc != 0 {
+                    break;
+                }
+                jm_setText_1__hS(ResizeImageJPanel_4__uget_jTextField2(v_this), jr_strOfLong(ji(ji(jidiv(jm_getHeight_0(l_bufferedImage), 16) + 1) * 16)));
+                if jexc != 0 {
+                    break;
+                }
+            }
+        }
+        if jexc != 0 {
+            break;
+        }
+        jm_repaint_0(jm_getParent_0(ResizeImageJPanel_4__uget_jouter(v_this)));
+        if jexc != 0 {
+            break;
+        }
+        break;
+    }
+    if jexc != 0 && jr_catch(jcid_Exception) {
+        var l_e: Int64 = jexc;
+        jexc = 0;
+        jm_put_4__hSOSU(l_logUtil, jgetf_EXCEPTION(ResizeImageJPanel_4__uget_commonStrings(v_this)), v_this, jgetf_RUN(ResizeImageJPanel_4__uget_commonStrings(v_this)), l_e);
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+// jclass ResizeImageJPanel_5 extends ActionListener
+// jfield ResizeImageJPanel_5 jouter
+// jouter ResizeImageJPanel_5 ResizeImageJPanel
+function ResizeImageJPanel_5__clinit(): Int64 {
+    return 0;
+}
+function ResizeImageJPanel_5__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function ResizeImageJPanel_5__new_1(p_jouter: Int64): Int64 {
+    var v_this: Int64 = jnew(jcid_ResizeImageJPanel_5, jsize_ResizeImageJPanel_5);
+    ResizeImageJPanel_5__uset_jouter(v_this, p_jouter);
+    ActionListener__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    ResizeImageJPanel_5__initFields(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function ResizeImageJPanel_5__m_actionPerformed_1__pO(v_this: Int64, p_evt: Int64): Int64 {
+    var l_evt: Int64 = p_evt;
+    ResizeImageJPanel_5__u_aboveJButtonActionPerformed_1__hU(v_this, l_evt);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+// jclass ResizeImageJPanel_6 extends ActionListener
+// jfield ResizeImageJPanel_6 jouter
+// jouter ResizeImageJPanel_6 ResizeImageJPanel
+function ResizeImageJPanel_6__clinit(): Int64 {
+    return 0;
+}
+function ResizeImageJPanel_6__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function ResizeImageJPanel_6__new_1(p_jouter: Int64): Int64 {
+    var v_this: Int64 = jnew(jcid_ResizeImageJPanel_6, jsize_ResizeImageJPanel_6);
+    ResizeImageJPanel_6__uset_jouter(v_this, p_jouter);
+    ActionListener__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    ResizeImageJPanel_6__initFields(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function ResizeImageJPanel_6__m_actionPerformed_1__pO(v_this: Int64, p_evt: Int64): Int64 {
+    var l_evt: Int64 = p_evt;
+    ResizeImageJPanel_6__u_updateJButtonActionPerformed_1__hU(v_this, l_evt);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+// jclass ResizeImageJPanel_7 extends ActionListener
+// jfield ResizeImageJPanel_7 jouter
+// jouter ResizeImageJPanel_7 ResizeImageJPanel
+function ResizeImageJPanel_7__clinit(): Int64 {
+    return 0;
+}
+function ResizeImageJPanel_7__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function ResizeImageJPanel_7__new_1(p_jouter: Int64): Int64 {
+    var v_this: Int64 = jnew(jcid_ResizeImageJPanel_7, jsize_ResizeImageJPanel_7);
+    ResizeImageJPanel_7__uset_jouter(v_this, p_jouter);
+    ActionListener__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    ResizeImageJPanel_7__initFields(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function ResizeImageJPanel_7__m_actionPerformed_1__pO(v_this: Int64, p_evt: Int64): Int64 {
+    var l_evt: Int64 = p_evt;
+    ResizeImageJPanel_7__u_adjustFor16AboveJButtonActionPerformed_1__hU(v_this, l_evt);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+// jclass ResizeImageJPanel_8 extends ActionListener
+// jfield ResizeImageJPanel_8 jouter
+// jouter ResizeImageJPanel_8 ResizeImageJPanel
+function ResizeImageJPanel_8__clinit(): Int64 {
+    return 0;
+}
+function ResizeImageJPanel_8__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function ResizeImageJPanel_8__new_1(p_jouter: Int64): Int64 {
+    var v_this: Int64 = jnew(jcid_ResizeImageJPanel_8, jsize_ResizeImageJPanel_8);
+    ResizeImageJPanel_8__uset_jouter(v_this, p_jouter);
+    ActionListener__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    ResizeImageJPanel_8__initFields(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function ResizeImageJPanel_8__m_actionPerformed_1__pO(v_this: Int64, p_evt: Int64): Int64 {
+    var l_evt: Int64 = p_evt;
+    ResizeImageJPanel_8__u_adjustFor16BelowJButtonActionPerformed_1__hU(v_this, l_evt);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+

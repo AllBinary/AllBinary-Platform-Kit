@@ -1,0 +1,56 @@
+// jpackage views.generic.address.billing
+// jclass AddValidationView extends BillingAddressView implements ValidationComponentInterface
+var AddValidationView__sinit: Int64 = 0;
+function AddValidationView__clinit(): Int64 {
+    if AddValidationView__sinit != 0 {
+        return 0;
+    }
+    AddValidationView__sinit = 1;
+    BillingAddressView__clinit();
+    return 0;
+}
+function AddValidationView__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function AddValidationView__init_1(v_this: Int64, p_transformInfoInterface: Int64): Int64 {
+    var l_transformInfoInterface: Int64 = p_transformInfoInterface;
+    BillingAddressView__init_1(v_this, l_transformInfoInterface);
+    if jexc != 0 {
+        return 0;
+    }
+    AddValidationView__initFields(v_this);
+    return 0;
+}
+function AddValidationView__new_1(p_transformInfoInterface: Int64): Int64 {
+    AddValidationView__clinit();
+    var v_this: Int64 = jnew(jcid_AddValidationView, jsize_AddValidationView);
+    AddValidationView__init_1(v_this, p_transformInfoInterface);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function AddValidationView__m_isValid_0(v_this: Int64): Int64 {
+    AddValidationView__uset_streetAddress(v_this, StreetAddress__new_1(jm_getRequest_0(v_this)));
+    if jexc != 0 {
+        return 0;
+    }
+    if jm_isValid_0(AddValidationView__uget_streetAddress(v_this)) == 0 {
+        return 0;
+    }
+    return 1;
+}
+function AddValidationView__m_validationInfo_0(v_this: Int64): Int64 {
+    return jm_validationInfo_0(AddValidationView__uget_streetAddress(v_this));
+}
+function AddValidationView__m_toValidationInfoDoc_0(v_this: Int64): Int64 {
+    return 0;
+}
+function AddValidationView__m_toValidationInfoNode_1__pO(v_this: Int64, p_document: Int64): Int64 {
+    var l_document: Int64 = p_document;
+    return 0;
+}
+function AddValidationView__m_getTransformInfoInterface_0(v_this: Int64): Int64 {
+    return BillingAddressView__m_getTransformInfoInterface_0(v_this);
+}
+

@@ -1,0 +1,64 @@
+// jpackage org.allbinary.logic.string
+// jclass StringValidationJSEUtil extends Object
+var StringValidationJSEUtil__sinit: Int64 = 0;
+function StringValidationJSEUtil__clinit(): Int64 {
+    if StringValidationJSEUtil__sinit != 0 {
+        return 0;
+    }
+    StringValidationJSEUtil__sinit = 1;
+    Object__clinit();
+    return 0;
+}
+function StringValidationJSEUtil__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function StringValidationJSEUtil__init_0(v_this: Int64): Int64 {
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    StringValidationJSEUtil__initFields(v_this);
+    return 0;
+}
+function StringValidationJSEUtil__new_0(): Int64 {
+    StringValidationJSEUtil__clinit();
+    var v_this: Int64 = jnew(jcid_StringValidationJSEUtil, jsize_StringValidationJSEUtil);
+    StringValidationJSEUtil__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function StringValidationJSEUtil__s_isBlank_1__pS(p_string: Int64): Int64 {
+    StringValidationJSEUtil__clinit();
+    var l_string: Int64 = p_string;
+    var l_len: Int64 = jm_length_0(l_string);
+    if jexc != 0 {
+        return 0;
+    }
+    {
+        var l_i: Int64 = 0;
+        var v_jfirst_N66168: Bool = true;
+        while true {
+            if !v_jfirst_N66168 {
+                l_i = ji(l_i + 1);
+            }
+            v_jfirst_N66168 = false;
+            if !(l_i < l_len) {
+                break;
+            }
+            var l_c: Int64 = jm_charAt_1__hI(l_string, l_i);
+            if jexc != 0 {
+                break;
+            }
+            if Character__s_isWhitespace_1__hC(l_c) == 0 {
+                return 0;
+            }
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 1;
+}
+

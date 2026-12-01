@@ -1,0 +1,46 @@
+// jpackage javax.microedition.lcdui
+// jclass PreLoadPlatformImage extends PlatformImage
+var PreLoadPlatformImage__sinit: Int64 = 0;
+var PreLoadPlatformImage__sv_instance: Int64 = 0;
+function PreLoadPlatformImage__sget_instance(): Int64 {
+    PreLoadPlatformImage__clinit();
+    return PreLoadPlatformImage__sv_instance;
+}
+function PreLoadPlatformImage__sset_instance(v_v: Int64): Int64 {
+    PreLoadPlatformImage__clinit();
+    PreLoadPlatformImage__sv_instance = v_v;
+    return v_v;
+}
+function PreLoadPlatformImage__clinit(): Int64 {
+    if PreLoadPlatformImage__sinit != 0 {
+        return 0;
+    }
+    PreLoadPlatformImage__sinit = 1;
+    PlatformImage__clinit();
+    PreLoadPlatformImage__sv_instance = PreLoadPlatformImage__new_0();
+    return 0;
+}
+function PreLoadPlatformImage__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function PreLoadPlatformImage__init_0(v_this: Int64): Int64 {
+    PlatformImage__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return PreLoadPlatformImage__initFields(v_this);
+}
+function PreLoadPlatformImage__new_0(): Int64 {
+    PreLoadPlatformImage__clinit();
+    var v_this: Int64 = jnew(jcid_PreLoadPlatformImage, jsize_PreLoadPlatformImage);
+    PreLoadPlatformImage__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function PreLoadPlatformImage__s_getInstance_0(): Int64 {
+    PreLoadPlatformImage__clinit();
+    return PreLoadPlatformImage__sget_instance();
+}
+

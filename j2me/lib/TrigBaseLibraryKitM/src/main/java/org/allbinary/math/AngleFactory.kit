@@ -1,0 +1,258 @@
+// jpackage org.allbinary.math
+// jclass AngleFactory extends Object
+// jfield AngleFactory logUtil TOTAL_ANGLE QUARTER_TOTAL_ANGLE angleArray NEGATIVE_ONE NOT_ANGLE DOWN UP LEFT RIGHT frameUtil
+var AngleFactory__sinit: Int64 = 0;
+var AngleFactory__sv_instance: Int64 = 0;
+function AngleFactory__sget_instance(): Int64 {
+    AngleFactory__clinit();
+    return AngleFactory__sv_instance;
+}
+function AngleFactory__sset_instance(v_v: Int64): Int64 {
+    AngleFactory__clinit();
+    AngleFactory__sv_instance = v_v;
+    return v_v;
+}
+function AngleFactory__clinit(): Int64 {
+    if AngleFactory__sinit != 0 {
+        return 0;
+    }
+    AngleFactory__sinit = 1;
+    Object__clinit();
+    AngleFactory__sv_instance = AngleFactory__new_0();
+    return 0;
+}
+function AngleFactory__initFields(v_this: Int64): Int64 {
+    AngleFactory__uset_logUtil(v_this, LogUtil__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    AngleFactory__uset_TOTAL_ANGLE(v_this, 360);
+    if jexc != 0 {
+        return 0;
+    }
+    AngleFactory__uset_QUARTER_TOTAL_ANGLE(v_this, 90);
+    if jexc != 0 {
+        return 0;
+    }
+    AngleFactory__uset_angleArray(v_this, jr_newArray(AngleFactory__uget_TOTAL_ANGLE(v_this)));
+    if jexc != 0 {
+        return 0;
+    }
+    AngleFactory__uset_NEGATIVE_ONE(v_this, jr_i16((-1)));
+    if jexc != 0 {
+        return 0;
+    }
+    AngleFactory__uset_NOT_ANGLE(v_this, NamedAngle__new_2(AngleFactory__uget_NEGATIVE_ONE(v_this), jgetf_EMPTY(CommonStrings__s_getInstance_0())));
+    if jexc != 0 {
+        return 0;
+    }
+    AngleFactory__uset_frameUtil(v_this, FrameUtil__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function AngleFactory__s_getInstance_0(): Int64 {
+    AngleFactory__clinit();
+    return AngleFactory__sget_instance();
+}
+function AngleFactory__init_0(v_this: Int64): Int64 {
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    AngleFactory__initFields(v_this);
+    var l_commonPhoneStrings: Int64 = CommonPhoneStrings__s_getInstance_0();
+    if jexc != 0 {
+        return 0;
+    }
+    var l_total: Int64 = jr_i16(jr_alen(AngleFactory__uget_angleArray(v_this)));
+    AngleFactory__uset_UP(v_this, NamedAngle__new_2(jr_i16(0), jgetf_UP(l_commonPhoneStrings)));
+    if jexc != 0 {
+        return 0;
+    }
+    jr_aset(AngleFactory__uget_angleArray(v_this), 0, AngleFactory__uget_UP(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    {
+        var l_index: Int64 = 1;
+        var v_jfirst_N68543: Bool = true;
+        while true {
+            if !v_jfirst_N68543 {
+                l_index = ji(l_index + 1);
+            }
+            v_jfirst_N68543 = false;
+            if !(l_index < 90) {
+                break;
+            }
+            jr_aset(AngleFactory__uget_angleArray(v_this), l_index, Angle__new_1(jr_i16(l_index)));
+            if jexc != 0 {
+                break;
+            }
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    AngleFactory__uset_RIGHT(v_this, NamedAngle__new_2(jr_i16(90), jgetf_RIGHT(l_commonPhoneStrings)));
+    if jexc != 0 {
+        return 0;
+    }
+    jr_aset(AngleFactory__uget_angleArray(v_this), 90, AngleFactory__uget_RIGHT(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    {
+        var l_index_d1: Int64 = 91;
+        var v_jfirst_N68778: Bool = true;
+        while true {
+            if !v_jfirst_N68778 {
+                l_index_d1 = ji(l_index_d1 + 1);
+            }
+            v_jfirst_N68778 = false;
+            if !(l_index_d1 < 180) {
+                break;
+            }
+            jr_aset(AngleFactory__uget_angleArray(v_this), l_index_d1, Angle__new_1(jr_i16(l_index_d1)));
+            if jexc != 0 {
+                break;
+            }
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    AngleFactory__uset_DOWN(v_this, NamedAngle__new_2(jr_i16(180), jgetf_DOWN(l_commonPhoneStrings)));
+    if jexc != 0 {
+        return 0;
+    }
+    jr_aset(AngleFactory__uget_angleArray(v_this), 180, AngleFactory__uget_DOWN(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    {
+        var l_index_d2: Int64 = 181;
+        var v_jfirst_N69013: Bool = true;
+        while true {
+            if !v_jfirst_N69013 {
+                l_index_d2 = ji(l_index_d2 + 1);
+            }
+            v_jfirst_N69013 = false;
+            if !(l_index_d2 < 270) {
+                break;
+            }
+            jr_aset(AngleFactory__uget_angleArray(v_this), l_index_d2, Angle__new_1(jr_i16(l_index_d2)));
+            if jexc != 0 {
+                break;
+            }
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    AngleFactory__uset_LEFT(v_this, NamedAngle__new_2(jr_i16(270), jgetf_LEFT(l_commonPhoneStrings)));
+    if jexc != 0 {
+        return 0;
+    }
+    jr_aset(AngleFactory__uget_angleArray(v_this), 270, AngleFactory__uget_LEFT(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    {
+        var l_index_d3: Int64 = 271;
+        var v_jfirst_N69248: Bool = true;
+        while true {
+            if !v_jfirst_N69248 {
+                l_index_d3 = ji(l_index_d3 + 1);
+            }
+            v_jfirst_N69248 = false;
+            if !(l_index_d3 < l_total) {
+                break;
+            }
+            jr_aset(AngleFactory__uget_angleArray(v_this), l_index_d3, Angle__new_1(jr_i16(l_index_d3)));
+            if jexc != 0 {
+                break;
+            }
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function AngleFactory__new_0(): Int64 {
+    AngleFactory__clinit();
+    var v_this: Int64 = jnew(jcid_AngleFactory, jsize_AngleFactory);
+    AngleFactory__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function AngleFactory__m_getAt_1__pI(v_this: Int64, p_index: Int64): Int64 {
+    var l_index: Int64 = p_index;
+    var l_adjustedIndex: Int64 = jm_adjustAngleToFrameAngle_1__hI(AngleFactory__uget_frameUtil(v_this), l_index);
+    if jexc != 0 {
+        return 0;
+    }
+    return jr_aget(AngleFactory__uget_angleArray(v_this), l_adjustedIndex);
+}
+function AngleFactory__m_getClosestDirection_1__pI(v_this: Int64, p_angle: Int64): Int64 {
+    var l_angle: Int64 = p_angle;
+    if jk_ge(l_angle, 315) && l_angle < 360 || jk_ge(l_angle, 0) && l_angle < 45 {
+        return AngleFactory__uget_UP(v_this);
+    } else if jk_ge(l_angle, 45) && l_angle < 135 {
+        return AngleFactory__uget_RIGHT(v_this);
+    } else if jk_ge(l_angle, 135) && l_angle < 225 {
+        return AngleFactory__uget_DOWN(v_this);
+    } else if jk_ge(l_angle, 225) && l_angle < 315 {
+        return AngleFactory__uget_LEFT(v_this);
+    }
+    jthrow(RuntimeException__new_0());
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function AngleFactory__m_getGeneralDirection_0(v_this: Int64): Int64 {
+    return AngleFactory__uget_NOT_ANGLE(v_this);
+}
+function AngleFactory__s_main_1__pA(p_args: Int64): Int64 {
+    AngleFactory__clinit();
+    var l_args: Int64 = p_args;
+    var l_stringMaker: Int64 = StringMaker__new_0();
+    if jexc != 0 {
+        return 0;
+    }
+    var l_angleFactory: Int64 = AngleFactory__s_getInstance_0();
+    if jexc != 0 {
+        return 0;
+    }
+    {
+        var l_index: Int64 = 0;
+        var v_jfirst_N70164: Bool = true;
+        while true {
+            if !v_jfirst_N70164 {
+                l_index = ji(l_index + 1);
+            }
+            v_jfirst_N70164 = false;
+            if !(l_index < 360) {
+                break;
+            }
+            jm_append_1__hS(jm_appendshort_1__hI(jm_append_1__hS(jm_appendint_1__hI(l_stringMaker, l_index), jgetf_FORWARD_SLASH(CommonSeps__s_getInstance_0())), jm_getValue_0(jm_getClosestDirection_1__hI(l_angleFactory, l_index))), jgetf_NEW_LINE(CommonSeps__s_getInstance_0()));
+            if jexc != 0 {
+                break;
+            }
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    jm_putF_3__hSSS(LogUtil__s_getInstance_0(), jm_toString_0(l_stringMaker), jr_str(jr_lit("main")), jr_str(jr_lit("main")));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+

@@ -1,0 +1,42 @@
+// jpackage org.allbinary.logic.system.hardware.components.linux
+// jclass PCI extends Object implements HardwareComponentInterface VideoInterface
+// jfield PCI data
+var PCI__sinit: Int64 = 0;
+function PCI__clinit(): Int64 {
+    if PCI__sinit != 0 {
+        return 0;
+    }
+    PCI__sinit = 1;
+    Object__clinit();
+    return 0;
+}
+function PCI__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function PCI__init_1(v_this: Int64, p_data: Int64): Int64 {
+    var l_data: Int64 = p_data;
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    PCI__initFields(v_this);
+    PCI__uset_data(v_this, l_data);
+    return 0;
+}
+function PCI__new_1(p_data: Int64): Int64 {
+    PCI__clinit();
+    var v_this: Int64 = jnew(jcid_PCI, jsize_PCI);
+    PCI__init_1(v_this, p_data);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function PCI__m_compareTo_1__pO(v_this: Int64, p_componentInterface: Int64): Int64 {
+    var l_componentInterface: Int64 = p_componentInterface;
+    return 1;
+}
+function PCI__m_toString_0(v_this: Int64): Int64 {
+    return PCI__uget_data(v_this);
+}
+

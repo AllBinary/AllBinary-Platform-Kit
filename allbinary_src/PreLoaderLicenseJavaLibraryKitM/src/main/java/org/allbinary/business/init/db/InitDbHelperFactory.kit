@@ -1,0 +1,78 @@
+// jpackage org.allbinary.business.init.db
+// jclass InitDbHelperFactory extends Object
+var InitDbHelperFactory__sinit: Int64 = 0;
+var InitDbHelperFactory__sv_CLASSNAME: Int64 = 0;
+function InitDbHelperFactory__sget_CLASSNAME(): Int64 {
+    InitDbHelperFactory__clinit();
+    return InitDbHelperFactory__sv_CLASSNAME;
+}
+function InitDbHelperFactory__sset_CLASSNAME(v_v: Int64): Int64 {
+    InitDbHelperFactory__clinit();
+    InitDbHelperFactory__sv_CLASSNAME = v_v;
+    return v_v;
+}
+function InitDbHelperFactory__clinit(): Int64 {
+    if InitDbHelperFactory__sinit != 0 {
+        return 0;
+    }
+    InitDbHelperFactory__sinit = 1;
+    Object__clinit();
+    InitDbHelperFactory__sv_CLASSNAME = jr_str(jr_lit("org.allbinary.business.installer.InitDbCrypted"));
+    return 0;
+}
+function InitDbHelperFactory__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function InitDbHelperFactory__init_0(v_this: Int64): Int64 {
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    InitDbHelperFactory__initFields(v_this);
+    return 0;
+}
+function InitDbHelperFactory__new_0(): Int64 {
+    InitDbHelperFactory__clinit();
+    var v_this: Int64 = jnew(jcid_InitDbHelperFactory, jsize_InitDbHelperFactory);
+    InitDbHelperFactory__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function InitDbHelperFactory__s_getInstance_2__pOO(p_abeClientInformation: Int64, p_databaseConnectionInfoInterface: Int64): Int64 {
+    InitDbHelperFactory__clinit();
+    var l_abeClientInformation: Int64 = p_abeClientInformation;
+    var l_databaseConnectionInfoInterface: Int64 = p_databaseConnectionInfoInterface;
+    var l_params: Int64 = jr_newArray(1);
+    if jexc != 0 {
+        return 0;
+    }
+    var l_classes: Int64 = jr_newArray(1);
+    if jexc != 0 {
+        return 0;
+    }
+    jr_aset(l_classes, 0, jr_str(jr_lit("DatabaseConnectionInfoInterface")));
+    if jexc != 0 {
+        return 0;
+    }
+    jr_aset(l_params, 0, l_databaseConnectionInfoInterface);
+    if jexc != 0 {
+        return 0;
+    }
+    var l_anyType: Int64 = jm_getInstance_4__hOSAA(AbeFactory__s_getInstance_0(), l_abeClientInformation, InitDbHelperFactory__uget_CLASSNAME(0), l_classes, l_params);
+    if jexc != 0 {
+        return 0;
+    }
+    return l_anyType;
+}
+function InitDbHelperFactory__s_getInstance_1__pO(p_abeClientInformation: Int64): Int64 {
+    InitDbHelperFactory__clinit();
+    var l_abeClientInformation: Int64 = p_abeClientInformation;
+    var l_anyType: Int64 = jm_getInstance_4__hOSNN(AbeFactory__s_getInstance_0(), l_abeClientInformation, InitDbHelperFactory__uget_CLASSNAME(0), 0, 0);
+    if jexc != 0 {
+        return 0;
+    }
+    return l_anyType;
+}
+

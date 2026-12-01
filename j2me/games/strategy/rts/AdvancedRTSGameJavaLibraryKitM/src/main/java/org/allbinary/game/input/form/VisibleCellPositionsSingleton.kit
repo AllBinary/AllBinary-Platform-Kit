@@ -1,0 +1,305 @@
+// jpackage org.allbinary.game.input.form
+// jclass VisibleCellPositionsSingleton extends Object implements BuildingEventListenerInterface ScrollMapEventListenerInterface
+// jfield VisibleCellPositionsSingleton stationaryVisibleCellPositions visibleCellPositions currentlyVisibleCellPositions ALL_VISIBLE_TILEDLAYER simpleTiledLayer paintSimpleTiledLayer currentIndex
+var VisibleCellPositionsSingleton__sinit: Int64 = 0;
+var VisibleCellPositionsSingleton__sv_instance: Int64 = 0;
+function VisibleCellPositionsSingleton__sget_instance(): Int64 {
+    VisibleCellPositionsSingleton__clinit();
+    return VisibleCellPositionsSingleton__sv_instance;
+}
+function VisibleCellPositionsSingleton__sset_instance(v_v: Int64): Int64 {
+    VisibleCellPositionsSingleton__clinit();
+    VisibleCellPositionsSingleton__sv_instance = v_v;
+    return v_v;
+}
+function VisibleCellPositionsSingleton__clinit(): Int64 {
+    if VisibleCellPositionsSingleton__sinit != 0 {
+        return 0;
+    }
+    VisibleCellPositionsSingleton__sinit = 1;
+    Object__clinit();
+    VisibleCellPositionsSingleton__sv_instance = VisibleCellPositionsSingleton__new_0();
+    return 0;
+}
+function VisibleCellPositionsSingleton__initFields(v_this: Int64): Int64 {
+    VisibleCellPositionsSingleton__uset_stationaryVisibleCellPositions(v_this, jgetf_NULL_SHORT_ARRAY_ARRAY(NullUtil__s_getInstance_0()));
+    if jexc != 0 {
+        return 0;
+    }
+    VisibleCellPositionsSingleton__uset_visibleCellPositions(v_this, jgetf_NULL_SHORT_ARRAY_ARRAY(NullUtil__s_getInstance_0()));
+    if jexc != 0 {
+        return 0;
+    }
+    VisibleCellPositionsSingleton__uset_currentlyVisibleCellPositions(v_this, jgetf_NULL_SHORT_ARRAY_ARRAY(NullUtil__s_getInstance_0()));
+    if jexc != 0 {
+        return 0;
+    }
+    VisibleCellPositionsSingleton__uset_ALL_VISIBLE_TILEDLAYER(v_this, SimpleTiledLayer__new_4(0, 0, 0, 0));
+    if jexc != 0 {
+        return 0;
+    }
+    VisibleCellPositionsSingleton__uset_simpleTiledLayer(v_this, VisibleCellPositionsSingleton__uget_ALL_VISIBLE_TILEDLAYER(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    VisibleCellPositionsSingleton__uset_paintSimpleTiledLayer(v_this, VisibleCellPositionsSingleton__uget_ALL_VISIBLE_TILEDLAYER(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function VisibleCellPositionsSingleton__s_getInstance_0(): Int64 {
+    VisibleCellPositionsSingleton__clinit();
+    return VisibleCellPositionsSingleton__sget_instance();
+}
+function VisibleCellPositionsSingleton__init_0(v_this: Int64): Int64 {
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    VisibleCellPositionsSingleton__initFields(v_this);
+    jm_addListenerInterface_1__hO(LocalPlayerBuildingEventHandler__s_getInstance_0(), v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    jm_addListenerInterface_1__hO(ScrollMapEventHandler__s_getInstance_0(), v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function VisibleCellPositionsSingleton__new_0(): Int64 {
+    VisibleCellPositionsSingleton__clinit();
+    var v_this: Int64 = jnew(jcid_VisibleCellPositionsSingleton, jsize_VisibleCellPositionsSingleton);
+    VisibleCellPositionsSingleton__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function VisibleCellPositionsSingleton__m_init_1__pO(v_this: Int64, p_simpleTiledLayer: Int64): Int64 {
+    var l_simpleTiledLayer: Int64 = p_simpleTiledLayer;
+    VisibleCellPositionsSingleton__uset_paintSimpleTiledLayer(v_this, VisibleCellPositionsSingleton__uget_ALL_VISIBLE_TILEDLAYER(v_this));
+    VisibleCellPositionsSingleton__uset_currentIndex(v_this, 0);
+    var l_rows: Int64 = jm_getRows_0(l_simpleTiledLayer);
+    if jexc != 0 {
+        return 0;
+    }
+    var l_columns: Int64 = jm_getColumns_0(l_simpleTiledLayer);
+    if jexc != 0 {
+        return 0;
+    }
+    VisibleCellPositionsSingleton__uset_stationaryVisibleCellPositions(v_this, jr_newArray2(l_rows, l_columns));
+    if jexc != 0 {
+        return 0;
+    }
+    VisibleCellPositionsSingleton__uset_visibleCellPositions(v_this, jr_newArray2(l_rows, l_columns));
+    if jexc != 0 {
+        return 0;
+    }
+    VisibleCellPositionsSingleton__uset_currentlyVisibleCellPositions(v_this, jr_newArray2(l_rows, l_columns));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_setSimpleTiledLayer_1__hO(v_this, l_simpleTiledLayer);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function VisibleCellPositionsSingleton__m_onEvent_1__pO(v_this: Int64, p_eventObject: Int64): Int64 {
+    var l_eventObject: Int64 = p_eventObject;
+    ForcedLogUtil__s_log_2__hSO(jgetf_PERFORMANCE_MESSAGE(EventStrings__s_getInstance_0()), v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function VisibleCellPositionsSingleton__m_onBuildingEvent_1__pO(v_this: Int64, p_event: Int64): Int64 {
+    var l_event: Int64 = p_event;
+    VisibleCellPositionsSingleton__uset_paintSimpleTiledLayer(v_this, VisibleCellPositionsSingleton__uget_simpleTiledLayer(v_this));
+    return 0;
+}
+function VisibleCellPositionsSingleton__m_onMoveEvent_1__pO(v_this: Int64, p_scrollMapEvent: Int64): Int64 {
+    var l_scrollMapEvent: Int64 = p_scrollMapEvent;
+    jm_move_2__hII(v_this, jm_getDx_0(l_scrollMapEvent), jm_getDy_0(l_scrollMapEvent));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function VisibleCellPositionsSingleton__m_addStationaryCellPositions_1__pO(v_this: Int64, p_list: Int64): Int64 {
+    var l_list: Int64 = p_list;
+    {
+        var l_index: Int64 = ji(jm_size_0(l_list) - 1);
+        var v_jfirst_N71092: Bool = true;
+        while true {
+            if !v_jfirst_N71092 {
+                l_index = ji(l_index - 1);
+            }
+            v_jfirst_N71092 = false;
+            if !jk_ge(l_index, 0) {
+                break;
+            }
+            var l_cellPosition: Int64 = jm_get_1__hI(l_list, l_index);
+            if jexc != 0 {
+                break;
+            }
+            jr_aset(jr_aget(VisibleCellPositionsSingleton__uget_stationaryVisibleCellPositions(v_this), jm_getRow_0(l_cellPosition)), jm_getColumn_0(l_cellPosition), ji(jr_aget(jr_aget(VisibleCellPositionsSingleton__uget_stationaryVisibleCellPositions(v_this), jm_getRow_0(l_cellPosition)), jm_getColumn_0(l_cellPosition)) + 1));
+            if jexc != 0 {
+                break;
+            }
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function VisibleCellPositionsSingleton__m_removeStationaryCellPositions_1__pO(v_this: Int64, p_list: Int64): Int64 {
+    var l_list: Int64 = p_list;
+    {
+        var l_index: Int64 = ji(jm_size_0(l_list) - 1);
+        var v_jfirst_N71354: Bool = true;
+        while true {
+            if !v_jfirst_N71354 {
+                l_index = ji(l_index - 1);
+            }
+            v_jfirst_N71354 = false;
+            if !jk_ge(l_index, 0) {
+                break;
+            }
+            var l_cellPosition: Int64 = jm_get_1__hI(l_list, l_index);
+            if jexc != 0 {
+                break;
+            }
+            jr_aset(jr_aget(VisibleCellPositionsSingleton__uget_stationaryVisibleCellPositions(v_this), jm_getRow_0(l_cellPosition)), jm_getColumn_0(l_cellPosition), ji(jr_aget(jr_aget(VisibleCellPositionsSingleton__uget_stationaryVisibleCellPositions(v_this), jm_getRow_0(l_cellPosition)), jm_getColumn_0(l_cellPosition)) - 1));
+            if jexc != 0 {
+                break;
+            }
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function VisibleCellPositionsSingleton__m_update_0(v_this: Int64): Int64 {
+    if VisibleCellPositionsSingleton__uget_currentIndex(v_this) == 0 {
+        var l_temp: Int64 = VisibleCellPositionsSingleton__uget_currentlyVisibleCellPositions(v_this);
+        VisibleCellPositionsSingleton__uset_currentlyVisibleCellPositions(v_this, VisibleCellPositionsSingleton__uget_visibleCellPositions(v_this));
+        VisibleCellPositionsSingleton__uset_visibleCellPositions(v_this, l_temp);
+        {
+            var l_index: Int64 = ji(jr_alen(VisibleCellPositionsSingleton__uget_visibleCellPositions(v_this)) - 1);
+            var v_jfirst_N71754: Bool = true;
+            while true {
+                if !v_jfirst_N71754 {
+                    l_index = ji(l_index - 1);
+                }
+                v_jfirst_N71754 = false;
+                if !jk_ge(l_index, 0) {
+                    break;
+                }
+                {
+                    var l_index2: Int64 = ji(jr_alen(jr_aget(VisibleCellPositionsSingleton__uget_visibleCellPositions(v_this), 0)) - 1);
+                    var v_jfirst_N71762: Bool = true;
+                    while true {
+                        if !v_jfirst_N71762 {
+                            l_index2 = ji(l_index2 - 1);
+                        }
+                        v_jfirst_N71762 = false;
+                        if !jk_ge(l_index2, 0) {
+                            break;
+                        }
+                        jr_aset(jr_aget(VisibleCellPositionsSingleton__uget_visibleCellPositions(v_this), l_index), l_index2, jr_aget(jr_aget(VisibleCellPositionsSingleton__uget_stationaryVisibleCellPositions(v_this), l_index), l_index2));
+                        if jexc != 0 {
+                            break;
+                        }
+                    }
+                }
+                if jexc != 0 {
+                    break;
+                }
+            }
+        }
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    VisibleCellPositionsSingleton__uset_currentIndex(v_this, ji(VisibleCellPositionsSingleton__uget_currentIndex(v_this) + 1));
+    if VisibleCellPositionsSingleton__uget_currentIndex(v_this) > 10 {
+        VisibleCellPositionsSingleton__uset_currentIndex(v_this, 0);
+    }
+    return 0;
+}
+function VisibleCellPositionsSingleton__m_shouldProcess_0(v_this: Int64): Int64 {
+    if VisibleCellPositionsSingleton__uget_currentIndex(v_this) == 0 {
+        return 1;
+    } else {
+        return 0;
+    }
+    return 0;
+}
+function VisibleCellPositionsSingleton__m_addCellPositions_1__pO(v_this: Int64, p_list: Int64): Int64 {
+    var l_list: Int64 = p_list;
+    {
+        var l_index: Int64 = ji(jm_size_0(l_list) - 1);
+        var v_jfirst_N72216: Bool = true;
+        while true {
+            if !v_jfirst_N72216 {
+                l_index = ji(l_index - 1);
+            }
+            v_jfirst_N72216 = false;
+            if !jk_ge(l_index, 0) {
+                break;
+            }
+            var l_cellPosition: Int64 = jm_get_1__hI(l_list, l_index);
+            if jexc != 0 {
+                break;
+            }
+            jr_aset(jr_aget(VisibleCellPositionsSingleton__uget_visibleCellPositions(v_this), jm_getRow_0(l_cellPosition)), jm_getColumn_0(l_cellPosition), ji(jr_aget(jr_aget(VisibleCellPositionsSingleton__uget_visibleCellPositions(v_this), jm_getRow_0(l_cellPosition)), jm_getColumn_0(l_cellPosition)) + 1));
+            if jexc != 0 {
+                break;
+            }
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function VisibleCellPositionsSingleton__m_isVisible_1__pO(v_this: Int64, p_cellPosition: Int64): Int64 {
+    var l_cellPosition: Int64 = p_cellPosition;
+    if jr_aget(jr_aget(VisibleCellPositionsSingleton__uget_visibleCellPositions(v_this), jm_getRow_0(l_cellPosition)), jm_getColumn_0(l_cellPosition)) > 0 {
+        return 1;
+    } else {
+        return 0;
+    }
+    return 0;
+}
+function VisibleCellPositionsSingleton__m_move_2__pII(v_this: Int64, p_dx: Int64, p_dy: Int64): Int64 {
+    var l_dx: Int64 = p_dx;
+    var l_dy: Int64 = p_dy;
+    jm_moveDXY_2__hII(jm_getSimpleTiledLayer_0(v_this), l_dx, l_dy);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function VisibleCellPositionsSingleton__m_paint_1__pO(v_this: Int64, p_graphics: Int64): Int64 {
+    var l_graphics: Int64 = p_graphics;
+    jm_paint_2__hOA(VisibleCellPositionsSingleton__uget_paintSimpleTiledLayer(v_this), l_graphics, VisibleCellPositionsSingleton__uget_currentlyVisibleCellPositions(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function VisibleCellPositionsSingleton__m_setSimpleTiledLayer_1__pO(v_this: Int64, p_simpleTiledLayer: Int64): Int64 {
+    var l_simpleTiledLayer: Int64 = p_simpleTiledLayer;
+    VisibleCellPositionsSingleton__uset_simpleTiledLayer(v_this, l_simpleTiledLayer);
+    return 0;
+}
+function VisibleCellPositionsSingleton__m_getSimpleTiledLayer_0(v_this: Int64): Int64 {
+    return VisibleCellPositionsSingleton__uget_simpleTiledLayer(v_this);
+}
+

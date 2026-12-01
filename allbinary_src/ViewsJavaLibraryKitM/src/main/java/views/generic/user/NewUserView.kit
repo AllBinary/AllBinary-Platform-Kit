@@ -1,0 +1,100 @@
+// jpackage views.generic.user
+// jclass NewUserView extends UserView implements ValidationComponentInterface
+// jfield NewUserView logUtil
+var NewUserView__sinit: Int64 = 0;
+function NewUserView__clinit(): Int64 {
+    if NewUserView__sinit != 0 {
+        return 0;
+    }
+    NewUserView__sinit = 1;
+    UserView__clinit();
+    return 0;
+}
+function NewUserView__initFields(v_this: Int64): Int64 {
+    NewUserView__uset_logUtil(v_this, LogUtil__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function NewUserView__init_1(v_this: Int64, p_transformInfoInterface: Int64): Int64 {
+    var l_transformInfoInterface: Int64 = p_transformInfoInterface;
+    UserView__init_1(v_this, l_transformInfoInterface);
+    if jexc != 0 {
+        return 0;
+    }
+    NewUserView__initFields(v_this);
+    NewUserView__uset_user(v_this, NewUserFactory__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function NewUserView__new_1(p_transformInfoInterface: Int64): Int64 {
+    NewUserView__clinit();
+    var v_this: Int64 = jnew(jcid_NewUserView, jsize_NewUserView);
+    NewUserView__init_1(v_this, p_transformInfoInterface);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function NewUserView__m_isValid_0(v_this: Int64): Int64 {
+    while true {
+        return 1;
+    }
+    if jexc != 0 && jr_catch(jcid_Exception) {
+        var l_e: Int64 = jexc;
+        jexc = 0;
+        if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0()))) {
+            jm_put_4__hSOSU(NewUserView__uget_logUtil(v_this), jr_str(jr_lit("Failed to validate")), v_this, jgetf_IS_VALID(NewUserView__uget_commonStrings(v_this)), l_e);
+            if jexc != 0 {
+                return 0;
+            }
+        }
+        return 0;
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function NewUserView__m_validationInfo_0(v_this: Int64): Int64 {
+    while true {
+        var l_stringBuffer: Int64 = StringMaker__new_0();
+        if jexc != 0 {
+            break;
+        }
+        jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("Please Contact Administrator")));
+        if jexc != 0 {
+            break;
+        }
+        return jm_toString_0(l_stringBuffer);
+    }
+    if jexc != 0 && jr_catch(jcid_Exception) {
+        var l_e: Int64 = jexc;
+        jexc = 0;
+        if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0()))) {
+            jm_put_4__hSOSU(NewUserView__uget_logUtil(v_this), jr_str(jr_lit("Failed to generate validation error info")), v_this, jr_str(jr_lit("validationInfo()")), l_e);
+            if jexc != 0 {
+                return 0;
+            }
+        }
+        return jr_str(jr_lit("Error Getting Validation Info"));
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function NewUserView__m_toValidationInfoDoc_0(v_this: Int64): Int64 {
+    return 0;
+}
+function NewUserView__m_toValidationInfoNode_1__pO(v_this: Int64, p_document: Int64): Int64 {
+    var l_document: Int64 = p_document;
+    return 0;
+}
+function NewUserView__m_getTransformInfoInterface_0(v_this: Int64): Int64 {
+    return UserView__m_getTransformInfoInterface_0(v_this);
+}
+

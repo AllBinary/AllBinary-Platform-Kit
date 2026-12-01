@@ -1,0 +1,62 @@
+// jpackage org.allbinary.game.combat
+// jclass CombatBaseBehavior extends Object
+// jfield CombatBaseBehavior damageableBaseBehavior destroyableBaseBehavior readyForExplosion
+var CombatBaseBehavior__sinit: Int64 = 0;
+var CombatBaseBehavior__sv_NULL_COMBAT_BEHAVIOR: Int64 = 0;
+function CombatBaseBehavior__sget_NULL_COMBAT_BEHAVIOR(): Int64 {
+    CombatBaseBehavior__clinit();
+    return CombatBaseBehavior__sv_NULL_COMBAT_BEHAVIOR;
+}
+function CombatBaseBehavior__sset_NULL_COMBAT_BEHAVIOR(v_v: Int64): Int64 {
+    CombatBaseBehavior__clinit();
+    CombatBaseBehavior__sv_NULL_COMBAT_BEHAVIOR = v_v;
+    return v_v;
+}
+function CombatBaseBehavior__clinit(): Int64 {
+    if CombatBaseBehavior__sinit != 0 {
+        return 0;
+    }
+    CombatBaseBehavior__sinit = 1;
+    Object__clinit();
+    CombatBaseBehavior__sv_NULL_COMBAT_BEHAVIOR = CombatBaseBehavior__new_2(DamageableBaseBehavior__s_getInstance_0(), DestroyableBaseBehavior__s_getInstance_0());
+    return 0;
+}
+function CombatBaseBehavior__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function CombatBaseBehavior__init_2(v_this: Int64, p_damageableBaseBehavior: Int64, p_destroyableBaseBehavior: Int64): Int64 {
+    var l_damageableBaseBehavior: Int64 = p_damageableBaseBehavior;
+    var l_destroyableBaseBehavior: Int64 = p_destroyableBaseBehavior;
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    CombatBaseBehavior__initFields(v_this);
+    CombatBaseBehavior__uset_damageableBaseBehavior(v_this, l_damageableBaseBehavior);
+    CombatBaseBehavior__uset_destroyableBaseBehavior(v_this, l_destroyableBaseBehavior);
+    return 0;
+}
+function CombatBaseBehavior__new_2(p_damageableBaseBehavior: Int64, p_destroyableBaseBehavior: Int64): Int64 {
+    CombatBaseBehavior__clinit();
+    var v_this: Int64 = jnew(jcid_CombatBaseBehavior, jsize_CombatBaseBehavior);
+    CombatBaseBehavior__init_2(v_this, p_damageableBaseBehavior, p_destroyableBaseBehavior);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function CombatBaseBehavior__m_getDamageableBaseBehavior_0(v_this: Int64): Int64 {
+    return CombatBaseBehavior__uget_damageableBaseBehavior(v_this);
+}
+function CombatBaseBehavior__m_getDestroyableBaseBehavior_0(v_this: Int64): Int64 {
+    return CombatBaseBehavior__uget_destroyableBaseBehavior(v_this);
+}
+function CombatBaseBehavior__m_isReadyForExplosion_0(v_this: Int64): Int64 {
+    return CombatBaseBehavior__uget_readyForExplosion(v_this);
+}
+function CombatBaseBehavior__m_setReadyForExplosion_1__pZ(v_this: Int64, p_readyForExplosion: Int64): Int64 {
+    var l_readyForExplosion: Int64 = p_readyForExplosion;
+    CombatBaseBehavior__uset_readyForExplosion(v_this, l_readyForExplosion);
+    return 0;
+}
+

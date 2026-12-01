@@ -1,0 +1,47 @@
+// jpackage org.allbinary.game.configuration.persistance
+// jclass GamePersistanceSingleton extends KeyValuePersistance
+var GamePersistanceSingleton__sinit: Int64 = 0;
+var GamePersistanceSingleton__sv_GAME_PERSISTANCE: Int64 = 0;
+function GamePersistanceSingleton__sget_GAME_PERSISTANCE(): Int64 {
+    GamePersistanceSingleton__clinit();
+    return GamePersistanceSingleton__sv_GAME_PERSISTANCE;
+}
+function GamePersistanceSingleton__sset_GAME_PERSISTANCE(v_v: Int64): Int64 {
+    GamePersistanceSingleton__clinit();
+    GamePersistanceSingleton__sv_GAME_PERSISTANCE = v_v;
+    return v_v;
+}
+function GamePersistanceSingleton__clinit(): Int64 {
+    if GamePersistanceSingleton__sinit != 0 {
+        return 0;
+    }
+    GamePersistanceSingleton__sinit = 1;
+    KeyValuePersistance__clinit();
+    GamePersistanceSingleton__sv_GAME_PERSISTANCE = GamePersistanceSingleton__new_0();
+    return 0;
+}
+function GamePersistanceSingleton__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function GamePersistanceSingleton__s_getInstance_0(): Int64 {
+    GamePersistanceSingleton__clinit();
+    return GamePersistanceSingleton__sget_GAME_PERSISTANCE();
+}
+function GamePersistanceSingleton__init_0(v_this: Int64): Int64 {
+    KeyValuePersistance__init_1(v_this, jgetf_SAVED_GAME_RECORD_ID(GamePersistanceStrings__s_getInstance_0()));
+    if jexc != 0 {
+        return 0;
+    }
+    GamePersistanceSingleton__initFields(v_this);
+    return 0;
+}
+function GamePersistanceSingleton__new_0(): Int64 {
+    GamePersistanceSingleton__clinit();
+    var v_this: Int64 = jnew(jcid_GamePersistanceSingleton, jsize_GamePersistanceSingleton);
+    GamePersistanceSingleton__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+

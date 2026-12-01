@@ -1,0 +1,90 @@
+// jpackage org.allbinary.game.identification
+// jclass Group extends Object implements GroupInterface
+// jfield Group name teamId string
+var Group__sinit: Int64 = 0;
+function Group__clinit(): Int64 {
+    if Group__sinit != 0 {
+        return 0;
+    }
+    Group__sinit = 1;
+    Object__clinit();
+    return 0;
+}
+function Group__initFields(v_this: Int64): Int64 {
+    Group__uset_name(v_this, jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()));
+    if jexc != 0 {
+        return 0;
+    }
+    Group__uset_string(v_this, jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function Group__init_2(v_this: Int64, p_teamName: Int64, p_teamId: Int64): Int64 {
+    var l_teamName: Int64 = p_teamName;
+    var l_teamId: Int64 = p_teamId;
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    Group__initFields(v_this);
+    Group__uset_teamId(v_this, l_teamId);
+    jm_setName_1__hS(v_this, l_teamName);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function Group__new_2(p_teamName: Int64, p_teamId: Int64): Int64 {
+    Group__clinit();
+    var v_this: Int64 = jnew(jcid_Group, jsize_Group);
+    Group__init_2(v_this, p_teamName, p_teamId);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function Group__m_getGroupName_0(v_this: Int64): Int64 {
+    return Group__uget_name(v_this);
+}
+function Group__m_setName_1__pS(v_this: Int64, p_name: Int64): Int64 {
+    var l_name: Int64 = p_name;
+    Group__uset_name(v_this, l_name);
+    var l_groupCommonFactory: Int64 = GroupCommonFactory__s_getInstance_0();
+    if jexc != 0 {
+        return 0;
+    }
+    var l_stringBuffer: Int64 = StringMaker__new_0();
+    if jexc != 0 {
+        return 0;
+    }
+    jm_append_1__hS(l_stringBuffer, jgetf_GROUP_NAME_LABEL(l_groupCommonFactory));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_append_1__hS(l_stringBuffer, Group__uget_name(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_append_1__hS(l_stringBuffer, jgetf_ID_LABEL(l_groupCommonFactory));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_appendshort_1__hI(l_stringBuffer, Group__uget_teamId(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    Group__uset_string(v_this, jm_toString_0(l_stringBuffer));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function Group__m_getGroupId_0(v_this: Int64): Int64 {
+    return Group__uget_teamId(v_this);
+}
+function Group__m_toString_0(v_this: Int64): Int64 {
+    return Group__uget_string(v_this);
+}
+

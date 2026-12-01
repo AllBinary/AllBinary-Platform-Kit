@@ -1,0 +1,67 @@
+// jpackage org.allbinary.image.opengles
+// jclass OpenGLImageSpecificFactory extends Object
+// jfield OpenGLImageSpecificFactory imageFactory updating
+var OpenGLImageSpecificFactory__sinit: Int64 = 0;
+var OpenGLImageSpecificFactory__sv_instance: Int64 = 0;
+function OpenGLImageSpecificFactory__sget_instance(): Int64 {
+    OpenGLImageSpecificFactory__clinit();
+    return OpenGLImageSpecificFactory__sv_instance;
+}
+function OpenGLImageSpecificFactory__sset_instance(v_v: Int64): Int64 {
+    OpenGLImageSpecificFactory__clinit();
+    OpenGLImageSpecificFactory__sv_instance = v_v;
+    return v_v;
+}
+function OpenGLImageSpecificFactory__clinit(): Int64 {
+    if OpenGLImageSpecificFactory__sinit != 0 {
+        return 0;
+    }
+    OpenGLImageSpecificFactory__sinit = 1;
+    Object__clinit();
+    OpenGLImageSpecificFactory__sv_instance = OpenGLImageSpecificFactory__new_0();
+    return 0;
+}
+function OpenGLImageSpecificFactory__initFields(v_this: Int64): Int64 {
+    OpenGLImageSpecificFactory__uset_imageFactory(v_this, OpenGLImageFactory__sget_NULL_OPENGL_IMAGE_FACTORY());
+    if jexc != 0 {
+        return 0;
+    }
+    OpenGLImageSpecificFactory__uset_updating(v_this, 0);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function OpenGLImageSpecificFactory__init_0(v_this: Int64): Int64 {
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return OpenGLImageSpecificFactory__initFields(v_this);
+}
+function OpenGLImageSpecificFactory__new_0(): Int64 {
+    OpenGLImageSpecificFactory__clinit();
+    var v_this: Int64 = jnew(jcid_OpenGLImageSpecificFactory, jsize_OpenGLImageSpecificFactory);
+    OpenGLImageSpecificFactory__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function OpenGLImageSpecificFactory__s_getInstance_0(): Int64 {
+    OpenGLImageSpecificFactory__clinit();
+    return OpenGLImageSpecificFactory__sget_instance();
+}
+function OpenGLImageSpecificFactory__m_setImageFactory_1__pO(v_this: Int64, p_imageFactory: Int64): Int64 {
+    var l_imageFactory: Int64 = p_imageFactory;
+    OpenGLImageSpecificFactory__uset_imageFactory(v_this, l_imageFactory);
+    PreLogUtil__s_put_3__hSOS(jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), jr_str(jr_lit("Selected Image Factory: "))), jm_toString_1__hO(StringUtil__s_getInstance_0(), OpenGLImageSpecificFactory__uget_imageFactory(v_this)))), v_this, jr_str(jr_lit("setImageFactory")));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function OpenGLImageSpecificFactory__m_getImageFactory_0(v_this: Int64): Int64 {
+    return OpenGLImageSpecificFactory__uget_imageFactory(v_this);
+}
+

@@ -1,0 +1,47 @@
+// jpackage org.allbinary.data.tree.dom
+// jclass FileDomDataModel extends Object implements DomNodeInterface
+// jfield FileDomDataModel file
+var FileDomDataModel__sinit: Int64 = 0;
+function FileDomDataModel__clinit(): Int64 {
+    if FileDomDataModel__sinit != 0 {
+        return 0;
+    }
+    FileDomDataModel__sinit = 1;
+    Object__clinit();
+    return 0;
+}
+function FileDomDataModel__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function FileDomDataModel__init_1(v_this: Int64, p_file: Int64): Int64 {
+    var l_file: Int64 = p_file;
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    FileDomDataModel__initFields(v_this);
+    FileDomDataModel__uset_file(v_this, l_file);
+    return 0;
+}
+function FileDomDataModel__new_1(p_file: Int64): Int64 {
+    FileDomDataModel__clinit();
+    var v_this: Int64 = jnew(jcid_FileDomDataModel, jsize_FileDomDataModel);
+    FileDomDataModel__init_1(v_this, p_file);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function FileDomDataModel__m_toXmlNode_1__pO(v_this: Int64, p_document: Int64): Int64 {
+    var l_document: Int64 = p_document;
+    var l_tableMappingInterface: Int64 = FileTableMapping__new_1(FileDomDataModel__uget_file(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    var l_hashMap: Int64 = jm_toHashMap_0(l_tableMappingInterface);
+    if jexc != 0 {
+        return 0;
+    }
+    return ModDomHelper__s_createNodeWithValueNodes_3__hOSO(l_document, jr_str(jr_lit("file")), l_hashMap);
+}
+

@@ -1,0 +1,107 @@
+// jpackage org.allbinary.image
+// jclass ImageTypeUtil extends Object
+// jfield ImageTypeUtil PNG JPG GIF list
+var ImageTypeUtil__sinit: Int64 = 0;
+var ImageTypeUtil__sv_SINGLETON: Int64 = 0;
+function ImageTypeUtil__sget_SINGLETON(): Int64 {
+    ImageTypeUtil__clinit();
+    return ImageTypeUtil__sv_SINGLETON;
+}
+function ImageTypeUtil__sset_SINGLETON(v_v: Int64): Int64 {
+    ImageTypeUtil__clinit();
+    ImageTypeUtil__sv_SINGLETON = v_v;
+    return v_v;
+}
+function ImageTypeUtil__clinit(): Int64 {
+    if ImageTypeUtil__sinit != 0 {
+        return 0;
+    }
+    ImageTypeUtil__sinit = 1;
+    Object__clinit();
+    ImageTypeUtil__sv_SINGLETON = ImageTypeUtil__new_0();
+    return 0;
+}
+function ImageTypeUtil__initFields(v_this: Int64): Int64 {
+    ImageTypeUtil__uset_PNG(v_this, jr_str(jr_lit("png")));
+    if jexc != 0 {
+        return 0;
+    }
+    ImageTypeUtil__uset_JPG(v_this, jr_str(jr_lit("jpg")));
+    if jexc != 0 {
+        return 0;
+    }
+    ImageTypeUtil__uset_GIF(v_this, jr_str(jr_lit("gif")));
+    if jexc != 0 {
+        return 0;
+    }
+    ImageTypeUtil__uset_list(v_this, BasicArrayListD__new_0());
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function ImageTypeUtil__init_0(v_this: Int64): Int64 {
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    ImageTypeUtil__initFields(v_this);
+    jm_add_1__hS(ImageTypeUtil__uget_list(v_this), ImageTypeUtil__uget_JPG(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_add_1__hS(ImageTypeUtil__uget_list(v_this), ImageTypeUtil__uget_GIF(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_add_1__hS(ImageTypeUtil__uget_list(v_this), ImageTypeUtil__uget_PNG(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function ImageTypeUtil__new_0(): Int64 {
+    ImageTypeUtil__clinit();
+    var v_this: Int64 = jnew(jcid_ImageTypeUtil, jsize_ImageTypeUtil);
+    ImageTypeUtil__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function ImageTypeUtil__m_isSupported_1__pS(v_this: Int64, p_mediaFileType: Int64): Int64 {
+    var l_mediaFileType: Int64 = p_mediaFileType;
+    l_mediaFileType = jm_toLowerCase_0(l_mediaFileType);
+    if jexc != 0 {
+        return 0;
+    }
+    {
+        var l_index: Int64 = ji(jm_size_0(ImageTypeUtil__uget_list(v_this)) - 1);
+        var v_jfirst_N66647: Bool = true;
+        while true {
+            if !v_jfirst_N66647 {
+                l_index = ji(l_index - 1);
+            }
+            v_jfirst_N66647 = false;
+            if !jk_ge(l_index, 0) {
+                break;
+            }
+            var l_name: Int64 = jr_aget(jgetf_objectArray(ImageTypeUtil__uget_list(v_this)), l_index);
+            if jexc != 0 {
+                break;
+            }
+            if jm_compareTo_1__hS(l_mediaFileType, l_name) == 0 {
+                return 1;
+            }
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function ImageTypeUtil__s_getInstance_0(): Int64 {
+    ImageTypeUtil__clinit();
+    return ImageTypeUtil__sget_SINGLETON();
+}
+

@@ -1,0 +1,180 @@
+// jpackage org.allbinary.game.displayable.canvas
+// jclass GameCanvasInputProcessor extends InputProcessor
+// jfield GameCanvasInputProcessor logUtil allBinaryGameCanvas downGameKeyEventHandler upGameKeyEventHandler downKeyEventHandler smallIntegerSingletonFactory inputToGameKeyMapping NONE gameKeyEventFactory
+var GameCanvasInputProcessor__sinit: Int64 = 0;
+function GameCanvasInputProcessor__clinit(): Int64 {
+    if GameCanvasInputProcessor__sinit != 0 {
+        return 0;
+    }
+    GameCanvasInputProcessor__sinit = 1;
+    InputProcessor__clinit();
+    return 0;
+}
+function GameCanvasInputProcessor__initFields(v_this: Int64): Int64 {
+    GameCanvasInputProcessor__uset_logUtil(v_this, LogUtil__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    GameCanvasInputProcessor__uset_downGameKeyEventHandler(v_this, DownGameKeyEventHandler__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    GameCanvasInputProcessor__uset_upGameKeyEventHandler(v_this, UpGameKeyEventHandler__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    GameCanvasInputProcessor__uset_downKeyEventHandler(v_this, DownKeyEventHandler__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    GameCanvasInputProcessor__uset_smallIntegerSingletonFactory(v_this, SmallIntegerSingletonFactory__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    GameCanvasInputProcessor__uset_inputToGameKeyMapping(v_this, jm_getInputMapping_0(jm_getPersistentInputMappingInstance_0(PlatformInputMappingFactory__s_getInstance_0())));
+    if jexc != 0 {
+        return 0;
+    }
+    GameCanvasInputProcessor__uset_NONE(v_this, jgetf_NONE(GameKeyFactory__s_getInstance_0()));
+    if jexc != 0 {
+        return 0;
+    }
+    GameCanvasInputProcessor__uset_gameKeyEventFactory(v_this, GameKeyEventFactory__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function GameCanvasInputProcessor__init_1(v_this: Int64, p_allBinaryGameCanvas: Int64): Int64 {
+    var l_allBinaryGameCanvas: Int64 = p_allBinaryGameCanvas;
+    InputProcessor__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    GameCanvasInputProcessor__initFields(v_this);
+    GameCanvasInputProcessor__uset_allBinaryGameCanvas(v_this, l_allBinaryGameCanvas);
+    jm_init_1__hO(GameCanvasInputProcessor__uget_inputToGameKeyMapping(v_this), GameCanvasInputProcessor__uget_allBinaryGameCanvas(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function GameCanvasInputProcessor__new_1(p_allBinaryGameCanvas: Int64): Int64 {
+    GameCanvasInputProcessor__clinit();
+    var v_this: Int64 = jnew(jcid_GameCanvasInputProcessor, jsize_GameCanvasInputProcessor);
+    GameCanvasInputProcessor__init_1(v_this, p_allBinaryGameCanvas);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function GameCanvasInputProcessor__m_keyPressedByDevice_2__pII(v_this: Int64, p_keyCode: Int64, p_deviceId: Int64): Int64 {
+    var l_keyCode: Int64 = p_keyCode;
+    var l_deviceId: Int64 = p_deviceId;
+    while true {
+        var l_gameKey: Int64 = jm_getInstanceForCanvas_2__hOI(GameCanvasInputProcessor__uget_inputToGameKeyMapping(v_this), GameCanvasInputProcessor__uget_allBinaryGameCanvas(v_this), l_keyCode);
+        if jexc != 0 {
+            break;
+        }
+        if l_gameKey != GameCanvasInputProcessor__uget_NONE(v_this) {
+            var l_gameKeyEvent: Int64 = jm_getInstanceForInput_2__hOO(GameCanvasInputProcessor__uget_gameKeyEventFactory(v_this), GameCanvasInputProcessor__uget_allBinaryGameCanvas(v_this), l_gameKey);
+            if jexc != 0 {
+                break;
+            }
+            jm_fireEvent_1__hO(GameCanvasInputProcessor__uget_downGameKeyEventHandler(v_this), l_gameKeyEvent);
+            if jexc != 0 {
+                break;
+            }
+            jm_fireEvent_1__hO(jm_getInstanceForDevice_1__hI(GameCanvasInputProcessor__uget_downGameKeyEventHandler(v_this), l_deviceId), l_gameKeyEvent);
+            if jexc != 0 {
+                break;
+            }
+        } else {
+            jm_putF_3__hSOS(GameCanvasInputProcessor__uget_logUtil(v_this), jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(StringMaker__new_0(), jgetf_NO_KEY(GameCanvasInputProcessor__uget_gameInputStrings(v_this))), l_keyCode)), v_this, jgetf_ADD_KEY_EVENT(GameCanvasInputProcessor__uget_gameInputStrings(v_this)));
+            if jexc != 0 {
+                break;
+            }
+        }
+        var l_keyCodeAsInteger: Int64 = jm_getAtNoThrow_1__hI(GameCanvasInputProcessor__uget_smallIntegerSingletonFactory(v_this), l_keyCode);
+        if jexc != 0 {
+            break;
+        }
+        jm_fireEventI_1__hO(GameCanvasInputProcessor__uget_downKeyEventHandler(v_this), l_keyCodeAsInteger);
+        if jexc != 0 {
+            break;
+        }
+        jm_fireEventI_1__hO(jm_getInstanceForDevice_1__hI(GameCanvasInputProcessor__uget_downKeyEventHandler(v_this), l_deviceId), l_keyCodeAsInteger);
+        if jexc != 0 {
+            break;
+        }
+        break;
+    }
+    if jexc != 0 && jr_catch(jcid_Exception) {
+        var l_e: Int64 = jexc;
+        jexc = 0;
+        jm_put_4__hSOSU(GameCanvasInputProcessor__uget_logUtil(v_this), jr_str(jr_lit("Key Event Error")), v_this, jgetf_ADD_KEY_EVENT(GameCanvasInputProcessor__uget_gameInputStrings(v_this)), l_e);
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function GameCanvasInputProcessor__m_keyReleasedByDevice_3__pOII(v_this: Int64, p_canvas: Int64, p_keyCode: Int64, p_deviceId: Int64): Int64 {
+    var l_canvas: Int64 = p_canvas;
+    var l_keyCode: Int64 = p_keyCode;
+    var l_deviceId: Int64 = p_deviceId;
+    jm_removeGameKeyEvent_4__hOIIZ(v_this, l_canvas, l_keyCode, l_deviceId, 0);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function GameCanvasInputProcessor__m_removeGameKeyEvent_4__pOIIZ(v_this: Int64, p_canvas: Int64, p_keyCode: Int64, p_deviceId: Int64, p_repeated: Int64): Int64 {
+    var l_canvas: Int64 = p_canvas;
+    var l_keyCode: Int64 = p_keyCode;
+    var l_deviceId: Int64 = p_deviceId;
+    var l_repeated: Int64 = p_repeated;
+    while true {
+        var l_gameKey: Int64 = jm_getInstanceForCanvas_2__hOI(GameCanvasInputProcessor__uget_inputToGameKeyMapping(v_this), l_canvas, l_keyCode);
+        if jexc != 0 {
+            break;
+        }
+        if l_gameKey != GameCanvasInputProcessor__uget_NONE(v_this) {
+            var l_gameKeyEventSourceInterface: Int64 = l_canvas;
+            var l_gameKeyEvent: Int64 = jm_getInstanceForInput_2__hOO(GameCanvasInputProcessor__uget_gameKeyEventFactory(v_this), l_gameKeyEventSourceInterface, l_gameKey);
+            if jexc != 0 {
+                break;
+            }
+            jm_fireEvent_1__hO(GameCanvasInputProcessor__uget_upGameKeyEventHandler(v_this), l_gameKeyEvent);
+            if jexc != 0 {
+                break;
+            }
+            jm_fireEvent_1__hO(jm_getInstanceForDevice_1__hI(GameCanvasInputProcessor__uget_upGameKeyEventHandler(v_this), l_deviceId), l_gameKeyEvent);
+            if jexc != 0 {
+                break;
+            }
+        } else {
+            jm_putF_3__hSOS(GameCanvasInputProcessor__uget_logUtil(v_this), jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(StringMaker__new_0(), jgetf_NO_KEY(GameCanvasInputProcessor__uget_gameInputStrings(v_this))), l_keyCode)), v_this, jgetf_REMOVE_KEY_EVENT(GameCanvasInputProcessor__uget_gameInputStrings(v_this)));
+            if jexc != 0 {
+                break;
+            }
+        }
+        break;
+    }
+    if jexc != 0 && jr_catch(jcid_Exception) {
+        var l_e: Int64 = jexc;
+        jexc = 0;
+        jm_put_4__hSOSU(GameCanvasInputProcessor__uget_logUtil(v_this), jr_str(jr_lit("Key Event Error")), v_this, jgetf_REMOVE_KEY_EVENT(GameCanvasInputProcessor__uget_gameInputStrings(v_this)), l_e);
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+

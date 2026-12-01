@@ -1,0 +1,85 @@
+// jpackage org.allbinary.game.layer.geological.resources
+// jclass GeologicalResource extends Object
+// jfield GeologicalResource total initTotal
+var GeologicalResource__sinit: Int64 = 0;
+function GeologicalResource__clinit(): Int64 {
+    if GeologicalResource__sinit != 0 {
+        return 0;
+    }
+    GeologicalResource__sinit = 1;
+    Object__clinit();
+    return 0;
+}
+function GeologicalResource__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function GeologicalResource__init_1(v_this: Int64, p_initTotal: Int64): Int64 {
+    var l_initTotal: Int64 = p_initTotal;
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    GeologicalResource__initFields(v_this);
+    GeologicalResource__uset_initTotal(v_this, l_initTotal);
+    jm_init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function GeologicalResource__new_1(p_initTotal: Int64): Int64 {
+    GeologicalResource__clinit();
+    var v_this: Int64 = jnew(jcid_GeologicalResource, jsize_GeologicalResource);
+    GeologicalResource__init_1(v_this, p_initTotal);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function GeologicalResource__m_init_0(v_this: Int64): Int64 {
+    jm_setTotal_1__hI(v_this, GeologicalResource__uget_initTotal(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function GeologicalResource__m_add_1__pI(v_this: Int64, p_value: Int64): Int64 {
+    var l_value: Int64 = p_value;
+    var l_max: Int64 = Integer__sget_MAX_VALUE();
+    if ji(jm_getTotal_0(v_this) + l_value) > l_max {
+        jm_setTotal_1__hI(v_this, l_max);
+        if jexc != 0 {
+            return 0;
+        }
+    } else {
+        jm_setTotal_1__hI(v_this, ji(jm_getTotal_0(v_this) + l_value));
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    return 0;
+}
+function GeologicalResource__m_remove_1__pI(v_this: Int64, p_value: Int64): Int64 {
+    var l_value: Int64 = p_value;
+    if ji(jm_getTotal_0(v_this) - l_value) < 0 {
+        jm_setTotal_1__hI(v_this, 0);
+        if jexc != 0 {
+            return 0;
+        }
+    } else {
+        jm_setTotal_1__hI(v_this, ji(jm_getTotal_0(v_this) - l_value));
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    return 0;
+}
+function GeologicalResource__m_getTotal_0(v_this: Int64): Int64 {
+    return GeologicalResource__uget_total(v_this);
+}
+function GeologicalResource__m_setTotal_1__pI(v_this: Int64, p_total: Int64): Int64 {
+    var l_total: Int64 = p_total;
+    GeologicalResource__uset_total(v_this, l_total);
+    return 0;
+}
+

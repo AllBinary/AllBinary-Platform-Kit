@@ -1,0 +1,83 @@
+// jpackage org.allbinary.media.image.cache
+// jclass BufferedImagePoolSingleton extends Object
+var BufferedImagePoolSingleton__sinit: Int64 = 0;
+var BufferedImagePoolSingleton__sv_poolInterface: Int64 = 0;
+function BufferedImagePoolSingleton__sget_poolInterface(): Int64 {
+    BufferedImagePoolSingleton__clinit();
+    return BufferedImagePoolSingleton__sv_poolInterface;
+}
+function BufferedImagePoolSingleton__sset_poolInterface(v_v: Int64): Int64 {
+    BufferedImagePoolSingleton__clinit();
+    BufferedImagePoolSingleton__sv_poolInterface = v_v;
+    return v_v;
+}
+function BufferedImagePoolSingleton__clinit(): Int64 {
+    if BufferedImagePoolSingleton__sinit != 0 {
+        return 0;
+    }
+    BufferedImagePoolSingleton__sinit = 1;
+    Object__clinit();
+    BufferedImagePoolSingleton__sv_poolInterface = 0;
+    var l_logUtil: Int64 = LogUtil__s_getInstance_0();
+    if jexc != 0 {
+        return 0;
+    }
+    var l_commonStrings: Int64 = CommonStrings__s_getInstance_0();
+    if jexc != 0 {
+        return 0;
+    }
+    var l_STATIC_BLOCK: Int64 = jr_str(jr_lit("Static Block"));
+    var l_instance: Int64 = jr_str(jr_lit("BufferedImagePoolSingleton"));
+    while true {
+        jm_putF_3__hSSS(l_logUtil, jgetf_START(l_commonStrings), l_instance, l_STATIC_BLOCK);
+        if jexc != 0 {
+            break;
+        }
+        BufferedImagePoolSingleton__sset_poolInterface(PoolInterfaceFactory__s_getInstance_3__hOUU(BufferedImageCacheableFactory__new_0(), jgetf_VECTOR_POOL(PoolTypeFactory__s_getInstance_0()), jgetf_MAX_TIME_THOUSAND_MAX(CachePolicyFactory__s_getInstance_0())));
+        if jexc != 0 {
+            break;
+        }
+        jm_putF_3__hSSS(l_logUtil, jgetf_END(l_commonStrings), l_instance, l_STATIC_BLOCK);
+        if jexc != 0 {
+            break;
+        }
+        break;
+    }
+    if jexc != 0 && jr_catch(jcid_Exception) {
+        var l_e: Int64 = jexc;
+        jexc = 0;
+        jm_put_4__hSSSU(l_logUtil, jgetf_EXCEPTION(l_commonStrings), l_instance, l_STATIC_BLOCK, l_e);
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function BufferedImagePoolSingleton__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function BufferedImagePoolSingleton__init_0(v_this: Int64): Int64 {
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    BufferedImagePoolSingleton__initFields(v_this);
+    return 0;
+}
+function BufferedImagePoolSingleton__new_0(): Int64 {
+    BufferedImagePoolSingleton__clinit();
+    var v_this: Int64 = jnew(jcid_BufferedImagePoolSingleton, jsize_BufferedImagePoolSingleton);
+    BufferedImagePoolSingleton__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function BufferedImagePoolSingleton__s_getInstance_0(): Int64 {
+    BufferedImagePoolSingleton__clinit();
+    return BufferedImagePoolSingleton__sget_poolInterface();
+}
+

@@ -1,0 +1,46 @@
+// jpackage admin.taghelpers
+// jclass PaymentProcessHelper extends TagHelper
+// jfield PaymentProcessHelper paymentProcessorComponent
+var PaymentProcessHelper__sinit: Int64 = 0;
+function PaymentProcessHelper__clinit(): Int64 {
+    if PaymentProcessHelper__sinit != 0 {
+        return 0;
+    }
+    PaymentProcessHelper__sinit = 1;
+    TagHelper__clinit();
+    return 0;
+}
+function PaymentProcessHelper__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function PaymentProcessHelper__init_2(v_this: Int64, p_propertiesHashMap: Int64, p_pageContext: Int64): Int64 {
+    var l_propertiesHashMap: Int64 = p_propertiesHashMap;
+    var l_pageContext: Int64 = p_pageContext;
+    TagHelper__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    PaymentProcessHelper__initFields(v_this);
+    var l_transformInfoInterface: Int64 = TransformInfoHttpFactory__s_getInstance_2__hOO(l_propertiesHashMap, l_pageContext);
+    if jexc != 0 {
+        return 0;
+    }
+    PaymentProcessHelper__uset_paymentProcessorComponent(v_this, PaymentProcessorComponent__new_1(l_transformInfoInterface));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function PaymentProcessHelper__new_2(p_propertiesHashMap: Int64, p_pageContext: Int64): Int64 {
+    PaymentProcessHelper__clinit();
+    var v_this: Int64 = jnew(jcid_PaymentProcessHelper, jsize_PaymentProcessHelper);
+    PaymentProcessHelper__init_2(v_this, p_propertiesHashMap, p_pageContext);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function PaymentProcessHelper__m_process_0(v_this: Int64): Int64 {
+    return jm_view_0(PaymentProcessHelper__uget_paymentProcessorComponent(v_this));
+}
+

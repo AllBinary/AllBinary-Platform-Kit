@@ -1,0 +1,133 @@
+// jpackage org.allbinary.media.image.comparison.motion
+// jclass SaveMotionRectanglesResultsWorker extends Object implements MotionRectanglesResultsListener
+// jfield SaveMotionRectanglesResultsWorker logUtil commonStrings running motionRectanglesVector
+var SaveMotionRectanglesResultsWorker__sinit: Int64 = 0;
+function SaveMotionRectanglesResultsWorker__clinit(): Int64 {
+    if SaveMotionRectanglesResultsWorker__sinit != 0 {
+        return 0;
+    }
+    SaveMotionRectanglesResultsWorker__sinit = 1;
+    Object__clinit();
+    return 0;
+}
+function SaveMotionRectanglesResultsWorker__initFields(v_this: Int64): Int64 {
+    SaveMotionRectanglesResultsWorker__uset_logUtil(v_this, LogUtil__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    SaveMotionRectanglesResultsWorker__uset_commonStrings(v_this, CommonStrings__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function SaveMotionRectanglesResultsWorker__init_0(v_this: Int64): Int64 {
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    SaveMotionRectanglesResultsWorker__initFields(v_this);
+    SaveMotionRectanglesResultsWorker__uset_motionRectanglesVector(v_this, BasicArrayListD__new_0());
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function SaveMotionRectanglesResultsWorker__new_0(): Int64 {
+    SaveMotionRectanglesResultsWorker__clinit();
+    var v_this: Int64 = jnew(jcid_SaveMotionRectanglesResultsWorker, jsize_SaveMotionRectanglesResultsWorker);
+    SaveMotionRectanglesResultsWorker__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function SaveMotionRectanglesResultsWorker__m_getMotionRectanglesVector_0(v_this: Int64): Int64 {
+    return SaveMotionRectanglesResultsWorker__uget_motionRectanglesVector(v_this);
+}
+function SaveMotionRectanglesResultsWorker__m_onMotionRectanglesImageComparisonResultsEvent_1__pO(v_this: Int64, p_motionRectanglesResultsEvent: Int64): Int64 {
+    var l_motionRectanglesResultsEvent: Int64 = p_motionRectanglesResultsEvent;
+    jm_add_1__hO(jm_getMotionRectanglesVector_0(v_this), l_motionRectanglesResultsEvent);
+    if jexc != 0 {
+        return 0;
+    }
+    jm_run_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function SaveMotionRectanglesResultsWorker__m_onEvent_1__pO(v_this: Int64, p_allBinaryEventObject: Int64): Int64 {
+    var l_allBinaryEventObject: Int64 = p_allBinaryEventObject;
+    jm_onMotionRectanglesImageComparisonResultsEvent_1__hO(v_this, l_allBinaryEventObject);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function SaveMotionRectanglesResultsWorker__m_isRunning_0(v_this: Int64): Int64 {
+    return SaveMotionRectanglesResultsWorker__uget_running(v_this);
+}
+function SaveMotionRectanglesResultsWorker__m_setRunning_1__pZ(v_this: Int64, p_running: Int64): Int64 {
+    var l_running: Int64 = p_running;
+    SaveMotionRectanglesResultsWorker__uset_running(v_this, l_running);
+    return 0;
+}
+function SaveMotionRectanglesResultsWorker__m_run_0(v_this: Int64): Int64 {
+    while true {
+        jm_putF_3__hSOS(SaveMotionRectanglesResultsWorker__uget_logUtil(v_this), jgetf_START(SaveMotionRectanglesResultsWorker__uget_commonStrings(v_this)), v_this, jgetf_RUN(SaveMotionRectanglesResultsWorker__uget_commonStrings(v_this)));
+        if jexc != 0 {
+            break;
+        }
+        jm_setRunning_1__hZ(v_this, 1);
+        if jexc != 0 {
+            break;
+        }
+        var l_timeHelper: Int64 = TimeDelayHelper__new_1(1000);
+        if jexc != 0 {
+            break;
+        }
+        jm_setStartTimeTNT_0(l_timeHelper);
+        if jexc != 0 {
+            break;
+        }
+        var l_motionRectanglesResultsEvent: Int64 = jm_get_1__hI(jm_getMotionRectanglesVector_0(v_this), 0);
+        if jexc != 0 {
+            break;
+        }
+        var l_motionRectangles: Int64 = jm_getMotionRectangles_0(l_motionRectanglesResultsEvent);
+        if jexc != 0 {
+            break;
+        }
+        jm_save_2__hOU(MotionRectanglesImageInputOutput__new_0(), l_motionRectangles, jm_getFrame_0(l_motionRectanglesResultsEvent));
+        if jexc != 0 {
+            break;
+        }
+        jm_remove_1__hO(jm_getMotionRectanglesVector_0(v_this), l_motionRectangles);
+        if jexc != 0 {
+            break;
+        }
+        jm_putF_3__hSOS(SaveMotionRectanglesResultsWorker__uget_logUtil(v_this), jr_concat(jgetf_ELAPSED(CommonLabels__s_getInstance_0()), jr_strOfLong(jm_getElapsedTNT_0(l_timeHelper))), v_this, jgetf_RUN(SaveMotionRectanglesResultsWorker__uget_commonStrings(v_this)));
+        if jexc != 0 {
+            break;
+        }
+        jm_putF_3__hSOS(SaveMotionRectanglesResultsWorker__uget_logUtil(v_this), jgetf_END(SaveMotionRectanglesResultsWorker__uget_commonStrings(v_this)), v_this, jgetf_RUN(SaveMotionRectanglesResultsWorker__uget_commonStrings(v_this)));
+        if jexc != 0 {
+            break;
+        }
+        break;
+    }
+    if jexc != 0 && jr_catch(jcid_Exception) {
+        var l_e: Int64 = jexc;
+        jexc = 0;
+        jm_put_4__hSOSU(SaveMotionRectanglesResultsWorker__uget_logUtil(v_this), jgetf_EXCEPTION(SaveMotionRectanglesResultsWorker__uget_commonStrings(v_this)), v_this, jgetf_RUN(SaveMotionRectanglesResultsWorker__uget_commonStrings(v_this)), l_e);
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+

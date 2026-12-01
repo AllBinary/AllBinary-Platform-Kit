@@ -1,0 +1,288 @@
+// jpackage org.allbinary.media.image
+// jclass ImagesRatioUtil extends Object
+// jfield ImagesRatioUtil logUtil imageUtil
+var ImagesRatioUtil__sinit: Int64 = 0;
+var ImagesRatioUtil__sv_instance: Int64 = 0;
+function ImagesRatioUtil__sget_instance(): Int64 {
+    ImagesRatioUtil__clinit();
+    return ImagesRatioUtil__sv_instance;
+}
+function ImagesRatioUtil__sset_instance(v_v: Int64): Int64 {
+    ImagesRatioUtil__clinit();
+    ImagesRatioUtil__sv_instance = v_v;
+    return v_v;
+}
+function ImagesRatioUtil__clinit(): Int64 {
+    if ImagesRatioUtil__sinit != 0 {
+        return 0;
+    }
+    ImagesRatioUtil__sinit = 1;
+    Object__clinit();
+    ImagesRatioUtil__sv_instance = ImagesRatioUtil__new_0();
+    return 0;
+}
+function ImagesRatioUtil__initFields(v_this: Int64): Int64 {
+    ImagesRatioUtil__uset_logUtil(v_this, LogUtil__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    ImagesRatioUtil__uset_imageUtil(v_this, ImageUtil__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function ImagesRatioUtil__s_getInstance_0(): Int64 {
+    ImagesRatioUtil__clinit();
+    return ImagesRatioUtil__sget_instance();
+}
+function ImagesRatioUtil__init_0(v_this: Int64): Int64 {
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    ImagesRatioUtil__initFields(v_this);
+    return 0;
+}
+function ImagesRatioUtil__new_0(): Int64 {
+    ImagesRatioUtil__clinit();
+    var v_this: Int64 = jnew(jcid_ImagesRatioUtil, jsize_ImagesRatioUtil);
+    ImagesRatioUtil__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function ImagesRatioUtil__m_isEqual_2__pAI(v_this: Int64, p_bufferedImageArray: Int64, p_totalImages: Int64): Int64 {
+    var l_bufferedImageArray: Int64 = p_bufferedImageArray;
+    var l_totalImages: Int64 = p_totalImages;
+    var l_end: Int64 = l_totalImages;
+    if jr_alen(l_bufferedImageArray) < l_totalImages {
+        l_end = jr_alen(l_bufferedImageArray);
+    }
+    var l_ratio: Int64 = jd(jf(jl2d(jm_getWidth_0(jr_aget(l_bufferedImageArray, 0)))) / jf(jl2d(jm_getHeight_0(jr_aget(l_bufferedImageArray, 0)))));
+    if jexc != 0 {
+        return 0;
+    }
+    {
+        var l_index: Int64 = 1;
+        var v_jfirst_N69540: Bool = true;
+        while true {
+            if !v_jfirst_N69540 {
+                l_index = ji(l_index + 1);
+            }
+            v_jfirst_N69540 = false;
+            if !(l_index < l_end) {
+                break;
+            }
+            if jf(l_ratio) != jf(jd(jf(jl2d(jm_getWidth_0(jr_aget(l_bufferedImageArray, l_index)))) / jf(jl2d(jm_getHeight_0(jr_aget(l_bufferedImageArray, l_index)))))) {
+                return 0;
+            }
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 1;
+}
+function ImagesRatioUtil__m_getAverage_2__pAI(v_this: Int64, p_bufferedImageArray: Int64, p_totalImages: Int64): Int64 {
+    var l_bufferedImageArray: Int64 = p_bufferedImageArray;
+    var l_totalImages: Int64 = p_totalImages;
+    var l_ratio: Int64 = jd(0.0);
+    var l_end: Int64 = l_totalImages;
+    if jr_alen(l_bufferedImageArray) < l_totalImages {
+        l_end = jr_alen(l_bufferedImageArray);
+    }
+    {
+        var l_index: Int64 = 0;
+        var v_jfirst_N69929: Bool = true;
+        while true {
+            if !v_jfirst_N69929 {
+                l_index = ji(l_index + 1);
+            }
+            v_jfirst_N69929 = false;
+            if !(l_index < l_end) {
+                break;
+            }
+            l_ratio = jd(jf(l_ratio) + jf(jd(jf(jl2d(jm_getWidth_0(jr_aget(l_bufferedImageArray, l_index)))) / jf(jl2d(jm_getHeight_0(jr_aget(l_bufferedImageArray, l_index)))))));
+            if jexc != 0 {
+                break;
+            }
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return jd(jf(l_ratio) / jf(jl2d(l_end)));
+}
+function ImagesRatioUtil__m_fudge_2__pOD(v_this: Int64, p_bufferedImage: Int64, p_ratio: Int64): Int64 {
+    var l_bufferedImage: Int64 = p_bufferedImage;
+    var l_ratio: Int64 = p_ratio;
+    var l_imageRatio: Int64 = jd(jf(jl2d(jm_getWidth_0(l_bufferedImage))) / jf(jl2d(jm_getHeight_0(l_bufferedImage))));
+    if jexc != 0 {
+        return 0;
+    }
+    var l_point: Int64 = Point__new_0();
+    if jexc != 0 {
+        return 0;
+    }
+    var l_newHeight: Int64 = jm_getHeight_0(l_bufferedImage);
+    if jexc != 0 {
+        return 0;
+    }
+    var l_newWidth: Int64 = jm_getWidth_0(l_bufferedImage);
+    if jexc != 0 {
+        return 0;
+    }
+    if jf(l_ratio) > jf(l_imageRatio) {
+        l_newWidth = jr_d2i(jd(jf(jl2d(jm_getHeight_0(l_bufferedImage))) * jf(l_ratio)));
+        if jexc != 0 {
+            return 0;
+        }
+        jsetf_x(l_point, jidiv(ji(l_newWidth - jm_getWidth_0(l_bufferedImage)), 2));
+        if jexc != 0 {
+            return 0;
+        }
+    } else {
+        l_newHeight = jr_d2i(jd(jf(jl2d(jm_getWidth_0(l_bufferedImage))) / jf(l_ratio)));
+        if jexc != 0 {
+            return 0;
+        }
+        jsetf_y(l_point, jidiv(ji(l_newHeight - jm_getHeight_0(l_bufferedImage)), 2));
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    var l_commonLabels: Int64 = CommonLabels__s_getInstance_0();
+    if jexc != 0 {
+        return 0;
+    }
+    jm_putF_3__hSOS(ImagesRatioUtil__uget_logUtil(v_this), jr_concat(jr_concat(jr_concat(jr_concat(jr_concat(jr_concat(jr_concat(jr_concat(jr_concat(jgetf_WIDTH_LABEL(l_commonLabels), jr_strOfLong(jm_getWidth_0(l_bufferedImage))), jr_str(jr_lit(" newWidth: "))), jr_strOfLong(l_newWidth)), jgetf_HEIGHT_LABEL(l_commonLabels)), jr_strOfLong(jm_getHeight_0(l_bufferedImage))), jr_str(jr_lit(" newHeight: "))), jr_strOfLong(l_newHeight)), jr_str(jr_lit(" needed ratio: "))), jr_strOfDouble(jd(jf(jl2d(l_newWidth)) / jf(jl2d(l_newHeight))))), v_this, jr_str(jr_lit("fudge")));
+    if jexc != 0 {
+        return 0;
+    }
+    var l_newBufferedImage: Int64 = jm_create_2__hII(ImagesRatioUtil__uget_imageUtil(v_this), l_newWidth, l_newHeight);
+    if jexc != 0 {
+        return 0;
+    }
+    var l_g: Int64 = jm_createGraphics_0(l_newBufferedImage);
+    if jexc != 0 {
+        return 0;
+    }
+    if jgetf_x(l_point) > 0 {
+        var l_firstColumnBufferedImage: Int64 = jm_getSubimage_4__hIIII(l_bufferedImage, 0, 0, 1, jm_getHeight_0(l_bufferedImage));
+        if jexc != 0 {
+            return 0;
+        }
+        var l_lastColumnBufferedImage: Int64 = jm_getSubimage_4__hIIII(l_bufferedImage, ji(jm_getWidth_0(l_bufferedImage) - 1), 0, 1, jm_getHeight_0(l_bufferedImage));
+        if jexc != 0 {
+            return 0;
+        }
+        jm_putF_3__hSOS(ImagesRatioUtil__uget_logUtil(v_this), jr_str(jr_lit("Draw some columns to fill in gap")), v_this, jr_str(jr_lit("fudge")));
+        if jexc != 0 {
+            return 0;
+        }
+        {
+            var l_index: Int64 = 0;
+            var v_jfirst_N71318: Bool = true;
+            while true {
+                if !v_jfirst_N71318 {
+                    l_index = ji(l_index + 1);
+                }
+                v_jfirst_N71318 = false;
+                if !(l_index < jgetf_x(l_point)) {
+                    break;
+                }
+                jm_drawImage_4__hOIIN(l_g, l_firstColumnBufferedImage, l_index, 0, 0);
+                if jexc != 0 {
+                    break;
+                }
+                jm_drawImage_4__hOIIN(l_g, l_lastColumnBufferedImage, ji(l_newWidth - l_index), 0, 0);
+                if jexc != 0 {
+                    break;
+                }
+            }
+        }
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    if jgetf_y(l_point) > 0 {
+        var l_firstRowBufferedImage: Int64 = jm_getSubimage_4__hIIII(l_bufferedImage, 0, 0, jm_getWidth_0(l_bufferedImage), 1);
+        if jexc != 0 {
+            return 0;
+        }
+        var l_lastRowBufferedImage: Int64 = jm_getSubimage_4__hIIII(l_bufferedImage, 0, ji(jm_getHeight_0(l_bufferedImage) - 1), jm_getWidth_0(l_bufferedImage), 1);
+        if jexc != 0 {
+            return 0;
+        }
+        jm_putF_3__hSOS(ImagesRatioUtil__uget_logUtil(v_this), jr_str(jr_lit("Draw some rows to fill in gap")), v_this, jr_str(jr_lit("fudge")));
+        if jexc != 0 {
+            return 0;
+        }
+        {
+            var l_index_d1: Int64 = 0;
+            var v_jfirst_N71759: Bool = true;
+            while true {
+                if !v_jfirst_N71759 {
+                    l_index_d1 = ji(l_index_d1 + 1);
+                }
+                v_jfirst_N71759 = false;
+                if !(l_index_d1 < jgetf_y(l_point)) {
+                    break;
+                }
+                jm_drawImage_4__hOIIN(l_g, l_firstRowBufferedImage, 0, l_index_d1, 0);
+                if jexc != 0 {
+                    break;
+                }
+                jm_drawImage_4__hOIIN(l_g, l_lastRowBufferedImage, 0, ji(l_newHeight - l_index_d1), 0);
+                if jexc != 0 {
+                    break;
+                }
+            }
+        }
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    jm_drawImage_6__hOIIIIN(l_g, l_bufferedImage, jgetf_x(l_point), jgetf_y(l_point), jm_getWidth_0(l_bufferedImage), jm_getHeight_0(l_bufferedImage), 0);
+    if jexc != 0 {
+        return 0;
+    }
+    return l_newBufferedImage;
+}
+function ImagesRatioUtil__m_fudge_3__pAID(v_this: Int64, p_bufferedImageArray: Int64, p_totalImages: Int64, p_ratio: Int64): Int64 {
+    var l_bufferedImageArray: Int64 = p_bufferedImageArray;
+    var l_totalImages: Int64 = p_totalImages;
+    var l_ratio: Int64 = p_ratio;
+    var l_end: Int64 = l_totalImages;
+    if jr_alen(l_bufferedImageArray) < l_totalImages {
+        l_end = jr_alen(l_bufferedImageArray);
+    }
+    var l_fudgedBufferedImageArray: Int64 = jr_newArray(l_end);
+    if jexc != 0 {
+        return 0;
+    }
+    {
+        var l_index: Int64 = 0;
+        var v_jfirst_N72304: Bool = true;
+        while true {
+            if !v_jfirst_N72304 {
+                l_index = ji(l_index + 1);
+            }
+            v_jfirst_N72304 = false;
+            if !(l_index < l_end) {
+                break;
+            }
+            jr_aset(l_fudgedBufferedImageArray, l_index, ImagesRatioUtil__u_fudge_2__hOD(v_this, jr_aget(l_bufferedImageArray, l_index), l_ratio));
+            if jexc != 0 {
+                break;
+            }
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return l_fudgedBufferedImageArray;
+}
+

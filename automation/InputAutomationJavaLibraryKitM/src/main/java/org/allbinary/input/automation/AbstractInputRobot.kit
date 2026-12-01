@@ -1,0 +1,97 @@
+// jpackage org.allbinary.input.automation
+// jclass AbstractInputRobot extends Object
+// jfield AbstractInputRobot logUtil helpSet
+var AbstractInputRobot__sinit: Int64 = 0;
+function AbstractInputRobot__clinit(): Int64 {
+    if AbstractInputRobot__sinit != 0 {
+        return 0;
+    }
+    AbstractInputRobot__sinit = 1;
+    Object__clinit();
+    return 0;
+}
+function AbstractInputRobot__initFields(v_this: Int64): Int64 {
+    AbstractInputRobot__uset_logUtil(v_this, LogUtil__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function AbstractInputRobot__init_1(v_this: Int64, p_helpSet: Int64): Int64 {
+    var l_helpSet: Int64 = p_helpSet;
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    AbstractInputRobot__initFields(v_this);
+    jm_setHelpSet_1__hO(v_this, l_helpSet);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function AbstractInputRobot__new_1(p_helpSet: Int64): Int64 {
+    AbstractInputRobot__clinit();
+    var v_this: Int64 = jnew(jcid_AbstractInputRobot, jsize_AbstractInputRobot);
+    AbstractInputRobot__init_1(v_this, p_helpSet);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function AbstractInputRobot__m_getHelpSet_0(v_this: Int64): Int64 {
+    return AbstractInputRobot__uget_helpSet(v_this);
+}
+function AbstractInputRobot__m_mouseMove_1__pO(v_this: Int64, p_point: Int64): Int64 {
+    var l_point: Int64 = p_point;
+    jm_mouseMove_2__hII(v_this, jgetf_x(l_point), jgetf_y(l_point));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_putF_3__hSOS(AbstractInputRobot__uget_logUtil(v_this), jr_concat(jr_concat(jr_concat(jr_str(jr_lit("Moved Mouse To: x: ")), jr_strOfLong(jgetf_x(l_point))), jr_str(jr_lit(" y: "))), jr_strOfLong(jgetf_y(l_point))), v_this, jr_str(jr_lit("moveMouse")));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function AbstractInputRobot__m_mouseMoveToTarget_3__pOOO(v_this: Int64, p_rectangle: Int64, p_x: Int64, p_y: Int64): Int64 {
+    var l_rectangle: Int64 = p_rectangle;
+    var l_x: Int64 = p_x;
+    var l_y: Int64 = p_y;
+    var l_point: Int64 = PointHelper__s_getCenterPoint_1__hO(l_rectangle);
+    if jexc != 0 {
+        return 0;
+    }
+    jm_mouseMove_2__hUU(v_this, jladd(jgetf_x(l_point), l_x), jladd(jgetf_y(l_point), l_y));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_putF_3__hSOS(AbstractInputRobot__uget_logUtil(v_this), jr_concat(jr_concat(jr_concat(jr_concat(jr_concat(jr_str(jr_lit("Moved Mouse To: x: ")), jr_strOfLong(jgetf_x(l_point))), jr_str(jr_lit(" y: "))), jr_strOfLong(jgetf_y(l_point))), jr_str(jr_lit(" in the middle of: "))), jr_strOf(l_rectangle)), v_this, jr_str(jr_lit("moveMouseToTarget")));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function AbstractInputRobot__m_mouseMoveToTarget_1__pO(v_this: Int64, p_rectangle: Int64): Int64 {
+    var l_rectangle: Int64 = p_rectangle;
+    jm_mouseMoveToTarget_3__hOII(v_this, l_rectangle, 0, 0);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function AbstractInputRobot__m_mouseMove_2__pOO(v_this: Int64, p_x: Int64, p_y: Int64): Int64 {
+    var l_x: Int64 = p_x;
+    var l_y: Int64 = p_y;
+    jthrow(RuntimeException__new_0());
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function AbstractInputRobot__m_setHelpSet_1__pO(v_this: Int64, p_helpSet: Int64): Int64 {
+    var l_helpSet: Int64 = p_helpSet;
+    AbstractInputRobot__uset_helpSet(v_this, l_helpSet);
+    return 0;
+}
+

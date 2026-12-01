@@ -1,0 +1,68 @@
+// jpackage org.allbinary.logic.communication.smtp.configuration.user.event
+// jclass UserEmailEventConfigurationMapping extends Object implements TableMappingInterface
+// jfield UserEmailEventConfigurationMapping userEmailEventConfigurationInterface
+var UserEmailEventConfigurationMapping__sinit: Int64 = 0;
+function UserEmailEventConfigurationMapping__clinit(): Int64 {
+    if UserEmailEventConfigurationMapping__sinit != 0 {
+        return 0;
+    }
+    UserEmailEventConfigurationMapping__sinit = 1;
+    Object__clinit();
+    return 0;
+}
+function UserEmailEventConfigurationMapping__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function UserEmailEventConfigurationMapping__init_1(v_this: Int64, p_userEmailEventConfigurationInterface: Int64): Int64 {
+    var l_userEmailEventConfigurationInterface: Int64 = p_userEmailEventConfigurationInterface;
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    UserEmailEventConfigurationMapping__initFields(v_this);
+    UserEmailEventConfigurationMapping__uset_userEmailEventConfigurationInterface(v_this, l_userEmailEventConfigurationInterface);
+    return 0;
+}
+function UserEmailEventConfigurationMapping__new_1(p_userEmailEventConfigurationInterface: Int64): Int64 {
+    UserEmailEventConfigurationMapping__clinit();
+    var v_this: Int64 = jnew(jcid_UserEmailEventConfigurationMapping, jsize_UserEmailEventConfigurationMapping);
+    UserEmailEventConfigurationMapping__init_1(v_this, p_userEmailEventConfigurationInterface);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function UserEmailEventConfigurationMapping__m_toHashMap_0(v_this: Int64): Int64 {
+    var l_hashMap: Int64 = jm_createHashMap_0(StdUtil__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    jm_put_2__hSS(l_hashMap, UserEmailEventConfigurationData__sget_NAME(), jm_getName_0(UserEmailEventConfigurationMapping__uget_userEmailEventConfigurationInterface(v_this)));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_put_2__hSS(l_hashMap, UserEmailEventConfigurationData__sget_LISTENER_CLASSPATH(), jm_getEventListenerClassPath_0(UserEmailEventConfigurationMapping__uget_userEmailEventConfigurationInterface(v_this)));
+    if jexc != 0 {
+        return 0;
+    }
+    return l_hashMap;
+}
+function UserEmailEventConfigurationMapping__m_getKey_0(v_this: Int64): Int64 {
+    return UserEmailEventConfigurationData__sget_NAME();
+}
+function UserEmailEventConfigurationMapping__m_toVector_0(v_this: Int64): Int64 {
+    var l_vector: Int64 = BasicArrayListD__new_0();
+    if jexc != 0 {
+        return 0;
+    }
+    jm_add_1__hS(l_vector, jm_getName_0(UserEmailEventConfigurationMapping__uget_userEmailEventConfigurationInterface(v_this)));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_add_1__hS(l_vector, jm_getEventListenerClassPath_0(UserEmailEventConfigurationMapping__uget_userEmailEventConfigurationInterface(v_this)));
+    if jexc != 0 {
+        return 0;
+    }
+    return l_vector;
+}
+

@@ -1,0 +1,122 @@
+// jpackage org.allbinary.logic.io.file.directory
+// jclass DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor extends IncludeFileExtensionsBooleanFileVisitor
+// jfield DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor trackedStrings gitProcessHelper includesString
+var DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor__sinit: Int64 = 0;
+function DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor__clinit(): Int64 {
+    if DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor__sinit != 0 {
+        return 0;
+    }
+    DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor__sinit = 1;
+    IncludeFileExtensionsBooleanFileVisitor__clinit();
+    return 0;
+}
+function DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor__initFields(v_this: Int64): Int64 {
+    DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor__uset_trackedStrings(v_this, TrackedStrings__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor__uset_gitProcessHelper(v_this, GitProcessHelper__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor__init_1(v_this: Int64, p_filterStringBasicArrayList: Int64): Int64 {
+    var l_filterStringBasicArrayList: Int64 = p_filterStringBasicArrayList;
+    IncludeFileExtensionsBooleanFileVisitor__init_1(v_this, l_filterStringBasicArrayList);
+    if jexc != 0 {
+        return 0;
+    }
+    DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor__initFields(v_this);
+    DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor__uset_includesString(v_this, 0);
+    return 0;
+}
+function DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor__new_1(p_filterStringBasicArrayList: Int64): Int64 {
+    DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor__clinit();
+    var v_this: Int64 = jnew(jcid_DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor, jsize_DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor);
+    DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor__init_1(v_this, p_filterStringBasicArrayList);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor__init_2(v_this: Int64, p_filterStringBasicArrayList: Int64, p_includesString: Int64): Int64 {
+    var l_filterStringBasicArrayList: Int64 = p_filterStringBasicArrayList;
+    var l_includesString: Int64 = p_includesString;
+    IncludeFileExtensionsBooleanFileVisitor__init_1(v_this, l_filterStringBasicArrayList);
+    if jexc != 0 {
+        return 0;
+    }
+    DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor__initFields(v_this);
+    DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor__uset_includesString(v_this, l_includesString);
+    return 0;
+}
+function DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor__new_2(p_filterStringBasicArrayList: Int64, p_includesString: Int64): Int64 {
+    DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor__clinit();
+    var v_this: Int64 = jnew(jcid_DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor, jsize_DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor);
+    DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor__init_2(v_this, p_filterStringBasicArrayList, p_includesString);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor__m_visit_1__pO(v_this: Int64, p_file: Int64): Int64 {
+    var l_file: Int64 = p_file;
+    if jt(jm_isDirectory_0(l_file)) {
+        return 1;
+    }
+    if DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor__uget_includesString(v_this) == 0 || jk_ge(jm_indexOf_1__hS(jm_getAbsolutePath_0(l_file), DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor__uget_includesString(v_this)), 0) {
+        return IncludeFileExtensionsBooleanFileVisitor__m_visit_1__hO(v_this, l_file);
+    } else {
+        return 0;
+    }
+    return 0;
+}
+function DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor__m_visit_2__pOS(v_this: Int64, p_file: Int64, p_fileNameString: Int64): Int64 {
+    var l_file: Int64 = p_file;
+    var l_fileNameString: Int64 = p_fileNameString;
+    var l_filePath: Int64 = jm_getPath_0(l_file);
+    if jexc != 0 {
+        return 0;
+    }
+    if jt(IncludeFileExtensionsBooleanFileVisitor__m_visit_2__hOS(v_this, l_file, l_fileNameString)) {
+        if jt(jnot(jb(jt(jm_contains_1__hS(l_filePath, jgetf_APPLICATION(DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor__uget_trackedStrings(v_this)))) || jt(jm_contains_1__hS(l_filePath, jgetf_APP(DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor__uget_trackedStrings(v_this)))) || jt(jm_contains_1__hS(l_filePath, jgetf_HTML_TEMP(DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor__uget_trackedStrings(v_this))))))) {
+            if jt(jnot(jb(jt(jm_contains_1__hS(l_filePath, jgetf_TARGET_PATH_WINDOWS(DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor__uget_trackedStrings(v_this)))) || jt(jm_contains_1__hS(l_filePath, jgetf_TARGET_PATH_UNIX(DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor__uget_trackedStrings(v_this))))))) {
+                if jt(jm_isTracked_1__hO(DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor__uget_gitProcessHelper(v_this), l_file)) {
+                    return 1;
+                } else {
+                }
+            } else {
+            }
+        } else {
+        }
+    }
+    return 0;
+}
+function DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor__s_main_1__pA(p_args: Int64): Int64 {
+    DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor__clinit();
+    var l_args: Int64 = p_args;
+    var l_commonFileStrings: Int64 = CommonDataFileStrings__s_getInstance_0();
+    if jexc != 0 {
+        return 0;
+    }
+    var l_list: Int64 = BasicArrayListD__new_0();
+    if jexc != 0 {
+        return 0;
+    }
+    jm_add_1__hS(l_list, jgetf_JAVA(l_commonFileStrings));
+    if jexc != 0 {
+        return 0;
+    }
+    var l_filePath: Int64 = jr_str(jr_lit("G:~005Cmnt~005Cbc~005Cmydev~005Cgames~005CZeptoRacer~005Cplatform~005Cj2se~005CZeptoRacerStaticPathsJ2SEM~005Ctarget~005Cdependency~005Corg~005Callbinary~005Clogic~005Csystem~005Csecurity~005Clicensing~005CZeptoRacerPCClientInformation.java"));
+    var l_result: Int64 = jm_visit_1__hU(DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor__new_1(l_list), AbFile__s_createAbFileFromRawPath_1__hS(l_filePath));
+    if jexc != 0 {
+        return 0;
+    }
+    jr_println(jr_concat(jr_concat(l_filePath, jr_str(jr_lit(" is Tracked: "))), jr_strOfBool(l_result)));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+

@@ -1,0 +1,64 @@
+// jpackage views.compound
+// jclass CompoundTransform extends AbTransformer
+// jfield CompoundTransform logUtil abeClientInformation
+var CompoundTransform__sinit: Int64 = 0;
+function CompoundTransform__clinit(): Int64 {
+    if CompoundTransform__sinit != 0 {
+        return 0;
+    }
+    CompoundTransform__sinit = 1;
+    AbTransformer__clinit();
+    return 0;
+}
+function CompoundTransform__initFields(v_this: Int64): Int64 {
+    CompoundTransform__uset_logUtil(v_this, LogUtil__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    CompoundTransform__uset_abeClientInformation(v_this, ServiceClientInformationInterfaceFactory__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function CompoundTransform__init_1(v_this: Int64, p_transformInfoInterface: Int64): Int64 {
+    var l_transformInfoInterface: Int64 = p_transformInfoInterface;
+    AbTransformer__init_1(v_this, l_transformInfoInterface);
+    if jexc != 0 {
+        return 0;
+    }
+    CompoundTransform__initFields(v_this);
+    jm_setURIResolver_1__hO(v_this, StoreUriResolver__new_2(jm_getTransformInfoInterface_0(v_this), jm_getURIResolver_0(v_this)));
+    if jexc != 0 {
+        return 0;
+    }
+    var l_objectConfig: Int64 = CompoundContextTransformInfoObjectConfig__new_3(CompoundTransform__uget_abeClientInformation(v_this), jm_getTransformInfoInterface_0(v_this), jm_toXmlDoc_0(jm_getObjectConfigInterface_0(jm_getTransformInfoInterface_0(v_this))));
+    if jexc != 0 {
+        return 0;
+    }
+    if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()))) {
+        jm_putF_3__hSOS(CompoundTransform__uget_logUtil(v_this), jr_concat(jr_str(jr_lit("~000AObjectConfig: ~000A")), jm_toString_0(l_objectConfig)), v_this, jgetf_CONSTRUCTOR(CompoundTransform__uget_commonStrings(v_this)));
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    var l_templateInputStream: Int64 = jm_createInputStream_0(l_objectConfig);
+    if jexc != 0 {
+        return 0;
+    }
+    jm_setInputStream_1__hO(v_this, l_templateInputStream);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function CompoundTransform__new_1(p_transformInfoInterface: Int64): Int64 {
+    CompoundTransform__clinit();
+    var v_this: Int64 = jnew(jcid_CompoundTransform, jsize_CompoundTransform);
+    CompoundTransform__init_1(v_this, p_transformInfoInterface);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+

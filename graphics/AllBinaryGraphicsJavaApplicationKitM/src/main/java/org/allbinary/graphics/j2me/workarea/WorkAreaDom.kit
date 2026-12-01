@@ -1,0 +1,115 @@
+// jpackage org.allbinary.graphics.j2me.workarea
+// jclass WorkAreaDom extends Object
+// jfield WorkAreaDom name canvasNodeList
+var WorkAreaDom__sinit: Int64 = 0;
+var WorkAreaDom__sv_WORKAREA: Int64 = 0;
+function WorkAreaDom__sget_WORKAREA(): Int64 {
+    WorkAreaDom__clinit();
+    return WorkAreaDom__sv_WORKAREA;
+}
+function WorkAreaDom__sset_WORKAREA(v_v: Int64): Int64 {
+    WorkAreaDom__clinit();
+    WorkAreaDom__sv_WORKAREA = v_v;
+    return v_v;
+}
+var WorkAreaDom__sv_NAME: Int64 = 0;
+function WorkAreaDom__sget_NAME(): Int64 {
+    WorkAreaDom__clinit();
+    return WorkAreaDom__sv_NAME;
+}
+function WorkAreaDom__sset_NAME(v_v: Int64): Int64 {
+    WorkAreaDom__clinit();
+    WorkAreaDom__sv_NAME = v_v;
+    return v_v;
+}
+var WorkAreaDom__sv_FRAMES: Int64 = 0;
+function WorkAreaDom__sget_FRAMES(): Int64 {
+    WorkAreaDom__clinit();
+    return WorkAreaDom__sv_FRAMES;
+}
+function WorkAreaDom__sset_FRAMES(v_v: Int64): Int64 {
+    WorkAreaDom__clinit();
+    WorkAreaDom__sv_FRAMES = v_v;
+    return v_v;
+}
+function WorkAreaDom__clinit(): Int64 {
+    if WorkAreaDom__sinit != 0 {
+        return 0;
+    }
+    WorkAreaDom__sinit = 1;
+    Object__clinit();
+    WorkAreaDom__sv_WORKAREA = jr_str(jr_lit("workArea"));
+    WorkAreaDom__sv_NAME = jr_str(jr_lit("name"));
+    WorkAreaDom__sv_FRAMES = jr_str(jr_lit("frames"));
+    return 0;
+}
+function WorkAreaDom__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function WorkAreaDom__init_1(v_this: Int64, p_document: Int64): Int64 {
+    var l_document: Int64 = p_document;
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    WorkAreaDom__initFields(v_this);
+    var l_workAreaNodeList: Int64 = jm_getElementsByTagName_1__hS(l_document, WorkAreaDom__uget_WORKAREA(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    if l_workAreaNodeList != 0 {
+        var l_numberOfworkAreas: Int64 = jm_getLength_0(l_workAreaNodeList);
+        if jexc != 0 {
+            return 0;
+        }
+        if l_numberOfworkAreas == 1 {
+            var l_numberOfNodes: Int64 = jm_getLength_0(l_workAreaNodeList);
+            if jexc != 0 {
+                return 0;
+            }
+            var l_nameNode: Int64 = jm_searchNodeList_2__hSU(DomHelper__s_getInstance_0(), WorkAreaDom__uget_NAME(v_this), jm_getChildNodes_0(jm_item_1__hI(l_workAreaNodeList, 0)));
+            if jexc != 0 {
+                return 0;
+            }
+            var l_nameTextNode: Int64 = jm_getFirstChild_0(l_nameNode);
+            if jexc != 0 {
+                return 0;
+            }
+            WorkAreaDom__uset_name(v_this, jm_getNodeValue_0(l_nameTextNode));
+            if jexc != 0 {
+                return 0;
+            }
+        } else {
+            jthrow(Exception__new_1(jr_concat(jr_str(jr_lit("Wrong Number of WorkAreas: ")), jr_strOfLong(l_numberOfworkAreas))));
+            if jexc != 0 {
+                return 0;
+            }
+        }
+        WorkAreaDom__uset_canvasNodeList(v_this, jm_getChildrenWithoutTextNodes_2__hSU(DomHelper__s_getInstance_0(), WorkAreaDom__sget_FRAMES(), jm_getChildNodes_0(jm_item_1__hI(l_workAreaNodeList, 0))));
+        if jexc != 0 {
+            return 0;
+        }
+    } else {
+        jthrow(Exception__new_1(jr_str(jr_lit("workArea Node Not Found"))));
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    return 0;
+}
+function WorkAreaDom__new_1(p_document: Int64): Int64 {
+    WorkAreaDom__clinit();
+    var v_this: Int64 = jnew(jcid_WorkAreaDom, jsize_WorkAreaDom);
+    WorkAreaDom__init_1(v_this, p_document);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function WorkAreaDom__m_getName_0(v_this: Int64): Int64 {
+    return WorkAreaDom__uget_name(v_this);
+}
+function WorkAreaDom__m_getCanvasNodes_0(v_this: Int64): Int64 {
+    return WorkAreaDom__uget_canvasNodeList(v_this);
+}
+

@@ -1,0 +1,282 @@
+// jpackage org.allbinary.game.input.mapping
+// jclass PersistentInputMapping extends Object
+// jfield PersistentInputMapping logUtil commonStrings enumerationUtil inputMapping inputMappingEventListenerInterface inputPersistance inputMappingEvent
+var PersistentInputMapping__sinit: Int64 = 0;
+var PersistentInputMapping__sv_instance: Int64 = 0;
+function PersistentInputMapping__sget_instance(): Int64 {
+    PersistentInputMapping__clinit();
+    return PersistentInputMapping__sv_instance;
+}
+function PersistentInputMapping__sset_instance(v_v: Int64): Int64 {
+    PersistentInputMapping__clinit();
+    PersistentInputMapping__sv_instance = v_v;
+    return v_v;
+}
+function PersistentInputMapping__clinit(): Int64 {
+    if PersistentInputMapping__sinit != 0 {
+        return 0;
+    }
+    PersistentInputMapping__sinit = 1;
+    Object__clinit();
+    PersistentInputMapping__sv_instance = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0());
+    return 0;
+}
+function PersistentInputMapping__initFields(v_this: Int64): Int64 {
+    PersistentInputMapping__uset_logUtil(v_this, LogUtil__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    PersistentInputMapping__uset_commonStrings(v_this, CommonStrings__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    PersistentInputMapping__uset_enumerationUtil(v_this, EnumerationUtil__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    PersistentInputMapping__uset_inputMapping(v_this, InputToGameKeyMapping__new_0());
+    if jexc != 0 {
+        return 0;
+    }
+    PersistentInputMapping__uset_inputMappingEventListenerInterface(v_this, NullInputMappingEventListener__sget_NULL_INPUT_MAPPING_EVENT_LISTENER());
+    if jexc != 0 {
+        return 0;
+    }
+    PersistentInputMapping__uset_inputMappingEvent(v_this, InputMappingEvent__new_1(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function PersistentInputMapping__s_getNullInstance_0(): Int64 {
+    PersistentInputMapping__clinit();
+    if PersistentInputMapping__sget_instance() == jgetf_NULL_OBJECT(NullUtil__s_getInstance_0()) {
+        PersistentInputMapping__sset_instance(PersistentInputMapping__new_1(jgetf_SAVED_INPUT_CONFIGURATION_RECORD_ID(GamePersistanceStrings__s_getInstance_0())));
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    return PersistentInputMapping__sget_instance();
+}
+function PersistentInputMapping__init_1(v_this: Int64, p_name: Int64): Int64 {
+    var l_name: Int64 = p_name;
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    PersistentInputMapping__initFields(v_this);
+    PersistentInputMapping__uset_inputPersistance(v_this, InputPersistance__new_1(l_name));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function PersistentInputMapping__new_1(p_name: Int64): Int64 {
+    PersistentInputMapping__clinit();
+    var v_this: Int64 = jnew(jcid_PersistentInputMapping, jsize_PersistentInputMapping);
+    PersistentInputMapping__init_1(v_this, p_name);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function PersistentInputMapping__m_getTotalMapped_0(v_this: Int64): Int64 {
+    return jm_size_0(jm_getHashtable_0(jm_getInputMapping_0(v_this)));
+}
+function PersistentInputMapping__m_isDefaultNew_0(v_this: Int64): Int64 {
+    return 0;
+}
+function PersistentInputMapping__m_getDefault_0(v_this: Int64): Int64 {
+    return InputToGameKeyMapping__s_getNullInstance_0();
+}
+function PersistentInputMapping__m_setDefault_1__pO(v_this: Int64, p_abeClientInformation: Int64): Int64 {
+    var l_abeClientInformation: Int64 = p_abeClientInformation;
+    jm_removeAll_0(jm_getInputMapping_0(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_addMapping_1__hO(jm_getInputMapping_0(v_this), jm_getDefault_0(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_save_1__hO(v_this, l_abeClientInformation);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function PersistentInputMapping__m_update_1__pO(v_this: Int64, p_abeClientInformation: Int64): Int64 {
+    var l_abeClientInformation: Int64 = p_abeClientInformation;
+    jm_deleteAll_1__hO(PersistentInputMapping__uget_inputPersistance(v_this), l_abeClientInformation);
+    if jexc != 0 {
+        return 0;
+    }
+    jm_save_1__hO(v_this, l_abeClientInformation);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function PersistentInputMapping__m_save_1__pO(v_this: Int64, p_abeClientInformation: Int64): Int64 {
+    var l_abeClientInformation: Int64 = p_abeClientInformation;
+    jm_save_2__hOU(PersistentInputMapping__uget_inputPersistance(v_this), l_abeClientInformation, jm_getHashtable_0(jm_getInputMapping_0(v_this)));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_setInputToGameKeyMapping_1__hO(PersistentInputMapping__uget_inputMappingEvent(v_this), jm_getInputMapping_0(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    if jm_getInputMappingEventListenerInterface_0(v_this) != 0 {
+        jm_onInputMappingEvent_1__hO(jm_getInputMappingEventListenerInterface_0(v_this), PersistentInputMapping__uget_inputMappingEvent(v_this));
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    return 0;
+}
+function PersistentInputMapping__m_init_1__pO(v_this: Int64, p_abeClientInformation: Int64): Int64 {
+    var l_abeClientInformation: Int64 = p_abeClientInformation;
+    jm_putF_3__hSOS(PersistentInputMapping__uget_logUtil(v_this), jgetf_START(PersistentInputMapping__uget_commonStrings(v_this)), v_this, jgetf_INIT(PersistentInputMapping__uget_commonStrings(v_this)));
+    if jexc != 0 {
+        return 0;
+    }
+    while true {
+        jm_loadAll_1__hO(PersistentInputMapping__uget_inputPersistance(v_this), l_abeClientInformation);
+        if jexc != 0 {
+            break;
+        }
+        break;
+    }
+    if jexc != 0 && jr_catch(jcid_Exception) {
+        var l_e: Int64 = jexc;
+        jexc = 0;
+        PreLogUtil__s_putOE_4__hSOSU(jgetf_EXCEPTION(PersistentInputMapping__uget_commonStrings(v_this)), v_this, jgetf_INIT(PersistentInputMapping__uget_commonStrings(v_this)), l_e);
+        if jexc != 0 {
+            return 0;
+        }
+        jm_deleteRecoreStore_1__hO(PersistentInputMapping__uget_inputPersistance(v_this), l_abeClientInformation);
+        if jexc != 0 {
+            return 0;
+        }
+        jm_setDefault_1__hO(v_this, l_abeClientInformation);
+        if jexc != 0 {
+            return 0;
+        }
+        jm_loadAll_1__hO(PersistentInputMapping__uget_inputPersistance(v_this), l_abeClientInformation);
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    var l_list: Int64 = jm_getList_0(PersistentInputMapping__uget_inputPersistance(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    var l_totalMappedTo: Int64 = 0;
+    var l_size: Int64 = jm_size_0(l_list);
+    if jexc != 0 {
+        return 0;
+    }
+    var l_hashtable: Int64 = 0;
+    var l_enumeration: Int64 = 0;
+    var l_mappedToInput: Int64 = 0;
+    var l_gameActionInput: Int64 = 0;
+    {
+        var l_index: Int64 = 0;
+        var v_jfirst_N72047: Bool = true;
+        while true {
+            if !v_jfirst_N72047 {
+                l_index = ji(l_index + 1);
+            }
+            v_jfirst_N72047 = false;
+            if !(l_index < l_size) {
+                break;
+            }
+            l_hashtable = jr_aget(jgetf_objectArray(l_list), l_index);
+            if jexc != 0 {
+                break;
+            }
+            l_enumeration = jm_keys_0(l_hashtable);
+            if jexc != 0 {
+                break;
+            }
+            while jt(jm_hasMoreElements_1__hO(PersistentInputMapping__uget_enumerationUtil(v_this), l_enumeration)) {
+                l_mappedToInput = jm_nextElement_1__hO(PersistentInputMapping__uget_enumerationUtil(v_this), l_enumeration);
+                if jexc != 0 {
+                    break;
+                }
+                l_gameActionInput = jm_get_1__hO(l_hashtable, l_mappedToInput);
+                if jexc != 0 {
+                    break;
+                }
+                l_totalMappedTo = ji(l_totalMappedTo + 1);
+                jm_add_2__hOO(jm_getInputMapping_0(v_this), l_gameActionInput, l_mappedToInput);
+                if jexc != 0 {
+                    break;
+                }
+            }
+            if jexc != 0 {
+                break;
+            }
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    var l_stringBuffer: Int64 = StringMaker__new_0();
+    if jexc != 0 {
+        return 0;
+    }
+    jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("End - Total Loaded Keys Mapped: ")));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_appendint_1__hI(l_stringBuffer, jm_getTotalMapped_0(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_append_1__hS(l_stringBuffer, jr_str(jr_lit(" to: ")));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_appendint_1__hI(l_stringBuffer, l_totalMappedTo);
+    if jexc != 0 {
+        return 0;
+    }
+    jm_putF_3__hSOS(PersistentInputMapping__uget_logUtil(v_this), jm_toString_0(l_stringBuffer), v_this, jgetf_INIT(PersistentInputMapping__uget_commonStrings(v_this)));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function PersistentInputMapping__m_setInputMappingEventListenerInterface_1__pO(v_this: Int64, p_inputMappingEventListenerInterface: Int64): Int64 {
+    var l_inputMappingEventListenerInterface: Int64 = p_inputMappingEventListenerInterface;
+    PersistentInputMapping__uset_inputMappingEventListenerInterface(v_this, l_inputMappingEventListenerInterface);
+    return 0;
+}
+function PersistentInputMapping__m_getInputMappingEventListenerInterface_0(v_this: Int64): Int64 {
+    return PersistentInputMapping__uget_inputMappingEventListenerInterface(v_this);
+}
+function PersistentInputMapping__m_getInputMapping_0(v_this: Int64): Int64 {
+    return PersistentInputMapping__uget_inputMapping(v_this);
+}
+function PersistentInputMapping__m_isDelete_1__pO(v_this: Int64, p_input: Int64): Int64 {
+    var l_input: Int64 = p_input;
+    jthrow(Exception__new_1(jgetf_NOT_IMPLEMENTED(PersistentInputMapping__uget_commonStrings(v_this))));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function PersistentInputMapping__m_isSystemInput_1__pO(v_this: Int64, p_input: Int64): Int64 {
+    var l_input: Int64 = p_input;
+    jthrow(Exception__new_1(jgetf_NOT_IMPLEMENTED(PersistentInputMapping__uget_commonStrings(v_this))));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+

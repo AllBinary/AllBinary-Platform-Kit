@@ -1,0 +1,53 @@
+// jpackage views.generic.address.billing
+// jclass NewValidationView extends BillingAddressView implements ValidationComponentInterface
+var NewValidationView__sinit: Int64 = 0;
+function NewValidationView__clinit(): Int64 {
+    if NewValidationView__sinit != 0 {
+        return 0;
+    }
+    NewValidationView__sinit = 1;
+    BillingAddressView__clinit();
+    return 0;
+}
+function NewValidationView__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function NewValidationView__init_1(v_this: Int64, p_transformInfoInterface: Int64): Int64 {
+    var l_transformInfoInterface: Int64 = p_transformInfoInterface;
+    BillingAddressView__init_1(v_this, l_transformInfoInterface);
+    if jexc != 0 {
+        return 0;
+    }
+    NewValidationView__initFields(v_this);
+    return 0;
+}
+function NewValidationView__new_1(p_transformInfoInterface: Int64): Int64 {
+    NewValidationView__clinit();
+    var v_this: Int64 = jnew(jcid_NewValidationView, jsize_NewValidationView);
+    NewValidationView__init_1(v_this, p_transformInfoInterface);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function NewValidationView__m_isValid_0(v_this: Int64): Int64 {
+    NewValidationView__uset_streetAddress(v_this, StreetAddress__new_0());
+    if jexc != 0 {
+        return 0;
+    }
+    return 1;
+}
+function NewValidationView__m_validationInfo_0(v_this: Int64): Int64 {
+    return jr_str(jr_lit("Please contact the administrator."));
+}
+function NewValidationView__m_toValidationInfoDoc_0(v_this: Int64): Int64 {
+    return 0;
+}
+function NewValidationView__m_toValidationInfoNode_1__pO(v_this: Int64, p_document: Int64): Int64 {
+    var l_document: Int64 = p_document;
+    return 0;
+}
+function NewValidationView__m_getTransformInfoInterface_0(v_this: Int64): Int64 {
+    return BillingAddressView__m_getTransformInfoInterface_0(v_this);
+}
+

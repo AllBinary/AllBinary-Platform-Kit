@@ -1,0 +1,63 @@
+// jpackage org.allbinary.business.user.commerce.money.payment.types
+// jclass CreditCardTypeFactory extends Object
+// jfield CreditCardTypeFactory VISA MASTERCARD DISCOVER AMERICANEXPRESS
+var CreditCardTypeFactory__sinit: Int64 = 0;
+var CreditCardTypeFactory__sv_instance: Int64 = 0;
+function CreditCardTypeFactory__sget_instance(): Int64 {
+    CreditCardTypeFactory__clinit();
+    return CreditCardTypeFactory__sv_instance;
+}
+function CreditCardTypeFactory__sset_instance(v_v: Int64): Int64 {
+    CreditCardTypeFactory__clinit();
+    CreditCardTypeFactory__sv_instance = v_v;
+    return v_v;
+}
+function CreditCardTypeFactory__clinit(): Int64 {
+    if CreditCardTypeFactory__sinit != 0 {
+        return 0;
+    }
+    CreditCardTypeFactory__sinit = 1;
+    Object__clinit();
+    CreditCardTypeFactory__sv_instance = CreditCardTypeFactory__new_0();
+    return 0;
+}
+function CreditCardTypeFactory__initFields(v_this: Int64): Int64 {
+    CreditCardTypeFactory__uset_VISA(v_this, CreditCardType__new_1(jr_str(jr_lit("Visa"))));
+    if jexc != 0 {
+        return 0;
+    }
+    CreditCardTypeFactory__uset_MASTERCARD(v_this, CreditCardType__new_1(jr_str(jr_lit("MasterCard"))));
+    if jexc != 0 {
+        return 0;
+    }
+    CreditCardTypeFactory__uset_DISCOVER(v_this, CreditCardType__new_1(jr_str(jr_lit("Discover"))));
+    if jexc != 0 {
+        return 0;
+    }
+    CreditCardTypeFactory__uset_AMERICANEXPRESS(v_this, CreditCardType__new_1(jr_str(jr_lit("AMX"))));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function CreditCardTypeFactory__init_0(v_this: Int64): Int64 {
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return CreditCardTypeFactory__initFields(v_this);
+}
+function CreditCardTypeFactory__new_0(): Int64 {
+    CreditCardTypeFactory__clinit();
+    var v_this: Int64 = jnew(jcid_CreditCardTypeFactory, jsize_CreditCardTypeFactory);
+    CreditCardTypeFactory__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function CreditCardTypeFactory__s_getInstance_0(): Int64 {
+    CreditCardTypeFactory__clinit();
+    return CreditCardTypeFactory__sget_instance();
+}
+

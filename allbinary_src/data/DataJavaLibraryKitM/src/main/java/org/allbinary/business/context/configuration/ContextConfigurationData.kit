@@ -1,0 +1,60 @@
+// jpackage org.allbinary.business.context.configuration
+// jclass ContextConfigurationData extends Object
+// jfield ContextConfigurationData NAME UNCRYPTED_EXTENSION ENCRYPTED_EXTENSION
+var ContextConfigurationData__sinit: Int64 = 0;
+var ContextConfigurationData__sv_instance: Int64 = 0;
+function ContextConfigurationData__sget_instance(): Int64 {
+    ContextConfigurationData__clinit();
+    return ContextConfigurationData__sv_instance;
+}
+function ContextConfigurationData__sset_instance(v_v: Int64): Int64 {
+    ContextConfigurationData__clinit();
+    ContextConfigurationData__sv_instance = v_v;
+    return v_v;
+}
+function ContextConfigurationData__clinit(): Int64 {
+    if ContextConfigurationData__sinit != 0 {
+        return 0;
+    }
+    ContextConfigurationData__sinit = 1;
+    Object__clinit();
+    ContextConfigurationData__sv_instance = ContextConfigurationData__new_0();
+    return 0;
+}
+function ContextConfigurationData__initFields(v_this: Int64): Int64 {
+    ContextConfigurationData__uset_NAME(v_this, jr_str(jr_lit("CONTEXT_CONFIGURATION_NAME")));
+    if jexc != 0 {
+        return 0;
+    }
+    ContextConfigurationData__uset_UNCRYPTED_EXTENSION(v_this, jgetf_UNCRYPTED_EXTENSION(CommonDataFileStrings__s_getInstance_0()));
+    if jexc != 0 {
+        return 0;
+    }
+    ContextConfigurationData__uset_ENCRYPTED_EXTENSION(v_this, jgetf_ENCRYPTED_EXTENSION(CommonDataFileStrings__s_getInstance_0()));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function ContextConfigurationData__s_getInstance_0(): Int64 {
+    ContextConfigurationData__clinit();
+    return ContextConfigurationData__sget_instance();
+}
+function ContextConfigurationData__init_0(v_this: Int64): Int64 {
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    ContextConfigurationData__initFields(v_this);
+    return 0;
+}
+function ContextConfigurationData__new_0(): Int64 {
+    ContextConfigurationData__clinit();
+    var v_this: Int64 = jnew(jcid_ContextConfigurationData, jsize_ContextConfigurationData);
+    ContextConfigurationData__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+

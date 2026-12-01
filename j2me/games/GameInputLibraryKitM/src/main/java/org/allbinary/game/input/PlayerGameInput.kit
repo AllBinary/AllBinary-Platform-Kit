@@ -1,0 +1,104 @@
+// jpackage org.allbinary.game.input
+// jclass PlayerGameInput extends GameInput implements GameKeyEventListenerInterface
+// jfield PlayerGameInput gameInputStrings playerInputId
+var PlayerGameInput__sinit: Int64 = 0;
+function PlayerGameInput__clinit(): Int64 {
+    if PlayerGameInput__sinit != 0 {
+        return 0;
+    }
+    PlayerGameInput__sinit = 1;
+    GameInput__clinit();
+    return 0;
+}
+function PlayerGameInput__initFields(v_this: Int64): Int64 {
+    PlayerGameInput__uset_gameInputStrings(v_this, GameInputStrings__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function PlayerGameInput__init_3(v_this: Int64, p_gameKeyEventList: Int64, p_removalGameKeyEventList: Int64, p_playerInputId: Int64): Int64 {
+    var l_gameKeyEventList: Int64 = p_gameKeyEventList;
+    var l_removalGameKeyEventList: Int64 = p_removalGameKeyEventList;
+    var l_playerInputId: Int64 = p_playerInputId;
+    GameInput__init_2(v_this, l_gameKeyEventList, l_removalGameKeyEventList);
+    if jexc != 0 {
+        return 0;
+    }
+    PlayerGameInput__initFields(v_this);
+    PlayerGameInput__uset_playerInputId(v_this, l_playerInputId);
+    return 0;
+}
+function PlayerGameInput__new_3(p_gameKeyEventList: Int64, p_removalGameKeyEventList: Int64, p_playerInputId: Int64): Int64 {
+    PlayerGameInput__clinit();
+    var v_this: Int64 = jnew(jcid_PlayerGameInput, jsize_PlayerGameInput);
+    PlayerGameInput__init_3(v_this, p_gameKeyEventList, p_removalGameKeyEventList, p_playerInputId);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function PlayerGameInput__m_onPressGameKeyEvent_1__pO(v_this: Int64, p_gameKeyEvent: Int64): Int64 {
+    var l_gameKeyEvent: Int64 = p_gameKeyEvent;
+    jm_add_1__hO(v_this, l_gameKeyEvent);
+    if jexc != 0 {
+        return 0;
+    }
+    jm_addForRemoval_1__hO(v_this, l_gameKeyEvent);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function PlayerGameInput__m_onDownGameKeyEvent_1__pO(v_this: Int64, p_gameKeyEvent: Int64): Int64 {
+    var l_gameKeyEvent: Int64 = p_gameKeyEvent;
+    jm_add_1__hO(v_this, l_gameKeyEvent);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function PlayerGameInput__m_onDownKeyEvent_1__pO(v_this: Int64, p_gameKeyEvent: Int64): Int64 {
+    var l_gameKeyEvent: Int64 = p_gameKeyEvent;
+    jm_add_1__hO(v_this, l_gameKeyEvent);
+    if jexc != 0 {
+        return 0;
+    }
+    jm_addForRemoval_1__hO(v_this, l_gameKeyEvent);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function PlayerGameInput__m_onDownKey_1__pO(v_this: Int64, p_gameKeyEvent: Int64): Int64 {
+    var l_gameKeyEvent: Int64 = p_gameKeyEvent;
+    PreLogUtil__s_put_3__hSOS(jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), jgetf_START_LABEL(CommonLabels__s_getInstance_0())), jm_toString_0(l_gameKeyEvent))), v_this, jgetf_ON_DOWN_GAME_KEY(PlayerGameInput__uget_gameInputStrings(v_this)));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function PlayerGameInput__m_onUpGameKeyEvent_1__pO(v_this: Int64, p_gameKeyEvent: Int64): Int64 {
+    var l_gameKeyEvent: Int64 = p_gameKeyEvent;
+    jm_addForRemoval_1__hO(v_this, l_gameKeyEvent);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function PlayerGameInput__m_onUpKeyEvent_1__pO(v_this: Int64, p_gameKeyEvent: Int64): Int64 {
+    var l_gameKeyEvent: Int64 = p_gameKeyEvent;
+    return 0;
+}
+function PlayerGameInput__m_onEvent_1__pO(v_this: Int64, p_eventObject: Int64): Int64 {
+    var l_eventObject: Int64 = p_eventObject;
+    ForcedLogUtil__s_log_2__hSO(jgetf_PERFORMANCE_MESSAGE(EventStrings__s_getInstance_0()), v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function PlayerGameInput__m_getPlayerInputId_0(v_this: Int64): Int64 {
+    return PlayerGameInput__uget_playerInputId(v_this);
+}
+

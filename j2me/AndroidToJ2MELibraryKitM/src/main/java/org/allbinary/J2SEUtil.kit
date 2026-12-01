@@ -1,0 +1,70 @@
+// jpackage org.allbinary
+// jclass J2SEUtil extends Object
+var J2SEUtil__sinit: Int64 = 0;
+var J2SEUtil__sv_instance: Int64 = 0;
+function J2SEUtil__sget_instance(): Int64 {
+    J2SEUtil__clinit();
+    return J2SEUtil__sv_instance;
+}
+function J2SEUtil__sset_instance(v_v: Int64): Int64 {
+    J2SEUtil__clinit();
+    J2SEUtil__sv_instance = v_v;
+    return v_v;
+}
+function J2SEUtil__clinit(): Int64 {
+    if J2SEUtil__sinit != 0 {
+        return 0;
+    }
+    J2SEUtil__sinit = 1;
+    Object__clinit();
+    J2SEUtil__sv_instance = J2SEUtil__new_0();
+    return 0;
+}
+function J2SEUtil__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function J2SEUtil__init_0(v_this: Int64): Int64 {
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return J2SEUtil__initFields(v_this);
+}
+function J2SEUtil__new_0(): Int64 {
+    J2SEUtil__clinit();
+    var v_this: Int64 = jnew(jcid_J2SEUtil, jsize_J2SEUtil);
+    J2SEUtil__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function J2SEUtil__s_getInstance_0(): Int64 {
+    J2SEUtil__clinit();
+    return J2SEUtil__sget_instance();
+}
+function J2SEUtil__m_getHashMapAsArray_1__pO(v_this: Int64, p_hashMap: Int64): Int64 {
+    var l_hashMap: Int64 = p_hashMap;
+    var l_objectArray: Int64 = jm_toArray_0(jm_keySet_0(l_hashMap));
+    if jexc != 0 {
+        return 0;
+    }
+    return l_objectArray;
+}
+function J2SEUtil__m_getMapAsArray_1__pO(v_this: Int64, p_map: Int64): Int64 {
+    var l_map: Int64 = p_map;
+    var l_objectArray: Int64 = jm_toArray_0(jm_keySet_0(l_map));
+    if jexc != 0 {
+        return 0;
+    }
+    return l_objectArray;
+}
+function J2SEUtil__m_getSetAsArray_1__pO(v_this: Int64, p_set: Int64): Int64 {
+    var l_set: Int64 = p_set;
+    var l_objectArray: Int64 = jm_toArray_0(l_set);
+    if jexc != 0 {
+        return 0;
+    }
+    return l_objectArray;
+}
+

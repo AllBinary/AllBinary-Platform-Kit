@@ -1,0 +1,57 @@
+// jpackage org.allbinary.bounds.event
+// jclass BoundsChangeEventHandler extends BasicEventHandler
+var BoundsChangeEventHandler__sinit: Int64 = 0;
+var BoundsChangeEventHandler__sv_SINGLETON: Int64 = 0;
+function BoundsChangeEventHandler__sget_SINGLETON(): Int64 {
+    BoundsChangeEventHandler__clinit();
+    return BoundsChangeEventHandler__sv_SINGLETON;
+}
+function BoundsChangeEventHandler__sset_SINGLETON(v_v: Int64): Int64 {
+    BoundsChangeEventHandler__clinit();
+    BoundsChangeEventHandler__sv_SINGLETON = v_v;
+    return v_v;
+}
+function BoundsChangeEventHandler__clinit(): Int64 {
+    if BoundsChangeEventHandler__sinit != 0 {
+        return 0;
+    }
+    BoundsChangeEventHandler__sinit = 1;
+    BasicEventHandler__clinit();
+    BoundsChangeEventHandler__sv_SINGLETON = BoundsChangeEventHandler__new_0();
+    return 0;
+}
+function BoundsChangeEventHandler__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function BoundsChangeEventHandler__init_0(v_this: Int64): Int64 {
+    BasicEventHandler__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    BoundsChangeEventHandler__initFields(v_this);
+    return 0;
+}
+function BoundsChangeEventHandler__new_0(): Int64 {
+    BoundsChangeEventHandler__clinit();
+    var v_this: Int64 = jnew(jcid_BoundsChangeEventHandler, jsize_BoundsChangeEventHandler);
+    BoundsChangeEventHandler__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function BoundsChangeEventHandler__s_getInstance_0(): Int64 {
+    BoundsChangeEventHandler__clinit();
+    return BoundsChangeEventHandler__sget_SINGLETON();
+}
+function BoundsChangeEventHandler__m_process_2__pOO(v_this: Int64, p_eventObject: Int64, p_eventListenerInterface: Int64): Int64 {
+    var l_eventObject: Int64 = p_eventObject;
+    var l_eventListenerInterface: Int64 = p_eventListenerInterface;
+    var l_boundsChangeEventListener: Int64 = l_eventListenerInterface;
+    jm_onBoundsChangeEvent_1__hO(l_boundsChangeEventListener, l_eventObject);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+

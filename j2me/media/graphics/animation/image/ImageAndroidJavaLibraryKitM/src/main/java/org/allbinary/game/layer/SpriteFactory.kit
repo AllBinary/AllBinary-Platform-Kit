@@ -1,0 +1,57 @@
+// jpackage org.allbinary.game.layer
+// jclass SpriteFactory extends Object implements SpriteFactoryInterface
+// jfield SpriteFactory logUtil
+var SpriteFactory__sinit: Int64 = 0;
+var SpriteFactory__sv_instance: Int64 = 0;
+function SpriteFactory__sget_instance(): Int64 {
+    SpriteFactory__clinit();
+    return SpriteFactory__sv_instance;
+}
+function SpriteFactory__sset_instance(v_v: Int64): Int64 {
+    SpriteFactory__clinit();
+    SpriteFactory__sv_instance = v_v;
+    return v_v;
+}
+function SpriteFactory__clinit(): Int64 {
+    if SpriteFactory__sinit != 0 {
+        return 0;
+    }
+    SpriteFactory__sinit = 1;
+    Object__clinit();
+    SpriteFactory__sv_instance = SpriteFactory__new_0();
+    return 0;
+}
+function SpriteFactory__initFields(v_this: Int64): Int64 {
+    SpriteFactory__uset_logUtil(v_this, LogUtil__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function SpriteFactory__init_0(v_this: Int64): Int64 {
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return SpriteFactory__initFields(v_this);
+}
+function SpriteFactory__new_0(): Int64 {
+    SpriteFactory__clinit();
+    var v_this: Int64 = jnew(jcid_SpriteFactory, jsize_SpriteFactory);
+    SpriteFactory__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function SpriteFactory__s_getInstance_0(): Int64 {
+    SpriteFactory__clinit();
+    return SpriteFactory__sget_instance();
+}
+function SpriteFactory__m_createSprite_3__pOII(v_this: Int64, p_image: Int64, p_frameWidth: Int64, p_frameHeight: Int64): Int64 {
+    var l_image: Int64 = p_image;
+    var l_frameWidth: Int64 = p_frameWidth;
+    var l_frameHeight: Int64 = p_frameHeight;
+    return Sprite__new_5(l_image, l_frameWidth, l_frameHeight, jidiv(jm_getWidth_0(l_image), l_frameWidth), jidiv(jm_getHeight_0(l_image), l_frameHeight));
+}
+

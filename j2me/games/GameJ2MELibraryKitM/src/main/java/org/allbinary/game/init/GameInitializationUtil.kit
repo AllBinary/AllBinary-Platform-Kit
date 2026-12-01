@@ -1,0 +1,131 @@
+// jpackage org.allbinary.game.init
+// jclass GameInitializationUtil extends Object
+// jfield GameInitializationUtil EVENT
+var GameInitializationUtil__sinit: Int64 = 0;
+var GameInitializationUtil__sv_instance: Int64 = 0;
+function GameInitializationUtil__sget_instance(): Int64 {
+    GameInitializationUtil__clinit();
+    return GameInitializationUtil__sv_instance;
+}
+function GameInitializationUtil__sset_instance(v_v: Int64): Int64 {
+    GameInitializationUtil__clinit();
+    GameInitializationUtil__sv_instance = v_v;
+    return v_v;
+}
+function GameInitializationUtil__clinit(): Int64 {
+    if GameInitializationUtil__sinit != 0 {
+        return 0;
+    }
+    GameInitializationUtil__sinit = 1;
+    Object__clinit();
+    GameInitializationUtil__sv_instance = GameInitializationUtil__new_0();
+    return 0;
+}
+function GameInitializationUtil__initFields(v_this: Int64): Int64 {
+    GameInitializationUtil__uset_EVENT(v_this, GameInitializedEvent__new_1(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function GameInitializationUtil__init_0(v_this: Int64): Int64 {
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return GameInitializationUtil__initFields(v_this);
+}
+function GameInitializationUtil__new_0(): Int64 {
+    GameInitializationUtil__clinit();
+    var v_this: Int64 = jnew(jcid_GameInitializationUtil, jsize_GameInitializationUtil);
+    GameInitializationUtil__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function GameInitializationUtil__m_initDemo_3__pOOO(v_this: Int64, p_abeClientInformation: Int64, p_canvas: Int64, p_gameInitializationInterfaceFactoryInterface: Int64): Int64 {
+    var l_abeClientInformation: Int64 = p_abeClientInformation;
+    var l_canvas: Int64 = p_canvas;
+    var l_gameInitializationInterfaceFactoryInterface: Int64 = p_gameInitializationInterfaceFactoryInterface;
+    var l_mainFeatureFactory: Int64 = MainFeatureFactory__s_getInstance_0();
+    if jexc != 0 {
+        return 0;
+    }
+    if jt(jm_isChangedFeature_1__hU(ChangedGameFeatureListener__s_getInstance_0(), jgetf_STATIC(l_mainFeatureFactory))) {
+        var l_gameInitializationInterface: Int64 = jm_getInstance_0(l_gameInitializationInterfaceFactoryInterface);
+        if jexc != 0 {
+            return 0;
+        }
+        var l_features: Int64 = Features__s_getInstance_0();
+        if jexc != 0 {
+            return 0;
+        }
+        if jt(jm_isFeature_1__hU(l_features, jgetf_LOAD_ALL(l_mainFeatureFactory))) {
+            jm_initGame_3__hOOO(v_this, l_abeClientInformation, l_canvas, l_gameInitializationInterfaceFactoryInterface);
+            if jexc != 0 {
+                return 0;
+            }
+        } else if jt(jm_isFeature_1__hU(l_features, jgetf_LOAD_ONDEMAND(l_mainFeatureFactory))) {
+            var l_resourceLoadingLevelFactory: Int64 = ResourceLoadingLevelFactory__s_getInstance_0();
+            if jexc != 0 {
+                return 0;
+            }
+            jm_init_3__hOUI(l_gameInitializationInterface, l_abeClientInformation, jm_getCustomCommandListener_0(l_canvas), jm_getLevel_0(jgetf_LOAD_EARLY(l_resourceLoadingLevelFactory)));
+            if jexc != 0 {
+                return 0;
+            }
+            jm_setResourceLoadingLevel_1__hU(GameInitializationUtil__uget_EVENT(v_this), jgetf_LOAD_EARLY(l_resourceLoadingLevelFactory));
+            if jexc != 0 {
+                return 0;
+            }
+        } else {
+            jthrow(Exception__new_1(jr_str(jr_lit("No Loading Feature Available"))));
+            if jexc != 0 {
+                return 0;
+            }
+        }
+        jm_fireEvent_1__hO(GameInitializedEventHandler__s_getInstance_0(), GameInitializationUtil__uget_EVENT(v_this));
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    return 0;
+}
+function GameInitializationUtil__m_initGame_3__pOOO(v_this: Int64, p_abeClientInformation: Int64, p_canvas: Int64, p_gameInitializationInterfaceFactoryInterface: Int64): Int64 {
+    var l_abeClientInformation: Int64 = p_abeClientInformation;
+    var l_canvas: Int64 = p_canvas;
+    var l_gameInitializationInterfaceFactoryInterface: Int64 = p_gameInitializationInterfaceFactoryInterface;
+    if jt(jm_isChangedFeature_1__hU(ChangedGameFeatureListener__s_getInstance_0(), jgetf_STATIC(MainFeatureFactory__s_getInstance_0()))) {
+        var l_gameInitializationInterface: Int64 = jm_getInstance_0(l_gameInitializationInterfaceFactoryInterface);
+        if jexc != 0 {
+            return 0;
+        }
+        var l_resourceLoadingLevelFactory: Int64 = ResourceLoadingLevelFactory__s_getInstance_0();
+        if jexc != 0 {
+            return 0;
+        }
+        jm_init_3__hOUI(l_gameInitializationInterface, l_abeClientInformation, jm_getCustomCommandListener_0(l_canvas), jm_getLevel_0(jgetf_LOAD_ALL(l_resourceLoadingLevelFactory)));
+        if jexc != 0 {
+            return 0;
+        }
+        jm_setResourceLoadingLevel_1__hU(GameInitializationUtil__uget_EVENT(v_this), jgetf_LOAD_ALL(l_resourceLoadingLevelFactory));
+        if jexc != 0 {
+            return 0;
+        }
+        jm_fireEvent_1__hO(GameInitializedEventHandler__s_getInstance_0(), GameInitializationUtil__uget_EVENT(v_this));
+        if jexc != 0 {
+            return 0;
+        }
+        jm_remove_1__hU(ChangedGameFeatureListener__s_getInstance_0(), jgetf_STATIC(MainFeatureFactory__s_getInstance_0()));
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    return 0;
+}
+function GameInitializationUtil__s_getInstance_0(): Int64 {
+    GameInitializationUtil__clinit();
+    return GameInitializationUtil__sget_instance();
+}
+

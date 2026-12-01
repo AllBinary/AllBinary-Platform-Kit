@@ -1,0 +1,69 @@
+// jpackage org.allbinary.osgi
+// jclass OSGIActivatorUtil extends Object
+var OSGIActivatorUtil__sinit: Int64 = 0;
+function OSGIActivatorUtil__clinit(): Int64 {
+    if OSGIActivatorUtil__sinit != 0 {
+        return 0;
+    }
+    OSGIActivatorUtil__sinit = 1;
+    Object__clinit();
+    return 0;
+}
+function OSGIActivatorUtil__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function OSGIActivatorUtil__init_0(v_this: Int64): Int64 {
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    OSGIActivatorUtil__initFields(v_this);
+    return 0;
+}
+function OSGIActivatorUtil__new_0(): Int64 {
+    OSGIActivatorUtil__clinit();
+    var v_this: Int64 = jnew(jcid_OSGIActivatorUtil, jsize_OSGIActivatorUtil);
+    OSGIActivatorUtil__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function OSGIActivatorUtil__s_registerAsService_3__pOOS(p_bundleContext: Int64, p_anyType: Int64, p_serviceName: Int64): Int64 {
+    OSGIActivatorUtil__clinit();
+    var l_bundleContext: Int64 = p_bundleContext;
+    var l_anyType: Int64 = p_anyType;
+    var l_serviceName: Int64 = p_serviceName;
+    OSGIActivatorUtil__s_registerAsService_4__hOOSU(l_bundleContext, l_anyType, l_serviceName, jm_createHashtable_0(StdUtil__s_getInstance_0()));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function OSGIActivatorUtil__s_registerAsService_4__pOOSO(p_bundleContext: Int64, p_anyType: Int64, p_serviceName: Int64, p_properties: Int64): Int64 {
+    OSGIActivatorUtil__clinit();
+    var l_bundleContext: Int64 = p_bundleContext;
+    var l_anyType: Int64 = p_anyType;
+    var l_serviceName: Int64 = p_serviceName;
+    var l_properties: Int64 = p_properties;
+    var l_serviceRegistration: Int64 = jm_registerService_3__hSOO(l_bundleContext, l_serviceName, l_anyType, l_properties);
+    if jexc != 0 {
+        return 0;
+    }
+    var l_serviceReference: Int64 = jm_getReference_0(l_serviceRegistration);
+    if jexc != 0 {
+        return 0;
+    }
+    l_serviceReference = jm_getServiceReference_1__hS(l_bundleContext, l_serviceName);
+    if jexc != 0 {
+        return 0;
+    }
+    if l_serviceReference == jgetf_NULL_SERVICE_REFERENCE(NullServiceReferenceFactory__s_getInstance_0()) {
+        jthrow(Exception__new_1(jr_str(jr_lit("No Such Service Reference"))));
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    return 0;
+}
+

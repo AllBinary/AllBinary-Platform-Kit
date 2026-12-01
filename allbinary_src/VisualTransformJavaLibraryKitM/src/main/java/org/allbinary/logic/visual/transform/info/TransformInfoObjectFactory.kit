@@ -1,0 +1,175 @@
+// jpackage org.allbinary.logic.visual.transform.info
+// jclass TransformInfoObjectFactory extends Object
+// jfield TransformInfoObjectFactory logUtil
+var TransformInfoObjectFactory__sinit: Int64 = 0;
+var TransformInfoObjectFactory__sv_instance: Int64 = 0;
+function TransformInfoObjectFactory__sget_instance(): Int64 {
+    TransformInfoObjectFactory__clinit();
+    return TransformInfoObjectFactory__sv_instance;
+}
+function TransformInfoObjectFactory__sset_instance(v_v: Int64): Int64 {
+    TransformInfoObjectFactory__clinit();
+    TransformInfoObjectFactory__sv_instance = v_v;
+    return v_v;
+}
+function TransformInfoObjectFactory__clinit(): Int64 {
+    if TransformInfoObjectFactory__sinit != 0 {
+        return 0;
+    }
+    TransformInfoObjectFactory__sinit = 1;
+    Object__clinit();
+    TransformInfoObjectFactory__sv_instance = TransformInfoObjectFactory__new_0();
+    return 0;
+}
+function TransformInfoObjectFactory__initFields(v_this: Int64): Int64 {
+    TransformInfoObjectFactory__uset_logUtil(v_this, LogUtil__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function TransformInfoObjectFactory__s_getInstance_0(): Int64 {
+    TransformInfoObjectFactory__clinit();
+    return TransformInfoObjectFactory__sget_instance();
+}
+function TransformInfoObjectFactory__init_0(v_this: Int64): Int64 {
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    TransformInfoObjectFactory__initFields(v_this);
+    return 0;
+}
+function TransformInfoObjectFactory__new_0(): Int64 {
+    TransformInfoObjectFactory__clinit();
+    var v_this: Int64 = jnew(jcid_TransformInfoObjectFactory, jsize_TransformInfoObjectFactory);
+    TransformInfoObjectFactory__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function TransformInfoObjectFactory__m_getInstance_2__pOO(v_this: Int64, p_abeClientInformation: Int64, p_transformInfoInterface: Int64): Int64 {
+    var l_abeClientInformation: Int64 = p_abeClientInformation;
+    var l_transformInfoInterface: Int64 = p_transformInfoInterface;
+    while true {
+        if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_TAGHELPERFACTORY(LogConfigTypeFactory__s_getInstance_0()))) {
+            var l_commonStrings: Int64 = CommonStrings__s_getInstance_0();
+            if jexc != 0 {
+                break;
+            }
+            jm_putF_3__hSOS(TransformInfoObjectFactory__uget_logUtil(v_this), jr_concat(jr_str(jr_lit("Creating View: ")), jm_getName_0(l_transformInfoInterface)), v_this, jgetf_GET_INSTANCE(l_commonStrings));
+            if jexc != 0 {
+                break;
+            }
+        }
+        var l_params: Int64 = jr_newArray(1);
+        if jexc != 0 {
+            break;
+        }
+        var l_classes: Int64 = jr_newArray(1);
+        if jexc != 0 {
+            break;
+        }
+        jr_aset(l_classes, 0, jr_str(jr_lit("TransformInfoInterface")));
+        if jexc != 0 {
+            break;
+        }
+        jr_aset(l_params, 0, l_transformInfoInterface);
+        if jexc != 0 {
+            break;
+        }
+        var l_anyType: Int64 = jm_getInstance_4__hOSAA(AbeFactory__s_getInstance_0(), l_abeClientInformation, jm_getObjectFile_0(l_transformInfoInterface), l_classes, l_params);
+        if jexc != 0 {
+            break;
+        }
+        if l_anyType == 0 {
+            if l_transformInfoInterface != 0 {
+                var l_stringBuffer: Int64 = StringMaker__new_0();
+                if jexc != 0 {
+                    break;
+                }
+                jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("~000ANo Such View Name: ")));
+                if jexc != 0 {
+                    break;
+                }
+                jm_append_1__hS(l_stringBuffer, jm_getName_0(l_transformInfoInterface));
+                if jexc != 0 {
+                    break;
+                }
+                jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("~000ANo Such View Object: ")));
+                if jexc != 0 {
+                    break;
+                }
+                jm_append_1__hS(l_stringBuffer, jm_getObjectFile_0(l_transformInfoInterface));
+                if jexc != 0 {
+                    break;
+                }
+                jthrow(Exception__new_1(jm_toString_0(l_stringBuffer)));
+                if jexc != 0 {
+                    break;
+                }
+            } else {
+                jthrow(Exception__new_1(jr_str(jr_lit("No Such View Object since transformInfo is null"))));
+                if jexc != 0 {
+                    break;
+                }
+            }
+        }
+        return l_anyType;
+    }
+    if jexc != 0 && jr_catch(jcid_LicensingException) {
+        var l_e: Int64 = jexc;
+        jexc = 0;
+        var l_error: Int64 = jr_str(jr_lit("Failed To Get Instance: "));
+        if l_transformInfoInterface != 0 {
+            l_error = jr_concat(l_error, jm_getName_0(l_transformInfoInterface));
+            if jexc != 0 {
+                return 0;
+            }
+        }
+        if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_TAGHELPERFACTORYERROR(LogConfigTypeFactory__s_getInstance_0()))) {
+            var l_commonStrings_d1: Int64 = CommonStrings__s_getInstance_0();
+            if jexc != 0 {
+                return 0;
+            }
+            jm_put_4__hSOSU(TransformInfoObjectFactory__uget_logUtil(v_this), l_error, v_this, jgetf_GET_INSTANCE(l_commonStrings_d1), l_e);
+            if jexc != 0 {
+                return 0;
+            }
+        }
+        jthrow(l_e);
+        if jexc != 0 {
+            return 0;
+        }
+    } else if jexc != 0 && jr_catch(jcid_Exception) {
+        var l_e_d1: Int64 = jexc;
+        jexc = 0;
+        var l_error_d1: Int64 = jr_str(jr_lit("Failed To Get Instance: "));
+        if l_transformInfoInterface != 0 {
+            l_error_d1 = jr_concat(l_error_d1, jm_getName_0(l_transformInfoInterface));
+            if jexc != 0 {
+                return 0;
+            }
+        }
+        if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_TAGHELPERFACTORYERROR(LogConfigTypeFactory__s_getInstance_0()))) {
+            var l_commonStrings_d2: Int64 = CommonStrings__s_getInstance_0();
+            if jexc != 0 {
+                return 0;
+            }
+            jm_put_4__hSOSU(TransformInfoObjectFactory__uget_logUtil(v_this), l_error_d1, v_this, jgetf_GET_INSTANCE(l_commonStrings_d2), l_e_d1);
+            if jexc != 0 {
+                return 0;
+            }
+        }
+        jthrow(l_e_d1);
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+

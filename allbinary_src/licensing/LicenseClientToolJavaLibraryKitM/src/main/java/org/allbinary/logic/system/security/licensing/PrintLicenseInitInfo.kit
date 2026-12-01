@@ -1,0 +1,134 @@
+// jpackage org.allbinary.logic.system.security.licensing
+// jclass PrintLicenseInitInfo extends Object
+var PrintLicenseInitInfo__sinit: Int64 = 0;
+var PrintLicenseInitInfo__sv_PATH: Int64 = 0;
+function PrintLicenseInitInfo__sget_PATH(): Int64 {
+    PrintLicenseInitInfo__clinit();
+    return PrintLicenseInitInfo__sv_PATH;
+}
+function PrintLicenseInitInfo__sset_PATH(v_v: Int64): Int64 {
+    PrintLicenseInitInfo__clinit();
+    PrintLicenseInitInfo__sv_PATH = v_v;
+    return v_v;
+}
+function PrintLicenseInitInfo__clinit(): Int64 {
+    if PrintLicenseInitInfo__sinit != 0 {
+        return 0;
+    }
+    PrintLicenseInitInfo__sinit = 1;
+    Object__clinit();
+    PrintLicenseInitInfo__sv_PATH = jr_str(jr_lit("G:~005Cmnt~005Cbc~005Cmydev~005Cwork~005Callbinary_src~005Clicensing~005Cdata~005C"));
+    return 0;
+}
+function PrintLicenseInitInfo__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function PrintLicenseInitInfo__init_1(v_this: Int64, p_options: Int64): Int64 {
+    var l_options: Int64 = p_options;
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    PrintLicenseInitInfo__initFields(v_this);
+    jm_setFilePath_1__hS(LicenseInitInfoUtil__s_getInstance_0(), jr_concat(PrintLicenseInitInfo__sget_PATH(), jgetf_INIT_PATH(PATH_GLOBALS__s_getInstance_0())));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function PrintLicenseInitInfo__new_1(p_options: Int64): Int64 {
+    PrintLicenseInitInfo__clinit();
+    var v_this: Int64 = jnew(jcid_PrintLicenseInitInfo, jsize_PrintLicenseInitInfo);
+    PrintLicenseInitInfo__init_1(v_this, p_options);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function PrintLicenseInitInfo__m_getLicenseInitInfo_0(v_this: Int64): Int64 {
+    var l_licenseInitInfoUtil: Int64 = LicenseInitInfoUtil__s_getInstance_0();
+    if jexc != 0 {
+        return 0;
+    }
+    if jt(jm_isFile_1__hS(FileFactory__s_getInstance_0(), jm_getFilePath_0(l_licenseInitInfoUtil))) {
+        return jm_read_0(l_licenseInitInfoUtil);
+    } else {
+        jr_println(jr_concat(jr_str(jr_lit("No Licence File at: ")), jm_getFilePath_0(l_licenseInitInfoUtil)));
+        if jexc != 0 {
+            return 0;
+        }
+        return LicenseInitInfo__new_0();
+    }
+    return 0;
+}
+function PrintLicenseInitInfo__m_printInitInfo_0(v_this: Int64): Int64 {
+    while true {
+        var l_licenseInitInfo: Int64 = jm_getLicenseInitInfo_0(v_this);
+        if jexc != 0 {
+            break;
+        }
+        jr_println(jr_concat(jr_str(jr_lit("License ID: ")), jm_getLicenseId_0(l_licenseInitInfo)));
+        if jexc != 0 {
+            break;
+        }
+        var l_list: Int64 = jm_getServerList_0(l_licenseInitInfo);
+        if jexc != 0 {
+            break;
+        }
+        var l_size: Int64 = jm_size_0(l_list);
+        if jexc != 0 {
+            break;
+        }
+        {
+            var l_index: Int64 = 0;
+            var v_jfirst_N68511: Bool = true;
+            while true {
+                if !v_jfirst_N68511 {
+                    l_index = ji(l_index + 1);
+                }
+                v_jfirst_N68511 = false;
+                if !(l_index < l_size) {
+                    break;
+                }
+                jr_println(jr_concat(jr_str(jr_lit("Lic Serv: ")), jr_strOf(jm_get_1__hI(l_list, l_index))));
+                if jexc != 0 {
+                    break;
+                }
+            }
+        }
+        if jexc != 0 {
+            break;
+        }
+        break;
+    }
+    if jexc != 0 && jr_catch(jcid_Exception) {
+        var l_e: Int64 = jexc;
+        jexc = 0;
+        jr_print(jr_concat(jr_str(jr_lit("Error: ")), jr_strOf(l_e)));
+        if jexc != 0 {
+            return 0;
+        }
+        jm_printStackTrace_0(l_e);
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function PrintLicenseInitInfo__s_main_1__pA(p_args: Int64): Int64 {
+    PrintLicenseInitInfo__clinit();
+    var l_args: Int64 = p_args;
+    var l_initInfo: Int64 = PrintLicenseInitInfo__new_1(l_args);
+    if jexc != 0 {
+        return 0;
+    }
+    jm_printInitInfo_0(l_initInfo);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+

@@ -1,0 +1,69 @@
+// jpackage org.allbinary.logic.visual.transform.template.customizer.widgets.logo
+// jclass LogoImageFileUtil extends Object
+// jfield LogoImageFileUtil directory fileName imageFileAbPath
+var LogoImageFileUtil__sinit: Int64 = 0;
+function LogoImageFileUtil__clinit(): Int64 {
+    if LogoImageFileUtil__sinit != 0 {
+        return 0;
+    }
+    LogoImageFileUtil__sinit = 1;
+    Object__clinit();
+    return 0;
+}
+function LogoImageFileUtil__initFields(v_this: Int64): Int64 {
+    LogoImageFileUtil__uset_directory(v_this, Directory__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function LogoImageFileUtil__init_2(v_this: Int64, p_imageAbPath: Int64, p_imageFile: Int64): Int64 {
+    var l_imageAbPath: Int64 = p_imageAbPath;
+    var l_imageFile: Int64 = p_imageFile;
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    LogoImageFileUtil__initFields(v_this);
+    LogoImageFileUtil__uset_fileName(v_this, l_imageFile);
+    LogoImageFileUtil__uset_imageFileAbPath(v_this, l_imageAbPath);
+    return 0;
+}
+function LogoImageFileUtil__new_2(p_imageAbPath: Int64, p_imageFile: Int64): Int64 {
+    LogoImageFileUtil__clinit();
+    var v_this: Int64 = jnew(jcid_LogoImageFileUtil, jsize_LogoImageFileUtil);
+    LogoImageFileUtil__init_2(v_this, p_imageAbPath, p_imageFile);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function LogoImageFileUtil__m_saveFiles_1__pO(v_this: Int64, p_fileItem: Int64): Int64 {
+    var l_fileItem: Int64 = p_fileItem;
+    if LogoImageFileUtil__uget_fileName(v_this) == 0 {
+        jthrow(Exception__new_1(jr_str(jr_lit("Image File Name Was Null"))));
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    if jt(jnot(jm_create_1__hO(LogoImageFileUtil__uget_directory(v_this), LogoImageFileUtil__uget_imageFileAbPath(v_this)))) {
+        jthrow(Exception__new_1(jr_str(jr_lit("Unable to save file to non creatable directory"))));
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    var l_originalImageFile: Int64 = AbFile__s_createAbFile_1__hS(jr_concat(jm_toString_0(LogoImageFileUtil__uget_imageFileAbPath(v_this)), LogoImageFileUtil__uget_fileName(v_this)));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_createNewFile_0(l_originalImageFile);
+    if jexc != 0 {
+        return 0;
+    }
+    jm_write_2__hOO(FileUtil__s_getInstance_0(), ByteArrayInputStream__new_1(jm_get_0(l_fileItem)), l_originalImageFile);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+

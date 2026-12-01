@@ -1,0 +1,42 @@
+// jpackage org.allbinary.game.displayable.canvas
+// jclass GameProcessor extends Processor
+// jfield GameProcessor gameCanvas
+var GameProcessor__sinit: Int64 = 0;
+function GameProcessor__clinit(): Int64 {
+    if GameProcessor__sinit != 0 {
+        return 0;
+    }
+    GameProcessor__sinit = 1;
+    Processor__clinit();
+    return 0;
+}
+function GameProcessor__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function GameProcessor__init_1(v_this: Int64, p_gameCanvas: Int64): Int64 {
+    var l_gameCanvas: Int64 = p_gameCanvas;
+    Processor__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    GameProcessor__initFields(v_this);
+    GameProcessor__uset_gameCanvas(v_this, l_gameCanvas);
+    return 0;
+}
+function GameProcessor__new_1(p_gameCanvas: Int64): Int64 {
+    GameProcessor__clinit();
+    var v_this: Int64 = jnew(jcid_GameProcessor, jsize_GameProcessor);
+    GameProcessor__init_1(v_this, p_gameCanvas);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function GameProcessor__m_process_0(v_this: Int64): Int64 {
+    jm_processPlayingGame_0(GameProcessor__uget_gameCanvas(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+

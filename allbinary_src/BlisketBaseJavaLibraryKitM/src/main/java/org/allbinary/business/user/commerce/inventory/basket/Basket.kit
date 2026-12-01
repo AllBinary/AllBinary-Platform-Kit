@@ -1,0 +1,236 @@
+// jpackage org.allbinary.business.user.commerce.inventory.basket
+// jclass Basket extends Object implements BasketInterface Serializable
+// jfield Basket items
+var Basket__sinit: Int64 = 0;
+function Basket__clinit(): Int64 {
+    if Basket__sinit != 0 {
+        return 0;
+    }
+    Basket__sinit = 1;
+    Object__clinit();
+    return 0;
+}
+function Basket__initFields(v_this: Int64): Int64 {
+    Basket__uset_items(v_this, jm_createHashMap_0(StdUtil__s_getInstance_0()));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function Basket__init_0(v_this: Int64): Int64 {
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    Basket__initFields(v_this);
+    return 0;
+}
+function Basket__new_0(): Int64 {
+    Basket__clinit();
+    var v_this: Int64 = jnew(jcid_Basket, jsize_Basket);
+    Basket__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function Basket__m_addItem_2__pSS(v_this: Int64, p_id: Int64, p_num: Int64): Int64 {
+    var l_id: Int64 = p_id;
+    var l_num: Int64 = p_num;
+    if jt(jm_containsKey_1__hS(Basket__uget_items(v_this), l_id)) {
+        var l_oldNumStr: Int64 = jr_newString1(jm_get_1__hS(Basket__uget_items(v_this), l_id));
+        if jexc != 0 {
+            return 0;
+        }
+        var l_oldNumInt: Int64 = Integer__s_valueOfString_1(l_oldNumStr);
+        if jexc != 0 {
+            return 0;
+        }
+        var l_numInt: Int64 = Integer__s_valueOfString_1(l_num);
+        if jexc != 0 {
+            return 0;
+        }
+        var l_newNumInt: Int64 = Integer__new_1(ji(jm_intValue_0(l_oldNumInt) + jm_intValue_0(l_numInt)));
+        if jexc != 0 {
+            return 0;
+        }
+        jm_put_2__hSS(Basket__uget_items(v_this), l_id, jm_toString_0(l_newNumInt));
+        if jexc != 0 {
+            return 0;
+        }
+    } else {
+        jm_put_2__hSS(Basket__uget_items(v_this), l_id, l_num);
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    return 0;
+}
+function Basket__m_removeItem_1__pS(v_this: Int64, p_id: Int64): Int64 {
+    var l_id: Int64 = p_id;
+    jm_remove_1__hS(Basket__uget_items(v_this), l_id);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function Basket__m_adjustItem_2__pSS(v_this: Int64, p_id: Int64, p_num: Int64): Int64 {
+    var l_id: Int64 = p_id;
+    var l_num: Int64 = p_num;
+    if jm_intValue_0(Integer__s_valueOfString_1(l_num)) > 0 {
+        jm_put_2__hSS(Basket__uget_items(v_this), l_id, l_num);
+        if jexc != 0 {
+            return 0;
+        }
+    } else {
+        jm_remove_1__hS(Basket__uget_items(v_this), l_id);
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    return 0;
+}
+function Basket__m_getTotalWeight_0(v_this: Int64): Int64 {
+    var l_itemsAndNumberInBasket: Int64 = jm_getItems_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    var l_totalWeight: Int64 = Money__new_0();
+    if jexc != 0 {
+        return 0;
+    }
+    if jm_size_0(l_itemsAndNumberInBasket) > 0 {
+        var l_items: Int64 = jm_keySet_0(l_itemsAndNumberInBasket);
+        if jexc != 0 {
+            return 0;
+        }
+        var l_product: Int64 = 0;
+        var l_weightFloat: Int64 = 0;
+        var l_itemArray: Int64 = jm_toArray_0(l_items);
+        if jexc != 0 {
+            return 0;
+        }
+        var l_size: Int64 = jr_alen(l_itemArray);
+        {
+            var l_index: Int64 = 0;
+            var v_jfirst_N73207: Bool = true;
+            while true {
+                if !v_jfirst_N73207 {
+                    l_index = ji(l_index + 1);
+                }
+                v_jfirst_N73207 = false;
+                if !(l_index < l_size) {
+                    break;
+                }
+                l_product = jr_newString1(jr_aget(l_itemArray, l_index));
+                if jexc != 0 {
+                    break;
+                }
+                l_weightFloat = Float__new_1(jm_getWeight_1__hS(InventoryEntity__new_0(), l_product));
+                if jexc != 0 {
+                    break;
+                }
+                l_weightFloat = Float__new_1(jd2f(jd(jf(jm_floatValue_0(Basket__u_getNumberOf_1__hS(v_this, l_product))) * jf(jm_floatValue_0(l_weightFloat)))));
+                if jexc != 0 {
+                    break;
+                }
+                jm_add_1__hS(l_totalWeight, jm_toString_0(l_weightFloat));
+                if jexc != 0 {
+                    break;
+                }
+            }
+        }
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    return jm_toString_0(l_totalWeight);
+}
+function Basket__m_getNumberOfItems_0(v_this: Int64): Int64 {
+    return Integer__new_1(jm_size_0(Basket__uget_items(v_this)));
+}
+function Basket__m_getIds_0(v_this: Int64): Int64 {
+    var l_set: Int64 = jm_keySet_0(Basket__uget_items(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    return l_set;
+}
+function Basket__m_getItems_0(v_this: Int64): Int64 {
+    return Basket__uget_items(v_this);
+}
+function Basket__m_getNumberOf_1__pS(v_this: Int64, p_product: Int64): Int64 {
+    var l_product: Int64 = p_product;
+    var l_numStr: Int64 = jm_get_1__hS(Basket__uget_items(v_this), l_product);
+    if jexc != 0 {
+        return 0;
+    }
+    return Integer__s_valueOfString_1(l_numStr);
+}
+function Basket__m_getSubTotal_0(v_this: Int64): Int64 {
+    var l_itemsAndNumberInBasket: Int64 = jm_getItems_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    var l_subTotal: Int64 = Money__new_0();
+    if jexc != 0 {
+        return 0;
+    }
+    if jm_size_0(l_itemsAndNumberInBasket) > 0 {
+        var l_items: Int64 = jm_keySet_0(l_itemsAndNumberInBasket);
+        if jexc != 0 {
+            return 0;
+        }
+        var l_inventoryEntityFactory: Int64 = InventoryEntityFactory__s_getInstance_0();
+        if jexc != 0 {
+            return 0;
+        }
+        var l_inventoryEntity: Int64 = jm_getInventoryEntityInstance_0(l_inventoryEntityFactory);
+        if jexc != 0 {
+            return 0;
+        }
+        var l_itemArray: Int64 = jm_toArray_0(l_items);
+        if jexc != 0 {
+            return 0;
+        }
+        var l_size: Int64 = jr_alen(l_itemArray);
+        {
+            var l_index: Int64 = 0;
+            var v_jfirst_N74283: Bool = true;
+            while true {
+                if !v_jfirst_N74283 {
+                    l_index = ji(l_index + 1);
+                }
+                v_jfirst_N74283 = false;
+                if !(l_index < l_size) {
+                    break;
+                }
+                var l_product: Int64 = jr_newString1(jr_aget(l_itemArray, l_index));
+                if jexc != 0 {
+                    break;
+                }
+                var l_itemInterface: Int64 = jm_getItem_1__hS(l_inventoryEntity, l_product);
+                if jexc != 0 {
+                    break;
+                }
+                var l_productTotal: Int64 = jm_getPrice_0(l_itemInterface);
+                if jexc != 0 {
+                    break;
+                }
+                jm_multiply_1__hI(l_productTotal, jm_intValue_0(Basket__u_getNumberOf_1__hS(v_this, l_product)));
+                if jexc != 0 {
+                    break;
+                }
+                jm_add_1__hS(l_subTotal, jm_toString_0(l_productTotal));
+                if jexc != 0 {
+                    break;
+                }
+            }
+        }
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    return l_subTotal;
+}
+

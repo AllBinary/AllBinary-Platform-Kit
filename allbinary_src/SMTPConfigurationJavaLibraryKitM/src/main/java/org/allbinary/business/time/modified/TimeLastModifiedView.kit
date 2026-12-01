@@ -1,0 +1,72 @@
+// jpackage org.allbinary.business.time.modified
+// jclass TimeLastModifiedView extends Object implements DomNodeInterface
+// jfield TimeLastModifiedView timeLastModified
+var TimeLastModifiedView__sinit: Int64 = 0;
+function TimeLastModifiedView__clinit(): Int64 {
+    if TimeLastModifiedView__sinit != 0 {
+        return 0;
+    }
+    TimeLastModifiedView__sinit = 1;
+    Object__clinit();
+    return 0;
+}
+function TimeLastModifiedView__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function TimeLastModifiedView__init_1(v_this: Int64, p_timeLastModified: Int64): Int64 {
+    var l_timeLastModified: Int64 = p_timeLastModified;
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    TimeLastModifiedView__initFields(v_this);
+    jm_setTimeLastModified_1__hO(v_this, l_timeLastModified);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function TimeLastModifiedView__new_1(p_timeLastModified: Int64): Int64 {
+    TimeLastModifiedView__clinit();
+    var v_this: Int64 = jnew(jcid_TimeLastModifiedView, jsize_TimeLastModifiedView);
+    TimeLastModifiedView__init_1(v_this, p_timeLastModified);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function TimeLastModifiedView__init_b_1(v_this: Int64, p_node: Int64): Int64 {
+    var l_node: Int64 = p_node;
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    TimeLastModifiedView__initFields(v_this);
+    jm_setTimeLastModified_1__hO(v_this, TimeLastModified__new_1(DomNodeHelper__s_getTextNodeValue_1__hO(l_node)));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function TimeLastModifiedView__new_b_1(p_node: Int64): Int64 {
+    TimeLastModifiedView__clinit();
+    var v_this: Int64 = jnew(jcid_TimeLastModifiedView, jsize_TimeLastModifiedView);
+    TimeLastModifiedView__init_b_1(v_this, p_node);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function TimeLastModifiedView__m_toXmlNode_1__pO(v_this: Int64, p_document: Int64): Int64 {
+    var l_document: Int64 = p_document;
+    return ModDomHelper__s_createTextNode_3__hOSS(l_document, jgetf_TIMECREATED(EntryData__s_getInstance_0()), jm_toString_0(jm_getTimeLastModified_0(v_this)));
+}
+function TimeLastModifiedView__m_getTimeLastModified_0(v_this: Int64): Int64 {
+    return TimeLastModifiedView__uget_timeLastModified(v_this);
+}
+function TimeLastModifiedView__m_setTimeLastModified_1__pO(v_this: Int64, p_timeLastModified: Int64): Int64 {
+    var l_timeLastModified: Int64 = p_timeLastModified;
+    TimeLastModifiedView__uset_timeLastModified(v_this, l_timeLastModified);
+    return 0;
+}
+

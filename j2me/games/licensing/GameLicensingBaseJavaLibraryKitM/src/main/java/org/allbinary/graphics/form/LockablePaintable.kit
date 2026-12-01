@@ -1,0 +1,58 @@
+// jpackage org.allbinary.graphics.form
+// jclass LockablePaintable extends ItemPaintable
+// jfield LockablePaintable animation lockedIndex
+var LockablePaintable__sinit: Int64 = 0;
+function LockablePaintable__clinit(): Int64 {
+    if LockablePaintable__sinit != 0 {
+        return 0;
+    }
+    LockablePaintable__sinit = 1;
+    ItemPaintable__clinit();
+    return 0;
+}
+function LockablePaintable__initFields(v_this: Int64): Int64 {
+    LockablePaintable__uset_animation(v_this, jm_getInstance_1__hI(jm_get_1__hS(FeaturedAnimationInterfaceFactoryInterfaceFactory__s_getInstance_0(), jgetf_LOCKED_DEMO_GAME_FEATURE_RESOURCE(LockedResources__s_getInstance_0())), 0));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function LockablePaintable__init_1(v_this: Int64, p_lockedIndex: Int64): Int64 {
+    var l_lockedIndex: Int64 = p_lockedIndex;
+    ItemPaintable__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    LockablePaintable__initFields(v_this);
+    LockablePaintable__uset_lockedIndex(v_this, l_lockedIndex);
+    return 0;
+}
+function LockablePaintable__new_1(p_lockedIndex: Int64): Int64 {
+    LockablePaintable__clinit();
+    var v_this: Int64 = jnew(jcid_LockablePaintable, jsize_LockablePaintable);
+    LockablePaintable__init_1(v_this, p_lockedIndex);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function LockablePaintable__m_paint_4__pOIII(v_this: Int64, p_graphics: Int64, p_currentIndex: Int64, p_x: Int64, p_y: Int64): Int64 {
+    var l_graphics: Int64 = p_graphics;
+    var l_currentIndex: Int64 = p_currentIndex;
+    var l_x: Int64 = p_x;
+    var l_y: Int64 = p_y;
+    if jt(jm_isLocked_0(LockedUtil__s_getInstance_0())) && jk_ge(l_currentIndex, jm_getLockedIndex_0(v_this)) {
+        jm_paintXY_3__hOII(jm_getAnimation_0(v_this), l_graphics, l_x, l_y);
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    return 0;
+}
+function LockablePaintable__m_getLockedIndex_0(v_this: Int64): Int64 {
+    return LockablePaintable__uget_lockedIndex(v_this);
+}
+function LockablePaintable__m_getAnimation_0(v_this: Int64): Int64 {
+    return LockablePaintable__uget_animation(v_this);
+}
+

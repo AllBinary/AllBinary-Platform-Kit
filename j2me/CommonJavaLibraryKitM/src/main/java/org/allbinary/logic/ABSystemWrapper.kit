@@ -1,0 +1,61 @@
+// jpackage org.allbinary.logic
+// jclass ABSystemWrapper extends Object
+var ABSystemWrapper__sinit: Int64 = 0;
+var ABSystemWrapper__sv_instance: Int64 = 0;
+function ABSystemWrapper__sget_instance(): Int64 {
+    ABSystemWrapper__clinit();
+    return ABSystemWrapper__sv_instance;
+}
+function ABSystemWrapper__sset_instance(v_v: Int64): Int64 {
+    ABSystemWrapper__clinit();
+    ABSystemWrapper__sv_instance = v_v;
+    return v_v;
+}
+function ABSystemWrapper__clinit(): Int64 {
+    if ABSystemWrapper__sinit != 0 {
+        return 0;
+    }
+    ABSystemWrapper__sinit = 1;
+    Object__clinit();
+    ABSystemWrapper__sv_instance = ABSystemWrapper__new_0();
+    return 0;
+}
+function ABSystemWrapper__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function ABSystemWrapper__init_0(v_this: Int64): Int64 {
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return ABSystemWrapper__initFields(v_this);
+}
+function ABSystemWrapper__new_0(): Int64 {
+    ABSystemWrapper__clinit();
+    var v_this: Int64 = jnew(jcid_ABSystemWrapper, jsize_ABSystemWrapper);
+    ABSystemWrapper__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function ABSystemWrapper__s_getInstance_0(): Int64 {
+    ABSystemWrapper__clinit();
+    return ABSystemWrapper__sget_instance();
+}
+function ABSystemWrapper__m_arraycopy_5__pOIOII(v_this: Int64, p_src: Int64, p_srcPos: Int64, p_dest: Int64, p_destPos: Int64, p_length: Int64): Int64 {
+    var l_src: Int64 = p_src;
+    var l_srcPos: Int64 = p_srcPos;
+    var l_dest: Int64 = p_dest;
+    var l_destPos: Int64 = p_destPos;
+    var l_length: Int64 = p_length;
+    jr_arraycopy(l_src, l_srcPos, l_dest, l_destPos, l_length);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function ABSystemWrapper__m_currentTimeMillis_0(v_this: Int64): Int64 {
+    return System__s_currentTimeMillis_0();
+}
+

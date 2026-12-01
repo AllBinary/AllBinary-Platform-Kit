@@ -1,0 +1,208 @@
+// jpackage org.allbinary.data.tables.advertisement.campaign.internal
+// jclass AdvertisementCampaignInternalEntity extends AbSqlBean implements AdvertisementCampaignInternalEntityInterface
+// jfield AdvertisementCampaignInternalEntity logUtil tableName
+var AdvertisementCampaignInternalEntity__sinit: Int64 = 0;
+function AdvertisementCampaignInternalEntity__clinit(): Int64 {
+    if AdvertisementCampaignInternalEntity__sinit != 0 {
+        return 0;
+    }
+    AdvertisementCampaignInternalEntity__sinit = 1;
+    AbSqlBean__clinit();
+    return 0;
+}
+function AdvertisementCampaignInternalEntity__initFields(v_this: Int64): Int64 {
+    AdvertisementCampaignInternalEntity__uset_logUtil(v_this, LogUtil__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    AdvertisementCampaignInternalEntity__uset_tableName(v_this, jr_str(jr_lit("adCampaignInternal")));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function AdvertisementCampaignInternalEntity__init_0(v_this: Int64): Int64 {
+    AbSqlBean__init_1(v_this, UserDbInitInfo__new_0());
+    if jexc != 0 {
+        return 0;
+    }
+    AdvertisementCampaignInternalEntity__initFields(v_this);
+    jm_setTableName_1__hS(v_this, AdvertisementCampaignInternalEntity__uget_tableName(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function AdvertisementCampaignInternalEntity__new_0(): Int64 {
+    AdvertisementCampaignInternalEntity__clinit();
+    var v_this: Int64 = jnew(jcid_AdvertisementCampaignInternalEntity, jsize_AdvertisementCampaignInternalEntity);
+    AdvertisementCampaignInternalEntity__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function AdvertisementCampaignInternalEntity__m_delete_1__pS(v_this: Int64, p_value: Int64): Int64 {
+    var l_value: Int64 = p_value;
+    while true {
+        AbSqlBean__m_deleteWhere_2__hSS(v_this, jgetf_NAME(StoreFrontData__s_getInstance_0()), l_value);
+        if jexc != 0 {
+            break;
+        }
+        if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0()))) {
+            jm_putF_3__hSOS(AdvertisementCampaignInternalEntity__uget_logUtil(v_this), jgetf_SUCCESS(AdvertisementCampaignInternalEntity__uget_commonStrings(v_this)), v_this, jgetf_delete(AdvertisementCampaignInternalEntity__uget_commonStrings(v_this)));
+            if jexc != 0 {
+                break;
+            }
+        }
+        break;
+    }
+    if jexc != 0 && jr_catch(jcid_Exception) {
+        var l_e: Int64 = jexc;
+        jexc = 0;
+        if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0()))) {
+            jm_put_4__hSOSU(AdvertisementCampaignInternalEntity__uget_logUtil(v_this), jgetf_FAILURE(AdvertisementCampaignInternalEntity__uget_commonStrings(v_this)), v_this, jgetf_delete(AdvertisementCampaignInternalEntity__uget_commonStrings(v_this)), l_e);
+            if jexc != 0 {
+                return 0;
+            }
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function AdvertisementCampaignInternalEntity__m_getCampaignsInStore_1__pS(v_this: Int64, p_storeName: Int64): Int64 {
+    var l_storeName: Int64 = p_storeName;
+    var l_keysAndValues: Int64 = jm_createHashMap_0(StdUtil__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    jm_put_2__hSS(l_keysAndValues, jgetf_NAME(StoreFrontData__s_getInstance_0()), l_storeName);
+    if jexc != 0 {
+        return 0;
+    }
+    var l_hashMapVector: Int64 = AbSqlBean__m_getRows_1__hO(v_this, l_keysAndValues);
+    if jexc != 0 {
+        return 0;
+    }
+    var l_vector: Int64 = BasicArrayListD__new_0();
+    if jexc != 0 {
+        return 0;
+    }
+    var l_size: Int64 = jm_size_0(l_hashMapVector);
+    if jexc != 0 {
+        return 0;
+    }
+    {
+        var l_index: Int64 = 0;
+        var v_jfirst_N74279: Bool = true;
+        while true {
+            if !v_jfirst_N74279 {
+                l_index = ji(l_index + 1);
+            }
+            v_jfirst_N74279 = false;
+            if !(l_index < l_size) {
+                break;
+            }
+            var l_hashMap: Int64 = jm_get_1__hI(l_hashMapVector, l_index);
+            if jexc != 0 {
+                break;
+            }
+            if l_hashMap != 0 {
+                jm_add_1__hO(l_vector, AdvertisementCampaign__new_1(l_hashMap));
+                if jexc != 0 {
+                    break;
+                }
+            }
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return AdvertisementCampaigns__new_1(l_vector);
+}
+function AdvertisementCampaignInternalEntity__m_get_2__pSS(v_this: Int64, p_storeName: Int64, p_name: Int64): Int64 {
+    var l_storeName: Int64 = p_storeName;
+    var l_name: Int64 = p_name;
+    var l_keysAndValues: Int64 = jm_createHashMap_0(StdUtil__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    jm_put_2__hSS(l_keysAndValues, jgetf_NAME(StoreFrontData__s_getInstance_0()), l_storeName);
+    if jexc != 0 {
+        return 0;
+    }
+    jm_put_2__hSS(l_keysAndValues, jgetf_NAME(AdvertisementCampaignData__s_getInstance_0()), l_name);
+    if jexc != 0 {
+        return 0;
+    }
+    var l_hashMap: Int64 = AbSqlBean__m_getRow_1__hO(v_this, l_keysAndValues);
+    if jexc != 0 {
+        return 0;
+    }
+    if l_hashMap != 0 {
+        return AdvertisementCampaign__new_1(l_hashMap);
+    } else {
+        return 0;
+    }
+    return 0;
+}
+function AdvertisementCampaignInternalEntity__m_update_1__pO(v_this: Int64, p_updatedValues: Int64): Int64 {
+    var l_updatedValues: Int64 = p_updatedValues;
+    AbSqlBean__m_updateWhere_3__hSOO(v_this, jgetf_ID(jm_getInstance_0(EntryData__s_getInstance_0())), jm_get_1__hS(l_updatedValues, jgetf_ID(jm_getInstance_0(EntryData__s_getInstance_0()))), l_updatedValues);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function AdvertisementCampaignInternalEntity__m_createTableStatement_0(v_this: Int64): Int64 {
+    var l_entryData: Int64 = jm_getInstance_0(EntryData__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    var l_advertisementCampaignData: Int64 = AdvertisementCampaignData__s_getInstance_0();
+    if jexc != 0 {
+        return 0;
+    }
+    var l_stringBuffer: Int64 = StringMaker__new_0();
+    if jexc != 0 {
+        return 0;
+    }
+    jm_append_1__hS(l_stringBuffer, jgetf_CREATE_TABLE(AdvertisementCampaignInternalEntity__uget_sqlStrings(v_this)));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_append_1__hU(l_stringBuffer, jm_getTableName_0(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_append_1__hS(l_stringBuffer, jgetf_START(AdvertisementCampaignInternalEntity__uget_sqlStrings(v_this)));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(l_stringBuffer, jgetf_ID(l_entryData)), jgetf_MAX_BIG_INT_UNSIGNED_NOT_NULL(AdvertisementCampaignInternalEntity__uget_sqlTypeStrings(v_this))), jgetf_NAME(StoreFrontData__s_getInstance_0())), jgetf_MAX_CHAR_COLUMN_NOT_NULL(AdvertisementCampaignInternalEntity__uget_sqlTypeStrings(v_this))), jgetf_NAME(l_advertisementCampaignData)), jgetf_MAX_CHAR_COLUMN_NOT_NULL(AdvertisementCampaignInternalEntity__uget_sqlTypeStrings(v_this))), jgetf_DESCRIPTION(l_advertisementCampaignData)), jgetf_MAX_CHAR_COLUMN_NOT_NULL(AdvertisementCampaignInternalEntity__uget_sqlTypeStrings(v_this))), jgetf_CONFIG(l_advertisementCampaignData)), jgetf_BLOB_NOT_NULL(AdvertisementCampaignInternalEntity__uget_sqlTypeStrings(v_this))), jgetf_START(TimeData__s_getInstance_0())), jgetf_MAX_BIG_INT_UNSIGNED_NOT_NULL(AdvertisementCampaignInternalEntity__uget_sqlTypeStrings(v_this))), jgetf_END(TimeData__s_getInstance_0())), jgetf_MAX_BIG_INT_UNSIGNED_NOT_NULL(AdvertisementCampaignInternalEntity__uget_sqlTypeStrings(v_this))), jgetf_TIMECREATED(l_entryData)), jgetf_MAX_BIG_INT_UNSIGNED_NOT_NULL(AdvertisementCampaignInternalEntity__uget_sqlTypeStrings(v_this))), jgetf_LASTMODIFIED(l_entryData)), jgetf_MAX_BIG_INT_UNSIGNED_NOT_NULL(AdvertisementCampaignInternalEntity__uget_sqlTypeStrings(v_this))), jgetf_PRIMARY_KEY(AdvertisementCampaignInternalEntity__uget_sqlStrings(v_this))), jgetf_ID(l_entryData)), jgetf_END(AdvertisementCampaignInternalEntity__uget_sqlStrings(v_this)));
+    if jexc != 0 {
+        return 0;
+    }
+    return jm_toString_0(l_stringBuffer);
+}
+function AdvertisementCampaignInternalEntity__m_createTable_0(v_this: Int64): Int64 {
+    var l_returnStr: Int64 = AbSqlBean__m_createTable_1__hO(v_this, jm_createTableStatement_0(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    return l_returnStr;
+}
+function AdvertisementCampaignInternalEntity__m_dropTable_0(v_this: Int64): Int64 {
+    return AbSqlBean__m_dropTable_0(v_this);
+}
+function AdvertisementCampaignInternalEntity__m_insert_1__pO(v_this: Int64, p_values: Int64): Int64 {
+    var l_values: Int64 = p_values;
+    AbSqlBean__m_insert_1__hO(v_this, l_values);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+

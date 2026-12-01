@@ -1,0 +1,72 @@
+// jpackage org.allbinary.logic.communication.smtp.info
+// jclass AdminEmailInfo extends BasicEmailInfo
+// jfield AdminEmailInfo logUtil
+var AdminEmailInfo__sinit: Int64 = 0;
+function AdminEmailInfo__clinit(): Int64 {
+    if AdminEmailInfo__sinit != 0 {
+        return 0;
+    }
+    AdminEmailInfo__sinit = 1;
+    BasicEmailInfo__clinit();
+    return 0;
+}
+function AdminEmailInfo__initFields(v_this: Int64): Int64 {
+    AdminEmailInfo__uset_logUtil(v_this, LogUtil__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function AdminEmailInfo__init_2(v_this: Int64, p_subject: Int64, p_textBody: Int64): Int64 {
+    var l_subject: Int64 = p_subject;
+    var l_textBody: Int64 = p_textBody;
+    BasicEmailInfo__init_2(v_this, l_subject, l_textBody);
+    if jexc != 0 {
+        return 0;
+    }
+    AdminEmailInfo__initFields(v_this);
+    if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_EMAILLOGGING(LogConfigTypeFactory__s_getInstance_0()))) {
+        var l_commonStrings: Int64 = CommonStrings__s_getInstance_0();
+        if jexc != 0 {
+            return 0;
+        }
+        jm_putF_3__hSOS(AdminEmailInfo__uget_logUtil(v_this), jgetf_START(l_commonStrings), v_this, jgetf_CONSTRUCTOR(l_commonStrings));
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    jm_init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function AdminEmailInfo__new_2(p_subject: Int64, p_textBody: Int64): Int64 {
+    AdminEmailInfo__clinit();
+    var v_this: Int64 = jnew(jcid_AdminEmailInfo, jsize_AdminEmailInfo);
+    AdminEmailInfo__init_2(v_this, p_subject, p_textBody);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function AdminEmailInfo__m_init_0(v_this: Int64): Int64 {
+    var l_adminConfigurationInterface: Int64 = AdminConfiguration__new_0();
+    if jexc != 0 {
+        return 0;
+    }
+    var l_contextConfigurationInterface: Int64 = jm_getContextConfigurationInterface_0(l_adminConfigurationInterface);
+    if jexc != 0 {
+        return 0;
+    }
+    var l_emailServerConfigurationInterface: Int64 = jm_getEmailServerConfigurationInterface_0(l_contextConfigurationInterface);
+    if jexc != 0 {
+        return 0;
+    }
+    jm_setEmailServerConfigurationInterface_1__hO(v_this, l_emailServerConfigurationInterface);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+

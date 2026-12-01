@@ -1,0 +1,83 @@
+// jpackage org.allbinary.graphics.paint
+// jclass PaintableComposite extends Paintable
+// jfield PaintableComposite paintableArray
+var PaintableComposite__sinit: Int64 = 0;
+function PaintableComposite__clinit(): Int64 {
+    if PaintableComposite__sinit != 0 {
+        return 0;
+    }
+    PaintableComposite__sinit = 1;
+    Paintable__clinit();
+    return 0;
+}
+function PaintableComposite__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function PaintableComposite__init_1(v_this: Int64, p_paintableArray: Int64): Int64 {
+    var l_paintableArray: Int64 = p_paintableArray;
+    Paintable__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    PaintableComposite__initFields(v_this);
+    PaintableComposite__uset_paintableArray(v_this, l_paintableArray);
+    return 0;
+}
+function PaintableComposite__new_1(p_paintableArray: Int64): Int64 {
+    PaintableComposite__clinit();
+    var v_this: Int64 = jnew(jcid_PaintableComposite, jsize_PaintableComposite);
+    PaintableComposite__init_1(v_this, p_paintableArray);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function PaintableComposite__m_paint_1__pO(v_this: Int64, p_graphics: Int64): Int64 {
+    var l_graphics: Int64 = p_graphics;
+    {
+        var l_index: Int64 = ji(jr_alen(PaintableComposite__uget_paintableArray(v_this)) - 1);
+        var v_jfirst_N66519: Bool = true;
+        while true {
+            if !v_jfirst_N66519 {
+                l_index = ji(l_index - 1);
+            }
+            v_jfirst_N66519 = false;
+            if !jk_ge(l_index, 0) {
+                break;
+            }
+            jm_paint_1__hO(jr_aget(PaintableComposite__uget_paintableArray(v_this), l_index), l_graphics);
+            if jexc != 0 {
+                break;
+            }
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function PaintableComposite__m_paintThreed_1__pO(v_this: Int64, p_graphics: Int64): Int64 {
+    var l_graphics: Int64 = p_graphics;
+    {
+        var l_index: Int64 = ji(jr_alen(PaintableComposite__uget_paintableArray(v_this)) - 1);
+        var v_jfirst_N66722: Bool = true;
+        while true {
+            if !v_jfirst_N66722 {
+                l_index = ji(l_index - 1);
+            }
+            v_jfirst_N66722 = false;
+            if !jk_ge(l_index, 0) {
+                break;
+            }
+            jm_paintThreed_1__hO(jr_aget(PaintableComposite__uget_paintableArray(v_this), l_index), l_graphics);
+            if jexc != 0 {
+                break;
+            }
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+

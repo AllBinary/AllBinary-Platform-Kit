@@ -1,0 +1,65 @@
+// jpackage org.allbinary.business.user
+// jclass UserDomNode extends Object implements DomNodeInterface
+// jfield UserDomNode dataMappingInterface
+var UserDomNode__sinit: Int64 = 0;
+function UserDomNode__clinit(): Int64 {
+    if UserDomNode__sinit != 0 {
+        return 0;
+    }
+    UserDomNode__sinit = 1;
+    Object__clinit();
+    return 0;
+}
+function UserDomNode__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function UserDomNode__init_1(v_this: Int64, p_dataMappingInterface: Int64): Int64 {
+    var l_dataMappingInterface: Int64 = p_dataMappingInterface;
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    UserDomNode__initFields(v_this);
+    UserDomNode__uset_dataMappingInterface(v_this, l_dataMappingInterface);
+    return 0;
+}
+function UserDomNode__new_1(p_dataMappingInterface: Int64): Int64 {
+    UserDomNode__clinit();
+    var v_this: Int64 = jnew(jcid_UserDomNode, jsize_UserDomNode);
+    UserDomNode__init_1(v_this, p_dataMappingInterface);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function UserDomNode__m_toXmlNode_1__pO(v_this: Int64, p_document: Int64): Int64 {
+    var l_document: Int64 = p_document;
+    var l_EMPTY_STRING: Int64 = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    var l_hashMap: Int64 = jm_toHashMap_0(UserDomNode__uget_dataMappingInterface(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_put_2__hSS(l_hashMap, jgetf_LASTMODIFIED(EntryData__s_getInstance_0()), l_EMPTY_STRING);
+    if jexc != 0 {
+        return 0;
+    }
+    jm_put_2__hSS(l_hashMap, jgetf_ENCRYPTION(EntryData__s_getInstance_0()), l_EMPTY_STRING);
+    if jexc != 0 {
+        return 0;
+    }
+    jm_put_2__hSS(l_hashMap, UserData__sget_PASSWORD(), l_EMPTY_STRING);
+    if jexc != 0 {
+        return 0;
+    }
+    return ModDomHelper__s_createNameValueNodes_3__hOSO(l_document, UserData__sget_NAME(), l_hashMap);
+}
+function UserDomNode__m_toXmlDoc_0(v_this: Int64): Int64 {
+    return 0;
+}
+function UserDomNode__m_view_0(v_this: Int64): Int64 {
+    return 0;
+}
+

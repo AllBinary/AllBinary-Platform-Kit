@@ -1,0 +1,76 @@
+// jpackage org.allbinary.logic.communication.log.config.type
+// jclass LogConfigTypeFactory extends Object
+// jfield LogConfigTypeFactory NO_DESCRIPTION INIT_SERVER LOBBY_SERVER GAME_SERVER GAME_SIMULATOR CUSTOM_TYPES
+var LogConfigTypeFactory__sinit: Int64 = 0;
+var LogConfigTypeFactory__sv_instance: Int64 = 0;
+function LogConfigTypeFactory__sget_instance(): Int64 {
+    LogConfigTypeFactory__clinit();
+    return LogConfigTypeFactory__sv_instance;
+}
+function LogConfigTypeFactory__sset_instance(v_v: Int64): Int64 {
+    LogConfigTypeFactory__clinit();
+    LogConfigTypeFactory__sv_instance = v_v;
+    return v_v;
+}
+function LogConfigTypeFactory__clinit(): Int64 {
+    if LogConfigTypeFactory__sinit != 0 {
+        return 0;
+    }
+    LogConfigTypeFactory__sinit = 1;
+    Object__clinit();
+    LogConfigTypeFactory__sv_instance = LogConfigTypeFactory__new_0();
+    return 0;
+}
+function LogConfigTypeFactory__initFields(v_this: Int64): Int64 {
+    LogConfigTypeFactory__uset_NO_DESCRIPTION(v_this, jr_str(jr_lit("No Description")));
+    if jexc != 0 {
+        return 0;
+    }
+    LogConfigTypeFactory__uset_INIT_SERVER(v_this, LogConfigType__new_2(jr_str(jr_lit("Init Server")), LogConfigTypeFactory__uget_NO_DESCRIPTION(v_this)));
+    if jexc != 0 {
+        return 0;
+    }
+    LogConfigTypeFactory__uset_LOBBY_SERVER(v_this, LogConfigType__new_2(jr_str(jr_lit("Lobby Server")), LogConfigTypeFactory__uget_NO_DESCRIPTION(v_this)));
+    if jexc != 0 {
+        return 0;
+    }
+    LogConfigTypeFactory__uset_GAME_SERVER(v_this, LogConfigType__new_2(jr_str(jr_lit("Game Server")), LogConfigTypeFactory__uget_NO_DESCRIPTION(v_this)));
+    if jexc != 0 {
+        return 0;
+    }
+    LogConfigTypeFactory__uset_GAME_SIMULATOR(v_this, LogConfigType__new_2(jr_str(jr_lit("Game Simulator")), LogConfigTypeFactory__uget_NO_DESCRIPTION(v_this)));
+    if jexc != 0 {
+        return 0;
+    }
+    LogConfigTypeFactory__uset_CUSTOM_TYPES(v_this, LogConfigType__new_2(jr_str(jr_lit("Custom Types")), LogConfigTypeFactory__uget_NO_DESCRIPTION(v_this)));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function LogConfigTypeFactory__s_getInstance_0(): Int64 {
+    LogConfigTypeFactory__clinit();
+    return LogConfigTypeFactory__sget_instance();
+}
+function LogConfigTypeFactory__init_0(v_this: Int64): Int64 {
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    LogConfigTypeFactory__initFields(v_this);
+    jm_add_1__hO(LogConfigTypes__sget_LOGGING(), LogConfigTypeFactory__uget_INIT_SERVER(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function LogConfigTypeFactory__new_0(): Int64 {
+    LogConfigTypeFactory__clinit();
+    var v_this: Int64 = jnew(jcid_LogConfigTypeFactory, jsize_LogConfigTypeFactory);
+    LogConfigTypeFactory__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+

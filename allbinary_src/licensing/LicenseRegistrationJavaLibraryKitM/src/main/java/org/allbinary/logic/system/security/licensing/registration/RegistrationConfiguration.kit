@@ -1,0 +1,172 @@
+// jpackage org.allbinary.logic.system.security.licensing.registration
+// jclass RegistrationConfiguration extends Object
+// jfield RegistrationConfiguration logUtil registrationCode NAME FILE
+var RegistrationConfiguration__sinit: Int64 = 0;
+var RegistrationConfiguration__sv_SINGLETON: Int64 = 0;
+function RegistrationConfiguration__sget_SINGLETON(): Int64 {
+    RegistrationConfiguration__clinit();
+    return RegistrationConfiguration__sv_SINGLETON;
+}
+function RegistrationConfiguration__sset_SINGLETON(v_v: Int64): Int64 {
+    RegistrationConfiguration__clinit();
+    RegistrationConfiguration__sv_SINGLETON = v_v;
+    return v_v;
+}
+function RegistrationConfiguration__clinit(): Int64 {
+    if RegistrationConfiguration__sinit != 0 {
+        return 0;
+    }
+    RegistrationConfiguration__sinit = 1;
+    Object__clinit();
+    RegistrationConfiguration__sv_SINGLETON = RegistrationConfiguration__new_0();
+    return 0;
+}
+function RegistrationConfiguration__initFields(v_this: Int64): Int64 {
+    RegistrationConfiguration__uset_logUtil(v_this, LogUtil__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    RegistrationConfiguration__uset_registrationCode(v_this, jr_str(jr_lit("No Registration Code")));
+    if jexc != 0 {
+        return 0;
+    }
+    RegistrationConfiguration__uset_NAME(v_this, jr_str(jr_lit("registrationid")));
+    if jexc != 0 {
+        return 0;
+    }
+    RegistrationConfiguration__uset_FILE(v_this, jr_str(jr_lit("Registration.dat")));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function RegistrationConfiguration__init_0(v_this: Int64): Int64 {
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    RegistrationConfiguration__initFields(v_this);
+    while true {
+        if jt(jm_isFile_1__hS(FileFactory__s_getInstance_0(), RegistrationConfiguration__uget_FILE(v_this))) {
+            jm_read_0(v_this);
+            if jexc != 0 {
+                break;
+            }
+        } else {
+            jm_write_0(v_this);
+            if jexc != 0 {
+                break;
+            }
+        }
+        break;
+    }
+    if jexc != 0 && jr_catch(jcid_Exception) {
+        var l_e: Int64 = jexc;
+        jexc = 0;
+        var l_commonStrings: Int64 = CommonStrings__s_getInstance_0();
+        if jexc != 0 {
+            return 0;
+        }
+        jm_put_4__hSOSU(RegistrationConfiguration__uget_logUtil(v_this), jgetf_EXCEPTION(l_commonStrings), v_this, jgetf_CONSTRUCTOR(l_commonStrings), l_e);
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function RegistrationConfiguration__new_0(): Int64 {
+    RegistrationConfiguration__clinit();
+    var v_this: Int64 = jnew(jcid_RegistrationConfiguration, jsize_RegistrationConfiguration);
+    RegistrationConfiguration__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function RegistrationConfiguration__s_getInstance_0(): Int64 {
+    RegistrationConfiguration__clinit();
+    return RegistrationConfiguration__sget_SINGLETON();
+}
+function RegistrationConfiguration__m_read_0(v_this: Int64): Int64 {
+    var l_fileInputStreamFactory: Int64 = FileStreamFactory__s_getInstance_0();
+    if jexc != 0 {
+        return 0;
+    }
+    var l_fileInputStream: Int64 = jm_getFileInputStreamInstance_2__hSS(l_fileInputStreamFactory, jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()), RegistrationConfiguration__uget_FILE(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    var l_dataInputStream: Int64 = DataInputStream__new_1(l_fileInputStream);
+    if jexc != 0 {
+        return 0;
+    }
+    jm_setRegistrationCode_1__hS(v_this, jm_readUTF_0(l_dataInputStream));
+    if jexc != 0 {
+        return 0;
+    }
+    PreLogUtil__s_put_3__hSOS(jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), jr_str(jr_lit("Read Configuration: "))), jm_toString_0(v_this))), v_this, jr_str(jr_lit("read")));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function RegistrationConfiguration__m_write_0(v_this: Int64): Int64 {
+    var l_dataOutputStream: Int64 = 0;
+    while true {
+        jm_putF_3__hSOS(RegistrationConfiguration__uget_logUtil(v_this), jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), jr_str(jr_lit("Write Configuration: "))), jm_toString_0(v_this))), v_this, jr_str(jr_lit("write")));
+        if jexc != 0 {
+            break;
+        }
+        var l_fileInputStreamFactory: Int64 = FileStreamFactory__s_getInstance_0();
+        if jexc != 0 {
+            break;
+        }
+        var l_fileOutputStream: Int64 = jm_getFileOutputStreamInstance_2__hSS(l_fileInputStreamFactory, jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()), RegistrationConfiguration__uget_FILE(v_this));
+        if jexc != 0 {
+            break;
+        }
+        l_dataOutputStream = AbDataOutputStream__new_1(l_fileOutputStream);
+        if jexc != 0 {
+            break;
+        }
+        jm_writeUTF_1__hO(l_dataOutputStream, jm_getRegistrationCode_0(v_this));
+        if jexc != 0 {
+            break;
+        }
+        jm_flush_0(l_dataOutputStream);
+        if jexc != 0 {
+            break;
+        }
+        break;
+    }
+    {
+        var v_jsave_N71475: Int64 = jexc;
+        jexc = 0;
+        jm_close_1__hO(StreamUtil__s_getInstance_0(), l_dataOutputStream);
+        if jexc != 0 {
+            return 0;
+        }
+        if jexc == 0 {
+            jexc = v_jsave_N71475;
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function RegistrationConfiguration__m_toString_0(v_this: Int64): Int64 {
+    return jm_toString_0(jm_append_1(jm_append_1__hS(StringMaker__new_0(), jr_str(jr_lit("Registration Code: "))), jr_strOf(jm_getRegistrationCode_0(v_this))));
+}
+function RegistrationConfiguration__m_setRegistrationCode_1__pS(v_this: Int64, p_registrationCode: Int64): Int64 {
+    var l_registrationCode: Int64 = p_registrationCode;
+    RegistrationConfiguration__uset_registrationCode(v_this, l_registrationCode);
+    return 0;
+}
+function RegistrationConfiguration__m_getRegistrationCode_0(v_this: Int64): Int64 {
+    return RegistrationConfiguration__uget_registrationCode(v_this);
+}
+

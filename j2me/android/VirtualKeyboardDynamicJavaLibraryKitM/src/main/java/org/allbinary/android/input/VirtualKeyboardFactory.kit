@@ -1,0 +1,66 @@
+// jpackage org.allbinary.android.input
+// jclass VirtualKeyboardFactory extends Object
+var VirtualKeyboardFactory__sinit: Int64 = 0;
+var VirtualKeyboardFactory__sv_virtualKeyboard: Int64 = 0;
+function VirtualKeyboardFactory__sget_virtualKeyboard(): Int64 {
+    VirtualKeyboardFactory__clinit();
+    return VirtualKeyboardFactory__sv_virtualKeyboard;
+}
+function VirtualKeyboardFactory__sset_virtualKeyboard(v_v: Int64): Int64 {
+    VirtualKeyboardFactory__clinit();
+    VirtualKeyboardFactory__sv_virtualKeyboard = v_v;
+    return v_v;
+}
+function VirtualKeyboardFactory__clinit(): Int64 {
+    if VirtualKeyboardFactory__sinit != 0 {
+        return 0;
+    }
+    VirtualKeyboardFactory__sinit = 1;
+    Object__clinit();
+    VirtualKeyboardFactory__sv_virtualKeyboard = VirtualKeyboard__sget_NULL_VIRTUAL_KEYBOARD();
+    return 0;
+}
+function VirtualKeyboardFactory__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function VirtualKeyboardFactory__init_0(v_this: Int64): Int64 {
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return VirtualKeyboardFactory__initFields(v_this);
+}
+function VirtualKeyboardFactory__new_0(): Int64 {
+    VirtualKeyboardFactory__clinit();
+    var v_this: Int64 = jnew(jcid_VirtualKeyboardFactory, jsize_VirtualKeyboardFactory);
+    VirtualKeyboardFactory__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function VirtualKeyboardFactory__s_init_1__pO(p_activity: Int64): Int64 {
+    VirtualKeyboardFactory__clinit();
+    var l_activity: Int64 = p_activity;
+    var l_SDK_VERSION: Int64 = jm_getVersion_0(AndroidInfoFactory__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    if jk_le(l_SDK_VERSION, 2) {
+        VirtualKeyboardFactory__sset_virtualKeyboard(VirtualKeyboardAPI1__new_1(l_activity));
+        if jexc != 0 {
+            return 0;
+        }
+    } else {
+        VirtualKeyboardFactory__sset_virtualKeyboard(VirtualKeyboardAPI3__new_1(l_activity));
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    return 0;
+}
+function VirtualKeyboardFactory__s_getInstance_0(): Int64 {
+    VirtualKeyboardFactory__clinit();
+    return VirtualKeyboardFactory__sget_virtualKeyboard();
+}
+

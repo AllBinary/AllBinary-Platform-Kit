@@ -1,0 +1,159 @@
+// jpackage org.allbinary.logic.string
+// jclass StringValidationUtil extends Object
+// jfield StringValidationUtil stringUtil tsUtil
+var StringValidationUtil__sinit: Int64 = 0;
+var StringValidationUtil__sv_instance: Int64 = 0;
+function StringValidationUtil__sget_instance(): Int64 {
+    StringValidationUtil__clinit();
+    return StringValidationUtil__sv_instance;
+}
+function StringValidationUtil__sset_instance(v_v: Int64): Int64 {
+    StringValidationUtil__clinit();
+    StringValidationUtil__sv_instance = v_v;
+    return v_v;
+}
+function StringValidationUtil__clinit(): Int64 {
+    if StringValidationUtil__sinit != 0 {
+        return 0;
+    }
+    StringValidationUtil__sinit = 1;
+    Object__clinit();
+    StringValidationUtil__sv_instance = StringValidationUtil__new_0();
+    return 0;
+}
+function StringValidationUtil__initFields(v_this: Int64): Int64 {
+    StringValidationUtil__uset_stringUtil(v_this, StringUtil__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    StringValidationUtil__uset_tsUtil(v_this, TsUtil__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function StringValidationUtil__s_getInstance_0(): Int64 {
+    StringValidationUtil__clinit();
+    return StringValidationUtil__sget_instance();
+}
+function StringValidationUtil__init_0(v_this: Int64): Int64 {
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    StringValidationUtil__initFields(v_this);
+    return 0;
+}
+function StringValidationUtil__new_0(): Int64 {
+    StringValidationUtil__clinit();
+    var v_this: Int64 = jnew(jcid_StringValidationUtil, jsize_StringValidationUtil);
+    StringValidationUtil__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function StringValidationUtil__m_containsSpaces_1__pS(v_this: Int64, p_value: Int64): Int64 {
+    var l_value: Int64 = p_value;
+    if jk_ge(String__m_indexOfChar_1(l_value, 32), 0) {
+        return 1;
+    }
+    return 0;
+}
+function StringValidationUtil__m_isNumber_1__pS(v_this: Int64, p_value: Int64): Int64 {
+    var l_value: Int64 = p_value;
+    var l_numberOfDecimalPoints: Int64 = 0;
+    {
+        var l_index: Int64 = 0;
+        var v_jfirst_N66526: Bool = true;
+        while true {
+            if !v_jfirst_N66526 {
+                l_index = ji(l_index + 1);
+            }
+            v_jfirst_N66526 = false;
+            if !(l_index < jm_length_0(l_value)) {
+                break;
+            }
+            var l_digit: Int64 = jm_charAt_1__hI(l_value, l_index);
+            if jexc != 0 {
+                break;
+            }
+            if jt(jnot(jm_isNumberFromChar_1__hC(v_this, l_digit))) && l_digit != 46 {
+                return 0;
+            }
+            if l_digit == 46 {
+                l_numberOfDecimalPoints = ji(l_numberOfDecimalPoints + 1);
+                if l_numberOfDecimalPoints > 1 {
+                    return 0;
+                }
+            }
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 1;
+}
+function StringValidationUtil__m_isNumberFromChar_1__pC(v_this: Int64, p_digit: Int64): Int64 {
+    var l_digit: Int64 = p_digit;
+    if l_digit != 48 && l_digit != 49 && l_digit != 50 && l_digit != 51 && l_digit != 52 && l_digit != 53 && l_digit != 54 && l_digit != 55 && l_digit != 56 && l_digit != 57 {
+        return 0;
+    }
+    return 1;
+}
+function StringValidationUtil__m_isValidRequired_3__pSII(v_this: Int64, p_value: Int64, p_min: Int64, p_max: Int64): Int64 {
+    var l_value: Int64 = p_value;
+    var l_min: Int64 = p_min;
+    var l_max: Int64 = p_max;
+    if jm_length_0(l_value) < l_min || jm_length_0(l_value) > l_max {
+        return 0;
+    }
+    return 1;
+}
+function StringValidationUtil__m_isValidRequiredNumber_3__pSII(v_this: Int64, p_value: Int64, p_min: Int64, p_max: Int64): Int64 {
+    var l_value: Int64 = p_value;
+    var l_min: Int64 = p_min;
+    var l_max: Int64 = p_max;
+    if jt(jm_isEmpty_1__hS(v_this, l_value)) || jm_length_0(l_value) < l_min || jm_length_0(l_value) > l_max {
+        return 0;
+    }
+    if jt(jnot(jm_isNumber_1__hS(v_this, l_value))) {
+        return 0;
+    }
+    return 1;
+}
+function StringValidationUtil__m_isValidNotRequired_3__pSII(v_this: Int64, p_value: Int64, p_min: Int64, p_max: Int64): Int64 {
+    var l_value: Int64 = p_value;
+    var l_min: Int64 = p_min;
+    var l_max: Int64 = p_max;
+    if jm_length_0(l_value) > 0 {
+        if jm_length_0(l_value) < l_min || jm_length_0(l_value) > l_max {
+            return 0;
+        }
+    }
+    return 1;
+}
+function StringValidationUtil__m_isValidNotRequiredNumber_3__pSII(v_this: Int64, p_value: Int64, p_min: Int64, p_max: Int64): Int64 {
+    var l_value: Int64 = p_value;
+    var l_min: Int64 = p_min;
+    var l_max: Int64 = p_max;
+    if jm_length_0(l_value) > 0 {
+        if jm_compareTo_2__hSS(StringValidationUtil__uget_tsUtil(v_this), l_value, jgetf_NULL_STRING(StringValidationUtil__uget_stringUtil(v_this))) == 0 || jm_length_0(l_value) < l_min || jm_length_0(l_value) > l_max {
+            return 0;
+        }
+        if jt(jnot(jm_isNumber_1__hS(v_this, l_value))) {
+            return 0;
+        }
+    }
+    return 1;
+}
+function StringValidationUtil__m_isEmpty_1__pS(v_this: Int64, p_string: Int64): Int64 {
+    var l_string: Int64 = p_string;
+    if jm_compareTo_2__hSS(StringValidationUtil__uget_tsUtil(v_this), l_string, jgetf_NULL_STRING(StringValidationUtil__uget_stringUtil(v_this))) != 0 && jm_compareTo_2__hSS(StringValidationUtil__uget_tsUtil(v_this), l_string, jgetf_EMPTY_STRING(StringValidationUtil__uget_stringUtil(v_this))) != 0 {
+        return 0;
+    } else {
+        return 1;
+    }
+    return 0;
+}
+

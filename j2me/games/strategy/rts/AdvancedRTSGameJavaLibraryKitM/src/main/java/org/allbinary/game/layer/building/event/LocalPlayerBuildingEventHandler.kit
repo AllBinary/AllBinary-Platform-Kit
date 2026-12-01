@@ -1,0 +1,57 @@
+// jpackage org.allbinary.game.layer.building.event
+// jclass LocalPlayerBuildingEventHandler extends BasicEventHandler
+var LocalPlayerBuildingEventHandler__sinit: Int64 = 0;
+var LocalPlayerBuildingEventHandler__sv_eventHandler: Int64 = 0;
+function LocalPlayerBuildingEventHandler__sget_eventHandler(): Int64 {
+    LocalPlayerBuildingEventHandler__clinit();
+    return LocalPlayerBuildingEventHandler__sv_eventHandler;
+}
+function LocalPlayerBuildingEventHandler__sset_eventHandler(v_v: Int64): Int64 {
+    LocalPlayerBuildingEventHandler__clinit();
+    LocalPlayerBuildingEventHandler__sv_eventHandler = v_v;
+    return v_v;
+}
+function LocalPlayerBuildingEventHandler__clinit(): Int64 {
+    if LocalPlayerBuildingEventHandler__sinit != 0 {
+        return 0;
+    }
+    LocalPlayerBuildingEventHandler__sinit = 1;
+    BasicEventHandler__clinit();
+    LocalPlayerBuildingEventHandler__sv_eventHandler = LocalPlayerBuildingEventHandler__new_0();
+    return 0;
+}
+function LocalPlayerBuildingEventHandler__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function LocalPlayerBuildingEventHandler__init_0(v_this: Int64): Int64 {
+    BasicEventHandler__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    LocalPlayerBuildingEventHandler__initFields(v_this);
+    return 0;
+}
+function LocalPlayerBuildingEventHandler__new_0(): Int64 {
+    LocalPlayerBuildingEventHandler__clinit();
+    var v_this: Int64 = jnew(jcid_LocalPlayerBuildingEventHandler, jsize_LocalPlayerBuildingEventHandler);
+    LocalPlayerBuildingEventHandler__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function LocalPlayerBuildingEventHandler__s_getInstance_0(): Int64 {
+    LocalPlayerBuildingEventHandler__clinit();
+    return LocalPlayerBuildingEventHandler__sget_eventHandler();
+}
+function LocalPlayerBuildingEventHandler__m_process_2__pOO(v_this: Int64, p_eventObject: Int64, p_eventListenerInterface: Int64): Int64 {
+    var l_eventObject: Int64 = p_eventObject;
+    var l_eventListenerInterface: Int64 = p_eventListenerInterface;
+    var l_buildingEventListenerInterface: Int64 = l_eventListenerInterface;
+    jm_onBuildingEvent_1__hO(l_buildingEventListenerInterface, l_eventObject);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+

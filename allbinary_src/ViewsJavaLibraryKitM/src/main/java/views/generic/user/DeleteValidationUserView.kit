@@ -1,0 +1,138 @@
+// jpackage views.generic.user
+// jclass DeleteValidationUserView extends UserView implements ValidationComponentInterface
+// jfield DeleteValidationUserView logUtil userName
+var DeleteValidationUserView__sinit: Int64 = 0;
+function DeleteValidationUserView__clinit(): Int64 {
+    if DeleteValidationUserView__sinit != 0 {
+        return 0;
+    }
+    DeleteValidationUserView__sinit = 1;
+    UserView__clinit();
+    return 0;
+}
+function DeleteValidationUserView__initFields(v_this: Int64): Int64 {
+    DeleteValidationUserView__uset_logUtil(v_this, LogUtil__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function DeleteValidationUserView__init_1(v_this: Int64, p_transformInfoInterface: Int64): Int64 {
+    var l_transformInfoInterface: Int64 = p_transformInfoInterface;
+    UserView__init_1(v_this, l_transformInfoInterface);
+    if jexc != 0 {
+        return 0;
+    }
+    DeleteValidationUserView__initFields(v_this);
+    var l_httpServletRequest: Int64 = jm_getRequest_0(jm_getPageContext_0(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    var l_hashMap: Int64 = jm_toHashMap_0(RequestParams__new_1(l_httpServletRequest));
+    if jexc != 0 {
+        return 0;
+    }
+    DeleteValidationUserView__uset_userName(v_this, jm_get_0(UserName__new_1(l_hashMap)));
+    if jexc != 0 {
+        return 0;
+    }
+    if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()))) {
+        jm_putF_3__hSOS(DeleteValidationUserView__uget_logUtil(v_this), jr_concat(jr_str(jr_lit("User Name: ")), DeleteValidationUserView__uget_userName(v_this)), v_this, jgetf_CONSTRUCTOR(DeleteValidationUserView__uget_commonStrings(v_this)));
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    return 0;
+}
+function DeleteValidationUserView__new_1(p_transformInfoInterface: Int64): Int64 {
+    DeleteValidationUserView__clinit();
+    var v_this: Int64 = jnew(jcid_DeleteValidationUserView, jsize_DeleteValidationUserView);
+    DeleteValidationUserView__init_1(v_this, p_transformInfoInterface);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function DeleteValidationUserView__m_isValid_0(v_this: Int64): Int64 {
+    while true {
+        if jm_isValid_1__hS(UserName__s_getInstance_0(), DeleteValidationUserView__uget_userName(v_this)) == 1 {
+            DeleteValidationUserView__uset_user(v_this, jm_getUser_1__hS(UserEntityFactory__s_getInstance_0(), DeleteValidationUserView__uget_userName(v_this)));
+            if jexc != 0 {
+                break;
+            }
+            if DeleteValidationUserView__uget_user(v_this) == 0 {
+                return 0;
+            }
+        } else {
+            return 0;
+        }
+        return 1;
+    }
+    if jexc != 0 && jr_catch(jcid_Exception) {
+        var l_e: Int64 = jexc;
+        jexc = 0;
+        if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0()))) {
+            jm_put_4__hSOSU(DeleteValidationUserView__uget_logUtil(v_this), jr_str(jr_lit("Failed to validate form")), v_this, jgetf_IS_VALID(DeleteValidationUserView__uget_commonStrings(v_this)), l_e);
+            if jexc != 0 {
+                return 0;
+            }
+        }
+        return 0;
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function DeleteValidationUserView__m_validationInfo_0(v_this: Int64): Int64 {
+    while true {
+        var l_stringBuffer: Int64 = StringMaker__new_0();
+        if jexc != 0 {
+            break;
+        }
+        if jm_isValid_1__hS(UserName__s_getInstance_0(), DeleteValidationUserView__uget_userName(v_this)) == 1 {
+            DeleteValidationUserView__uset_user(v_this, jm_getUser_1__hS(UserEntityFactory__s_getInstance_0(), DeleteValidationUserView__uget_userName(v_this)));
+            if jexc != 0 {
+                break;
+            }
+            if DeleteValidationUserView__uget_user(v_this) == 0 {
+                jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("User does not exist.<br />")));
+                if jexc != 0 {
+                    break;
+                }
+            }
+        } else {
+            jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("User Name is not valid.<br />")));
+            if jexc != 0 {
+                break;
+            }
+        }
+        return jm_toString_0(l_stringBuffer);
+    }
+    if jexc != 0 && jr_catch(jcid_Exception) {
+        var l_e: Int64 = jexc;
+        jexc = 0;
+        if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0()))) {
+            jm_put_4__hSOSU(DeleteValidationUserView__uget_logUtil(v_this), jr_str(jr_lit("Failed to generate validation error info")), v_this, jr_str(jr_lit("validationInfo()")), l_e);
+            if jexc != 0 {
+                return 0;
+            }
+        }
+        return jr_str(jr_lit("Error Validating Form"));
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function DeleteValidationUserView__m_toValidationInfoDoc_0(v_this: Int64): Int64 {
+    return 0;
+}
+function DeleteValidationUserView__m_toValidationInfoNode_1__pO(v_this: Int64, p_document: Int64): Int64 {
+    var l_document: Int64 = p_document;
+    return 0;
+}
+function DeleteValidationUserView__m_getTransformInfoInterface_0(v_this: Int64): Int64 {
+    return UserView__m_getTransformInfoInterface_0(v_this);
+}
+

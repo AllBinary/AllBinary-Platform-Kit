@@ -1,0 +1,55 @@
+// jpackage org.allbinary.game.ag.layer.pickup.life
+// jclass LifeLayerCircularStaticPool extends AllBinaryLayerCircularPool
+var LifeLayerCircularStaticPool__sinit: Int64 = 0;
+function LifeLayerCircularStaticPool__clinit(): Int64 {
+    if LifeLayerCircularStaticPool__sinit != 0 {
+        return 0;
+    }
+    LifeLayerCircularStaticPool__sinit = 1;
+    AllBinaryLayerCircularPool__clinit();
+    return 0;
+}
+function LifeLayerCircularStaticPool__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function LifeLayerCircularStaticPool__init_2(v_this: Int64, p_allbinaryLayerFactoryInterface: Int64, p_total: Int64): Int64 {
+    var l_allbinaryLayerFactoryInterface: Int64 = p_allbinaryLayerFactoryInterface;
+    var l_total: Int64 = p_total;
+    AllBinaryLayerCircularPool__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    LifeLayerCircularStaticPool__initFields(v_this);
+    AllBinaryLayerCircularPool__m_initAllBinaryLayerCircularPool_2__hOI(v_this, l_allbinaryLayerFactoryInterface, l_total);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function LifeLayerCircularStaticPool__new_2(p_allbinaryLayerFactoryInterface: Int64, p_total: Int64): Int64 {
+    LifeLayerCircularStaticPool__clinit();
+    var v_this: Int64 = jnew(jcid_LifeLayerCircularStaticPool, jsize_LifeLayerCircularStaticPool);
+    LifeLayerCircularStaticPool__init_2(v_this, p_allbinaryLayerFactoryInterface, p_total);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function LifeLayerCircularStaticPool__m_visit_1__pO(v_this: Int64, p_sourceLayerInterface: Int64): Int64 {
+    var l_sourceLayerInterface: Int64 = p_sourceLayerInterface;
+    var l_lifeLayer: Int64 = jm_getNextInstance_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    var l_lifeInterfaceCompositeInterface: Int64 = l_sourceLayerInterface;
+    var l_lifeInterface: Int64 = jm_getLifeInterface_0(l_lifeInterfaceCompositeInterface);
+    if jexc != 0 {
+        return 0;
+    }
+    jm_visit_1__hO(l_lifeLayer, l_lifeInterface);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+

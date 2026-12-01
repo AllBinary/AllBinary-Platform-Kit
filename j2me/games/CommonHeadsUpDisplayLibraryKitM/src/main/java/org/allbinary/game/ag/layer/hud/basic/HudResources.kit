@@ -1,0 +1,56 @@
+// jpackage org.allbinary.game.ag.layer.hud.basic
+// jclass HudResources extends Object
+// jfield HudResources RESOURCE_LIFE RESOURCE_HEALTH
+var HudResources__sinit: Int64 = 0;
+var HudResources__sv_instance: Int64 = 0;
+function HudResources__sget_instance(): Int64 {
+    HudResources__clinit();
+    return HudResources__sv_instance;
+}
+function HudResources__sset_instance(v_v: Int64): Int64 {
+    HudResources__clinit();
+    HudResources__sv_instance = v_v;
+    return v_v;
+}
+function HudResources__clinit(): Int64 {
+    if HudResources__sinit != 0 {
+        return 0;
+    }
+    HudResources__sinit = 1;
+    Object__clinit();
+    HudResources__sv_instance = HudResources__new_0();
+    return 0;
+}
+function HudResources__initFields(v_this: Int64): Int64 {
+    HudResources__uset_RESOURCE_LIFE(v_this, jr_str(jr_lit("/hud_life_10_by_10.png")));
+    if jexc != 0 {
+        return 0;
+    }
+    HudResources__uset_RESOURCE_HEALTH(v_this, jr_str(jr_lit("/hud_health_10_by_10.png")));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function HudResources__s_getInstance_0(): Int64 {
+    HudResources__clinit();
+    return HudResources__sget_instance();
+}
+function HudResources__init_0(v_this: Int64): Int64 {
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    HudResources__initFields(v_this);
+    return 0;
+}
+function HudResources__new_0(): Int64 {
+    HudResources__clinit();
+    var v_this: Int64 = jnew(jcid_HudResources, jsize_HudResources);
+    HudResources__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+

@@ -1,0 +1,93 @@
+// jpackage org.allbinary.business.user.role
+// jclass StoreRoleFactory extends Object
+// jfield StoreRoleFactory roles subscriberRoles wholesaleRoles
+var StoreRoleFactory__sinit: Int64 = 0;
+var StoreRoleFactory__sv_instance: Int64 = 0;
+function StoreRoleFactory__sget_instance(): Int64 {
+    StoreRoleFactory__clinit();
+    return StoreRoleFactory__sv_instance;
+}
+function StoreRoleFactory__sset_instance(v_v: Int64): Int64 {
+    StoreRoleFactory__clinit();
+    StoreRoleFactory__sv_instance = v_v;
+    return v_v;
+}
+function StoreRoleFactory__clinit(): Int64 {
+    if StoreRoleFactory__sinit != 0 {
+        return 0;
+    }
+    StoreRoleFactory__sinit = 1;
+    Object__clinit();
+    StoreRoleFactory__sv_instance = StoreRoleFactory__new_0();
+    return 0;
+}
+function StoreRoleFactory__initFields(v_this: Int64): Int64 {
+    StoreRoleFactory__uset_roles(v_this, BasicArrayListD__new_0());
+    if jexc != 0 {
+        return 0;
+    }
+    StoreRoleFactory__uset_subscriberRoles(v_this, BasicArrayListD__new_0());
+    if jexc != 0 {
+        return 0;
+    }
+    StoreRoleFactory__uset_wholesaleRoles(v_this, BasicArrayListD__new_0());
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function StoreRoleFactory__s_getInstance_0(): Int64 {
+    StoreRoleFactory__clinit();
+    return StoreRoleFactory__sget_instance();
+}
+function StoreRoleFactory__init_0(v_this: Int64): Int64 {
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    StoreRoleFactory__initFields(v_this);
+    var l_basicUserRoleFactory: Int64 = BasicUserRoleFactory__s_getInstance_0();
+    if jexc != 0 {
+        return 0;
+    }
+    jm_add_1__hU(StoreRoleFactory__uget_roles(v_this), jgetf_CUSTOMER(l_basicUserRoleFactory));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_add_1__hU(StoreRoleFactory__uget_roles(v_this), jgetf_SUBSCRIBERCUSTOMER(l_basicUserRoleFactory));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_add_1__hU(StoreRoleFactory__uget_roles(v_this), jgetf_WHOLESALECUSTOMER(l_basicUserRoleFactory));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_add_1__hU(StoreRoleFactory__uget_subscriberRoles(v_this), jgetf_SUBSCRIBERCUSTOMER(l_basicUserRoleFactory));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_add_1__hU(StoreRoleFactory__uget_wholesaleRoles(v_this), jgetf_WHOLESALECUSTOMER(l_basicUserRoleFactory));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function StoreRoleFactory__new_0(): Int64 {
+    StoreRoleFactory__clinit();
+    var v_this: Int64 = jnew(jcid_StoreRoleFactory, jsize_StoreRoleFactory);
+    StoreRoleFactory__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function StoreRoleFactory__m_getRoles_0(v_this: Int64): Int64 {
+    return StoreRoleFactory__uget_roles(v_this);
+}
+function StoreRoleFactory__m_getSubscriberRoles_0(v_this: Int64): Int64 {
+    return StoreRoleFactory__uget_subscriberRoles(v_this);
+}
+function StoreRoleFactory__m_getWholesaleRoles_0(v_this: Int64): Int64 {
+    return StoreRoleFactory__uget_wholesaleRoles(v_this);
+}
+

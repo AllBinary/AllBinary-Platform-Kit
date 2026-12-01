@@ -1,0 +1,351 @@
+// jpackage org.allbinary.game.input
+// jclass TestingInputSingleton extends AllBinaryGameLayer implements GameInputInterface
+// jfield TestingInputSingleton inputProcessorArray testInputPaintable
+var TestingInputSingleton__sinit: Int64 = 0;
+var TestingInputSingleton__sv_instance: Int64 = 0;
+function TestingInputSingleton__sget_instance(): Int64 {
+    TestingInputSingleton__clinit();
+    return TestingInputSingleton__sv_instance;
+}
+function TestingInputSingleton__sset_instance(v_v: Int64): Int64 {
+    TestingInputSingleton__clinit();
+    TestingInputSingleton__sv_instance = v_v;
+    return v_v;
+}
+function TestingInputSingleton__clinit(): Int64 {
+    if TestingInputSingleton__sinit != 0 {
+        return 0;
+    }
+    TestingInputSingleton__sinit = 1;
+    AllBinaryGameLayer__clinit();
+    TestingInputSingleton__sv_instance = TestingInputSingleton__new_0();
+    return 0;
+}
+function TestingInputSingleton__initFields(v_this: Int64): Int64 {
+    TestingInputSingleton__uset_inputProcessorArray(v_this, jr_newArray(jgetf_MAX(InputFactory__s_getInstance_0())));
+    if jexc != 0 {
+        return 0;
+    }
+    TestingInputSingleton__uset_testInputPaintable(v_this, NullPaintable__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function TestingInputSingleton__s_getInstance_0(): Int64 {
+    TestingInputSingleton__clinit();
+    return TestingInputSingleton__sget_instance();
+}
+function TestingInputSingleton__init_0(v_this: Int64): Int64 {
+    AllBinaryGameLayer__init_3(v_this, jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()), RectangleFactory__sget_SINGLETON(), ViewPosition__s_getInstanceD_0());
+    if jexc != 0 {
+        return 0;
+    }
+    TestingInputSingleton__initFields(v_this);
+    GameInputProcessorUtil__s_init_1__hA(TestingInputSingleton__uget_inputProcessorArray(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function TestingInputSingleton__new_0(): Int64 {
+    TestingInputSingleton__clinit();
+    var v_this: Int64 = jnew(jcid_TestingInputSingleton, jsize_TestingInputSingleton);
+    TestingInputSingleton__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function TestingInputSingleton__m_initInputProcessors_0(v_this: Int64): Int64 {
+    return 0;
+}
+function TestingInputSingleton__m_initInputProcessorsForTestInput_1__pO(v_this: Int64, p_aTestInputInterface: Int64): Int64 {
+    var l_aTestInputInterface: Int64 = p_aTestInputInterface;
+    var l_testInputInterface: Int64 = l_aTestInputInterface;
+    TestingInputSingleton__uset_testInputPaintable(v_this, l_testInputInterface);
+    jr_aset(TestingInputSingleton__uget_inputProcessorArray(v_this), Canvas__sget_UP(), TestingInputSingleton_1__new_2(v_this, l_testInputInterface));
+    if jexc != 0 {
+        return 0;
+    }
+    jr_aset(TestingInputSingleton__uget_inputProcessorArray(v_this), Canvas__sget_DOWN(), TestingInputSingleton_2__new_2(v_this, l_testInputInterface));
+    if jexc != 0 {
+        return 0;
+    }
+    jr_aset(TestingInputSingleton__uget_inputProcessorArray(v_this), Canvas__sget_LEFT(), TestingInputSingleton_3__new_2(v_this, l_testInputInterface));
+    if jexc != 0 {
+        return 0;
+    }
+    jr_aset(TestingInputSingleton__uget_inputProcessorArray(v_this), Canvas__sget_RIGHT(), TestingInputSingleton_4__new_2(v_this, l_testInputInterface));
+    if jexc != 0 {
+        return 0;
+    }
+    jr_aset(TestingInputSingleton__uget_inputProcessorArray(v_this), Canvas__sget_KEY_NUM7(), TestingInputSingleton_5__new_2(v_this, l_testInputInterface));
+    if jexc != 0 {
+        return 0;
+    }
+    jr_aset(TestingInputSingleton__uget_inputProcessorArray(v_this), Canvas__sget_KEY_NUM9(), TestingInputSingleton_6__new_2(v_this, l_testInputInterface));
+    if jexc != 0 {
+        return 0;
+    }
+    GameInputProcessorUtil__s_init_1__hA(TestingInputSingleton__uget_inputProcessorArray(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function TestingInputSingleton__m_processInputList_2__pOO(v_this: Int64, p_allbinaryLayerManager: Int64, p_list: Int64): Int64 {
+    var l_allbinaryLayerManager: Int64 = p_allbinaryLayerManager;
+    var l_list: Int64 = p_list;
+    var l_key: Int64 = 0;
+    var l_gameKeyEvent: Int64 = 0;
+    var l_size: Int64 = jm_size_0(l_list);
+    if jexc != 0 {
+        return 0;
+    }
+    {
+        var l_index: Int64 = 0;
+        var v_jfirst_N79115: Bool = true;
+        while true {
+            if !v_jfirst_N79115 {
+                l_index = ji(l_index + 1);
+            }
+            v_jfirst_N79115 = false;
+            if !(l_index < l_size) {
+                break;
+            }
+            l_gameKeyEvent = jr_aget(jgetf_objectArray(l_list), l_index);
+            if jexc != 0 {
+                break;
+            }
+            l_key = jm_getKey_0(l_gameKeyEvent);
+            if jexc != 0 {
+                break;
+            }
+            jm_processEvent_2__hOU(jr_aget(TestingInputSingleton__uget_inputProcessorArray(v_this), l_key), l_allbinaryLayerManager, GameKeyEvent__sget_NONE());
+            if jexc != 0 {
+                break;
+            }
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function TestingInputSingleton__m_processInput_1__pO(v_this: Int64, p_allbinaryLayerManager: Int64): Int64 {
+    var l_allbinaryLayerManager: Int64 = p_allbinaryLayerManager;
+    jm_processInputList_2__hOU(v_this, l_allbinaryLayerManager, jm_getGameKeyEventList_0(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_clear_0(jm_getGameKeyEventList_0(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function TestingInputSingleton__m_paint_1__pO(v_this: Int64, p_graphics: Int64): Int64 {
+    var l_graphics: Int64 = p_graphics;
+    jm_paint_1__hO(TestingInputSingleton__uget_testInputPaintable(v_this), l_graphics);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function TestingInputSingleton__m_implmentsGameInputInterface_0(v_this: Int64): Int64 {
+    return 1;
+}
+// jclass TestingInputSingleton_1 extends GameInputProcessor
+// jfield TestingInputSingleton_1 jouter c_testInputInterface
+// jouter TestingInputSingleton_1 TestingInputSingleton
+function TestingInputSingleton_1__clinit(): Int64 {
+    return 0;
+}
+function TestingInputSingleton_1__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function TestingInputSingleton_1__new_2(p_jouter: Int64, p_c_testInputInterface: Int64): Int64 {
+    var v_this: Int64 = jnew(jcid_TestingInputSingleton_1, jsize_TestingInputSingleton_1);
+    TestingInputSingleton_1__uset_jouter(v_this, p_jouter);
+    TestingInputSingleton_1__uset_c_testInputInterface(v_this, p_c_testInputInterface);
+    GameInputProcessor__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    TestingInputSingleton_1__initFields(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function TestingInputSingleton_1__m_processEvent_2__pOO(v_this: Int64, p_allbinaryLayerManager: Int64, p_gameKeyEvent: Int64): Int64 {
+    var l_allbinaryLayerManager: Int64 = p_allbinaryLayerManager;
+    var l_gameKeyEvent: Int64 = p_gameKeyEvent;
+    jm_up_0(TestingInputSingleton_1__uget_c_testInputInterface(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+// jclass TestingInputSingleton_2 extends GameInputProcessor
+// jfield TestingInputSingleton_2 jouter c_testInputInterface
+// jouter TestingInputSingleton_2 TestingInputSingleton
+function TestingInputSingleton_2__clinit(): Int64 {
+    return 0;
+}
+function TestingInputSingleton_2__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function TestingInputSingleton_2__new_2(p_jouter: Int64, p_c_testInputInterface: Int64): Int64 {
+    var v_this: Int64 = jnew(jcid_TestingInputSingleton_2, jsize_TestingInputSingleton_2);
+    TestingInputSingleton_2__uset_jouter(v_this, p_jouter);
+    TestingInputSingleton_2__uset_c_testInputInterface(v_this, p_c_testInputInterface);
+    GameInputProcessor__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    TestingInputSingleton_2__initFields(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function TestingInputSingleton_2__m_processEvent_2__pOO(v_this: Int64, p_allbinaryLayerManager: Int64, p_gameKeyEvent: Int64): Int64 {
+    var l_allbinaryLayerManager: Int64 = p_allbinaryLayerManager;
+    var l_gameKeyEvent: Int64 = p_gameKeyEvent;
+    jm_down_0(TestingInputSingleton_2__uget_c_testInputInterface(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+// jclass TestingInputSingleton_3 extends GameInputProcessor
+// jfield TestingInputSingleton_3 jouter c_testInputInterface
+// jouter TestingInputSingleton_3 TestingInputSingleton
+function TestingInputSingleton_3__clinit(): Int64 {
+    return 0;
+}
+function TestingInputSingleton_3__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function TestingInputSingleton_3__new_2(p_jouter: Int64, p_c_testInputInterface: Int64): Int64 {
+    var v_this: Int64 = jnew(jcid_TestingInputSingleton_3, jsize_TestingInputSingleton_3);
+    TestingInputSingleton_3__uset_jouter(v_this, p_jouter);
+    TestingInputSingleton_3__uset_c_testInputInterface(v_this, p_c_testInputInterface);
+    GameInputProcessor__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    TestingInputSingleton_3__initFields(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function TestingInputSingleton_3__m_processEvent_2__pOO(v_this: Int64, p_allbinaryLayerManager: Int64, p_gameKeyEvent: Int64): Int64 {
+    var l_allbinaryLayerManager: Int64 = p_allbinaryLayerManager;
+    var l_gameKeyEvent: Int64 = p_gameKeyEvent;
+    jm_left_0(TestingInputSingleton_3__uget_c_testInputInterface(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+// jclass TestingInputSingleton_4 extends GameInputProcessor
+// jfield TestingInputSingleton_4 jouter c_testInputInterface
+// jouter TestingInputSingleton_4 TestingInputSingleton
+function TestingInputSingleton_4__clinit(): Int64 {
+    return 0;
+}
+function TestingInputSingleton_4__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function TestingInputSingleton_4__new_2(p_jouter: Int64, p_c_testInputInterface: Int64): Int64 {
+    var v_this: Int64 = jnew(jcid_TestingInputSingleton_4, jsize_TestingInputSingleton_4);
+    TestingInputSingleton_4__uset_jouter(v_this, p_jouter);
+    TestingInputSingleton_4__uset_c_testInputInterface(v_this, p_c_testInputInterface);
+    GameInputProcessor__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    TestingInputSingleton_4__initFields(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function TestingInputSingleton_4__m_processEvent_2__pOO(v_this: Int64, p_allbinaryLayerManager: Int64, p_gameKeyEvent: Int64): Int64 {
+    var l_allbinaryLayerManager: Int64 = p_allbinaryLayerManager;
+    var l_gameKeyEvent: Int64 = p_gameKeyEvent;
+    jm_right_0(TestingInputSingleton_4__uget_c_testInputInterface(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+// jclass TestingInputSingleton_5 extends GameInputProcessor
+// jfield TestingInputSingleton_5 jouter c_testInputInterface
+// jouter TestingInputSingleton_5 TestingInputSingleton
+function TestingInputSingleton_5__clinit(): Int64 {
+    return 0;
+}
+function TestingInputSingleton_5__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function TestingInputSingleton_5__new_2(p_jouter: Int64, p_c_testInputInterface: Int64): Int64 {
+    var v_this: Int64 = jnew(jcid_TestingInputSingleton_5, jsize_TestingInputSingleton_5);
+    TestingInputSingleton_5__uset_jouter(v_this, p_jouter);
+    TestingInputSingleton_5__uset_c_testInputInterface(v_this, p_c_testInputInterface);
+    GameInputProcessor__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    TestingInputSingleton_5__initFields(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function TestingInputSingleton_5__m_processEvent_2__pOO(v_this: Int64, p_allbinaryLayerManager: Int64, p_gameKeyEvent: Int64): Int64 {
+    var l_allbinaryLayerManager: Int64 = p_allbinaryLayerManager;
+    var l_gameKeyEvent: Int64 = p_gameKeyEvent;
+    jm_strafeLeft_0(TestingInputSingleton_5__uget_c_testInputInterface(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+// jclass TestingInputSingleton_6 extends GameInputProcessor
+// jfield TestingInputSingleton_6 jouter c_testInputInterface
+// jouter TestingInputSingleton_6 TestingInputSingleton
+function TestingInputSingleton_6__clinit(): Int64 {
+    return 0;
+}
+function TestingInputSingleton_6__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function TestingInputSingleton_6__new_2(p_jouter: Int64, p_c_testInputInterface: Int64): Int64 {
+    var v_this: Int64 = jnew(jcid_TestingInputSingleton_6, jsize_TestingInputSingleton_6);
+    TestingInputSingleton_6__uset_jouter(v_this, p_jouter);
+    TestingInputSingleton_6__uset_c_testInputInterface(v_this, p_c_testInputInterface);
+    GameInputProcessor__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    TestingInputSingleton_6__initFields(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function TestingInputSingleton_6__m_processEvent_2__pOO(v_this: Int64, p_allbinaryLayerManager: Int64, p_gameKeyEvent: Int64): Int64 {
+    var l_allbinaryLayerManager: Int64 = p_allbinaryLayerManager;
+    var l_gameKeyEvent: Int64 = p_gameKeyEvent;
+    jm_strafeRight_0(TestingInputSingleton_6__uget_c_testInputInterface(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+

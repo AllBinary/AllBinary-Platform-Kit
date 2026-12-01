@@ -1,0 +1,71 @@
+// jpackage org.allbinary.input.automation.osgi
+// jclass InputAutomationServiceFactory extends Object implements ServiceFactory
+// jfield InputAutomationServiceFactory logUtil commonStrings
+var InputAutomationServiceFactory__sinit: Int64 = 0;
+var InputAutomationServiceFactory__sv_inputAutomationServiceFactory: Int64 = 0;
+function InputAutomationServiceFactory__sget_inputAutomationServiceFactory(): Int64 {
+    InputAutomationServiceFactory__clinit();
+    return InputAutomationServiceFactory__sv_inputAutomationServiceFactory;
+}
+function InputAutomationServiceFactory__sset_inputAutomationServiceFactory(v_v: Int64): Int64 {
+    InputAutomationServiceFactory__clinit();
+    InputAutomationServiceFactory__sv_inputAutomationServiceFactory = v_v;
+    return v_v;
+}
+function InputAutomationServiceFactory__clinit(): Int64 {
+    if InputAutomationServiceFactory__sinit != 0 {
+        return 0;
+    }
+    InputAutomationServiceFactory__sinit = 1;
+    Object__clinit();
+    InputAutomationServiceFactory__sv_inputAutomationServiceFactory = InputAutomationServiceFactory__new_0();
+    return 0;
+}
+function InputAutomationServiceFactory__initFields(v_this: Int64): Int64 {
+    InputAutomationServiceFactory__uset_logUtil(v_this, LogUtil__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    InputAutomationServiceFactory__uset_commonStrings(v_this, CommonStrings__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function InputAutomationServiceFactory__init_0(v_this: Int64): Int64 {
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    InputAutomationServiceFactory__initFields(v_this);
+    return 0;
+}
+function InputAutomationServiceFactory__new_0(): Int64 {
+    InputAutomationServiceFactory__clinit();
+    var v_this: Int64 = jnew(jcid_InputAutomationServiceFactory, jsize_InputAutomationServiceFactory);
+    InputAutomationServiceFactory__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function InputAutomationServiceFactory__s_getInstance_0(): Int64 {
+    InputAutomationServiceFactory__clinit();
+    return InputAutomationServiceFactory__sget_inputAutomationServiceFactory();
+}
+function InputAutomationServiceFactory__m_getService_2__pOO(v_this: Int64, p_bundle: Int64, p_registration: Int64): Int64 {
+    var l_bundle: Int64 = p_bundle;
+    var l_registration: Int64 = p_registration;
+    jm_putF_3__hSOS(InputAutomationServiceFactory__uget_logUtil(v_this), jgetf_START(InputAutomationServiceFactory__uget_commonStrings(v_this)), v_this, jr_str(jr_lit("getService")));
+    if jexc != 0 {
+        return 0;
+    }
+    return InputAutomationJFrame__s_getInstance_0();
+}
+function InputAutomationServiceFactory__m_ungetService_3__pOOO(v_this: Int64, p_bundle: Int64, p_registration: Int64, p_service: Int64): Int64 {
+    var l_bundle: Int64 = p_bundle;
+    var l_registration: Int64 = p_registration;
+    var l_service: Int64 = p_service;
+    return 0;
+}
+

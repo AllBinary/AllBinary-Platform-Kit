@@ -1,0 +1,55 @@
+// jpackage org.allbinary.bounds
+// jclass TopULayerBounds extends LayerBounds
+var TopULayerBounds__sinit: Int64 = 0;
+function TopULayerBounds__clinit(): Int64 {
+    if TopULayerBounds__sinit != 0 {
+        return 0;
+    }
+    TopULayerBounds__sinit = 1;
+    LayerBounds__clinit();
+    return 0;
+}
+function TopULayerBounds__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function TopULayerBounds__init_1(v_this: Int64, p_rectangle: Int64): Int64 {
+    var l_rectangle: Int64 = p_rectangle;
+    LayerBounds__init_1(v_this, l_rectangle);
+    if jexc != 0 {
+        return 0;
+    }
+    TopULayerBounds__initFields(v_this);
+    return 0;
+}
+function TopULayerBounds__new_1(p_rectangle: Int64): Int64 {
+    TopULayerBounds__clinit();
+    var v_this: Int64 = jnew(jcid_TopULayerBounds, jsize_TopULayerBounds);
+    TopULayerBounds__init_1(v_this, p_rectangle);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function TopULayerBounds__m_visit_1__pO(v_this: Int64, p_boundsVisitorInterface: Int64): Int64 {
+    var l_boundsVisitorInterface: Int64 = p_boundsVisitorInterface;
+    if jm_getX_0(l_boundsVisitorInterface) > jm_getMaxX_0(TopULayerBounds__uget_rectangle(v_this)) {
+        jm_maxX_0(l_boundsVisitorInterface);
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    if jm_getX_0(l_boundsVisitorInterface) < jm_getX_0(jm_getPoint_0(TopULayerBounds__uget_rectangle(v_this))) {
+        jm_minX_0(l_boundsVisitorInterface);
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    if jm_getY_0(l_boundsVisitorInterface) < jm_getY_0(jm_getPoint_0(TopULayerBounds__uget_rectangle(v_this))) {
+        jm_minY_0(l_boundsVisitorInterface);
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    return 0;
+}
+

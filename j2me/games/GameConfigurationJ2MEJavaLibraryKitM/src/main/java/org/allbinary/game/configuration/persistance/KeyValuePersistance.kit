@@ -1,0 +1,300 @@
+// jpackage org.allbinary.game.configuration.persistance
+// jclass KeyValuePersistance extends BasicPersitance
+// jfield KeyValuePersistance tsUtil
+var KeyValuePersistance__sinit: Int64 = 0;
+function KeyValuePersistance__clinit(): Int64 {
+    if KeyValuePersistance__sinit != 0 {
+        return 0;
+    }
+    KeyValuePersistance__sinit = 1;
+    BasicPersitance__clinit();
+    return 0;
+}
+function KeyValuePersistance__initFields(v_this: Int64): Int64 {
+    KeyValuePersistance__uset_tsUtil(v_this, TsUtil__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function KeyValuePersistance__init_1(v_this: Int64, p_recordId: Int64): Int64 {
+    var l_recordId: Int64 = p_recordId;
+    BasicPersitance__init_1(v_this, l_recordId);
+    if jexc != 0 {
+        return 0;
+    }
+    KeyValuePersistance__initFields(v_this);
+    return 0;
+}
+function KeyValuePersistance__new_1(p_recordId: Int64): Int64 {
+    KeyValuePersistance__clinit();
+    var v_this: Int64 = jnew(jcid_KeyValuePersistance, jsize_KeyValuePersistance);
+    KeyValuePersistance__init_1(v_this, p_recordId);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function KeyValuePersistance__m_loadAll_1__pO(v_this: Int64, p_abeClientInformation: Int64): Int64 {
+    var l_abeClientInformation: Int64 = p_abeClientInformation;
+    jm_loadAllSize_2__hOI(v_this, l_abeClientInformation, 1);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function KeyValuePersistance__m_loadAllSize_2__pOI(v_this: Int64, p_abeClientInformation: Int64, p_size: Int64): Int64 {
+    var l_abeClientInformation: Int64 = p_abeClientInformation;
+    var l_size: Int64 = p_size;
+    var l_recordStore: Int64 = NullRecordStore__sget_NULL_RECORD_STORE();
+    while true {
+        l_recordStore = RecordStore__s_openRecordStore_2__hUZ(jm_getRecordId_1__hO(v_this, l_abeClientInformation), 1);
+        if jexc != 0 {
+            break;
+        }
+        var l_recordEnum: Int64 = jm_enumerateRecords_3__hUUZ(l_recordStore, NullRecordFilter__sget_NULL_RECORD_FILTER(), NullRecordComparator__sget_NULL_RECORD_COMPARATOR(), 1);
+        if jexc != 0 {
+            break;
+        }
+        var l_hashtable: Int64 = 0;
+        var l_name: Int64 = 0;
+        var l_value: Int64 = 0;
+        var l_smallIntegerSingletonFactory: Int64 = SmallIntegerSingletonFactory__s_getInstance_0();
+        if jexc != 0 {
+            break;
+        }
+        var l_stringBuffer: Int64 = StringMaker__new_0();
+        if jexc != 0 {
+            break;
+        }
+        var l_recordAsBytes: Int64 = 0;
+        var l_byteArrayInputStream: Int64 = 0;
+        var l_inputStream: Int64 = 0;
+        while jt(jm_hasNextElement_0(l_recordEnum)) {
+            var l_id: Int64 = jm_nextRecordId_0(l_recordEnum);
+            if jexc != 0 {
+                break;
+            }
+            jm_delete_2__hII(l_stringBuffer, 0, jm_length_0(l_stringBuffer));
+            if jexc != 0 {
+                break;
+            }
+            jm_putF_3__hSOS(KeyValuePersistance__uget_logUtil(v_this), jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(l_stringBuffer, jgetf_LOADING_ID(KeyValuePersistance__uget_persistanceStrings(v_this))), l_id)), v_this, jgetf_LOAD_ALL(KeyValuePersistance__uget_persistanceStrings(v_this)));
+            if jexc != 0 {
+                break;
+            }
+            l_recordAsBytes = jm_getRecord_2__hOI(KeyValuePersistance__uget_tsUtil(v_this), l_recordStore, l_id);
+            if jexc != 0 {
+                break;
+            }
+            if l_recordAsBytes != 0 {
+                l_byteArrayInputStream = ByteArrayInputStream__new_1(l_recordAsBytes);
+                if jexc != 0 {
+                    break;
+                }
+                l_inputStream = DataInputStream__new_1(l_byteArrayInputStream);
+                if jexc != 0 {
+                    break;
+                }
+                l_hashtable = ABHashtable__new_0();
+                if jexc != 0 {
+                    break;
+                }
+                {
+                    var l_index: Int64 = 0;
+                    var v_jfirst_N72829: Bool = true;
+                    while true {
+                        if !v_jfirst_N72829 {
+                            l_index = ji(l_index + 1);
+                        }
+                        v_jfirst_N72829 = false;
+                        if !(l_index < l_size) {
+                            break;
+                        }
+                        l_name = jm_readUTF_0(l_inputStream);
+                        if jexc != 0 {
+                            break;
+                        }
+                        jm_readUTF_0(l_inputStream);
+                        if jexc != 0 {
+                            break;
+                        }
+                        l_value = jm_readUTF_0(l_inputStream);
+                        if jexc != 0 {
+                            break;
+                        }
+                        jm_put_2__hSS(l_hashtable, l_name, l_value);
+                        if jexc != 0 {
+                            break;
+                        }
+                    }
+                }
+                if jexc != 0 {
+                    break;
+                }
+                jm_add_1__hO(KeyValuePersistance__uget_valueList(v_this), l_hashtable);
+                if jexc != 0 {
+                    break;
+                }
+                jm_add_1__hU(KeyValuePersistance__uget_idList(v_this), jm_getAt_1__hI(l_smallIntegerSingletonFactory, l_id));
+                if jexc != 0 {
+                    break;
+                }
+            }
+        }
+        if jexc != 0 {
+            break;
+        }
+        break;
+    }
+    if jexc != 0 && jr_catch(jcid_Exception) {
+        var l_e: Int64 = jexc;
+        jexc = 0;
+        jthrow(l_e);
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    {
+        var v_jsave_N71857: Int64 = jexc;
+        jexc = 0;
+        if l_recordStore != 0 {
+            PreLogUtil__s_put_3__hSOS(jgetf_CLOSING_RECORDSTORE(KeyValuePersistance__uget_persistanceStrings(v_this)), v_this, jgetf_LOAD_ALL(KeyValuePersistance__uget_persistanceStrings(v_this)));
+            if jexc != 0 {
+                return 0;
+            }
+            jm_closeRecordStore_0(l_recordStore);
+            if jexc != 0 {
+                return 0;
+            }
+        }
+        if jexc == 0 {
+            jexc = v_jsave_N71857;
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function KeyValuePersistance__m_save_2__pOO(v_this: Int64, p_abeClientInformation: Int64, p_hashtable: Int64): Int64 {
+    var l_abeClientInformation: Int64 = p_abeClientInformation;
+    var l_hashtable: Int64 = p_hashtable;
+    var l_recordStore: Int64 = NullRecordStore__sget_NULL_RECORD_STORE();
+    while true {
+        jm_putF_3__hSOS(KeyValuePersistance__uget_logUtil(v_this), jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), jgetf_SAVING(KeyValuePersistance__uget_persistanceStrings(v_this))), jm_toString_1__hO(StringUtil__s_getInstance_0(), l_hashtable))), v_this, jgetf_SAVE(KeyValuePersistance__uget_commonStrings(v_this)));
+        if jexc != 0 {
+            break;
+        }
+        l_recordStore = RecordStore__s_openRecordStore_2__hUZ(jm_getRecordId_1__hO(v_this, l_abeClientInformation), 1);
+        if jexc != 0 {
+            break;
+        }
+        var l_byteArrayOutputStream: Int64 = ByteArrayOutputStream__new_0();
+        if jexc != 0 {
+            break;
+        }
+        var l_outputStream: Int64 = DataOutputStream__new_1(l_byteArrayOutputStream);
+        if jexc != 0 {
+            break;
+        }
+        var l_value: Int64 = 0;
+        var l_commonSeps: Int64 = CommonSeps__s_getInstance_0();
+        if jexc != 0 {
+            break;
+        }
+        var l_objectArray: Int64 = jm_getKeysAsArray_1__hO(HashtableUtil__s_getInstance_0(), l_hashtable);
+        if jexc != 0 {
+            break;
+        }
+        var l_anyType: Int64 = 0;
+        var l_size: Int64 = jr_alen(l_objectArray);
+        {
+            var l_index: Int64 = 0;
+            var v_jfirst_N73961: Bool = true;
+            while true {
+                if !v_jfirst_N73961 {
+                    l_index = ji(l_index + 1);
+                }
+                v_jfirst_N73961 = false;
+                if !(l_index < l_size) {
+                    break;
+                }
+                jm_writeUTF_1__hO(l_outputStream, jr_aget(l_objectArray, l_index));
+                if jexc != 0 {
+                    break;
+                }
+                jm_writeUTF_1__hS(l_outputStream, jgetf_EQUALS(l_commonSeps));
+                if jexc != 0 {
+                    break;
+                }
+                l_anyType = jr_aget(l_objectArray, l_index);
+                if jexc != 0 {
+                    break;
+                }
+                l_value = jm_get_1__hO(l_hashtable, l_anyType);
+                if jexc != 0 {
+                    break;
+                }
+                jm_writeUTF_1__hS(l_outputStream, l_value);
+                if jexc != 0 {
+                    break;
+                }
+            }
+        }
+        if jexc != 0 {
+            break;
+        }
+        var l_tsUtil: Int64 = TsUtil__s_getInstance_0();
+        if jexc != 0 {
+            break;
+        }
+        var l_savedGameBytes: Int64 = jm_getByteArray_1__hS(l_tsUtil, jm_toString_0(l_byteArrayOutputStream));
+        if jexc != 0 {
+            break;
+        }
+        jm_addRecord_3__hAII(l_recordStore, l_savedGameBytes, 0, jr_alen(l_savedGameBytes));
+        if jexc != 0 {
+            break;
+        }
+        break;
+    }
+    if jexc != 0 && jr_catch(jcid_Exception) {
+        var l_e: Int64 = jexc;
+        jexc = 0;
+        jthrow(l_e);
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    {
+        var v_jsave_N73302: Int64 = jexc;
+        jexc = 0;
+        if l_recordStore != 0 {
+            PreLogUtil__s_put_3__hSOS(jgetf_CLOSING_RECORDSTORE(KeyValuePersistance__uget_persistanceStrings(v_this)), v_this, jgetf_SAVE(KeyValuePersistance__uget_commonStrings(v_this)));
+            if jexc != 0 {
+                return 0;
+            }
+            jm_closeRecordStore_0(l_recordStore);
+            if jexc != 0 {
+                return 0;
+            }
+        }
+        if jexc == 0 {
+            jexc = v_jsave_N73302;
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function KeyValuePersistance__m_get_1__pI(v_this: Int64, p_index: Int64): Int64 {
+    var l_index: Int64 = p_index;
+    var l_hashtable: Int64 = jr_aget(jgetf_objectArray(KeyValuePersistance__uget_valueList(v_this)), l_index);
+    if jexc != 0 {
+        return 0;
+    }
+    return l_hashtable;
+}
+

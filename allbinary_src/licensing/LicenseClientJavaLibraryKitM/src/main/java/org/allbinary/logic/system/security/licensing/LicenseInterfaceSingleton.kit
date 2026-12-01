@@ -1,0 +1,54 @@
+// jpackage org.allbinary.logic.system.security.licensing
+// jclass LicenseInterfaceSingleton extends Object
+var LicenseInterfaceSingleton__sinit: Int64 = 0;
+var LicenseInterfaceSingleton__sv_licenseInterface: Int64 = 0;
+function LicenseInterfaceSingleton__sget_licenseInterface(): Int64 {
+    LicenseInterfaceSingleton__clinit();
+    return LicenseInterfaceSingleton__sv_licenseInterface;
+}
+function LicenseInterfaceSingleton__sset_licenseInterface(v_v: Int64): Int64 {
+    LicenseInterfaceSingleton__clinit();
+    LicenseInterfaceSingleton__sv_licenseInterface = v_v;
+    return v_v;
+}
+function LicenseInterfaceSingleton__clinit(): Int64 {
+    if LicenseInterfaceSingleton__sinit != 0 {
+        return 0;
+    }
+    LicenseInterfaceSingleton__sinit = 1;
+    Object__clinit();
+    LicenseInterfaceSingleton__sv_licenseInterface = AbeNoLicense__s_getInstance_0();
+    return 0;
+}
+function LicenseInterfaceSingleton__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function LicenseInterfaceSingleton__init_0(v_this: Int64): Int64 {
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return LicenseInterfaceSingleton__initFields(v_this);
+}
+function LicenseInterfaceSingleton__new_0(): Int64 {
+    LicenseInterfaceSingleton__clinit();
+    var v_this: Int64 = jnew(jcid_LicenseInterfaceSingleton, jsize_LicenseInterfaceSingleton);
+    LicenseInterfaceSingleton__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function LicenseInterfaceSingleton__s_getInstance_0(): Int64 {
+    LicenseInterfaceSingleton__clinit();
+    return LicenseInterfaceSingleton__sget_licenseInterface();
+}
+function LicenseInterfaceSingleton__s_init_1__pO(p_licenseInterface: Int64): Int64 {
+    LicenseInterfaceSingleton__clinit();
+    var l_licenseInterface: Int64 = p_licenseInterface;
+    if l_licenseInterface != 0 {
+        LicenseInterfaceSingleton__sset_licenseInterface(l_licenseInterface);
+    }
+    return 0;
+}
+

@@ -1,0 +1,142 @@
+// jpackage org.allbinary.media.graphics.geography.map.racetrack.drop
+// jclass RaceTrackRandomDropCellPositionGenerator extends RaceTrackDropCellPositionGenerator
+// jfield RaceTrackRandomDropCellPositionGenerator myRandomFactory cellsPerRowOrColumn totalCells rowArray columnArray cellWidth cellHeight
+var RaceTrackRandomDropCellPositionGenerator__sinit: Int64 = 0;
+var RaceTrackRandomDropCellPositionGenerator__sv_SINGLETON: Int64 = 0;
+function RaceTrackRandomDropCellPositionGenerator__sget_SINGLETON(): Int64 {
+    RaceTrackRandomDropCellPositionGenerator__clinit();
+    return RaceTrackRandomDropCellPositionGenerator__sv_SINGLETON;
+}
+function RaceTrackRandomDropCellPositionGenerator__sset_SINGLETON(v_v: Int64): Int64 {
+    RaceTrackRandomDropCellPositionGenerator__clinit();
+    RaceTrackRandomDropCellPositionGenerator__sv_SINGLETON = v_v;
+    return v_v;
+}
+function RaceTrackRandomDropCellPositionGenerator__clinit(): Int64 {
+    if RaceTrackRandomDropCellPositionGenerator__sinit != 0 {
+        return 0;
+    }
+    RaceTrackRandomDropCellPositionGenerator__sinit = 1;
+    RaceTrackDropCellPositionGenerator__clinit();
+    RaceTrackRandomDropCellPositionGenerator__sv_SINGLETON = RaceTrackRandomDropCellPositionGenerator__new_0();
+    return 0;
+}
+function RaceTrackRandomDropCellPositionGenerator__initFields(v_this: Int64): Int64 {
+    RaceTrackRandomDropCellPositionGenerator__uset_myRandomFactory(v_this, MyRandomFactory__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    RaceTrackRandomDropCellPositionGenerator__uset_cellsPerRowOrColumn(v_this, 3);
+    if jexc != 0 {
+        return 0;
+    }
+    RaceTrackRandomDropCellPositionGenerator__uset_totalCells(v_this, ji(RaceTrackRandomDropCellPositionGenerator__uget_cellsPerRowOrColumn(v_this) * RaceTrackRandomDropCellPositionGenerator__uget_cellsPerRowOrColumn(v_this)));
+    if jexc != 0 {
+        return 0;
+    }
+    RaceTrackRandomDropCellPositionGenerator__uset_rowArray(v_this, jr_arrayOfStack(jk_bp0(0) && jk_bp(1) && jk_bp(2) && jk_bp(0) && jk_bp(1) && jk_bp(2) && jk_bp(0) && jk_bp(1) && jk_bp(2)));
+    if jexc != 0 {
+        return 0;
+    }
+    RaceTrackRandomDropCellPositionGenerator__uset_columnArray(v_this, jr_arrayOfStack(jk_bp0(0) && jk_bp(0) && jk_bp(0) && jk_bp(1) && jk_bp(1) && jk_bp(1) && jk_bp(2) && jk_bp(2) && jk_bp(2)));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function RaceTrackRandomDropCellPositionGenerator__s_getInstance_0(): Int64 {
+    RaceTrackRandomDropCellPositionGenerator__clinit();
+    return RaceTrackRandomDropCellPositionGenerator__sget_SINGLETON();
+}
+function RaceTrackRandomDropCellPositionGenerator__init_0(v_this: Int64): Int64 {
+    RaceTrackDropCellPositionGenerator__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    RaceTrackRandomDropCellPositionGenerator__initFields(v_this);
+    return 0;
+}
+function RaceTrackRandomDropCellPositionGenerator__new_0(): Int64 {
+    RaceTrackRandomDropCellPositionGenerator__clinit();
+    var v_this: Int64 = jnew(jcid_RaceTrackRandomDropCellPositionGenerator, jsize_RaceTrackRandomDropCellPositionGenerator);
+    RaceTrackRandomDropCellPositionGenerator__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function RaceTrackRandomDropCellPositionGenerator__m_update_2__pOO(v_this: Int64, p_allBinaryGameLayerManager: Int64, p_geographicMapInterface: Int64): Int64 {
+    var l_allBinaryGameLayerManager: Int64 = p_allBinaryGameLayerManager;
+    var l_geographicMapInterface: Int64 = p_geographicMapInterface;
+    RaceTrackDropCellPositionGenerator__m_update_2__hOO(v_this, l_allBinaryGameLayerManager, l_geographicMapInterface);
+    if jexc != 0 {
+        return 0;
+    }
+    var l_tiledLayer: Int64 = jm_getAllBinaryTiledLayer_0(l_geographicMapInterface);
+    if jexc != 0 {
+        return 0;
+    }
+    RaceTrackRandomDropCellPositionGenerator__uset_cellWidth(v_this, jidiv(jm_getCellWidth_0(l_tiledLayer), RaceTrackRandomDropCellPositionGenerator__uget_cellsPerRowOrColumn(v_this)));
+    if jexc != 0 {
+        return 0;
+    }
+    RaceTrackRandomDropCellPositionGenerator__uset_cellHeight(v_this, jidiv(jm_getCellHeight_0(l_tiledLayer), RaceTrackRandomDropCellPositionGenerator__uget_cellsPerRowOrColumn(v_this)));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function RaceTrackRandomDropCellPositionGenerator__m_drop_2__pOI(v_this: Int64, p_allBinaryLayerManager: Int64, p_index: Int64): Int64 {
+    var l_allBinaryLayerManager: Int64 = p_allBinaryLayerManager;
+    var l_index: Int64 = p_index;
+    var l_geographicMapCellPosition: Int64 = jm_get_1__hI(RaceTrackRandomDropCellPositionGenerator__uget_list(v_this), l_index);
+    if jexc != 0 {
+        return 0;
+    }
+    var l_point: Int64 = jm_getPoint_0(l_geographicMapCellPosition);
+    if jexc != 0 {
+        return 0;
+    }
+    var l_randomCell: Int64 = jm_getAbsoluteNextInt_1__hI(RaceTrackRandomDropCellPositionGenerator__uget_myRandomFactory(v_this), RaceTrackRandomDropCellPositionGenerator__uget_totalCells(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    var l_row: Int64 = jr_aget(RaceTrackRandomDropCellPositionGenerator__uget_rowArray(v_this), l_randomCell);
+    if jexc != 0 {
+        return 0;
+    }
+    var l_column: Int64 = jr_aget(RaceTrackRandomDropCellPositionGenerator__uget_columnArray(v_this), l_randomCell);
+    if jexc != 0 {
+        return 0;
+    }
+    var l_x: Int64 = ji(jm_getX_0(l_point) + ji(l_row * RaceTrackRandomDropCellPositionGenerator__uget_cellWidth(v_this)));
+    if jexc != 0 {
+        return 0;
+    }
+    var l_y: Int64 = ji(jm_getY_0(l_point) + ji(l_column * RaceTrackRandomDropCellPositionGenerator__uget_cellHeight(v_this)));
+    if jexc != 0 {
+        return 0;
+    }
+    var l_pickedUpLayerInterfaceFactory: Int64 = jm_getRandomInstance_0(DropLayerFactory__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    var l_tiledLayer: Int64 = jm_getAllBinaryTiledLayer_0(RaceTrackRandomDropCellPositionGenerator__uget_raceTrackGeographicMap(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    var l_pickupLayer: Int64 = jm_getInstanceXYZ_4__hOIII(PickupLayerCircularStaticPool__s_getInstance_0(), l_pickedUpLayerInterfaceFactory, l_x, l_y, ji(jm_getZP_0(l_tiledLayer) + 3));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_setTiledLayer_1__hO(l_pickupLayer, l_tiledLayer);
+    if jexc != 0 {
+        return 0;
+    }
+    jm_append_1(l_allBinaryLayerManager, jr_strOf(l_pickupLayer));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+

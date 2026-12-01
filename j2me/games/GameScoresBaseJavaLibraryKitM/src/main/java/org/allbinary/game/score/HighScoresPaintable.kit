@@ -1,0 +1,189 @@
+// jpackage org.allbinary.game.score
+// jclass HighScoresPaintable extends Paintable implements ColorChangeListener UpdateMyFontInterface
+// jfield HighScoresPaintable displayInfoSingleton myFontProcessor basicColor highScores anchor charHeight
+var HighScoresPaintable__sinit: Int64 = 0;
+function HighScoresPaintable__clinit(): Int64 {
+    if HighScoresPaintable__sinit != 0 {
+        return 0;
+    }
+    HighScoresPaintable__sinit = 1;
+    Paintable__clinit();
+    return 0;
+}
+function HighScoresPaintable__initFields(v_this: Int64): Int64 {
+    HighScoresPaintable__uset_displayInfoSingleton(v_this, DisplayInfoSingleton__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    HighScoresPaintable__uset_myFontProcessor(v_this, UpdateMyFontProcessor__new_1(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    HighScoresPaintable__uset_basicColor(v_this, jgetf_WHITE(BasicColorFactory__s_getInstance_0()));
+    if jexc != 0 {
+        return 0;
+    }
+    HighScoresPaintable__uset_highScores(v_this, NullHighScoresSingletonFactory__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    HighScoresPaintable__uset_anchor(v_this, Anchor__sget_TOP_LEFT());
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function HighScoresPaintable__init_0(v_this: Int64): Int64 {
+    Paintable__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    HighScoresPaintable__initFields(v_this);
+    return 0;
+}
+function HighScoresPaintable__new_0(): Int64 {
+    HighScoresPaintable__clinit();
+    var v_this: Int64 = jnew(jcid_HighScoresPaintable, jsize_HighScoresPaintable);
+    HighScoresPaintable__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function HighScoresPaintable__m_updateMeasurement_1__pO(v_this: Int64, p_graphics: Int64): Int64 {
+    var l_graphics: Int64 = p_graphics;
+    var l_font: Int64 = jm_getFont_0(l_graphics);
+    if jexc != 0 {
+        return 0;
+    }
+    HighScoresPaintable__uset_charHeight(v_this, jm_getHeight_0(l_font));
+    if jexc != 0 {
+        return 0;
+    }
+    HighScoresPaintable__uset_myFontProcessor(v_this, MyFontProcessor__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function HighScoresPaintable__m_onEvent_1__pO(v_this: Int64, p_eventObject: Int64): Int64 {
+    var l_eventObject: Int64 = p_eventObject;
+    var l_colorChangeEvent: Int64 = l_eventObject;
+    HighScoresPaintable__uset_basicColor(v_this, jm_getBasicColorP_0(l_colorChangeEvent));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function HighScoresPaintable__m_paint_1__pO(v_this: Int64, p_graphics: Int64): Int64 {
+    var l_graphics: Int64 = p_graphics;
+    jm_process_1__hO(HighScoresPaintable__uget_myFontProcessor(v_this), l_graphics);
+    if jexc != 0 {
+        return 0;
+    }
+    var l_width: Int64 = jm_getLastWidth_0(HighScoresPaintable__uget_displayInfoSingleton(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    var l_height: Int64 = jm_getLastHeight_0(HighScoresPaintable__uget_displayInfoSingleton(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_setColor_1__hI(l_graphics, jm_intValue_0(jm_getBasicColorP_0(v_this)));
+    if jexc != 0 {
+        return 0;
+    }
+    var l_heading: Int64 = jm_getHeading_0(HighScoresPaintable__uget_highScores(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    var l_topScoresWidth: Int64 = jishr(jm_stringWidth_1__hS(jm_getFont_0(l_graphics), l_heading), 1);
+    if jexc != 0 {
+        return 0;
+    }
+    var l_charHeight: Int64 = HighScoresPaintable__uget_charHeight(v_this);
+    jm_drawString_4__hSIII(l_graphics, l_heading, ji(jishr(l_width, 1) - l_topScoresWidth), l_charHeight, HighScoresPaintable__uget_anchor(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_drawString_4__hSIII(l_graphics, jm_getColumnOneHeading_0(HighScoresPaintable__uget_highScores(v_this)), 10, ji(l_charHeight * 3), HighScoresPaintable__uget_anchor(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    var l_columnTwoHeading: Int64 = jm_getColumnTwoHeading_0(HighScoresPaintable__uget_highScores(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    var l_columnTwoHeadingWidth: Int64 = jm_stringWidth_1__hS(jm_getFont_0(l_graphics), l_columnTwoHeading);
+    if jexc != 0 {
+        return 0;
+    }
+    jm_drawString_4__hSIII(l_graphics, l_columnTwoHeading, ji(ji(l_width - 10) - l_columnTwoHeadingWidth), ji(l_charHeight * 3), HighScoresPaintable__uget_anchor(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    var l_index: Int64 = 4;
+    var l_largestSecondColumnWidth: Int64 = l_columnTwoHeadingWidth;
+    var l_list: Int64 = jm_getList_0(HighScoresPaintable__uget_highScores(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    var l_size: Int64 = jm_size_0(l_list);
+    if jexc != 0 {
+        return 0;
+    }
+    var l_vectorIndex: Int64 = 0;
+    var l_highScore: Int64 = 0;
+    while l_vectorIndex < l_size && ji(l_charHeight * l_index) < ji(l_height - ji(l_charHeight * 2)) {
+        l_highScore = jr_aget(jgetf_objectArray(l_list), l_vectorIndex);
+        if jexc != 0 {
+            break;
+        }
+        var l_nextScoreWidth: Int64 = jm_stringWidth_1__hS(jm_getFont_0(l_graphics), jm_getScoreString_0(l_highScore));
+        if jexc != 0 {
+            break;
+        }
+        if l_nextScoreWidth > l_largestSecondColumnWidth {
+            l_largestSecondColumnWidth = l_nextScoreWidth;
+        }
+        l_vectorIndex = ji(l_vectorIndex + 1);
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    l_vectorIndex = 0;
+    while l_vectorIndex < l_size && ji(l_charHeight * l_index) < ji(l_height - ji(l_charHeight * 2)) {
+        l_highScore = jr_aget(jgetf_objectArray(l_list), l_vectorIndex);
+        if jexc != 0 {
+            break;
+        }
+        jm_drawString_4__hSIII(l_graphics, jm_getName_0(l_highScore), 10, ji(l_charHeight * l_index), HighScoresPaintable__uget_anchor(v_this));
+        if jexc != 0 {
+            break;
+        }
+        jm_drawString_4__hSIII(l_graphics, jm_getScoreString_0(l_highScore), ji(ji(l_width - 10) - l_largestSecondColumnWidth), ji(l_charHeight * l_index), HighScoresPaintable__uget_anchor(v_this));
+        if jexc != 0 {
+            break;
+        }
+        l_index = ji(l_index + 1);
+        l_vectorIndex = ji(l_vectorIndex + 1);
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function HighScoresPaintable__m_setBasicColorP_1__pO(v_this: Int64, p_basicColor: Int64): Int64 {
+    var l_basicColor: Int64 = p_basicColor;
+    HighScoresPaintable__uset_basicColor(v_this, l_basicColor);
+    return 0;
+}
+function HighScoresPaintable__m_getBasicColorP_0(v_this: Int64): Int64 {
+    return HighScoresPaintable__uget_basicColor(v_this);
+}
+function HighScoresPaintable__m_setHighScores_1__pO(v_this: Int64, p_highScores: Int64): Int64 {
+    var l_highScores: Int64 = p_highScores;
+    HighScoresPaintable__uset_highScores(v_this, l_highScores);
+    return 0;
+}
+

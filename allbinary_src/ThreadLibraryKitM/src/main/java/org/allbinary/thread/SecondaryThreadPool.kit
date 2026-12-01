@@ -1,0 +1,78 @@
+// jpackage org.allbinary.thread
+// jclass SecondaryThreadPool extends ThreadPool
+var SecondaryThreadPool__sinit: Int64 = 0;
+var SecondaryThreadPool__sv_instance: Int64 = 0;
+function SecondaryThreadPool__sget_instance(): Int64 {
+    SecondaryThreadPool__clinit();
+    return SecondaryThreadPool__sv_instance;
+}
+function SecondaryThreadPool__sset_instance(v_v: Int64): Int64 {
+    SecondaryThreadPool__clinit();
+    SecondaryThreadPool__sv_instance = v_v;
+    return v_v;
+}
+function SecondaryThreadPool__clinit(): Int64 {
+    if SecondaryThreadPool__sinit != 0 {
+        return 0;
+    }
+    SecondaryThreadPool__sinit = 1;
+    ThreadPool__clinit();
+    SecondaryThreadPool__sv_instance = SecondaryThreadPool__new_3(jr_str(jr_lit("Secondary")), 1, ThreadPool__sget_NORMAL_PRIORITY());
+    return 0;
+}
+function SecondaryThreadPool__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function SecondaryThreadPool__s_getInstance_0(): Int64 {
+    SecondaryThreadPool__clinit();
+    return SecondaryThreadPool__sget_instance();
+}
+function SecondaryThreadPool__init_3(v_this: Int64, p_poolName: Int64, p_numThreads: Int64, p_priority: Int64): Int64 {
+    var l_poolName: Int64 = p_poolName;
+    var l_numThreads: Int64 = p_numThreads;
+    var l_priority: Int64 = p_priority;
+    ThreadPool__init_3(v_this, l_poolName, l_numThreads, l_priority);
+    if jexc != 0 {
+        return 0;
+    }
+    SecondaryThreadPool__initFields(v_this);
+    return 0;
+}
+function SecondaryThreadPool__new_3(p_poolName: Int64, p_numThreads: Int64, p_priority: Int64): Int64 {
+    SecondaryThreadPool__clinit();
+    var v_this: Int64 = jnew(jcid_SecondaryThreadPool, jsize_SecondaryThreadPool);
+    SecondaryThreadPool__init_3(v_this, p_poolName, p_numThreads, p_priority);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function SecondaryThreadPool__m_runTask_1__pO(v_this: Int64, p_task: Int64): Int64 {
+    var l_task: Int64 = p_task;
+    jm_putF_3__hSOS(SecondaryThreadPool__uget_logUtil(v_this), jm_toString_0(jm_appendlong_1__hL(jm_append_1__hS(StringMaker__new_0(), jm_toString_1__hO(StringUtil__s_getInstance_0(), l_task)), System__s_currentTimeMillis_0())), v_this, jgetf_ADD_TASK(SecondaryThreadPool__uget_threadPoolStrings(v_this)));
+    if jexc != 0 {
+        return 0;
+    }
+    ThreadPool__m_runTask_1__hO(v_this, l_task);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function SecondaryThreadPool__m_startTask_1__pO(v_this: Int64, p_task: Int64): Int64 {
+    var l_task: Int64 = p_task;
+    jm_putF_3__hSOS(SecondaryThreadPool__uget_logUtil(v_this), jm_toString_0(jm_appendlong_1__hL(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), jgetf_START_TASK(SecondaryThreadPool__uget_threadPoolStrings(v_this))), jm_toString_1__hO(StringUtil__s_getInstance_0(), l_task)), System__s_currentTimeMillis_0())), v_this, jgetf_RUN(SecondaryThreadPool__uget_commonStrings(v_this)));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function SecondaryThreadPool__m_completedTask_1__pO(v_this: Int64, p_task: Int64): Int64 {
+    var l_task: Int64 = p_task;
+    jm_putF_3__hSOS(SecondaryThreadPool__uget_logUtil(v_this), jm_toString_0(jm_appendlong_1__hL(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), jgetf_COMPLETE_TASK(SecondaryThreadPool__uget_threadPoolStrings(v_this))), jm_toString_1__hO(StringUtil__s_getInstance_0(), l_task)), System__s_currentTimeMillis_0())), v_this, jgetf_RUN(SecondaryThreadPool__uget_commonStrings(v_this)));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+

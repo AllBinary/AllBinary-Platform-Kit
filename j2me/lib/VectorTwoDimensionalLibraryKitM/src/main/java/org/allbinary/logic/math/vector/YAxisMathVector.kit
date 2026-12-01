@@ -1,0 +1,52 @@
+// jpackage org.allbinary.logic.math.vector
+// jclass YAxisMathVector extends MathVector
+var YAxisMathVector__sinit: Int64 = 0;
+function YAxisMathVector__clinit(): Int64 {
+    if YAxisMathVector__sinit != 0 {
+        return 0;
+    }
+    YAxisMathVector__sinit = 1;
+    MathVector__clinit();
+    return 0;
+}
+function YAxisMathVector__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function YAxisMathVector__init_2(v_this: Int64, p_magnitudeBasicDecimal: Int64, p_direction: Int64): Int64 {
+    var l_magnitudeBasicDecimal: Int64 = p_magnitudeBasicDecimal;
+    var l_direction: Int64 = p_direction;
+    MathVector__init_2(v_this, l_magnitudeBasicDecimal, l_direction);
+    if jexc != 0 {
+        return 0;
+    }
+    YAxisMathVector__initFields(v_this);
+    jm_calculate_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function YAxisMathVector__new_2(p_magnitudeBasicDecimal: Int64, p_direction: Int64): Int64 {
+    YAxisMathVector__clinit();
+    var v_this: Int64 = jnew(jcid_YAxisMathVector, jsize_YAxisMathVector);
+    YAxisMathVector__init_2(v_this, p_magnitudeBasicDecimal, p_direction);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function YAxisMathVector__m_getResult_0(v_this: Int64): Int64 {
+    return YAxisMathVector__uget_resultBasicDecimal(v_this);
+}
+function YAxisMathVector__m_calculate_0(v_this: Int64): Int64 {
+    var l_result: Int64 = YAxisMathVectorUtil__s_calculate_2__hLI(jm_getUnscaled_0(jm_getMagnitude_0(v_this)), jm_getDirection_0(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    YAxisMathVector__uset_resultBasicDecimal(v_this, BasicDecimal__new_1(l_result));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+

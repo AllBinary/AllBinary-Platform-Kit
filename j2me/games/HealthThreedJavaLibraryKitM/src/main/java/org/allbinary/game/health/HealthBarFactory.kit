@@ -1,0 +1,51 @@
+// jpackage org.allbinary.game.health
+// jclass HealthBarFactory extends Object
+var HealthBarFactory__sinit: Int64 = 0;
+function HealthBarFactory__clinit(): Int64 {
+    if HealthBarFactory__sinit != 0 {
+        return 0;
+    }
+    HealthBarFactory__sinit = 1;
+    Object__clinit();
+    return 0;
+}
+function HealthBarFactory__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function HealthBarFactory__init_0(v_this: Int64): Int64 {
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return HealthBarFactory__initFields(v_this);
+}
+function HealthBarFactory__new_0(): Int64 {
+    HealthBarFactory__clinit();
+    var v_this: Int64 = jnew(jcid_HealthBarFactory, jsize_HealthBarFactory);
+    HealthBarFactory__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function HealthBarFactory__m_getInstance_4__pOOII(v_this: Int64, p_layerInterface: Int64, p_healthInterface: Int64, p_location: Int64, p_direction: Int64): Int64 {
+    var l_layerInterface: Int64 = p_layerInterface;
+    var l_healthInterface: Int64 = p_healthInterface;
+    var l_location: Int64 = p_location;
+    var l_direction: Int64 = p_direction;
+    if jt(jm_isAnyThreed_0(OpenGLFeatureUtil__s_getInstance_0())) {
+        var l_featuredAnimationInterfaceFactoryInterfaceFactory: Int64 = FeaturedAnimationInterfaceFactoryInterfaceFactory__s_getInstance_0();
+        if jexc != 0 {
+            return 0;
+        }
+        var l_healthBarAnimationInterfaceFactory: Int64 = jm_get_1__hS(l_featuredAnimationInterfaceFactoryInterfaceFactory, Health__sget_NAME());
+        if jexc != 0 {
+            return 0;
+        }
+        return HealthBar__new_4(l_layerInterface, l_healthInterface, jm_getInstanceByLocation_2__hOI(l_healthBarAnimationInterfaceFactory, l_layerInterface, l_location), l_direction);
+    } else {
+        return HealthBar__new_4(l_layerInterface, l_healthInterface, HealthBarTwodAnimation__new_2(l_layerInterface, l_location), l_direction);
+    }
+    return 0;
+}
+

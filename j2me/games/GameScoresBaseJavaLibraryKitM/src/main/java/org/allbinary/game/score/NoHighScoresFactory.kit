@@ -1,0 +1,72 @@
+// jpackage org.allbinary.game.score
+// jclass NoHighScoresFactory extends HighScoresBase
+// jfield NoHighScoresFactory logUtil NO_HIGH_SCORES
+var NoHighScoresFactory__sinit: Int64 = 0;
+var NoHighScoresFactory__sv_instance: Int64 = 0;
+function NoHighScoresFactory__sget_instance(): Int64 {
+    NoHighScoresFactory__clinit();
+    return NoHighScoresFactory__sv_instance;
+}
+function NoHighScoresFactory__sset_instance(v_v: Int64): Int64 {
+    NoHighScoresFactory__clinit();
+    NoHighScoresFactory__sv_instance = v_v;
+    return v_v;
+}
+function NoHighScoresFactory__clinit(): Int64 {
+    if NoHighScoresFactory__sinit != 0 {
+        return 0;
+    }
+    NoHighScoresFactory__sinit = 1;
+    HighScoresBase__clinit();
+    NoHighScoresFactory__sv_instance = NoHighScoresFactory__new_0();
+    return 0;
+}
+function NoHighScoresFactory__initFields(v_this: Int64): Int64 {
+    NoHighScoresFactory__uset_logUtil(v_this, LogUtil__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    NoHighScoresFactory__uset_NO_HIGH_SCORES(v_this, jr_newArray(0));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function NoHighScoresFactory__s_getInstance_0(): Int64 {
+    NoHighScoresFactory__clinit();
+    return NoHighScoresFactory__sget_instance();
+}
+function NoHighScoresFactory__init_0(v_this: Int64): Int64 {
+    HighScoresBase__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    NoHighScoresFactory__initFields(v_this);
+    return 0;
+}
+function NoHighScoresFactory__new_0(): Int64 {
+    NoHighScoresFactory__clinit();
+    var v_this: Int64 = jnew(jcid_NoHighScoresFactory, jsize_NoHighScoresFactory);
+    NoHighScoresFactory__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function NoHighScoresFactory__m_fetchHighScores_2__pOO(v_this: Int64, p_gameInfo: Int64, p_highScoresResultsListener: Int64): Int64 {
+    var l_gameInfo: Int64 = p_gameInfo;
+    var l_highScoresResultsListener: Int64 = p_highScoresResultsListener;
+    jm_putF_3__hSOS(NoHighScoresFactory__uget_logUtil(v_this), jr_str(jr_lit("Getting No HighScores")), v_this, jr_str(jr_lit("fetchHighScores")));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_setHighScoresArray_1__hA(l_highScoresResultsListener, NoHighScoresFactory__uget_NO_HIGH_SCORES(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function NoHighScoresFactory__m_createHighScoresHelper_0(v_this: Int64): Int64 {
+    return HighScoresHelperBase__new_0();
+}
+

@@ -1,0 +1,290 @@
+// jpackage org.allbinary.logic.string.tokens
+// jclass UniqueTokens extends Object
+// jfield UniqueTokens specialCharacters
+var UniqueTokens__sinit: Int64 = 0;
+function UniqueTokens__clinit(): Int64 {
+    if UniqueTokens__sinit != 0 {
+        return 0;
+    }
+    UniqueTokens__sinit = 1;
+    Object__clinit();
+    return 0;
+}
+function UniqueTokens__initFields(v_this: Int64): Int64 {
+    UniqueTokens__uset_specialCharacters(v_this, BasicArrayListD__new_0());
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function UniqueTokens__init_0(v_this: Int64): Int64 {
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    UniqueTokens__initFields(v_this);
+    jm_add_1__hS(UniqueTokens__uget_specialCharacters(v_this), jr_str(jr_lit("!")));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_add_1__hS(UniqueTokens__uget_specialCharacters(v_this), jr_str(jr_lit("@")));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_add_1__hS(UniqueTokens__uget_specialCharacters(v_this), jgetf_POUND(CommonPhoneStrings__s_getInstance_0()));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_add_1__hS(UniqueTokens__uget_specialCharacters(v_this), jr_str(jr_lit("$")));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_add_1__hS(UniqueTokens__uget_specialCharacters(v_this), jr_str(jr_lit("%")));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_add_1__hS(UniqueTokens__uget_specialCharacters(v_this), jr_str(jr_lit("^")));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_add_1__hS(UniqueTokens__uget_specialCharacters(v_this), jgetf_AMPERSAND(CommonSeps__s_getInstance_0()));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_add_1__hS(UniqueTokens__uget_specialCharacters(v_this), jgetf_STAR(CommonPhoneStrings__s_getInstance_0()));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_add_1__hS(UniqueTokens__uget_specialCharacters(v_this), jr_str(jr_lit("(")));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_add_1__hS(UniqueTokens__uget_specialCharacters(v_this), jr_str(jr_lit(")")));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_add_1__hS(UniqueTokens__uget_specialCharacters(v_this), jr_str(jr_lit("-")));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_add_1__hS(UniqueTokens__uget_specialCharacters(v_this), jr_str(jr_lit("_")));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_add_1__hS(UniqueTokens__uget_specialCharacters(v_this), jr_str(jr_lit("+")));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_add_1__hS(UniqueTokens__uget_specialCharacters(v_this), jr_str(jr_lit("=")));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_add_1__hS(UniqueTokens__uget_specialCharacters(v_this), jr_str(jr_lit("~005C")));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_add_1__hS(UniqueTokens__uget_specialCharacters(v_this), jr_str(jr_lit("|")));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_add_1__hS(UniqueTokens__uget_specialCharacters(v_this), jgetf_EXTENSION_SEP(AbPathData__s_getInstance_0()));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_add_1__hS(UniqueTokens__uget_specialCharacters(v_this), jr_str(jr_lit(",")));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_add_1__hS(UniqueTokens__uget_specialCharacters(v_this), jr_str(jr_lit("<")));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_add_1__hS(UniqueTokens__uget_specialCharacters(v_this), jr_str(jr_lit(">")));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_add_1__hS(UniqueTokens__uget_specialCharacters(v_this), jr_str(jr_lit("?")));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_add_1__hS(UniqueTokens__uget_specialCharacters(v_this), jr_str(jr_lit("/")));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_add_1__hS(UniqueTokens__uget_specialCharacters(v_this), jr_str(jr_lit("~007E")));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_add_1__hS(UniqueTokens__uget_specialCharacters(v_this), jr_str(jr_lit("`")));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function UniqueTokens__new_0(): Int64 {
+    UniqueTokens__clinit();
+    var v_this: Int64 = jnew(jcid_UniqueTokens, jsize_UniqueTokens);
+    UniqueTokens__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function UniqueTokens__m_getWhithoutDashesAndSkipNumberOnlyTokens_1__pO(v_this: Int64, p_stringVector: Int64): Int64 {
+    var l_stringVector: Int64 = p_stringVector;
+    while true {
+        var l_hashSet: Int64 = HashSet__new_0();
+        if jexc != 0 {
+            break;
+        }
+        var l_index: Int64 = 0;
+        var l_commonSeps: Int64 = CommonSeps__s_getInstance_0();
+        if jexc != 0 {
+            break;
+        }
+        while l_index < jm_size_0(l_stringVector) {
+            var l_keywords: Int64 = jm_get_1__hI(l_stringVector, l_index);
+            if jexc != 0 {
+                break;
+            }
+            var l_tokenizer: Int64 = Tokenizer__new_1(jgetf_COMMA(l_commonSeps));
+            if jexc != 0 {
+                break;
+            }
+            var l_keywordVector: Int64 = jm_getTokensFromString_2__hSO(l_tokenizer, l_keywords, BasicArrayListD__new_0());
+            if jexc != 0 {
+                break;
+            }
+            {
+                var l_forIndex: Int64 = 0;
+                var v_jfirst_N68815: Bool = true;
+                while true {
+                    if !v_jfirst_N68815 {
+                        l_forIndex = ji(l_forIndex + 1);
+                    }
+                    v_jfirst_N68815 = false;
+                    if !(l_forIndex < jm_size_0(l_keywordVector)) {
+                        break;
+                    }
+                    var l_cleanString: Int64 = jm_get_1__hI(l_keywordVector, l_forIndex);
+                    if jexc != 0 {
+                        break;
+                    }
+                    l_cleanString = jm_trim_0(l_cleanString);
+                    if jexc != 0 {
+                        break;
+                    }
+                    if String__m_indexOfChar_1(l_cleanString, 45) != (-1) {
+                        l_cleanString = jm_all_1__hS(Replace__new_2(jr_str(jr_lit("-")), jgetf_SPACE(l_commonSeps)), l_cleanString);
+                        if jexc != 0 {
+                            break;
+                        }
+                    }
+                    jm_add_1__hS(l_hashSet, l_cleanString);
+                    if jexc != 0 {
+                        break;
+                    }
+                    if String__m_indexOfChar_1(l_cleanString, 32) != (-1) {
+                        var l_spaceTokenizer: Int64 = Tokenizer__new_1(jgetf_SPACE(l_commonSeps));
+                        if jexc != 0 {
+                            break;
+                        }
+                        var l_subKeywordVector: Int64 = jm_getTokensFromString_2__hSO(l_spaceTokenizer, l_cleanString, BasicArrayListD__new_0());
+                        if jexc != 0 {
+                            break;
+                        }
+                        {
+                            var l_spaceIndex: Int64 = 0;
+                            var v_jfirst_N69234: Bool = true;
+                            while true {
+                                if !v_jfirst_N69234 {
+                                    l_spaceIndex = ji(l_spaceIndex + 1);
+                                }
+                                v_jfirst_N69234 = false;
+                                if !(l_spaceIndex < jm_size_0(l_subKeywordVector)) {
+                                    break;
+                                }
+                                var l_subCleanString: Int64 = jm_get_1__hI(l_subKeywordVector, l_spaceIndex);
+                                if jexc != 0 {
+                                    break;
+                                }
+                                if jt(jnot(UniqueTokens__u_isSpecialCharacter_1__hS(v_this, l_subCleanString))) && jt(jnot(UniqueTokens__u_numberOnly_1__hS(v_this, l_subCleanString))) {
+                                    jm_add_1__hS(l_hashSet, l_subCleanString);
+                                    if jexc != 0 {
+                                        break;
+                                    }
+                                }
+                            }
+                        }
+                        if jexc != 0 {
+                            break;
+                        }
+                    }
+                }
+            }
+            if jexc != 0 {
+                break;
+            }
+            l_index = ji(l_index + 1);
+        }
+        if jexc != 0 {
+            break;
+        }
+        return l_hashSet;
+    }
+    if jexc != 0 && jr_catch(jcid_Exception) {
+        var l_e: Int64 = jexc;
+        jexc = 0;
+        jthrow(l_e);
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function UniqueTokens__m_numberOnly_1__pS(v_this: Int64, p_subCleaningString: Int64): Int64 {
+    var l_subCleaningString: Int64 = p_subCleaningString;
+    while true {
+        Integer__s_parseInt_1__hS(l_subCleaningString);
+        if jexc != 0 {
+            break;
+        }
+        return 1;
+    }
+    if jexc != 0 && jr_catch(jcid_NumberFormatException) {
+        var l_e: Int64 = jexc;
+        jexc = 0;
+        return 0;
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function UniqueTokens__m_isSpecialCharacter_1__pS(v_this: Int64, p_subCleaningString: Int64): Int64 {
+    var l_subCleaningString: Int64 = p_subCleaningString;
+    {
+        var l_index: Int64 = 0;
+        var v_jfirst_N69864: Bool = true;
+        while true {
+            if !v_jfirst_N69864 {
+                l_index = ji(l_index + 1);
+            }
+            v_jfirst_N69864 = false;
+            if !(l_index < jm_size_0(UniqueTokens__uget_specialCharacters(v_this))) {
+                break;
+            }
+            if jm_compareTo_1__hO(l_subCleaningString, jm_get_1__hI(UniqueTokens__uget_specialCharacters(v_this), l_index)) == 0 {
+                return 1;
+            }
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+

@@ -1,0 +1,86 @@
+// jpackage views
+// jclass ValidationOnlyTempUtil extends Object
+// jfield ValidationOnlyTempUtil logUtil
+var ValidationOnlyTempUtil__sinit: Int64 = 0;
+var ValidationOnlyTempUtil__sv_instance: Int64 = 0;
+function ValidationOnlyTempUtil__sget_instance(): Int64 {
+    ValidationOnlyTempUtil__clinit();
+    return ValidationOnlyTempUtil__sv_instance;
+}
+function ValidationOnlyTempUtil__sset_instance(v_v: Int64): Int64 {
+    ValidationOnlyTempUtil__clinit();
+    ValidationOnlyTempUtil__sv_instance = v_v;
+    return v_v;
+}
+function ValidationOnlyTempUtil__clinit(): Int64 {
+    if ValidationOnlyTempUtil__sinit != 0 {
+        return 0;
+    }
+    ValidationOnlyTempUtil__sinit = 1;
+    Object__clinit();
+    ValidationOnlyTempUtil__sv_instance = ValidationOnlyTempUtil__new_0();
+    return 0;
+}
+function ValidationOnlyTempUtil__initFields(v_this: Int64): Int64 {
+    ValidationOnlyTempUtil__uset_logUtil(v_this, LogUtil__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function ValidationOnlyTempUtil__s_getInstance_0(): Int64 {
+    ValidationOnlyTempUtil__clinit();
+    return ValidationOnlyTempUtil__sget_instance();
+}
+function ValidationOnlyTempUtil__init_0(v_this: Int64): Int64 {
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    ValidationOnlyTempUtil__initFields(v_this);
+    return 0;
+}
+function ValidationOnlyTempUtil__new_0(): Int64 {
+    ValidationOnlyTempUtil__clinit();
+    var v_this: Int64 = jnew(jcid_ValidationOnlyTempUtil, jsize_ValidationOnlyTempUtil);
+    ValidationOnlyTempUtil__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function ValidationOnlyTempUtil__m_view_1__pO(v_this: Int64, p_validationComponentInterface: Int64): Int64 {
+    var l_validationComponentInterface: Int64 = p_validationComponentInterface;
+    var l_commonStrings: Int64 = CommonStrings__s_getInstance_0();
+    if jexc != 0 {
+        return 0;
+    }
+    while true {
+        if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()))) {
+            jm_putF_3__hSOS(ValidationOnlyTempUtil__uget_logUtil(v_this), jr_concat(jr_str(jr_lit("View Name: ")), jm_getName_0(jm_getTransformInfoInterface_0(l_validationComponentInterface))), v_this, jr_str(jr_lit("view()")));
+            if jexc != 0 {
+                break;
+            }
+        }
+        return jgetf_EMPTY_STRING(StringUtil__s_getInstance_0());
+    }
+    if jexc != 0 && jr_catch(jcid_Exception) {
+        var l_e: Int64 = jexc;
+        jexc = 0;
+        if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0()))) {
+            jm_put_4__hSOSU(ValidationOnlyTempUtil__uget_logUtil(v_this), jgetf_EXCEPTION(l_commonStrings), v_this, jr_str(jr_lit("view()")), l_e);
+            if jexc != 0 {
+                return 0;
+            }
+        }
+        jthrow(l_e);
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+

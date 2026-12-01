@@ -1,0 +1,244 @@
+// jpackage org.allbinary.game.input
+// jclass MapSelectionGameInputProcessor extends Processor implements GameInputProcessorInterface PlayerGameInputCompositeInterface
+// jfield MapSelectionGameInputProcessor logUtil gameCanvas raceTrackGeographicMapInterfaceFactoryInterface preGameSelectorPaintable inputTimeHelper playerGameInput lockedIndex abRunnable
+var MapSelectionGameInputProcessor__sinit: Int64 = 0;
+function MapSelectionGameInputProcessor__clinit(): Int64 {
+    if MapSelectionGameInputProcessor__sinit != 0 {
+        return 0;
+    }
+    MapSelectionGameInputProcessor__sinit = 1;
+    Processor__clinit();
+    return 0;
+}
+function MapSelectionGameInputProcessor__initFields(v_this: Int64): Int64 {
+    MapSelectionGameInputProcessor__uset_logUtil(v_this, LogUtil__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    MapSelectionGameInputProcessor__uset_inputTimeHelper(v_this, TimeDelayHelper__new_1(650));
+    if jexc != 0 {
+        return 0;
+    }
+    MapSelectionGameInputProcessor__uset_abRunnable(v_this, MapSelectionRunnable__new_2(v_this, v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function MapSelectionGameInputProcessor__init_4(v_this: Int64, p_gameCanvas: Int64, p_raceTrackGeographicMapInterfaceFactoryInterface: Int64, p_mapSelectorPaintable: Int64, p_lockedIndex: Int64): Int64 {
+    var l_gameCanvas: Int64 = p_gameCanvas;
+    var l_raceTrackGeographicMapInterfaceFactoryInterface: Int64 = p_raceTrackGeographicMapInterfaceFactoryInterface;
+    var l_mapSelectorPaintable: Int64 = p_mapSelectorPaintable;
+    var l_lockedIndex: Int64 = p_lockedIndex;
+    Processor__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    MapSelectionGameInputProcessor__initFields(v_this);
+    MapSelectionGameInputProcessor__uset_gameCanvas(v_this, l_gameCanvas);
+    MapSelectionGameInputProcessor__uset_raceTrackGeographicMapInterfaceFactoryInterface(v_this, l_raceTrackGeographicMapInterfaceFactoryInterface);
+    MapSelectionGameInputProcessor__uset_preGameSelectorPaintable(v_this, l_mapSelectorPaintable);
+    MapSelectionGameInputProcessor__uset_playerGameInput(v_this, GameInputProcessorComposite__new_2(jr_str(jr_lit("Map Selection")), v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    MapSelectionGameInputProcessor__uset_lockedIndex(v_this, l_lockedIndex);
+    return 0;
+}
+function MapSelectionGameInputProcessor__new_4(p_gameCanvas: Int64, p_raceTrackGeographicMapInterfaceFactoryInterface: Int64, p_mapSelectorPaintable: Int64, p_lockedIndex: Int64): Int64 {
+    MapSelectionGameInputProcessor__clinit();
+    var v_this: Int64 = jnew(jcid_MapSelectionGameInputProcessor, jsize_MapSelectionGameInputProcessor);
+    MapSelectionGameInputProcessor__init_4(v_this, p_gameCanvas, p_raceTrackGeographicMapInterfaceFactoryInterface, p_mapSelectorPaintable, p_lockedIndex);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function MapSelectionGameInputProcessor__m_process_0(v_this: Int64): Int64 {
+    jm_update_0(jm_getPlayerGameInput_0(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function MapSelectionGameInputProcessor__m_onInput_1__pO(v_this: Int64, p_list: Int64): Int64 {
+    var l_list: Int64 = p_list;
+    var l_size: Int64 = jm_size_0(l_list);
+    if jexc != 0 {
+        return 0;
+    }
+    {
+        var l_index: Int64 = 0;
+        var v_jfirst_N85961: Bool = true;
+        while true {
+            if !v_jfirst_N85961 {
+                l_index = ji(l_index + 1);
+            }
+            v_jfirst_N85961 = false;
+            if !(l_index < l_size) {
+                break;
+            }
+            var l_anyType: Int64 = jm_get_1__hI(l_list, l_index);
+            if jexc != 0 {
+                break;
+            }
+            var l_key: Int64 = GameKeyEventUtil__s_getKey_1__hO(l_anyType);
+            if jexc != 0 {
+                break;
+            }
+            if l_key == Canvas__sget_LEFT() || l_key == Canvas__sget_RIGHT() || l_key == Canvas__sget_UP() || l_key == Canvas__sget_DOWN() {
+                if jt(jm_isTimeTNT_0(MapSelectionGameInputProcessor__uget_inputTimeHelper(v_this))) {
+                    jm_add_1__hU(SecondaryPlayerQueueFactory__s_getInstance_0(), SelectSound__s_getInstance_0());
+                    if jexc != 0 {
+                        break;
+                    }
+                    jm_processInputKey_1__hI(jm_getPreGameSelectionForm_0(MapSelectionGameInputProcessor__uget_preGameSelectorPaintable(v_this)), l_key);
+                    if jexc != 0 {
+                        break;
+                    }
+                    break;
+                }
+            } else if l_key == Canvas__sget_KEY_NUM0() {
+                var l_selectedIndex: Int64 = jm_getSelectedIndex_0(jm_getPreGameSelectionForm_0(MapSelectionGameInputProcessor__uget_preGameSelectorPaintable(v_this)));
+                if jexc != 0 {
+                    break;
+                }
+                if l_selectedIndex < MapSelectionGameInputProcessor__uget_lockedIndex(v_this) || jt(jnot(jm_isLocked_0(LockedUtil__s_getInstance_0()))) {
+                    if jt(jnot(jm_isRunning_0(MapSelectionGameInputProcessor__uget_abRunnable(v_this)))) {
+                        jm_setRunning_1__hZ(MapSelectionGameInputProcessor__uget_abRunnable(v_this), 1);
+                        if jexc != 0 {
+                            break;
+                        }
+                        jm_processThread_1__hO(ThreadObjectUtil__s_getInstance_0(), MapSelectionGameInputProcessor__uget_abRunnable(v_this));
+                        if jexc != 0 {
+                            break;
+                        }
+                    }
+                    break;
+                } else {
+                    jm_fire_0(LockedFeatureNotificationUtil__s_getInstance_0());
+                    if jexc != 0 {
+                        break;
+                    }
+                }
+            }
+            jm_clear_0(l_list);
+            if jexc != 0 {
+                break;
+            }
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function MapSelectionGameInputProcessor__m_processInput_1__pO(v_this: Int64, p_layerManager: Int64): Int64 {
+    var l_layerManager: Int64 = p_layerManager;
+    return 0;
+}
+function MapSelectionGameInputProcessor__m_initInputProcessors_0(v_this: Int64): Int64 {
+    return 0;
+}
+function MapSelectionGameInputProcessor__m_getName_0(v_this: Int64): Int64 {
+    return jm_toString_0(v_this);
+}
+function MapSelectionGameInputProcessor__m_getPlayerGameInput_0(v_this: Int64): Int64 {
+    return MapSelectionGameInputProcessor__uget_playerGameInput(v_this);
+}
+// jclass MapSelectionRunnable extends Processor
+// jfield MapSelectionRunnable jouter inputProcessor
+// jouter MapSelectionRunnable MapSelectionGameInputProcessor
+var MapSelectionRunnable__sinit: Int64 = 0;
+function MapSelectionRunnable__clinit(): Int64 {
+    if MapSelectionRunnable__sinit != 0 {
+        return 0;
+    }
+    MapSelectionRunnable__sinit = 1;
+    Processor__clinit();
+    return 0;
+}
+function MapSelectionRunnable__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function MapSelectionGameInputProcessor__init_1(v_this: Int64, p_inputProcessor: Int64): Int64 {
+    var l_inputProcessor: Int64 = p_inputProcessor;
+    Processor__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    MapSelectionGameInputProcessor__initFields(v_this);
+    MapSelectionGameInputProcessor__uset_inputProcessor(v_this, l_inputProcessor);
+    return 0;
+}
+function MapSelectionGameInputProcessor__new_1(p_inputProcessor: Int64): Int64 {
+    MapSelectionGameInputProcessor__clinit();
+    var v_this: Int64 = jnew(jcid_MapSelectionGameInputProcessor, jsize_MapSelectionGameInputProcessor);
+    MapSelectionGameInputProcessor__init_1(v_this, p_inputProcessor);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function MapSelectionGameInputProcessor__m_run_0(v_this: Int64): Int64 {
+    while true {
+        jm_setRunning_1__hZ(v_this, 1);
+        if jexc != 0 {
+            break;
+        }
+        jm_add_1__hU(SecondaryPlayerQueueFactory__s_getInstance_0(), SelectSound__s_getInstance_0());
+        if jexc != 0 {
+            break;
+        }
+        var l_track: Int64 = ji(jm_getSelectedIndex_0(jm_getPreGameSelectionForm_0(jgetf_preGameSelectorPaintable(MapSelectionGameInputProcessor__uget_inputProcessor(v_this)))) + 1);
+        if jexc != 0 {
+            break;
+        }
+        var l_wave: Int64 = jm_getFirstWaveWithTrack_1__hI(jgetf_raceTrackGeographicMapInterfaceFactoryInterface(MapSelectionGameInputProcessor__uget_inputProcessor(v_this)), l_track);
+        if jexc != 0 {
+            break;
+        }
+        jm_setCurrentLevel_1__hI(jm_getGameInfo_0(jm_getLayerManager_0(jgetf_gameCanvas(MapSelectionGameInputProcessor__uget_inputProcessor(v_this)))), l_wave);
+        if jexc != 0 {
+            break;
+        }
+        jm_buildGameInit_1__hZ(jgetf_gameCanvas(MapSelectionGameInputProcessor__uget_inputProcessor(v_this)), 0);
+        if jexc != 0 {
+            break;
+        }
+        jm_removeListener_1__hU(GameKeyEventHandler__s_getInstance_0(), jm_getPlayerGameInput_0(MapSelectionGameInputProcessor__uget_inputProcessor(v_this)));
+        if jexc != 0 {
+            break;
+        }
+        jm_setRunning_1__hZ(v_this, 0);
+        if jexc != 0 {
+            break;
+        }
+        break;
+    }
+    if jexc != 0 && jr_catch(jcid_Exception) {
+        var l_e: Int64 = jexc;
+        jexc = 0;
+        jm_setRunning_1__hZ(v_this, 0);
+        if jexc != 0 {
+            return 0;
+        }
+        var l_logUtil: Int64 = LogUtil__s_getInstance_0();
+        if jexc != 0 {
+            return 0;
+        }
+        var l_commonStrings: Int64 = CommonStrings__s_getInstance_0();
+        if jexc != 0 {
+            return 0;
+        }
+        jm_put_4__hSOSU(l_logUtil, jgetf_EXCEPTION(l_commonStrings), v_this, jgetf_RUN(l_commonStrings), l_e);
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+

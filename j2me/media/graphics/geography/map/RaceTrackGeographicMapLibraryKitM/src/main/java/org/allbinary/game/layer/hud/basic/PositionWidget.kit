@@ -1,0 +1,97 @@
+// jpackage org.allbinary.game.layer.hud.basic
+// jclass PositionWidget extends BasicHud
+// jfield PositionWidget position positionString
+var PositionWidget__sinit: Int64 = 0;
+function PositionWidget__clinit(): Int64 {
+    if PositionWidget__sinit != 0 {
+        return 0;
+    }
+    PositionWidget__sinit = 1;
+    BasicHud__clinit();
+    return 0;
+}
+function PositionWidget__initFields(v_this: Int64): Int64 {
+    PositionWidget__uset_positionString(v_this, jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function PositionWidget__init_4(v_this: Int64, p_position: Int64, p_location: Int64, p_direction: Int64, p_basicColor: Int64): Int64 {
+    var l_position: Int64 = p_position;
+    var l_location: Int64 = p_location;
+    var l_direction: Int64 = p_direction;
+    var l_basicColor: Int64 = p_basicColor;
+    BasicHud__init_4(v_this, l_location, l_direction, 2, l_basicColor);
+    if jexc != 0 {
+        return 0;
+    }
+    PositionWidget__initFields(v_this);
+    PositionWidget__uset_updateMaxHeight(v_this, 10);
+    PositionWidget__uset_updateMaxWidth(v_this, 40);
+    return 0;
+}
+function PositionWidget__new_4(p_position: Int64, p_location: Int64, p_direction: Int64, p_basicColor: Int64): Int64 {
+    PositionWidget__clinit();
+    var v_this: Int64 = jnew(jcid_PositionWidget, jsize_PositionWidget);
+    PositionWidget__init_4(v_this, p_position, p_location, p_direction, p_basicColor);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function PositionWidget__m_get_0(v_this: Int64): Int64 {
+    return PositionWidget__uget_position(v_this);
+}
+function PositionWidget__m_set_1__pI(v_this: Int64, p_position: Int64): Int64 {
+    var l_position: Int64 = p_position;
+    PositionWidget__uset_position(v_this, l_position);
+    PositionWidget__uset_positionString(v_this, PositionWidget__s_toString_1__hI(jm_get_0(v_this)));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function PositionWidget__m_paint_1__pO(v_this: Int64, p_graphics: Int64): Int64 {
+    var l_graphics: Int64 = p_graphics;
+    BasicHud__m_paintString_2__hOS(v_this, l_graphics, PositionWidget__uget_positionString(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function PositionWidget__s_toString_1__pI(p_position: Int64): Int64 {
+    PositionWidget__clinit();
+    var l_position: Int64 = p_position;
+    var l_stringBuffer: Int64 = StringMaker__new_0();
+    if jexc != 0 {
+        return 0;
+    }
+    jm_append_1__hS(l_stringBuffer, jr_strOfLong(l_position));
+    if jexc != 0 {
+        return 0;
+    }
+    if l_position == 1 {
+        jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("st")));
+        if jexc != 0 {
+            return 0;
+        }
+    } else if l_position == 2 {
+        jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("nd")));
+        if jexc != 0 {
+            return 0;
+        }
+    } else if l_position == 3 {
+        jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("rd")));
+        if jexc != 0 {
+            return 0;
+        }
+    } else {
+        jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("th")));
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    return jm_toString_0(l_stringBuffer);
+}
+

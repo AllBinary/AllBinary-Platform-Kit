@@ -1,0 +1,52 @@
+// jpackage org.allbinary.graphics.j2me.workarea.tools
+// jclass PointsUtil extends Object
+var PointsUtil__sinit: Int64 = 0;
+var PointsUtil__sv_instance: Int64 = 0;
+function PointsUtil__sget_instance(): Int64 {
+    PointsUtil__clinit();
+    return PointsUtil__sv_instance;
+}
+function PointsUtil__sset_instance(v_v: Int64): Int64 {
+    PointsUtil__clinit();
+    PointsUtil__sv_instance = v_v;
+    return v_v;
+}
+function PointsUtil__clinit(): Int64 {
+    if PointsUtil__sinit != 0 {
+        return 0;
+    }
+    PointsUtil__sinit = 1;
+    Object__clinit();
+    PointsUtil__sv_instance = PointsUtil__new_0();
+    return 0;
+}
+function PointsUtil__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function PointsUtil__init_0(v_this: Int64): Int64 {
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return PointsUtil__initFields(v_this);
+}
+function PointsUtil__new_0(): Int64 {
+    PointsUtil__clinit();
+    var v_this: Int64 = jnew(jcid_PointsUtil, jsize_PointsUtil);
+    PointsUtil__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function PointsUtil__s_getInstance_0(): Int64 {
+    PointsUtil__clinit();
+    return PointsUtil__sget_instance();
+}
+function PointsUtil__m_doTransforms_3__pOOO(v_this: Int64, p_pointVector: Int64, p_angle: Int64, p_fulcrumPoint: Int64): Int64 {
+    var l_pointVector: Int64 = p_pointVector;
+    var l_angle: Int64 = p_angle;
+    var l_fulcrumPoint: Int64 = p_fulcrumPoint;
+    return jm_getListAtAngle_4__hIIOU(VectorRotationGenerator__s_getInstance_0(), jm_getX_0(l_fulcrumPoint), jm_getY_0(l_fulcrumPoint), l_pointVector, jm_getAt_1__hI(AngleFactory__s_getInstance_0(), jm_intValue_0(l_angle)));
+}
+

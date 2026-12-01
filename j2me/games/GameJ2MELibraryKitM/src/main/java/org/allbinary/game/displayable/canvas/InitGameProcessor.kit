@@ -1,0 +1,44 @@
+// jpackage org.allbinary.game.displayable.canvas
+// jclass InitGameProcessor extends Processor
+// jfield InitGameProcessor gameCanvas
+var InitGameProcessor__sinit: Int64 = 0;
+function InitGameProcessor__clinit(): Int64 {
+    if InitGameProcessor__sinit != 0 {
+        return 0;
+    }
+    InitGameProcessor__sinit = 1;
+    Processor__clinit();
+    return 0;
+}
+function InitGameProcessor__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function InitGameProcessor__init_1(v_this: Int64, p_gameCanvas: Int64): Int64 {
+    var l_gameCanvas: Int64 = p_gameCanvas;
+    Processor__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    InitGameProcessor__initFields(v_this);
+    InitGameProcessor__uset_gameCanvas(v_this, l_gameCanvas);
+    return 0;
+}
+function InitGameProcessor__new_1(p_gameCanvas: Int64): Int64 {
+    InitGameProcessor__clinit();
+    var v_this: Int64 = jnew(jcid_InitGameProcessor, jsize_InitGameProcessor);
+    InitGameProcessor__init_1(v_this, p_gameCanvas);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function InitGameProcessor__m_process_0(v_this: Int64): Int64 {
+    if jt(jm_isInGame_0(ProgressCanvasFactory__s_getInstance_0())) {
+        jm_setProcessGameProcessorInit_0(InitGameProcessor__uget_gameCanvas(v_this));
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    return 0;
+}
+

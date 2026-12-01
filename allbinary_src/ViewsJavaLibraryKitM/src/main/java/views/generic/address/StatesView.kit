@@ -1,0 +1,87 @@
+// jpackage views.generic.address
+// jclass StatesView extends Object implements DomNodeInterface
+// jfield StatesView logUtil commonStrings
+var StatesView__sinit: Int64 = 0;
+function StatesView__clinit(): Int64 {
+    if StatesView__sinit != 0 {
+        return 0;
+    }
+    StatesView__sinit = 1;
+    Object__clinit();
+    return 0;
+}
+function StatesView__initFields(v_this: Int64): Int64 {
+    StatesView__uset_logUtil(v_this, LogUtil__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    StatesView__uset_commonStrings(v_this, CommonStrings__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function StatesView__init_0(v_this: Int64): Int64 {
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    StatesView__initFields(v_this);
+    return 0;
+}
+function StatesView__new_0(): Int64 {
+    StatesView__clinit();
+    var v_this: Int64 = jnew(jcid_StatesView, jsize_StatesView);
+    StatesView__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function StatesView__m_toXmlNode_1__pO(v_this: Int64, p_document: Int64): Int64 {
+    var l_document: Int64 = p_document;
+    while true {
+        var l_node: Int64 = jm_createElement_1__hS(l_document, StreetAddressData__sget_STATES());
+        if jexc != 0 {
+            break;
+        }
+        var l_statesFile: Int64 = jr_concat(jr_concat(URLGLOBALS__s_getMainPath_0(), jgetf_LINEDATAPATH(FREEBLISKET_PATH_GLOBALS__s_getInstance_0())), jr_str(jr_lit("states.txt")));
+        if jexc != 0 {
+            break;
+        }
+        var l_lineReader: Int64 = LineReader__new_1(l_statesFile);
+        if jexc != 0 {
+            break;
+        }
+        while jt(jm_hasNext_0(l_lineReader)) {
+            var l_option: Int64 = jm_next_0(l_lineReader);
+            if jexc != 0 {
+                break;
+            }
+            jm_appendChild_1__hU(l_node, ModDomHelper__s_createNameValueNodes_3__hOSS(l_document, StreetAddressData__sget_STATE(), l_option));
+            if jexc != 0 {
+                break;
+            }
+        }
+        if jexc != 0 {
+            break;
+        }
+        return l_node;
+    }
+    if jexc != 0 && jr_catch(jcid_Exception) {
+        var l_e: Int64 = jexc;
+        jexc = 0;
+        if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0()))) {
+            jm_put_4__hSOSU(StatesView__uget_logUtil(v_this), jgetf_FAILURE(StatesView__uget_commonStrings(v_this)), v_this, jr_str(jr_lit("toXmlNode")), l_e);
+            if jexc != 0 {
+                return 0;
+            }
+        }
+        return 0;
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+

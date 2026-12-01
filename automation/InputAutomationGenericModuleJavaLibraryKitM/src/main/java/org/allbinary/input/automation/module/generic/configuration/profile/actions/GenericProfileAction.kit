@@ -1,0 +1,124 @@
+// jpackage org.allbinary.input.automation.module.generic.configuration.profile.actions
+// jclass GenericProfileAction extends Object implements DomNodeInterface
+// jfield GenericProfileAction logUtil name genericProfileActionScript genericProfileActionJPanel
+var GenericProfileAction__sinit: Int64 = 0;
+function GenericProfileAction__clinit(): Int64 {
+    if GenericProfileAction__sinit != 0 {
+        return 0;
+    }
+    GenericProfileAction__sinit = 1;
+    Object__clinit();
+    return 0;
+}
+function GenericProfileAction__initFields(v_this: Int64): Int64 {
+    GenericProfileAction__uset_logUtil(v_this, LogUtil__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function GenericProfileAction__init_2(v_this: Int64, p_genericProfileActionJPanel: Int64, p_node: Int64): Int64 {
+    var l_genericProfileActionJPanel: Int64 = p_genericProfileActionJPanel;
+    var l_node: Int64 = p_node;
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    GenericProfileAction__initFields(v_this);
+    var l_actionNameNode: Int64 = DomSearchHelper__s_getNode_2__hSU(GenericProfileActionData__sget_NAME(), jm_getChildNodes_0(l_node));
+    if jexc != 0 {
+        return 0;
+    }
+    if l_actionNameNode != 0 {
+        GenericProfileAction__uset_name(v_this, DomNodeHelper__s_getTextNodeValue_1__hO(l_actionNameNode));
+        if jexc != 0 {
+            return 0;
+        }
+    } else {
+        jthrow(Exception__new_1(jr_str(jr_lit("Profile Action Name Node Null"))));
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    jm_setGenericProfileActionScript_1__hO(v_this, GenericProfileActionScript__new_2(GenericProfileAction__uget_genericProfileActionJPanel(v_this), l_node));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function GenericProfileAction__new_2(p_genericProfileActionJPanel: Int64, p_node: Int64): Int64 {
+    GenericProfileAction__clinit();
+    var v_this: Int64 = jnew(jcid_GenericProfileAction, jsize_GenericProfileAction);
+    GenericProfileAction__init_2(v_this, p_genericProfileActionJPanel, p_node);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function GenericProfileAction__init_1(v_this: Int64, p_name: Int64): Int64 {
+    var l_name: Int64 = p_name;
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    GenericProfileAction__initFields(v_this);
+    GenericProfileAction__uset_name(v_this, l_name);
+    jm_setGenericProfileActionScript_1__hO(v_this, GenericProfileActionScript__new_1(GenericProfileAction__uget_genericProfileActionJPanel(v_this)));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function GenericProfileAction__new_1(p_name: Int64): Int64 {
+    GenericProfileAction__clinit();
+    var v_this: Int64 = jnew(jcid_GenericProfileAction, jsize_GenericProfileAction);
+    GenericProfileAction__init_1(v_this, p_name);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function GenericProfileAction__m_getName_0(v_this: Int64): Int64 {
+    return GenericProfileAction__uget_name(v_this);
+}
+function GenericProfileAction__m_setName_1__pS(v_this: Int64, p_name: Int64): Int64 {
+    var l_name: Int64 = p_name;
+    GenericProfileAction__uset_name(v_this, l_name);
+    return 0;
+}
+function GenericProfileAction__m_toHashMap_0(v_this: Int64): Int64 {
+    var l_hashMap: Int64 = jm_createHashMap_0(StdUtil__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    jm_put_2__hSS(l_hashMap, GenericProfileActionData__sget_NAME(), GenericProfileAction__uget_name(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_putF_3__hSOS(GenericProfileAction__uget_logUtil(v_this), jr_concat(jr_str(jr_lit("HashMap: ")), jm_toString_0(l_hashMap)), v_this, jr_str(jr_lit("toHashMap()")));
+    if jexc != 0 {
+        return 0;
+    }
+    return l_hashMap;
+}
+function GenericProfileAction__m_toXmlNode_1__pO(v_this: Int64, p_document: Int64): Int64 {
+    var l_document: Int64 = p_document;
+    var l_node: Int64 = ModDomHelper__s_createNodeWithValueNodes_3__hOSO(l_document, GenericProfileActionData__sget_NAME(), jm_toHashMap_0(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_appendChild_1__hU(l_node, jm_toXmlNode_1__hO(GenericProfileAction__u_getGenericProfileActionScript_0(v_this), l_document));
+    if jexc != 0 {
+        return 0;
+    }
+    return l_node;
+}
+function GenericProfileAction__m_getGenericProfileActionScript_0(v_this: Int64): Int64 {
+    return GenericProfileAction__uget_genericProfileActionScript(v_this);
+}
+function GenericProfileAction__m_setGenericProfileActionScript_1__pO(v_this: Int64, p_genericProfileActionScript: Int64): Int64 {
+    var l_genericProfileActionScript: Int64 = p_genericProfileActionScript;
+    GenericProfileAction__uset_genericProfileActionScript(v_this, l_genericProfileActionScript);
+    return 0;
+}
+

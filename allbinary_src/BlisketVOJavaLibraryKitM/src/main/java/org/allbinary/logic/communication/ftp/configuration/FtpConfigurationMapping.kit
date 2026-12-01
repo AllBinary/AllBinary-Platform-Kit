@@ -1,0 +1,84 @@
+// jpackage org.allbinary.logic.communication.ftp.configuration
+// jclass FtpConfigurationMapping extends Object implements TableMappingInterface
+// jfield FtpConfigurationMapping ftpConfigurationInterface
+var FtpConfigurationMapping__sinit: Int64 = 0;
+function FtpConfigurationMapping__clinit(): Int64 {
+    if FtpConfigurationMapping__sinit != 0 {
+        return 0;
+    }
+    FtpConfigurationMapping__sinit = 1;
+    Object__clinit();
+    return 0;
+}
+function FtpConfigurationMapping__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function FtpConfigurationMapping__init_1(v_this: Int64, p_ftpConfigurationInterface: Int64): Int64 {
+    var l_ftpConfigurationInterface: Int64 = p_ftpConfigurationInterface;
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    FtpConfigurationMapping__initFields(v_this);
+    FtpConfigurationMapping__uset_ftpConfigurationInterface(v_this, l_ftpConfigurationInterface);
+    return 0;
+}
+function FtpConfigurationMapping__new_1(p_ftpConfigurationInterface: Int64): Int64 {
+    FtpConfigurationMapping__clinit();
+    var v_this: Int64 = jnew(jcid_FtpConfigurationMapping, jsize_FtpConfigurationMapping);
+    FtpConfigurationMapping__init_1(v_this, p_ftpConfigurationInterface);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function FtpConfigurationMapping__m_toHashMap_0(v_this: Int64): Int64 {
+    var l_hashMap: Int64 = jm_createHashMap_0(StdUtil__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    jm_put_2__hSS(l_hashMap, FtpConfigurationData__sget_SERVER(), jm_getServer_0(FtpConfigurationMapping__uget_ftpConfigurationInterface(v_this)));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_put_2__hSS(l_hashMap, FtpConfigurationData__sget_USERNAME(), jm_getUserName_0(FtpConfigurationMapping__uget_ftpConfigurationInterface(v_this)));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_put_2__hSS(l_hashMap, FtpConfigurationData__sget_PASSWORD(), jm_getPassword_0(FtpConfigurationMapping__uget_ftpConfigurationInterface(v_this)));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_put_2__hSS(l_hashMap, FtpConfigurationData__sget_PATH(), jm_getPath_0(FtpConfigurationMapping__uget_ftpConfigurationInterface(v_this)));
+    if jexc != 0 {
+        return 0;
+    }
+    return l_hashMap;
+}
+function FtpConfigurationMapping__m_getKey_0(v_this: Int64): Int64 {
+    return FtpConfigurationData__sget_NAME();
+}
+function FtpConfigurationMapping__m_toVector_0(v_this: Int64): Int64 {
+    var l_vector: Int64 = BasicArrayListD__new_0();
+    if jexc != 0 {
+        return 0;
+    }
+    jm_add_1__hS(l_vector, jm_getServer_0(FtpConfigurationMapping__uget_ftpConfigurationInterface(v_this)));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_add_1__hS(l_vector, jm_getUserName_0(FtpConfigurationMapping__uget_ftpConfigurationInterface(v_this)));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_add_1__hS(l_vector, jm_getPassword_0(FtpConfigurationMapping__uget_ftpConfigurationInterface(v_this)));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_add_1__hS(l_vector, jm_getPath_0(FtpConfigurationMapping__uget_ftpConfigurationInterface(v_this)));
+    if jexc != 0 {
+        return 0;
+    }
+    return l_vector;
+}
+

@@ -1,0 +1,57 @@
+// jpackage org.allbinary.game.score
+// jclass LastFetchHighScoresFactory extends Object
+// jfield LastFetchHighScoresFactory highScoresArray
+var LastFetchHighScoresFactory__sinit: Int64 = 0;
+var LastFetchHighScoresFactory__sv_instance: Int64 = 0;
+function LastFetchHighScoresFactory__sget_instance(): Int64 {
+    LastFetchHighScoresFactory__clinit();
+    return LastFetchHighScoresFactory__sv_instance;
+}
+function LastFetchHighScoresFactory__sset_instance(v_v: Int64): Int64 {
+    LastFetchHighScoresFactory__clinit();
+    LastFetchHighScoresFactory__sv_instance = v_v;
+    return v_v;
+}
+function LastFetchHighScoresFactory__clinit(): Int64 {
+    if LastFetchHighScoresFactory__sinit != 0 {
+        return 0;
+    }
+    LastFetchHighScoresFactory__sinit = 1;
+    Object__clinit();
+    LastFetchHighScoresFactory__sv_instance = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0());
+    return 0;
+}
+function LastFetchHighScoresFactory__initFields(v_this: Int64): Int64 {
+    LastFetchHighScoresFactory__uset_highScoresArray(v_this, jgetf_NO_HIGH_SCORES(NoHighScoresFactory__s_getInstance_0()));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function LastFetchHighScoresFactory__init_0(v_this: Int64): Int64 {
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return LastFetchHighScoresFactory__initFields(v_this);
+}
+function LastFetchHighScoresFactory__new_0(): Int64 {
+    LastFetchHighScoresFactory__clinit();
+    var v_this: Int64 = jnew(jcid_LastFetchHighScoresFactory, jsize_LastFetchHighScoresFactory);
+    LastFetchHighScoresFactory__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function LastFetchHighScoresFactory__s_getInstance_0(): Int64 {
+    LastFetchHighScoresFactory__clinit();
+    if LastFetchHighScoresFactory__sget_instance() == jgetf_NULL_OBJECT(NullUtil__s_getInstance_0()) {
+        LastFetchHighScoresFactory__sset_instance(LastFetchHighScoresFactory__new_0());
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    return LastFetchHighScoresFactory__sget_instance();
+}
+

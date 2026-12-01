@@ -1,0 +1,229 @@
+// jpackage org.allbinary.image
+// jclass ImageCache extends ImageCacheBase
+// jfield ImageCache commonStrings tsUtil
+var ImageCache__sinit: Int64 = 0;
+var ImageCache__sv_NULL_IMAGE_CACHE: Int64 = 0;
+function ImageCache__sget_NULL_IMAGE_CACHE(): Int64 {
+    ImageCache__clinit();
+    return ImageCache__sv_NULL_IMAGE_CACHE;
+}
+function ImageCache__sset_NULL_IMAGE_CACHE(v_v: Int64): Int64 {
+    ImageCache__clinit();
+    ImageCache__sv_NULL_IMAGE_CACHE = v_v;
+    return v_v;
+}
+function ImageCache__clinit(): Int64 {
+    if ImageCache__sinit != 0 {
+        return 0;
+    }
+    ImageCache__sinit = 1;
+    ImageCacheBase__clinit();
+    ImageCache__sv_NULL_IMAGE_CACHE = ImageCache__new_0();
+    return 0;
+}
+function ImageCache__initFields(v_this: Int64): Int64 {
+    ImageCache__uset_commonStrings(v_this, CommonStrings__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    ImageCache__uset_tsUtil(v_this, TsUtil__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function ImageCache__init_0(v_this: Int64): Int64 {
+    ImageCacheBase__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    ImageCache__initFields(v_this);
+    return 0;
+}
+function ImageCache__new_0(): Int64 {
+    ImageCache__clinit();
+    var v_this: Int64 = jnew(jcid_ImageCache, jsize_ImageCache);
+    ImageCache__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function ImageCache__m_addListener_1__pO(v_this: Int64, p_renderer: Int64): Int64 {
+    var l_renderer: Int64 = p_renderer;
+    return 0;
+}
+function ImageCache__m_getIndex_1__pO(v_this: Int64, p_key: Int64): Int64 {
+    var l_key: Int64 = p_key;
+    var l_gdResources: Int64 = GDResources__s_getInstance_0();
+    if jexc != 0 {
+        return 0;
+    }
+    var l_resourceStringArray: Int64 = jgetf_resourceStringArray(l_gdResources);
+    var l_size: Int64 = jr_alen(l_resourceStringArray);
+    {
+        var l_index: Int64 = 0;
+        var v_jfirst_N75331: Bool = true;
+        while true {
+            if !v_jfirst_N75331 {
+                l_index = ji(l_index + 1);
+            }
+            v_jfirst_N75331 = false;
+            if !(l_index < l_size) {
+                break;
+            }
+            if jr_aget(l_resourceStringArray, l_index) == l_key {
+                return l_index;
+            }
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    jm_putF_3__hSOS(ImageCache__uget_logUtil(v_this), jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), jr_str(jr_lit("unable to find key: "))), jm_toString_1__hO(StringUtil__s_getInstance_0(), l_key))), v_this, jgetf_RUN(ImageCache__uget_commonStrings(v_this)));
+    if jexc != 0 {
+        return 0;
+    }
+    jthrow(RuntimeException__new_0());
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function ImageCache__m_get_3__pSII(v_this: Int64, p_caller: Int64, p_width: Int64, p_height: Int64): Int64 {
+    var l_caller: Int64 = p_caller;
+    var l_width: Int64 = p_width;
+    var l_height: Int64 = p_height;
+    var l_foundIndex: Int64 = jm_getIndexWH_2__hII(v_this, l_width, l_height);
+    if jexc != 0 {
+        return 0;
+    }
+    var l_image: Int64 = jm_getFromAvailable_3__hIII(v_this, l_foundIndex, l_width, l_height);
+    if jexc != 0 {
+        return 0;
+    }
+    if l_image == NullImage__sget_NULL_IMAGE() {
+        ImageCache__uset_volume(v_this, jladd(ImageCache__uget_volume(v_this), ji(l_width * l_height)));
+        if ImageCache__uget_volume(v_this) > 32000 {
+            jm_gc_0(ImageCache__uget_tsUtil(v_this));
+            if jexc != 0 {
+                return 0;
+            }
+            ImageCache__uset_volume(v_this, 0);
+        }
+        l_image = jm_createImage_3__hSII(v_this, l_caller, l_width, l_height);
+        if jexc != 0 {
+            return 0;
+        }
+        var l_widths: Int64 = ImageCache__uget_widths(v_this);
+        if ImageCache__uget_nextIndex(v_this) > ji(jr_alen(l_widths) - 1) {
+            if l_foundIndex == (-1) {
+                l_foundIndex = ImageCache__uget_nextIndex(v_this);
+                jr_aset(l_widths, ImageCache__uget_nextIndex(v_this), l_width);
+                if jexc != 0 {
+                    return 0;
+                }
+                jr_aset(ImageCache__uget_heights(v_this), ImageCache__uget_nextIndex(v_this), l_height);
+                if jexc != 0 {
+                    return 0;
+                }
+                ImageCache__uset_nextIndex(v_this, ji(ImageCache__uget_nextIndex(v_this) + 1));
+            }
+            jm_add_1__hO(jr_aget(ImageCache__uget_listOfList(v_this), l_foundIndex), l_image);
+            if jexc != 0 {
+                return 0;
+            }
+        }
+    }
+    return l_image;
+}
+function ImageCache__m_getWithKey_1__pO(v_this: Int64, p_key: Int64): Int64 {
+    var l_key: Int64 = p_key;
+    var l_image: Int64 = jm_getImage_1__hO(v_this, l_key);
+    if jexc != 0 {
+        return 0;
+    }
+    if l_image == NullImage__sget_NULL_IMAGE() {
+        var l_resourceUtil: Int64 = ResourceUtil__s_getInstance_0();
+        if jexc != 0 {
+            return 0;
+        }
+        var l_resourceInputStream: Int64 = jm_getResourceAsStream_1__hO(l_resourceUtil, l_key);
+        if jexc != 0 {
+            return 0;
+        }
+        if l_resourceInputStream == 0 {
+            jthrow(RuntimeException__new_1(jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), jr_str(jr_lit("Image resource is not available for key: "))), jm_toString_1__hO(StringUtil__s_getInstance_0(), l_key)))));
+            if jexc != 0 {
+                return 0;
+            }
+        }
+        while true {
+            l_image = jm_createImageFromInputStream_2__hOO(v_this, l_key, l_resourceInputStream);
+            if jexc != 0 {
+                break;
+            }
+            break;
+        }
+        if jexc != 0 && jr_catch(jcid_Exception) {
+            var l_e: Int64 = jexc;
+            jexc = 0;
+            jm_put_4__hSOSU(ImageCache__uget_logUtil(v_this), jr_str(jr_lit("Exception: Trying Again After GC")), v_this, jgetf_GET(ImageCache__uget_commonStrings(v_this)), l_e);
+            if jexc != 0 {
+                return 0;
+            }
+            jm_putF_3__hSOS(ImageCache__uget_logUtil(v_this), jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), jr_str(jr_lit("InputStream: "))), jm_toString_1__hO(StringUtil__s_getInstance_0(), l_resourceInputStream))), v_this, jgetf_GET(ImageCache__uget_commonStrings(v_this)));
+            if jexc != 0 {
+                return 0;
+            }
+            jm_gc_0(ImageCache__uget_tsUtil(v_this));
+            if jexc != 0 {
+                return 0;
+            }
+            jm_gc_0(ImageCache__uget_tsUtil(v_this));
+            if jexc != 0 {
+                return 0;
+            }
+            jm_putF_3__hSOS(ImageCache__uget_logUtil(v_this), Memory__s_getInfo_0(), v_this, jgetf_GET(ImageCache__uget_commonStrings(v_this)));
+            if jexc != 0 {
+                return 0;
+            }
+            Thread__s_sleep_1__hI(100);
+            if jexc != 0 {
+                return 0;
+            }
+            l_image = jm_createImageFromInputStream_2__hOO(v_this, l_key, l_resourceInputStream);
+            if jexc != 0 {
+                return 0;
+            }
+        }
+        if jexc != 0 {
+            return 0;
+        }
+        if jt(J2MEUtil__s_isHTML_0()) {
+        } else {
+            jm_close_0(l_resourceInputStream);
+            if jexc != 0 {
+                return 0;
+            }
+        }
+        jm_put_2__hOO(ImageCache__uget_hashtable(v_this), l_key, l_image);
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    return l_image;
+}
+function ImageCache__m_loadImageForAnimation_0(v_this: Int64): Int64 {
+    return 0;
+}
+function ImageCache__m_progressEnded_0(v_this: Int64): Int64 {
+    return 0;
+}
+function ImageCache__m_runTask_0(v_this: Int64): Int64 {
+    return 0;
+}
+function ImageCache__m_isLazy_0(v_this: Int64): Int64 {
+    return 0;
+}
+

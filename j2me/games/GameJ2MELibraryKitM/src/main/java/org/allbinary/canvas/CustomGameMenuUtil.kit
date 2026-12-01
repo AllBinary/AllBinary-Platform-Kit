@@ -1,0 +1,48 @@
+// jpackage org.allbinary.canvas
+// jclass CustomGameMenuUtil extends Object
+var CustomGameMenuUtil__sinit: Int64 = 0;
+function CustomGameMenuUtil__clinit(): Int64 {
+    if CustomGameMenuUtil__sinit != 0 {
+        return 0;
+    }
+    CustomGameMenuUtil__sinit = 1;
+    Object__clinit();
+    return 0;
+}
+function CustomGameMenuUtil__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function CustomGameMenuUtil__init_0(v_this: Int64): Int64 {
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return CustomGameMenuUtil__initFields(v_this);
+}
+function CustomGameMenuUtil__new_0(): Int64 {
+    CustomGameMenuUtil__clinit();
+    var v_this: Int64 = jnew(jcid_CustomGameMenuUtil, jsize_CustomGameMenuUtil);
+    CustomGameMenuUtil__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function CustomGameMenuUtil__s_add_1__pO(p_canvas: Int64): Int64 {
+    CustomGameMenuUtil__clinit();
+    var l_canvas: Int64 = p_canvas;
+    var l_gameCommandsFactory: Int64 = GameCommandsFactory__s_getInstance_0();
+    if jexc != 0 {
+        return 0;
+    }
+    if jt(AppletUtil__s_isAppletLoader_1__hO(l_canvas)) {
+    } else if jt(J2MEUtil__s_isHTML_0()) {
+    } else {
+        jm_addCommand_1__hU(l_canvas, jgetf_EXIT_COMMAND(l_gameCommandsFactory));
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    return 0;
+}
+

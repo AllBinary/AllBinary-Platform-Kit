@@ -1,0 +1,192 @@
+// jpackage org.allbinary.input.automation.module.generic.configuration.profile.actions.script
+// jclass GenericProfileActionScriptJPanel extends JPanel implements JTreeInterface
+// jfield GenericProfileActionScriptJPanel logUtil commonStrings defaultMutableTreeNode genericProfileActionScript actionScriptJTree jScrollPane1
+var GenericProfileActionScriptJPanel__sinit: Int64 = 0;
+function GenericProfileActionScriptJPanel__clinit(): Int64 {
+    if GenericProfileActionScriptJPanel__sinit != 0 {
+        return 0;
+    }
+    GenericProfileActionScriptJPanel__sinit = 1;
+    JPanel__clinit();
+    return 0;
+}
+function GenericProfileActionScriptJPanel__initFields(v_this: Int64): Int64 {
+    GenericProfileActionScriptJPanel__uset_logUtil(v_this, LogUtil__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    GenericProfileActionScriptJPanel__uset_commonStrings(v_this, CommonStrings__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    GenericProfileActionScriptJPanel__uset_defaultMutableTreeNode(v_this, DefaultMutableTreeNode__new_1(jr_str(jr_lit("Root"))));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function GenericProfileActionScriptJPanel__init_0(v_this: Int64): Int64 {
+    JPanel__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    GenericProfileActionScriptJPanel__initFields(v_this);
+    jm_putF_3__hSOS(GenericProfileActionScriptJPanel__uget_logUtil(v_this), jgetf_START(GenericProfileActionScriptJPanel__uget_commonStrings(v_this)), v_this, jgetf_CONSTRUCTOR(GenericProfileActionScriptJPanel__uget_commonStrings(v_this)));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_initComponents_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function GenericProfileActionScriptJPanel__new_0(): Int64 {
+    GenericProfileActionScriptJPanel__clinit();
+    var v_this: Int64 = jnew(jcid_GenericProfileActionScriptJPanel, jsize_GenericProfileActionScriptJPanel);
+    GenericProfileActionScriptJPanel__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function GenericProfileActionScriptJPanel__m_updateJTree_0(v_this: Int64): Int64 {
+    var l_defaultTreeModel: Int64 = DefaultTreeModel__new_1(jm_getGenericProfileActionScript_0(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_setModel_1__hO(jm_getActionScriptJTree_0(v_this), l_defaultTreeModel);
+    if jexc != 0 {
+        return 0;
+    }
+    jm_repaint_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    jm_putF_3__hSOS(GenericProfileActionScriptJPanel__uget_logUtil(v_this), jr_str(jr_lit("Updated UI")), v_this, jr_str(jr_lit("updateJTree")));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function GenericProfileActionScriptJPanel__m_getGenericProfileActionScript_0(v_this: Int64): Int64 {
+    return GenericProfileActionScriptJPanel__uget_genericProfileActionScript(v_this);
+}
+function GenericProfileActionScriptJPanel__m_setGenericProfileActionScript_1__pO(v_this: Int64, p_genericProfileActionScript: Int64): Int64 {
+    var l_genericProfileActionScript: Int64 = p_genericProfileActionScript;
+    GenericProfileActionScriptJPanel__uset_genericProfileActionScript(v_this, l_genericProfileActionScript);
+    return 0;
+}
+function GenericProfileActionScriptJPanel__m_getActionScriptJTree_0(v_this: Int64): Int64 {
+    return GenericProfileActionScriptJPanel__uget_actionScriptJTree(v_this);
+}
+function GenericProfileActionScriptJPanel__m_setActionScriptJTree_1__pO(v_this: Int64, p_actionScriptJTree: Int64): Int64 {
+    var l_actionScriptJTree: Int64 = p_actionScriptJTree;
+    GenericProfileActionScriptJPanel__uset_actionScriptJTree(v_this, l_actionScriptJTree);
+    return 0;
+}
+function GenericProfileActionScriptJPanel__m_initComponents_0(v_this: Int64): Int64 {
+    GenericProfileActionScriptJPanel__uset_jScrollPane1(v_this, JScrollPane__new_0());
+    if jexc != 0 {
+        return 0;
+    }
+    GenericProfileActionScriptJPanel__uset_actionScriptJTree(v_this, JTree__new_0());
+    if jexc != 0 {
+        return 0;
+    }
+    GenericProfileActionScriptJPanel__u_setLayout_1__hO(v_this, GridLayout__new_2(1, 0));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_setPreferredSize_1__hO(GenericProfileActionScriptJPanel__uget_actionScriptJTree(v_this), Dimension__new_2(500, 500));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_addMouseListener_1__hO(GenericProfileActionScriptJPanel__uget_actionScriptJTree(v_this), GenericProfileActionScriptJPanel_1__new_1(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_setViewportView_1__hO(GenericProfileActionScriptJPanel__uget_jScrollPane1(v_this), GenericProfileActionScriptJPanel__uget_actionScriptJTree(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    GenericProfileActionScriptJPanel__u_add_1__hO(v_this, GenericProfileActionScriptJPanel__uget_jScrollPane1(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function GenericProfileActionScriptJPanel__m_actionScriptJTreeMouseReleased_1__pO(v_this: Int64, p_evt: Int64): Int64 {
+    var l_evt: Int64 = p_evt;
+    var l_button: Int64 = jm_getButton_0(l_evt);
+    if jexc != 0 {
+        return 0;
+    }
+    if l_button == MouseEvent__sget_BUTTON3() {
+        var l_treePath: Int64 = jm_getSelectionPath_0(jm_getActionScriptJTree_0(v_this));
+        if jexc != 0 {
+            return 0;
+        }
+        if l_treePath != 0 {
+            var l_anyType: Int64 = jm_getLastPathComponent_0(l_treePath);
+            if jexc != 0 {
+                return 0;
+            }
+            if jisa(jclass(l_anyType), jcid_CustomTreeNodeInterface) {
+                var l_customTreeNodeInterface: Int64 = l_anyType;
+                var l_jPopupMenu: Int64 = jm_getJPopupMenu_0(l_customTreeNodeInterface);
+                if jexc != 0 {
+                    return 0;
+                }
+                jm_show_3__hOUU(l_jPopupMenu, jm_getSource_0(l_evt), jm_getX_0(l_evt), jm_getY_0(l_evt));
+                if jexc != 0 {
+                    return 0;
+                }
+            }
+        }
+    }
+    return 0;
+}
+function GenericProfileActionScriptJPanel__m_actionScriptJTreeMouseClicked_1__pO(v_this: Int64, p_evt: Int64): Int64 {
+    var l_evt: Int64 = p_evt;
+    return 0;
+}
+// jclass GenericProfileActionScriptJPanel_1 extends MouseAdapter
+// jfield GenericProfileActionScriptJPanel_1 jouter
+// jouter GenericProfileActionScriptJPanel_1 GenericProfileActionScriptJPanel
+function GenericProfileActionScriptJPanel_1__clinit(): Int64 {
+    return 0;
+}
+function GenericProfileActionScriptJPanel_1__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function GenericProfileActionScriptJPanel_1__new_1(p_jouter: Int64): Int64 {
+    var v_this: Int64 = jnew(jcid_GenericProfileActionScriptJPanel_1, jsize_GenericProfileActionScriptJPanel_1);
+    GenericProfileActionScriptJPanel_1__uset_jouter(v_this, p_jouter);
+    MouseAdapter__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    GenericProfileActionScriptJPanel_1__initFields(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function GenericProfileActionScriptJPanel_1__m_mouseClicked_1__pO(v_this: Int64, p_evt: Int64): Int64 {
+    var l_evt: Int64 = p_evt;
+    GenericProfileActionScriptJPanel_1__u_actionScriptJTreeMouseClicked_1__hU(v_this, l_evt);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function GenericProfileActionScriptJPanel_1__m_mouseReleased_1__pO(v_this: Int64, p_evt: Int64): Int64 {
+    var l_evt: Int64 = p_evt;
+    GenericProfileActionScriptJPanel_1__u_actionScriptJTreeMouseReleased_1__hU(v_this, l_evt);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+

@@ -1,0 +1,157 @@
+// jpackage org.allbinary.media.image
+// jclass ImageScaleUtil extends Object
+// jfield ImageScaleUtil logUtil commonStrings imageCopyUtil gameFeatureFactory features NO_COPY
+var ImageScaleUtil__sinit: Int64 = 0;
+var ImageScaleUtil__sv_instance: Int64 = 0;
+function ImageScaleUtil__sget_instance(): Int64 {
+    ImageScaleUtil__clinit();
+    return ImageScaleUtil__sv_instance;
+}
+function ImageScaleUtil__sset_instance(v_v: Int64): Int64 {
+    ImageScaleUtil__clinit();
+    ImageScaleUtil__sv_instance = v_v;
+    return v_v;
+}
+function ImageScaleUtil__clinit(): Int64 {
+    if ImageScaleUtil__sinit != 0 {
+        return 0;
+    }
+    ImageScaleUtil__sinit = 1;
+    Object__clinit();
+    ImageScaleUtil__sv_instance = ImageScaleUtil__new_0();
+    return 0;
+}
+function ImageScaleUtil__initFields(v_this: Int64): Int64 {
+    ImageScaleUtil__uset_logUtil(v_this, LogUtil__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    ImageScaleUtil__uset_commonStrings(v_this, CommonStrings__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    ImageScaleUtil__uset_imageCopyUtil(v_this, ImageCopyUtil__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    ImageScaleUtil__uset_gameFeatureFactory(v_this, GameFeatureFactory__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    ImageScaleUtil__uset_features(v_this, Features__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    ImageScaleUtil__uset_NO_COPY(v_this, jr_str(jr_lit("SWT should not copy images after initial loading as the alpha is not honored")));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function ImageScaleUtil__s_getInstance_0(): Int64 {
+    ImageScaleUtil__clinit();
+    return ImageScaleUtil__sget_instance();
+}
+function ImageScaleUtil__init_0(v_this: Int64): Int64 {
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    ImageScaleUtil__initFields(v_this);
+    return 0;
+}
+function ImageScaleUtil__new_0(): Int64 {
+    ImageScaleUtil__clinit();
+    var v_this: Int64 = jnew(jcid_ImageScaleUtil, jsize_ImageScaleUtil);
+    ImageScaleUtil__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function ImageScaleUtil__m_createImage2_7__pOODDDDZ(v_this: Int64, p_imageCache: Int64, p_originalImage: Int64, p_scaleNominatorX: Int64, p_scaleDenominatorX: Int64, p_scaleNominatorY: Int64, p_scaleDenominatorY: Int64, p_cached: Int64): Int64 {
+    var l_imageCache: Int64 = p_imageCache;
+    var l_originalImage: Int64 = p_originalImage;
+    var l_scaleNominatorX: Int64 = p_scaleNominatorX;
+    var l_scaleDenominatorX: Int64 = p_scaleDenominatorX;
+    var l_scaleNominatorY: Int64 = p_scaleNominatorY;
+    var l_scaleDenominatorY: Int64 = p_scaleDenominatorY;
+    var l_cached: Int64 = p_cached;
+    return jm_createImage3_8__hOODDDDZZ(v_this, l_imageCache, l_originalImage, l_scaleNominatorX, l_scaleDenominatorX, l_scaleNominatorY, l_scaleDenominatorY, l_cached, 1);
+}
+function ImageScaleUtil__m_createImage3_8__pOODDDDZZ(v_this: Int64, p_imageCache: Int64, p_originalImage: Int64, p_scaleNominatorX: Int64, p_scaleDenominatorX: Int64, p_scaleNominatorY: Int64, p_scaleDenominatorY: Int64, p_cached: Int64, p_mutable: Int64): Int64 {
+    var l_imageCache: Int64 = p_imageCache;
+    var l_originalImage: Int64 = p_originalImage;
+    var l_scaleNominatorX: Int64 = p_scaleNominatorX;
+    var l_scaleDenominatorX: Int64 = p_scaleDenominatorX;
+    var l_scaleNominatorY: Int64 = p_scaleNominatorY;
+    var l_scaleDenominatorY: Int64 = p_scaleDenominatorY;
+    var l_cached: Int64 = p_cached;
+    var l_mutable: Int64 = p_mutable;
+    if jt(jnot(jm_isFeature_1__hU(ImageScaleUtil__uget_features(v_this), jgetf_POST_IMAGE_LOADING_MODIFICATION(ImageScaleUtil__uget_gameFeatureFactory(v_this))))) {
+        jm_putF_3__hSOS(ImageScaleUtil__uget_logUtil(v_this), ImageScaleUtil__uget_NO_COPY(v_this), v_this, jgetf_CONSTRUCTOR(ImageScaleUtil__uget_commonStrings(v_this)));
+        if jexc != 0 {
+            return 0;
+        }
+        return l_originalImage;
+    }
+    var l_width: Int64 = jm_getWidth_0(l_originalImage);
+    if jexc != 0 {
+        return 0;
+    }
+    var l_height: Int64 = jm_getHeight_0(l_originalImage);
+    if jexc != 0 {
+        return 0;
+    }
+    var l_scaleX: Int64 = jd2f(jd(jf(l_scaleNominatorX) / jf(l_scaleDenominatorX)));
+    var l_scaleY: Int64 = jd2f(jd(jf(l_scaleNominatorY) / jf(l_scaleDenominatorY)));
+    var l_scaledImage: Int64 = jm_createImageWH_4__hOIIZ(ImageScaleUtil__uget_imageCopyUtil(v_this), l_originalImage, jr_d2i(jd2f(jd(jf(l_scaleX) * jf(jd2f(jl2d(l_width)))))), jr_d2i(jd2f(jd(jf(l_scaleY) * jf(jd2f(jl2d(l_height)))))), l_mutable);
+    if jexc != 0 {
+        return 0;
+    }
+    return l_scaledImage;
+}
+function ImageScaleUtil__m_scale2_8__pOAAIDDDD(v_this: Int64, p_originalImage: Int64, p_originalImageArray: Int64, p_ximageToShowArray: Int64, p_unused: Int64, p_scaleX: Int64, p_scaleY: Int64, p_maxScaleX: Int64, p_maxScaleY: Int64): Int64 {
+    var l_originalImage: Int64 = p_originalImage;
+    var l_originalImageArray: Int64 = p_originalImageArray;
+    var l_ximageToShowArray: Int64 = p_ximageToShowArray;
+    var l_unused: Int64 = p_unused;
+    var l_scaleX: Int64 = p_scaleX;
+    var l_scaleY: Int64 = p_scaleY;
+    var l_maxScaleX: Int64 = p_maxScaleX;
+    var l_maxScaleY: Int64 = p_maxScaleY;
+    jm_scale_9__hOAAIDDDDZ(v_this, l_originalImage, l_originalImageArray, l_ximageToShowArray, l_unused, l_scaleX, l_scaleY, l_maxScaleX, l_maxScaleY, 1);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function ImageScaleUtil__m_scale_9__pOAAIDDDDZ(v_this: Int64, p_originalImage: Int64, p_originalImageArray: Int64, p_ximageToShowArray: Int64, p_unused: Int64, p_scaleX: Int64, p_scaleY: Int64, p_maxScaleX: Int64, p_maxScaleY: Int64, p_mutable: Int64): Int64 {
+    var l_originalImage: Int64 = p_originalImage;
+    var l_originalImageArray: Int64 = p_originalImageArray;
+    var l_ximageToShowArray: Int64 = p_ximageToShowArray;
+    var l_unused: Int64 = p_unused;
+    var l_scaleX: Int64 = p_scaleX;
+    var l_scaleY: Int64 = p_scaleY;
+    var l_maxScaleX: Int64 = p_maxScaleX;
+    var l_maxScaleY: Int64 = p_maxScaleY;
+    var l_mutable: Int64 = p_mutable;
+    var l_width: Int64 = jm_getWidth_0(l_originalImage);
+    if jexc != 0 {
+        return 0;
+    }
+    var l_height: Int64 = jm_getHeight_0(l_originalImage);
+    if jexc != 0 {
+        return 0;
+    }
+    var l_scaledImage: Int64 = jm_createImageWH_4__hOIIZ(ImageScaleUtil__uget_imageCopyUtil(v_this), l_originalImage, jr_d2i(jd2f(jd(jf(l_scaleX) * jf(jd2f(jl2d(l_width)))))), jr_d2i(jd2f(jd(jf(l_scaleY) * jf(jd2f(jl2d(l_height)))))), l_mutable);
+    if jexc != 0 {
+        return 0;
+    }
+    jr_aset(l_originalImageArray, 0, l_scaledImage);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+

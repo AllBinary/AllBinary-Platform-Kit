@@ -1,0 +1,72 @@
+// jpackage tags.generic.basket
+// jclass BasketTag extends StoreValidationTransformTag
+var BasketTag__sinit: Int64 = 0;
+function BasketTag__clinit(): Int64 {
+    if BasketTag__sinit != 0 {
+        return 0;
+    }
+    BasketTag__sinit = 1;
+    StoreValidationTransformTag__clinit();
+    return 0;
+}
+function BasketTag__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function BasketTag__init_0(v_this: Int64): Int64 {
+    StoreValidationTransformTag__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    BasketTag__initFields(v_this);
+    return 0;
+}
+function BasketTag__new_0(): Int64 {
+    BasketTag__clinit();
+    var v_this: Int64 = jnew(jcid_BasketTag, jsize_BasketTag);
+    BasketTag__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function BasketTag__m_doStartTag_0(v_this: Int64): Int64 {
+    while true {
+        jm_setName_1__hS(v_this, jr_str(jr_lit("Basic Basket View")));
+        if jexc != 0 {
+            break;
+        }
+        jm_setObjectFile_1__hS(v_this, jr_str(jr_lit("views.generic.basket.ValidationView")));
+        if jexc != 0 {
+            break;
+        }
+        if jm_getCommand_0(v_this) != 0 {
+            if jm_compareTo_1__hS(jm_getCommand_0(v_this), GLOBALS2__sget_VIEW()) == 0 {
+            } else {
+                jthrow(Exception__new_1(jr_concat(jr_str(jr_lit("No Such View Command: ")), jr_strOf(jm_getCommand_0(v_this)))));
+                if jexc != 0 {
+                    break;
+                }
+            }
+            return StoreValidationTransformTag__m_doStartTag_0(v_this);
+        }
+        jthrow(Exception__new_1(jr_str(jr_lit("Command Null"))));
+        if jexc != 0 {
+            break;
+        }
+        break;
+    }
+    if jexc != 0 && jr_catch(jcid_Exception) {
+        var l_e: Int64 = jexc;
+        jexc = 0;
+        AbResponseHandler__s_sendJspTagRedirect_2__hUU(BasketTag__uget_pageContext(v_this), l_e);
+        if jexc != 0 {
+            return 0;
+        }
+        return BasketTag__uget_SKIP_BODY(v_this);
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+

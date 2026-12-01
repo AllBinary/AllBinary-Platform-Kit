@@ -1,0 +1,101 @@
+// jpackage org.allbinary.image
+// jclass ImageTool extends Object
+// jfield ImageTool logUtil
+var ImageTool__sinit: Int64 = 0;
+function ImageTool__clinit(): Int64 {
+    if ImageTool__sinit != 0 {
+        return 0;
+    }
+    ImageTool__sinit = 1;
+    Object__clinit();
+    return 0;
+}
+function ImageTool__initFields(v_this: Int64): Int64 {
+    ImageTool__uset_logUtil(v_this, LogUtil__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function ImageTool__init_0(v_this: Int64): Int64 {
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    ImageTool__initFields(v_this);
+    return 0;
+}
+function ImageTool__new_0(): Int64 {
+    ImageTool__clinit();
+    var v_this: Int64 = jnew(jcid_ImageTool, jsize_ImageTool);
+    ImageTool__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function ImageTool__s_main_1__pA(p_args: Int64): Int64 {
+    ImageTool__clinit();
+    var l_args: Int64 = p_args;
+    EventQueue__s_invokeLater_1__hO(ImageTool_1__new_1(0));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+// jclass ImageTool_1 extends ARunnable
+// jfield ImageTool_1 jouter
+// jouter ImageTool_1 ImageTool
+function ImageTool_1__clinit(): Int64 {
+    return 0;
+}
+function ImageTool_1__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function ImageTool_1__new_1(p_jouter: Int64): Int64 {
+    var v_this: Int64 = jnew(jcid_ImageTool_1, jsize_ImageTool_1);
+    ImageTool_1__uset_jouter(v_this, p_jouter);
+    ARunnable__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    ImageTool_1__initFields(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function ImageTool_1__m_run_0(v_this: Int64): Int64 {
+    var l_logUtil: Int64 = LogUtil__s_getInstance_0();
+    if jexc != 0 {
+        return 0;
+    }
+    var l_commonStrings: Int64 = CommonStrings__s_getInstance_0();
+    if jexc != 0 {
+        return 0;
+    }
+    while true {
+        jm_putF_3__hSOS(l_logUtil, jgetf_START(l_commonStrings), v_this, jgetf_RUN(l_commonStrings));
+        if jexc != 0 {
+            break;
+        }
+        jm_setVisible_1__hZ(ImageToolJFrame__new_0(), 1);
+        if jexc != 0 {
+            break;
+        }
+        break;
+    }
+    if jexc != 0 && jr_catch(jcid_Exception) {
+        var l_e: Int64 = jexc;
+        jexc = 0;
+        jm_put_4__hSOSU(l_logUtil, jgetf_EXCEPTION(l_commonStrings), v_this, jgetf_RUN(l_commonStrings), l_e);
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+

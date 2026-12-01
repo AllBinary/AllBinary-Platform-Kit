@@ -1,0 +1,294 @@
+// jpackage org.allbinary.business.category.store.theme
+// jclass StoreThemeCategoryFactory extends Object implements CategoryFactoryInterface
+// jfield StoreThemeCategoryFactory logUtil commonStrings transformInfoInterface
+var StoreThemeCategoryFactory__sinit: Int64 = 0;
+function StoreThemeCategoryFactory__clinit(): Int64 {
+    if StoreThemeCategoryFactory__sinit != 0 {
+        return 0;
+    }
+    StoreThemeCategoryFactory__sinit = 1;
+    Object__clinit();
+    return 0;
+}
+function StoreThemeCategoryFactory__initFields(v_this: Int64): Int64 {
+    StoreThemeCategoryFactory__uset_logUtil(v_this, LogUtil__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    StoreThemeCategoryFactory__uset_commonStrings(v_this, CommonStrings__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function StoreThemeCategoryFactory__init_1(v_this: Int64, p_transformInfoInterface: Int64): Int64 {
+    var l_transformInfoInterface: Int64 = p_transformInfoInterface;
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    StoreThemeCategoryFactory__initFields(v_this);
+    if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_CATEGORY(LogConfigTypeFactory__s_getInstance_0()))) {
+        jm_putF_3__hSOS(StoreThemeCategoryFactory__uget_logUtil(v_this), jgetf_START(StoreThemeCategoryFactory__uget_commonStrings(v_this)), v_this, jr_str(jr_lit("StoreCategoryFactory(TransformInfoInterface transformInfoInterface)")));
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    StoreThemeCategoryFactory__uset_transformInfoInterface(v_this, l_transformInfoInterface);
+    return 0;
+}
+function StoreThemeCategoryFactory__new_1(p_transformInfoInterface: Int64): Int64 {
+    StoreThemeCategoryFactory__clinit();
+    var v_this: Int64 = jnew(jcid_StoreThemeCategoryFactory, jsize_StoreThemeCategoryFactory);
+    StoreThemeCategoryFactory__init_1(v_this, p_transformInfoInterface);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function StoreThemeCategoryFactory__m_getRootInstance_0(v_this: Int64): Int64 {
+    while true {
+        var l_categoryPropertiesFactoryInterface: Int64 = RootStoreThemeCategoryPropertiesFactory__new_1(StoreThemeCategoryFactory__uget_transformInfoInterface(v_this));
+        if jexc != 0 {
+            break;
+        }
+        return StoreThemeCategory__new_3(StoreThemeCategoryFactory__uget_transformInfoInterface(v_this), l_categoryPropertiesFactoryInterface, 0);
+    }
+    if jexc != 0 && jr_catch(jcid_Exception) {
+        var l_e: Int64 = jexc;
+        jexc = 0;
+        if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_ENTITYFACTORYERROR(LogConfigTypeFactory__s_getInstance_0()))) {
+            jm_put_4__hSOSU(StoreThemeCategoryFactory__uget_logUtil(v_this), jgetf_EXCEPTION(StoreThemeCategoryFactory__uget_commonStrings(v_this)), v_this, jr_str(jr_lit("getRootInstance()")), l_e);
+            if jexc != 0 {
+                return 0;
+            }
+        }
+        return 0;
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function StoreThemeCategoryFactory__m_getRootInstance_1__pO(v_this: Int64, p_categoryAbPath: Int64): Int64 {
+    var l_categoryAbPath: Int64 = p_categoryAbPath;
+    while true {
+        var l_level: Int64 = CategoryUtil__s_getPathLevel_1__hO(l_categoryAbPath);
+        if jexc != 0 {
+            break;
+        }
+        var l_categoryPropertiesFactoryInterface: Int64 = RootStoreThemeCategoryPropertiesFactory__new_2(StoreThemeCategoryFactory__uget_transformInfoInterface(v_this), l_categoryAbPath);
+        if jexc != 0 {
+            break;
+        }
+        return StoreThemeCategory__new_3(StoreThemeCategoryFactory__uget_transformInfoInterface(v_this), l_categoryPropertiesFactoryInterface, l_level);
+    }
+    if jexc != 0 && jr_catch(jcid_Exception) {
+        var l_e: Int64 = jexc;
+        jexc = 0;
+        if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_ENTITYFACTORYERROR(LogConfigTypeFactory__s_getInstance_0()))) {
+            jm_put_4__hSOSU(StoreThemeCategoryFactory__uget_logUtil(v_this), jgetf_EXCEPTION(StoreThemeCategoryFactory__uget_commonStrings(v_this)), v_this, jr_str(jr_lit("getRootInstance(String)")), l_e);
+            if jexc != 0 {
+                return 0;
+            }
+        }
+        return 0;
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function StoreThemeCategoryFactory__m_getRootInstanceFromNode_1__pO(v_this: Int64, p_node: Int64): Int64 {
+    var l_node: Int64 = p_node;
+    while true {
+        var l_categoryPropertiesFactoryInterface: Int64 = RootStoreThemeCategoryPropertiesFactory__new_2(StoreThemeCategoryFactory__uget_transformInfoInterface(v_this), l_node);
+        if jexc != 0 {
+            break;
+        }
+        var l_categoryPath: Int64 = AbPath__new_2(CategoryUtil__s_getNameFromNode_1__hO(l_node), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()));
+        if jexc != 0 {
+            break;
+        }
+        var l_level: Int64 = CategoryUtil__s_getPathLevel_1__hO(l_categoryPath);
+        if jexc != 0 {
+            break;
+        }
+        return StoreThemeCategory__new_4(StoreThemeCategoryFactory__uget_transformInfoInterface(v_this), l_node, l_categoryPropertiesFactoryInterface, l_level);
+    }
+    if jexc != 0 && jr_catch(jcid_Exception) {
+        var l_e: Int64 = jexc;
+        jexc = 0;
+        if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_ENTITYFACTORYERROR(LogConfigTypeFactory__s_getInstance_0()))) {
+            jm_put_4__hSOSU(StoreThemeCategoryFactory__uget_logUtil(v_this), jgetf_EXCEPTION(StoreThemeCategoryFactory__uget_commonStrings(v_this)), v_this, jr_str(jr_lit("getRootInstance(node)")), l_e);
+            if jexc != 0 {
+                return 0;
+            }
+        }
+        return 0;
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function StoreThemeCategoryFactory__m_getInstance_2__pSI(v_this: Int64, p_categoryPath: Int64, p_level: Int64): Int64 {
+    var l_categoryPath: Int64 = p_categoryPath;
+    var l_level: Int64 = p_level;
+    while true {
+        var l_categoryPropertiesFactoryInterface: Int64 = CategoryPropertiesFactory__new_1(l_categoryPath);
+        if jexc != 0 {
+            break;
+        }
+        return StoreThemeCategory__new_3(StoreThemeCategoryFactory__uget_transformInfoInterface(v_this), l_categoryPropertiesFactoryInterface, l_level);
+    }
+    if jexc != 0 && jr_catch(jcid_Exception) {
+        var l_e: Int64 = jexc;
+        jexc = 0;
+        if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_ENTITYFACTORYERROR(LogConfigTypeFactory__s_getInstance_0()))) {
+            jm_put_4__hSOSU(StoreThemeCategoryFactory__uget_logUtil(v_this), jgetf_EXCEPTION(StoreThemeCategoryFactory__uget_commonStrings(v_this)), v_this, jr_str(jr_lit("getInstance(String, int)")), l_e);
+            if jexc != 0 {
+                return 0;
+            }
+        }
+        return 0;
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function StoreThemeCategoryFactory__m_getInstance_3__pOOS(v_this: Int64, p_rootCategoryInterface: Int64, p_parentCategoryInterface: Int64, p_categoryPath: Int64): Int64 {
+    var l_rootCategoryInterface: Int64 = p_rootCategoryInterface;
+    var l_parentCategoryInterface: Int64 = p_parentCategoryInterface;
+    var l_categoryPath: Int64 = p_categoryPath;
+    while true {
+        var l_categoryPropertiesFactoryInterface: Int64 = CategoryPropertiesFactory__new_1(l_categoryPath);
+        if jexc != 0 {
+            break;
+        }
+        return StoreThemeCategory__new_4(StoreThemeCategoryFactory__uget_transformInfoInterface(v_this), l_rootCategoryInterface, l_parentCategoryInterface, l_categoryPropertiesFactoryInterface);
+    }
+    if jexc != 0 && jr_catch(jcid_Exception) {
+        var l_e: Int64 = jexc;
+        jexc = 0;
+        if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_ENTITYFACTORYERROR(LogConfigTypeFactory__s_getInstance_0()))) {
+            jm_put_4__hSOSU(StoreThemeCategoryFactory__uget_logUtil(v_this), jgetf_EXCEPTION(StoreThemeCategoryFactory__uget_commonStrings(v_this)), v_this, jr_str(jr_lit("getInstance(CategoryInterface, CategoryInterface , String, int)")), l_e);
+            if jexc != 0 {
+                return 0;
+            }
+        }
+        return 0;
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function StoreThemeCategoryFactory__m_getInstance_2__pOI(v_this: Int64, p_node: Int64, p_level: Int64): Int64 {
+    var l_node: Int64 = p_node;
+    var l_level: Int64 = p_level;
+    while true {
+        var l_categoryPropertiesFactoryInterface: Int64 = CategoryPropertiesFactory__new_1(l_node);
+        if jexc != 0 {
+            break;
+        }
+        return StoreThemeCategory__new_3(StoreThemeCategoryFactory__uget_transformInfoInterface(v_this), l_categoryPropertiesFactoryInterface, l_level);
+    }
+    if jexc != 0 && jr_catch(jcid_Exception) {
+        var l_e: Int64 = jexc;
+        jexc = 0;
+        if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_ENTITYFACTORYERROR(LogConfigTypeFactory__s_getInstance_0()))) {
+            jm_put_4__hSOSU(StoreThemeCategoryFactory__uget_logUtil(v_this), jgetf_EXCEPTION(StoreThemeCategoryFactory__uget_commonStrings(v_this)), v_this, jr_str(jr_lit("getInstance(Node, int)")), l_e);
+            if jexc != 0 {
+                return 0;
+            }
+        }
+        return 0;
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function StoreThemeCategoryFactory__m_getInstance_3__pOOO(v_this: Int64, p_rootCategoryInterface: Int64, p_parentCategoryInterface: Int64, p_node: Int64): Int64 {
+    var l_rootCategoryInterface: Int64 = p_rootCategoryInterface;
+    var l_parentCategoryInterface: Int64 = p_parentCategoryInterface;
+    var l_node: Int64 = p_node;
+    while true {
+        var l_categoryPropertiesFactoryInterface: Int64 = CategoryPropertiesFactory__new_1(l_node);
+        if jexc != 0 {
+            break;
+        }
+        return StoreThemeCategory__new_4(StoreThemeCategoryFactory__uget_transformInfoInterface(v_this), l_rootCategoryInterface, l_parentCategoryInterface, l_categoryPropertiesFactoryInterface);
+    }
+    if jexc != 0 && jr_catch(jcid_Exception) {
+        var l_e: Int64 = jexc;
+        jexc = 0;
+        if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_ENTITYFACTORYERROR(LogConfigTypeFactory__s_getInstance_0()))) {
+            jm_put_4__hSOSU(StoreThemeCategoryFactory__uget_logUtil(v_this), jgetf_EXCEPTION(StoreThemeCategoryFactory__uget_commonStrings(v_this)), v_this, jr_str(jr_lit("getInstance(CategoryInterface, CategoryInterface, Node, int)")), l_e);
+            if jexc != 0 {
+                return 0;
+            }
+        }
+        return 0;
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function StoreThemeCategoryFactory__m_getInstance_2__pOI(v_this: Int64, p_categoryPropertiesHashMap: Int64, p_level: Int64): Int64 {
+    var l_categoryPropertiesHashMap: Int64 = p_categoryPropertiesHashMap;
+    var l_level: Int64 = p_level;
+    while true {
+        var l_categoryPropertiesFactoryInterface: Int64 = CategoryPropertiesFactory__new_1(l_categoryPropertiesHashMap);
+        if jexc != 0 {
+            break;
+        }
+        return StoreThemeCategory__new_3(StoreThemeCategoryFactory__uget_transformInfoInterface(v_this), l_categoryPropertiesFactoryInterface, l_level);
+    }
+    if jexc != 0 && jr_catch(jcid_Exception) {
+        var l_e: Int64 = jexc;
+        jexc = 0;
+        if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_ENTITYFACTORYERROR(LogConfigTypeFactory__s_getInstance_0()))) {
+            jm_put_4__hSOSU(StoreThemeCategoryFactory__uget_logUtil(v_this), jgetf_EXCEPTION(StoreThemeCategoryFactory__uget_commonStrings(v_this)), v_this, jr_str(jr_lit("getInstance(HashMap)")), l_e);
+            if jexc != 0 {
+                return 0;
+            }
+        }
+        return 0;
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function StoreThemeCategoryFactory__m_getInstance_3__pOOO(v_this: Int64, p_rootCategoryInterface: Int64, p_parentCategoryInterface: Int64, p_categoryPropertiesHashMap: Int64): Int64 {
+    var l_rootCategoryInterface: Int64 = p_rootCategoryInterface;
+    var l_parentCategoryInterface: Int64 = p_parentCategoryInterface;
+    var l_categoryPropertiesHashMap: Int64 = p_categoryPropertiesHashMap;
+    while true {
+        var l_categoryPropertiesFactoryInterface: Int64 = CategoryPropertiesFactory__new_1(l_categoryPropertiesHashMap);
+        if jexc != 0 {
+            break;
+        }
+        return StoreThemeCategory__new_4(StoreThemeCategoryFactory__uget_transformInfoInterface(v_this), l_rootCategoryInterface, l_parentCategoryInterface, l_categoryPropertiesFactoryInterface);
+    }
+    if jexc != 0 && jr_catch(jcid_Exception) {
+        var l_e: Int64 = jexc;
+        jexc = 0;
+        if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_ENTITYFACTORYERROR(LogConfigTypeFactory__s_getInstance_0()))) {
+            jm_put_4__hSOSU(StoreThemeCategoryFactory__uget_logUtil(v_this), jgetf_EXCEPTION(StoreThemeCategoryFactory__uget_commonStrings(v_this)), v_this, jr_str(jr_lit("getInstance(CategoryInterface, CategoryInterface, HashMap)")), l_e);
+            if jexc != 0 {
+                return 0;
+            }
+        }
+        return 0;
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+

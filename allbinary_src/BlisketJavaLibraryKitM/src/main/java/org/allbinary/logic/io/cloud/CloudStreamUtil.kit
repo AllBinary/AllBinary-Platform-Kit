@@ -1,0 +1,128 @@
+// jpackage org.allbinary.logic.io
+// jclass CloudStreamUtil extends Object
+// jfield CloudStreamUtil logUtil
+var CloudStreamUtil__sinit: Int64 = 0;
+var CloudStreamUtil__sv_instance: Int64 = 0;
+function CloudStreamUtil__sget_instance(): Int64 {
+    CloudStreamUtil__clinit();
+    return CloudStreamUtil__sv_instance;
+}
+function CloudStreamUtil__sset_instance(v_v: Int64): Int64 {
+    CloudStreamUtil__clinit();
+    CloudStreamUtil__sv_instance = v_v;
+    return v_v;
+}
+function CloudStreamUtil__clinit(): Int64 {
+    if CloudStreamUtil__sinit != 0 {
+        return 0;
+    }
+    CloudStreamUtil__sinit = 1;
+    Object__clinit();
+    CloudStreamUtil__sv_instance = CloudStreamUtil__new_0();
+    return 0;
+}
+function CloudStreamUtil__initFields(v_this: Int64): Int64 {
+    CloudStreamUtil__uset_logUtil(v_this, LogUtil__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function CloudStreamUtil__init_0(v_this: Int64): Int64 {
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return CloudStreamUtil__initFields(v_this);
+}
+function CloudStreamUtil__new_0(): Int64 {
+    CloudStreamUtil__clinit();
+    var v_this: Int64 = jnew(jcid_CloudStreamUtil, jsize_CloudStreamUtil);
+    CloudStreamUtil__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function CloudStreamUtil__s_getInstance_0(): Int64 {
+    CloudStreamUtil__clinit();
+    return CloudStreamUtil__sget_instance();
+}
+function CloudStreamUtil__m_getFile_1__pO(v_this: Int64, p_file: Int64): Int64 {
+    var l_file: Int64 = p_file;
+    var l_inputStream: Int64 = AbFileInputStream__s_createFromAbFile_1__hO(l_file);
+    if jexc != 0 {
+        return 0;
+    }
+    var l_available: Int64 = jm_available_0(l_inputStream);
+    if jexc != 0 {
+        return 0;
+    }
+    if l_available > 0 {
+        if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()))) {
+            jm_putF_3__hSOS(CloudStreamUtil__uget_logUtil(v_this), jr_concat(jr_str(jr_lit("Cloud File Bytes: ")), jr_strOfLong(l_available)), v_this, jr_str(jr_lit("processRequest()")));
+            if jexc != 0 {
+                return 0;
+            }
+        }
+    }
+    return l_inputStream;
+}
+function CloudStreamUtil__m_getFileAnyWhere_1__pO(v_this: Int64, p_file: Int64): Int64 {
+    var l_file: Int64 = p_file;
+    var l_inputStream: Int64 = AbFileLocalInputStream__new_1(l_file);
+    if jexc != 0 {
+        return 0;
+    }
+    var l_available: Int64 = jm_available_0(l_inputStream);
+    if jexc != 0 {
+        return 0;
+    }
+    if l_available > 0 {
+        if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()))) {
+            jm_putF_3__hSOS(CloudStreamUtil__uget_logUtil(v_this), jr_concat(jr_str(jr_lit("Local File Bytes: ")), jr_strOfLong(l_available)), v_this, jr_str(jr_lit("processRequest()")));
+            if jexc != 0 {
+                return 0;
+            }
+        }
+    } else {
+        l_inputStream = AbFileInputStream__s_createFromAbFile_1__hO(l_file);
+        if jexc != 0 {
+            return 0;
+        }
+        l_available = jm_available_0(l_inputStream);
+        if jexc != 0 {
+            return 0;
+        }
+        if l_available > 0 {
+            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0()))) {
+                jm_putF_3__hSOS(CloudStreamUtil__uget_logUtil(v_this), jr_concat(jr_str(jr_lit("Cloud File Bytes: ")), jr_strOfLong(l_available)), v_this, jr_str(jr_lit("processRequest()")));
+                if jexc != 0 {
+                    return 0;
+                }
+            }
+        }
+    }
+    return l_inputStream;
+}
+function CloudStreamUtil__m_getFileLocal_1__pO(v_this: Int64, p_file: Int64): Int64 {
+    var l_file: Int64 = p_file;
+    var l_inputStream: Int64 = AbFileLocalInputStream__new_1(l_file);
+    if jexc != 0 {
+        return 0;
+    }
+    var l_available: Int64 = jm_available_0(l_inputStream);
+    if jexc != 0 {
+        return 0;
+    }
+    if l_available > 0 {
+        if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()))) {
+            jm_putF_3__hSOS(CloudStreamUtil__uget_logUtil(v_this), jr_concat(jr_str(jr_lit("Local File Bytes: ")), jr_strOfLong(l_available)), v_this, jr_str(jr_lit("processRequest()")));
+            if jexc != 0 {
+                return 0;
+            }
+        }
+    }
+    return l_inputStream;
+}
+

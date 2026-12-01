@@ -1,0 +1,73 @@
+// jpackage org.allbinary.logic.communication.smtp
+// jclass AbEmail extends Object implements EmailInterface
+// jfield AbEmail email
+var AbEmail__sinit: Int64 = 0;
+function AbEmail__clinit(): Int64 {
+    if AbEmail__sinit != 0 {
+        return 0;
+    }
+    AbEmail__sinit = 1;
+    Object__clinit();
+    return 0;
+}
+function AbEmail__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function AbEmail__init_7(v_this: Int64, p_server: Int64, p_from: Int64, p_to: Int64, p_subject: Int64, p_textBody: Int64, p_htmlAttachment: Int64, p_contentBase: Int64): Int64 {
+    var l_server: Int64 = p_server;
+    var l_from: Int64 = p_from;
+    var l_to: Int64 = p_to;
+    var l_subject: Int64 = p_subject;
+    var l_textBody: Int64 = p_textBody;
+    var l_htmlAttachment: Int64 = p_htmlAttachment;
+    var l_contentBase: Int64 = p_contentBase;
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    AbEmail__initFields(v_this);
+    if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_EMAILLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0()))) {
+        AbEmail__uset_email(v_this, Email__new_8(l_from, l_to, l_subject, l_server, l_textBody, l_htmlAttachment, l_contentBase, 1));
+        if jexc != 0 {
+            return 0;
+        }
+    } else {
+        AbEmail__uset_email(v_this, Email__new_7(l_from, l_to, l_subject, l_server, l_textBody, l_htmlAttachment, l_contentBase));
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    return 0;
+}
+function AbEmail__new_7(p_server: Int64, p_from: Int64, p_to: Int64, p_subject: Int64, p_textBody: Int64, p_htmlAttachment: Int64, p_contentBase: Int64): Int64 {
+    AbEmail__clinit();
+    var v_this: Int64 = jnew(jcid_AbEmail, jsize_AbEmail);
+    AbEmail__init_7(v_this, p_server, p_from, p_to, p_subject, p_textBody, p_htmlAttachment, p_contentBase);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function AbEmail__m_getMimeMessage_0(v_this: Int64): Int64 {
+    return jm_getMimeMessage_0(AbEmail__uget_email(v_this));
+}
+function AbEmail__m_getDebugInfo_0(v_this: Int64): Int64 {
+    return jm_getDebugInfo_0(AbEmail__uget_email(v_this));
+}
+function AbEmail__m_log_0(v_this: Int64): Int64 {
+    return jm_log_0(AbEmail__uget_email(v_this));
+}
+function AbEmail__m_toHashMap_0(v_this: Int64): Int64 {
+    return jm_toHashMap_0(AbEmail__uget_email(v_this));
+}
+function AbEmail__m_toXmlNode_1__pO(v_this: Int64, p_document: Int64): Int64 {
+    var l_document: Int64 = p_document;
+    return jm_toXmlNode_1__hO(AbEmail__uget_email(v_this), l_document);
+}
+function AbEmail__m_getEmail_0(v_this: Int64): Int64 {
+    return AbEmail__uget_email(v_this);
+}
+function AbEmail__m_toXmlDoc_0(v_this: Int64): Int64 {
+    return jm_toXmlDoc_0(AbEmail__uget_email(v_this));
+}
+

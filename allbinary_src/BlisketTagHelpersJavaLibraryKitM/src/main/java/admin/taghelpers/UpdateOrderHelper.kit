@@ -1,0 +1,382 @@
+// jpackage admin.taghelpers
+// jclass UpdateOrderHelper extends TagHelper
+// jfield UpdateOrderHelper logUtil request entryId orderId userName storeName shipDate orderDate transDate cancelDate status paymentMethod name type expiration number encryption billingName billingStreet billingCity billingState billingCode billingCountry shippingName shippingStreet shippingCity shippingState shippingCode shippingCountry shippingMethodName subTotal shippingCost tax total special userComment userCancelComment storeComment storeCancelComment
+var UpdateOrderHelper__sinit: Int64 = 0;
+function UpdateOrderHelper__clinit(): Int64 {
+    if UpdateOrderHelper__sinit != 0 {
+        return 0;
+    }
+    UpdateOrderHelper__sinit = 1;
+    TagHelper__clinit();
+    return 0;
+}
+function UpdateOrderHelper__initFields(v_this: Int64): Int64 {
+    UpdateOrderHelper__uset_logUtil(v_this, LogUtil__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function UpdateOrderHelper__init_2(v_this: Int64, p_hashMap: Int64, p_pageContext: Int64): Int64 {
+    var l_hashMap: Int64 = p_hashMap;
+    var l_pageContext: Int64 = p_pageContext;
+    TagHelper__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    UpdateOrderHelper__initFields(v_this);
+    UpdateOrderHelper__uset_request(v_this, jm_getRequest_0(l_pageContext));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_getFormData_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function UpdateOrderHelper__new_2(p_hashMap: Int64, p_pageContext: Int64): Int64 {
+    UpdateOrderHelper__clinit();
+    var v_this: Int64 = jnew(jcid_UpdateOrderHelper, jsize_UpdateOrderHelper);
+    UpdateOrderHelper__init_2(v_this, p_hashMap, p_pageContext);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function UpdateOrderHelper__m_getFormData_0(v_this: Int64): Int64 {
+    UpdateOrderHelper__uset_entryId(v_this, jm_getParameter_1__hS(UpdateOrderHelper__uget_request(v_this), jgetf_ID(EntryData__s_getInstance_0())));
+    if jexc != 0 {
+        return 0;
+    }
+    UpdateOrderHelper__uset_orderId(v_this, jm_getParameter_1__hS(UpdateOrderHelper__uget_request(v_this), OrderData__sget_ID()));
+    if jexc != 0 {
+        return 0;
+    }
+    UpdateOrderHelper__uset_userName(v_this, jm_getParameter_1__hS(UpdateOrderHelper__uget_request(v_this), UserData__sget_USERNAME()));
+    if jexc != 0 {
+        return 0;
+    }
+    UpdateOrderHelper__uset_storeName(v_this, jm_getParameter_1__hS(UpdateOrderHelper__uget_request(v_this), jgetf_NAME(StoreFrontData__s_getInstance_0())));
+    if jexc != 0 {
+        return 0;
+    }
+    UpdateOrderHelper__uset_shipDate(v_this, jm_getParameter_1__hS(UpdateOrderHelper__uget_request(v_this), OrderHistoryData__sget_SHIPPEDDATE()));
+    if jexc != 0 {
+        return 0;
+    }
+    UpdateOrderHelper__uset_orderDate(v_this, jm_getParameter_1__hS(UpdateOrderHelper__uget_request(v_this), OrderHistoryData__sget_ORDERDATE()));
+    if jexc != 0 {
+        return 0;
+    }
+    UpdateOrderHelper__uset_transDate(v_this, jm_getParameter_1__hS(UpdateOrderHelper__uget_request(v_this), OrderHistoryData__sget_TRANSDATE()));
+    if jexc != 0 {
+        return 0;
+    }
+    UpdateOrderHelper__uset_cancelDate(v_this, jm_getParameter_1__hS(UpdateOrderHelper__uget_request(v_this), OrderHistoryData__sget_CANCELDATE()));
+    if jexc != 0 {
+        return 0;
+    }
+    UpdateOrderHelper__uset_status(v_this, jm_getParameter_1__hS(UpdateOrderHelper__uget_request(v_this), OrderHistoryData__sget_STATUS()));
+    if jexc != 0 {
+        return 0;
+    }
+    UpdateOrderHelper__uset_paymentMethod(v_this, jm_getParameter_1__hS(UpdateOrderHelper__uget_request(v_this), PaymentData__sget_METHOD()));
+    if jexc != 0 {
+        return 0;
+    }
+    UpdateOrderHelper__uset_name(v_this, jm_getParameter_1__hS(UpdateOrderHelper__uget_request(v_this), PaymentData__sget_NAME()));
+    if jexc != 0 {
+        return 0;
+    }
+    UpdateOrderHelper__uset_type(v_this, jm_getParameter_1__hS(UpdateOrderHelper__uget_request(v_this), PaymentData__sget_TYPE()));
+    if jexc != 0 {
+        return 0;
+    }
+    UpdateOrderHelper__uset_expiration(v_this, jm_getParameter_1__hS(UpdateOrderHelper__uget_request(v_this), PaymentData__sget_EXPIRATION()));
+    if jexc != 0 {
+        return 0;
+    }
+    UpdateOrderHelper__uset_number(v_this, jm_getParameter_1__hS(UpdateOrderHelper__uget_request(v_this), PaymentData__sget_NUMBER()));
+    if jexc != 0 {
+        return 0;
+    }
+    UpdateOrderHelper__uset_encryption(v_this, jm_getParameter_1__hS(UpdateOrderHelper__uget_request(v_this), jgetf_ENCRYPTION(EntryData__s_getInstance_0())));
+    if jexc != 0 {
+        return 0;
+    }
+    UpdateOrderHelper__uset_billingName(v_this, jm_getParameter_1__hS(UpdateOrderHelper__uget_request(v_this), BillingAddressData__sget_NAME()));
+    if jexc != 0 {
+        return 0;
+    }
+    UpdateOrderHelper__uset_billingStreet(v_this, jm_getParameter_1__hS(UpdateOrderHelper__uget_request(v_this), BillingAddressData__sget_STREET()));
+    if jexc != 0 {
+        return 0;
+    }
+    UpdateOrderHelper__uset_billingCity(v_this, jm_getParameter_1__hS(UpdateOrderHelper__uget_request(v_this), BillingAddressData__sget_CITY()));
+    if jexc != 0 {
+        return 0;
+    }
+    UpdateOrderHelper__uset_billingState(v_this, jm_getParameter_1__hS(UpdateOrderHelper__uget_request(v_this), BillingAddressData__sget_STATE()));
+    if jexc != 0 {
+        return 0;
+    }
+    UpdateOrderHelper__uset_billingCode(v_this, jm_getParameter_1__hS(UpdateOrderHelper__uget_request(v_this), BillingAddressData__sget_CODE()));
+    if jexc != 0 {
+        return 0;
+    }
+    UpdateOrderHelper__uset_billingCountry(v_this, jm_getParameter_1__hS(UpdateOrderHelper__uget_request(v_this), BillingAddressData__sget_COUNTRY()));
+    if jexc != 0 {
+        return 0;
+    }
+    UpdateOrderHelper__uset_shippingName(v_this, jm_getParameter_1__hS(UpdateOrderHelper__uget_request(v_this), ShippingAddressData__sget_NAME()));
+    if jexc != 0 {
+        return 0;
+    }
+    UpdateOrderHelper__uset_shippingStreet(v_this, jm_getParameter_1__hS(UpdateOrderHelper__uget_request(v_this), ShippingAddressData__sget_STREET()));
+    if jexc != 0 {
+        return 0;
+    }
+    UpdateOrderHelper__uset_shippingCity(v_this, jm_getParameter_1__hS(UpdateOrderHelper__uget_request(v_this), ShippingAddressData__sget_CITY()));
+    if jexc != 0 {
+        return 0;
+    }
+    UpdateOrderHelper__uset_shippingState(v_this, jm_getParameter_1__hS(UpdateOrderHelper__uget_request(v_this), ShippingAddressData__sget_STATE()));
+    if jexc != 0 {
+        return 0;
+    }
+    UpdateOrderHelper__uset_shippingCode(v_this, jm_getParameter_1__hS(UpdateOrderHelper__uget_request(v_this), ShippingAddressData__sget_CODE()));
+    if jexc != 0 {
+        return 0;
+    }
+    UpdateOrderHelper__uset_shippingCountry(v_this, jm_getParameter_1__hS(UpdateOrderHelper__uget_request(v_this), ShippingAddressData__sget_COUNTRY()));
+    if jexc != 0 {
+        return 0;
+    }
+    UpdateOrderHelper__uset_shippingMethodName(v_this, jm_getParameter_1__hS(UpdateOrderHelper__uget_request(v_this), ShippingMethodData__sget_NAME()));
+    if jexc != 0 {
+        return 0;
+    }
+    UpdateOrderHelper__uset_subTotal(v_this, jm_getParameter_1__hS(UpdateOrderHelper__uget_request(v_this), OrderHistoryData__sget_SUBTOTAL()));
+    if jexc != 0 {
+        return 0;
+    }
+    UpdateOrderHelper__uset_shippingCost(v_this, jm_getParameter_1__hS(UpdateOrderHelper__uget_request(v_this), OrderHistoryData__sget_SHIPPINGCOST()));
+    if jexc != 0 {
+        return 0;
+    }
+    UpdateOrderHelper__uset_tax(v_this, jm_getParameter_1__hU(UpdateOrderHelper__uget_request(v_this), OrderHistoryData__sget_TAX()));
+    if jexc != 0 {
+        return 0;
+    }
+    UpdateOrderHelper__uset_total(v_this, jm_getParameter_1__hS(UpdateOrderHelper__uget_request(v_this), OrderHistoryData__sget_TOTAL()));
+    if jexc != 0 {
+        return 0;
+    }
+    UpdateOrderHelper__uset_special(v_this, jm_getParameter_1__hS(UpdateOrderHelper__uget_request(v_this), jgetf_SPECIAL(EntryData__s_getInstance_0())));
+    if jexc != 0 {
+        return 0;
+    }
+    UpdateOrderHelper__uset_userComment(v_this, jm_getParameter_1__hS(UpdateOrderHelper__uget_request(v_this), OrderData__sget_CUSTOMERCOMMENT()));
+    if jexc != 0 {
+        return 0;
+    }
+    UpdateOrderHelper__uset_userCancelComment(v_this, jm_getParameter_1__hS(UpdateOrderHelper__uget_request(v_this), OrderData__sget_CUSTOMERCANCELCOMMENT()));
+    if jexc != 0 {
+        return 0;
+    }
+    UpdateOrderHelper__uset_storeComment(v_this, jm_getParameter_1__hS(UpdateOrderHelper__uget_request(v_this), OrderData__sget_STORECOMMENT()));
+    if jexc != 0 {
+        return 0;
+    }
+    UpdateOrderHelper__uset_storeCancelComment(v_this, jm_getParameter_1__hS(UpdateOrderHelper__uget_request(v_this), OrderData__sget_STORECANCELCOMMENT()));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function UpdateOrderHelper__m_update_0(v_this: Int64): Int64 {
+    while true {
+        var l_success: Int64 = jr_str(jr_lit("Successful update"));
+        var l_orderHashMap: Int64 = jm_createHashMap_0(StdUtil__s_getInstance_0());
+        if jexc != 0 {
+            break;
+        }
+        var l_whereHashMap: Int64 = jm_createHashMap_0(StdUtil__s_getInstance_0());
+        if jexc != 0 {
+            break;
+        }
+        jm_put_2__hSS(l_orderHashMap, jgetf_ID(EntryData__s_getInstance_0()), UpdateOrderHelper__uget_entryId(v_this));
+        if jexc != 0 {
+            break;
+        }
+        jm_put_2__hSS(l_orderHashMap, OrderData__sget_ID(), UpdateOrderHelper__uget_orderId(v_this));
+        if jexc != 0 {
+            break;
+        }
+        jm_put_2__hSS(l_orderHashMap, UserData__sget_USERNAME(), UpdateOrderHelper__uget_userName(v_this));
+        if jexc != 0 {
+            break;
+        }
+        jm_put_2__hSS(l_orderHashMap, jgetf_NAME(StoreFrontData__s_getInstance_0()), UpdateOrderHelper__uget_storeName(v_this));
+        if jexc != 0 {
+            break;
+        }
+        jm_put_2__hSS(l_orderHashMap, OrderHistoryData__sget_SHIPPEDDATE(), UpdateOrderHelper__uget_shipDate(v_this));
+        if jexc != 0 {
+            break;
+        }
+        jm_put_2__hSS(l_orderHashMap, OrderHistoryData__sget_ORDERDATE(), UpdateOrderHelper__uget_orderDate(v_this));
+        if jexc != 0 {
+            break;
+        }
+        jm_put_2__hSS(l_orderHashMap, OrderHistoryData__sget_TRANSDATE(), UpdateOrderHelper__uget_transDate(v_this));
+        if jexc != 0 {
+            break;
+        }
+        jm_put_2__hSS(l_orderHashMap, OrderHistoryData__sget_CANCELDATE(), UpdateOrderHelper__uget_cancelDate(v_this));
+        if jexc != 0 {
+            break;
+        }
+        jm_put_2__hSS(l_orderHashMap, OrderHistoryData__sget_STATUS(), UpdateOrderHelper__uget_status(v_this));
+        if jexc != 0 {
+            break;
+        }
+        jm_put_2__hSS(l_orderHashMap, PaymentData__sget_METHOD(), UpdateOrderHelper__uget_paymentMethod(v_this));
+        if jexc != 0 {
+            break;
+        }
+        jm_put_2__hSS(l_orderHashMap, PaymentData__sget_NAME(), UpdateOrderHelper__uget_name(v_this));
+        if jexc != 0 {
+            break;
+        }
+        jm_put_2__hSS(l_orderHashMap, PaymentData__sget_TYPE(), UpdateOrderHelper__uget_type(v_this));
+        if jexc != 0 {
+            break;
+        }
+        jm_put_2__hSS(l_orderHashMap, PaymentData__sget_EXPIRATION(), UpdateOrderHelper__uget_expiration(v_this));
+        if jexc != 0 {
+            break;
+        }
+        jm_put_2__hSS(l_orderHashMap, BillingAddressData__sget_NAME(), UpdateOrderHelper__uget_billingName(v_this));
+        if jexc != 0 {
+            break;
+        }
+        jm_put_2__hSS(l_orderHashMap, BillingAddressData__sget_STREET(), UpdateOrderHelper__uget_billingStreet(v_this));
+        if jexc != 0 {
+            break;
+        }
+        jm_put_2__hSS(l_orderHashMap, BillingAddressData__sget_CITY(), UpdateOrderHelper__uget_billingCity(v_this));
+        if jexc != 0 {
+            break;
+        }
+        jm_put_2__hSS(l_orderHashMap, BillingAddressData__sget_STATE(), UpdateOrderHelper__uget_billingState(v_this));
+        if jexc != 0 {
+            break;
+        }
+        jm_put_2__hSS(l_orderHashMap, BillingAddressData__sget_CODE(), UpdateOrderHelper__uget_billingCode(v_this));
+        if jexc != 0 {
+            break;
+        }
+        jm_put_2__hSS(l_orderHashMap, BillingAddressData__sget_COUNTRY(), UpdateOrderHelper__uget_billingCountry(v_this));
+        if jexc != 0 {
+            break;
+        }
+        jm_put_2__hSS(l_orderHashMap, ShippingAddressData__sget_NAME(), UpdateOrderHelper__uget_shippingName(v_this));
+        if jexc != 0 {
+            break;
+        }
+        jm_put_2__hSS(l_orderHashMap, ShippingAddressData__sget_STREET(), UpdateOrderHelper__uget_shippingStreet(v_this));
+        if jexc != 0 {
+            break;
+        }
+        jm_put_2__hSS(l_orderHashMap, ShippingAddressData__sget_CITY(), UpdateOrderHelper__uget_shippingCity(v_this));
+        if jexc != 0 {
+            break;
+        }
+        jm_put_2__hSS(l_orderHashMap, ShippingAddressData__sget_STATE(), UpdateOrderHelper__uget_shippingState(v_this));
+        if jexc != 0 {
+            break;
+        }
+        jm_put_2__hSS(l_orderHashMap, ShippingAddressData__sget_CODE(), UpdateOrderHelper__uget_shippingCode(v_this));
+        if jexc != 0 {
+            break;
+        }
+        jm_put_2__hSS(l_orderHashMap, ShippingAddressData__sget_COUNTRY(), UpdateOrderHelper__uget_shippingCountry(v_this));
+        if jexc != 0 {
+            break;
+        }
+        jm_put_2__hSS(l_orderHashMap, ShippingMethodData__sget_NAME(), UpdateOrderHelper__uget_shippingMethodName(v_this));
+        if jexc != 0 {
+            break;
+        }
+        jm_put_2__hSS(l_orderHashMap, OrderHistoryData__sget_SUBTOTAL(), UpdateOrderHelper__uget_subTotal(v_this));
+        if jexc != 0 {
+            break;
+        }
+        jm_put_2__hSS(l_orderHashMap, OrderHistoryData__sget_SHIPPINGCOST(), UpdateOrderHelper__uget_shippingCost(v_this));
+        if jexc != 0 {
+            break;
+        }
+        jm_put_2__hUS(l_orderHashMap, OrderHistoryData__sget_TAX(), UpdateOrderHelper__uget_tax(v_this));
+        if jexc != 0 {
+            break;
+        }
+        jm_put_2__hSS(l_orderHashMap, OrderHistoryData__sget_TOTAL(), UpdateOrderHelper__uget_total(v_this));
+        if jexc != 0 {
+            break;
+        }
+        jm_put_2__hSS(l_orderHashMap, jgetf_SPECIAL(EntryData__s_getInstance_0()), UpdateOrderHelper__uget_special(v_this));
+        if jexc != 0 {
+            break;
+        }
+        jm_put_2__hSS(l_orderHashMap, OrderData__sget_CUSTOMERCOMMENT(), UpdateOrderHelper__uget_userComment(v_this));
+        if jexc != 0 {
+            break;
+        }
+        jm_put_2__hSS(l_orderHashMap, OrderData__sget_CUSTOMERCANCELCOMMENT(), UpdateOrderHelper__uget_userCancelComment(v_this));
+        if jexc != 0 {
+            break;
+        }
+        jm_put_2__hSS(l_orderHashMap, OrderData__sget_STORECOMMENT(), UpdateOrderHelper__uget_storeComment(v_this));
+        if jexc != 0 {
+            break;
+        }
+        jm_put_2__hSS(l_orderHashMap, OrderData__sget_STORECANCELCOMMENT(), UpdateOrderHelper__uget_storeCancelComment(v_this));
+        if jexc != 0 {
+            break;
+        }
+        jm_put_2__hSS(l_whereHashMap, OrderData__sget_ID(), UpdateOrderHelper__uget_orderId(v_this));
+        if jexc != 0 {
+            break;
+        }
+        jm_update_2__hOO(OrderHistoryEntityFactory__s_getInstance_0(), l_whereHashMap, l_orderHashMap);
+        if jexc != 0 {
+            break;
+        }
+        if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0()))) {
+            jm_putF_3__hSOS(UpdateOrderHelper__uget_logUtil(v_this), l_success, v_this, jr_str(jr_lit("update()")));
+            if jexc != 0 {
+                break;
+            }
+        }
+        return l_success;
+    }
+    if jexc != 0 && jr_catch(jcid_Exception) {
+        var l_e: Int64 = jexc;
+        jexc = 0;
+        var l_error: Int64 = jr_str(jr_lit("Failed to update order table"));
+        if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()))) {
+            jm_put_4__hSOSU(UpdateOrderHelper__uget_logUtil(v_this), jgetf_EXCEPTION(UpdateOrderHelper__uget_commonStrings(v_this)), v_this, jr_str(jr_lit("update()")), l_e);
+            if jexc != 0 {
+                return 0;
+            }
+        }
+        return l_error;
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+

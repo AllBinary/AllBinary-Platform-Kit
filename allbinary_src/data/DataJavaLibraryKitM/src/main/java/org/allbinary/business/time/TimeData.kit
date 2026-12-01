@@ -1,0 +1,60 @@
+// jpackage org.allbinary.business.time
+// jclass TimeData extends Object
+// jfield TimeData NAME START END
+var TimeData__sinit: Int64 = 0;
+var TimeData__sv_instance: Int64 = 0;
+function TimeData__sget_instance(): Int64 {
+    TimeData__clinit();
+    return TimeData__sv_instance;
+}
+function TimeData__sset_instance(v_v: Int64): Int64 {
+    TimeData__clinit();
+    TimeData__sv_instance = v_v;
+    return v_v;
+}
+function TimeData__clinit(): Int64 {
+    if TimeData__sinit != 0 {
+        return 0;
+    }
+    TimeData__sinit = 1;
+    Object__clinit();
+    TimeData__sv_instance = TimeData__new_0();
+    return 0;
+}
+function TimeData__initFields(v_this: Int64): Int64 {
+    TimeData__uset_NAME(v_this, jr_str(jr_lit("TIME_NAME")));
+    if jexc != 0 {
+        return 0;
+    }
+    TimeData__uset_START(v_this, jr_str(jr_lit("TIME_START")));
+    if jexc != 0 {
+        return 0;
+    }
+    TimeData__uset_END(v_this, jr_str(jr_lit("TIME_END")));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function TimeData__s_getInstance_0(): Int64 {
+    TimeData__clinit();
+    return TimeData__sget_instance();
+}
+function TimeData__init_0(v_this: Int64): Int64 {
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    TimeData__initFields(v_this);
+    return 0;
+}
+function TimeData__new_0(): Int64 {
+    TimeData__clinit();
+    var v_this: Int64 = jnew(jcid_TimeData, jsize_TimeData);
+    TimeData__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+

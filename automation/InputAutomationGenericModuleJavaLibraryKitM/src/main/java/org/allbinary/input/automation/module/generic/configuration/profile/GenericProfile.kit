@@ -1,0 +1,187 @@
+// jpackage org.allbinary.input.automation.module.generic.configuration.profile
+// jclass GenericProfile extends Object
+// jfield GenericProfile logUtil name vector genericProfileActions
+var GenericProfile__sinit: Int64 = 0;
+function GenericProfile__clinit(): Int64 {
+    if GenericProfile__sinit != 0 {
+        return 0;
+    }
+    GenericProfile__sinit = 1;
+    Object__clinit();
+    return 0;
+}
+function GenericProfile__initFields(v_this: Int64): Int64 {
+    GenericProfile__uset_logUtil(v_this, LogUtil__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function GenericProfile__init_1(v_this: Int64, p_node: Int64): Int64 {
+    var l_node: Int64 = p_node;
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    GenericProfile__initFields(v_this);
+    jm_setName_1__hS(v_this, DomNodeHelper__s_getTextNodeValue_1__hO(l_node));
+    if jexc != 0 {
+        return 0;
+    }
+    GenericProfile__uset_vector(v_this, BasicArrayListD__new_0());
+    if jexc != 0 {
+        return 0;
+    }
+    var l_nodeList: Int64 = jm_getChildNodes_0(l_node);
+    if jexc != 0 {
+        return 0;
+    }
+    jm_putF_3__hSOS(GenericProfile__uget_logUtil(v_this), jr_concat(jr_concat(jr_concat(jr_str(jr_lit("Name: ")), jm_getName_0(v_this)), jr_str(jr_lit(" Child Nodes: "))), jr_strOf(jm_getLength_0(l_nodeList))), v_this, jr_str(jr_lit("Contructor")));
+    if jexc != 0 {
+        return 0;
+    }
+    {
+        var l_index: Int64 = 0;
+        var v_jfirst_N71119: Bool = true;
+        while true {
+            if !v_jfirst_N71119 {
+                l_index = ji(l_index + 1);
+            }
+            v_jfirst_N71119 = false;
+            if !(l_index < jm_getLength_0(l_nodeList)) {
+                break;
+            }
+            var l_profileNode: Int64 = jm_item_1__hI(l_nodeList, l_index);
+            if jexc != 0 {
+                break;
+            }
+            if jm_compareTo_1__hS(jm_getNodeName_0(l_profileNode), GenericProfileDataWorkerData__sget_NAME()) == 0 {
+                var l_genericProfileDataWorkerType: Int64 = GenericProfileDataWorkerType__s_getInstance_1__hO(l_profileNode);
+                if jexc != 0 {
+                    break;
+                }
+                jm_putF_3__hSOS(GenericProfile__uget_logUtil(v_this), jr_concat(jr_str(jr_lit("Adding GenericProfileDataWorkerType: ")), jm_toString_0(l_genericProfileDataWorkerType)), v_this, jr_str(jr_lit("Contructor")));
+                if jexc != 0 {
+                    break;
+                }
+                jm_add_1__hO(GenericProfile__uget_vector(v_this), l_genericProfileDataWorkerType);
+                if jexc != 0 {
+                    break;
+                }
+            }
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function GenericProfile__new_1(p_node: Int64): Int64 {
+    GenericProfile__clinit();
+    var v_this: Int64 = jnew(jcid_GenericProfile, jsize_GenericProfile);
+    GenericProfile__init_1(v_this, p_node);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function GenericProfile__init_b_1(v_this: Int64, p_name: Int64): Int64 {
+    var l_name: Int64 = p_name;
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    GenericProfile__initFields(v_this);
+    jm_setName_1__hS(v_this, l_name);
+    if jexc != 0 {
+        return 0;
+    }
+    GenericProfile__uset_vector(v_this, BasicArrayListD__new_0());
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function GenericProfile__new_b_1(p_name: Int64): Int64 {
+    GenericProfile__clinit();
+    var v_this: Int64 = jnew(jcid_GenericProfile, jsize_GenericProfile);
+    GenericProfile__init_b_1(v_this, p_name);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function GenericProfile__m_getGenericProfileDataWorkerTypeVector_0(v_this: Int64): Int64 {
+    return GenericProfile__uget_vector(v_this);
+}
+function GenericProfile__m_add_1__pO(v_this: Int64, p_genericProfileDataWorkerType: Int64): Int64 {
+    var l_genericProfileDataWorkerType: Int64 = p_genericProfileDataWorkerType;
+    if jt(jnot(jm_contains_1__hO(GenericProfile__uget_vector(v_this), l_genericProfileDataWorkerType))) {
+        jm_add_1__hO(GenericProfile__uget_vector(v_this), l_genericProfileDataWorkerType);
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    return 0;
+}
+function GenericProfile__m_remove_1__pO(v_this: Int64, p_genericProfileDataWorkerType: Int64): Int64 {
+    var l_genericProfileDataWorkerType: Int64 = p_genericProfileDataWorkerType;
+    jm_remove_1__hO(GenericProfile__uget_vector(v_this), l_genericProfileDataWorkerType);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function GenericProfile__m_toXmlNode_1__pO(v_this: Int64, p_document: Int64): Int64 {
+    var l_document: Int64 = p_document;
+    var l_node: Int64 = ModDomHelper__s_createTextNode_3__hOSS(l_document, GenericProfileData__sget_NAME(), GenericProfile__uget_name(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    var l_size: Int64 = jm_size_0(GenericProfile__uget_vector(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    {
+        var l_index: Int64 = 0;
+        var v_jfirst_N71978: Bool = true;
+        while true {
+            if !v_jfirst_N71978 {
+                l_index = ji(l_index + 1);
+            }
+            v_jfirst_N71978 = false;
+            if !(l_index < l_size) {
+                break;
+            }
+            var l_genericProfileDataWorkerType: Int64 = jm_get_1__hI(GenericProfile__uget_vector(v_this), l_index);
+            if jexc != 0 {
+                break;
+            }
+            jm_appendChild_1__hU(l_node, jm_toXmlNode_1__hO(l_genericProfileDataWorkerType, l_document));
+            if jexc != 0 {
+                break;
+            }
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return l_node;
+}
+function GenericProfile__m_getName_0(v_this: Int64): Int64 {
+    return GenericProfile__uget_name(v_this);
+}
+function GenericProfile__m_setName_1__pS(v_this: Int64, p_name: Int64): Int64 {
+    var l_name: Int64 = p_name;
+    GenericProfile__uset_name(v_this, l_name);
+    return 0;
+}
+function GenericProfile__m_getGenericProfileActions_0(v_this: Int64): Int64 {
+    return GenericProfile__uget_genericProfileActions(v_this);
+}
+function GenericProfile__m_setGenericProfileActions_1__pO(v_this: Int64, p_genericProfileActions: Int64): Int64 {
+    var l_genericProfileActions: Int64 = p_genericProfileActions;
+    GenericProfile__uset_genericProfileActions(v_this, l_genericProfileActions);
+    return 0;
+}
+

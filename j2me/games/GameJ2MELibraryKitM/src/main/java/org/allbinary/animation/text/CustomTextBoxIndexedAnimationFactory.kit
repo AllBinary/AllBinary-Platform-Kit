@@ -1,0 +1,71 @@
+// jpackage org.allbinary.animation.text
+// jclass CustomTextBoxIndexedAnimationFactory extends Object implements AnimationInterfaceFactoryInterface
+// jfield CustomTextBoxIndexedAnimationFactory logUtil scaleProperties maxLength
+var CustomTextBoxIndexedAnimationFactory__sinit: Int64 = 0;
+function CustomTextBoxIndexedAnimationFactory__clinit(): Int64 {
+    if CustomTextBoxIndexedAnimationFactory__sinit != 0 {
+        return 0;
+    }
+    CustomTextBoxIndexedAnimationFactory__sinit = 1;
+    Object__clinit();
+    return 0;
+}
+function CustomTextBoxIndexedAnimationFactory__initFields(v_this: Int64): Int64 {
+    CustomTextBoxIndexedAnimationFactory__uset_logUtil(v_this, LogUtil__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function CustomTextBoxIndexedAnimationFactory__init_2(v_this: Int64, p_fontSize: Int64, p_maxLength: Int64): Int64 {
+    var l_fontSize: Int64 = p_fontSize;
+    var l_maxLength: Int64 = p_maxLength;
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    CustomTextBoxIndexedAnimationFactory__initFields(v_this);
+    CustomTextBoxIndexedAnimationFactory__uset_scaleProperties(v_this, ScaleProperties__new_0());
+    if jexc != 0 {
+        return 0;
+    }
+    jsetf_scaleHeight(CustomTextBoxIndexedAnimationFactory__uget_scaleProperties(v_this), l_fontSize);
+    CustomTextBoxIndexedAnimationFactory__uset_maxLength(v_this, l_maxLength);
+    return 0;
+}
+function CustomTextBoxIndexedAnimationFactory__new_2(p_fontSize: Int64, p_maxLength: Int64): Int64 {
+    CustomTextBoxIndexedAnimationFactory__clinit();
+    var v_this: Int64 = jnew(jcid_CustomTextBoxIndexedAnimationFactory, jsize_CustomTextBoxIndexedAnimationFactory);
+    CustomTextBoxIndexedAnimationFactory__init_2(v_this, p_fontSize, p_maxLength);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function CustomTextBoxIndexedAnimationFactory__m_getInstance_1__pI(v_this: Int64, p_instanceId: Int64): Int64 {
+    var l_instanceId: Int64 = p_instanceId;
+    var l_abToGBUtil: Int64 = ABToGBUtil__s_getInstance_0();
+    if jexc != 0 {
+        return 0;
+    }
+    var l_abCanvas: Int64 = jgetf_abCanvas(l_abToGBUtil);
+    var l_font: Int64 = Font__s_getFont_3__hIII(Font__sget_FACE_SYSTEM(), Font__sget_STYLE_PLAIN(), jgetf_scaleHeight(CustomTextBoxIndexedAnimationFactory__uget_scaleProperties(v_this)));
+    if jexc != 0 {
+        return 0;
+    }
+    var l_customTextBox: Int64 = CustomTextBox2__new_8(jm_getCustomCommandListener_0(l_abCanvas), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()), CustomTextBoxIndexedAnimationFactory__uget_maxLength(v_this), TextField__sget_ANY(), l_font, jm_getBackgroundBasicColor_0(jm_getLayerManager_0(l_abCanvas)), jm_getForegroundBasicColor_0(jm_getLayerManager_0(l_abCanvas)));
+    if jexc != 0 {
+        return 0;
+    }
+    return CustomTextBoxIndexedAnimation__new_1(l_customTextBox);
+}
+function CustomTextBoxIndexedAnimationFactory__m_setInitialScale_1__pO(v_this: Int64, p_scaleProperties: Int64): Int64 {
+    var l_scaleProperties: Int64 = p_scaleProperties;
+    var l_fontSize: Int64 = jgetf_scaleHeight(CustomTextBoxIndexedAnimationFactory__uget_scaleProperties(v_this));
+    CustomTextBoxIndexedAnimationFactory__uset_scaleProperties(v_this, l_scaleProperties);
+    if jgetf_scaleHeight(CustomTextBoxIndexedAnimationFactory__uget_scaleProperties(v_this)) < 6 {
+        jsetf_scaleHeight(CustomTextBoxIndexedAnimationFactory__uget_scaleProperties(v_this), l_fontSize);
+    }
+    return 0;
+}
+

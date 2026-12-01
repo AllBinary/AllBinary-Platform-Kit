@@ -1,0 +1,78 @@
+// jpackage org.allbinary.game.state
+// jclass GameStateFactory extends Object
+// jfield GameStateFactory index NO_GAME_STATE PLAYING_GAME_STATE SHOW_END_RESULT_GAME_STATE SHOW_HIGH_SCORE_GAME_STATE
+var GameStateFactory__sinit: Int64 = 0;
+var GameStateFactory__sv_instance: Int64 = 0;
+function GameStateFactory__sget_instance(): Int64 {
+    GameStateFactory__clinit();
+    return GameStateFactory__sv_instance;
+}
+function GameStateFactory__sset_instance(v_v: Int64): Int64 {
+    GameStateFactory__clinit();
+    GameStateFactory__sv_instance = v_v;
+    return v_v;
+}
+function GameStateFactory__clinit(): Int64 {
+    if GameStateFactory__sinit != 0 {
+        return 0;
+    }
+    GameStateFactory__sinit = 1;
+    Object__clinit();
+    GameStateFactory__sv_instance = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0());
+    return 0;
+}
+function GameStateFactory__initFields(v_this: Int64): Int64 {
+    GameStateFactory__uset_index(v_this, 0);
+    if jexc != 0 {
+        return 0;
+    }
+    GameStateFactory__uset_NO_GAME_STATE(v_this, jm_createGameState_1__hS(v_this, jr_str(jr_lit("NO_GAME_STATE"))));
+    if jexc != 0 {
+        return 0;
+    }
+    GameStateFactory__uset_PLAYING_GAME_STATE(v_this, jm_createGameState_1__hS(v_this, jr_str(jr_lit("PLAYING_GAME_STATE"))));
+    if jexc != 0 {
+        return 0;
+    }
+    GameStateFactory__uset_SHOW_END_RESULT_GAME_STATE(v_this, jm_createGameState_1__hS(v_this, jr_str(jr_lit("SHOW_END_RESULT_GAME_STATE"))));
+    if jexc != 0 {
+        return 0;
+    }
+    GameStateFactory__uset_SHOW_HIGH_SCORE_GAME_STATE(v_this, jm_createGameState_1__hS(v_this, jr_str(jr_lit("SHOW_HIGH_SCORE_GAME_STATE"))));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function GameStateFactory__s_getInstance_0(): Int64 {
+    GameStateFactory__clinit();
+    if GameStateFactory__sget_instance() == jgetf_NULL_OBJECT(NullUtil__s_getInstance_0()) {
+        GameStateFactory__sset_instance(GameStateFactory__new_0());
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    return GameStateFactory__sget_instance();
+}
+function GameStateFactory__init_0(v_this: Int64): Int64 {
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    GameStateFactory__initFields(v_this);
+    return 0;
+}
+function GameStateFactory__new_0(): Int64 {
+    GameStateFactory__clinit();
+    var v_this: Int64 = jnew(jcid_GameStateFactory, jsize_GameStateFactory);
+    GameStateFactory__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function GameStateFactory__m_createGameState_1__pS(v_this: Int64, p_name: Int64): Int64 {
+    var l_name: Int64 = p_name;
+    return GameState__new_2(l_name, ji(GameStateFactory__uset_index(v_this, ji(GameStateFactory__uget_index(v_this) + 1)) - 1));
+}
+

@@ -1,0 +1,118 @@
+// jpackage org.allbinary.animation.image
+// jclass TweenedImageAnimation extends IndexedAnimation
+// jfield TweenedImageAnimation image dx dy totalFrames circularIndexUtil anchor
+var TweenedImageAnimation__sinit: Int64 = 0;
+function TweenedImageAnimation__clinit(): Int64 {
+    if TweenedImageAnimation__sinit != 0 {
+        return 0;
+    }
+    TweenedImageAnimation__sinit = 1;
+    IndexedAnimation__clinit();
+    return 0;
+}
+function TweenedImageAnimation__initFields(v_this: Int64): Int64 {
+    TweenedImageAnimation__uset_anchor(v_this, Anchor__sget_TOP_LEFT());
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function TweenedImageAnimation__init_5(v_this: Int64, p_image: Int64, p_dx: Int64, p_dy: Int64, p_totalFrames: Int64, p_animationBehavior: Int64): Int64 {
+    var l_image: Int64 = p_image;
+    var l_dx: Int64 = p_dx;
+    var l_dy: Int64 = p_dy;
+    var l_totalFrames: Int64 = p_totalFrames;
+    var l_animationBehavior: Int64 = p_animationBehavior;
+    IndexedAnimation__init_1(v_this, l_animationBehavior);
+    if jexc != 0 {
+        return 0;
+    }
+    TweenedImageAnimation__initFields(v_this);
+    TweenedImageAnimation__uset_image(v_this, l_image);
+    TweenedImageAnimation__uset_dx(v_this, l_dx);
+    TweenedImageAnimation__uset_dy(v_this, l_dy);
+    TweenedImageAnimation__uset_totalFrames(v_this, l_totalFrames);
+    TweenedImageAnimation__uset_circularIndexUtil(v_this, CircularIndexUtil__s_createInstance_1__hI(TweenedImageAnimation__uget_totalFrames(v_this)));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function TweenedImageAnimation__new_5(p_image: Int64, p_dx: Int64, p_dy: Int64, p_totalFrames: Int64, p_animationBehavior: Int64): Int64 {
+    TweenedImageAnimation__clinit();
+    var v_this: Int64 = jnew(jcid_TweenedImageAnimation, jsize_TweenedImageAnimation);
+    TweenedImageAnimation__init_5(v_this, p_image, p_dx, p_dy, p_totalFrames, p_animationBehavior);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function TweenedImageAnimation__m_getAnimationSize_0(v_this: Int64): Int64 {
+    return jm_getSize_0(v_this);
+}
+function TweenedImageAnimation__m_nextFrame_0(v_this: Int64): Int64 {
+    jm_next_0(TweenedImageAnimation__uget_circularIndexUtil(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function TweenedImageAnimation__m_previousFrame_0(v_this: Int64): Int64 {
+    jm_previous_0(TweenedImageAnimation__uget_circularIndexUtil(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function TweenedImageAnimation__m_setFrame_1__pI(v_this: Int64, p_index: Int64): Int64 {
+    var l_index: Int64 = p_index;
+    jm_setIndex_1__hI(TweenedImageAnimation__uget_circularIndexUtil(v_this), l_index);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function TweenedImageAnimation__m_getFrame_0(v_this: Int64): Int64 {
+    return jm_getIndex_0(TweenedImageAnimation__uget_circularIndexUtil(v_this));
+}
+function TweenedImageAnimation__m_getSize_0(v_this: Int64): Int64 {
+    return TweenedImageAnimation__uget_totalFrames(v_this);
+}
+function TweenedImageAnimation__m_setSequence_1__pA(v_this: Int64, p_sequence: Int64): Int64 {
+    var l_sequence: Int64 = p_sequence;
+    return 0;
+}
+function TweenedImageAnimation__m_getSequence_0(v_this: Int64): Int64 {
+    return PrimitiveIntUtil__s_getArrayInstance_0();
+}
+function TweenedImageAnimation__m_paintXY_3__pOII(v_this: Int64, p_graphics: Int64, p_x: Int64, p_y: Int64): Int64 {
+    var l_graphics: Int64 = p_graphics;
+    var l_x: Int64 = p_x;
+    var l_y: Int64 = p_y;
+    var l_frame: Int64 = jm_getFrame_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    var l_currentX: Int64 = ji(TweenedImageAnimation__uget_dx(v_this) * l_frame);
+    var l_currentY: Int64 = ji(TweenedImageAnimation__uget_dy(v_this) * l_frame);
+    jm_drawImage_4__hOIII(l_graphics, TweenedImageAnimation__uget_image(v_this), ji(l_x + l_currentX), ji(l_y + l_currentY), TweenedImageAnimation__uget_anchor(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function TweenedImageAnimation__m_close_0(v_this: Int64): Int64 {
+    jm_disposeImage_1__hO(DisposalUtil__s_getInstance_0(), TweenedImageAnimation__uget_image(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function TweenedImageAnimation__m_finalize_0(v_this: Int64): Int64 {
+    jm_disposeImage_1__hO(DisposalUtil__s_getInstance_0(), TweenedImageAnimation__uget_image(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+

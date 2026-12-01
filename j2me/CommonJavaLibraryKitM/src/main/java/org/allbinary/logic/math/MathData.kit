@@ -1,0 +1,67 @@
+// jpackage org.allbinary.logic.math
+// jclass MathData extends Object
+// jfield MathData EQUALS PLUS GREATER_THAN MINUS DIVIDE MULTIPLY
+var MathData__sinit: Int64 = 0;
+var MathData__sv_instance: Int64 = 0;
+function MathData__sget_instance(): Int64 {
+    MathData__clinit();
+    return MathData__sv_instance;
+}
+function MathData__sset_instance(v_v: Int64): Int64 {
+    MathData__clinit();
+    MathData__sv_instance = v_v;
+    return v_v;
+}
+function MathData__clinit(): Int64 {
+    if MathData__sinit != 0 {
+        return 0;
+    }
+    MathData__sinit = 1;
+    Object__clinit();
+    MathData__sv_instance = MathData__new_0();
+    return 0;
+}
+function MathData__initFields(v_this: Int64): Int64 {
+    MathData__uset_PLUS(v_this, jr_str(jr_lit("+")));
+    if jexc != 0 {
+        return 0;
+    }
+    MathData__uset_GREATER_THAN(v_this, jr_str(jr_lit(">")));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function MathData__s_getInstance_0(): Int64 {
+    MathData__clinit();
+    return MathData__sget_instance();
+}
+function MathData__init_0(v_this: Int64): Int64 {
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    MathData__initFields(v_this);
+    var l_commonSeps: Int64 = CommonSeps__s_getInstance_0();
+    if jexc != 0 {
+        return 0;
+    }
+    MathData__uset_EQUALS(v_this, jgetf_EQUALS(l_commonSeps));
+    MathData__uset_MINUS(v_this, jgetf_DASH(l_commonSeps));
+    MathData__uset_DIVIDE(v_this, jgetf_FORWARD_SLASH(l_commonSeps));
+    MathData__uset_MULTIPLY(v_this, jgetf_STAR(CommonPhoneStrings__s_getInstance_0()));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function MathData__new_0(): Int64 {
+    MathData__clinit();
+    var v_this: Int64 = jnew(jcid_MathData, jsize_MathData);
+    MathData__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+

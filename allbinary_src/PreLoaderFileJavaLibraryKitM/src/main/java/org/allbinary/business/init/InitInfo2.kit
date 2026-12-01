@@ -1,0 +1,59 @@
+// jpackage org.allbinary.business.init
+// jclass InitInfo2 extends Object
+// jfield InitInfo2 directory
+var InitInfo2__sinit: Int64 = 0;
+var InitInfo2__sv_instance: Int64 = 0;
+function InitInfo2__sget_instance(): Int64 {
+    InitInfo2__clinit();
+    return InitInfo2__sv_instance;
+}
+function InitInfo2__sset_instance(v_v: Int64): Int64 {
+    InitInfo2__clinit();
+    InitInfo2__sv_instance = v_v;
+    return v_v;
+}
+function InitInfo2__clinit(): Int64 {
+    if InitInfo2__sinit != 0 {
+        return 0;
+    }
+    InitInfo2__sinit = 1;
+    Object__clinit();
+    InitInfo2__sv_instance = InitInfo2__new_0();
+    return 0;
+}
+function InitInfo2__initFields(v_this: Int64): Int64 {
+    InitInfo2__uset_directory(v_this, Directory__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function InitInfo2__init_0(v_this: Int64): Int64 {
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return InitInfo2__initFields(v_this);
+}
+function InitInfo2__new_0(): Int64 {
+    InitInfo2__clinit();
+    var v_this: Int64 = jnew(jcid_InitInfo2, jsize_InitInfo2);
+    InitInfo2__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function InitInfo2__s_getInstance_0(): Int64 {
+    InitInfo2__clinit();
+    return InitInfo2__sget_instance();
+}
+function InitInfo2__m_isTestHtmlPathValid_1__pO(v_this: Int64, p_value: Int64): Int64 {
+    var l_value: Int64 = p_value;
+    return jm_create_1__hO(InitInfo2__uget_directory(v_this), l_value);
+}
+function InitInfo2__m_isMainPathValid_1__pO(v_this: Int64, p_value: Int64): Int64 {
+    var l_value: Int64 = p_value;
+    return jm_create_1__hO(InitInfo2__uget_directory(v_this), l_value);
+}
+

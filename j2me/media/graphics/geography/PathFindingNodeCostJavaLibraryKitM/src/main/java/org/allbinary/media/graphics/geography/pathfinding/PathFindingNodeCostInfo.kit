@@ -1,0 +1,123 @@
+// jpackage org.allbinary.media.graphics.geography.pathfinding
+// jclass PathFindingNodeCostInfo extends Object implements Comparable
+// jfield PathFindingNodeCostInfo pathFindingNodeCostInfoData costFromStartP costToEndP totalCostP
+var PathFindingNodeCostInfo__sinit: Int64 = 0;
+function PathFindingNodeCostInfo__clinit(): Int64 {
+    if PathFindingNodeCostInfo__sinit != 0 {
+        return 0;
+    }
+    PathFindingNodeCostInfo__sinit = 1;
+    Object__clinit();
+    return 0;
+}
+function PathFindingNodeCostInfo__initFields(v_this: Int64): Int64 {
+    PathFindingNodeCostInfo__uset_pathFindingNodeCostInfoData(v_this, PathFindingNodeCostInfoData__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function PathFindingNodeCostInfo__init_2(v_this: Int64, p_costFromStart: Int64, p_costToGoal: Int64): Int64 {
+    var l_costFromStart: Int64 = p_costFromStart;
+    var l_costToGoal: Int64 = p_costToGoal;
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    PathFindingNodeCostInfo__initFields(v_this);
+    PathFindingNodeCostInfo__uset_costFromStartP(v_this, l_costFromStart);
+    PathFindingNodeCostInfo__uset_costToEndP(v_this, l_costToGoal);
+    jm_setCalculatedTotalCost_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function PathFindingNodeCostInfo__new_2(p_costFromStart: Int64, p_costToGoal: Int64): Int64 {
+    PathFindingNodeCostInfo__clinit();
+    var v_this: Int64 = jnew(jcid_PathFindingNodeCostInfo, jsize_PathFindingNodeCostInfo);
+    PathFindingNodeCostInfo__init_2(v_this, p_costFromStart, p_costToGoal);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function PathFindingNodeCostInfo__m_setCostToEnd_1__pL(v_this: Int64, p_costToEnd: Int64): Int64 {
+    var l_costToEnd: Int64 = p_costToEnd;
+    PathFindingNodeCostInfo__uset_costToEndP(v_this, l_costToEnd);
+    return 0;
+}
+function PathFindingNodeCostInfo__m_setTotalCost_1__pL(v_this: Int64, p_totalCost: Int64): Int64 {
+    var l_totalCost: Int64 = p_totalCost;
+    PathFindingNodeCostInfo__uset_totalCostP(v_this, l_totalCost);
+    return 0;
+}
+function PathFindingNodeCostInfo__m_setCalculatedTotalCost_0(v_this: Int64): Int64 {
+    PathFindingNodeCostInfo__uset_totalCostP(v_this, jladd(PathFindingNodeCostInfo__uget_costFromStartP(v_this), PathFindingNodeCostInfo__uget_costToEndP(v_this)));
+    if PathFindingNodeCostInfo__uget_totalCostP(v_this) > jgetf_MAX_NODE_COST(PathFindingNodeCostInfo__uget_pathFindingNodeCostInfoData(v_this)) {
+        jthrow(Exception__new_1(jr_str(jr_lit("Max Cost Exceeded"))));
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    return 0;
+}
+function PathFindingNodeCostInfo__m_setCostFromStart_1__pL(v_this: Int64, p_cost: Int64): Int64 {
+    var l_cost: Int64 = p_cost;
+    PathFindingNodeCostInfo__uset_costFromStartP(v_this, l_cost);
+    return 0;
+}
+function PathFindingNodeCostInfo__m_addCostFromStart_1__pL(v_this: Int64, p_cost: Int64): Int64 {
+    var l_cost: Int64 = p_cost;
+    PathFindingNodeCostInfo__uset_costFromStartP(v_this, jladd(PathFindingNodeCostInfo__uget_costFromStartP(v_this), l_cost));
+    return 0;
+}
+function PathFindingNodeCostInfo__m_compareTo_1__pO(v_this: Int64, p_pathFindingNodeCostInfo: Int64): Int64 {
+    var l_pathFindingNodeCostInfo: Int64 = p_pathFindingNodeCostInfo;
+    if PathFindingNodeCostInfo__uget_totalCostP(v_this) < jgetf_totalCostP(l_pathFindingNodeCostInfo) {
+        return (-1);
+    } else if PathFindingNodeCostInfo__uget_totalCostP(v_this) > jgetf_totalCostP(l_pathFindingNodeCostInfo) {
+        return 1;
+    }
+    return 0;
+}
+function PathFindingNodeCostInfo__m_toString_0(v_this: Int64): Int64 {
+    var l_stringBuffer: Int64 = StringMaker__new_0();
+    if jexc != 0 {
+        return 0;
+    }
+    jm_append_1__hS(l_stringBuffer, jr_classNameOf(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_append_1__hS(l_stringBuffer, jgetf_COLON_SEP(CommonLabels__s_getInstance_0()));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("CostFromStart: ")));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_appendlong_1__hL(l_stringBuffer, PathFindingNodeCostInfo__uget_costFromStartP(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_append_1__hS(l_stringBuffer, jr_str(jr_lit(" CostToEnd: ")));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_appendlong_1__hL(l_stringBuffer, PathFindingNodeCostInfo__uget_costToEndP(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_append_1__hS(l_stringBuffer, jr_str(jr_lit(" TotalCost: ")));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_appendlong_1__hL(l_stringBuffer, PathFindingNodeCostInfo__uget_totalCostP(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    return jm_toString_0(l_stringBuffer);
+}
+

@@ -1,0 +1,61 @@
+// jpackage org.allbinary.game.layer
+// jclass RTSScrollSelectionFormFactory extends Object
+var RTSScrollSelectionFormFactory__sinit: Int64 = 0;
+function RTSScrollSelectionFormFactory__clinit(): Int64 {
+    if RTSScrollSelectionFormFactory__sinit != 0 {
+        return 0;
+    }
+    RTSScrollSelectionFormFactory__sinit = 1;
+    Object__clinit();
+    return 0;
+}
+function RTSScrollSelectionFormFactory__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function RTSScrollSelectionFormFactory__init_0(v_this: Int64): Int64 {
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return RTSScrollSelectionFormFactory__initFields(v_this);
+}
+function RTSScrollSelectionFormFactory__new_0(): Int64 {
+    RTSScrollSelectionFormFactory__clinit();
+    var v_this: Int64 = jnew(jcid_RTSScrollSelectionFormFactory, jsize_RTSScrollSelectionFormFactory);
+    RTSScrollSelectionFormFactory__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function RTSScrollSelectionFormFactory__s_getInstance_2__pSA(p_formLabel: Int64, p_items: Int64): Int64 {
+    RTSScrollSelectionFormFactory__clinit();
+    var l_formLabel: Int64 = p_formLabel;
+    var l_items: Int64 = p_items;
+    var l_basicColorFactory: Int64 = BasicColorFactory__s_getInstance_0();
+    if jexc != 0 {
+        return 0;
+    }
+    var l_touchButtonLocationHelper: Int64 = TouchButtonLocationHelper__new_0();
+    if jexc != 0 {
+        return 0;
+    }
+    var l_displayInfo: Int64 = DisplayInfoSingleton__s_getInstance_0();
+    if jexc != 0 {
+        return 0;
+    }
+    var l_menuX: Int64 = ji(jgetf_STANDARD_BUTTON_SIZE(CommonButtons__s_getInstance_0()) + jm_getColumnsRemainderHalf_0(l_touchButtonLocationHelper));
+    if jexc != 0 {
+        return 0;
+    }
+    var l_width: Int64 = ji(jm_getLastWidth_0(l_displayInfo) - ji(l_menuX * 2));
+    if jexc != 0 {
+        return 0;
+    }
+    var l_menuRectangle: Int64 = Rectangle__new_3(jm_createXY_2__hII(PointFactory__s_getInstance_0(), l_menuX, 16), l_width, jgetf_STANDARD_BUTTON_SIZE(CommonButtons__s_getInstance_0()));
+    if jexc != 0 {
+        return 0;
+    }
+    return MultipleScrollSelectionHorizontalForm__s_createForm_7__hSAOUIUU(l_formLabel, l_items, l_menuRectangle, jgetf_HORIZONTAL_FORM(FormTypeFactory__s_getInstance_0()), 0, jgetf_BLACK(l_basicColorFactory), jgetf_WHITE(l_basicColorFactory));
+}
+

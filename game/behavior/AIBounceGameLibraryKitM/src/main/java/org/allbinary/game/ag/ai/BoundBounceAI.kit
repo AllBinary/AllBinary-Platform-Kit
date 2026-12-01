@@ -1,0 +1,63 @@
+// jpackage org.allbinary.game.ag.ai
+// jclass BoundBounceAI extends BasicAI
+// jfield BoundBounceAI currentRelativeAngle layerBounds boundsVisitorInterface
+var BoundBounceAI__sinit: Int64 = 0;
+function BoundBounceAI__clinit(): Int64 {
+    if BoundBounceAI__sinit != 0 {
+        return 0;
+    }
+    BoundBounceAI__sinit = 1;
+    BasicAI__clinit();
+    return 0;
+}
+function BoundBounceAI__initFields(v_this: Int64): Int64 {
+    BoundBounceAI__uset_currentRelativeAngle(v_this, 0);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function BoundBounceAI__init_4(v_this: Int64, p_ownerLayerInterface: Int64, p_gameInput: Int64, p_layerBounds: Int64, p_boundsVisitorInterface: Int64): Int64 {
+    var l_ownerLayerInterface: Int64 = p_ownerLayerInterface;
+    var l_gameInput: Int64 = p_gameInput;
+    var l_layerBounds: Int64 = p_layerBounds;
+    var l_boundsVisitorInterface: Int64 = p_boundsVisitorInterface;
+    BasicAI__init_2(v_this, l_ownerLayerInterface, l_gameInput);
+    if jexc != 0 {
+        return 0;
+    }
+    BoundBounceAI__initFields(v_this);
+    BoundBounceAI__uset_layerBounds(v_this, l_layerBounds);
+    BoundBounceAI__uset_boundsVisitorInterface(v_this, l_boundsVisitorInterface);
+    return 0;
+}
+function BoundBounceAI__new_4(p_ownerLayerInterface: Int64, p_gameInput: Int64, p_layerBounds: Int64, p_boundsVisitorInterface: Int64): Int64 {
+    BoundBounceAI__clinit();
+    var v_this: Int64 = jnew(jcid_BoundBounceAI, jsize_BoundBounceAI);
+    BoundBounceAI__init_4(v_this, p_ownerLayerInterface, p_gameInput, p_layerBounds, p_boundsVisitorInterface);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function BoundBounceAI__m_paint_1__pO(v_this: Int64, p_graphics: Int64): Int64 {
+    var l_graphics: Int64 = p_graphics;
+    var l_rectange: Int64 = jm_getRectangleP_0(BoundBounceAI__uget_layerBounds(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_drawRect_4__hIIII(l_graphics, jm_getX_0(jm_getPoint_0(l_rectange)), jm_getY_0(jm_getPoint_0(l_rectange)), jm_getWidth_0(l_rectange), jm_getHeight_0(l_rectange));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function BoundBounceAI__m_processAI_1__pO(v_this: Int64, p_allBinaryLayerManager: Int64): Int64 {
+    var l_allBinaryLayerManager: Int64 = p_allBinaryLayerManager;
+    jm_visit_1__hO(BoundBounceAI__uget_layerBounds(v_this), BoundBounceAI__uget_boundsVisitorInterface(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+

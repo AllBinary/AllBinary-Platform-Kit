@@ -1,0 +1,71 @@
+// jpackage org.allbinary.game.health
+// jclass HealthBar extends Paintable implements HealthListenerInterface
+// jfield HealthBar animationInterface healthInterface allbinaryLayer
+var HealthBar__sinit: Int64 = 0;
+function HealthBar__clinit(): Int64 {
+    if HealthBar__sinit != 0 {
+        return 0;
+    }
+    HealthBar__sinit = 1;
+    Paintable__clinit();
+    return 0;
+}
+function HealthBar__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function HealthBar__init_4(v_this: Int64, p_layerInterface: Int64, p_healthInterface: Int64, p_animationInterface: Int64, p_direction: Int64): Int64 {
+    var l_layerInterface: Int64 = p_layerInterface;
+    var l_healthInterface: Int64 = p_healthInterface;
+    var l_animationInterface: Int64 = p_animationInterface;
+    var l_direction: Int64 = p_direction;
+    Paintable__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    HealthBar__initFields(v_this);
+    HealthBar__uset_allbinaryLayer(v_this, l_layerInterface);
+    HealthBar__uset_animationInterface(v_this, l_animationInterface);
+    HealthBar__uset_healthInterface(v_this, l_healthInterface);
+    jm_addListener_1__hO(HealthBar__uget_healthInterface(v_this), v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    jm_onHealthChange_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function HealthBar__new_4(p_layerInterface: Int64, p_healthInterface: Int64, p_animationInterface: Int64, p_direction: Int64): Int64 {
+    HealthBar__clinit();
+    var v_this: Int64 = jnew(jcid_HealthBar, jsize_HealthBar);
+    HealthBar__init_4(v_this, p_layerInterface, p_healthInterface, p_animationInterface, p_direction);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function HealthBar__m_onHealthChange_0(v_this: Int64): Int64 {
+    jm_onHealthChange_1__hI(HealthBar__uget_animationInterface(v_this), jidiv(ji(jm_getHealth_0(HealthBar__uget_healthInterface(v_this)) * jm_getWidth_0(HealthBar__uget_allbinaryLayer(v_this))), jm_getMaxHealth_0(HealthBar__uget_healthInterface(v_this))));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function HealthBar__m_paint_1__pO(v_this: Int64, p_graphics: Int64): Int64 {
+    var l_graphics: Int64 = p_graphics;
+    jm_paintXY_3__hOII(HealthBar__uget_animationInterface(v_this), l_graphics, 0, 0);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function HealthBar__m_paintThreed_1__pO(v_this: Int64, p_graphics: Int64): Int64 {
+    var l_graphics: Int64 = p_graphics;
+    jm_paintThreedXYZ_4__hOIII(HealthBar__uget_animationInterface(v_this), l_graphics, 0, 0, 0);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+

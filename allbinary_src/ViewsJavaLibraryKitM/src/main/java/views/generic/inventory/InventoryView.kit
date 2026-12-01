@@ -1,0 +1,155 @@
+// jpackage views.generic.inventory
+// jclass InventoryView extends HttpStoreComponentView implements DomNodeInterface
+// jfield InventoryView logUtil
+var InventoryView__sinit: Int64 = 0;
+function InventoryView__clinit(): Int64 {
+    if InventoryView__sinit != 0 {
+        return 0;
+    }
+    InventoryView__sinit = 1;
+    HttpStoreComponentView__clinit();
+    return 0;
+}
+function InventoryView__initFields(v_this: Int64): Int64 {
+    InventoryView__uset_logUtil(v_this, LogUtil__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function InventoryView__init_1(v_this: Int64, p_transformInfoInterface: Int64): Int64 {
+    var l_transformInfoInterface: Int64 = p_transformInfoInterface;
+    HttpStoreComponentView__init_1(v_this, l_transformInfoInterface);
+    if jexc != 0 {
+        return 0;
+    }
+    InventoryView__initFields(v_this);
+    return 0;
+}
+function InventoryView__new_1(p_transformInfoInterface: Int64): Int64 {
+    InventoryView__clinit();
+    var v_this: Int64 = jnew(jcid_InventoryView, jsize_InventoryView);
+    InventoryView__init_1(v_this, p_transformInfoInterface);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function InventoryView__m_toXmlNode_1__pO(v_this: Int64, p_document: Int64): Int64 {
+    var l_document: Int64 = p_document;
+    while true {
+        if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()))) {
+            jm_putF_3__hSOS(InventoryView__uget_logUtil(v_this), jr_str(jr_lit("Starting")), v_this, jr_str(jr_lit("toXmlNode")));
+            if jexc != 0 {
+                break;
+            }
+        }
+        var l_inventoryEntityInterface: Int64 = jm_getInventoryEntityInstance_0(InventoryEntityFactory__s_getInstance_0());
+        if jexc != 0 {
+            break;
+        }
+        var l_inventoryNode: Int64 = jm_createElement_1__hS(l_document, InventoryData__sget_INVENTORY());
+        if jexc != 0 {
+            break;
+        }
+        var l_itemVector: Int64 = jm_getItems_1__hU(l_inventoryEntityInterface, StoreFrontFactory__s_getInstance_1__hS(jm_getStoreName_0(jm_getTransformInfoInterface_0(v_this))));
+        if jexc != 0 {
+            break;
+        }
+        jm_appendChild_1__hU(l_inventoryNode, ModDomHelper__s_createNameValueNodes_3__hOSS(l_document, SearchData__sget_TOTAL_NUMBER_ITEMS_ON_THIS_PAGE(), jm_toString_0(Integer__new_1(jm_size_0(l_itemVector)))));
+        if jexc != 0 {
+            break;
+        }
+        var l_size: Int64 = jm_size_0(l_itemVector);
+        if jexc != 0 {
+            break;
+        }
+        {
+            var l_index: Int64 = 0;
+            var v_jfirst_N75994: Bool = true;
+            while true {
+                if !v_jfirst_N75994 {
+                    l_index = ji(l_index + 1);
+                }
+                v_jfirst_N75994 = false;
+                if !(l_index < l_size) {
+                    break;
+                }
+                var l_itemInterface: Int64 = jm_get_1__hI(l_itemVector, l_index);
+                if jexc != 0 {
+                    break;
+                }
+                if l_itemInterface != 0 {
+                    var l_node: Int64 = jm_toXmlNode_1__hO(BasicItemView__new_2(l_itemInterface, BasicArrayListD__new_0()), l_document);
+                    if jexc != 0 {
+                        break;
+                    }
+                    jm_appendChild_1__hO(l_inventoryNode, l_node);
+                    if jexc != 0 {
+                        break;
+                    }
+                } else {
+                    jm_putF_3__hSOS(InventoryView__uget_logUtil(v_this), jr_str(jr_lit("Inventory")), v_this, jr_str(jr_lit("toXmlNode")));
+                    if jexc != 0 {
+                        break;
+                    }
+                }
+            }
+        }
+        if jexc != 0 {
+            break;
+        }
+        return l_inventoryNode;
+    }
+    if jexc != 0 && jr_catch(jcid_Exception) {
+        var l_e: Int64 = jexc;
+        jexc = 0;
+        if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0()))) {
+            jm_put_4__hSOSU(InventoryView__uget_logUtil(v_this), jgetf_FAILURE(InventoryView__uget_commonStrings(v_this)), v_this, jr_str(jr_lit("toXmlNode")), l_e);
+            if jexc != 0 {
+                return 0;
+            }
+        }
+        jthrow(l_e);
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function InventoryView__m_addDomNodeInterfaces_0(v_this: Int64): Int64 {
+    jm_addDomNodeInterface_1__hO(v_this, v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function InventoryView__m_view_0(v_this: Int64): Int64 {
+    while true {
+        jm_addDomNodeInterfaces_0(v_this);
+        if jexc != 0 {
+            break;
+        }
+        return HttpStoreComponentView__m_view_0(v_this);
+    }
+    if jexc != 0 && jr_catch(jcid_Exception) {
+        var l_e: Int64 = jexc;
+        jexc = 0;
+        var l_error: Int64 = jr_str(jr_lit("Failed to view Inventory"));
+        if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_TAGHELPERERROR(LogConfigTypeFactory__s_getInstance_0()))) {
+            jm_put_4__hSOSU(InventoryView__uget_logUtil(v_this), jgetf_EXCEPTION(InventoryView__uget_commonStrings(v_this)), v_this, jr_str(jr_lit("view()")), l_e);
+            if jexc != 0 {
+                return 0;
+            }
+        }
+        return l_error;
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+

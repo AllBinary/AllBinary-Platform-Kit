@@ -1,0 +1,102 @@
+// jpackage org.allbinary.game.midlet
+// jclass CreateGameRunnable extends Object implements Runnable
+// jfield CreateGameRunnable logUtil commonStrings demoGameMidlet hashtable startGameMidletEvent
+var CreateGameRunnable__sinit: Int64 = 0;
+function CreateGameRunnable__clinit(): Int64 {
+    if CreateGameRunnable__sinit != 0 {
+        return 0;
+    }
+    CreateGameRunnable__sinit = 1;
+    Object__clinit();
+    return 0;
+}
+function CreateGameRunnable__initFields(v_this: Int64): Int64 {
+    CreateGameRunnable__uset_logUtil(v_this, LogUtil__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    CreateGameRunnable__uset_commonStrings(v_this, CommonStrings__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function CreateGameRunnable__init_2(v_this: Int64, p_demoGameMidlet: Int64, p_hashtable: Int64): Int64 {
+    var l_demoGameMidlet: Int64 = p_demoGameMidlet;
+    var l_hashtable: Int64 = p_hashtable;
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    CreateGameRunnable__initFields(v_this);
+    CreateGameRunnable__uset_demoGameMidlet(v_this, l_demoGameMidlet);
+    CreateGameRunnable__uset_hashtable(v_this, l_hashtable);
+    CreateGameRunnable__uset_startGameMidletEvent(v_this, DemoGameMidletEvent__new_2(v_this, jgetf_START_GAME(DemoGameMidletStateFactory__s_getInstance_0())));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function CreateGameRunnable__new_2(p_demoGameMidlet: Int64, p_hashtable: Int64): Int64 {
+    CreateGameRunnable__clinit();
+    var v_this: Int64 = jnew(jcid_CreateGameRunnable, jsize_CreateGameRunnable);
+    CreateGameRunnable__init_2(v_this, p_demoGameMidlet, p_hashtable);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function CreateGameRunnable__m_run_0(v_this: Int64): Int64 {
+    while true {
+        jm_putF_3__hSOS(CreateGameRunnable__uget_logUtil(v_this), jgetf_START_RUNNABLE(CreateGameRunnable__uget_commonStrings(v_this)), v_this, jgetf_RUN(CreateGameRunnable__uget_commonStrings(v_this)));
+        if jexc != 0 {
+            break;
+        }
+        var l_progressCanvas: Int64 = ProgressCanvasFactory__s_getInstance_0();
+        if jexc != 0 {
+            break;
+        }
+        jm_commandAction_2__hUO(CreateGameRunnable__uget_demoGameMidlet(v_this), jgetf_SET_DISPLAYABLE(MyCommandsFactory__s_getInstance_0()), l_progressCanvas);
+        if jexc != 0 {
+            break;
+        }
+        jm_stopGameCanvasRunnableInterface_0(CreateGameRunnable__uget_demoGameMidlet(v_this));
+        if jexc != 0 {
+            break;
+        }
+        jm_setGameCanvasRunnableInterface_1__hU(CreateGameRunnable__uget_demoGameMidlet(v_this), jm_createGameCanvasRunnableInterface_0(CreateGameRunnable__uget_demoGameMidlet(v_this)));
+        if jexc != 0 {
+            break;
+        }
+        jm_setLoadStateHashtable_1__hO(jm_getGameCanvasRunnableInterface_0(CreateGameRunnable__uget_demoGameMidlet(v_this)), CreateGameRunnable__uget_hashtable(v_this));
+        if jexc != 0 {
+            break;
+        }
+        jm_startGameCanvasRunnableInterface_0(CreateGameRunnable__uget_demoGameMidlet(v_this));
+        if jexc != 0 {
+            break;
+        }
+        jm_fireEvent_1__hO(DemoGameMidletEventHandler__s_getInstance_0(), CreateGameRunnable__uget_startGameMidletEvent(v_this));
+        if jexc != 0 {
+            break;
+        }
+        jm_putF_3__hSOS(CreateGameRunnable__uget_logUtil(v_this), jgetf_END_RUNNABLE(CreateGameRunnable__uget_commonStrings(v_this)), v_this, jgetf_RUN(CreateGameRunnable__uget_commonStrings(v_this)));
+        if jexc != 0 {
+            break;
+        }
+        break;
+    }
+    if jexc != 0 && jr_catch(jcid_Exception) {
+        var l_e: Int64 = jexc;
+        jexc = 0;
+        jm_put_4__hSOSU(CreateGameRunnable__uget_logUtil(v_this), jgetf_EXCEPTION(CreateGameRunnable__uget_commonStrings(v_this)), v_this, jgetf_RUN(CreateGameRunnable__uget_commonStrings(v_this)), l_e);
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+

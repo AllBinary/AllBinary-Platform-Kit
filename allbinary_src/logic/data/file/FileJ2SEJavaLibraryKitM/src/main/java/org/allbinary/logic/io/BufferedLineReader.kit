@@ -1,0 +1,54 @@
+// jpackage org.allbinary.logic.io
+// jclass BufferedLineReader extends Object
+// jfield BufferedLineReader tmpIn
+var BufferedLineReader__sinit: Int64 = 0;
+function BufferedLineReader__clinit(): Int64 {
+    if BufferedLineReader__sinit != 0 {
+        return 0;
+    }
+    BufferedLineReader__sinit = 1;
+    Object__clinit();
+    return 0;
+}
+function BufferedLineReader__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function BufferedLineReader__init_1(v_this: Int64, p_file: Int64): Int64 {
+    var l_file: Int64 = p_file;
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    BufferedLineReader__initFields(v_this);
+    BufferedLineReader__uset_tmpIn(v_this, BufferedReader__new_1(FileReader__new_1(AbFileNativeUtil__s_get_1__hO(l_file))));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function BufferedLineReader__new_1(p_file: Int64): Int64 {
+    BufferedLineReader__clinit();
+    var v_this: Int64 = jnew(jcid_BufferedLineReader, jsize_BufferedLineReader);
+    BufferedLineReader__init_1(v_this, p_file);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function BufferedLineReader__m_readUpToLines_1__pL(v_this: Int64, p_readAheadIndex: Int64): Int64 {
+    var l_readAheadIndex: Int64 = p_readAheadIndex;
+    return 0;
+}
+function BufferedLineReader__m_readLine_0(v_this: Int64): Int64 {
+    return jm_readLine_0(BufferedLineReader__uget_tmpIn(v_this));
+}
+function BufferedLineReader__m_ready_0(v_this: Int64): Int64 {
+    return jm_ready_0(BufferedLineReader__uget_tmpIn(v_this));
+}
+function BufferedLineReader__m_getSize_0(v_this: Int64): Int64 {
+    return 0;
+}
+function BufferedLineReader__m_getCurrent_0(v_this: Int64): Int64 {
+    return 0;
+}
+

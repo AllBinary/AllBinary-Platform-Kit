@@ -1,0 +1,234 @@
+// jpackage views.admin.orderhistory
+// jclass UserNameOrderHistoryView extends HttpStoreComponentView implements ValidationComponentInterface DomNodeInterface
+// jfield UserNameOrderHistoryView logUtil request userName shipped partiallyShipped processing preprocessing cancelled ON
+var UserNameOrderHistoryView__sinit: Int64 = 0;
+function UserNameOrderHistoryView__clinit(): Int64 {
+    if UserNameOrderHistoryView__sinit != 0 {
+        return 0;
+    }
+    UserNameOrderHistoryView__sinit = 1;
+    HttpStoreComponentView__clinit();
+    return 0;
+}
+function UserNameOrderHistoryView__initFields(v_this: Int64): Int64 {
+    UserNameOrderHistoryView__uset_logUtil(v_this, LogUtil__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    UserNameOrderHistoryView__uset_ON(v_this, jr_str(jr_lit("on")));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function UserNameOrderHistoryView__init_1(v_this: Int64, p_transformInfoInterface: Int64): Int64 {
+    var l_transformInfoInterface: Int64 = p_transformInfoInterface;
+    HttpStoreComponentView__init_1(v_this, l_transformInfoInterface);
+    if jexc != 0 {
+        return 0;
+    }
+    UserNameOrderHistoryView__initFields(v_this);
+    UserNameOrderHistoryView__uset_request(v_this, jm_getRequest_0(jm_getPageContext_0(v_this)));
+    if jexc != 0 {
+        return 0;
+    }
+    UserNameOrderHistoryView__uset_userName(v_this, jm_getParameter_1__hS(UserNameOrderHistoryView__uget_request(v_this), UserData__sget_USERNAME()));
+    if jexc != 0 {
+        return 0;
+    }
+    UserNameOrderHistoryView__uset_preprocessing(v_this, jm_getParameter_1__hS(UserNameOrderHistoryView__uget_request(v_this), OrderHistoryData__sget_PREPROCESSINGNAME()));
+    if jexc != 0 {
+        return 0;
+    }
+    UserNameOrderHistoryView__uset_shipped(v_this, jm_getParameter_1__hS(UserNameOrderHistoryView__uget_request(v_this), OrderHistoryData__sget_SHIPPEDNAME()));
+    if jexc != 0 {
+        return 0;
+    }
+    UserNameOrderHistoryView__uset_partiallyShipped(v_this, jm_getParameter_1__hS(UserNameOrderHistoryView__uget_request(v_this), OrderHistoryData__sget_PARTIALLYSHIPPEDNAME()));
+    if jexc != 0 {
+        return 0;
+    }
+    UserNameOrderHistoryView__uset_processing(v_this, jm_getParameter_1__hS(UserNameOrderHistoryView__uget_request(v_this), OrderHistoryData__sget_PROCESSINGNAME()));
+    if jexc != 0 {
+        return 0;
+    }
+    UserNameOrderHistoryView__uset_cancelled(v_this, jm_getParameter_1__hS(UserNameOrderHistoryView__uget_request(v_this), OrderHistoryData__sget_CANCELLEDNAME()));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function UserNameOrderHistoryView__new_1(p_transformInfoInterface: Int64): Int64 {
+    UserNameOrderHistoryView__clinit();
+    var v_this: Int64 = jnew(jcid_UserNameOrderHistoryView, jsize_UserNameOrderHistoryView);
+    UserNameOrderHistoryView__init_1(v_this, p_transformInfoInterface);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function UserNameOrderHistoryView__m_addDomNodeInterfaces_0(v_this: Int64): Int64 {
+    jm_addDomNodeInterface_1__hO(v_this, v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function UserNameOrderHistoryView__m_view_0(v_this: Int64): Int64 {
+    while true {
+        jm_addDomNodeInterfaces_0(v_this);
+        if jexc != 0 {
+            break;
+        }
+        return HttpStoreComponentView__m_view_0(v_this);
+    }
+    if jexc != 0 && jr_catch(jcid_Exception) {
+        var l_e: Int64 = jexc;
+        jexc = 0;
+        if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_TAGHELPERERROR(LogConfigTypeFactory__s_getInstance_0()))) {
+            jm_put_4__hSOSU(UserNameOrderHistoryView__uget_logUtil(v_this), jgetf_EXCEPTION(UserNameOrderHistoryView__uget_commonStrings(v_this)), v_this, jr_str(jr_lit("view()")), l_e);
+            if jexc != 0 {
+                return 0;
+            }
+        }
+        jthrow(l_e);
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function UserNameOrderHistoryView__m_toXmlNode_1__pO(v_this: Int64, p_document: Int64): Int64 {
+    var l_document: Int64 = p_document;
+    while true {
+        var l_node: Int64 = jm_createElement_1__hS(l_document, OrderData__sget_ORDERS());
+        if jexc != 0 {
+            break;
+        }
+        var l_orderHistoryEntity: Int64 = OrderHistoryEntity__new_0();
+        if jexc != 0 {
+            break;
+        }
+        var l_orderReviewVector: Int64 = jm_getOrders_1__hS(l_orderHistoryEntity, UserNameOrderHistoryView__uget_userName(v_this));
+        if jexc != 0 {
+            break;
+        }
+        var l_size: Int64 = jm_size_0(l_orderReviewVector);
+        if jexc != 0 {
+            break;
+        }
+        {
+            var l_index: Int64 = 0;
+            var v_jfirst_N77180: Bool = true;
+            while true {
+                if !v_jfirst_N77180 {
+                    l_index = ji(l_index + 1);
+                }
+                v_jfirst_N77180 = false;
+                if !(l_index < l_size) {
+                    break;
+                }
+                var l_orderHistory: Int64 = jm_get_1__hI(l_orderReviewVector, l_index);
+                if jexc != 0 {
+                    break;
+                }
+                var l_orderHistoryNode: Int64 = jm_toXmlNode_1__hO(l_orderHistory, l_document);
+                if jexc != 0 {
+                    break;
+                }
+                var l_orderNode: Int64 = jm_createElement_1__hS(l_document, jm_getPaymentMethod_0(l_orderHistory));
+                if jexc != 0 {
+                    break;
+                }
+                jm_appendChild_1__hU(l_node, jm_toXmlNode_1__hO(l_orderHistory, l_document));
+                if jexc != 0 {
+                    break;
+                }
+            }
+        }
+        if jexc != 0 {
+            break;
+        }
+        if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()))) {
+            jm_putF_3__hSOS(UserNameOrderHistoryView__uget_logUtil(v_this), jr_str(jr_lit("Attempt to View a users order history")), v_this, jr_str(jr_lit("view")));
+            if jexc != 0 {
+                break;
+            }
+        }
+        jm_appendChild_1__hU(l_node, ModDomHelper__s_createNameValueNodes_3__hOSS(l_document, OrderHistoryData__sget_PREPROCESSINGNAME(), OrderHistoryData__sget_PREPROCESSING()));
+        if jexc != 0 {
+            break;
+        }
+        jm_appendChild_1__hU(l_node, ModDomHelper__s_createNameValueNodes_3__hOSS(l_document, OrderHistoryData__sget_PROCESSINGNAME(), OrderHistoryData__sget_PROCESSING()));
+        if jexc != 0 {
+            break;
+        }
+        jm_appendChild_1__hU(l_node, ModDomHelper__s_createNameValueNodes_3__hOSS(l_document, OrderHistoryData__sget_CANCELLEDNAME(), OrderHistoryData__sget_CANCELLED()));
+        if jexc != 0 {
+            break;
+        }
+        jm_appendChild_1__hU(l_node, ModDomHelper__s_createNameValueNodes_3__hOSS(l_document, OrderHistoryData__sget_PARTIALLYSHIPPEDNAME(), OrderHistoryData__sget_PARTIALLYSHIPPED()));
+        if jexc != 0 {
+            break;
+        }
+        jm_appendChild_1__hU(l_node, ModDomHelper__s_createNameValueNodes_3__hOSS(l_document, OrderHistoryData__sget_SHIPPEDNAME(), OrderHistoryData__sget_SHIPPED()));
+        if jexc != 0 {
+            break;
+        }
+        jm_appendChild_1__hU(l_node, ModDomHelper__s_createNameValueNodes_3__hOSU(l_document, GLOBALS2__sget_VIEWNAME(), GLOBALS2__sget_VIEW()));
+        if jexc != 0 {
+            break;
+        }
+        return l_node;
+    }
+    if jexc != 0 && jr_catch(jcid_Exception) {
+        var l_e: Int64 = jexc;
+        jexc = 0;
+        if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_XSLLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0()))) {
+            jm_put_4__hSOSU(UserNameOrderHistoryView__uget_logUtil(v_this), jgetf_FAILURE(UserNameOrderHistoryView__uget_commonStrings(v_this)), v_this, jr_str(jr_lit("toXmlNode")), l_e);
+            if jexc != 0 {
+                return 0;
+            }
+        }
+        return 0;
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function UserNameOrderHistoryView__m_isValid_0(v_this: Int64): Int64 {
+    if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()))) {
+        jm_putF_3__hSOS(UserNameOrderHistoryView__uget_logUtil(v_this), jr_str(jr_lit("Started")), v_this, jgetf_IS_VALID(UserNameOrderHistoryView__uget_commonStrings(v_this)));
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    if jm_isValid_1__hS(UserName__s_getInstance_0(), UserNameOrderHistoryView__uget_userName(v_this)) == 1 {
+        return 1;
+    }
+    return 0;
+}
+function UserNameOrderHistoryView__m_toValidationInfoDoc_0(v_this: Int64): Int64 {
+    return 0;
+}
+function UserNameOrderHistoryView__m_toValidationInfoNode_1__pO(v_this: Int64, p_document: Int64): Int64 {
+    var l_document: Int64 = p_document;
+    return 0;
+}
+function UserNameOrderHistoryView__m_validationInfo_0(v_this: Int64): Int64 {
+    if UserNameOrderHistoryView__uget_userName(v_this) == 0 {
+        return jr_str(jr_lit("No User Name Specified<br />"));
+    }
+    if jm_isValid_1__hS(UserName__s_getInstance_0(), UserNameOrderHistoryView__uget_userName(v_this)) == 0 {
+        return jr_str(jr_lit("Invalid User Name<br />"));
+    }
+    return jr_str(jr_lit("Unknown Error<br />"));
+}
+function UserNameOrderHistoryView__m_getTransformInfoInterface_0(v_this: Int64): Int64 {
+    return HttpStoreComponentView__m_getTransformInfoInterface_0(v_this);
+}
+

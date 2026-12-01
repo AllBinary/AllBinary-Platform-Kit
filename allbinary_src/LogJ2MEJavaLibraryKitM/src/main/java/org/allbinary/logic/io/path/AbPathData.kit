@@ -1,0 +1,60 @@
+// jpackage org.allbinary.logic.io.path
+// jclass AbPathData extends Object
+// jfield AbPathData EXTENSION_SEP SEPARATORCHAR SEPARATOR
+var AbPathData__sinit: Int64 = 0;
+var AbPathData__sv_instance: Int64 = 0;
+function AbPathData__sget_instance(): Int64 {
+    AbPathData__clinit();
+    return AbPathData__sv_instance;
+}
+function AbPathData__sset_instance(v_v: Int64): Int64 {
+    AbPathData__clinit();
+    AbPathData__sv_instance = v_v;
+    return v_v;
+}
+function AbPathData__clinit(): Int64 {
+    if AbPathData__sinit != 0 {
+        return 0;
+    }
+    AbPathData__sinit = 1;
+    Object__clinit();
+    AbPathData__sv_instance = AbPathData__new_0();
+    return 0;
+}
+function AbPathData__initFields(v_this: Int64): Int64 {
+    AbPathData__uset_EXTENSION_SEP(v_this, jgetf_PERIOD(CommonSeps__s_getInstance_0()));
+    if jexc != 0 {
+        return 0;
+    }
+    AbPathData__uset_SEPARATORCHAR(v_this, 47);
+    if jexc != 0 {
+        return 0;
+    }
+    AbPathData__uset_SEPARATOR(v_this, jgetf_FORWARD_SLASH(CommonSeps__s_getInstance_0()));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function AbPathData__s_getInstance_0(): Int64 {
+    AbPathData__clinit();
+    return AbPathData__sget_instance();
+}
+function AbPathData__init_0(v_this: Int64): Int64 {
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    AbPathData__initFields(v_this);
+    return 0;
+}
+function AbPathData__new_0(): Int64 {
+    AbPathData__clinit();
+    var v_this: Int64 = jnew(jcid_AbPathData, jsize_AbPathData);
+    AbPathData__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+

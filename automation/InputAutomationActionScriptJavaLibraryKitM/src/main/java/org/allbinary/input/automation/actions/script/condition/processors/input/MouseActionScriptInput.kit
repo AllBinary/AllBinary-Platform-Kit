@@ -1,0 +1,315 @@
+// jpackage org.allbinary.input.automation.actions.script.condition.processors.input
+// jclass MouseActionScriptInput extends BasicProfileActionScriptInput implements MouseActionScriptInputInterface
+// jfield MouseActionScriptInput logUtil point buttons mouseActionScriptInputJPanel
+var MouseActionScriptInput__sinit: Int64 = 0;
+var MouseActionScriptInput__sv_NAME: Int64 = 0;
+function MouseActionScriptInput__sget_NAME(): Int64 {
+    MouseActionScriptInput__clinit();
+    return MouseActionScriptInput__sv_NAME;
+}
+function MouseActionScriptInput__sset_NAME(v_v: Int64): Int64 {
+    MouseActionScriptInput__clinit();
+    MouseActionScriptInput__sv_NAME = v_v;
+    return v_v;
+}
+function MouseActionScriptInput__clinit(): Int64 {
+    if MouseActionScriptInput__sinit != 0 {
+        return 0;
+    }
+    MouseActionScriptInput__sinit = 1;
+    BasicProfileActionScriptInput__clinit();
+    MouseActionScriptInput__sv_NAME = jr_str(jr_lit("Mouse"));
+    return 0;
+}
+function MouseActionScriptInput__initFields(v_this: Int64): Int64 {
+    MouseActionScriptInput__uset_logUtil(v_this, LogUtil__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function MouseActionScriptInput__init_1(v_this: Int64, p_node: Int64): Int64 {
+    var l_node: Int64 = p_node;
+    BasicProfileActionScriptInput__init_2(v_this, MouseActionScriptInput__uget_NAME(v_this), l_node);
+    if jexc != 0 {
+        return 0;
+    }
+    MouseActionScriptInput__initFields(v_this);
+    jm_putF_3__hSOS(MouseActionScriptInput__uget_logUtil(v_this), jgetf_START(MouseActionScriptInput__uget_commonStrings(v_this)), v_this, jgetf_CONSTRUCTOR(MouseActionScriptInput__uget_commonStrings(v_this)));
+    if jexc != 0 {
+        return 0;
+    }
+    MouseActionScriptInput__uset_point(v_this, Point__new_0());
+    if jexc != 0 {
+        return 0;
+    }
+    var l_actionNode: Int64 = DomSearchHelper__s_getNode_2__hSU(MouseActionScriptInputData__sget_NAME(), jm_getChildNodes_0(l_node));
+    if jexc != 0 {
+        return 0;
+    }
+    if l_actionNode != 0 {
+        var l_nodeList: Int64 = jm_getChildNodes_0(l_actionNode);
+        if jexc != 0 {
+            return 0;
+        }
+        {
+            var l_index: Int64 = 0;
+            var v_jfirst_N70923: Bool = true;
+            while true {
+                if !v_jfirst_N70923 {
+                    l_index = ji(l_index + 1);
+                }
+                v_jfirst_N70923 = false;
+                if !(l_index < jm_getLength_0(l_nodeList)) {
+                    break;
+                }
+                var l_childNode: Int64 = jm_item_1__hI(l_nodeList, l_index);
+                if jexc != 0 {
+                    break;
+                }
+                if jm_compareTo_1__hS(jm_getNodeName_0(l_childNode), MouseActionScriptInputData__sget_BUTTONS()) == 0 {
+                    var l_buttons: Int64 = DomNodeHelper__s_getTextNodeValue_1__hO(l_childNode);
+                    if jexc != 0 {
+                        break;
+                    }
+                    jm_setButtonClicks_1__hI(v_this, jm_intValue_0(Integer__s_valueOfString_1(l_buttons)));
+                    if jexc != 0 {
+                        break;
+                    }
+                } else if jm_compareTo_1__hS(jm_getNodeName_0(l_childNode), MouseActionScriptInputData__sget_MOVE()) == 0 {
+                    var l_mouseXNode: Int64 = DomSearchHelper__s_getNode_2__hSU(MouseActionScriptInputData__sget_MOVE_X(), jm_getChildNodes_0(l_childNode));
+                    if jexc != 0 {
+                        break;
+                    }
+                    var l_mouseXString: Int64 = DomNodeHelper__s_getTextNodeValue_1__hO(l_mouseXNode);
+                    if jexc != 0 {
+                        break;
+                    }
+                    var l_mouseXInteger: Int64 = Integer__s_valueOfString_1(l_mouseXString);
+                    if jexc != 0 {
+                        break;
+                    }
+                    var l_mouseYNode: Int64 = DomSearchHelper__s_getNode_2__hSU(MouseActionScriptInputData__sget_MOVE_Y(), jm_getChildNodes_0(l_childNode));
+                    if jexc != 0 {
+                        break;
+                    }
+                    var l_mouseYString: Int64 = DomNodeHelper__s_getTextNodeValue_1__hO(l_mouseYNode);
+                    if jexc != 0 {
+                        break;
+                    }
+                    var l_mouseYInteger: Int64 = Integer__s_valueOfString_1(l_mouseYString);
+                    if jexc != 0 {
+                        break;
+                    }
+                    var l_newPoint: Int64 = Point__new_2(jm_intValue_0(l_mouseXInteger), jm_intValue_0(l_mouseYInteger));
+                    if jexc != 0 {
+                        break;
+                    }
+                    jm_setPoint_1__hO(v_this, l_newPoint);
+                    if jexc != 0 {
+                        break;
+                    }
+                } else {
+                    jthrow(Exception__new_1(jr_str(jr_lit("Action Script Input Unknown Node"))));
+                    if jexc != 0 {
+                        break;
+                    }
+                }
+            }
+        }
+        if jexc != 0 {
+            return 0;
+        }
+    } else {
+        jthrow(Exception__new_1(jr_str(jr_lit("Action Script Input Node Null"))));
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    jm_setAllowsChildren_1__hZ(v_this, 0);
+    if jexc != 0 {
+        return 0;
+    }
+    MouseActionScriptInput__uset_mouseActionScriptInputJPanel(v_this, MouseActionScriptInputJPanel__new_1(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function MouseActionScriptInput__new_1(p_node: Int64): Int64 {
+    MouseActionScriptInput__clinit();
+    var v_this: Int64 = jnew(jcid_MouseActionScriptInput, jsize_MouseActionScriptInput);
+    MouseActionScriptInput__init_1(v_this, p_node);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function MouseActionScriptInput__init_0(v_this: Int64): Int64 {
+    BasicProfileActionScriptInput__init_1(v_this, MouseActionScriptInput__uget_NAME(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    MouseActionScriptInput__initFields(v_this);
+    MouseActionScriptInput__uset_point(v_this, Point__new_0());
+    if jexc != 0 {
+        return 0;
+    }
+    jm_setAllowsChildren_1__hZ(v_this, 0);
+    if jexc != 0 {
+        return 0;
+    }
+    MouseActionScriptInput__uset_mouseActionScriptInputJPanel(v_this, MouseActionScriptInputJPanel__new_1(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function MouseActionScriptInput__new_0(): Int64 {
+    MouseActionScriptInput__clinit();
+    var v_this: Int64 = jnew(jcid_MouseActionScriptInput, jsize_MouseActionScriptInput);
+    MouseActionScriptInput__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function MouseActionScriptInput__m_setPoint_1__pO(v_this: Int64, p_point: Int64): Int64 {
+    var l_point: Int64 = p_point;
+    MouseActionScriptInput__uset_point(v_this, l_point);
+    return 0;
+}
+function MouseActionScriptInput__m_getPoint_0(v_this: Int64): Int64 {
+    return MouseActionScriptInput__uget_point(v_this);
+}
+function MouseActionScriptInput__m_getButtonClicks_0(v_this: Int64): Int64 {
+    return MouseActionScriptInput__uget_buttons(v_this);
+}
+function MouseActionScriptInput__m_setButtonClicks_1__pI(v_this: Int64, p_buttons: Int64): Int64 {
+    var l_buttons: Int64 = p_buttons;
+    MouseActionScriptInput__uset_buttons(v_this, l_buttons);
+    return 0;
+}
+function MouseActionScriptInput__m_showDialog_0(v_this: Int64): Int64 {
+    jm_setVisible_1__hZ(jm_getMouseActionJDialog_0(MouseActionScriptInput__uget_mouseActionScriptInputJPanel(v_this)), 1);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function MouseActionScriptInput__m_toHashMap_0(v_this: Int64): Int64 {
+    var l_hashMap: Int64 = jm_createHashMap_0(StdUtil__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    jm_put_2__hSS(l_hashMap, MouseActionScriptInputData__sget_BUTTONS(), jr_strOfLong(jm_getButtonClicks_0(v_this)));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_putF_3__hSOS(MouseActionScriptInput__uget_logUtil(v_this), jr_concat(jr_str(jr_lit("HashMap: ")), jm_toString_0(l_hashMap)), v_this, jr_str(jr_lit("toHashMap()")));
+    if jexc != 0 {
+        return 0;
+    }
+    return l_hashMap;
+}
+function MouseActionScriptInput__m_toXmlNode_1__pO(v_this: Int64, p_document: Int64): Int64 {
+    var l_document: Int64 = p_document;
+    var l_node: Int64 = BasicProfileActionScriptInput__m_toXmlNode_1__hO(v_this, l_document);
+    if jexc != 0 {
+        return 0;
+    }
+    var l_mouseNode: Int64 = ModDomHelper__s_createNodeWithValueNodes_3__hOSO(l_document, MouseActionScriptInputData__sget_NAME(), jm_toHashMap_0(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_appendChild_1__hO(l_node, l_mouseNode);
+    if jexc != 0 {
+        return 0;
+    }
+    var l_hashMap: Int64 = jm_createHashMap_0(StdUtil__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    jm_put_2__hSS(l_hashMap, MouseActionScriptInputData__sget_MOVE_X(), jr_strOfLong(jgetf_x(jm_getPoint_0(v_this))));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_put_2__hSS(l_hashMap, MouseActionScriptInputData__sget_MOVE_Y(), jr_strOfLong(jgetf_y(jm_getPoint_0(v_this))));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_appendChild_1__hU(l_mouseNode, ModDomHelper__s_createNodeWithValueNodes_3__hOSO(l_document, MouseActionScriptInputData__sget_MOVE(), l_hashMap));
+    if jexc != 0 {
+        return 0;
+    }
+    return l_node;
+}
+function MouseActionScriptInput__m_process_1__pO(v_this: Int64, p_frame: Int64): Int64 {
+    var l_frame: Int64 = p_frame;
+    MouseInputAutomationProcessor__s_process_1__hO(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function MouseActionScriptInput__m_log_0(v_this: Int64): Int64 {
+    var l_buttonStringBuffer: Int64 = StringMaker__new_0();
+    if jexc != 0 {
+        return 0;
+    }
+    jm_append_1__hS(l_buttonStringBuffer, jr_str(jr_lit("1: ")));
+    if jexc != 0 {
+        return 0;
+    }
+    var l_booleanFactory: Int64 = BooleanFactory__s_getInstance_0();
+    if jexc != 0 {
+        return 0;
+    }
+    if (jm_getButtonClicks_0(v_this) & InputEvent__sget_BUTTON1_MASK()) != 0 {
+        jm_append_1__hS(l_buttonStringBuffer, jgetf_TRUE_STRING(l_booleanFactory));
+        if jexc != 0 {
+            return 0;
+        }
+    } else {
+        jm_append_1__hS(l_buttonStringBuffer, jgetf_FALSE_STRING(l_booleanFactory));
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    jm_append_1__hS(l_buttonStringBuffer, jr_str(jr_lit(" 2: ")));
+    if jexc != 0 {
+        return 0;
+    }
+    if (jm_getButtonClicks_0(v_this) & InputEvent__sget_BUTTON2_MASK()) != 0 {
+        jm_append_1__hS(l_buttonStringBuffer, jgetf_TRUE_STRING(l_booleanFactory));
+        if jexc != 0 {
+            return 0;
+        }
+    } else {
+        jm_append_1__hS(l_buttonStringBuffer, jgetf_FALSE_STRING(l_booleanFactory));
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    jm_append_1__hS(l_buttonStringBuffer, jr_str(jr_lit(" 3: ")));
+    if jexc != 0 {
+        return 0;
+    }
+    if (jm_getButtonClicks_0(v_this) & InputEvent__sget_BUTTON3_MASK()) != 0 {
+        jm_append_1__hS(l_buttonStringBuffer, jgetf_TRUE_STRING(l_booleanFactory));
+        if jexc != 0 {
+            return 0;
+        }
+    } else {
+        jm_append_1__hS(l_buttonStringBuffer, jgetf_FALSE_STRING(l_booleanFactory));
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    jm_putF_3__hSOS(MouseActionScriptInput__uget_logUtil(v_this), jr_concat(jr_concat(jr_concat(jr_concat(jr_concat(jr_str(jr_lit("Input Type: ")), jm_getName_0(jm_getInputRobotInterface_0(v_this))), jr_str(jr_lit(" Point: "))), jr_strOf(jm_getPoint_0(v_this))), jr_str(jr_lit(" Buttons Clicked: "))), jm_toString_0(l_buttonStringBuffer)), v_this, jr_str(jr_lit("log")));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+

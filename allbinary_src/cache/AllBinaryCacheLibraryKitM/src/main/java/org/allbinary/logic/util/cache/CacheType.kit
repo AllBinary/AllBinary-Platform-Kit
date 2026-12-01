@@ -1,0 +1,66 @@
+// jpackage org.allbinary.logic.util.cache
+// jclass CacheType extends Object
+// jfield CacheType vendor type
+var CacheType__sinit: Int64 = 0;
+function CacheType__clinit(): Int64 {
+    if CacheType__sinit != 0 {
+        return 0;
+    }
+    CacheType__sinit = 1;
+    Object__clinit();
+    return 0;
+}
+function CacheType__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function CacheType__init_2(v_this: Int64, p_vendor: Int64, p_type: Int64): Int64 {
+    var l_vendor: Int64 = p_vendor;
+    var l_type: Int64 = p_type;
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    CacheType__initFields(v_this);
+    CacheType__uset_vendor(v_this, l_vendor);
+    CacheType__uset_type(v_this, l_type);
+    return 0;
+}
+function CacheType__new_2(p_vendor: Int64, p_type: Int64): Int64 {
+    CacheType__clinit();
+    var v_this: Int64 = jnew(jcid_CacheType, jsize_CacheType);
+    CacheType__init_2(v_this, p_vendor, p_type);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function CacheType__m_getVendor_0(v_this: Int64): Int64 {
+    return CacheType__uget_vendor(v_this);
+}
+function CacheType__m_getType_0(v_this: Int64): Int64 {
+    return CacheType__uget_type(v_this);
+}
+function CacheType__m_toString_0(v_this: Int64): Int64 {
+    var l_stringBuffer: Int64 = StringMaker__new_0();
+    if jexc != 0 {
+        return 0;
+    }
+    jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("CacheType: Vendor: ")));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_append_1(l_stringBuffer, jr_strOf(jm_getVendor_0(v_this)));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_append_1__hS(l_stringBuffer, jr_str(jr_lit(" Type: ")));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_append_1(l_stringBuffer, jr_strOf(jm_getType_0(v_this)));
+    if jexc != 0 {
+        return 0;
+    }
+    return jm_toString_0(l_stringBuffer);
+}
+

@@ -1,0 +1,232 @@
+// jpackage org.allbinary.logic.communication.log
+// jclass LogFormatUtil extends Object
+// jfield LogFormatUtil timeStampUtil commonSeps NONE LOG_ERROR EMPTY STACK_TRACE TIME CLASS_NAME FUNCTION_CALL SPECIAL_MESSAGE stringUtil exceptionUtil nullUtil
+var LogFormatUtil__sinit: Int64 = 0;
+var LogFormatUtil__sv_instance: Int64 = 0;
+function LogFormatUtil__sget_instance(): Int64 {
+    LogFormatUtil__clinit();
+    return LogFormatUtil__sv_instance;
+}
+function LogFormatUtil__sset_instance(v_v: Int64): Int64 {
+    LogFormatUtil__clinit();
+    LogFormatUtil__sv_instance = v_v;
+    return v_v;
+}
+function LogFormatUtil__clinit(): Int64 {
+    if LogFormatUtil__sinit != 0 {
+        return 0;
+    }
+    LogFormatUtil__sinit = 1;
+    Object__clinit();
+    LogFormatUtil__sv_instance = LogFormatUtil__new_0();
+    return 0;
+}
+function LogFormatUtil__initFields(v_this: Int64): Int64 {
+    LogFormatUtil__uset_timeStampUtil(v_this, TimeStampUtil__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    LogFormatUtil__uset_commonSeps(v_this, CommonSeps__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    LogFormatUtil__uset_NONE(v_this, jr_str(jr_lit("None")));
+    if jexc != 0 {
+        return 0;
+    }
+    LogFormatUtil__uset_LOG_ERROR(v_this, jr_str(jr_lit("~000ALog-Error: ")));
+    if jexc != 0 {
+        return 0;
+    }
+    LogFormatUtil__uset_EMPTY(v_this, jr_str(jr_lit("Empty")));
+    if jexc != 0 {
+        return 0;
+    }
+    LogFormatUtil__uset_STACK_TRACE(v_this, jr_str(jr_lit("~000AStack Trace: ")));
+    if jexc != 0 {
+        return 0;
+    }
+    LogFormatUtil__uset_TIME(v_this, jr_str(jr_lit("Time: ")));
+    if jexc != 0 {
+        return 0;
+    }
+    LogFormatUtil__uset_CLASS_NAME(v_this, jgetf_SPACE(LogFormatUtil__uget_commonSeps(v_this)));
+    if jexc != 0 {
+        return 0;
+    }
+    LogFormatUtil__uset_FUNCTION_CALL(v_this, jgetf_COLON_SEP(CommonLabels__s_getInstance_0()));
+    if jexc != 0 {
+        return 0;
+    }
+    LogFormatUtil__uset_SPECIAL_MESSAGE(v_this, jr_str(jr_lit("> ")));
+    if jexc != 0 {
+        return 0;
+    }
+    LogFormatUtil__uset_stringUtil(v_this, StringUtil__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    LogFormatUtil__uset_exceptionUtil(v_this, ExceptionUtil__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    LogFormatUtil__uset_nullUtil(v_this, NullUtil__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function LogFormatUtil__s_getInstance_0(): Int64 {
+    LogFormatUtil__clinit();
+    return LogFormatUtil__sget_instance();
+}
+function LogFormatUtil__init_0(v_this: Int64): Int64 {
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    LogFormatUtil__initFields(v_this);
+    return 0;
+}
+function LogFormatUtil__new_0(): Int64 {
+    LogFormatUtil__clinit();
+    var v_this: Int64 = jnew(jcid_LogFormatUtil, jsize_LogFormatUtil);
+    LogFormatUtil__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function LogFormatUtil__m_get_4__pSSSO(v_this: Int64, p_className: Int64, p_functionName: Int64, p_specialMessage: Int64, p_exception: Int64): Int64 {
+    var l_className: Int64 = p_className;
+    var l_functionName: Int64 = p_functionName;
+    var l_specialMessage: Int64 = p_specialMessage;
+    var l_exception: Int64 = p_exception;
+    var l_stringBuffer: Int64 = jm_getF_2__hSS(v_this, l_className, l_functionName);
+    if jexc != 0 {
+        return 0;
+    }
+    jm_append_1(l_stringBuffer, jr_strOf(jm_getO_1__hO(v_this, l_exception)));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_append_1__hS(l_stringBuffer, LogFormatUtil__uget_SPECIAL_MESSAGE(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_append_1__hS(l_stringBuffer, l_specialMessage);
+    if jexc != 0 {
+        return 0;
+    }
+    jm_append_1__hS(l_stringBuffer, jgetf_NEW_LINE(LogFormatUtil__uget_commonSeps(v_this)));
+    if jexc != 0 {
+        return 0;
+    }
+    return jm_toString_0(l_stringBuffer);
+}
+function LogFormatUtil__m_getS_3__pSSS(v_this: Int64, p_className: Int64, p_functionName: Int64, p_specialMessage: Int64): Int64 {
+    var l_className: Int64 = p_className;
+    var l_functionName: Int64 = p_functionName;
+    var l_specialMessage: Int64 = p_specialMessage;
+    var l_stringBuffer: Int64 = jm_getF_2__hSS(v_this, l_className, l_functionName);
+    if jexc != 0 {
+        return 0;
+    }
+    jm_append_1__hS(l_stringBuffer, LogFormatUtil__uget_SPECIAL_MESSAGE(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_append_1__hS(l_stringBuffer, l_specialMessage);
+    if jexc != 0 {
+        return 0;
+    }
+    jm_append_1__hS(l_stringBuffer, jgetf_NEW_LINE(LogFormatUtil__uget_commonSeps(v_this)));
+    if jexc != 0 {
+        return 0;
+    }
+    return jm_toString_0(l_stringBuffer);
+}
+function LogFormatUtil__m_getF_2__pSS(v_this: Int64, p_className: Int64, p_functionName: Int64): Int64 {
+    var l_className: Int64 = p_className;
+    var l_functionName: Int64 = p_functionName;
+    if l_functionName == 0 {
+        l_functionName = LogFormatUtil__uget_NONE(v_this);
+    }
+    var l_stringBuffer: Int64 = StringMaker__new_0();
+    if jexc != 0 {
+        return 0;
+    }
+    jm_append_1__hS(l_stringBuffer, LogFormatUtil__uget_TIME(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_append_1__hS(l_stringBuffer, jm_getAsString_0(LogFormatUtil__uget_timeStampUtil(v_this)));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_append_1__hS(l_stringBuffer, LogFormatUtil__uget_CLASS_NAME(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_append_1__hS(l_stringBuffer, l_className);
+    if jexc != 0 {
+        return 0;
+    }
+    jm_append_1__hS(l_stringBuffer, LogFormatUtil__uget_FUNCTION_CALL(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_append_1__hS(l_stringBuffer, l_functionName);
+    if jexc != 0 {
+        return 0;
+    }
+    return l_stringBuffer;
+}
+function LogFormatUtil__m_getO_1__pO(v_this: Int64, p_exception: Int64): Int64 {
+    var l_exception: Int64 = p_exception;
+    if l_exception != jgetf_NULL_OBJECT(LogFormatUtil__uget_nullUtil(v_this)) {
+        var l_stringBuffer: Int64 = StringMaker__new_0();
+        if jexc != 0 {
+            return 0;
+        }
+        jm_append_1__hS(l_stringBuffer, LogFormatUtil__uget_LOG_ERROR(v_this));
+        if jexc != 0 {
+            return 0;
+        }
+        var l_exceptionAsString: Int64 = jm_toString_0(l_exception);
+        if jexc != 0 {
+            return 0;
+        }
+        if l_exceptionAsString != 0 {
+            jm_append_1__hS(l_stringBuffer, l_exceptionAsString);
+            if jexc != 0 {
+                return 0;
+            }
+        } else {
+            jm_append_1__hS(l_stringBuffer, LogFormatUtil__uget_EMPTY(v_this));
+            if jexc != 0 {
+                return 0;
+            }
+        }
+        jm_append_1__hS(l_stringBuffer, LogFormatUtil__uget_STACK_TRACE(v_this));
+        if jexc != 0 {
+            return 0;
+        }
+        if l_exception != jgetf_NULL_OBJECT(LogFormatUtil__uget_nullUtil(v_this)) {
+            jm_append_1__hS(l_stringBuffer, jm_getStackTrace_1__hO(LogFormatUtil__uget_exceptionUtil(v_this), l_exception));
+            if jexc != 0 {
+                return 0;
+            }
+        } else {
+            jm_append_1__hS(l_stringBuffer, jgetf_NULL_STRING(LogFormatUtil__uget_stringUtil(v_this)));
+            if jexc != 0 {
+                return 0;
+            }
+        }
+        return jm_toString_0(l_stringBuffer);
+    } else {
+        return jgetf_EMPTY_STRING(StringUtil__s_getInstance_0());
+    }
+    return 0;
+}
+

@@ -1,0 +1,69 @@
+// jpackage org.allbinary.game.input
+// jclass GameInputProcessorComposite extends PlayerGameInput
+// jfield GameInputProcessorComposite name gameInputProcessorInterface NAME_LABEL
+var GameInputProcessorComposite__sinit: Int64 = 0;
+function GameInputProcessorComposite__clinit(): Int64 {
+    if GameInputProcessorComposite__sinit != 0 {
+        return 0;
+    }
+    GameInputProcessorComposite__sinit = 1;
+    PlayerGameInput__clinit();
+    return 0;
+}
+function GameInputProcessorComposite__initFields(v_this: Int64): Int64 {
+    GameInputProcessorComposite__uset_NAME_LABEL(v_this, jr_str(jr_lit(" GameInputProcessorInterface: ")));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function GameInputProcessorComposite__init_2(v_this: Int64, p_name: Int64, p_gameInputProcessorInterface: Int64): Int64 {
+    var l_name: Int64 = p_name;
+    var l_gameInputProcessorInterface: Int64 = p_gameInputProcessorInterface;
+    PlayerGameInput__init_3(v_this, BasicArrayListD__new_0(), BasicArrayListD__new_0(), (-1));
+    if jexc != 0 {
+        return 0;
+    }
+    GameInputProcessorComposite__initFields(v_this);
+    GameInputProcessorComposite__uset_name(v_this, l_name);
+    GameInputProcessorComposite__uset_gameInputProcessorInterface(v_this, l_gameInputProcessorInterface);
+    return 0;
+}
+function GameInputProcessorComposite__new_2(p_name: Int64, p_gameInputProcessorInterface: Int64): Int64 {
+    GameInputProcessorComposite__clinit();
+    var v_this: Int64 = jnew(jcid_GameInputProcessorComposite, jsize_GameInputProcessorComposite);
+    GameInputProcessorComposite__init_2(v_this, p_name, p_gameInputProcessorInterface);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function GameInputProcessorComposite__m_update_0(v_this: Int64): Int64 {
+    while true {
+        var l_list: Int64 = jm_getGameKeyEventList_0(v_this);
+        if jexc != 0 {
+            break;
+        }
+        jm_onInput_1__hO(GameInputProcessorComposite__uget_gameInputProcessorInterface(v_this), l_list);
+        if jexc != 0 {
+            break;
+        }
+        break;
+    }
+    if jexc != 0 && jr_catch(jcid_Exception) {
+        var l_e: Int64 = jexc;
+        jexc = 0;
+        jm_put_4__hSOSU(GameInputProcessorComposite__uget_logUtil(v_this), jgetf_EXCEPTION(GameInputProcessorComposite__uget_commonStrings(v_this)), v_this, jgetf_UPDATE(GameInputProcessorComposite__uget_commonStrings(v_this)), l_e);
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function GameInputProcessorComposite__m_toString_0(v_this: Int64): Int64 {
+    return jm_toString_0(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), PlayerGameInput__m_toString_0(v_this)), GameInputProcessorComposite__uget_NAME_LABEL(v_this)), GameInputProcessorComposite__uget_name(v_this)));
+}
+

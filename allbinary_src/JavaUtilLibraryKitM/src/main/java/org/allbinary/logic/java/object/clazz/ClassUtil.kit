@@ -1,0 +1,150 @@
+// jpackage org.allbinary.logic.java.anyType.clazz
+// jclass ClassUtil extends Object
+var ClassUtil__sinit: Int64 = 0;
+function ClassUtil__clinit(): Int64 {
+    if ClassUtil__sinit != 0 {
+        return 0;
+    }
+    ClassUtil__sinit = 1;
+    Object__clinit();
+    return 0;
+}
+function ClassUtil__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function ClassUtil__init_0(v_this: Int64): Int64 {
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    ClassUtil__initFields(v_this);
+    return 0;
+}
+function ClassUtil__new_0(): Int64 {
+    ClassUtil__clinit();
+    var v_this: Int64 = jnew(jcid_ClassUtil, jsize_ClassUtil);
+    ClassUtil__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function ClassUtil__s_viewAll_2__pOS(p_anyType: Int64, p_lineBreak: Int64): Int64 {
+    ClassUtil__clinit();
+    var l_anyType: Int64 = p_anyType;
+    var l_lineBreak: Int64 = p_lineBreak;
+    if l_anyType != 0 {
+        return ClassUtil__s_viewAll_2__hUS(jr_classNameOf(l_anyType), l_lineBreak);
+    } else {
+        return jr_str(jr_lit("Object Null"));
+    }
+    return 0;
+}
+function ClassUtil__s_viewAll_2__pOS(p_myClass: Int64, p_lineBreak: Int64): Int64 {
+    ClassUtil__clinit();
+    var l_myClass: Int64 = p_myClass;
+    var l_lineBreak: Int64 = p_lineBreak;
+    if l_myClass != 0 {
+        var l_stringBuffer: Int64 = StringMaker__new_0();
+        if jexc != 0 {
+            return 0;
+        }
+        var l_classes: Int64 = jm_getClasses_0(l_myClass);
+        if jexc != 0 {
+            return 0;
+        }
+        jm_append_1__hS(l_stringBuffer, l_lineBreak);
+        if jexc != 0 {
+            return 0;
+        }
+        jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("Class: ")));
+        if jexc != 0 {
+            return 0;
+        }
+        jm_append_1__hS(l_stringBuffer, jm_getName_0(l_myClass));
+        if jexc != 0 {
+            return 0;
+        }
+        jm_append_1__hS(l_stringBuffer, jr_str(jr_lit(" uses ")));
+        if jexc != 0 {
+            return 0;
+        }
+        jm_appendint_1__hI(l_stringBuffer, jr_alen(l_classes));
+        if jexc != 0 {
+            return 0;
+        }
+        jm_append_1__hS(l_stringBuffer, jr_str(jr_lit(" other classes")));
+        if jexc != 0 {
+            return 0;
+        }
+        jm_append_1__hS(l_stringBuffer, l_lineBreak);
+        if jexc != 0 {
+            return 0;
+        }
+        jm_append_1__hS(l_stringBuffer, l_lineBreak);
+        if jexc != 0 {
+            return 0;
+        }
+        jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("Classes: ")));
+        if jexc != 0 {
+            return 0;
+        }
+        jm_append_1__hS(l_stringBuffer, l_lineBreak);
+        if jexc != 0 {
+            return 0;
+        }
+        {
+            var l_index: Int64 = 0;
+            var v_jfirst_N67262: Bool = true;
+            while true {
+                if !v_jfirst_N67262 {
+                    l_index = ji(l_index + 1);
+                }
+                v_jfirst_N67262 = false;
+                if !(l_index < jr_alen(l_classes)) {
+                    break;
+                }
+                jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("Class: ")));
+                if jexc != 0 {
+                    break;
+                }
+                jm_append_1__hS(l_stringBuffer, jm_getName_0(jr_aget(l_classes, l_index)));
+                if jexc != 0 {
+                    break;
+                }
+                jm_append_1__hS(l_stringBuffer, l_lineBreak);
+                if jexc != 0 {
+                    break;
+                }
+            }
+        }
+        if jexc != 0 {
+            return 0;
+        }
+        jm_append_1__hU(l_stringBuffer, InterfaceUtil__s_viewAll_2__hOS(l_myClass, l_lineBreak));
+        if jexc != 0 {
+            return 0;
+        }
+        jm_append_1__hS(l_stringBuffer, l_lineBreak);
+        if jexc != 0 {
+            return 0;
+        }
+        jm_append_1__hU(l_stringBuffer, ConstructorUtil__s_viewAll_2__hOS(l_myClass, l_lineBreak));
+        if jexc != 0 {
+            return 0;
+        }
+        jm_append_1__hS(l_stringBuffer, l_lineBreak);
+        if jexc != 0 {
+            return 0;
+        }
+        jm_append_1__hU(l_stringBuffer, MethodUtil__s_viewAll_2__hOS(l_myClass, l_lineBreak));
+        if jexc != 0 {
+            return 0;
+        }
+        return jm_toString_0(l_stringBuffer);
+    } else {
+        return jr_str(jr_lit("Class Null"));
+    }
+    return 0;
+}
+

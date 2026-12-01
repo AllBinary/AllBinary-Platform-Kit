@@ -1,0 +1,60 @@
+// jpackage org.allbinary.game.displayable.canvas
+// jclass NullDisplayable extends Canvas
+// jfield NullDisplayable baseGameStatistics
+var NullDisplayable__sinit: Int64 = 0;
+var NullDisplayable__sv_SINGLETON: Int64 = 0;
+function NullDisplayable__sget_SINGLETON(): Int64 {
+    NullDisplayable__clinit();
+    return NullDisplayable__sv_SINGLETON;
+}
+function NullDisplayable__sset_SINGLETON(v_v: Int64): Int64 {
+    NullDisplayable__clinit();
+    NullDisplayable__sv_SINGLETON = v_v;
+    return v_v;
+}
+function NullDisplayable__clinit(): Int64 {
+    if NullDisplayable__sinit != 0 {
+        return 0;
+    }
+    NullDisplayable__sinit = 1;
+    Canvas__clinit();
+    NullDisplayable__sv_SINGLETON = NullDisplayable__new_0();
+    return 0;
+}
+function NullDisplayable__initFields(v_this: Int64): Int64 {
+    NullDisplayable__uset_baseGameStatistics(v_this, GameStatisticsFactory__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function NullDisplayable__s_getInstance_0(): Int64 {
+    NullDisplayable__clinit();
+    return NullDisplayable__sget_SINGLETON();
+}
+function NullDisplayable__init_0(v_this: Int64): Int64 {
+    Canvas__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    NullDisplayable__initFields(v_this);
+    return 0;
+}
+function NullDisplayable__new_0(): Int64 {
+    NullDisplayable__clinit();
+    var v_this: Int64 = jnew(jcid_NullDisplayable, jsize_NullDisplayable);
+    NullDisplayable__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function NullDisplayable__m_paint_1__pO(v_this: Int64, p_graphics: Int64): Int64 {
+    var l_graphics: Int64 = p_graphics;
+    jm_nextRefresh_0(NullDisplayable__uget_baseGameStatistics(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+

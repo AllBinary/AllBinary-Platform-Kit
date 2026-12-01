@@ -1,0 +1,67 @@
+// jpackage org.allbinary.globals
+// jclass AppUrlGlobals extends UrlGlobalsInterface
+// jfield AppUrlGlobals path
+var AppUrlGlobals__sinit: Int64 = 0;
+var AppUrlGlobals__sv_NULL_APP_URL_GLOBALS: Int64 = 0;
+function AppUrlGlobals__sget_NULL_APP_URL_GLOBALS(): Int64 {
+    AppUrlGlobals__clinit();
+    return AppUrlGlobals__sv_NULL_APP_URL_GLOBALS;
+}
+function AppUrlGlobals__sset_NULL_APP_URL_GLOBALS(v_v: Int64): Int64 {
+    AppUrlGlobals__clinit();
+    AppUrlGlobals__sv_NULL_APP_URL_GLOBALS = v_v;
+    return v_v;
+}
+function AppUrlGlobals__clinit(): Int64 {
+    if AppUrlGlobals__sinit != 0 {
+        return 0;
+    }
+    AppUrlGlobals__sinit = 1;
+    UrlGlobalsInterface__clinit();
+    AppUrlGlobals__sv_NULL_APP_URL_GLOBALS = AppUrlGlobals__new_0();
+    return 0;
+}
+function AppUrlGlobals__initFields(v_this: Int64): Int64 {
+    AppUrlGlobals__uset_path(v_this, jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function AppUrlGlobals__init_0(v_this: Int64): Int64 {
+    UrlGlobalsInterface__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return AppUrlGlobals__initFields(v_this);
+}
+function AppUrlGlobals__new_0(): Int64 {
+    AppUrlGlobals__clinit();
+    var v_this: Int64 = jnew(jcid_AppUrlGlobals, jsize_AppUrlGlobals);
+    AppUrlGlobals__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function AppUrlGlobals__m_isTestingMode_0(v_this: Int64): Int64 {
+    return 0;
+}
+function AppUrlGlobals__m_getWebappPath_0(v_this: Int64): Int64 {
+    return AppUrlGlobals__uget_path(v_this);
+}
+function AppUrlGlobals__m_setWebappPath_1__pS(v_this: Int64, p_path: Int64): Int64 {
+    var l_path: Int64 = p_path;
+    AppUrlGlobals__uset_path(v_this, l_path);
+    if jt(jnot(jb(jt(jm_endsWith_1__hS(AppUrlGlobals__uget_path(v_this), jr_str(jr_lit("~005C")))) || jt(jm_endsWith_1__hS(AppUrlGlobals__uget_path(v_this), jr_str(jr_lit("/"))))))) {
+        AppUrlGlobals__uset_path(v_this, jr_concat(AppUrlGlobals__uget_path(v_this), jr_str(jr_lit("~005C"))));
+    }
+    return 0;
+}
+function AppUrlGlobals__m_getTestHtmlPath_0(v_this: Int64): Int64 {
+    return jgetf_EMPTY_STRING(StringUtil__s_getInstance_0());
+}
+function AppUrlGlobals__m_getMainPath_0(v_this: Int64): Int64 {
+    return AppUrlGlobals__uget_path(v_this);
+}
+

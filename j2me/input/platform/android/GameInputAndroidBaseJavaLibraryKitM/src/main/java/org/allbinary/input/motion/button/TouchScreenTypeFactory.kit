@@ -1,0 +1,108 @@
+// jpackage org.allbinary.input.motion.button
+// jclass TouchScreenTypeFactory extends Object
+var TouchScreenTypeFactory__sinit: Int64 = 0;
+var TouchScreenTypeFactory__sv_instance: Int64 = 0;
+function TouchScreenTypeFactory__sget_instance(): Int64 {
+    TouchScreenTypeFactory__clinit();
+    return TouchScreenTypeFactory__sv_instance;
+}
+function TouchScreenTypeFactory__sset_instance(v_v: Int64): Int64 {
+    TouchScreenTypeFactory__clinit();
+    TouchScreenTypeFactory__sv_instance = v_v;
+    return v_v;
+}
+function TouchScreenTypeFactory__clinit(): Int64 {
+    if TouchScreenTypeFactory__sinit != 0 {
+        return 0;
+    }
+    TouchScreenTypeFactory__sinit = 1;
+    Object__clinit();
+    TouchScreenTypeFactory__sv_instance = TouchScreenTypeFactory__new_0();
+    return 0;
+}
+function TouchScreenTypeFactory__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function TouchScreenTypeFactory__init_0(v_this: Int64): Int64 {
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return TouchScreenTypeFactory__initFields(v_this);
+}
+function TouchScreenTypeFactory__new_0(): Int64 {
+    TouchScreenTypeFactory__clinit();
+    var v_this: Int64 = jnew(jcid_TouchScreenTypeFactory, jsize_TouchScreenTypeFactory);
+    TouchScreenTypeFactory__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function TouchScreenTypeFactory__s_getInstance_0(): Int64 {
+    TouchScreenTypeFactory__clinit();
+    return TouchScreenTypeFactory__sget_instance();
+}
+function TouchScreenTypeFactory__m_update_1__pO(v_this: Int64, p_activity: Int64): Int64 {
+    var l_activity: Int64 = p_activity;
+    var l_commonStrings: Int64 = CommonStrings__s_getInstance_0();
+    if jexc != 0 {
+        return 0;
+    }
+    var l_touchScreenFactory: Int64 = TouchScreenFactory__s_getInstance_0();
+    if jexc != 0 {
+        return 0;
+    }
+    var l_touchScreenTypesFactory: Int64 = TouchScreenTypesFactory__s_getInstance_0();
+    if jexc != 0 {
+        return 0;
+    }
+    var l_configuration: Int64 = jm_getConfiguration_0(jm_getResources_0(l_activity));
+    if jexc != 0 {
+        return 0;
+    }
+    var l_touchScreen: Int64 = jgetf_touchscreen(l_configuration);
+    if l_touchScreen == Configuration__sget_TOUCHSCREEN_FINGER() {
+        jm_setTouchScreenType_1__hU(l_touchScreenFactory, jgetf_FINGER(l_touchScreenTypesFactory));
+        if jexc != 0 {
+            return 0;
+        }
+        if jt(jnot(jm_isTouch_0(l_touchScreenFactory))) {
+            PreLogUtil__s_put_3__hSOS(jr_str(jr_lit("Not Really Exception: This indicates that a touch screen does exist but is not API8 so we will try it")), v_this, jgetf_PROCESS(l_commonStrings));
+            if jexc != 0 {
+                return 0;
+            }
+            jm_setTouch_1__hZ(l_touchScreenFactory, 1);
+            if jexc != 0 {
+                return 0;
+            }
+        }
+    } else if l_touchScreen == Configuration__sget_TOUCHSCREEN_STYLUS() {
+        jm_setTouchScreenType_1__hU(l_touchScreenFactory, jgetf_STYLUS(l_touchScreenTypesFactory));
+        if jexc != 0 {
+            return 0;
+        }
+        if jt(jnot(jm_isTouch_0(l_touchScreenFactory))) {
+            PreLogUtil__s_put_3__hSOS(jr_str(jr_lit("Not Really Exception: This indicates that a touch screen does exist but is not API8 so we will try it")), v_this, jgetf_PROCESS(l_commonStrings));
+            if jexc != 0 {
+                return 0;
+            }
+            jm_setTouch_1__hZ(l_touchScreenFactory, 1);
+            if jexc != 0 {
+                return 0;
+            }
+        }
+    } else if l_touchScreen == Configuration__sget_TOUCHSCREEN_NOTOUCH() {
+        jm_setTouchScreenType_1__hU(l_touchScreenFactory, jgetf_NOTOUCH(l_touchScreenTypesFactory));
+        if jexc != 0 {
+            return 0;
+        }
+    } else if l_touchScreen == Configuration__sget_TOUCHSCREEN_UNDEFINED() {
+        jm_setTouchScreenType_1__hU(l_touchScreenFactory, jgetf_UNDEFINED(l_touchScreenTypesFactory));
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    return 0;
+}
+

@@ -1,0 +1,197 @@
+// jpackage org.allbinary.logic.visual.transform.info.objectConfig.generator
+// jclass StoreFileGenerator extends TransformInfoObjectConfigGenerator
+// jfield StoreFileGenerator logUtil commonStrings output fileAbPath file
+var StoreFileGenerator__sinit: Int64 = 0;
+function StoreFileGenerator__clinit(): Int64 {
+    if StoreFileGenerator__sinit != 0 {
+        return 0;
+    }
+    StoreFileGenerator__sinit = 1;
+    TransformInfoObjectConfigGenerator__clinit();
+    return 0;
+}
+function StoreFileGenerator__initFields(v_this: Int64): Int64 {
+    StoreFileGenerator__uset_logUtil(v_this, LogUtil__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    StoreFileGenerator__uset_commonStrings(v_this, CommonStrings__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function StoreFileGenerator__init_1(v_this: Int64, p_transformInfoInterface: Int64): Int64 {
+    var l_transformInfoInterface: Int64 = p_transformInfoInterface;
+    TransformInfoObjectConfigGenerator__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    StoreFileGenerator__initFields(v_this);
+    var l_httpTransformInfoInterface: Int64 = l_transformInfoInterface;
+    var l_weblisketSession: Int64 = WeblisketSession__new_2(jm_getPropertiesHashMap_0(l_httpTransformInfoInterface), jm_getPageContext_0(l_httpTransformInfoInterface));
+    if jexc != 0 {
+        return 0;
+    }
+    var l_stringBuffer: Int64 = StringMaker__new_0();
+    if jexc != 0 {
+        return 0;
+    }
+    jm_append_1__hS(l_stringBuffer, URLGLOBALS__s_getWebappPath_0());
+    if jexc != 0 {
+        return 0;
+    }
+    jm_append_1__hS(l_stringBuffer, jm_getStoreName_0(l_weblisketSession));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_append_1__hS(l_stringBuffer, jgetf_SEPARATOR(AbPathData__s_getInstance_0()));
+    if jexc != 0 {
+        return 0;
+    }
+    var l_abPath: Int64 = AbPath__new_2(jm_toString_0(l_stringBuffer), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()));
+    if jexc != 0 {
+        return 0;
+    }
+    var l_fileName: Int64 = jm_get_1__hU(jm_getPropertiesHashMap_0(l_httpTransformInfoInterface), jgetf_FILE(InputOutputTypeData__s_getInstance_0()));
+    if jexc != 0 {
+        return 0;
+    }
+    var l_stringValidationUtil: Int64 = StringValidationUtil__s_getInstance_0();
+    if jexc != 0 {
+        return 0;
+    }
+    if jt(jm_isEmpty_1__hS(l_stringValidationUtil, l_fileName)) {
+        var l_transformInfoHttpStoreInterface: Int64 = l_transformInfoInterface;
+        l_fileName = jm_substring_1__hI(jm_getName_0(l_transformInfoInterface), ji(jm_length_0(jm_getStoreName_0(l_transformInfoHttpStoreInterface)) + 1));
+        if jexc != 0 {
+            return 0;
+        }
+        var l_outputMappingHashMap: Int64 = jm_createHashMap_0(StdUtil__s_getInstance_0());
+        if jexc != 0 {
+            return 0;
+        }
+        jm_put_2__hSS(l_outputMappingHashMap, jgetf_PREVIEW(TransformInfosData__s_getInstance_0()), jr_str(jr_lit("Preview")));
+        if jexc != 0 {
+            return 0;
+        }
+        jm_put_2__hSS(l_outputMappingHashMap, jgetf_SMALL_PREVIEW(TransformInfosData__s_getInstance_0()), jr_str(jr_lit("SmallPreview")));
+        if jexc != 0 {
+            return 0;
+        }
+        jm_put_2__hSS(l_outputMappingHashMap, jgetf_SPACE(CommonSeps__s_getInstance_0()), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()));
+        if jexc != 0 {
+            return 0;
+        }
+        var l_replace: Int64 = Replace__new_1(l_outputMappingHashMap);
+        if jexc != 0 {
+            return 0;
+        }
+        l_fileName = jm_all_1__hS(l_replace, l_fileName);
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    if jt(jm_isEmpty_1__hS(l_stringValidationUtil, l_fileName)) {
+        jthrow(Exception__new_1(jr_str(jr_lit("TransformInfoObjectConfigGenerator FileName Not Specified"))));
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    var l_tempOutput: Int64 = jm_get_1__hS(jm_getPropertiesHashMap_0(l_httpTransformInfoInterface), jgetf_NAME(InputOutputTypeData__s_getInstance_0()));
+    if jexc != 0 {
+        return 0;
+    }
+    if jt(jm_isEmpty_1__hS(l_stringValidationUtil, l_tempOutput)) {
+        l_tempOutput = jgetf_DEFAULT(InputOutputTypeData__s_getInstance_0());
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    StoreFileGenerator__uset_output(v_this, l_tempOutput);
+    if jt(jm_isEmpty_1__hS(l_stringValidationUtil, StoreFileGenerator__uget_output(v_this))) {
+        jthrow(Exception__new_1(jr_str(jr_lit("TransformInfoObjectConfigGenerator Output=extension Not Specified"))));
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    l_stringBuffer = StringMaker__new_0();
+    if jexc != 0 {
+        return 0;
+    }
+    jm_append_1__hS(l_stringBuffer, l_fileName);
+    if jexc != 0 {
+        return 0;
+    }
+    jm_append_1__hS(l_stringBuffer, jgetf_EXTENSION_SEP(AbPathData__s_getInstance_0()));
+    if jexc != 0 {
+        return 0;
+    }
+    jm_append_1__hS(l_stringBuffer, StoreFileGenerator__uget_output(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    l_abPath = AbPath__new_2(jm_toString_0(l_abPath), jm_toString_0(l_stringBuffer));
+    if jexc != 0 {
+        return 0;
+    }
+    StoreFileGenerator__uset_fileAbPath(v_this, l_abPath);
+    StoreFileGenerator__uset_file(v_this, AbFile__s_createAbFileFromAbPath_1__hO(StoreFileGenerator__uget_fileAbPath(v_this)));
+    if jexc != 0 {
+        return 0;
+    }
+    if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()))) {
+        jm_putF_3__hSOS(StoreFileGenerator__uget_logUtil(v_this), jr_concat(jr_str(jr_lit("File: ")), jm_toString_0(StoreFileGenerator__uget_fileAbPath(v_this))), v_this, jgetf_CONSTRUCTOR(StoreFileGenerator__uget_commonStrings(v_this)));
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    return 0;
+}
+function StoreFileGenerator__new_1(p_transformInfoInterface: Int64): Int64 {
+    StoreFileGenerator__clinit();
+    var v_this: Int64 = jnew(jcid_StoreFileGenerator, jsize_StoreFileGenerator);
+    StoreFileGenerator__init_1(v_this, p_transformInfoInterface);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function StoreFileGenerator__m_process_1__pS(v_this: Int64, p_input: Int64): Int64 {
+    var l_input: Int64 = p_input;
+    if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()))) {
+        jm_putF_3__hSOS(StoreFileGenerator__uget_logUtil(v_this), jr_str(jr_lit("Processing")), v_this, jgetf_PROCESS(StoreFileGenerator__uget_commonStrings(v_this)));
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    if jt(jnot(jm_exists_0(StoreFileGenerator__uget_file(v_this)))) {
+        jm_createNewFile_0(StoreFileGenerator__uget_file(v_this));
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    if jt(jm_exists_0(StoreFileGenerator__uget_file(v_this))) {
+        var l_inputStream: Int64 = ByteArrayInputStream__new_1(jm_getBytes_0(l_input));
+        if jexc != 0 {
+            return 0;
+        }
+        jm_write_2__hOO(FileUtil__s_getInstance_0(), l_inputStream, StoreFileGenerator__uget_file(v_this));
+        if jexc != 0 {
+            return 0;
+        }
+    } else {
+        jthrow(Exception__new_1(jr_concat(jr_str(jr_lit("Could Not Create: ")), jm_toString_0(StoreFileGenerator__uget_fileAbPath(v_this)))));
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()))) {
+        jm_putF_3__hSOS(StoreFileGenerator__uget_logUtil(v_this), jr_str(jr_lit("Processed")), v_this, jgetf_PROCESS(StoreFileGenerator__uget_commonStrings(v_this)));
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    return jgetf_EMPTY_STRING(StringUtil__s_getInstance_0());
+}
+

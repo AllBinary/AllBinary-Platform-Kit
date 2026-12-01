@@ -1,0 +1,108 @@
+// jpackage org.allbinary.animation.image.sprite
+// jclass ImageCaptionIndexedAnimationFactory extends Object implements AnimationInterfaceFactoryInterface
+// jfield ImageCaptionIndexedAnimationFactory animationFactoryImageScaleUtil animationFactorySpriteScaleUtil captionImage spriteMovieImage frameWidth frameHeight captionDx captionDy dx dy time soundInterface scaleProperties animationBehaviorFactory
+var ImageCaptionIndexedAnimationFactory__sinit: Int64 = 0;
+function ImageCaptionIndexedAnimationFactory__clinit(): Int64 {
+    if ImageCaptionIndexedAnimationFactory__sinit != 0 {
+        return 0;
+    }
+    ImageCaptionIndexedAnimationFactory__sinit = 1;
+    Object__clinit();
+    return 0;
+}
+function ImageCaptionIndexedAnimationFactory__initFields(v_this: Int64): Int64 {
+    ImageCaptionIndexedAnimationFactory__uset_animationFactoryImageScaleUtil(v_this, AnimationFactoryImageScaleUtil__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    ImageCaptionIndexedAnimationFactory__uset_animationFactorySpriteScaleUtil(v_this, AnimationFactorySpriteScaleUtil__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    ImageCaptionIndexedAnimationFactory__uset_scaleProperties(v_this, ScaleProperties__sget_instance());
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function ImageCaptionIndexedAnimationFactory__init_11(v_this: Int64, p_captionImage: Int64, p_spriteMovieImage: Int64, p_soundInterface: Int64, p_frameWidth: Int64, p_frameHeight: Int64, p_captionDx: Int64, p_captionDy: Int64, p_dx: Int64, p_dy: Int64, p_time: Int64, p_animationBehaviorFactory: Int64): Int64 {
+    var l_captionImage: Int64 = p_captionImage;
+    var l_spriteMovieImage: Int64 = p_spriteMovieImage;
+    var l_soundInterface: Int64 = p_soundInterface;
+    var l_frameWidth: Int64 = p_frameWidth;
+    var l_frameHeight: Int64 = p_frameHeight;
+    var l_captionDx: Int64 = p_captionDx;
+    var l_captionDy: Int64 = p_captionDy;
+    var l_dx: Int64 = p_dx;
+    var l_dy: Int64 = p_dy;
+    var l_time: Int64 = p_time;
+    var l_animationBehaviorFactory: Int64 = p_animationBehaviorFactory;
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    ImageCaptionIndexedAnimationFactory__initFields(v_this);
+    if l_animationBehaviorFactory == AnimationBehaviorFactory__s_getInstance_0() {
+        ForcedLogUtil__s_log_2__hSO(jr_str(jr_lit("Using default AnimationBehaviorFactory with IndexedAnimationFactory")), v_this);
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    ImageCaptionIndexedAnimationFactory__uset_captionImage(v_this, l_captionImage);
+    ImageCaptionIndexedAnimationFactory__uset_spriteMovieImage(v_this, l_spriteMovieImage);
+    ImageCaptionIndexedAnimationFactory__uset_frameWidth(v_this, l_frameWidth);
+    ImageCaptionIndexedAnimationFactory__uset_frameHeight(v_this, l_frameHeight);
+    ImageCaptionIndexedAnimationFactory__uset_captionDx(v_this, l_captionDx);
+    ImageCaptionIndexedAnimationFactory__uset_captionDy(v_this, l_captionDy);
+    ImageCaptionIndexedAnimationFactory__uset_dx(v_this, l_dx);
+    ImageCaptionIndexedAnimationFactory__uset_dy(v_this, l_dy);
+    ImageCaptionIndexedAnimationFactory__uset_time(v_this, l_time);
+    ImageCaptionIndexedAnimationFactory__uset_soundInterface(v_this, l_soundInterface);
+    ImageCaptionIndexedAnimationFactory__uset_animationBehaviorFactory(v_this, l_animationBehaviorFactory);
+    return 0;
+}
+function ImageCaptionIndexedAnimationFactory__new_11(p_captionImage: Int64, p_spriteMovieImage: Int64, p_soundInterface: Int64, p_frameWidth: Int64, p_frameHeight: Int64, p_captionDx: Int64, p_captionDy: Int64, p_dx: Int64, p_dy: Int64, p_time: Int64, p_animationBehaviorFactory: Int64): Int64 {
+    ImageCaptionIndexedAnimationFactory__clinit();
+    var v_this: Int64 = jnew(jcid_ImageCaptionIndexedAnimationFactory, jsize_ImageCaptionIndexedAnimationFactory);
+    ImageCaptionIndexedAnimationFactory__init_11(v_this, p_captionImage, p_spriteMovieImage, p_soundInterface, p_frameWidth, p_frameHeight, p_captionDx, p_captionDy, p_dx, p_dy, p_time, p_animationBehaviorFactory);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function ImageCaptionIndexedAnimationFactory__m_getInstance_1__pI(v_this: Int64, p_instanceId: Int64): Int64 {
+    var l_instanceId: Int64 = p_instanceId;
+    var l_scaledImage: Int64 = jm_createImage_5__hOIIII(ImageCaptionIndexedAnimationFactory__uget_animationFactoryImageScaleUtil(v_this), ImageCaptionIndexedAnimationFactory__uget_captionImage(v_this), jm_getWidth_0(ImageCaptionIndexedAnimationFactory__uget_captionImage(v_this)), jm_getHeight_0(ImageCaptionIndexedAnimationFactory__uget_captionImage(v_this)), jgetf_scaleWidth(ImageCaptionIndexedAnimationFactory__uget_scaleProperties(v_this)), jgetf_scaleHeight(ImageCaptionIndexedAnimationFactory__uget_scaleProperties(v_this)));
+    if jexc != 0 {
+        return 0;
+    }
+    var l_animationInterface: Int64 = ImageAnimation__new_2(l_scaledImage, jm_getOrCreateInstance_0(ImageCaptionIndexedAnimationFactory__uget_animationBehaviorFactory(v_this)));
+    if jexc != 0 {
+        return 0;
+    }
+    var l_sprite: Int64 = jm_createImage_5__hOIIII(ImageCaptionIndexedAnimationFactory__uget_animationFactorySpriteScaleUtil(v_this), ImageCaptionIndexedAnimationFactory__uget_spriteMovieImage(v_this), ImageCaptionIndexedAnimationFactory__uget_frameWidth(v_this), ImageCaptionIndexedAnimationFactory__uget_frameHeight(v_this), jgetf_scaleWidth(ImageCaptionIndexedAnimationFactory__uget_scaleProperties(v_this)), jgetf_scaleHeight(ImageCaptionIndexedAnimationFactory__uget_scaleProperties(v_this)));
+    if jexc != 0 {
+        return 0;
+    }
+    var l_movieIndexedAnimationInterface: Int64 = SpriteIndexedAnimation__new_4(l_sprite, ImageCaptionIndexedAnimationFactory__uget_spriteMovieImage(v_this), jgetf_ZERO_ARRAY(BasicColorUtil__s_getInstance_0()), jm_getOrCreateInstance_0(ImageCaptionIndexedAnimationFactory__uget_animationBehaviorFactory(v_this)));
+    if jexc != 0 {
+        return 0;
+    }
+    var l_player: Int64 = jm_getPlayerP_0(ImageCaptionIndexedAnimationFactory__uget_soundInterface(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    if l_player == 0 {
+        jthrow(Exception__new_1(jr_str(jr_lit("Sound Was not Initialized"))));
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    return CaptionIndexedAnimation__new_9(l_animationInterface, l_movieIndexedAnimationInterface, l_player, ImageCaptionIndexedAnimationFactory__uget_captionDx(v_this), ImageCaptionIndexedAnimationFactory__uget_captionDy(v_this), ImageCaptionIndexedAnimationFactory__uget_dx(v_this), ImageCaptionIndexedAnimationFactory__uget_dy(v_this), ImageCaptionIndexedAnimationFactory__uget_time(v_this), jm_getOrCreateInstance_0(ImageCaptionIndexedAnimationFactory__uget_animationBehaviorFactory(v_this)));
+}
+function ImageCaptionIndexedAnimationFactory__m_setInitialScale_1__pO(v_this: Int64, p_scaleProperties: Int64): Int64 {
+    var l_scaleProperties: Int64 = p_scaleProperties;
+    ImageCaptionIndexedAnimationFactory__uset_scaleProperties(v_this, l_scaleProperties);
+    return 0;
+}
+

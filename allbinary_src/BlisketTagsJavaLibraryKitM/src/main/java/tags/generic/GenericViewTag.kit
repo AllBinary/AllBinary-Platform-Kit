@@ -1,0 +1,61 @@
+// jpackage tags.generic
+// jclass GenericViewTag extends TransformTag
+// jfield GenericViewTag logUtil output file
+var GenericViewTag__sinit: Int64 = 0;
+function GenericViewTag__clinit(): Int64 {
+    if GenericViewTag__sinit != 0 {
+        return 0;
+    }
+    GenericViewTag__sinit = 1;
+    TransformTag__clinit();
+    return 0;
+}
+function GenericViewTag__initFields(v_this: Int64): Int64 {
+    GenericViewTag__uset_logUtil(v_this, LogUtil__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function GenericViewTag__init_0(v_this: Int64): Int64 {
+    TransformTag__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    GenericViewTag__initFields(v_this);
+    if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_JSPTAG(LogConfigTypeFactory__s_getInstance_0()))) {
+        jm_putF_3__hSOS(GenericViewTag__uget_logUtil(v_this), jgetf_START(GenericViewTag__uget_commonStrings(v_this)), v_this, jgetf_CONSTRUCTOR(GenericViewTag__uget_commonStrings(v_this)));
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    return 0;
+}
+function GenericViewTag__new_0(): Int64 {
+    GenericViewTag__clinit();
+    var v_this: Int64 = jnew(jcid_GenericViewTag, jsize_GenericViewTag);
+    GenericViewTag__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function GenericViewTag__m_setOutput_1__pS(v_this: Int64, p_value: Int64): Int64 {
+    var l_value: Int64 = p_value;
+    GenericViewTag__uset_output(v_this, l_value);
+    jm_put_2__hSS(jm_getPropertiesHashMap_0(v_this), jgetf_NAME(InputOutputTypeData__s_getInstance_0()), GenericViewTag__uget_output(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function GenericViewTag__m_setFile_1__pS(v_this: Int64, p_value: Int64): Int64 {
+    var l_value: Int64 = p_value;
+    GenericViewTag__uset_file(v_this, l_value);
+    jm_put_2__hUS(jm_getPropertiesHashMap_0(v_this), jgetf_FILE(InputOutputTypeData__s_getInstance_0()), GenericViewTag__uget_file(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+

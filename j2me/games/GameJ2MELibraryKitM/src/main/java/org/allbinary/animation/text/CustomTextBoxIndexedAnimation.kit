@@ -1,0 +1,137 @@
+// jpackage org.allbinary.animation.text
+// jclass CustomTextBoxIndexedAnimation extends IndexedAnimation implements RawKeyEventListener UpdateMyFontInterface TextInterface
+// jfield CustomTextBoxIndexedAnimation customTextBox lastText hasChanged textChangeListener
+var CustomTextBoxIndexedAnimation__sinit: Int64 = 0;
+function CustomTextBoxIndexedAnimation__clinit(): Int64 {
+    if CustomTextBoxIndexedAnimation__sinit != 0 {
+        return 0;
+    }
+    CustomTextBoxIndexedAnimation__sinit = 1;
+    IndexedAnimation__clinit();
+    return 0;
+}
+function CustomTextBoxIndexedAnimation__initFields(v_this: Int64): Int64 {
+    CustomTextBoxIndexedAnimation__uset_lastText(v_this, jgetf_INIT_STRING(StringUtil__s_getInstance_0()));
+    if jexc != 0 {
+        return 0;
+    }
+    CustomTextBoxIndexedAnimation__uset_hasChanged(v_this, 1);
+    if jexc != 0 {
+        return 0;
+    }
+    CustomTextBoxIndexedAnimation__uset_textChangeListener(v_this, TextChangeListener__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function CustomTextBoxIndexedAnimation__init_1(v_this: Int64, p_customTextBox: Int64): Int64 {
+    var l_customTextBox: Int64 = p_customTextBox;
+    IndexedAnimation__init_1(v_this, AnimationBehavior__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    CustomTextBoxIndexedAnimation__initFields(v_this);
+    CustomTextBoxIndexedAnimation__uset_customTextBox(v_this, l_customTextBox);
+    return 0;
+}
+function CustomTextBoxIndexedAnimation__new_1(p_customTextBox: Int64): Int64 {
+    CustomTextBoxIndexedAnimation__clinit();
+    var v_this: Int64 = jnew(jcid_CustomTextBoxIndexedAnimation, jsize_CustomTextBoxIndexedAnimation);
+    CustomTextBoxIndexedAnimation__init_1(v_this, p_customTextBox);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function CustomTextBoxIndexedAnimation__m_setBasicColorP_1__pO(v_this: Int64, p_basicColor: Int64): Int64 {
+    var l_basicColor: Int64 = p_basicColor;
+    jm_setForegroundBasicColorP_1__hO(jm_getTextFieldItem_0(CustomTextBoxIndexedAnimation__uget_customTextBox(v_this)), l_basicColor);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function CustomTextBoxIndexedAnimation__m_setBackgroundBasicColorP_1__pO(v_this: Int64, p_basicColor: Int64): Int64 {
+    var l_basicColor: Int64 = p_basicColor;
+    jm_setBackgroundBasicColorP_1__hO(jm_getTextFieldItem_0(CustomTextBoxIndexedAnimation__uget_customTextBox(v_this)), l_basicColor);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function CustomTextBoxIndexedAnimation__m_setTextWithOnMeasure_2__pSO(v_this: Int64, p_text: Int64, p_textChangeListener: Int64): Int64 {
+    var l_text: Int64 = p_text;
+    var l_textChangeListener: Int64 = p_textChangeListener;
+    jm_setText_1__hS(v_this, l_text);
+    if jexc != 0 {
+        return 0;
+    }
+    CustomTextBoxIndexedAnimation__uset_textChangeListener(v_this, l_textChangeListener);
+    return 0;
+}
+function CustomTextBoxIndexedAnimation__m_updateMeasurement_1__pO(v_this: Int64, p_graphics: Int64): Int64 {
+    var l_graphics: Int64 = p_graphics;
+    var l_font: Int64 = jm_getFont_0(l_graphics);
+    if jexc != 0 {
+        return 0;
+    }
+    jm_onMeasure_0(CustomTextBoxIndexedAnimation__uget_textChangeListener(v_this));
+    if jexc != 0 {
+        return 0;
+    }
+    CustomTextBoxIndexedAnimation__uset_textChangeListener(v_this, TextChangeListener__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function CustomTextBoxIndexedAnimation__m_setText_1__pS(v_this: Int64, p_text: Int64): Int64 {
+    var l_text: Int64 = p_text;
+    if CustomTextBoxIndexedAnimation__uget_lastText(v_this) != l_text {
+        CustomTextBoxIndexedAnimation__uset_hasChanged(v_this, 1);
+        CustomTextBoxIndexedAnimation__uset_lastText(v_this, l_text);
+        jm_setString_1__hS(jm_getTextFieldItem_0(CustomTextBoxIndexedAnimation__uget_customTextBox(v_this)), l_text);
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    return 0;
+}
+function CustomTextBoxIndexedAnimation__m_getText_0(v_this: Int64): Int64 {
+    return jm_getString_0(jm_getTextFieldItem_0(CustomTextBoxIndexedAnimation__uget_customTextBox(v_this)));
+}
+function CustomTextBoxIndexedAnimation__m_onEventRaw_3__pIIZ(v_this: Int64, p_keyCode: Int64, p_deviceId: Int64, p_repeated: Int64): Int64 {
+    var l_keyCode: Int64 = p_keyCode;
+    var l_deviceId: Int64 = p_deviceId;
+    var l_repeated: Int64 = p_repeated;
+    jm_onEventRaw_3__hIIZ(CustomTextBoxIndexedAnimation__uget_customTextBox(v_this), l_keyCode, l_deviceId, l_repeated);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function CustomTextBoxIndexedAnimation__m_getFontHeight_0(v_this: Int64): Int64 {
+    return jm_getFontHeight_0(jm_getTextFieldItem_0(CustomTextBoxIndexedAnimation__uget_customTextBox(v_this)));
+}
+function CustomTextBoxIndexedAnimation__m_paintXY_3__pOII(v_this: Int64, p_graphics: Int64, p_x: Int64, p_y: Int64): Int64 {
+    var l_graphics: Int64 = p_graphics;
+    var l_x: Int64 = p_x;
+    var l_y: Int64 = p_y;
+    jm_paintXY_3__hOII(CustomTextBoxIndexedAnimation__uget_customTextBox(v_this), l_graphics, l_x, l_y);
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function CustomTextBoxIndexedAnimation__m_paintThreedXYZ_4__pOIII(v_this: Int64, p_graphics: Int64, p_x: Int64, p_y: Int64, p_z: Int64): Int64 {
+    var l_graphics: Int64 = p_graphics;
+    var l_x: Int64 = p_x;
+    var l_y: Int64 = p_y;
+    var l_z: Int64 = p_z;
+    return 0;
+}
+function CustomTextBoxIndexedAnimation__m_getWidth_0(v_this: Int64): Int64 {
+    return IndexedAnimation__m_getWidth_0(v_this);
+}
+

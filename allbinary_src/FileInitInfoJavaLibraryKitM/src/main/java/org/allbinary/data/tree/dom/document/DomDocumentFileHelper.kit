@@ -1,0 +1,121 @@
+// jpackage org.allbinary.data.tree.dom.document
+// jclass DomDocumentFileHelper extends Object
+var DomDocumentFileHelper__sinit: Int64 = 0;
+function DomDocumentFileHelper__clinit(): Int64 {
+    if DomDocumentFileHelper__sinit != 0 {
+        return 0;
+    }
+    DomDocumentFileHelper__sinit = 1;
+    Object__clinit();
+    return 0;
+}
+function DomDocumentFileHelper__initFields(v_this: Int64): Int64 {
+    return 0;
+}
+function DomDocumentFileHelper__init_0(v_this: Int64): Int64 {
+    Object__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    DomDocumentFileHelper__initFields(v_this);
+    return 0;
+}
+function DomDocumentFileHelper__new_0(): Int64 {
+    DomDocumentFileHelper__clinit();
+    var v_this: Int64 = jnew(jcid_DomDocumentFileHelper, jsize_DomDocumentFileHelper);
+    DomDocumentFileHelper__init_0(v_this);
+    if jexc != 0 {
+        return 0;
+    }
+    return v_this;
+}
+function DomDocumentFileHelper__s_createDocument_1__pO(p_xmlFile: Int64): Int64 {
+    DomDocumentFileHelper__clinit();
+    var l_xmlFile: Int64 = p_xmlFile;
+    while true {
+        return DomDocumentHelper__s_create_1__hU(AbFileInputStream__s_createFromAbFile_1__hO(l_xmlFile));
+    }
+    if jexc != 0 && jr_catch(jcid_Exception) {
+        var l_e: Int64 = jexc;
+        jexc = 0;
+        jthrow(l_e);
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function DomDocumentFileHelper__s_save_2__pOO(p_file: Int64, p_document: Int64): Int64 {
+    DomDocumentFileHelper__clinit();
+    var l_file: Int64 = p_file;
+    var l_document: Int64 = p_document;
+    var l_dataOutputStream: Int64 = 0;
+    while true {
+        var l_copyTransformerFactory: Int64 = TransformerFactory__s_newInstance_0();
+        if jexc != 0 {
+            break;
+        }
+        var l_copyTransformer: Int64 = jm_newTransformer_0(l_copyTransformerFactory);
+        if jexc != 0 {
+            break;
+        }
+        var l_domSource: Int64 = DOMSource__new_1(l_document);
+        if jexc != 0 {
+            break;
+        }
+        if jt(jm_isFile_0(l_file)) {
+            jm_delete_0(l_file);
+            if jexc != 0 {
+                break;
+            }
+        }
+        jm_createNewFile_0(l_file);
+        if jexc != 0 {
+            break;
+        }
+        l_dataOutputStream = jm_getInstanceForAbFile_1__hO(DataOutputStreamFactory__s_getInstance_0(), l_file);
+        if jexc != 0 {
+            break;
+        }
+        var l_streamResult: Int64 = StreamResult__new_1(l_dataOutputStream);
+        if jexc != 0 {
+            break;
+        }
+        jm_transform_2__hOO(l_copyTransformer, l_domSource, l_streamResult);
+        if jexc != 0 {
+            break;
+        }
+        jm_flush_0(l_dataOutputStream);
+        if jexc != 0 {
+            break;
+        }
+        break;
+    }
+    if jexc != 0 && jr_catch(jcid_Exception) {
+        var l_e: Int64 = jexc;
+        jexc = 0;
+        jthrow(l_e);
+        if jexc != 0 {
+            return 0;
+        }
+    }
+    {
+        var v_jsave_N70172: Int64 = jexc;
+        jexc = 0;
+        jm_close_1__hO(StreamUtil__s_getInstance_0(), l_dataOutputStream);
+        if jexc != 0 {
+            return 0;
+        }
+        if jexc == 0 {
+            jexc = v_jsave_N70172;
+        }
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+
