@@ -1,6 +1,9 @@
 #!/usr/bin/env bash
 
-# Checks the Kit (kitlang) files the Kit converter generated. The files are the Goose converter's output translated to Kit,
+# Own converter and runtime (2026-12): the Kit files now come from the Kit converter's own XSL (converter/kit),
+# not from the Goose output translated as said below, and the runtime class files in workkit J2SEForKitLibraryKitM are
+# Kit source (the Goose route that first made them is retired: planned_language_build/kit/retired_goose_route).
+# Checks the Kit (kitlang) files the Kit converter generated. The files were once the Goose converter's output translated to Kit,
 # so a project is one program like Goose: the runtime (allbinary_kit.h, allbinary_java.kit and the class files), the Kit
 # of the dependencies (META-INF/kit/src of their jars) and this project are one tree (KitProgramGenerator reads the
 # folders in that order, a later file replacing an earlier one of the same path, as a cp -R of them would; nothing is
@@ -12,8 +15,11 @@
 # - kitc (the Kit compiler, built in WSL Ubuntu by planned_language_build/kit/install_kitc_wsl.sh) parses and type checks
 #   the program (an unknown name, a wrong argument count, a Bool where an Int64 is wanted ... fail), writes C and compiles
 #   and links it with gcc (an incompatible pointer, an implicit or undefined function fails),
-# - the program runs: every static initializer (an exception nothing caught or a runtime error fails).
-# kitc and the program run in WSL (wsl.exe -d Ubuntu-24.04, kit_wsl_check.sh); the generator runs here (Windows Java).
+# - the program runs: every static initializer (an exception nothing caught or a runtime error fails). Tier 3 (-clinits):
+#   every static initializer of the program runs in class order; one that leaves a Java exception is reported ("Kit static
+#   initializer X left exception E") and reset, and the final "Kit static initializers run: N (K left an exception)" line
+#   is required (kitc.log); a kitc/gcc error, a runtime error or a nonzero exit fails.
+# kitc and the program run in WSL (wsl.exe -d Ubuntu-26.04, kit_wsl_check.sh); the generator runs here (Windows Java).
 # This project's sources are written to <output>/src.
 # Arguments: source_dir output_dir object_dir dependency_dir runtime_dir compiler "flags" artifactId fail_on_error
 
@@ -35,7 +41,7 @@ fail_on_error="${9:-true}"
 generator="G:/mnt/bc/mydev/work/allbinary_src/JavaAsXmlToLanguageLibraryM/src/main/java/org/allbinary/converter/kit/KitProgramGenerator.java"
 wsl_check="/mnt/g/mnt/bc/mydev/work/allbinary_src/JavaAsXmlToLanguageLibraryM/planned_language_build/kit/kit_wsl_check.sh"
 wsl="/cygdrive/c/Windows/System32/wsl.exe"
-distribution="${KIT_WSL_DISTRIBUTION:-Ubuntu-24.04}"
+distribution="${KIT_WSL_DISTRIBUTION:-Ubuntu-26.04}"
 
 if [ ! -d "$source_dir" ]; then
     echo "No Kit sources: $source_dir"
@@ -109,7 +115,7 @@ if [ -d "$dependency_dir/modules" ]; then
 fi
 folders+=("$(cygpath -m "$source_dir")")
 
-generated="$(java "$generator" "-program=$(cygpath -m "$object_dir/jprogram.kit")" -clinits "${folders[@]}")" || { echo "$generated"; exit 1; }
+generated="$(java -Xmx2g "$generator" "-program=$(cygpath -m "$object_dir/jprogram.kit")" -clinits "${folders[@]}")" || { echo "$generated"; exit 1; }
 echo "$generated" | grep -v '^Kit program: same name interface'
 cp "$runtime_dir/allbinary_kit.h" "$object_dir/allbinary_kit.h"
 # The classes the program has, so an optional dependency adder adds only classes no file defines
