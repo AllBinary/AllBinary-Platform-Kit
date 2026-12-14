@@ -44,7 +44,7 @@ function ByteUtil__new_0(): Int64 {
     }
     return v_this;
 }
-function ByteUtil__m_xor_2__pAI(v_this: Int64, p_array: Int64, p_mask: Int64): Int64 {
+function ByteUtil__m_xor_2__pAI__xbyteA_byte(v_this: Int64, p_array: Int64, p_mask: Int64): Int64 {
     var l_array: Int64 = p_array;
     var l_mask: Int64 = p_mask;
     var l_bytes: Int64 = jr_newArray(jr_alen(l_array));
@@ -70,7 +70,7 @@ function ByteUtil__m_xor_2__pAI(v_this: Int64, p_array: Int64, p_mask: Int64): I
     }
     return l_bytes;
 }
-function ByteUtil__m_not_1__pA(v_this: Int64, p_array: Int64): Int64 {
+function ByteUtil__m_not_1__pA__xbyteA(v_this: Int64, p_array: Int64): Int64 {
     var l_array: Int64 = p_array;
     var l_bytes: Int64 = jr_newArray(jr_alen(l_array));
     if jexc != 0 {
@@ -90,7 +90,7 @@ function ByteUtil__m_not_1__pA(v_this: Int64, p_array: Int64): Int64 {
     }
     return l_bytes;
 }
-function ByteUtil__m_xorByte_2__pAI(v_this: Int64, p_array: Int64, p_index: Int64): Int64 {
+function ByteUtil__m_xorByte_2__pAI__xbyteA_int(v_this: Int64, p_array: Int64, p_index: Int64): Int64 {
     var l_array: Int64 = p_array;
     var l_index: Int64 = p_index;
     var l_mask: Int64 = 0;
@@ -118,9 +118,9 @@ function ByteUtil__m_xorByte_2__pAI(v_this: Int64, p_array: Int64, p_index: Int6
     if l_index == 7 {
         l_mask = jr_i8((-127));
     }
-    return jm_xor_2__hAI(v_this, l_array, l_mask);
+    return jm_xor_2__hAI__xbyteA_byte(v_this, l_array, l_mask);
 }
-function ByteUtil__m_compare_2__pAA(v_this: Int64, p_newByteArray: Int64, p_oldByteArray: Int64): Int64 {
+function ByteUtil__m_compare_2__pAA__xbyteA_byteA(v_this: Int64, p_newByteArray: Int64, p_oldByteArray: Int64): Int64 {
     var l_newByteArray: Int64 = p_newByteArray;
     var l_oldByteArray: Int64 = p_oldByteArray;
     if jr_alen(l_newByteArray) != jr_alen(l_oldByteArray) {
@@ -149,7 +149,7 @@ function ByteUtil__m_compare_2__pAA(v_this: Int64, p_newByteArray: Int64, p_oldB
     }
     return 1;
 }
-function ByteUtil__m_compareWithStats_4__pAIAA(v_this: Int64, p_newByteArray: Int64, p_newSize: Int64, p_oldByteArray: Int64, p_stats: Int64): Int64 {
+function ByteUtil__m_compareWithStats_4__pAIAA__xbyteA_int_byteA_intA(v_this: Int64, p_newByteArray: Int64, p_newSize: Int64, p_oldByteArray: Int64, p_stats: Int64): Int64 {
     var l_newByteArray: Int64 = p_newByteArray;
     var l_newSize: Int64 = p_newSize;
     var l_oldByteArray: Int64 = p_oldByteArray;

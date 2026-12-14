@@ -78,12 +78,12 @@ function InputToGameKeyMapping__new_0(): Int64 {
 function InputToGameKeyMapping__m_clear_0(v_this: Int64): Int64 {
     {
         var l_index: Int64 = ji(jr_alen(InputToGameKeyMapping__uget_platformToGameKeyMapping(v_this)) - 1);
-        var v_jfirst_N75509: Bool = true;
+        var v_jfirst_N81598: Bool = true;
         while true {
-            if !v_jfirst_N75509 {
+            if !v_jfirst_N81598 {
                 l_index = ji(l_index - 1);
             }
-            v_jfirst_N75509 = false;
+            v_jfirst_N81598 = false;
             if !jk_ge(l_index, 0) {
                 break;
             }
@@ -109,16 +109,16 @@ function InputToGameKeyMapping__m_removeAll_0(v_this: Int64): Int64 {
     }
     return 0;
 }
-function InputToGameKeyMapping__m_addMapping_1__pO(v_this: Int64, p_inputToGameKeyMapping: Int64): Int64 {
+function InputToGameKeyMapping__m_addMapping_1__pO__xInputToGameKeyMapping(v_this: Int64, p_inputToGameKeyMapping: Int64): Int64 {
     var l_inputToGameKeyMapping: Int64 = p_inputToGameKeyMapping;
     {
         var l_index: Int64 = ji(jm_getMaxMappable_0(l_inputToGameKeyMapping) - 1);
-        var v_jfirst_N75745: Bool = true;
+        var v_jfirst_N81834: Bool = true;
         while true {
-            if !v_jfirst_N75745 {
+            if !v_jfirst_N81834 {
                 l_index = ji(l_index - 1);
             }
-            v_jfirst_N75745 = false;
+            v_jfirst_N81834 = false;
             if !jk_ge(l_index, 0) {
                 break;
             }
@@ -127,7 +127,7 @@ function InputToGameKeyMapping__m_addMapping_1__pO(v_this: Int64, p_inputToGameK
                 break;
             }
             if l_input != jgetf_NONE(InputToGameKeyMapping__uget_gameKeyFactory(v_this)) {
-                jm_addAll_2__hOU(v_this, l_input, jm_getMappedInput_1__hO(l_inputToGameKeyMapping, l_input));
+                jm_addAll_2__hOU(v_this, l_input, jm_getMappedInput_1__hO__xInput(l_inputToGameKeyMapping, l_input));
                 if jexc != 0 {
                     break;
                 }
@@ -139,17 +139,17 @@ function InputToGameKeyMapping__m_addMapping_1__pO(v_this: Int64, p_inputToGameK
     }
     return 0;
 }
-function InputToGameKeyMapping__m_addAll_2__pOO(v_this: Int64, p_input: Int64, p_list: Int64): Int64 {
+function InputToGameKeyMapping__m_addAll_2__pOO__xInput_BasicArrayList(v_this: Int64, p_input: Int64, p_list: Int64): Int64 {
     var l_input: Int64 = p_input;
     var l_list: Int64 = p_list;
     {
         var l_index: Int64 = ji(jm_size_0(l_list) - 1);
-        var v_jfirst_N76064: Bool = true;
+        var v_jfirst_N82153: Bool = true;
         while true {
-            if !v_jfirst_N76064 {
+            if !v_jfirst_N82153 {
                 l_index = ji(l_index - 1);
             }
-            v_jfirst_N76064 = false;
+            v_jfirst_N82153 = false;
             if !jk_ge(l_index, 0) {
                 break;
             }
@@ -157,7 +157,7 @@ function InputToGameKeyMapping__m_addAll_2__pOO(v_this: Int64, p_input: Int64, p
             if jexc != 0 {
                 break;
             }
-            jm_add_2__hOO(v_this, l_input, l_mappedToInput);
+            jm_add_2__hOO__xInput_Input(v_this, l_input, l_mappedToInput);
             if jexc != 0 {
                 break;
             }
@@ -168,27 +168,27 @@ function InputToGameKeyMapping__m_addAll_2__pOO(v_this: Int64, p_input: Int64, p
     }
     return 0;
 }
-function InputToGameKeyMapping__m_add_2__pOO(v_this: Int64, p_input: Int64, p_mappedToInput: Int64): Int64 {
+function InputToGameKeyMapping__m_add_2__pOO__xInput_Input(v_this: Int64, p_input: Int64, p_mappedToInput: Int64): Int64 {
     var l_input: Int64 = p_input;
     var l_mappedToInput: Int64 = p_mappedToInput;
-    InputMapping__m_add_2__hOO(v_this, l_input, l_mappedToInput);
+    InputMapping__m_add_2__hOO__xInput_Input(v_this, l_input, l_mappedToInput);
     if jexc != 0 {
         return 0;
     }
-    jm_set_2__hOO(v_this, l_input, l_mappedToInput);
+    jm_set_2__hOO__xInput_Input(v_this, l_input, l_mappedToInput);
     if jexc != 0 {
         return 0;
     }
     return 0;
 }
-function InputToGameKeyMapping__m_remove_2__pOO(v_this: Int64, p_input: Int64, p_mappedToInput: Int64): Int64 {
+function InputToGameKeyMapping__m_remove_2__pOO__xInput_Input(v_this: Int64, p_input: Int64, p_mappedToInput: Int64): Int64 {
     var l_input: Int64 = p_input;
     var l_mappedToInput: Int64 = p_mappedToInput;
-    jm_putF_3__hSOS(InputToGameKeyMapping__uget_logUtil(v_this), jm_toString_0(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), jgetf_START_LABEL(CommonLabels__s_getInstance_0())), jm_toString_1__hO(StringUtil__s_getInstance_0(), l_input)), jr_str(jr_lit(" == "))), jm_toString_1__hO(StringUtil__s_getInstance_0(), l_mappedToInput))), v_this, jr_str(jr_lit("InputToGameKeyMapping::remove")));
+    jm_putF_3__hSOS(InputToGameKeyMapping__uget_logUtil(v_this), jm_toString_0(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), jgetf_START_LABEL(CommonLabels__s_getInstance_0())), jm_toString_1__hO__xInput(StringUtil__s_getInstance_0(), l_input)), jr_str(jr_lit(" == "))), jm_toString_1__hO__xInput(StringUtil__s_getInstance_0(), l_mappedToInput))), v_this, jr_str(jr_lit("InputToGameKeyMapping::remove")));
     if jexc != 0 {
         return 0;
     }
-    InputMapping__m_remove_2__hOO(v_this, l_input, l_mappedToInput);
+    InputMapping__m_remove_2__hOO__xInput_Input(v_this, l_input, l_mappedToInput);
     if jexc != 0 {
         return 0;
     }
@@ -198,7 +198,7 @@ function InputToGameKeyMapping__m_remove_2__pOO(v_this: Int64, p_input: Int64, p
     }
     return 0;
 }
-function InputToGameKeyMapping__m_set_2__pOO(v_this: Int64, p_input: Int64, p_mappedToInput: Int64): Int64 {
+function InputToGameKeyMapping__m_set_2__pOO__xInput_Input(v_this: Int64, p_input: Int64, p_mappedToInput: Int64): Int64 {
     var l_input: Int64 = p_input;
     var l_mappedToInput: Int64 = p_mappedToInput;
     var l_id: Int64 = jm_getId_0(l_mappedToInput);
@@ -228,12 +228,12 @@ function InputToGameKeyMapping__m_getReverseInstance_1__pI(v_this: Int64, p_id: 
     }
     {
         var l_index: Int64 = 0;
-        var v_jfirst_N77178: Bool = true;
+        var v_jfirst_N83267: Bool = true;
         while true {
-            if !v_jfirst_N77178 {
+            if !v_jfirst_N83267 {
                 l_index = ji(l_index + 1);
             }
-            v_jfirst_N77178 = false;
+            v_jfirst_N83267 = false;
             if !(l_index < jr_alen(InputToGameKeyMapping__uget_platformToGameKeyMapping(v_this))) {
                 break;
             }
@@ -243,7 +243,7 @@ function InputToGameKeyMapping__m_getReverseInstance_1__pI(v_this: Int64, p_id: 
                     break;
                 }
                 if l_input != 0 {
-                    jm_add_1__hO(l_list, l_input);
+                    jm_add_1__hO__xInput(l_list, l_input);
                     if jexc != 0 {
                         break;
                     }
@@ -256,7 +256,7 @@ function InputToGameKeyMapping__m_getReverseInstance_1__pI(v_this: Int64, p_id: 
     }
     return l_list;
 }
-function InputToGameKeyMapping__m_initGameKey_2__pOO(v_this: Int64, p_canvas: Int64, p_gameKey: Int64): Int64 {
+function InputToGameKeyMapping__m_initGameKey_2__pOO__xCanvas_GameKey(v_this: Int64, p_canvas: Int64, p_gameKey: Int64): Int64 {
     var l_canvas: Int64 = p_canvas;
     var l_gameKey: Int64 = p_gameKey;
     var l_key: Int64 = jm_getKeyCode_1__hI(l_canvas, jm_getId_0(l_gameKey));
@@ -283,15 +283,15 @@ function InputToGameKeyMapping__m_initGameKey_2__pOO(v_this: Int64, p_canvas: In
     }
     return 0;
 }
-function InputToGameKeyMapping__m_getSmallestCanvasGameKeyCode_1__pO(v_this: Int64, p_canvas: Int64): Int64 {
+function InputToGameKeyMapping__m_getSmallestCanvasGameKeyCode_1__pO__xCanvas(v_this: Int64, p_canvas: Int64): Int64 {
     var l_canvas: Int64 = p_canvas;
     var l_nextKey: Int64 = 0;
     var l_smallestKey: Int64 = 0;
     {
         var l_index: Int64 = jr_alen(InputToGameKeyMapping__uget_mappedGameKeys(v_this));
-        var v_jfirst_N78087: Bool = true;
+        var v_jfirst_N84176: Bool = true;
         while true {
-            v_jfirst_N78087 = false;
+            v_jfirst_N84176 = false;
             if !jk_ge(jr_predec(&l_index), 0) {
                 break;
             }
@@ -309,14 +309,14 @@ function InputToGameKeyMapping__m_getSmallestCanvasGameKeyCode_1__pO(v_this: Int
     }
     return l_smallestKey;
 }
-function InputToGameKeyMapping__m_init_1__pO(v_this: Int64, p_canvas: Int64): Int64 {
+function InputToGameKeyMapping__m_init_1__pO__xCanvas(v_this: Int64, p_canvas: Int64): Int64 {
     var l_canvas: Int64 = p_canvas;
     while true {
         var l_negativePlatformToGameKeyMapping: Int64 = jr_newArray(0);
         if jexc != 0 {
             break;
         }
-        var l_smallestKey: Int64 = jm_getSmallestCanvasGameKeyCode_1__hO(v_this, l_canvas);
+        var l_smallestKey: Int64 = jm_getSmallestCanvasGameKeyCode_1__hO__xCanvas(v_this, l_canvas);
         if jexc != 0 {
             break;
         }
@@ -331,9 +331,9 @@ function InputToGameKeyMapping__m_init_1__pO(v_this: Int64, p_canvas: Int64): In
             }
             {
                 var l_index: Int64 = jr_alen(l_negativePlatformToGameKeyMapping);
-                var v_jfirst_N78612: Bool = true;
+                var v_jfirst_N84701: Bool = true;
                 while true {
-                    v_jfirst_N78612 = false;
+                    v_jfirst_N84701 = false;
                     if !jk_ge(jr_predec(&l_index), 0) {
                         break;
                     }
@@ -350,9 +350,9 @@ function InputToGameKeyMapping__m_init_1__pO(v_this: Int64, p_canvas: Int64): In
         }
         {
             var l_index_d1: Int64 = jr_alen(InputToGameKeyMapping__uget_mappedGameKeys(v_this));
-            var v_jfirst_N78762: Bool = true;
+            var v_jfirst_N84851: Bool = true;
             while true {
-                v_jfirst_N78762 = false;
+                v_jfirst_N84851 = false;
                 if !jk_ge(jr_predec(&l_index_d1), 0) {
                     break;
                 }
@@ -380,7 +380,7 @@ function InputToGameKeyMapping__m_init_1__pO(v_this: Int64, p_canvas: Int64): In
     }
     return 0;
 }
-function InputToGameKeyMapping__m_getInstanceForCanvas_2__pOI(v_this: Int64, p_canvas: Int64, p_id: Int64): Int64 {
+function InputToGameKeyMapping__m_getInstanceForCanvas_2__pOI__xCanvas_int(v_this: Int64, p_canvas: Int64, p_id: Int64): Int64 {
     var l_canvas: Int64 = p_canvas;
     var l_id: Int64 = p_id;
     if jk_ge(l_id, 0) && l_id < jr_alen(InputToGameKeyMapping__uget_platformToGameKeyMapping(v_this)) {

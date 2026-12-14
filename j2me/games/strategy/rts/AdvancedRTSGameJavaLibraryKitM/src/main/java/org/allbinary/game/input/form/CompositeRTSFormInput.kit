@@ -49,7 +49,7 @@ function CompositeRTSFormInput__new_3(p_groupInterface: Int64, p_isPrimaryWaypoi
 }
 function CompositeRTSFormInput__m_setAllBinaryGameLayerManager_1__pO(v_this: Int64, p_allBinaryGameLayerManager: Int64): Int64 {
     var l_allBinaryGameLayerManager: Int64 = p_allBinaryGameLayerManager;
-    RTSFormInput__m_setAllBinaryGameLayerManager_1__hO(v_this, l_allBinaryGameLayerManager);
+    RTSFormInput__m_setAllBinaryGameLayerManager_1__hO__xAllBinaryGameLayerManager(v_this, l_allBinaryGameLayerManager);
     if jexc != 0 {
         return 0;
     }
@@ -61,16 +61,16 @@ function CompositeRTSFormInput__m_setAllBinaryGameLayerManager_1__pO(v_this: Int
     var l_size: Int64 = jr_alen(CompositeRTSFormInput__uget_rtsFormInputArray(v_this));
     {
         var l_index: Int64 = 0;
-        var v_jfirst_N80912: Bool = true;
+        var v_jfirst_N81676: Bool = true;
         while true {
-            if !v_jfirst_N80912 {
+            if !v_jfirst_N81676 {
                 l_index = ji(l_index + 1);
             }
-            v_jfirst_N80912 = false;
+            v_jfirst_N81676 = false;
             if !(l_index < l_size) {
                 break;
             }
-            jm_setAllBinaryGameLayerManager_1__hO(jr_aget(CompositeRTSFormInput__uget_rtsFormInputArray(v_this), l_index), l_allBinaryGameLayerManager);
+            jm_setAllBinaryGameLayerManager_1__hO__xAllBinaryGameLayerManager(jr_aget(CompositeRTSFormInput__uget_rtsFormInputArray(v_this), l_index), l_allBinaryGameLayerManager);
             if jexc != 0 {
                 break;
             }
@@ -90,19 +90,19 @@ function CompositeRTSFormInput__m_processAtPoint_4__pOOOO(v_this: Int64, p_assoc
     if jexc != 0 {
         return 0;
     }
-    var l_index: Int64 = jm_getSelectedIndexForPoint_1__hO(l_scrollSelectionForm, l_point);
+    var l_index: Int64 = jm_getSelectedIndexForPoint_1__hO__xGPoint(l_scrollSelectionForm, l_point);
     if jexc != 0 {
         return 0;
     }
     if jt(jm_isStickyItemSelected_0(v_this)) && l_associatedRtsLayer == CollidableDestroyableDamageableLayer__s_getNullInstance_0() {
         if jk_le(jm_getSelectedStickyItemIndex_0(v_this), jr_aget(CompositeRTSFormInput__uget_itemIndex(v_this), 0)) {
-            jm_processAtPoint_4__hOOOO(jr_aget(CompositeRTSFormInput__uget_rtsFormInputArray(v_this), 0), l_associatedRtsLayer, l_rtsPlayerLayerInterface, l_layerManager, l_point);
+            jm_processAtPoint_4__hOOOO__xCollidableDestroyableDamageableLayer_RTSPlayerLayerInterface_AllBinaryLayerManager_GPoint(jr_aget(CompositeRTSFormInput__uget_rtsFormInputArray(v_this), 0), l_associatedRtsLayer, l_rtsPlayerLayerInterface, l_layerManager, l_point);
             if jexc != 0 {
                 return 0;
             }
         }
     } else if l_index > jr_aget(CompositeRTSFormInput__uget_itemIndex(v_this), 0) {
-        jm_processAtPoint_4__hOOOO(jr_aget(CompositeRTSFormInput__uget_rtsFormInputArray(v_this), 1), l_associatedRtsLayer, l_rtsPlayerLayerInterface, l_layerManager, l_point);
+        jm_processAtPoint_4__hOOOO__xCollidableDestroyableDamageableLayer_RTSPlayerLayerInterface_AllBinaryLayerManager_GPoint(jr_aget(CompositeRTSFormInput__uget_rtsFormInputArray(v_this), 1), l_associatedRtsLayer, l_rtsPlayerLayerInterface, l_layerManager, l_point);
         if jexc != 0 {
             return 0;
         }
@@ -125,13 +125,13 @@ function CompositeRTSFormInput__m_processGameSpecific_5__pOOOOI(v_this: Int64, p
     }
     if jt(jm_isStickyItemSelected_0(v_this)) && l_associatedRtsLayer == CollidableDestroyableDamageableLayer__s_getNullInstance_0() {
         if jk_le(jm_getSelectedStickyItemIndex_0(v_this), jr_aget(CompositeRTSFormInput__uget_itemIndex(v_this), 0)) {
-            jm_processGameSpecific_5__hOOOOI(jr_aget(CompositeRTSFormInput__uget_rtsFormInputArray(v_this), 0), l_associatedRtsLayer, l_rtsPlayerLayerInterface, l_layerManager, l_item, l_index);
+            jm_processGameSpecific_5__hOOOOI__xCollidableDestroyableDamageableLayer_RTSPlayerLayerInterface_AllBinaryLayerManager_ABCustomItem_int(jr_aget(CompositeRTSFormInput__uget_rtsFormInputArray(v_this), 0), l_associatedRtsLayer, l_rtsPlayerLayerInterface, l_layerManager, l_item, l_index);
             if jexc != 0 {
                 return 0;
             }
         }
     } else if l_index > jr_aget(CompositeRTSFormInput__uget_itemIndex(v_this), 0) {
-        jm_processGameSpecific_5__hOOOOI(jr_aget(CompositeRTSFormInput__uget_rtsFormInputArray(v_this), 1), l_associatedRtsLayer, l_rtsPlayerLayerInterface, l_layerManager, l_item, l_index);
+        jm_processGameSpecific_5__hOOOOI__xCollidableDestroyableDamageableLayer_RTSPlayerLayerInterface_AllBinaryLayerManager_ABCustomItem_int(jr_aget(CompositeRTSFormInput__uget_rtsFormInputArray(v_this), 1), l_associatedRtsLayer, l_rtsPlayerLayerInterface, l_layerManager, l_item, l_index);
         if jexc != 0 {
             return 0;
         }
@@ -143,7 +143,7 @@ function CompositeRTSFormInput__m_processSticky_4__pOOOO(v_this: Int64, p_associ
     var l_rtsPlayerLayerInterface: Int64 = p_rtsPlayerLayerInterface;
     var l_layerManager: Int64 = p_layerManager;
     var l_point: Int64 = p_point;
-    return jm_processSticky_4__hOOOO(jr_aget(CompositeRTSFormInput__uget_rtsFormInputArray(v_this), 0), l_associatedRtsLayer, l_rtsPlayerLayerInterface, l_layerManager, l_point);
+    return jm_processSticky_4__hOOOO__xCollidableDestroyableDamageableLayer_RTSPlayerLayerInterface_AllBinaryLayerManager_GPoint(jr_aget(CompositeRTSFormInput__uget_rtsFormInputArray(v_this), 0), l_associatedRtsLayer, l_rtsPlayerLayerInterface, l_layerManager, l_point);
 }
 function CompositeRTSFormInput__m_processStickyGameSpecific_5__pOOOOI(v_this: Int64, p_associatedRtsLayer: Int64, p_rtsPlayerLayerInterface: Int64, p_layerManager: Int64, p_item: Int64, p_index: Int64): Int64 {
     var l_associatedRtsLayer: Int64 = p_associatedRtsLayer;
@@ -151,7 +151,7 @@ function CompositeRTSFormInput__m_processStickyGameSpecific_5__pOOOOI(v_this: In
     var l_layerManager: Int64 = p_layerManager;
     var l_item: Int64 = p_item;
     var l_index: Int64 = p_index;
-    jm_processStickyGameSpecific_5__hOOOOI(jr_aget(CompositeRTSFormInput__uget_rtsFormInputArray(v_this), 0), l_associatedRtsLayer, l_rtsPlayerLayerInterface, l_layerManager, l_item, l_index);
+    jm_processStickyGameSpecific_5__hOOOOI__xCollidableDestroyableDamageableLayer_RTSPlayerLayerInterface_AllBinaryLayerManager_ABCustomItem_int(jr_aget(CompositeRTSFormInput__uget_rtsFormInputArray(v_this), 0), l_associatedRtsLayer, l_rtsPlayerLayerInterface, l_layerManager, l_item, l_index);
     if jexc != 0 {
         return 0;
     }
@@ -176,7 +176,7 @@ function CompositeRTSFormInput__m_getSelectedStickyItem_0(v_this: Int64): Int64 
 }
 function CompositeRTSFormInput__m_setSelectedStickyItem_1__pO(v_this: Int64, p_selectedStickyItem: Int64): Int64 {
     var l_selectedStickyItem: Int64 = p_selectedStickyItem;
-    jm_setSelectedStickyItem_1__hO(jr_aget(CompositeRTSFormInput__uget_rtsFormInputArray(v_this), 0), l_selectedStickyItem);
+    jm_setSelectedStickyItem_1__hO__xABCustomItem(jr_aget(CompositeRTSFormInput__uget_rtsFormInputArray(v_this), 0), l_selectedStickyItem);
     if jexc != 0 {
         return 0;
     }

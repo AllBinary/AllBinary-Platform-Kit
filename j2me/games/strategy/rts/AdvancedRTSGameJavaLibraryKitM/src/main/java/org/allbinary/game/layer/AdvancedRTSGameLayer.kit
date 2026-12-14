@@ -61,14 +61,14 @@ function AdvancedRTSGameLayer__init_18(v_this: Int64, p_remoteInfo: Int64, p_par
     if jexc != 0 {
         return 0;
     }
-    jm_setWaypointBehavior_1__hO(v_this, WaypointBehaviorBase__new_0());
+    jm_setWaypointBehavior_1__hO__xWaypointBehaviorBase(v_this, WaypointBehaviorBase__new_0());
     if jexc != 0 {
         return 0;
     }
     AdvancedRTSGameLayer__uset_shakeListener(v_this, jgetf_shakeListener(l_advancedRTSProperties));
     AdvancedRTSGameLayer__uset_vibration(v_this, jgetf_vibration(l_advancedRTSProperties));
     AdvancedRTSGameLayer__uset_duration(v_this, jgetf_duration(l_advancedRTSProperties));
-    jm_setParentLayer_1__hO(v_this, l_parentLayer);
+    jm_setParentLayer_1__hO__xPathFindingLayerInterface(v_this, l_parentLayer);
     if jexc != 0 {
         return 0;
     }
@@ -85,7 +85,7 @@ function AdvancedRTSGameLayer__new_18(p_remoteInfo: Int64, p_parentLayer: Int64,
 }
 function AdvancedRTSGameLayer__m_updateWaypointBehavior_1__pO(v_this: Int64, p_geographicMapInterface: Int64): Int64 {
     var l_geographicMapInterface: Int64 = p_geographicMapInterface;
-    RTSLayer__m_updateWaypointBehavior_1__hO(v_this, l_geographicMapInterface);
+    RTSLayer__m_updateWaypointBehavior_1__hO__xBasicGeographicMap(v_this, l_geographicMapInterface);
     if jexc != 0 {
         return 0;
     }
@@ -113,11 +113,11 @@ function AdvancedRTSGameLayer__m_initVisibility_1__pO(v_this: Int64, p_rtsPlayer
 }
 function AdvancedRTSGameLayer__m_construct_1__pO(v_this: Int64, p_rtsPlayerLayerInterface: Int64): Int64 {
     var l_rtsPlayerLayerInterface: Int64 = p_rtsPlayerLayerInterface;
-    RTSLayer__m_construct_1__hO(v_this, l_rtsPlayerLayerInterface);
+    RTSLayer__m_construct_1__hO__xRTSPlayerLayerInterface(v_this, l_rtsPlayerLayerInterface);
     if jexc != 0 {
         return 0;
     }
-    jm_initVisibility_1__hO(v_this, l_rtsPlayerLayerInterface);
+    jm_initVisibility_1__hO__xRTSPlayerLayerInterface(v_this, l_rtsPlayerLayerInterface);
     if jexc != 0 {
         return 0;
     }
@@ -200,7 +200,7 @@ function AdvancedRTSGameLayer__m_buildingChase_2__pOO(v_this: Int64, p_allbinary
     if jexc != 0 {
         return 0;
     }
-    var l_buildingDirection: Int64 = jm_getDirectionFromCellPositionToAdjacentCellPosition_2__hOO(GeographicMapDirectionUtil__s_getInstance_0(), l_geographicMapCellPosition, l_cellPosition);
+    var l_buildingDirection: Int64 = jm_getDirectionFromCellPositionToAdjacentCellPosition_2__hOO__xGeographicMapCellPosition_GeographicMapCellPosition(GeographicMapDirectionUtil__s_getInstance_0(), l_geographicMapCellPosition, l_cellPosition);
     if jexc != 0 {
         return 0;
     }
@@ -347,7 +347,7 @@ function AdvancedRTSGameLayer__m_getSurroundingGeographicMapCellPositionList_0(v
     if jexc != 0 {
         return 0;
     }
-    jm_update_1__hO(AdvancedRTSGameLayer__uget_geographicMapCellPositionAreaBase(v_this), l_geographicMapInterface);
+    jm_update_1__hO__xBasicGeographicMap(AdvancedRTSGameLayer__uget_geographicMapCellPositionAreaBase(v_this), l_geographicMapInterface);
     if jexc != 0 {
         return 0;
     }

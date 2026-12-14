@@ -24,6 +24,10 @@
 #   run: N (K left an exception)" with K = the exception reports printed (a fake count line printed by converted code, a
 #   crash, a timeout, a nonzero exit or System.exit in an initializer fails). The generator's exit status is checked, no
 #   retries, no sed/awk.
+# - Kit integration s1 newt2 (Hare s1 large-program precedent): a program over KitProgramGenerator's split size (12 MB,
+#   KIT_SPLIT_BYTES / KIT_PART_BYTES override) is written as the run program (main and what it reaches: compiled, linked
+#   and run as above) + check parts jcheckN.kit with C prototype headers (every other function, kitc + gcc -c), N in
+#   jcheck.count; the WSL half compiles every part first, a failing part fails the module.
 # kitc and the program run in WSL (wsl.exe -d Ubuntu-26.04, kit_wsl_check.sh); the generator runs here (Windows Java).
 # This project's sources are written to <output>/src.
 # Arguments: source_dir output_dir object_dir dependency_dir runtime_dir compiler "flags" artifactId fail_on_error

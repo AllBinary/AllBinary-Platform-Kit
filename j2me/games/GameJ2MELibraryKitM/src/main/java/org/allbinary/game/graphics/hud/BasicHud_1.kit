@@ -75,7 +75,7 @@ function BasicHud_1__init_4(v_this: Int64, p_location: Int64, p_direction: Int64
     if jexc != 0 {
         return 0;
     }
-    jm_setBasicColorP_1__hO(v_this, l_basicColor);
+    jm_setBasicColorP_1__hO__xBasicColor(v_this, l_basicColor);
     if jexc != 0 {
         return 0;
     }
@@ -94,7 +94,7 @@ function BasicHud_1__new_4(p_location: Int64, p_direction: Int64, p_bufferZone: 
     }
     return v_this;
 }
-function BasicHud_1__m_updateMeasurement_1__pO(v_this: Int64, p_graphics: Int64): Int64 {
+function BasicHud_1__m_updateMeasurement_1__pO__xGraphics(v_this: Int64, p_graphics: Int64): Int64 {
     var l_graphics: Int64 = p_graphics;
     while true {
         BasicHud_1__uset_hudGraphicsPosition(v_this, jm_getHudGraphicsPositionWH_4__hIIII(v_this, jm_getLastWidth_0(BasicHud_1__uget_displayInfo(v_this)), jm_getLastHeight_0(BasicHud_1__uget_displayInfo(v_this)), BasicHud_1__uget_updateMaxWidth(v_this), BasicHud_1__uget_updateMaxHeight(v_this)));
@@ -181,7 +181,7 @@ function BasicHud_1__m_getHudGraphicsPositionWH_4__pIIII(v_this: Int64, p_width:
     }
     return HudGraphicsPosition__new_2(jm_getPoint_2__hII(v_this, l_x, l_y), l_anchor);
 }
-function BasicHud_1__m_onEvent_1__pO(v_this: Int64, p_eventObject: Int64): Int64 {
+function BasicHud_1__m_onEvent_1__pO__xAllBinaryEventObject(v_this: Int64, p_eventObject: Int64): Int64 {
     var l_eventObject: Int64 = p_eventObject;
     ForcedLogUtil__s_log_2__hSO(jgetf_PERFORMANCE_MESSAGE(EventStrings__s_getInstance_0()), v_this);
     if jexc != 0 {
@@ -189,7 +189,7 @@ function BasicHud_1__m_onEvent_1__pO(v_this: Int64, p_eventObject: Int64): Int64
     }
     return 0;
 }
-function BasicHud_1__m_onDisplayChangeEvent_1__pO(v_this: Int64, p_displayChangeEvent: Int64): Int64 {
+function BasicHud_1__m_onDisplayChangeEvent_1__pO__xDisplayChangeEvent(v_this: Int64, p_displayChangeEvent: Int64): Int64 {
     var l_displayChangeEvent: Int64 = p_displayChangeEvent;
     BasicHud_1__uset_myFontProcessor(v_this, BasicHud_1__uget_updateMyFontProcessor(v_this));
     return 0;
@@ -231,7 +231,7 @@ function BasicHud_1__m_setX_1__pI(v_this: Int64, p_x: Int64): Int64 {
     BasicHud_1__uset_x(v_this, l_x);
     return 0;
 }
-function BasicHud_1__m_setBasicColorP_1__pO(v_this: Int64, p_basicColor: Int64): Int64 {
+function BasicHud_1__m_setBasicColorP_1__pO__xBasicColor(v_this: Int64, p_basicColor: Int64): Int64 {
     var l_basicColor: Int64 = p_basicColor;
     BasicHud_1__uset_basicColor(v_this, l_basicColor);
     return 0;
@@ -247,12 +247,12 @@ function BasicHud_1__m_setY_1__pI(v_this: Int64, p_y: Int64): Int64 {
 function BasicHud_1__m_getY_0(v_this: Int64): Int64 {
     return BasicHud_1__uget_y(v_this);
 }
-function BasicHud_1__m_paintSSO_4__pOSSI(v_this: Int64, p_graphics: Int64, p_string: Int64, p_string2: Int64, p_offset: Int64): Int64 {
+function BasicHud_1__m_paintSSO_4__pOSSI__xGraphics_String_String_int(v_this: Int64, p_graphics: Int64, p_string: Int64, p_string2: Int64, p_offset: Int64): Int64 {
     var l_graphics: Int64 = p_graphics;
     var l_string: Int64 = p_string;
     var l_string2: Int64 = p_string2;
     var l_offset: Int64 = p_offset;
-    jm_process_1__hO(BasicHud_1__uget_myFontProcessor(v_this), l_graphics);
+    jm_process_1__hO__xGraphics(BasicHud_1__uget_myFontProcessor(v_this), l_graphics);
     if jexc != 0 {
         return 0;
     }
@@ -270,13 +270,13 @@ function BasicHud_1__m_paintSSO_4__pOSSI(v_this: Int64, p_graphics: Int64, p_str
     }
     return 0;
 }
-function BasicHud_1__m_paintSSOO_5__pOSSII(v_this: Int64, p_graphics: Int64, p_string: Int64, p_string2: Int64, p_offset: Int64, p_offset2: Int64): Int64 {
+function BasicHud_1__m_paintSSOO_5__pOSSII__xGraphics_String_String_int_int(v_this: Int64, p_graphics: Int64, p_string: Int64, p_string2: Int64, p_offset: Int64, p_offset2: Int64): Int64 {
     var l_graphics: Int64 = p_graphics;
     var l_string: Int64 = p_string;
     var l_string2: Int64 = p_string2;
     var l_offset: Int64 = p_offset;
     var l_offset2: Int64 = p_offset2;
-    jm_process_1__hO(BasicHud_1__uget_myFontProcessor(v_this), l_graphics);
+    jm_process_1__hO__xGraphics(BasicHud_1__uget_myFontProcessor(v_this), l_graphics);
     if jexc != 0 {
         return 0;
     }
@@ -294,7 +294,7 @@ function BasicHud_1__m_paintSSOO_5__pOSSII(v_this: Int64, p_graphics: Int64, p_s
     }
     return 0;
 }
-function BasicHud_1__m_paintDXY_9__pOAIIAIIII(v_this: Int64, p_graphics: Int64, p_charArray: Int64, p_offset: Int64, p_len: Int64, p_charArray2: Int64, p_offset2: Int64, p_len2: Int64, p_xOffset: Int64, p_xOffset2: Int64): Int64 {
+function BasicHud_1__m_paintDXY_9__pOAIIAIIII__xGraphics_charA_int_int_charA_int_int_int_int(v_this: Int64, p_graphics: Int64, p_charArray: Int64, p_offset: Int64, p_len: Int64, p_charArray2: Int64, p_offset2: Int64, p_len2: Int64, p_xOffset: Int64, p_xOffset2: Int64): Int64 {
     var l_graphics: Int64 = p_graphics;
     var l_charArray: Int64 = p_charArray;
     var l_offset: Int64 = p_offset;
@@ -304,7 +304,7 @@ function BasicHud_1__m_paintDXY_9__pOAIIAIIII(v_this: Int64, p_graphics: Int64, 
     var l_len2: Int64 = p_len2;
     var l_xOffset: Int64 = p_xOffset;
     var l_xOffset2: Int64 = p_xOffset2;
-    jm_process_1__hO(BasicHud_1__uget_myFontProcessor(v_this), l_graphics);
+    jm_process_1__hO__xGraphics(BasicHud_1__uget_myFontProcessor(v_this), l_graphics);
     if jexc != 0 {
         return 0;
     }
@@ -316,17 +316,17 @@ function BasicHud_1__m_paintDXY_9__pOAIIAIIII(v_this: Int64, p_graphics: Int64, 
     if jexc != 0 {
         return 0;
     }
-    jm_drawChars_6__hAIIIII(l_graphics, l_charArray, l_offset, l_len, ji(BasicHud_1__uget_x(v_this) + l_xOffset), l_y, jm_getAnchor_0(BasicHud_1__uget_hudGraphicsPosition(v_this)));
+    jm_drawChars_6__hAIIIII__xcharA_int_int_int_int_int(l_graphics, l_charArray, l_offset, l_len, ji(BasicHud_1__uget_x(v_this) + l_xOffset), l_y, jm_getAnchor_0(BasicHud_1__uget_hudGraphicsPosition(v_this)));
     if jexc != 0 {
         return 0;
     }
-    jm_drawChars_6__hAIIIII(l_graphics, l_charArray2, l_offset2, l_len2, ji(BasicHud_1__uget_x(v_this) + l_xOffset2), l_y, jm_getAnchor_0(BasicHud_1__uget_hudGraphicsPosition(v_this)));
+    jm_drawChars_6__hAIIIII__xcharA_int_int_int_int_int(l_graphics, l_charArray2, l_offset2, l_len2, ji(BasicHud_1__uget_x(v_this) + l_xOffset2), l_y, jm_getAnchor_0(BasicHud_1__uget_hudGraphicsPosition(v_this)));
     if jexc != 0 {
         return 0;
     }
     return 0;
 }
-function BasicHud_1__m_paintDX_8__pOAIIAIII(v_this: Int64, p_graphics: Int64, p_charArray: Int64, p_offset: Int64, p_len: Int64, p_charArray2: Int64, p_offset2: Int64, p_len2: Int64, p_xOffset: Int64): Int64 {
+function BasicHud_1__m_paintDX_8__pOAIIAIII__xGraphics_charA_int_int_charA_int_int_int(v_this: Int64, p_graphics: Int64, p_charArray: Int64, p_offset: Int64, p_len: Int64, p_charArray2: Int64, p_offset2: Int64, p_len2: Int64, p_xOffset: Int64): Int64 {
     var l_graphics: Int64 = p_graphics;
     var l_charArray: Int64 = p_charArray;
     var l_offset: Int64 = p_offset;
@@ -335,7 +335,7 @@ function BasicHud_1__m_paintDX_8__pOAIIAIII(v_this: Int64, p_graphics: Int64, p_
     var l_offset2: Int64 = p_offset2;
     var l_len2: Int64 = p_len2;
     var l_xOffset: Int64 = p_xOffset;
-    jm_process_1__hO(BasicHud_1__uget_myFontProcessor(v_this), l_graphics);
+    jm_process_1__hO__xGraphics(BasicHud_1__uget_myFontProcessor(v_this), l_graphics);
     if jexc != 0 {
         return 0;
     }
@@ -347,22 +347,22 @@ function BasicHud_1__m_paintDX_8__pOAIIAIII(v_this: Int64, p_graphics: Int64, p_
     if jexc != 0 {
         return 0;
     }
-    jm_drawChars_6__hAIIIII(l_graphics, l_charArray, l_offset, l_len, BasicHud_1__uget_x(v_this), l_y, jm_getAnchor_0(BasicHud_1__uget_hudGraphicsPosition(v_this)));
+    jm_drawChars_6__hAIIIII__xcharA_int_int_int_int_int(l_graphics, l_charArray, l_offset, l_len, BasicHud_1__uget_x(v_this), l_y, jm_getAnchor_0(BasicHud_1__uget_hudGraphicsPosition(v_this)));
     if jexc != 0 {
         return 0;
     }
-    jm_drawChars_6__hAIIIII(l_graphics, l_charArray2, l_offset2, l_len2, ji(BasicHud_1__uget_x(v_this) + l_xOffset), l_y, jm_getAnchor_0(BasicHud_1__uget_hudGraphicsPosition(v_this)));
+    jm_drawChars_6__hAIIIII__xcharA_int_int_int_int_int(l_graphics, l_charArray2, l_offset2, l_len2, ji(BasicHud_1__uget_x(v_this) + l_xOffset), l_y, jm_getAnchor_0(BasicHud_1__uget_hudGraphicsPosition(v_this)));
     if jexc != 0 {
         return 0;
     }
     return 0;
 }
-function BasicHud_1__m_paintOffsetAndLength_4__pOAII(v_this: Int64, p_graphics: Int64, p_charArray: Int64, p_offset: Int64, p_len: Int64): Int64 {
+function BasicHud_1__m_paintOffsetAndLength_4__pOAII__xGraphics_charA_int_int(v_this: Int64, p_graphics: Int64, p_charArray: Int64, p_offset: Int64, p_len: Int64): Int64 {
     var l_graphics: Int64 = p_graphics;
     var l_charArray: Int64 = p_charArray;
     var l_offset: Int64 = p_offset;
     var l_len: Int64 = p_len;
-    jm_process_1__hO(BasicHud_1__uget_myFontProcessor(v_this), l_graphics);
+    jm_process_1__hO__xGraphics(BasicHud_1__uget_myFontProcessor(v_this), l_graphics);
     if jexc != 0 {
         return 0;
     }
@@ -374,16 +374,16 @@ function BasicHud_1__m_paintOffsetAndLength_4__pOAII(v_this: Int64, p_graphics: 
     if jexc != 0 {
         return 0;
     }
-    jm_drawChars_6__hAIIIII(l_graphics, l_charArray, l_offset, l_len, BasicHud_1__uget_x(v_this), l_y, jm_getAnchor_0(BasicHud_1__uget_hudGraphicsPosition(v_this)));
+    jm_drawChars_6__hAIIIII__xcharA_int_int_int_int_int(l_graphics, l_charArray, l_offset, l_len, BasicHud_1__uget_x(v_this), l_y, jm_getAnchor_0(BasicHud_1__uget_hudGraphicsPosition(v_this)));
     if jexc != 0 {
         return 0;
     }
     return 0;
 }
-function BasicHud_1__m_paintString_2__pOS(v_this: Int64, p_graphics: Int64, p_string: Int64): Int64 {
+function BasicHud_1__m_paintString_2__pOS__xGraphics_String(v_this: Int64, p_graphics: Int64, p_string: Int64): Int64 {
     var l_graphics: Int64 = p_graphics;
     var l_string: Int64 = p_string;
-    jm_process_1__hO(BasicHud_1__uget_myFontProcessor(v_this), l_graphics);
+    jm_process_1__hO__xGraphics(BasicHud_1__uget_myFontProcessor(v_this), l_graphics);
     if jexc != 0 {
         return 0;
     }

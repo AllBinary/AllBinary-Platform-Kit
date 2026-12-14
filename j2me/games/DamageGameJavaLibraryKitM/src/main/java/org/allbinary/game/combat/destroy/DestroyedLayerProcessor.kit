@@ -52,7 +52,7 @@ function DestroyedLayerProcessor__s_getInstance_0(): Int64 {
     DestroyedLayerProcessor__clinit();
     return DestroyedLayerProcessor__sget_DESTROYED_LAYER_PROCESSOR();
 }
-function DestroyedLayerProcessor__m_process_1__pO(v_this: Int64, p_allBinaryLayerManager: Int64): Int64 {
+function DestroyedLayerProcessor__m_process_1__pO__xAllBinaryLayerManager(v_this: Int64, p_allBinaryLayerManager: Int64): Int64 {
     var l_allBinaryLayerManager: Int64 = p_allBinaryLayerManager;
     var l_list: Int64 = jm_getList_0(v_this);
     if jexc != 0 {
@@ -74,12 +74,12 @@ function DestroyedLayerProcessor__m_process_1__pO(v_this: Int64, p_allBinaryLaye
     var l_layerInterface: Int64 = 0;
     {
         var l_index: Int64 = 0;
-        var v_jfirst_N74046: Bool = true;
+        var v_jfirst_N75432: Bool = true;
         while true {
-            if !v_jfirst_N74046 {
+            if !v_jfirst_N75432 {
                 l_index = ji(l_index + 1);
             }
-            v_jfirst_N74046 = false;
+            v_jfirst_N75432 = false;
             if !(l_index < l_size) {
                 break;
             }
@@ -89,15 +89,15 @@ function DestroyedLayerProcessor__m_process_1__pO(v_this: Int64, p_allBinaryLaye
             }
             if l_layerInterfaceCanBeNull != 0 {
                 l_layerInterface = l_layerInterfaceCanBeNull;
-                jm_remove_1__hO(l_allBinaryLayerManager, l_layerInterface);
+                jm_remove_1__hO__xAllBinaryLayer(l_allBinaryLayerManager, l_layerInterface);
                 if jexc != 0 {
                     break;
                 }
-                l_destroyedEvent = jm_getInstanceForLayer_1__hO(l_destroyEventCircularStaticPool, l_layerInterface);
+                l_destroyedEvent = jm_getInstanceForLayer_1__hO__xAllBinaryLayer(l_destroyEventCircularStaticPool, l_layerInterface);
                 if jexc != 0 {
                     break;
                 }
-                jm_fireEvent_1__hO(l_destroyedEventHandler, l_destroyedEvent);
+                jm_fireEvent_1__hO__xDestroyedEvent(l_destroyedEventHandler, l_destroyedEvent);
                 if jexc != 0 {
                     break;
                 }

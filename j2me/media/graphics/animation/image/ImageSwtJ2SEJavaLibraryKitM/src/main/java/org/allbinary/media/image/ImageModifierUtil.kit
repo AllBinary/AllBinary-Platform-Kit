@@ -56,11 +56,11 @@ function ImageModifierUtil__s_getInstanceOrCreate_0(): Int64 {
     ImageModifierUtil__clinit();
     return ImageModifierUtil__sget_instance();
 }
-function ImageModifierUtil__m_setBasicColorP_1__pO(v_this: Int64, p_basicColor: Int64): Int64 {
+function ImageModifierUtil__m_setBasicColorP_1__pO__xBasicColor(v_this: Int64, p_basicColor: Int64): Int64 {
     var l_basicColor: Int64 = p_basicColor;
     return 0;
 }
-function ImageModifierUtil__m_setColor_4__pOOIO(v_this: Int64, p_unusedOriginalImage: Int64, p_image: Int64, p_imageIndex: Int64, p_basicColor: Int64): Int64 {
+function ImageModifierUtil__m_setColor_4__pOOIO__xImage_Image_int_BasicColor(v_this: Int64, p_unusedOriginalImage: Int64, p_image: Int64, p_imageIndex: Int64, p_basicColor: Int64): Int64 {
     var l_unusedOriginalImage: Int64 = p_unusedOriginalImage;
     var l_image: Int64 = p_image;
     var l_imageIndex: Int64 = p_imageIndex;
@@ -101,23 +101,23 @@ function ImageModifierUtil__m_setColor_4__pOOIO(v_this: Int64, p_unusedOriginalI
         var l_index3: Int64 = 0;
         {
             var l_index: Int64 = 0;
-            var v_jfirst_N74799: Bool = true;
+            var v_jfirst_N72318: Bool = true;
             while true {
-                if !v_jfirst_N74799 {
+                if !v_jfirst_N72318 {
                     l_index = ji(l_index + 1);
                 }
-                v_jfirst_N74799 = false;
+                v_jfirst_N72318 = false;
                 if !(l_index < l_width) {
                     break;
                 }
                 {
                     var l_index2: Int64 = 0;
-                    var v_jfirst_N74807: Bool = true;
+                    var v_jfirst_N72326: Bool = true;
                     while true {
-                        if !v_jfirst_N74807 {
+                        if !v_jfirst_N72326 {
                             l_index2 = ji(l_index2 + 1);
                         }
-                        v_jfirst_N74807 = false;
+                        v_jfirst_N72326 = false;
                         if !(l_index2 < l_height) {
                             break;
                         }
@@ -161,14 +161,14 @@ function ImageModifierUtil__m_setColor_4__pOOIO(v_this: Int64, p_unusedOriginalI
     }
     return 0;
 }
-function ImageModifierUtil__m_changeColor_4__pOOIO(v_this: Int64, p_unusedOriginalImage: Int64, p_image: Int64, p_imageIndex: Int64, p_basicColor: Int64): Int64 {
+function ImageModifierUtil__m_changeColor_4__pOOIO__xImage_Image_int_BasicColor(v_this: Int64, p_unusedOriginalImage: Int64, p_image: Int64, p_imageIndex: Int64, p_basicColor: Int64): Int64 {
     var l_unusedOriginalImage: Int64 = p_unusedOriginalImage;
     var l_image: Int64 = p_image;
     var l_imageIndex: Int64 = p_imageIndex;
     var l_basicColor: Int64 = p_basicColor;
     if jt(jm_isFeature_1__hU(ImageModifierUtil__uget_features(v_this), jgetf_OPENGL(OpenGLFeatureFactory__s_getInstance_0()))) {
         if jk_ge(jm_getType_0(l_image), OpenGLESImage__sget_TYPE()) {
-            var l_openGLESImage: Int64 = SwtOpenGLESImageBridge__s_getOpenGLESImage_1__hO(l_image);
+            var l_openGLESImage: Int64 = SwtOpenGLESImageBridge__s_getOpenGLESImage_1__hO__xImage(l_image);
             if jexc != 0 {
                 return 0;
             }
@@ -220,12 +220,12 @@ function ImageModifierUtil__m_changeColor_4__pOOIO(v_this: Int64, p_unusedOrigin
         var l_size: Int64 = jr_alen(jgetf_data(l_imageData));
         {
             var l_index: Int64 = 0;
-            var v_jfirst_N76794: Bool = true;
+            var v_jfirst_N74313: Bool = true;
             while true {
-                if !v_jfirst_N76794 {
+                if !v_jfirst_N74313 {
                     l_index = ji(l_index + 4);
                 }
-                v_jfirst_N76794 = false;
+                v_jfirst_N74313 = false;
                 if !(l_index < l_size) {
                     break;
                 }
@@ -264,14 +264,14 @@ function ImageModifierUtil__m_changeColor_4__pOOIO(v_this: Int64, p_unusedOrigin
     }
     return 0;
 }
-function ImageModifierUtil__m_setAlpha_4__pOOII(v_this: Int64, p_unusedOriginalImage: Int64, p_image: Int64, p_imageIndex: Int64, p_alphaInt: Int64): Int64 {
+function ImageModifierUtil__m_setAlpha_4__pOOII__xImage_Image_int_int(v_this: Int64, p_unusedOriginalImage: Int64, p_image: Int64, p_imageIndex: Int64, p_alphaInt: Int64): Int64 {
     var l_unusedOriginalImage: Int64 = p_unusedOriginalImage;
     var l_image: Int64 = p_image;
     var l_imageIndex: Int64 = p_imageIndex;
     var l_alphaInt: Int64 = p_alphaInt;
     if jt(jm_isFeature_1__hU(ImageModifierUtil__uget_features(v_this), jgetf_OPENGL(OpenGLFeatureFactory__s_getInstance_0()))) {
         if jk_ge(jm_getType_0(l_image), OpenGLESImage__sget_TYPE()) {
-            var l_openGLESImage: Int64 = SwtOpenGLESImageBridge__s_getOpenGLESImage_1__hO(l_image);
+            var l_openGLESImage: Int64 = SwtOpenGLESImageBridge__s_getOpenGLESImage_1__hO__xImage(l_image);
             if jexc != 0 {
                 return 0;
             }
@@ -283,13 +283,13 @@ function ImageModifierUtil__m_setAlpha_4__pOOII(v_this: Int64, p_unusedOriginalI
             return 0;
         }
     }
-    jm_setAlphaSWT_2__hOI(v_this, l_image, l_alphaInt);
+    jm_setAlphaSWT_2__hOI__xImage_int(v_this, l_image, l_alphaInt);
     if jexc != 0 {
         return 0;
     }
     return 0;
 }
-function ImageModifierUtil__m_setAlphaSWT_2__pOI(v_this: Int64, p_image: Int64, p_alphaInt: Int64): Int64 {
+function ImageModifierUtil__m_setAlphaSWT_2__pOI__xImage_int(v_this: Int64, p_image: Int64, p_alphaInt: Int64): Int64 {
     var l_image: Int64 = p_image;
     var l_alphaInt: Int64 = p_alphaInt;
     var l_alpha: Int64 = jr_i8(l_alphaInt);
@@ -313,7 +313,7 @@ function ImageModifierUtil__m_setAlphaSWT_2__pOI(v_this: Int64, p_image: Int64, 
     }
     return 0;
 }
-function ImageModifierUtil__m_getImageArray_1__pA(v_this: Int64, p_originalImageArray: Int64): Int64 {
+function ImageModifierUtil__m_getImageArray_1__pA__xImageA(v_this: Int64, p_originalImageArray: Int64): Int64 {
     var l_originalImageArray: Int64 = p_originalImageArray;
     while true {
         var l_newImageArray: Int64 = jr_newArray(jr_alen(l_originalImageArray));
@@ -324,12 +324,12 @@ function ImageModifierUtil__m_getImageArray_1__pA(v_this: Int64, p_originalImage
         var l_originalImage: Int64 = 0;
         {
             var l_index: Int64 = 0;
-            var v_jfirst_N78557: Bool = true;
+            var v_jfirst_N76076: Bool = true;
             while true {
-                if !v_jfirst_N78557 {
+                if !v_jfirst_N76076 {
                     l_index = ji(l_index + 1);
                 }
-                v_jfirst_N78557 = false;
+                v_jfirst_N76076 = false;
                 if !(l_index < l_size) {
                     break;
                 }
@@ -337,7 +337,7 @@ function ImageModifierUtil__m_getImageArray_1__pA(v_this: Int64, p_originalImage
                 if jexc != 0 {
                     break;
                 }
-                var l_image: Int64 = jm_createImage_1__hO(ImageModifierUtil__uget_imageCopyUtil(v_this), l_originalImage);
+                var l_image: Int64 = jm_createImage_1__hO__xImage(ImageModifierUtil__uget_imageCopyUtil(v_this), l_originalImage);
                 if jexc != 0 {
                     break;
                 }
@@ -350,7 +350,11 @@ function ImageModifierUtil__m_getImageArray_1__pA(v_this: Int64, p_originalImage
         if jexc != 0 {
             break;
         }
-        return l_newImageArray;
+        var v_jreturn_N76292: Int64 = l_newImageArray;
+        if jexc != 0 {
+            break;
+        }
+        return v_jreturn_N76292;
     }
     if jexc != 0 && jr_catch(jcid_Exception) {
         var l_e: Int64 = jexc;
@@ -370,7 +374,7 @@ function ImageModifierUtil__m_getImageArray_1__pA(v_this: Int64, p_originalImage
     }
     return 0;
 }
-function ImageModifierUtil__m_handleImage_3__pAIO(v_this: Int64, p_imageArray: Int64, p_index: Int64, p_image: Int64): Int64 {
+function ImageModifierUtil__m_handleImage_3__pAIO__xImageA_int_Image(v_this: Int64, p_imageArray: Int64, p_index: Int64, p_image: Int64): Int64 {
     var l_imageArray: Int64 = p_imageArray;
     var l_index: Int64 = p_index;
     var l_image: Int64 = p_image;

@@ -223,7 +223,7 @@ function RTSLayer__new_16(p_remoteInfo: Int64, p_groupInterface: Int64, p_rootNa
 }
 function RTSLayer__m_setAllBinaryGameLayerManager_1__pO(v_this: Int64, p_allBinaryGameLayerManager: Int64): Int64 {
     var l_allBinaryGameLayerManager: Int64 = p_allBinaryGameLayerManager;
-    MultiPlayerGameLayer__m_setAllBinaryGameLayerManager_1__hO(v_this, l_allBinaryGameLayerManager);
+    MultiPlayerGameLayer__m_setAllBinaryGameLayerManager_1__hO__xAllBinaryGameLayerManager(v_this, l_allBinaryGameLayerManager);
     if jexc != 0 {
         return 0;
     }
@@ -240,11 +240,11 @@ function RTSLayer__m_setAllBinaryGameLayerManager_1__pO(v_this: Int64, p_allBina
     if jexc != 0 {
         return 0;
     }
-    jm_setTiledLayer_1__hO(l_viewPosition2, l_tiledLayer);
+    jm_setTiledLayer_1__hO__xAllBinaryTiledLayer(l_viewPosition2, l_tiledLayer);
     if jexc != 0 {
         return 0;
     }
-    jm_updateWaypointBehavior_1__hO(v_this, l_geographicMapInterface);
+    jm_updateWaypointBehavior_1__hO__xBasicGeographicMap(v_this, l_geographicMapInterface);
     if jexc != 0 {
         return 0;
     }
@@ -252,7 +252,7 @@ function RTSLayer__m_setAllBinaryGameLayerManager_1__pO(v_this: Int64, p_allBina
 }
 function RTSLayer__m_updateWaypointBehavior_1__pO(v_this: Int64, p_geographicMapInterface: Int64): Int64 {
     var l_geographicMapInterface: Int64 = p_geographicMapInterface;
-    jm_update_1__hO(RTSLayer__uget_geographicMapCellPositionAreaBase(v_this), l_geographicMapInterface);
+    jm_update_1__hO__xBasicGeographicMap(RTSLayer__uget_geographicMapCellPositionAreaBase(v_this), l_geographicMapInterface);
     if jexc != 0 {
         return 0;
     }
@@ -260,7 +260,7 @@ function RTSLayer__m_updateWaypointBehavior_1__pO(v_this: Int64, p_geographicMap
 }
 function RTSLayer__m_construct_1__pO(v_this: Int64, p_rtsPlayerLayerInterface: Int64): Int64 {
     var l_rtsPlayerLayerInterface: Int64 = p_rtsPlayerLayerInterface;
-    jm_addListener_1__hO(ViewPositionEventHandler__s_getInstance_0(), v_this);
+    jm_addListener_1__hO__xAllBinaryLayer(ViewPositionEventHandler__s_getInstance_0(), v_this);
     if jexc != 0 {
         return 0;
     }
@@ -320,7 +320,7 @@ function RTSLayer__m_processTick_1__pO(v_this: Int64, p_allBinaryLayerManager: I
     var l_allBinaryLayerManager: Int64 = p_allBinaryLayerManager;
     while true {
         if jt(jm_isCompleted_0(v_this)) {
-            jm_processBuiltTick_1__hO(v_this, l_allBinaryLayerManager);
+            jm_processBuiltTick_1__hO__xAllBinaryLayerManager(v_this, l_allBinaryLayerManager);
             if jexc != 0 {
                 break;
             }
@@ -362,7 +362,7 @@ function RTSLayer__m_onMovementFound_1__pO(v_this: Int64, p_trackingEvent: Int64
 }
 function RTSLayer__m_paint_1__pO(v_this: Int64, p_graphics: Int64): Int64 {
     var l_graphics: Int64 = p_graphics;
-    MultiPlayerGameLayer__m_paintFirst_1__hO(v_this, l_graphics);
+    MultiPlayerGameLayer__m_paintFirst_1__hO__xGraphics(v_this, l_graphics);
     if jexc != 0 {
         return 0;
     }
@@ -378,7 +378,7 @@ function RTSLayer__m_paint_1__pO(v_this: Int64, p_graphics: Int64): Int64 {
     if jexc != 0 {
         return 0;
     }
-    jm_paintXY_3__hOII(jm_getAnimationInterface_0(v_this), l_graphics, l_viewX, l_viewY);
+    jm_paintXY_3__hOII__xGraphics_int_int(jm_getAnimationInterface_0(v_this), l_graphics, l_viewX, l_viewY);
     if jexc != 0 {
         return 0;
     }
@@ -479,7 +479,7 @@ function RTSLayer__m_setAnimationInterface_1__pO(v_this: Int64, p_animationInter
 }
 function RTSLayer__m_setTarget_1__pO(v_this: Int64, p_targetGameLayer: Int64): Int64 {
     var l_targetGameLayer: Int64 = p_targetGameLayer;
-    var l_anotherTargetDistance: Int64 = jm_getDistance_2__hOO(RTSLayer__uget_layerDistanceUtil(v_this), v_this, l_targetGameLayer);
+    var l_anotherTargetDistance: Int64 = jm_getDistance_2__hOO__xAllBinaryLayer_AllBinaryLayer(RTSLayer__uget_layerDistanceUtil(v_this), v_this, l_targetGameLayer);
     if jexc != 0 {
         return 0;
     }
@@ -487,7 +487,7 @@ function RTSLayer__m_setTarget_1__pO(v_this: Int64, p_targetGameLayer: Int64): I
     if jexc != 0 {
         return 0;
     }
-    jm_setTargetWithDistance_2__hOI(l_waypointBehaviorBase, l_targetGameLayer, l_anotherTargetDistance);
+    jm_setTargetWithDistance_2__hOI__xPathFindingLayerInterface_int(l_waypointBehaviorBase, l_targetGameLayer, l_anotherTargetDistance);
     if jexc != 0 {
         return 0;
     }

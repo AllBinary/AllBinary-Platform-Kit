@@ -100,7 +100,7 @@ function DiveAndDirectionalTrackingAI__new_4(p_ownerLayerInterface: Int64, p_art
     }
     return v_this;
 }
-function DiveAndDirectionalTrackingAI__m_processAI_1__pO(v_this: Int64, p_allBinaryLayerManager: Int64): Int64 {
+function DiveAndDirectionalTrackingAI__m_processAI_1__pO__xAllBinaryLayerManager(v_this: Int64, p_allBinaryLayerManager: Int64): Int64 {
     var l_allBinaryLayerManager: Int64 = p_allBinaryLayerManager;
     if jt(jm_isBeyondTarget_0(v_this)) {
         jm_init_0(v_this);
@@ -113,7 +113,7 @@ function DiveAndDirectionalTrackingAI__m_processAI_1__pO(v_this: Int64, p_allBin
         }
     }
     if jt(jnot(DiveAndDirectionalTrackingAI__uget_diveP(v_this))) {
-        jm_target_1__hO(v_this, l_allBinaryLayerManager);
+        jm_target_1__hO__xAllBinaryLayerManager(v_this, l_allBinaryLayerManager);
         if jexc != 0 {
             return 0;
         }
@@ -145,7 +145,7 @@ function DiveAndDirectionalTrackingAI__m_init_0(v_this: Int64): Int64 {
     }
     return 0;
 }
-function DiveAndDirectionalTrackingAI__m_target_1__pO(v_this: Int64, p_allBinaryLayerManager: Int64): Int64 {
+function DiveAndDirectionalTrackingAI__m_target_1__pO__xAllBinaryLayerManager(v_this: Int64, p_allBinaryLayerManager: Int64): Int64 {
     var l_allBinaryLayerManager: Int64 = p_allBinaryLayerManager;
     if jm_size_0(DiveAndDirectionalTrackingAI__uget_list(v_this)) == 0 {
         return 0;
@@ -225,7 +225,7 @@ function DiveAndDirectionalTrackingAI__m_target_1__pO(v_this: Int64, p_allBinary
                 return 0;
             }
         } else {
-            jm_processAI_1__hO(DiveAndDirectionalTrackingAI__uget_artificialIntelligenceInterface(v_this), l_allBinaryLayerManager);
+            jm_processAI_1__hO__xAllBinaryLayerManager(DiveAndDirectionalTrackingAI__uget_artificialIntelligenceInterface(v_this), l_allBinaryLayerManager);
             if jexc != 0 {
                 return 0;
             }
@@ -415,7 +415,7 @@ function DiveAndDirectionalTrackingAI__m_isBeyondTarget_0(v_this: Int64): Int64 
     }
     return 0;
 }
-function DiveAndDirectionalTrackingAI__m_onEvent_1__pO(v_this: Int64, p_eventObject: Int64): Int64 {
+function DiveAndDirectionalTrackingAI__m_onEvent_1__pO__xAllBinaryEventObject(v_this: Int64, p_eventObject: Int64): Int64 {
     var l_eventObject: Int64 = p_eventObject;
     ForcedLogUtil__s_log_2__hSO(jgetf_PERFORMANCE_MESSAGE(EventStrings__s_getInstance_0()), v_this);
     if jexc != 0 {
@@ -423,15 +423,15 @@ function DiveAndDirectionalTrackingAI__m_onEvent_1__pO(v_this: Int64, p_eventObj
     }
     return 0;
 }
-function DiveAndDirectionalTrackingAI__m_onMovement_1__pO(v_this: Int64, p_trackingEvent: Int64): Int64 {
+function DiveAndDirectionalTrackingAI__m_onMovement_1__pO__xTrackingEvent(v_this: Int64, p_trackingEvent: Int64): Int64 {
     var l_trackingEvent: Int64 = p_trackingEvent;
-    jm_add_1__hO(DiveAndDirectionalTrackingAI__uget_list(v_this), l_trackingEvent);
+    jm_add_1__hO__xTrackingEvent(DiveAndDirectionalTrackingAI__uget_list(v_this), l_trackingEvent);
     if jexc != 0 {
         return 0;
     }
     return 0;
 }
-function DiveAndDirectionalTrackingAI__m_onDestroyed_1__pO(v_this: Int64, p_destroyedEvent: Int64): Int64 {
+function DiveAndDirectionalTrackingAI__m_onDestroyed_1__pO__xDestroyedEvent(v_this: Int64, p_destroyedEvent: Int64): Int64 {
     var l_destroyedEvent: Int64 = p_destroyedEvent;
     if jm_getOwnerLayerInterface_0(v_this) == jm_getLayerInterface_0(l_destroyedEvent) {
         jm_removeListener_1__hO(TrackingEventHandler__s_getInstance_0(), v_this);
@@ -445,7 +445,7 @@ function DiveAndDirectionalTrackingAI__m_onDestroyed_1__pO(v_this: Int64, p_dest
     }
     return 0;
 }
-function DiveAndDirectionalTrackingAI__m_setLastDirection_1__pO(v_this: Int64, p_lastDirection: Int64): Int64 {
+function DiveAndDirectionalTrackingAI__m_setLastDirection_1__pO__xDirection(v_this: Int64, p_lastDirection: Int64): Int64 {
     var l_lastDirection: Int64 = p_lastDirection;
     DiveAndDirectionalTrackingAI__uset_lastDirection(v_this, l_lastDirection);
     var l_value: Int64 = jm_getValue_0(jm_getLastDirection_0(v_this));

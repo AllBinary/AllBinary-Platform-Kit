@@ -48,7 +48,7 @@ function AbCrypt__m_init_1__pS(v_this: Int64, p_keyAsString: Int64): Int64 {
     }
     while true {
         while true {
-            Security__s_addProvider_1__hO(BouncyCastleProvider__new_0());
+            Security__s_addProvider_1__hO__xBouncyCastleProvider(BouncyCastleProvider__new_0());
             if jexc != 0 {
                 break;
             }
@@ -69,7 +69,7 @@ function AbCrypt__m_init_1__pS(v_this: Int64, p_keyAsString: Int64): Int64 {
         if jexc != 0 {
             break;
         }
-        var l_keySpec: Int64 = jm_getInstance_2__hSA(KeySpecFactory__s_getInstance_0(), AbCrypt__uget_algorithm(v_this), l_key);
+        var l_keySpec: Int64 = jm_getInstance_2__hSA__xString_byteA(KeySpecFactory__s_getInstance_0(), AbCrypt__uget_algorithm(v_this), l_key);
         if jexc != 0 {
             break;
         }
@@ -77,7 +77,7 @@ function AbCrypt__m_init_1__pS(v_this: Int64, p_keyAsString: Int64): Int64 {
         if jexc != 0 {
             break;
         }
-        var l_secretKey: Int64 = jm_generateSecret_1__hO(l_keyFactory, l_keySpec);
+        var l_secretKey: Int64 = jm_generateSecret_1__hO__xKeySpec(l_keyFactory, l_keySpec);
         if jexc != 0 {
             break;
         }
@@ -104,10 +104,14 @@ function AbCrypt__m_init_1__pS(v_this: Int64, p_keyAsString: Int64): Int64 {
     }
     return 0;
 }
-function AbCrypt__m_encrypt_1__pA(v_this: Int64, p_array: Int64): Int64 {
+function AbCrypt__m_encrypt_1__pA__xbyteA(v_this: Int64, p_array: Int64): Int64 {
     var l_array: Int64 = p_array;
     while true {
-        return jm_encrypt_1__hA(AbCrypt__uget_secretComposite(v_this), l_array);
+        var v_jreturn_N67657: Int64 = jm_encrypt_1__hA__xbyteA(AbCrypt__uget_secretComposite(v_this), l_array);
+        if jexc != 0 {
+            break;
+        }
+        return v_jreturn_N67657;
     }
     if jexc != 0 && jr_catch(jcid_Exception) {
         var l_e: Int64 = jexc;
@@ -123,10 +127,14 @@ function AbCrypt__m_encrypt_1__pA(v_this: Int64, p_array: Int64): Int64 {
     }
     return 0;
 }
-function AbCrypt__m_decrypt_1__pA(v_this: Int64, p_array: Int64): Int64 {
+function AbCrypt__m_decrypt_1__pA__xbyteA(v_this: Int64, p_array: Int64): Int64 {
     var l_array: Int64 = p_array;
     while true {
-        return jm_decrypt_1__hA(AbCrypt__uget_secretComposite(v_this), l_array);
+        var v_jreturn_N67881: Int64 = jm_decrypt_1__hA__xbyteA(AbCrypt__uget_secretComposite(v_this), l_array);
+        if jexc != 0 {
+            break;
+        }
+        return v_jreturn_N67881;
     }
     if jexc != 0 && jr_catch(jcid_Exception) {
         var l_e: Int64 = jexc;

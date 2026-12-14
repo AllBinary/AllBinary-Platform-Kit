@@ -44,7 +44,7 @@ function ImageJ2MEScaleUtil__new_0(): Int64 {
     }
     return v_this;
 }
-function ImageJ2MEScaleUtil__m_scaleArray_3__pAII(v_this: Int64, p_images: Int64, p_width: Int64, p_height: Int64): Int64 {
+function ImageJ2MEScaleUtil__m_scaleArray_3__pAII__xImageA_int_int(v_this: Int64, p_images: Int64, p_width: Int64, p_height: Int64): Int64 {
     var l_images: Int64 = p_images;
     var l_width: Int64 = p_width;
     var l_height: Int64 = p_height;
@@ -54,9 +54,9 @@ function ImageJ2MEScaleUtil__m_scaleArray_3__pAII(v_this: Int64, p_images: Int64
     }
     {
         var l_index: Int64 = jr_alen(l_images);
-        var v_jfirst_N71406: Bool = true;
+        var v_jfirst_N69601: Bool = true;
         while true {
-            v_jfirst_N71406 = false;
+            v_jfirst_N69601 = false;
             if !jk_ge(jr_predec(&l_index), 0) {
                 break;
             }
@@ -71,11 +71,11 @@ function ImageJ2MEScaleUtil__m_scaleArray_3__pAII(v_this: Int64, p_images: Int64
     }
     return l_scaledImages;
 }
-function ImageJ2MEScaleUtil__m_scale_3__pOII(v_this: Int64, p_image: Int64, p_width: Int64, p_height: Int64): Int64 {
+function ImageJ2MEScaleUtil__m_scale_3__pOII__xImage_int_int(v_this: Int64, p_image: Int64, p_width: Int64, p_height: Int64): Int64 {
     var l_image: Int64 = p_image;
     var l_width: Int64 = p_width;
     var l_height: Int64 = p_height;
-    var l_scaledImage: Int64 = jm_createImageWH_4__hOIIZ(ImageCopyUtil__s_getInstance_0(), l_image, l_width, l_height, 1);
+    var l_scaledImage: Int64 = jm_createImageWH_4__hOIIZ__xImage_int_int_boolean(ImageCopyUtil__s_getInstance_0(), l_image, l_width, l_height, 1);
     if jexc != 0 {
         return 0;
     }

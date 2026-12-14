@@ -47,7 +47,7 @@ function PopupMenuInputProcessor__new_4(p_gameKeyEventList: Int64, p_playerInput
     }
     return v_this;
 }
-function PopupMenuInputProcessor__m_init_1__pO(v_this: Int64, p_rectangle: Int64): Int64 {
+function PopupMenuInputProcessor__m_init_1__pO__xRectangle(v_this: Int64, p_rectangle: Int64): Int64 {
     var l_rectangle: Int64 = p_rectangle;
     PopupMenuInputProcessor__uset_rectangle(v_this, l_rectangle);
     return 0;
@@ -85,12 +85,12 @@ function PopupMenuInputProcessor__m_processInputList_0(v_this: Int64): Int64 {
         var l_gameKeyEvent: Int64 = 0;
         {
             var l_index: Int64 = 0;
-            var v_jfirst_N82819: Bool = true;
+            var v_jfirst_N88769: Bool = true;
             while true {
-                if !v_jfirst_N82819 {
+                if !v_jfirst_N88769 {
                     l_index = ji(l_index + 1);
                 }
-                v_jfirst_N82819 = false;
+                v_jfirst_N88769 = false;
                 if !(l_index < l_size) {
                     break;
                 }
@@ -117,9 +117,17 @@ function PopupMenuInputProcessor__m_processInputList_0(v_this: Int64): Int64 {
             break;
         }
         if l_size > 0 || jk_ge(l_motionInputsIndex, 0) {
-            return 1;
+            var v_jreturn_N89087: Int64 = 1;
+            if jexc != 0 {
+                break;
+            }
+            return v_jreturn_N89087;
         } else {
-            return (-1);
+            var v_jreturn_N89067: Int64 = (-1);
+            if jexc != 0 {
+                break;
+            }
+            return v_jreturn_N89067;
         }
         break;
     }
@@ -147,7 +155,7 @@ function PopupMenuInputProcessor__m_processMotionInputs_0(v_this: Int64): Int64 
         if jexc != 0 {
             return 0;
         }
-        jm_processMotionInput_1__hO(v_this, l_motionGestureEvent);
+        jm_processMotionInput_1__hO__xMotionGestureEvent(v_this, l_motionGestureEvent);
         if jexc != 0 {
             return 0;
         }
@@ -158,7 +166,7 @@ function PopupMenuInputProcessor__m_processMotionInputs_0(v_this: Int64): Int64 
     }
     return l_lastIndex;
 }
-function PopupMenuInputProcessor__m_processMotionInput_1__pO(v_this: Int64, p_motionGestureEvent: Int64): Int64 {
+function PopupMenuInputProcessor__m_processMotionInput_1__pO__xMotionGestureEvent(v_this: Int64, p_motionGestureEvent: Int64): Int64 {
     var l_motionGestureEvent: Int64 = p_motionGestureEvent;
     if l_motionGestureEvent == 0 {
         jm_putF_3__hSOS(PopupMenuInputProcessor__uget_logUtil(v_this), jr_str(jr_lit("Exception: Bug")), v_this, jgetf_PROCESS_MOTION_INPUT(PopupMenuInputProcessor__uget_gameInputStrings(v_this)));

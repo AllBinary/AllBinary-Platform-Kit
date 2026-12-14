@@ -69,7 +69,7 @@ function StartIntermissionPaintable__init_4(v_this: Int64, p_gameCanvas: Int64, 
     if jexc != 0 {
         return 0;
     }
-    jm_setBasicColorP_1__hO(v_this, l_basicColor);
+    jm_setBasicColorP_1__hO__xBasicColor(v_this, l_basicColor);
     if jexc != 0 {
         return 0;
     }
@@ -93,7 +93,7 @@ function StartIntermissionPaintable__new_4(p_gameCanvas: Int64, p_stringArray: I
     }
     return v_this;
 }
-function StartIntermissionPaintable__m_updateMeasurement_1__pO(v_this: Int64, p_graphics: Int64): Int64 {
+function StartIntermissionPaintable__m_updateMeasurement_1__pO__xGraphics(v_this: Int64, p_graphics: Int64): Int64 {
     var l_graphics: Int64 = p_graphics;
     var l_font: Int64 = jm_getFont_0(l_graphics);
     if jexc != 0 {
@@ -109,9 +109,9 @@ function StartIntermissionPaintable__m_updateMeasurement_1__pO(v_this: Int64, p_
     }
     return 0;
 }
-function StartIntermissionPaintable__m_paint_1__pO(v_this: Int64, p_graphics: Int64): Int64 {
+function StartIntermissionPaintable__m_paint_1__pO__xGraphics(v_this: Int64, p_graphics: Int64): Int64 {
     var l_graphics: Int64 = p_graphics;
-    jm_process_1__hO(StartIntermissionPaintable__uget_myFontProcessor(v_this), l_graphics);
+    jm_process_1__hO__xGraphics(StartIntermissionPaintable__uget_myFontProcessor(v_this), l_graphics);
     if jexc != 0 {
         return 0;
     }
@@ -134,12 +134,12 @@ function StartIntermissionPaintable__m_paint_1__pO(v_this: Int64, p_graphics: In
     var l_beginWidth: Int64 = 0;
     {
         var l_index: Int64 = ji(jr_alen(StartIntermissionPaintable__uget_lineYOffsetArray(v_this)) - 1);
-        var v_jfirst_N83722: Bool = true;
+        var v_jfirst_N89673: Bool = true;
         while true {
-            if !v_jfirst_N83722 {
+            if !v_jfirst_N89673 {
                 l_index = ji(l_index - 1);
             }
-            v_jfirst_N83722 = false;
+            v_jfirst_N89673 = false;
             if !jk_ge(l_index, 0) {
                 break;
             }
@@ -163,7 +163,7 @@ function StartIntermissionPaintable__m_paint_1__pO(v_this: Int64, p_graphics: In
         return 0;
     }
     StartIntermissionPaintable__uset_hasChanged(v_this, 0);
-    jm_setFont_2__hOO(StartIntermissionPaintable__uget_fontDebugFactory(v_this), l_existingFont, l_graphics);
+    jm_setFont_2__hOO__xFont_Graphics(StartIntermissionPaintable__uget_fontDebugFactory(v_this), l_existingFont, l_graphics);
     if jexc != 0 {
         return 0;
     }
@@ -180,12 +180,12 @@ function StartIntermissionPaintable__m_update_0(v_this: Int64): Int64 {
     }
     {
         var l_index: Int64 = ji(jr_alen(StartIntermissionPaintable__uget_stringArray(v_this)) - 1);
-        var v_jfirst_N84468: Bool = true;
+        var v_jfirst_N90419: Bool = true;
         while true {
-            if !v_jfirst_N84468 {
+            if !v_jfirst_N90419 {
                 l_index = ji(l_index - 1);
             }
-            v_jfirst_N84468 = false;
+            v_jfirst_N90419 = false;
             if !jk_ge(l_index, 1) {
                 break;
             }
@@ -200,7 +200,7 @@ function StartIntermissionPaintable__m_update_0(v_this: Int64): Int64 {
     }
     return 0;
 }
-function StartIntermissionPaintable__m_setBasicColorP_1__pO(v_this: Int64, p_basicColor: Int64): Int64 {
+function StartIntermissionPaintable__m_setBasicColorP_1__pO__xBasicColor(v_this: Int64, p_basicColor: Int64): Int64 {
     var l_basicColor: Int64 = p_basicColor;
     StartIntermissionPaintable__uset_basicColor(v_this, l_basicColor);
     return 0;

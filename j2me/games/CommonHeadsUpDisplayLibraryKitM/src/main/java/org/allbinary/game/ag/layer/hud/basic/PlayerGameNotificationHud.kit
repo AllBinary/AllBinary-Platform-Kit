@@ -102,10 +102,10 @@ function PlayerGameNotificationHud__new_4(p_location: Int64, p_direction: Int64,
     }
     return v_this;
 }
-function PlayerGameNotificationHud__m_updateMeasurement_1__pO(v_this: Int64, p_graphics: Int64): Int64 {
+function PlayerGameNotificationHud__m_updateMeasurement_1__pO__xGraphics(v_this: Int64, p_graphics: Int64): Int64 {
     var l_graphics: Int64 = p_graphics;
     while true {
-        GameNotificationHud__m_updateMeasurement_1__hO(v_this, l_graphics);
+        GameNotificationHud__m_updateMeasurement_1__hO__xGraphics(v_this, l_graphics);
         if jexc != 0 {
             break;
         }
@@ -165,7 +165,7 @@ function PlayerGameNotificationHud__m_getPoint_2__pII(v_this: Int64, p_x: Int64,
     }
     return PlayerGameNotificationHud__uget_point(v_this);
 }
-function PlayerGameNotificationHud__m_add_4__pSOOO(v_this: Int64, p_string: Int64, p_seconds: Int64, p_basicColor: Int64, p_permanent: Int64): Int64 {
+function PlayerGameNotificationHud__m_add_4__pSOOO__xString_Integer_BasicColor_Boolean(v_this: Int64, p_string: Int64, p_seconds: Int64, p_basicColor: Int64, p_permanent: Int64): Int64 {
     var l_string: Int64 = p_string;
     var l_seconds: Int64 = p_seconds;
     var l_basicColor: Int64 = p_basicColor;
@@ -178,7 +178,7 @@ function PlayerGameNotificationHud__m_add_4__pSOOO(v_this: Int64, p_string: Int6
                 return 0;
             }
         }
-        jm_add_3__hSOO(PlayerGameNotificationHud__uget_permanentGameNotification(v_this), l_string, l_seconds, l_basicColor);
+        jm_add_3__hSOO__xString_Integer_BasicColor(PlayerGameNotificationHud__uget_permanentGameNotification(v_this), l_string, l_seconds, l_basicColor);
         if jexc != 0 {
             return 0;
         }
@@ -187,7 +187,7 @@ function PlayerGameNotificationHud__m_add_4__pSOOO(v_this: Int64, p_string: Int6
             return 0;
         }
     } else {
-        jm_add_3__hSOO(PlayerGameNotificationHud__uget_gameNotification(v_this), l_string, l_seconds, l_basicColor);
+        jm_add_3__hSOO__xString_Integer_BasicColor(PlayerGameNotificationHud__uget_gameNotification(v_this), l_string, l_seconds, l_basicColor);
         if jexc != 0 {
             return 0;
         }
@@ -254,7 +254,7 @@ function PlayerGameNotificationHud__m_setAndRemoveProcess_0(v_this: Int64): Int6
         l_iTime = 500;
     }
     jsetf_delay(PlayerGameNotificationHud__uget_timeDelayHelper(v_this), l_iTime);
-    jm_setBasicColorP_1__hO(v_this, jm_removeAt_1__hI(jgetf_colorList(PlayerGameNotificationHud__uget_gameNotification(v_this)), 0));
+    jm_setBasicColorP_1__hO__xBasicColor(v_this, jm_removeAt_1__hI(jgetf_colorList(PlayerGameNotificationHud__uget_gameNotification(v_this)), 0));
     if jexc != 0 {
         return 0;
     }
@@ -297,7 +297,7 @@ function PlayerGameNotificationHud__m_setNextUnremoveableProcess_0(v_this: Int64
     if jexc != 0 {
         return 0;
     }
-    jm_setBasicColorP_1__hO(v_this, jr_aget(jgetf_objectArray(jgetf_colorList(PlayerGameNotificationHud__uget_permanentGameNotification(v_this))), l_index));
+    jm_setBasicColorP_1__hO__xBasicColor(v_this, jr_aget(jgetf_objectArray(jgetf_colorList(PlayerGameNotificationHud__uget_permanentGameNotification(v_this))), l_index));
     if jexc != 0 {
         return 0;
     }
@@ -318,13 +318,13 @@ function PlayerGameNotificationHud__m_clear_0(v_this: Int64): Int64 {
     }
     return 0;
 }
-function PlayerGameNotificationHud__m_paint_1__pO(v_this: Int64, p_graphics: Int64): Int64 {
+function PlayerGameNotificationHud__m_paint_1__pO__xGraphics(v_this: Int64, p_graphics: Int64): Int64 {
     var l_graphics: Int64 = p_graphics;
-    jm_process_1__hO(PlayerGameNotificationHud__uget_myFontProcessor(v_this), l_graphics);
+    jm_process_1__hO__xGraphics(PlayerGameNotificationHud__uget_myFontProcessor(v_this), l_graphics);
     if jexc != 0 {
         return 0;
     }
-    GameNotificationHud__m_paintString_2__hOS(v_this, l_graphics, PlayerGameNotificationHud__uget_string(v_this));
+    GameNotificationHud__m_paintString_2__hOS__xGraphics_String(v_this, l_graphics, PlayerGameNotificationHud__uget_string(v_this));
     if jexc != 0 {
         return 0;
     }

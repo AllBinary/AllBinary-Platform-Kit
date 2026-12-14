@@ -80,7 +80,7 @@ function GLUtil__m_makeFloatBuffer3_3__pDDD(v_this: Int64, p_p_a: Int64, p_p_b: 
     if jexc != 0 {
         return 0;
     }
-    jm_position_2__hOI(v_this, l_buffer, 0);
+    jm_position_2__hOI__xFloatBuffer_int(v_this, l_buffer, 0);
     if jexc != 0 {
         return 0;
     }
@@ -119,13 +119,13 @@ function GLUtil__m_makeFloatBuffer4_4__pDDDD(v_this: Int64, p_p_a: Int64, p_p_b:
     if jexc != 0 {
         return 0;
     }
-    jm_position_2__hOI(v_this, l_buffer, 0);
+    jm_position_2__hOI__xFloatBuffer_int(v_this, l_buffer, 0);
     if jexc != 0 {
         return 0;
     }
     return l_buffer;
 }
-function GLUtil__m_makeFloatBuffer_1__pO(v_this: Int64, p_byteBuffer: Int64): Int64 {
+function GLUtil__m_makeFloatBuffer_1__pO__xByteBuffer(v_this: Int64, p_byteBuffer: Int64): Int64 {
     var l_byteBuffer: Int64 = p_byteBuffer;
     var l_b: Int64 = ByteBuffer__s_allocateDirect_1__hU(ji(jm_limit_0(l_byteBuffer) * GLUtil__uget_BYTES_PER_FLOAT(v_this)));
     if jexc != 0 {
@@ -155,18 +155,18 @@ function GLUtil__m_makeFloatBuffer_1__pO(v_this: Int64, p_byteBuffer: Int64): In
     if jexc != 0 {
         return 0;
     }
-    jm_position_2__hOI(v_this, l_buffer, 0);
+    jm_position_2__hOI__xFloatBuffer_int(v_this, l_buffer, 0);
     if jexc != 0 {
         return 0;
     }
     return l_buffer;
 }
-function GLUtil__m_position_2__pOI(v_this: Int64, p_buffer: Int64, p_newPosition: Int64): Int64 {
+function GLUtil__m_position_2__pOI__xBuffer_int(v_this: Int64, p_buffer: Int64, p_newPosition: Int64): Int64 {
     var l_buffer: Int64 = p_buffer;
     var l_newPosition: Int64 = p_newPosition;
     return jm_position_1__hI(l_buffer, l_newPosition);
 }
-function GLUtil__m_rotateUVs_4__pADDD(v_this: Int64, p_uvs: Int64, p_angleDegrees: Int64, p_pivotU: Int64, p_pivotV: Int64): Int64 {
+function GLUtil__m_rotateUVs_4__pADDD__xfloatA_float_float_float(v_this: Int64, p_uvs: Int64, p_angleDegrees: Int64, p_pivotU: Int64, p_pivotV: Int64): Int64 {
     var l_uvs: Int64 = p_uvs;
     var l_angleDegrees: Int64 = p_angleDegrees;
     var l_pivotU: Int64 = p_pivotU;
@@ -185,12 +185,12 @@ function GLUtil__m_rotateUVs_4__pADDD(v_this: Int64, p_uvs: Int64, p_angleDegree
     }
     {
         var l_i: Int64 = 0;
-        var v_jfirst_N67646: Bool = true;
+        var v_jfirst_N67505: Bool = true;
         while true {
-            if !v_jfirst_N67646 {
+            if !v_jfirst_N67505 {
                 l_i = ji(l_i + 2);
             }
-            v_jfirst_N67646 = false;
+            v_jfirst_N67505 = false;
             if !(l_i < jr_alen(l_uvs)) {
                 break;
             }

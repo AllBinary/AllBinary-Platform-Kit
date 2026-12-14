@@ -36,7 +36,7 @@ function OnDemandLoader__new_3(p_onDemandResourcesFactory: Int64, p_gameLayerPla
     }
     return v_this;
 }
-function OnDemandLoader__m_init_3__pOIS(v_this: Int64, p_imageCache: Int64, p_level: Int64, p_loadingString: Int64): Int64 {
+function OnDemandLoader__m_init_3__pOIS__xImageCache_int_String(v_this: Int64, p_imageCache: Int64, p_level: Int64, p_loadingString: Int64): Int64 {
     var l_imageCache: Int64 = p_imageCache;
     var l_level: Int64 = p_level;
     var l_loadingString: Int64 = p_loadingString;
@@ -48,7 +48,7 @@ function OnDemandLoader__m_init_3__pOIS(v_this: Int64, p_imageCache: Int64, p_le
         if jt(jm_isInitialized_0(OnDemandLoader__uget_resourceAnimationInterfaceFactoryInterfaceFactory(v_this))) {
             return 0;
         }
-        jm_initAll_2__hOS(v_this, l_imageCache, l_loadingString);
+        jm_initAll_2__hOS__xImageCache_String(v_this, l_imageCache, l_loadingString);
         if jexc != 0 {
             return 0;
         }
@@ -57,14 +57,14 @@ function OnDemandLoader__m_init_3__pOIS(v_this: Int64, p_imageCache: Int64, p_le
         if jexc != 0 {
             return 0;
         }
-        jm_initLevel_4__hOOIS(v_this, l_layerPlacementInterfaceBasicArrayListFactoryInterface, l_imageCache, l_level, l_loadingString);
+        jm_initLevel_4__hOOIS__xLayerPlacementInterfaceBasicArrayListFactoryInterface_ImageCache_int_String(v_this, l_layerPlacementInterfaceBasicArrayListFactoryInterface, l_imageCache, l_level, l_loadingString);
         if jexc != 0 {
             return 0;
         }
     }
     return 0;
 }
-function OnDemandLoader__m_initAll_2__pOS(v_this: Int64, p_imageCache: Int64, p_loadingString: Int64): Int64 {
+function OnDemandLoader__m_initAll_2__pOS__xImageCache_String(v_this: Int64, p_imageCache: Int64, p_loadingString: Int64): Int64 {
     var l_imageCache: Int64 = p_imageCache;
     var l_loadingString: Int64 = p_loadingString;
     var l_index: Int64 = 0;
@@ -72,13 +72,13 @@ function OnDemandLoader__m_initAll_2__pOS(v_this: Int64, p_imageCache: Int64, p_
     var l_onDemandResources: Int64 = 0;
     {
         var l_onDemandIndex: Int64 = jm_size_0(OnDemandLoader__uget_onDemandResourcesFactory(v_this));
-        var v_jfirst_N70714: Bool = true;
+        var v_jfirst_N69161: Bool = true;
         while true {
-            v_jfirst_N70714 = false;
+            v_jfirst_N69161 = false;
             if !jk_ge(jr_predec(&l_onDemandIndex), 0) {
                 break;
             }
-            l_onDemandResources = jm_removeAt_1(OnDemandLoader__uget_onDemandResourcesFactory(v_this), l_onDemandIndex);
+            l_onDemandResources = jm_remove_1__hI(OnDemandLoader__uget_onDemandResourcesFactory(v_this), l_onDemandIndex);
             if jexc != 0 {
                 break;
             }
@@ -95,7 +95,7 @@ function OnDemandLoader__m_initAll_2__pOS(v_this: Int64, p_imageCache: Int64, p_
     }
     return 0;
 }
-function OnDemandLoader__m_initLevel_4__pOOIS(v_this: Int64, p_layerPlacementInterfaceBasicArrayListFactoryInterface: Int64, p_imageCache: Int64, p_level: Int64, p_loadingString: Int64): Int64 {
+function OnDemandLoader__m_initLevel_4__pOOIS__xLayerPlacementInterfaceBasicArrayListFactoryInterface_ImageCache_int_String(v_this: Int64, p_layerPlacementInterfaceBasicArrayListFactoryInterface: Int64, p_imageCache: Int64, p_level: Int64, p_loadingString: Int64): Int64 {
     var l_layerPlacementInterfaceBasicArrayListFactoryInterface: Int64 = p_layerPlacementInterfaceBasicArrayListFactoryInterface;
     var l_imageCache: Int64 = p_imageCache;
     var l_level: Int64 = p_level;
@@ -117,13 +117,13 @@ function OnDemandLoader__m_initLevel_4__pOOIS(v_this: Int64, p_layerPlacementInt
     var l_onDemandResources: Int64 = 0;
     {
         var l_onDemandIndex: Int64 = jr_alen(l_onDemandArray);
-        var v_jfirst_N71338: Bool = true;
+        var v_jfirst_N69785: Bool = true;
         while true {
-            v_jfirst_N71338 = false;
+            v_jfirst_N69785 = false;
             if !jk_ge(jr_predec(&l_onDemandIndex), 0) {
                 break;
             }
-            l_onDemandResources = jm_removeAt_1(OnDemandLoader__uget_onDemandResourcesFactory(v_this), jr_aget(l_onDemandArray, l_onDemandIndex));
+            l_onDemandResources = jm_remove_1__hI(OnDemandLoader__uget_onDemandResourcesFactory(v_this), jr_aget(l_onDemandArray, l_onDemandIndex));
             if jexc != 0 {
                 break;
             }

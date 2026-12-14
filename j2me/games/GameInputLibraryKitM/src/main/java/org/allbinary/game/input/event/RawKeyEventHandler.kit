@@ -82,7 +82,7 @@ function RawKeyEventHandler__m_removeAllListeners_0(v_this: Int64): Int64 {
     }
     return 0;
 }
-function RawKeyEventHandler__m_addListeners_1__pO(v_this: Int64, p_vector: Int64): Int64 {
+function RawKeyEventHandler__m_addListeners_1__pO__xBasicArrayList(v_this: Int64, p_vector: Int64): Int64 {
     var l_vector: Int64 = p_vector;
     var l_eventListenerInterface: Int64 = 0;
     var l_size: Int64 = jm_size_0(l_vector);
@@ -91,12 +91,12 @@ function RawKeyEventHandler__m_addListeners_1__pO(v_this: Int64, p_vector: Int64
     }
     {
         var l_index: Int64 = 0;
-        var v_jfirst_N68223: Bool = true;
+        var v_jfirst_N67191: Bool = true;
         while true {
-            if !v_jfirst_N68223 {
+            if !v_jfirst_N67191 {
                 l_index = ji(l_index + 1);
             }
-            v_jfirst_N68223 = false;
+            v_jfirst_N67191 = false;
             if !(l_index < l_size) {
                 break;
             }
@@ -104,7 +104,7 @@ function RawKeyEventHandler__m_addListeners_1__pO(v_this: Int64, p_vector: Int64
             if jexc != 0 {
                 break;
             }
-            jm_addListener_1__hO(v_this, l_eventListenerInterface);
+            jm_addListener_1__hO__xRawKeyEventListener(v_this, l_eventListenerInterface);
             if jexc != 0 {
                 break;
             }
@@ -115,37 +115,37 @@ function RawKeyEventHandler__m_addListeners_1__pO(v_this: Int64, p_vector: Int64
     }
     return 0;
 }
-function RawKeyEventHandler__m_addListenerSingleThreaded_1__pO(v_this: Int64, p_eventListenerInterface: Int64): Int64 {
+function RawKeyEventHandler__m_addListenerSingleThreaded_1__pO__xRawKeyEventListener(v_this: Int64, p_eventListenerInterface: Int64): Int64 {
     var l_eventListenerInterface: Int64 = p_eventListenerInterface;
-    if jt(jnot(jm_contains_1__hO(RawKeyEventHandler__uget_eventListenerInterfaceList(v_this), l_eventListenerInterface))) {
-        jm_add_1__hO(RawKeyEventHandler__uget_eventListenerInterfaceList(v_this), l_eventListenerInterface);
+    if jt(jnot(jm_contains_1__hO__xRawKeyEventListener(RawKeyEventHandler__uget_eventListenerInterfaceList(v_this), l_eventListenerInterface))) {
+        jm_add_1__hO__xRawKeyEventListener(RawKeyEventHandler__uget_eventListenerInterfaceList(v_this), l_eventListenerInterface);
         if jexc != 0 {
             return 0;
         }
     }
     return 0;
 }
-function RawKeyEventHandler__m_addListener_1__pO(v_this: Int64, p_eventListenerInterface: Int64): Int64 {
+function RawKeyEventHandler__m_addListener_1__pO__xRawKeyEventListener(v_this: Int64, p_eventListenerInterface: Int64): Int64 {
     var l_eventListenerInterface: Int64 = p_eventListenerInterface;
-    if jt(jnot(jm_contains_1__hO(RawKeyEventHandler__uget_eventListenerInterfaceList(v_this), l_eventListenerInterface))) {
-        jm_add_1__hO(RawKeyEventHandler__uget_eventListenerInterfaceList(v_this), l_eventListenerInterface);
+    if jt(jnot(jm_contains_1__hO__xRawKeyEventListener(RawKeyEventHandler__uget_eventListenerInterfaceList(v_this), l_eventListenerInterface))) {
+        jm_add_1__hO__xRawKeyEventListener(RawKeyEventHandler__uget_eventListenerInterfaceList(v_this), l_eventListenerInterface);
         if jexc != 0 {
             return 0;
         }
     }
     return 0;
 }
-function RawKeyEventHandler__m_removeListenerSingleThreaded_1__pO(v_this: Int64, p_eventListenerInterface: Int64): Int64 {
+function RawKeyEventHandler__m_removeListenerSingleThreaded_1__pO__xRawKeyEventListener(v_this: Int64, p_eventListenerInterface: Int64): Int64 {
     var l_eventListenerInterface: Int64 = p_eventListenerInterface;
-    jm_remove_1__hO(RawKeyEventHandler__uget_eventListenerInterfaceList(v_this), l_eventListenerInterface);
+    jm_remove_1__hO__xRawKeyEventListener(RawKeyEventHandler__uget_eventListenerInterfaceList(v_this), l_eventListenerInterface);
     if jexc != 0 {
         return 0;
     }
     return 0;
 }
-function RawKeyEventHandler__m_removeListener_1__pO(v_this: Int64, p_eventListenerInterface: Int64): Int64 {
+function RawKeyEventHandler__m_removeListener_1__pO__xRawKeyEventListener(v_this: Int64, p_eventListenerInterface: Int64): Int64 {
     var l_eventListenerInterface: Int64 = p_eventListenerInterface;
-    jm_remove_1__hO(RawKeyEventHandler__uget_eventListenerInterfaceList(v_this), l_eventListenerInterface);
+    jm_remove_1__hO__xRawKeyEventListener(RawKeyEventHandler__uget_eventListenerInterfaceList(v_this), l_eventListenerInterface);
     if jexc != 0 {
         return 0;
     }
@@ -163,7 +163,7 @@ function RawKeyEventHandler__m_fireEvent_3__pIIZ(v_this: Int64, p_keyCode: Int64
             if jexc != 0 {
                 break;
             }
-            jm_process_4__hIIZO(v_this, l_keyCode, l_deviceId, l_repeated, l_eventListenerInterface);
+            jm_process_4__hIIZO__xint_int_boolean_RawKeyEventListener(v_this, l_keyCode, l_deviceId, l_repeated, l_eventListenerInterface);
             if jexc != 0 {
                 break;
             }
@@ -191,7 +191,7 @@ function RawKeyEventHandler__m_fireEvent_3__pIIZ(v_this: Int64, p_keyCode: Int64
     }
     return 0;
 }
-function RawKeyEventHandler__m_process_4__pIIZO(v_this: Int64, p_keyCode: Int64, p_deviceId: Int64, p_repeated: Int64, p_eventListenerInterface: Int64): Int64 {
+function RawKeyEventHandler__m_process_4__pIIZO__xint_int_boolean_RawKeyEventListener(v_this: Int64, p_keyCode: Int64, p_deviceId: Int64, p_repeated: Int64, p_eventListenerInterface: Int64): Int64 {
     var l_keyCode: Int64 = p_keyCode;
     var l_deviceId: Int64 = p_deviceId;
     var l_repeated: Int64 = p_repeated;

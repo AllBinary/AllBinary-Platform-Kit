@@ -94,7 +94,11 @@ function ScrollSelectionForm__s_createForm_6__pSAOIOO(p_title: Int64, p_items: I
     var l_foregroundBasicColor: Int64 = p_foregroundBasicColor;
     while true {
         if l_formPaintableFactory == ItemPaintableFactory__s_getInstance_0() {
-            return ScrollSelectionForm__new_7(l_title, l_items, l_formPaintableFactory, l_border, (-3), l_backgroundBasicColor, l_foregroundBasicColor);
+            var v_jreturn_N84621: Int64 = ScrollSelectionForm__new_7(l_title, l_items, l_formPaintableFactory, l_border, (-3), l_backgroundBasicColor, l_foregroundBasicColor);
+            if jexc != 0 {
+                break;
+            }
+            return v_jreturn_N84621;
         } else {
             var l_commonStrings: Int64 = CommonStrings__s_getInstance_0();
             if jexc != 0 {
@@ -104,11 +108,15 @@ function ScrollSelectionForm__s_createForm_6__pSAOIOO(p_title: Int64, p_items: I
             if jexc != 0 {
                 break;
             }
-            jm_putF_3__hSOS(l_logUtil, jgetf_EXCEPTION(l_commonStrings), l_logUtil, jgetf_EXCEPTION(l_commonStrings));
+            jm_putF_3__hSOS__xString_LogUtil_String(l_logUtil, jgetf_EXCEPTION(l_commonStrings), l_logUtil, jgetf_EXCEPTION(l_commonStrings));
             if jexc != 0 {
                 break;
             }
-            return PaintableForm__s_getNullPaintableForm_0();
+            var v_jreturn_N84590: Int64 = PaintableForm__s_getNullPaintableForm_0();
+            if jexc != 0 {
+                break;
+            }
+            return v_jreturn_N84590;
         }
         break;
     }
@@ -186,10 +194,10 @@ function ScrollSelectionForm__new_7(p_title: Int64, p_items: Int64, p_formPainta
     }
     return v_this;
 }
-function ScrollSelectionForm__m_init_2__pOO(v_this: Int64, p_rectangle: Int64, p_formType: Int64): Int64 {
+function ScrollSelectionForm__m_init_2__pOO__xRectangle_FormType(v_this: Int64, p_rectangle: Int64, p_formType: Int64): Int64 {
     var l_rectangle: Int64 = p_rectangle;
     var l_formType: Int64 = p_formType;
-    PaintableForm__m_init_2__hOO(v_this, l_rectangle, l_formType);
+    PaintableForm__m_init_2__hOO__xRectangle_FormType(v_this, l_rectangle, l_formType);
     if jexc != 0 {
         return 0;
     }
@@ -233,7 +241,7 @@ function ScrollSelectionForm__m_init_2__pOO(v_this: Int64, p_rectangle: Int64, p
     }
     return 0;
 }
-function ScrollSelectionForm__m_paintItemHorizontal_5__pOIOII(v_this: Int64, p_graphics: Int64, p_index: Int64, p_item: Int64, p_x: Int64, p_y: Int64): Int64 {
+function ScrollSelectionForm__m_paintItemHorizontal_5__pOIOII__xGraphics_int_ABCustomItem_int_int(v_this: Int64, p_graphics: Int64, p_index: Int64, p_item: Int64, p_x: Int64, p_y: Int64): Int64 {
     var l_graphics: Int64 = p_graphics;
     var l_index: Int64 = p_index;
     var l_item: Int64 = p_item;
@@ -245,7 +253,7 @@ function ScrollSelectionForm__m_paintItemHorizontal_5__pOIOII(v_this: Int64, p_g
     }
     return ji(ji(l_x + l_width) + ScrollSelectionForm__uget_border(v_this));
 }
-function ScrollSelectionForm__m_paintItemVertical_5__pOIOII(v_this: Int64, p_graphics: Int64, p_index: Int64, p_item: Int64, p_x: Int64, p_y: Int64): Int64 {
+function ScrollSelectionForm__m_paintItemVertical_5__pOIOII__xGraphics_int_ABCustomItem_int_int(v_this: Int64, p_graphics: Int64, p_index: Int64, p_item: Int64, p_x: Int64, p_y: Int64): Int64 {
     var l_graphics: Int64 = p_graphics;
     var l_index: Int64 = p_index;
     var l_item: Int64 = p_item;
@@ -257,7 +265,7 @@ function ScrollSelectionForm__m_paintItemVertical_5__pOIOII(v_this: Int64, p_gra
     }
     return ji(ji(l_y + l_height) + ScrollSelectionForm__uget_border(v_this));
 }
-function ScrollSelectionForm__m_paintItemTempHorizontal_5__pOIOII(v_this: Int64, p_graphics: Int64, p_index: Int64, p_item: Int64, p_x: Int64, p_y: Int64): Int64 {
+function ScrollSelectionForm__m_paintItemTempHorizontal_5__pOIOII__xGraphics_int_ABCustomItem_int_int(v_this: Int64, p_graphics: Int64, p_index: Int64, p_item: Int64, p_x: Int64, p_y: Int64): Int64 {
     var l_graphics: Int64 = p_graphics;
     var l_index: Int64 = p_index;
     var l_item: Int64 = p_item;
@@ -265,34 +273,34 @@ function ScrollSelectionForm__m_paintItemTempHorizontal_5__pOIOII(v_this: Int64,
     var l_y: Int64 = p_y;
     return 0;
 }
-function ScrollSelectionForm__m_getSelectedIndexForPointHorizontalDx_4__pIOII(v_this: Int64, p_index: Int64, p_item: Int64, p_dx: Int64, p_dy: Int64): Int64 {
+function ScrollSelectionForm__m_getSelectedIndexForPointHorizontalDx_4__pIOII__xint_ABCustomItem_int_int(v_this: Int64, p_index: Int64, p_item: Int64, p_dx: Int64, p_dy: Int64): Int64 {
     var l_index: Int64 = p_index;
     var l_item: Int64 = p_item;
     var l_dx: Int64 = p_dx;
     var l_dy: Int64 = p_dy;
     return ji(l_dx - ScrollSelectionForm__uget_halfBorder(v_this));
 }
-function ScrollSelectionForm__m_getSelectedIndexForPointVerticalDx_4__pIOII(v_this: Int64, p_index: Int64, p_item: Int64, p_dx: Int64, p_dy: Int64): Int64 {
+function ScrollSelectionForm__m_getSelectedIndexForPointVerticalDx_4__pIOII__xint_ABCustomItem_int_int(v_this: Int64, p_index: Int64, p_item: Int64, p_dx: Int64, p_dy: Int64): Int64 {
     var l_index: Int64 = p_index;
     var l_item: Int64 = p_item;
     var l_dx: Int64 = p_dx;
     var l_dy: Int64 = p_dy;
-    return ji(l_dx + jm_getDiffX_1__hO(v_this, l_item));
+    return ji(l_dx + jm_getDiffX_1__hO__xABCustomItem(v_this, l_item));
 }
-function ScrollSelectionForm__m_getSelectedIndexForPointTempHorizontalDx_4__pIOII(v_this: Int64, p_index: Int64, p_item: Int64, p_dx: Int64, p_dy: Int64): Int64 {
+function ScrollSelectionForm__m_getSelectedIndexForPointTempHorizontalDx_4__pIOII__xint_ABCustomItem_int_int(v_this: Int64, p_index: Int64, p_item: Int64, p_dx: Int64, p_dy: Int64): Int64 {
     var l_index: Int64 = p_index;
     var l_item: Int64 = p_item;
     var l_dx: Int64 = p_dx;
     var l_dy: Int64 = p_dy;
-    return ji(l_dx + jm_getDiffX_1__hO(v_this, l_item));
+    return ji(l_dx + jm_getDiffX_1__hO__xABCustomItem(v_this, l_item));
 }
-function ScrollSelectionForm__m_append_1__pO(v_this: Int64, p_item: Int64): Int64 {
+function ScrollSelectionForm__m_append_1__pO__xABCustomItem(v_this: Int64, p_item: Int64): Int64 {
     var l_item: Int64 = p_item;
-    return PaintableForm__m_append_1__hO(v_this, l_item);
+    return PaintableForm__m_append_1__hO__xABCustomItem(v_this, l_item);
 }
-function ScrollSelectionForm__m_getSelectedItem_1__pO(v_this: Int64, p_point: Int64): Int64 {
+function ScrollSelectionForm__m_getSelectedItem_1__pO__xGPoint(v_this: Int64, p_point: Int64): Int64 {
     var l_point: Int64 = p_point;
-    var l_index: Int64 = jm_getSelectedIndexForPoint_1__hO(v_this, l_point);
+    var l_index: Int64 = jm_getSelectedIndexForPoint_1__hO__xGPoint(v_this, l_point);
     if jexc != 0 {
         return 0;
     }
@@ -303,7 +311,7 @@ function ScrollSelectionForm__m_getSelectedItem_1__pO(v_this: Int64, p_point: In
     }
     return 0;
 }
-function ScrollSelectionForm__m_getItemIndex_1__pO(v_this: Int64, p_item: Int64): Int64 {
+function ScrollSelectionForm__m_getItemIndex_1__pO__xABCustomItem(v_this: Int64, p_item: Int64): Int64 {
     var l_item: Int64 = p_item;
     var l_nextItem: Int64 = 0;
     var l_size: Int64 = jm_size_0(v_this);
@@ -312,12 +320,12 @@ function ScrollSelectionForm__m_getItemIndex_1__pO(v_this: Int64, p_item: Int64)
     }
     {
         var l_index: Int64 = 0;
-        var v_jfirst_N84409: Bool = true;
+        var v_jfirst_N88583: Bool = true;
         while true {
-            if !v_jfirst_N84409 {
+            if !v_jfirst_N88583 {
                 l_index = ji(l_index + 1);
             }
-            v_jfirst_N84409 = false;
+            v_jfirst_N88583 = false;
             if !(l_index < l_size) {
                 break;
             }
@@ -338,7 +346,7 @@ function ScrollSelectionForm__m_getItemIndex_1__pO(v_this: Int64, p_item: Int64)
 function ScrollSelectionForm__m_getStartIndex_0(v_this: Int64): Int64 {
     return 0;
 }
-function ScrollSelectionForm__m_getSelectedIndexForPoint_1__pO(v_this: Int64, p_point: Int64): Int64 {
+function ScrollSelectionForm__m_getSelectedIndexForPoint_1__pO__xGPoint(v_this: Int64, p_point: Int64): Int64 {
     var l_point: Int64 = p_point;
     var l_start: Int64 = jm_getStartIndex_0(v_this);
     if jexc != 0 {
@@ -398,12 +406,12 @@ function ScrollSelectionForm__m_getSelectedIndexForPoint_1__pO(v_this: Int64, p_
     var l_diffX: Int64 = 0;
     {
         var l_index: Int64 = l_start;
-        var v_jfirst_N85371: Bool = true;
+        var v_jfirst_N89545: Bool = true;
         while true {
-            if !v_jfirst_N85371 {
+            if !v_jfirst_N89545 {
                 l_index = ji(l_index + 1);
             }
-            v_jfirst_N85371 = false;
+            v_jfirst_N89545 = false;
             if !(l_index < l_size) {
                 break;
             }
@@ -419,7 +427,7 @@ function ScrollSelectionForm__m_getSelectedIndexForPoint_1__pO(v_this: Int64, p_
             if jexc != 0 {
                 break;
             }
-            l_diffX = jm_getDx_4__hIOII(ScrollSelectionForm__uget_formTypeItemIndexDx(v_this), l_index, l_item, l_dx, l_dy);
+            l_diffX = jm_getDx_4__hIOII__xint_ABCustomItem_int_int(ScrollSelectionForm__uget_formTypeItemIndexDx(v_this), l_index, l_item, l_dx, l_dy);
             if jexc != 0 {
                 break;
             }
@@ -532,10 +540,10 @@ function ScrollSelectionForm__m_processInputKey_1__pI(v_this: Int64, p_gameKeyCo
     }
     return (-1);
 }
-function ScrollSelectionForm__m_isInForm_1__pO(v_this: Int64, p_point: Int64): Int64 {
+function ScrollSelectionForm__m_isInForm_1__pO__xGPoint(v_this: Int64, p_point: Int64): Int64 {
     var l_point: Int64 = p_point;
     if jt(jm_isInside_6__hUUIIII(ScrollSelectionForm__uget_rectangleCollisionUtil(v_this), ScrollSelectionForm__uget_x(v_this), ji(ScrollSelectionForm__uget_y(v_this) - ScrollSelectionForm__uget_halfBorder(v_this)), ji(jm_getMaxX_0(ScrollSelectionForm__uget_rectangle(v_this)) + ScrollSelectionForm__uget_border(v_this)), ji(jm_getMaxY_0(ScrollSelectionForm__uget_rectangle(v_this)) + ScrollSelectionForm__uget_border(v_this)), jm_getX_0(l_point), jm_getY_0(l_point))) {
-        jm_putF_3__hSOS(ScrollSelectionForm__uget_logUtil(v_this), jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), jm_toString_1__hO(StringUtil__s_getInstance_0(), l_point)), ScrollSelectionForm__sget_INSIDE_FORM())), v_this, ScrollSelectionForm__sget_IS_IN_FORM());
+        jm_putF_3__hSOS(ScrollSelectionForm__uget_logUtil(v_this), jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), jm_toString_1__hO__xGPoint(StringUtil__s_getInstance_0(), l_point)), ScrollSelectionForm__sget_INSIDE_FORM())), v_this, ScrollSelectionForm__sget_IS_IN_FORM());
         if jexc != 0 {
             return 0;
         }
@@ -543,13 +551,13 @@ function ScrollSelectionForm__m_isInForm_1__pO(v_this: Int64, p_point: Int64): I
     }
     return 0;
 }
-function ScrollSelectionForm__m_paintItem_5__pOIOII(v_this: Int64, p_graphics: Int64, p_index: Int64, p_item: Int64, p_x: Int64, p_y: Int64): Int64 {
+function ScrollSelectionForm__m_paintItem_5__pOIOII__xGraphics_int_ABCustomItem_int_int(v_this: Int64, p_graphics: Int64, p_index: Int64, p_item: Int64, p_x: Int64, p_y: Int64): Int64 {
     var l_graphics: Int64 = p_graphics;
     var l_index: Int64 = p_index;
     var l_item: Int64 = p_item;
     var l_x: Int64 = p_x;
     var l_y: Int64 = p_y;
-    jm_paintXY_3__hOII(l_item, l_graphics, l_x, l_y);
+    jm_paintXY_3__hOII__xGraphics_int_int(l_item, l_graphics, l_x, l_y);
     if jexc != 0 {
         return 0;
     }
@@ -570,9 +578,9 @@ function ScrollSelectionForm__m_paintItem_5__pOIOII(v_this: Int64, p_graphics: I
     if jexc != 0 {
         return 0;
     }
-    return jm_paint_5__hOIOII(ScrollSelectionForm__uget_scrollSelectionFormFormTypeItemIndexPaintable(v_this), l_graphics, l_index, l_item, l_x, l_y);
+    return jm_paint_5__hOIOII__xGraphics_int_ABCustomItem_int_int(ScrollSelectionForm__uget_scrollSelectionFormFormTypeItemIndexPaintable(v_this), l_graphics, l_index, l_item, l_x, l_y);
 }
-function ScrollSelectionForm__m_paintUnselectedItem_5__pOIOII(v_this: Int64, p_graphics: Int64, p_index: Int64, p_item: Int64, p_x: Int64, p_y: Int64): Int64 {
+function ScrollSelectionForm__m_paintUnselectedItem_5__pOIOII__xGraphics_int_ABCustomItem_int_int(v_this: Int64, p_graphics: Int64, p_index: Int64, p_item: Int64, p_x: Int64, p_y: Int64): Int64 {
     var l_graphics: Int64 = p_graphics;
     var l_index: Int64 = p_index;
     var l_item: Int64 = p_item;
@@ -582,13 +590,13 @@ function ScrollSelectionForm__m_paintUnselectedItem_5__pOIOII(v_this: Int64, p_g
     if jexc != 0 {
         return 0;
     }
-    jm_paintUnselected_3__hOII(l_item, l_graphics, l_x, l_y);
+    jm_paintUnselected_3__hOII__xGraphics_int_int(l_item, l_graphics, l_x, l_y);
     if jexc != 0 {
         return 0;
     }
-    return jm_paint_5__hOIOII(ScrollSelectionForm__uget_scrollSelectionFormFormTypeItemIndexPaintable(v_this), l_graphics, l_index, l_item, l_x, l_y);
+    return jm_paint_5__hOIOII__xGraphics_int_ABCustomItem_int_int(ScrollSelectionForm__uget_scrollSelectionFormFormTypeItemIndexPaintable(v_this), l_graphics, l_index, l_item, l_x, l_y);
 }
-function ScrollSelectionForm__m_getDiffX_1__pO(v_this: Int64, p_item: Int64): Int64 {
+function ScrollSelectionForm__m_getDiffX_1__pO__xABCustomItem(v_this: Int64, p_item: Int64): Int64 {
     var l_item: Int64 = p_item;
     return 0;
 }
@@ -598,7 +606,7 @@ function ScrollSelectionForm__m_getDx_0(v_this: Int64): Int64 {
 function ScrollSelectionForm__m_getDy_0(v_this: Int64): Int64 {
     return ScrollSelectionForm__uget_y(v_this);
 }
-function ScrollSelectionForm__m_setButtonBasicColor_1__pO(v_this: Int64, p_buttonBasicColor: Int64): Int64 {
+function ScrollSelectionForm__m_setButtonBasicColor_1__pO__xBasicColor(v_this: Int64, p_buttonBasicColor: Int64): Int64 {
     var l_buttonBasicColor: Int64 = p_buttonBasicColor;
     ScrollSelectionForm__uset_buttonBasicColor(v_this, l_buttonBasicColor);
     return 0;

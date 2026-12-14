@@ -127,7 +127,7 @@ function BuildingInfoHudPaintable__m_updateMeasurement_1__pO(v_this: Int64, p_gr
     if jexc != 0 {
         return 0;
     }
-    jm_setX_1__hU(BuildingInfoHudPaintable__uget_maxHealthHud(v_this), ji(BuildingInfoHudPaintable__uget_textX(v_this) + MyFontProcessor__s_defaultStringWidth_2__hOI(l_font, l_totalLength)));
+    jm_setX_1__hU(BuildingInfoHudPaintable__uget_maxHealthHud(v_this), ji(BuildingInfoHudPaintable__uget_textX(v_this) + MyFontProcessor__s_defaultStringWidth_2__hOI__xFont_int(l_font, l_totalLength)));
     if jexc != 0 {
         return 0;
     }
@@ -139,23 +139,23 @@ function BuildingInfoHudPaintable__m_updateMeasurement_1__pO(v_this: Int64, p_gr
 }
 function BuildingInfoHudPaintable__m_setBasicColorP_1__pO(v_this: Int64, p_basicColor: Int64): Int64 {
     var l_basicColor: Int64 = p_basicColor;
-    SelectionHudPaintable__m_setBasicColorP_1__hO(v_this, l_basicColor);
+    SelectionHudPaintable__m_setBasicColorP_1__hO__xBasicColor(v_this, l_basicColor);
     if jexc != 0 {
         return 0;
     }
-    jm_setBasicColorP_1__hO(BuildingInfoHudPaintable__uget_productivityHud(v_this), l_basicColor);
+    jm_setBasicColorP_1__hO__xBasicColor(BuildingInfoHudPaintable__uget_productivityHud(v_this), l_basicColor);
     if jexc != 0 {
         return 0;
     }
-    jm_setBasicColorP_1__hO(BuildingInfoHudPaintable__uget_efficiencyHud(v_this), l_basicColor);
+    jm_setBasicColorP_1__hO__xBasicColor(BuildingInfoHudPaintable__uget_efficiencyHud(v_this), l_basicColor);
     if jexc != 0 {
         return 0;
     }
-    jm_setBasicColorP_1__hO(BuildingInfoHudPaintable__uget_healthHud(v_this), l_basicColor);
+    jm_setBasicColorP_1__hO__xBasicColor(BuildingInfoHudPaintable__uget_healthHud(v_this), l_basicColor);
     if jexc != 0 {
         return 0;
     }
-    jm_setBasicColorP_1__hO(BuildingInfoHudPaintable__uget_maxHealthHud(v_this), l_basicColor);
+    jm_setBasicColorP_1__hO__xBasicColor(BuildingInfoHudPaintable__uget_maxHealthHud(v_this), l_basicColor);
     if jexc != 0 {
         return 0;
     }
@@ -163,27 +163,27 @@ function BuildingInfoHudPaintable__m_setBasicColorP_1__pO(v_this: Int64, p_basic
 }
 function BuildingInfoHudPaintable__m_paint_1__pO(v_this: Int64, p_graphics: Int64): Int64 {
     var l_graphics: Int64 = p_graphics;
-    SelectionHudPaintable__m_paint_1__hO(v_this, l_graphics);
+    SelectionHudPaintable__m_paint_1__hO__xGraphics(v_this, l_graphics);
     if jexc != 0 {
         return 0;
     }
-    jm_process_1__hO(BuildingInfoHudPaintable__uget_myFontProcessor(v_this), l_graphics);
+    jm_process_1__hO__xGraphics(BuildingInfoHudPaintable__uget_myFontProcessor(v_this), l_graphics);
     if jexc != 0 {
         return 0;
     }
-    jm_paint_1__hO(BuildingInfoHudPaintable__uget_productivityHud(v_this), l_graphics);
+    jm_paint_1__hO__xGraphics(BuildingInfoHudPaintable__uget_productivityHud(v_this), l_graphics);
     if jexc != 0 {
         return 0;
     }
-    jm_paint_1__hO(BuildingInfoHudPaintable__uget_efficiencyHud(v_this), l_graphics);
+    jm_paint_1__hO__xGraphics(BuildingInfoHudPaintable__uget_efficiencyHud(v_this), l_graphics);
     if jexc != 0 {
         return 0;
     }
-    jm_paint_1__hO(BuildingInfoHudPaintable__uget_healthHud(v_this), l_graphics);
+    jm_paint_1__hO__xGraphics(BuildingInfoHudPaintable__uget_healthHud(v_this), l_graphics);
     if jexc != 0 {
         return 0;
     }
-    jm_paint_1__hO(BuildingInfoHudPaintable__uget_maxHealthHud(v_this), l_graphics);
+    jm_paint_1__hO__xGraphics(BuildingInfoHudPaintable__uget_maxHealthHud(v_this), l_graphics);
     if jexc != 0 {
         return 0;
     }
@@ -231,7 +231,7 @@ function BuildingInfoHudPaintable__m_setRtsLayer_1__pO(v_this: Int64, p_rtsLayer
     BuildingInfoHudPaintable__uset_rtsLayer(v_this, l_rtsLayer);
     return 0;
 }
-// jclass BuildingNumberHud extends SelectionHudPaintable
+// jclass BuildingNumberHud extends NumberStringHud
 // jfield BuildingNumberHud baseTextX baseY row prefixLength positionBeforeMeasurement
 // jouter BuildingNumberHud BuildingInfoHudPaintable
 var BuildingNumberHud__sinit: Int64 = 0;
@@ -240,13 +240,13 @@ function BuildingNumberHud__clinit(): Int64 {
         return 0;
     }
     BuildingNumberHud__sinit = 1;
-    SelectionHudPaintable__clinit();
+    NumberStringHud__clinit();
     return 0;
 }
 function BuildingNumberHud__initFields(v_this: Int64): Int64 {
     return 0;
 }
-function BuildingInfoHudPaintable__init_9(v_this: Int64, p_label: Int64, p_maximum: Int64, p_basicHudFactory: Int64, p_basicColor: Int64, p_baseTextX: Int64, p_baseY: Int64, p_row: Int64, p_prefixLength: Int64, p_positionBeforeMeasurement: Int64): Int64 {
+function BuildingNumberHud__init_9(v_this: Int64, p_label: Int64, p_maximum: Int64, p_basicHudFactory: Int64, p_basicColor: Int64, p_baseTextX: Int64, p_baseY: Int64, p_row: Int64, p_prefixLength: Int64, p_positionBeforeMeasurement: Int64): Int64 {
     var l_label: Int64 = p_label;
     var l_maximum: Int64 = p_maximum;
     var l_basicHudFactory: Int64 = p_basicHudFactory;
@@ -256,31 +256,31 @@ function BuildingInfoHudPaintable__init_9(v_this: Int64, p_label: Int64, p_maxim
     var l_row: Int64 = p_row;
     var l_prefixLength: Int64 = p_prefixLength;
     var l_positionBeforeMeasurement: Int64 = p_positionBeforeMeasurement;
-    SelectionHudPaintable__init_6(v_this, l_label, l_maximum, jgetf_ABSOLUTE(l_basicHudFactory), jgetf_HORIZONTAL(l_basicHudFactory), 0, l_basicColor);
+    NumberStringHud__init_6(v_this, l_label, l_maximum, jgetf_ABSOLUTE(l_basicHudFactory), jgetf_HORIZONTAL(l_basicHudFactory), 0, l_basicColor);
     if jexc != 0 {
         return 0;
     }
-    BuildingInfoHudPaintable__initFields(v_this);
-    BuildingInfoHudPaintable__uset_baseTextX(v_this, l_baseTextX);
-    BuildingInfoHudPaintable__uset_baseY(v_this, l_baseY);
-    BuildingInfoHudPaintable__uset_row(v_this, l_row);
-    BuildingInfoHudPaintable__uset_prefixLength(v_this, l_prefixLength);
-    BuildingInfoHudPaintable__uset_positionBeforeMeasurement(v_this, l_positionBeforeMeasurement);
+    BuildingNumberHud__initFields(v_this);
+    BuildingNumberHud__uset_baseTextX(v_this, l_baseTextX);
+    BuildingNumberHud__uset_baseY(v_this, l_baseY);
+    BuildingNumberHud__uset_row(v_this, l_row);
+    BuildingNumberHud__uset_prefixLength(v_this, l_prefixLength);
+    BuildingNumberHud__uset_positionBeforeMeasurement(v_this, l_positionBeforeMeasurement);
     return 0;
 }
-function BuildingInfoHudPaintable__new_9(p_label: Int64, p_maximum: Int64, p_basicHudFactory: Int64, p_basicColor: Int64, p_baseTextX: Int64, p_baseY: Int64, p_row: Int64, p_prefixLength: Int64, p_positionBeforeMeasurement: Int64): Int64 {
-    BuildingInfoHudPaintable__clinit();
-    var v_this: Int64 = jnew(jcid_BuildingInfoHudPaintable, jsize_BuildingInfoHudPaintable);
-    BuildingInfoHudPaintable__init_9(v_this, p_label, p_maximum, p_basicHudFactory, p_basicColor, p_baseTextX, p_baseY, p_row, p_prefixLength, p_positionBeforeMeasurement);
+function BuildingNumberHud__new_9(p_label: Int64, p_maximum: Int64, p_basicHudFactory: Int64, p_basicColor: Int64, p_baseTextX: Int64, p_baseY: Int64, p_row: Int64, p_prefixLength: Int64, p_positionBeforeMeasurement: Int64): Int64 {
+    BuildingNumberHud__clinit();
+    var v_this: Int64 = jnew(jcid_BuildingNumberHud, jsize_BuildingNumberHud);
+    BuildingNumberHud__init_9(v_this, p_label, p_maximum, p_basicHudFactory, p_basicColor, p_baseTextX, p_baseY, p_row, p_prefixLength, p_positionBeforeMeasurement);
     if jexc != 0 {
         return 0;
     }
     return v_this;
 }
-function BuildingInfoHudPaintable__m_updateMeasurement_1__pO(v_this: Int64, p_graphics: Int64): Int64 {
+function BuildingNumberHud__m_updateMeasurement_1__pO(v_this: Int64, p_graphics: Int64): Int64 {
     var l_graphics: Int64 = p_graphics;
-    if jt(jnot(BuildingInfoHudPaintable__uget_positionBeforeMeasurement(v_this))) {
-        SelectionHudPaintable__m_updateMeasurement_1__hO(v_this, l_graphics);
+    if jt(jnot(BuildingNumberHud__uget_positionBeforeMeasurement(v_this))) {
+        NumberStringHud__m_updateMeasurement_1__hO__xGraphics(v_this, l_graphics);
         if jexc != 0 {
             return 0;
         }
@@ -289,16 +289,16 @@ function BuildingInfoHudPaintable__m_updateMeasurement_1__pO(v_this: Int64, p_gr
     if jexc != 0 {
         return 0;
     }
-    BuildingInfoHudPaintable__uset_updateMaxWidth(v_this, ji(BuildingInfoHudPaintable__uget_baseTextX(v_this) + ji(BuildingInfoHudPaintable__uget_prefixLength(v_this) * jm_getHeight_0(l_font))));
+    BuildingNumberHud__uset_updateMaxWidth(v_this, ji(BuildingNumberHud__uget_baseTextX(v_this) + ji(BuildingNumberHud__uget_prefixLength(v_this) * jm_getHeight_0(l_font))));
     if jexc != 0 {
         return 0;
     }
-    BuildingInfoHudPaintable__uset_updateMaxHeight(v_this, ji(BuildingInfoHudPaintable__uget_baseY(v_this) + ji(BuildingInfoHudPaintable__uget_row(v_this) * jm_getHeight_0(l_font))));
+    BuildingNumberHud__uset_updateMaxHeight(v_this, ji(BuildingNumberHud__uget_baseY(v_this) + ji(BuildingNumberHud__uget_row(v_this) * jm_getHeight_0(l_font))));
     if jexc != 0 {
         return 0;
     }
-    if jt(BuildingInfoHudPaintable__uget_positionBeforeMeasurement(v_this)) {
-        SelectionHudPaintable__m_updateMeasurement_1__hO(v_this, l_graphics);
+    if jt(BuildingNumberHud__uget_positionBeforeMeasurement(v_this)) {
+        NumberStringHud__m_updateMeasurement_1__hO__xGraphics(v_this, l_graphics);
         if jexc != 0 {
             return 0;
         }

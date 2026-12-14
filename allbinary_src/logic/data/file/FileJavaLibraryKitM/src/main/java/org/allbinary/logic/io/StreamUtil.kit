@@ -49,13 +49,13 @@ function StreamUtil__new_0(): Int64 {
     }
     return v_this;
 }
-function StreamUtil__m_get_3__pOOA(v_this: Int64, p_inputStream: Int64, p_outputStream: Int64, p_buffer: Int64): Int64 {
+function StreamUtil__m_get_3__pOOA__xInputStream_OutputStream_byteA(v_this: Int64, p_inputStream: Int64, p_outputStream: Int64, p_buffer: Int64): Int64 {
     var l_inputStream: Int64 = p_inputStream;
     var l_outputStream: Int64 = p_outputStream;
     var l_buffer: Int64 = p_buffer;
     var l_len: Int64 = 0;
     while jt(1) {
-        l_len = jm_read_3__hAII(l_inputStream, l_buffer, 0, jr_alen(l_buffer));
+        l_len = jm_read_3__hAII__xbyteA_int_int(l_inputStream, l_buffer, 0, jr_alen(l_buffer));
         if jexc != 0 {
             break;
         }
@@ -63,7 +63,7 @@ function StreamUtil__m_get_3__pOOA(v_this: Int64, p_inputStream: Int64, p_output
         } else {
             break;
         }
-        jm_write_3__hAII(l_outputStream, l_buffer, 0, l_len);
+        jm_write_3__hAII__xbyteA_int_int(l_outputStream, l_buffer, 0, l_len);
         if jexc != 0 {
             break;
         }
@@ -73,17 +73,21 @@ function StreamUtil__m_get_3__pOOA(v_this: Int64, p_inputStream: Int64, p_output
     }
     return l_outputStream;
 }
-function StreamUtil__m_getByteArray_3__pOOA(v_this: Int64, p_inputStream: Int64, p_outputStream2: Int64, p_byteArray: Int64): Int64 {
+function StreamUtil__m_getByteArray_3__pOOA__xInputStream_ByteArrayOutputStream_byteA(v_this: Int64, p_inputStream: Int64, p_outputStream2: Int64, p_byteArray: Int64): Int64 {
     var l_inputStream: Int64 = p_inputStream;
     var l_outputStream2: Int64 = p_outputStream2;
     var l_byteArray: Int64 = p_byteArray;
     var l_outputStream: Int64 = l_outputStream2;
     while true {
-        jm_get_3__hOOA(v_this, l_inputStream, l_outputStream, l_byteArray);
+        jm_get_3__hOOA__xInputStream_ByteArrayOutputStream_byteA(v_this, l_inputStream, l_outputStream, l_byteArray);
         if jexc != 0 {
             break;
         }
-        return jm_toByteArray_0(l_outputStream);
+        var v_jreturn_N67967: Int64 = jm_toByteArray_0(l_outputStream);
+        if jexc != 0 {
+            break;
+        }
+        return v_jreturn_N67967;
     }
     if jexc != 0 && jr_catch(jcid_Exception) {
         var l_e: Int64 = jexc;
@@ -94,14 +98,14 @@ function StreamUtil__m_getByteArray_3__pOOA(v_this: Int64, p_inputStream: Int64,
         }
     }
     {
-        var v_jsave_N69233: Int64 = jexc;
+        var v_jsave_N67884: Int64 = jexc;
         jexc = 0;
-        jm_close_1__hO(v_this, l_outputStream);
+        jm_close_1__hO__xByteArrayOutputStream(v_this, l_outputStream);
         if jexc != 0 {
             return 0;
         }
         if jexc == 0 {
-            jexc = v_jsave_N69233;
+            jexc = v_jsave_N67884;
         }
     }
     if jexc != 0 {
@@ -109,7 +113,7 @@ function StreamUtil__m_getByteArray_3__pOOA(v_this: Int64, p_inputStream: Int64,
     }
     return 0;
 }
-function StreamUtil__m_close_1__pO(v_this: Int64, p_closeable: Int64): Int64 {
+function StreamUtil__m_close_1__pO__xCloseable(v_this: Int64, p_closeable: Int64): Int64 {
     var l_closeable: Int64 = p_closeable;
     while true {
         if l_closeable != 0 {
@@ -118,7 +122,11 @@ function StreamUtil__m_close_1__pO(v_this: Int64, p_closeable: Int64): Int64 {
                 break;
             }
         }
-        return 1;
+        var v_jreturn_N68214: Int64 = 1;
+        if jexc != 0 {
+            break;
+        }
+        return v_jreturn_N68214;
     }
     if jexc != 0 && jr_catch(jcid_Exception) {
         var l_e: Int64 = jexc;

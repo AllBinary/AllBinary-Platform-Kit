@@ -59,7 +59,7 @@ function GameNotificationEventHandler__m_removeAllListeners_0(v_this: Int64): In
         return 0;
     }
     if l_eventListenerInterface != NullEventListener__sget_NULL_EVENT_LISTENER() {
-        jm_addListenerInterface_1__hO(v_this, l_eventListenerInterface);
+        jm_addListenerInterface_1__hO__xEventListenerInterface(v_this, l_eventListenerInterface);
         if jexc != 0 {
             return 0;
         }
@@ -70,14 +70,14 @@ function GameNotificationEventHandler__s_getInstance_0(): Int64 {
     GameNotificationEventHandler__clinit();
     return GameNotificationEventHandler__sget_instance();
 }
-function GameNotificationEventHandler__m_process_2__pOO(v_this: Int64, p_eventObject: Int64, p_eventListenerInterface: Int64): Int64 {
+function GameNotificationEventHandler__m_process_2__pOO__xAllBinaryEventObject_EventListenerInterface(v_this: Int64, p_eventObject: Int64, p_eventListenerInterface: Int64): Int64 {
     var l_eventObject: Int64 = p_eventObject;
     var l_eventListenerInterface: Int64 = p_eventListenerInterface;
     if jt(jnot(GameNotificationEventHandler__uget_enabled(v_this))) {
         return 0;
     }
     var l_gameNotificationListenerInterface: Int64 = l_eventListenerInterface;
-    jm_onGameNotificationEvent_1__hO(l_gameNotificationListenerInterface, l_eventObject);
+    jm_onGameNotificationEvent_1__hO__xGameNotificationEvent(l_gameNotificationListenerInterface, l_eventObject);
     if jexc != 0 {
         return 0;
     }

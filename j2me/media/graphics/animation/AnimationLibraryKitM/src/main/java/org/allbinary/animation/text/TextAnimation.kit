@@ -64,7 +64,7 @@ function TextAnimation__new_2(p_text: Int64, p_animationBehavior: Int64): Int64 
     }
     return v_this;
 }
-function TextAnimation__m_updateMeasurement_1__pO(v_this: Int64, p_graphics: Int64): Int64 {
+function TextAnimation__m_updateMeasurement_1__pO__xGraphics(v_this: Int64, p_graphics: Int64): Int64 {
     var l_graphics: Int64 = p_graphics;
     var l_font: Int64 = jm_getFont_0(l_graphics);
     if jexc != 0 {
@@ -96,21 +96,21 @@ function TextAnimation__m_updateMeasurement_1__pO(v_this: Int64, p_graphics: Int
 function TextAnimation__m_nextFrame_0(v_this: Int64): Int64 {
     return 0;
 }
-function TextAnimation__m_paintXY_3__pOII(v_this: Int64, p_graphics: Int64, p_x: Int64, p_y: Int64): Int64 {
+function TextAnimation__m_paintXY_3__pOII__xGraphics_int_int(v_this: Int64, p_graphics: Int64, p_x: Int64, p_y: Int64): Int64 {
     var l_graphics: Int64 = p_graphics;
     var l_x: Int64 = p_x;
     var l_y: Int64 = p_y;
-    jm_process_1__hO(TextAnimation__uget_myFontProcessor(v_this), l_graphics);
+    jm_process_1__hO__xGraphics(TextAnimation__uget_myFontProcessor(v_this), l_graphics);
     if jexc != 0 {
         return 0;
     }
-    jm_paintXYNoUpdate_3__hOII(v_this, l_graphics, l_x, l_y);
+    jm_paintXYNoUpdate_3__hOII__xGraphics_int_int(v_this, l_graphics, l_x, l_y);
     if jexc != 0 {
         return 0;
     }
     return 0;
 }
-function TextAnimation__m_paintXYNoUpdate_3__pOII(v_this: Int64, p_graphics: Int64, p_x: Int64, p_y: Int64): Int64 {
+function TextAnimation__m_paintXYNoUpdate_3__pOII__xGraphics_int_int(v_this: Int64, p_graphics: Int64, p_x: Int64, p_y: Int64): Int64 {
     var l_graphics: Int64 = p_graphics;
     var l_x: Int64 = p_x;
     var l_y: Int64 = p_y;
@@ -121,12 +121,12 @@ function TextAnimation__m_paintXYNoUpdate_3__pOII(v_this: Int64, p_graphics: Int
     var l_size: Int64 = jr_alen(TextAnimation__uget_textArrayP(v_this));
     {
         var l_index: Int64 = 0;
-        var v_jfirst_N77363: Bool = true;
+        var v_jfirst_N69981: Bool = true;
         while true {
-            if !v_jfirst_N77363 {
+            if !v_jfirst_N69981 {
                 l_index = ji(l_index + 1);
             }
-            v_jfirst_N77363 = false;
+            v_jfirst_N69981 = false;
             if !(l_index < l_size) {
                 break;
             }
@@ -141,7 +141,7 @@ function TextAnimation__m_paintXYNoUpdate_3__pOII(v_this: Int64, p_graphics: Int
     }
     return 0;
 }
-function TextAnimation__m_setTextWithOnMeasure_2__pSO(v_this: Int64, p_text: Int64, p_textChangeListener: Int64): Int64 {
+function TextAnimation__m_setTextWithOnMeasure_2__pSO__xString_TextChangeListener(v_this: Int64, p_text: Int64, p_textChangeListener: Int64): Int64 {
     var l_text: Int64 = p_text;
     var l_textChangeListener: Int64 = p_textChangeListener;
     jm_setText_1__hS(v_this, l_text);
@@ -198,12 +198,12 @@ function TextAnimation__m_setText_1__pS(v_this: Int64, p_text: Int64): Int64 {
         }
         {
             var l_index_d1: Int64 = 0;
-            var v_jfirst_N78436: Bool = true;
+            var v_jfirst_N71054: Bool = true;
             while true {
-                if !v_jfirst_N78436 {
+                if !v_jfirst_N71054 {
                     l_index_d1 = ji(l_index_d1 + 1);
                 }
-                v_jfirst_N78436 = false;
+                v_jfirst_N71054 = false;
                 if !(l_index_d1 < l_size) {
                     break;
                 }

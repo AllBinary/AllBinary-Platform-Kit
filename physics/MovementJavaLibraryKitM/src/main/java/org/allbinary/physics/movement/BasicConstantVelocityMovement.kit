@@ -29,7 +29,7 @@ function BasicConstantVelocityMovement__init_2(v_this: Int64, p_basicDecimal: In
         return 0;
     }
     BasicConstantVelocityMovement__initFields(v_this);
-    jm_setSpeedBasicDecimal_1__hO(v_this, l_basicDecimal);
+    jm_setSpeedBasicDecimal_1__hO__xBasicDecimal(v_this, l_basicDecimal);
     if jexc != 0 {
         return 0;
     }
@@ -45,7 +45,7 @@ function BasicConstantVelocityMovement__new_2(p_basicDecimal: Int64, p_velocityP
     }
     return v_this;
 }
-function BasicConstantVelocityMovement__m_init_3__pOII(v_this: Int64, p_speedBasicDecimal: Int64, p_angle: Int64, p_otherAngle: Int64): Int64 {
+function BasicConstantVelocityMovement__m_init_3__pOII__xBasicDecimal_int_int(v_this: Int64, p_speedBasicDecimal: Int64, p_angle: Int64, p_otherAngle: Int64): Int64 {
     var l_speedBasicDecimal: Int64 = p_speedBasicDecimal;
     var l_angle: Int64 = p_angle;
     var l_otherAngle: Int64 = p_otherAngle;
@@ -54,13 +54,13 @@ function BasicConstantVelocityMovement__m_init_3__pOII(v_this: Int64, p_speedBas
     if jexc != 0 {
         return 0;
     }
-    jm_setVelocityWithBigDecimal_3__hOUU(BasicConstantVelocityMovement__uget_velocityProperties(v_this), l_speedBasicDecimal, jm_getAt_1__hI(l_angleFactory, l_angle), jm_getAt_1__hI(l_angleFactory, l_otherAngle));
+    jm_setVelocityWithBigDecimal_3__hOUU__xBasicDecimal_Angle_Angle(BasicConstantVelocityMovement__uget_velocityProperties(v_this), l_speedBasicDecimal, jm_getAt_1__hI(l_angleFactory, l_angle), jm_getAt_1__hI(l_angleFactory, l_otherAngle));
     if jexc != 0 {
         return 0;
     }
     return 0;
 }
-function BasicConstantVelocityMovement__m_moveOutsideRadius_4__pOLII(v_this: Int64, p_layer: Int64, p_radius: Int64, p_angle: Int64, p_otherAngle: Int64): Int64 {
+function BasicConstantVelocityMovement__m_moveOutsideRadius_4__pOLII__xAllBinaryLayer_long_int_int(v_this: Int64, p_layer: Int64, p_radius: Int64, p_angle: Int64, p_otherAngle: Int64): Int64 {
     var l_layer: Int64 = p_layer;
     var l_radius: Int64 = p_radius;
     var l_angle: Int64 = p_angle;
@@ -87,7 +87,7 @@ function BasicConstantVelocityMovement__m_moveOutsideRadius_4__pOLII(v_this: Int
     }
     return 0;
 }
-function BasicConstantVelocityMovement__m_process_1__pO(v_this: Int64, p_layer: Int64): Int64 {
+function BasicConstantVelocityMovement__m_process_1__pO__xAllBinaryGameLayer(v_this: Int64, p_layer: Int64): Int64 {
     var l_layer: Int64 = p_layer;
     jm_moveDXYZ_3__hIII(l_layer, jm_getScaled_0(jm_getVelocityXBasicDecimalP_0(BasicConstantVelocityMovement__uget_velocityProperties(v_this))), jm_getScaled_0(jm_getVelocityYBasicDecimalP_0(BasicConstantVelocityMovement__uget_velocityProperties(v_this))), jm_getScaled_0(jm_getVelocityZBasicDecimalP_0(BasicConstantVelocityMovement__uget_velocityProperties(v_this))));
     if jexc != 0 {
@@ -108,12 +108,12 @@ function BasicConstantVelocityMovement__m_stop_0(v_this: Int64): Int64 {
 function BasicConstantVelocityMovement__m_getVelocityProperties_0(v_this: Int64): Int64 {
     return BasicConstantVelocityMovement__uget_velocityProperties(v_this);
 }
-function BasicConstantVelocityMovement__m_setVelocityProperties_1__pO(v_this: Int64, p_velocityProperties: Int64): Int64 {
+function BasicConstantVelocityMovement__m_setVelocityProperties_1__pO__xBasicVelocityProperties(v_this: Int64, p_velocityProperties: Int64): Int64 {
     var l_velocityProperties: Int64 = p_velocityProperties;
     BasicConstantVelocityMovement__uset_velocityProperties(v_this, l_velocityProperties);
     return 0;
 }
-function BasicConstantVelocityMovement__m_setSpeedBasicDecimal_1__pO(v_this: Int64, p_speedBasicDecimal: Int64): Int64 {
+function BasicConstantVelocityMovement__m_setSpeedBasicDecimal_1__pO__xBasicDecimal(v_this: Int64, p_speedBasicDecimal: Int64): Int64 {
     var l_speedBasicDecimal: Int64 = p_speedBasicDecimal;
     BasicConstantVelocityMovement__uset_speedBasicDecimal(v_this, l_speedBasicDecimal);
     return 0;

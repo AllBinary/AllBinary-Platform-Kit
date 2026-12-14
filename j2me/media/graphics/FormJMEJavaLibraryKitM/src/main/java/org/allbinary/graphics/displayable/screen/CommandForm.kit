@@ -89,7 +89,7 @@ function CommandForm__new_4(p_commandListener: Int64, p_formTitle: Int64, p_back
     }
     return v_this;
 }
-function CommandForm__m_initCommands_1__pO(v_this: Int64, p_cmdListener: Int64): Int64 {
+function CommandForm__m_initCommands_1__pO__xCommandListener(v_this: Int64, p_cmdListener: Int64): Int64 {
     var l_cmdListener: Int64 = p_cmdListener;
     return 0;
 }
@@ -117,13 +117,13 @@ function CommandForm__m_update_0(v_this: Int64): Int64 {
 function CommandForm__m_getSourceId_0(v_this: Int64): Int64 {
     return 0;
 }
-function CommandForm__m_addCommand_1__pO(v_this: Int64, p_command: Int64): Int64 {
+function CommandForm__m_addCommand_1__pO__xCommand(v_this: Int64, p_command: Int64): Int64 {
     var l_command: Int64 = p_command;
-    jm_push_1__hO(CommandForm__uget_commandStack(v_this), l_command);
+    jm_push_1__hO__xCommand(CommandForm__uget_commandStack(v_this), l_command);
     if jexc != 0 {
         return 0;
     }
-    Form__m_addCommand_1__hO(v_this, l_command);
+    Form__m_addCommand_1__hO__xCommand(v_this, l_command);
     if jexc != 0 {
         return 0;
     }
@@ -136,16 +136,16 @@ function CommandForm__m_removeAllCommands_0(v_this: Int64): Int64 {
     }
     {
         var l_index: Int64 = 0;
-        var v_jfirst_N77903: Bool = true;
+        var v_jfirst_N73825: Bool = true;
         while true {
-            if !v_jfirst_N77903 {
+            if !v_jfirst_N73825 {
                 l_index = ji(l_index + 1);
             }
-            v_jfirst_N77903 = false;
+            v_jfirst_N73825 = false;
             if !(l_index < l_size) {
                 break;
             }
-            Form__m_removeCommand_1__hO(v_this, jm_pop_0(CommandForm__uget_commandStack(v_this)));
+            Form__m_removeCommand_1__hO__xCommand(v_this, jm_pop_0(CommandForm__uget_commandStack(v_this)));
             if jexc != 0 {
                 break;
             }

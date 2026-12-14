@@ -170,7 +170,7 @@ function MultipassWaypointPathRunnable__m_processFirstRunnable_0(v_this: Int64):
                 break;
             }
         }
-        MultipassWaypointPathRunnable__uset_pathFindingInfo(v_this, jm_getPathFindingInfo_1__hO(jm_getWaypoint_0(jm_getWaypointBehavior_0(MultipassWaypointPathRunnable__uget_targetPathFindingLayer(v_this))), l_geographicMapCellPosition));
+        MultipassWaypointPathRunnable__uset_pathFindingInfo(v_this, jm_getPathFindingInfo_1__hO__xGeographicMapCellPosition(jm_getWaypoint_0(jm_getWaypointBehavior_0(MultipassWaypointPathRunnable__uget_targetPathFindingLayer(v_this))), l_geographicMapCellPosition));
         if jexc != 0 {
             break;
         }
@@ -299,7 +299,7 @@ function MultipassWaypointPathRunnable__m_processEndRunnable_0(v_this: Int64): I
     }
     return 0;
 }
-// jclass FirstRunnable extends WaypointPathRunnableBase
+// jclass FirstRunnable extends ARunnable
 // jfield FirstRunnable jouter multipassWaypointPathRunnable
 // jouter FirstRunnable MultipassWaypointPathRunnable
 var FirstRunnable__sinit: Int64 = 0;
@@ -308,39 +308,40 @@ function FirstRunnable__clinit(): Int64 {
         return 0;
     }
     FirstRunnable__sinit = 1;
-    WaypointPathRunnableBase__clinit();
+    ARunnable__clinit();
     return 0;
 }
 function FirstRunnable__initFields(v_this: Int64): Int64 {
     return 0;
 }
-function MultipassWaypointPathRunnable__init_1(v_this: Int64, p_multipassWaypointPathRunnable: Int64): Int64 {
+function FirstRunnable__init_2(v_this: Int64, p_jouter: Int64, p_multipassWaypointPathRunnable: Int64): Int64 {
+    FirstRunnable__uset_jouter(v_this, p_jouter);
     var l_multipassWaypointPathRunnable: Int64 = p_multipassWaypointPathRunnable;
-    WaypointPathRunnableBase__init_0(v_this);
+    ARunnable__init_0(v_this);
     if jexc != 0 {
         return 0;
     }
-    MultipassWaypointPathRunnable__initFields(v_this);
-    MultipassWaypointPathRunnable__uset_multipassWaypointPathRunnable(v_this, l_multipassWaypointPathRunnable);
+    FirstRunnable__initFields(v_this);
+    FirstRunnable__uset_multipassWaypointPathRunnable(v_this, l_multipassWaypointPathRunnable);
     return 0;
 }
-function MultipassWaypointPathRunnable__new_1(p_multipassWaypointPathRunnable: Int64): Int64 {
-    MultipassWaypointPathRunnable__clinit();
-    var v_this: Int64 = jnew(jcid_MultipassWaypointPathRunnable, jsize_MultipassWaypointPathRunnable);
-    MultipassWaypointPathRunnable__init_1(v_this, p_multipassWaypointPathRunnable);
+function FirstRunnable__new_2(p_jouter: Int64, p_multipassWaypointPathRunnable: Int64): Int64 {
+    FirstRunnable__clinit();
+    var v_this: Int64 = jnew(jcid_FirstRunnable, jsize_FirstRunnable);
+    FirstRunnable__init_2(v_this, p_jouter, p_multipassWaypointPathRunnable);
     if jexc != 0 {
         return 0;
     }
     return v_this;
 }
-function MultipassWaypointPathRunnable__m_run_0(v_this: Int64): Int64 {
-    jm_processFirstRunnable_0(MultipassWaypointPathRunnable__uget_multipassWaypointPathRunnable(v_this));
+function FirstRunnable__m_run_0(v_this: Int64): Int64 {
+    jm_processFirstRunnable_0(FirstRunnable__uget_multipassWaypointPathRunnable(v_this));
     if jexc != 0 {
         return 0;
     }
     return 0;
 }
-// jclass SecondRunnable extends WaypointPathRunnableBase
+// jclass SecondRunnable extends ARunnable
 // jfield SecondRunnable jouter multipassWaypointPathRunnable
 // jouter SecondRunnable MultipassWaypointPathRunnable
 var SecondRunnable__sinit: Int64 = 0;
@@ -349,39 +350,40 @@ function SecondRunnable__clinit(): Int64 {
         return 0;
     }
     SecondRunnable__sinit = 1;
-    WaypointPathRunnableBase__clinit();
+    ARunnable__clinit();
     return 0;
 }
 function SecondRunnable__initFields(v_this: Int64): Int64 {
     return 0;
 }
-function MultipassWaypointPathRunnable__init_1(v_this: Int64, p_multipassWaypointPathRunnable: Int64): Int64 {
+function SecondRunnable__init_2(v_this: Int64, p_jouter: Int64, p_multipassWaypointPathRunnable: Int64): Int64 {
+    SecondRunnable__uset_jouter(v_this, p_jouter);
     var l_multipassWaypointPathRunnable: Int64 = p_multipassWaypointPathRunnable;
-    WaypointPathRunnableBase__init_0(v_this);
+    ARunnable__init_0(v_this);
     if jexc != 0 {
         return 0;
     }
-    MultipassWaypointPathRunnable__initFields(v_this);
-    MultipassWaypointPathRunnable__uset_multipassWaypointPathRunnable(v_this, l_multipassWaypointPathRunnable);
+    SecondRunnable__initFields(v_this);
+    SecondRunnable__uset_multipassWaypointPathRunnable(v_this, l_multipassWaypointPathRunnable);
     return 0;
 }
-function MultipassWaypointPathRunnable__new_1(p_multipassWaypointPathRunnable: Int64): Int64 {
-    MultipassWaypointPathRunnable__clinit();
-    var v_this: Int64 = jnew(jcid_MultipassWaypointPathRunnable, jsize_MultipassWaypointPathRunnable);
-    MultipassWaypointPathRunnable__init_1(v_this, p_multipassWaypointPathRunnable);
+function SecondRunnable__new_2(p_jouter: Int64, p_multipassWaypointPathRunnable: Int64): Int64 {
+    SecondRunnable__clinit();
+    var v_this: Int64 = jnew(jcid_SecondRunnable, jsize_SecondRunnable);
+    SecondRunnable__init_2(v_this, p_jouter, p_multipassWaypointPathRunnable);
     if jexc != 0 {
         return 0;
     }
     return v_this;
 }
-function MultipassWaypointPathRunnable__m_run_0(v_this: Int64): Int64 {
-    jm_processSecondRunnable_0(MultipassWaypointPathRunnable__uget_multipassWaypointPathRunnable(v_this));
+function SecondRunnable__m_run_0(v_this: Int64): Int64 {
+    jm_processSecondRunnable_0(SecondRunnable__uget_multipassWaypointPathRunnable(v_this));
     if jexc != 0 {
         return 0;
     }
     return 0;
 }
-// jclass EndRunnable extends WaypointPathRunnableBase
+// jclass EndRunnable extends ARunnable
 // jfield EndRunnable jouter multipassWaypointPathRunnable
 // jouter EndRunnable MultipassWaypointPathRunnable
 var EndRunnable__sinit: Int64 = 0;
@@ -390,33 +392,34 @@ function EndRunnable__clinit(): Int64 {
         return 0;
     }
     EndRunnable__sinit = 1;
-    WaypointPathRunnableBase__clinit();
+    ARunnable__clinit();
     return 0;
 }
 function EndRunnable__initFields(v_this: Int64): Int64 {
     return 0;
 }
-function MultipassWaypointPathRunnable__init_1(v_this: Int64, p_multipassWaypointPathRunnable: Int64): Int64 {
+function EndRunnable__init_2(v_this: Int64, p_jouter: Int64, p_multipassWaypointPathRunnable: Int64): Int64 {
+    EndRunnable__uset_jouter(v_this, p_jouter);
     var l_multipassWaypointPathRunnable: Int64 = p_multipassWaypointPathRunnable;
-    WaypointPathRunnableBase__init_0(v_this);
+    ARunnable__init_0(v_this);
     if jexc != 0 {
         return 0;
     }
-    MultipassWaypointPathRunnable__initFields(v_this);
-    MultipassWaypointPathRunnable__uset_multipassWaypointPathRunnable(v_this, l_multipassWaypointPathRunnable);
+    EndRunnable__initFields(v_this);
+    EndRunnable__uset_multipassWaypointPathRunnable(v_this, l_multipassWaypointPathRunnable);
     return 0;
 }
-function MultipassWaypointPathRunnable__new_1(p_multipassWaypointPathRunnable: Int64): Int64 {
-    MultipassWaypointPathRunnable__clinit();
-    var v_this: Int64 = jnew(jcid_MultipassWaypointPathRunnable, jsize_MultipassWaypointPathRunnable);
-    MultipassWaypointPathRunnable__init_1(v_this, p_multipassWaypointPathRunnable);
+function EndRunnable__new_2(p_jouter: Int64, p_multipassWaypointPathRunnable: Int64): Int64 {
+    EndRunnable__clinit();
+    var v_this: Int64 = jnew(jcid_EndRunnable, jsize_EndRunnable);
+    EndRunnable__init_2(v_this, p_jouter, p_multipassWaypointPathRunnable);
     if jexc != 0 {
         return 0;
     }
     return v_this;
 }
-function MultipassWaypointPathRunnable__m_run_0(v_this: Int64): Int64 {
-    jm_processEndRunnable_0(MultipassWaypointPathRunnable__uget_multipassWaypointPathRunnable(v_this));
+function EndRunnable__m_run_0(v_this: Int64): Int64 {
+    jm_processEndRunnable_0(EndRunnable__uget_multipassWaypointPathRunnable(v_this));
     if jexc != 0 {
         return 0;
     }

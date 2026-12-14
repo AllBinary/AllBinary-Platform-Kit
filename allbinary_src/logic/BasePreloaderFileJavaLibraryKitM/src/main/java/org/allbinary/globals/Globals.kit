@@ -49,7 +49,7 @@ function Globals__new_0(): Int64 {
     }
     return v_this;
 }
-function Globals__m_init_2__pOS(v_this: Int64, p_classLoader: Int64, p_pathString: Int64): Int64 {
+function Globals__m_init_2__pOS__xClassLoader_String(v_this: Int64, p_classLoader: Int64, p_pathString: Int64): Int64 {
     var l_classLoader: Int64 = p_classLoader;
     var l_pathString: Int64 = p_pathString;
     var l_commonStrings: Int64 = CommonStrings__s_getInstance_0();
@@ -64,11 +64,11 @@ function Globals__m_init_2__pOS(v_this: Int64, p_classLoader: Int64, p_pathStrin
     if jexc != 0 {
         return 0;
     }
-    URLGLOBALS__s_init_1__hO(l_appUrlGlobals);
+    URLGLOBALS__s_init_1__hO__xAppUrlGlobals(l_appUrlGlobals);
     if jexc != 0 {
         return 0;
     }
-    WebappClassLoaderInfo__s_setLoader_1__hO(l_classLoader);
+    WebappClassLoaderInfo__s_setLoader_1__hO__xClassLoader(l_classLoader);
     if jexc != 0 {
         return 0;
     }
@@ -88,7 +88,7 @@ function Globals__m_init_2__pOS(v_this: Int64, p_classLoader: Int64, p_pathStrin
     if jexc != 0 {
         return 0;
     }
-    jm_append_1__hS(l_stringBuffer, jr_classNameOf(l_classLoader));
+    jm_append_1__hS(l_stringBuffer, jm_getName_0(jr_classOfObject(l_classLoader)));
     if jexc != 0 {
         return 0;
     }

@@ -62,7 +62,7 @@ function GameConfiguration__init_4(v_this: Int64, p_name: Int64, p_defaultValue:
     if jexc != 0 {
         return 0;
     }
-    jm_setDefaultValue_1__hO(v_this, l_defaultValue);
+    jm_setDefaultValue_1__hO__xInteger(v_this, l_defaultValue);
     if jexc != 0 {
         return 0;
     }
@@ -70,11 +70,11 @@ function GameConfiguration__init_4(v_this: Int64, p_name: Int64, p_defaultValue:
     if jexc != 0 {
         return 0;
     }
-    jm_setMinValue_1__hO(v_this, l_minValue);
+    jm_setMinValue_1__hO__xInteger(v_this, l_minValue);
     if jexc != 0 {
         return 0;
     }
-    jm_setMaxValue_1__hO(v_this, l_maxValue);
+    jm_setMaxValue_1__hO__xInteger(v_this, l_maxValue);
     if jexc != 0 {
         return 0;
     }
@@ -93,12 +93,12 @@ function GameConfiguration__new_4(p_name: Int64, p_defaultValue: Int64, p_minVal
     }
     return v_this;
 }
-function GameConfiguration__m_setValue_1__pO(v_this: Int64, p_value: Int64): Int64 {
+function GameConfiguration__m_setValue_1__pO__xInteger(v_this: Int64, p_value: Int64): Int64 {
     var l_value: Int64 = p_value;
     if GameConfiguration__uget_value(v_this) != l_value {
         var l_oldValue: Int64 = GameConfiguration__uget_value(v_this);
         GameConfiguration__uset_value(v_this, l_value);
-        jm_fireEvent_1__hO(GameFeatureEventHandler__s_getInstance_0(), GameFeatureEvent__new_2(v_this, jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(jm_appendint_1__hI(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), GameConfiguration__uget_name(v_this)), jr_str(jr_lit(" value: from: "))), jm_intValue_0(l_oldValue)), jr_str(jr_lit(" to "))), jm_intValue_0(GameConfiguration__uget_value(v_this))))));
+        jm_fireEvent_1__hO__xGameFeatureEvent(GameFeatureEventHandler__s_getInstance_0(), GameFeatureEvent__new_2(v_this, jm_toString_0(jm_appendint_1__hU(jm_append_1__hS(jm_appendint_1__hU(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), GameConfiguration__uget_name(v_this)), jr_str(jr_lit(" value: from: "))), ji(jm_intValue_0(l_oldValue))), jr_str(jr_lit(" to "))), ji(jm_intValue_0(GameConfiguration__uget_value(v_this)))))));
         if jexc != 0 {
             return 0;
         }
@@ -108,7 +108,7 @@ function GameConfiguration__m_setValue_1__pO(v_this: Int64, p_value: Int64): Int
 function GameConfiguration__m_getValue_0(v_this: Int64): Int64 {
     return GameConfiguration__uget_value(v_this);
 }
-function GameConfiguration__m_setMaxValue_1__pO(v_this: Int64, p_maxValue: Int64): Int64 {
+function GameConfiguration__m_setMaxValue_1__pO__xInteger(v_this: Int64, p_maxValue: Int64): Int64 {
     var l_maxValue: Int64 = p_maxValue;
     GameConfiguration__uset_maxValue(v_this, l_maxValue);
     return 0;
@@ -116,7 +116,7 @@ function GameConfiguration__m_setMaxValue_1__pO(v_this: Int64, p_maxValue: Int64
 function GameConfiguration__m_getMaxValue_0(v_this: Int64): Int64 {
     return GameConfiguration__uget_maxValue(v_this);
 }
-function GameConfiguration__m_setMinValue_1__pO(v_this: Int64, p_minValue: Int64): Int64 {
+function GameConfiguration__m_setMinValue_1__pO__xInteger(v_this: Int64, p_minValue: Int64): Int64 {
     var l_minValue: Int64 = p_minValue;
     GameConfiguration__uset_minValue(v_this, l_minValue);
     return 0;
@@ -132,7 +132,7 @@ function GameConfiguration__m_setName_1__pS(v_this: Int64, p_name: Int64): Int64
 function GameConfiguration__m_getName_0(v_this: Int64): Int64 {
     return GameConfiguration__uget_name(v_this);
 }
-function GameConfiguration__m_setDefaultValue_1__pO(v_this: Int64, p_defaultValue: Int64): Int64 {
+function GameConfiguration__m_setDefaultValue_1__pO__xInteger(v_this: Int64, p_defaultValue: Int64): Int64 {
     var l_defaultValue: Int64 = p_defaultValue;
     GameConfiguration__uset_defaultValue(v_this, l_defaultValue);
     return 0;
@@ -164,7 +164,7 @@ function GameConfiguration__m_toString_0(v_this: Int64): Int64 {
     if jexc != 0 {
         return 0;
     }
-    jm_appendint_1__hI(l_stringBuffer, jm_intValue_0(jm_getMinValue_0(v_this)));
+    jm_appendint_1__hU(l_stringBuffer, ji(jm_intValue_0(jm_getMinValue_0(v_this))));
     if jexc != 0 {
         return 0;
     }
@@ -172,7 +172,7 @@ function GameConfiguration__m_toString_0(v_this: Int64): Int64 {
     if jexc != 0 {
         return 0;
     }
-    jm_appendint_1__hI(l_stringBuffer, jm_intValue_0(jm_getMaxValue_0(v_this)));
+    jm_appendint_1__hU(l_stringBuffer, ji(jm_intValue_0(jm_getMaxValue_0(v_this))));
     if jexc != 0 {
         return 0;
     }
@@ -180,7 +180,7 @@ function GameConfiguration__m_toString_0(v_this: Int64): Int64 {
     if jexc != 0 {
         return 0;
     }
-    jm_appendint_1__hI(l_stringBuffer, jm_intValue_0(jm_getValue_0(v_this)));
+    jm_appendint_1__hU(l_stringBuffer, ji(jm_intValue_0(jm_getValue_0(v_this))));
     if jexc != 0 {
         return 0;
     }
@@ -188,7 +188,7 @@ function GameConfiguration__m_toString_0(v_this: Int64): Int64 {
     if jexc != 0 {
         return 0;
     }
-    jm_appendint_1__hI(l_stringBuffer, jm_intValue_0(jm_getDefaultValue_0(v_this)));
+    jm_appendint_1__hU(l_stringBuffer, ji(jm_intValue_0(jm_getDefaultValue_0(v_this))));
     if jexc != 0 {
         return 0;
     }
@@ -196,13 +196,13 @@ function GameConfiguration__m_toString_0(v_this: Int64): Int64 {
     if jexc != 0 {
         return 0;
     }
-    jm_appendboolean_1__hZ(l_stringBuffer, jm_booleanValue_0(jm_isModifiable_0(v_this)));
+    jm_appendboolean_1__hU(l_stringBuffer, jm_booleanValue_0(jm_isModifiable_0(v_this)));
     if jexc != 0 {
         return 0;
     }
     return jm_toString_0(l_stringBuffer);
 }
-function GameConfiguration__m_setModifiable_1__pO(v_this: Int64, p_modifiable: Int64): Int64 {
+function GameConfiguration__m_setModifiable_1__pO__xBoolean(v_this: Int64, p_modifiable: Int64): Int64 {
     var l_modifiable: Int64 = p_modifiable;
     GameConfiguration__uset_modifiable(v_this, l_modifiable);
     return 0;

@@ -49,7 +49,7 @@ function StraightMultiProjectileWeaponPart__new_7(p_animationInterface: Int64, p
     }
     return v_this;
 }
-function StraightMultiProjectileWeaponPart__m_processScore_5__pOIIOO(v_this: Int64, p_allbinaryLayerManager: Int64, p_angle: Int64, p_otherAngle: Int64, p_weaponProperties: Int64, p_scoreableInterface: Int64): Int64 {
+function StraightMultiProjectileWeaponPart__m_processScore_5__pOIIOO__xAllBinaryLayerManager_short_short_WeaponProperties_ScoreableInterface(v_this: Int64, p_allbinaryLayerManager: Int64, p_angle: Int64, p_otherAngle: Int64, p_weaponProperties: Int64, p_scoreableInterface: Int64): Int64 {
     var l_allbinaryLayerManager: Int64 = p_allbinaryLayerManager;
     var l_angle: Int64 = p_angle;
     var l_otherAngle: Int64 = p_otherAngle;
@@ -81,12 +81,12 @@ function StraightMultiProjectileWeaponPart__m_processScore_5__pOIIOO(v_this: Int
     var l_next: Int64 = ji(0 - l_halfWidth);
     {
         var l_index: Int64 = 0;
-        var v_jfirst_N74354: Bool = true;
+        var v_jfirst_N75768: Bool = true;
         while true {
-            if !v_jfirst_N74354 {
+            if !v_jfirst_N75768 {
                 l_index = ji(l_index + 1);
             }
-            v_jfirst_N74354 = false;
+            v_jfirst_N75768 = false;
             if !(l_index < StraightMultiProjectileWeaponPart__uget_total(v_this)) {
                 break;
             }
@@ -100,11 +100,11 @@ function StraightMultiProjectileWeaponPart__m_processScore_5__pOIIOO(v_this: Int
                 break;
             }
             l_beamY = ji(0 - ji(jldiv(l_cosine, jgetf_SCALE(StraightMultiProjectileWeaponPart__uget_noDecimalTrigTable(v_this)))));
-            l_weaponLayer = jm_getInstanceWeaponLayer_8__hOIIIIIOO(StraightMultiProjectileWeaponPart__uget_weaponLayerCircularStaticPool(v_this), l_sourceLayerInterface, ji(l_x + l_beamX), ji(l_y + l_beamY), 0, l_angle, l_otherAngle, l_weaponProperties, l_scoreableInterface);
+            l_weaponLayer = jm_getInstanceWeaponLayer_8__hOIIIIIOO__xAllBinaryLayer_int_int_int_int_int_WeaponProperties_ScoreableInterface(StraightMultiProjectileWeaponPart__uget_weaponLayerCircularStaticPool(v_this), l_sourceLayerInterface, ji(l_x + l_beamX), ji(l_y + l_beamY), 0, l_angle, l_otherAngle, l_weaponProperties, l_scoreableInterface);
             if jexc != 0 {
                 break;
             }
-            jm_append_1(l_allbinaryLayerManager, jr_strOf(l_weaponLayer));
+            jm_append_1__hO__xWeaponLayer(l_allbinaryLayerManager, l_weaponLayer);
             if jexc != 0 {
                 break;
             }

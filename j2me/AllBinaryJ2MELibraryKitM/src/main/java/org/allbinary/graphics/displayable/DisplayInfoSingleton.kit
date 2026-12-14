@@ -165,12 +165,12 @@ function DisplayInfoSingleton__init_0(v_this: Int64): Int64 {
     var l_size: Int64 = jr_alen(DisplayInfoSingleton__uget_last(v_this));
     {
         var l_index: Int64 = 0;
-        var v_jfirst_N78942: Bool = true;
+        var v_jfirst_N73227: Bool = true;
         while true {
-            if !v_jfirst_N78942 {
+            if !v_jfirst_N73227 {
                 l_index = ji(l_index + 1);
             }
-            v_jfirst_N78942 = false;
+            v_jfirst_N73227 = false;
             if !(l_index < l_size) {
                 break;
             }
@@ -404,7 +404,7 @@ function DisplayInfoSingleton__m_add_1__pS(v_this: Int64, p_reason: Int64): Int6
     if jexc != 0 {
         return 0;
     }
-    jm_putF_3__hOOS(DisplayInfoSingleton__uget_logUtil(v_this), jm_toStringAppend_1__hO(v_this, l_stringMaker), v_this, DisplayInfoSingleton__uget_FIRE_METHOD_NAME(v_this));
+    jm_putF_3__hOOS(DisplayInfoSingleton__uget_logUtil(v_this), jm_toStringAppend_1__hO__xStringMaker(v_this, l_stringMaker), v_this, DisplayInfoSingleton__uget_FIRE_METHOD_NAME(v_this));
     if jexc != 0 {
         return 0;
     }
@@ -478,7 +478,7 @@ function DisplayInfoSingleton__m_processForced_0(v_this: Int64): Int64 {
     }
     return 0;
 }
-function DisplayInfoSingleton__m_update_2__pOS(v_this: Int64, p_displayable: Int64, p_reason: Int64): Int64 {
+function DisplayInfoSingleton__m_update_2__pOS__xDisplayable_String(v_this: Int64, p_displayable: Int64, p_reason: Int64): Int64 {
     var l_displayable: Int64 = p_displayable;
     var l_reason: Int64 = p_reason;
     var l_aLastWidth: Int64 = jm_getWidth_0(l_displayable);
@@ -643,9 +643,9 @@ function DisplayInfoSingleton__m_toString_0(v_this: Int64): Int64 {
     if jexc != 0 {
         return 0;
     }
-    return jm_toStringAppend_1__hO(v_this, l_stringBuffer);
+    return jm_toStringAppend_1__hO__xStringMaker(v_this, l_stringBuffer);
 }
-function DisplayInfoSingleton__m_toStringAppend_1__pO(v_this: Int64, p_stringBuffer: Int64): Int64 {
+function DisplayInfoSingleton__m_toStringAppend_1__pO__xStringMaker(v_this: Int64, p_stringBuffer: Int64): Int64 {
     var l_stringBuffer: Int64 = p_stringBuffer;
     jm_append_1__hS(l_stringBuffer, DisplayInfoSingleton__uget_DISPLAY_INFO(v_this));
     if jexc != 0 {
@@ -747,7 +747,7 @@ function DisplayInfoSingleton__m_toStringAppend_1__pO(v_this: Int64, p_stringBuf
     if jexc != 0 {
         return 0;
     }
-    jm_append_1(l_stringBuffer, jr_strOf((if jt(jm_isPortrait_0(v_this)) then DisplayInfoSingleton__uget_PORTRAIT(v_this) else DisplayInfoSingleton__uget_LANDSCAPE(v_this))));
+    jm_append_1__hO(l_stringBuffer, (if jt(jm_isPortrait_0(v_this)) then DisplayInfoSingleton__uget_PORTRAIT(v_this) else DisplayInfoSingleton__uget_LANDSCAPE(v_this)));
     if jexc != 0 {
         return 0;
     }
@@ -804,7 +804,7 @@ function DisplayInfoSingleton__m_setCustom_2__pII(v_this: Int64, p_width: Int64,
     }
     return 0;
 }
-function DisplayInfoSingleton__m_setScalableListener_1__pO(v_this: Int64, p_scalableListener: Int64): Int64 {
+function DisplayInfoSingleton__m_setScalableListener_1__pO__xBaseScalable(v_this: Int64, p_scalableListener: Int64): Int64 {
     var l_scalableListener: Int64 = p_scalableListener;
     DisplayInfoSingleton__uset_scalableListener(v_this, l_scalableListener);
     return 0;

@@ -130,7 +130,7 @@ function ClientInformation__m_toHashtable_0(v_this: Int64): Int64 {
     if jexc != 0 {
         return 0;
     }
-    jm_put_2__hSU(l_clientInfoHashtable, jgetf_OSVERSION(l_abeClientInformationData), jm_getVersion_0(l_genericOperatingSystem));
+    jm_put_2__hSU__xString_String(l_clientInfoHashtable, jgetf_OSVERSION(l_abeClientInformationData), jm_getVersion_0(l_genericOperatingSystem));
     if jexc != 0 {
         return 0;
     }
@@ -138,7 +138,7 @@ function ClientInformation__m_toHashtable_0(v_this: Int64): Int64 {
     if jexc != 0 {
         return 0;
     }
-    var l_hardwareInterface: Int64 = jm_getInstance_1__hO(SystemHardwareFactory__s_getInstance_0(), l_genericOperatingSystem);
+    var l_hardwareInterface: Int64 = jm_getInstance_1__hO__xGenericOperatingSystem(SystemHardwareFactory__s_getInstance_0(), l_genericOperatingSystem);
     if jexc != 0 {
         return 0;
     }
@@ -161,7 +161,7 @@ function ClientInformation__m_isSameId_1__pS(v_this: Int64, p_alicenseId: Int64)
     }
     return 0;
 }
-function ClientInformation__m_isLargerOrDifferentServerList_1__pO(v_this: Int64, p_list: Int64): Int64 {
+function ClientInformation__m_isLargerOrDifferentServerList_1__pO__xBasicArrayList(v_this: Int64, p_list: Int64): Int64 {
     var l_list: Int64 = p_list;
     var l_size: Int64 = ji(jm_size_0(l_list) - 1);
     if jexc != 0 {
@@ -176,12 +176,12 @@ function ClientInformation__m_isLargerOrDifferentServerList_1__pO(v_this: Int64,
     }
     {
         var l_index: Int64 = l_size;
-        var v_jfirst_N89900: Bool = true;
+        var v_jfirst_N88327: Bool = true;
         while true {
-            if !v_jfirst_N89900 {
+            if !v_jfirst_N88327 {
                 l_index = ji(l_index - 1);
             }
-            v_jfirst_N89900 = false;
+            v_jfirst_N88327 = false;
             if !jk_ge(l_index, 0) {
                 break;
             }
@@ -191,12 +191,12 @@ function ClientInformation__m_isLargerOrDifferentServerList_1__pO(v_this: Int64,
             }
             {
                 var l_index2: Int64 = l_currentSize;
-                var v_jfirst_N89982: Bool = true;
+                var v_jfirst_N88409: Bool = true;
                 while true {
-                    if !v_jfirst_N89982 {
+                    if !v_jfirst_N88409 {
                         l_index2 = ji(l_index2 - 1);
                     }
-                    v_jfirst_N89982 = false;
+                    v_jfirst_N88409 = false;
                     if !jk_ge(l_index2, 0) {
                         break;
                     }
@@ -227,7 +227,7 @@ function ClientInformation__m_setHardSale_1__pZ(v_this: Int64, p_hardSale: Int64
 function ClientInformation__m_isHardSale_0(v_this: Int64): Int64 {
     return ClientInformation__uget_hardSale(v_this);
 }
-function ClientInformation__m_setOperatingSystemInterface_1__pO(v_this: Int64, p_operatingSystemInterface: Int64): Int64 {
+function ClientInformation__m_setOperatingSystemInterface_1__pO__xGenericOperatingSystem(v_this: Int64, p_operatingSystemInterface: Int64): Int64 {
     var l_operatingSystemInterface: Int64 = p_operatingSystemInterface;
     ClientInformation__uset_operatingSystemInterface(v_this, l_operatingSystemInterface);
     return 0;
@@ -237,7 +237,7 @@ function ClientInformation__m_setLicenseId_1__pS(v_this: Int64, p_licenseId: Int
     ClientInformation__uset_licenseId(v_this, l_licenseId);
     return 0;
 }
-function ClientInformation__m_setLicenseServers_1__pO(v_this: Int64, p_licenseServers: Int64): Int64 {
+function ClientInformation__m_setLicenseServers_1__pO__xBasicArrayList(v_this: Int64, p_licenseServers: Int64): Int64 {
     var l_licenseServers: Int64 = p_licenseServers;
     ClientInformation__uset_licenseServers(v_this, l_licenseServers);
     return 0;

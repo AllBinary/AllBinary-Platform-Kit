@@ -292,7 +292,7 @@ function OpenGLCapabilities__m_initCapabilities_1__pO(v_this: Int64, p_gl: Int64
         }
         if jt(jm_isDefault_1__hU(l_features, jgetf_OPENGL_AUTO_SELECT(l_openGLFeatureFactory))) {
             if jt(OpenGLCapabilities__uget_vertexBufferObjectSupport(v_this)) {
-                jm_setImageFactory_1__hO(l_openGLImageSpecificFactory, OpenGLESGL11VBOImageFactory__new_0());
+                jm_setImageFactory_1__hO__xOpenGLESGL11VBOImageFactory(l_openGLImageSpecificFactory, OpenGLESGL11VBOImageFactory__new_0());
                 if jexc != 0 {
                     break;
                 }
@@ -313,7 +313,7 @@ function OpenGLCapabilities__m_initCapabilities_1__pO(v_this: Int64, p_gl: Int64
                 if jexc != 0 {
                     break;
                 }
-                jm_setImageFactory_1__hO(l_openGLImageSpecificFactory, OpenGLESGL10ImageFactory__new_0());
+                jm_setImageFactory_1__hO__xOpenGLESGL10ImageFactory(l_openGLImageSpecificFactory, OpenGLESGL10ImageFactory__new_0());
                 if jexc != 0 {
                     break;
                 }
@@ -331,7 +331,7 @@ function OpenGLCapabilities__m_initCapabilities_1__pO(v_this: Int64, p_gl: Int64
             if jexc != 0 {
                 break;
             }
-            jm_setImageFactory_1__hO(l_openGLImageSpecificFactory, OpenGLESGL10ImageFactory__new_0());
+            jm_setImageFactory_1__hO__xOpenGLESGL10ImageFactory(l_openGLImageSpecificFactory, OpenGLESGL10ImageFactory__new_0());
             if jexc != 0 {
                 break;
             }
@@ -541,7 +541,7 @@ function OpenGLCapabilities__m_toString_0(v_this: Int64): Int64 {
         if jexc != 0 {
             break;
         }
-        var l_list: Int64 = jm_getTokensFromString_2__hSO(l_tokenizer, OpenGLCapabilities__uget_glExtensions(v_this), BasicArrayListD__new_0());
+        var l_list: Int64 = jm_getTokensFromString_2__hSO__xString_BasicArrayListD(l_tokenizer, OpenGLCapabilities__uget_glExtensions(v_this), BasicArrayListD__new_0());
         if jexc != 0 {
             break;
         }
@@ -551,12 +551,12 @@ function OpenGLCapabilities__m_toString_0(v_this: Int64): Int64 {
         }
         {
             var l_index: Int64 = 0;
-            var v_jfirst_N79144: Bool = true;
+            var v_jfirst_N80327: Bool = true;
             while true {
-                if !v_jfirst_N79144 {
+                if !v_jfirst_N80327 {
                     l_index = ji(l_index + 1);
                 }
-                v_jfirst_N79144 = false;
+                v_jfirst_N80327 = false;
                 if !(l_index < l_size) {
                     break;
                 }

@@ -46,13 +46,13 @@ function GameInput__new_2(p_gameKeyEventList: Int64, p_removalGameKeyEventList: 
     }
     return v_this;
 }
-function GameInput__m_add_1__pO(v_this: Int64, p_gameKeyEvent: Int64): Int64 {
+function GameInput__m_add_1__pO__xGameKeyEvent(v_this: Int64, p_gameKeyEvent: Int64): Int64 {
     var l_gameKeyEvent: Int64 = p_gameKeyEvent;
-    if jt(GameInput__uget_isRemoveDuplicateKeyPresses(v_this)) && jt(jm_contains_1__hO(GameInput__uget_gameKeyEventList(v_this), l_gameKeyEvent)) {
+    if jt(GameInput__uget_isRemoveDuplicateKeyPresses(v_this)) && jt(jm_contains_1__hO__xGameKeyEvent(GameInput__uget_gameKeyEventList(v_this), l_gameKeyEvent)) {
         return 0;
     }
     if l_gameKeyEvent != 0 {
-        jm_add_1__hO(GameInput__uget_gameKeyEventList(v_this), l_gameKeyEvent);
+        jm_add_1__hO__xGameKeyEvent(GameInput__uget_gameKeyEventList(v_this), l_gameKeyEvent);
         if jexc != 0 {
             return 0;
         }
@@ -64,17 +64,17 @@ function GameInput__m_add_1__pO(v_this: Int64, p_gameKeyEvent: Int64): Int64 {
     }
     return 0;
 }
-function GameInput__m_addForRemoval_1__pO(v_this: Int64, p_gameKeyEvent: Int64): Int64 {
+function GameInput__m_addForRemoval_1__pO__xGameKeyEvent(v_this: Int64, p_gameKeyEvent: Int64): Int64 {
     var l_gameKeyEvent: Int64 = p_gameKeyEvent;
-    jm_add_1__hO(GameInput__uget_removalGameKeyEventList(v_this), l_gameKeyEvent);
+    jm_add_1__hO__xGameKeyEvent(GameInput__uget_removalGameKeyEventList(v_this), l_gameKeyEvent);
     if jexc != 0 {
         return 0;
     }
     return 0;
 }
-function GameInput__m_isForRemoval_1__pO(v_this: Int64, p_gameKeyEvent: Int64): Int64 {
+function GameInput__m_isForRemoval_1__pO__xGameKeyEvent(v_this: Int64, p_gameKeyEvent: Int64): Int64 {
     var l_gameKeyEvent: Int64 = p_gameKeyEvent;
-    return jm_contains_1__hO(GameInput__uget_removalGameKeyEventList(v_this), l_gameKeyEvent);
+    return jm_contains_1__hO__xGameKeyEvent(GameInput__uget_removalGameKeyEventList(v_this), l_gameKeyEvent);
 }
 function GameInput__m_clear_0(v_this: Int64): Int64 {
     jm_clear_0(GameInput__uget_gameKeyEventList(v_this));
@@ -88,9 +88,9 @@ function GameInput__m_removeNonAIInputGameKeyEvents_0(v_this: Int64): Int64 {
     var l_gameKeyEvent: Int64 = 0;
     {
         var l_index: Int64 = jm_size_0(l_list);
-        var v_jfirst_N69046: Bool = true;
+        var v_jfirst_N67890: Bool = true;
         while true {
-            v_jfirst_N69046 = false;
+            v_jfirst_N67890 = false;
             if !jk_ge(jr_predec(&l_index), 0) {
                 break;
             }
@@ -120,12 +120,12 @@ function GameInput__m_update_0(v_this: Int64): Int64 {
     }
     {
         var l_index: Int64 = 0;
-        var v_jfirst_N69389: Bool = true;
+        var v_jfirst_N68233: Bool = true;
         while true {
-            if !v_jfirst_N69389 {
+            if !v_jfirst_N68233 {
                 l_index = ji(l_index + 1);
             }
-            v_jfirst_N69389 = false;
+            v_jfirst_N68233 = false;
             if !(l_index < l_size) {
                 break;
             }
@@ -135,9 +135,9 @@ function GameInput__m_update_0(v_this: Int64): Int64 {
             }
             {
                 var l_index2: Int64 = jm_size_0(l_list);
-                var v_jfirst_N69452: Bool = true;
+                var v_jfirst_N68296: Bool = true;
                 while true {
-                    v_jfirst_N69452 = false;
+                    v_jfirst_N68296 = false;
                     if !jk_ge(jr_predec(&l_index2), 0) {
                         break;
                     }

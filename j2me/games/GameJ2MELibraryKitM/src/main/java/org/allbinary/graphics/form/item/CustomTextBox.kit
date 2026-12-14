@@ -116,7 +116,7 @@ function CustomTextBox__m_keyPressedByDevice_2__pII(v_this: Int64, p_keyCode: In
         if jexc != 0 {
             break;
         }
-        if jt(jm_isSubmission_1__hO(l_platformKeyFactory, l_input)) {
+        if jt(jm_isSubmission_1__hO__xInput(l_platformKeyFactory, l_input)) {
             jm_submit_0(v_this);
             if jexc != 0 {
                 break;
@@ -147,7 +147,7 @@ function CustomTextBox__m_keyReleasedByDevice_2__pII(v_this: Int64, p_keyCode: I
     var l_deviceId: Int64 = p_deviceId;
     return 0;
 }
-function CustomTextBox__m_paint_1__pO(v_this: Int64, p_graphics: Int64): Int64 {
+function CustomTextBox__m_paint_1__pO__xGraphics(v_this: Int64, p_graphics: Int64): Int64 {
     var l_graphics: Int64 = p_graphics;
     jm_setColor_1__hU(l_graphics, CustomTextBox__uget_backgroundColor(v_this));
     if jexc != 0 {
@@ -167,21 +167,21 @@ function CustomTextBox__m_paint_1__pO(v_this: Int64, p_graphics: Int64): Int64 {
             return 0;
         }
     }
-    jm_paintXY_3__hOII(v_this, l_graphics, 8, ji(jm_getHeight_0(jm_getFont_0(l_graphics)) + 2));
+    jm_paintXY_3__hOII__xGraphics_int_int(v_this, l_graphics, 8, ji(jm_getHeight_0(jm_getFont_0(l_graphics)) + 2));
     if jexc != 0 {
         return 0;
     }
-    GameCommandCanvas__m_paint_1__hO(v_this, l_graphics);
+    GameCommandCanvas__m_paint_1__hO__xGraphics(v_this, l_graphics);
     if jexc != 0 {
         return 0;
     }
     return 0;
 }
-function CustomTextBox__m_paintXY_3__pOII(v_this: Int64, p_graphics: Int64, p_x: Int64, p_y: Int64): Int64 {
+function CustomTextBox__m_paintXY_3__pOII__xGraphics_int_int(v_this: Int64, p_graphics: Int64, p_x: Int64, p_y: Int64): Int64 {
     var l_graphics: Int64 = p_graphics;
     var l_x: Int64 = p_x;
     var l_y: Int64 = p_y;
-    jm_paintXY_3__hOII(CustomTextBox__uget_textFieldItem(v_this), l_graphics, l_x, l_y);
+    jm_paintXY_3__hOII__xGraphics_int_int(CustomTextBox__uget_textFieldItem(v_this), l_graphics, l_x, l_y);
     if jexc != 0 {
         return 0;
     }

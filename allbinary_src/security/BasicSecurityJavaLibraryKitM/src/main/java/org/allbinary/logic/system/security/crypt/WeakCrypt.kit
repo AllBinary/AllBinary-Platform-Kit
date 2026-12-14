@@ -86,11 +86,15 @@ function WeakCrypt__new_1(p_key: Int64): Int64 {
 function WeakCrypt__m_encrypt_1__pS(v_this: Int64, p_value: Int64): Int64 {
     var l_value: Int64 = p_value;
     while true {
-        var l_crypted: Int64 = jm_encrypt_1__hU(WeakCrypt__uget_abCrypt(v_this), jm_getByteArray_1__hS(WeakCrypt__uget_tsUtil(v_this), l_value));
+        var l_crypted: Int64 = jm_encrypt_1__hU__xbyteA(WeakCrypt__uget_abCrypt(v_this), jm_getByteArray_1__hS(WeakCrypt__uget_tsUtil(v_this), l_value));
         if jexc != 0 {
             break;
         }
-        return DatabaseEncoder__s_encode_1__hA(l_crypted);
+        var v_jreturn_N67172: Int64 = DatabaseEncoder__s_encode_1__hA__xbyteA(l_crypted);
+        if jexc != 0 {
+            break;
+        }
+        return v_jreturn_N67172;
     }
     if jexc != 0 && jr_catch(jcid_Exception) {
         var l_e: Int64 = jexc;
@@ -109,11 +113,15 @@ function WeakCrypt__m_encrypt_1__pS(v_this: Int64, p_value: Int64): Int64 {
 function WeakCrypt__m_decrypt_1__pS(v_this: Int64, p_value: Int64): Int64 {
     var l_value: Int64 = p_value;
     while true {
-        var l_decrypted: Int64 = jm_decrypt_1__hU(WeakCrypt__uget_abCrypt(v_this), DatabaseEncoder__s_decode_1__hS(l_value));
+        var l_decrypted: Int64 = jm_decrypt_1__hU__xbyteA(WeakCrypt__uget_abCrypt(v_this), DatabaseEncoder__s_decode_1__hS(l_value));
         if jexc != 0 {
             break;
         }
-        return jr_newString1(l_decrypted);
+        var v_jreturn_N67465: Int64 = jr_newString1(l_decrypted);
+        if jexc != 0 {
+            break;
+        }
+        return v_jreturn_N67465;
     }
     if jexc != 0 && jr_catch(jcid_Exception) {
         var l_e: Int64 = jexc;

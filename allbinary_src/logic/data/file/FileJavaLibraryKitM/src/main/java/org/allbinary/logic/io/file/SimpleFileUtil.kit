@@ -80,13 +80,13 @@ function SimpleFileUtil__s_nullReader_0(): Int64 {
     SimpleFileUtil__clinit();
     return NullReader__sget_NULL_READER();
 }
-function SimpleFileUtil__m_loadFileAsList_3__pOIA(v_this: Int64, p_inputStream: Int64, p_max: Int64, p_byteArray1: Int64): Int64 {
+function SimpleFileUtil__m_loadFileAsList_3__pOIA__xInputStream_int_byteA(v_this: Int64, p_inputStream: Int64, p_max: Int64, p_byteArray1: Int64): Int64 {
     var l_inputStream: Int64 = p_inputStream;
     var l_max: Int64 = p_max;
     var l_byteArray1: Int64 = p_byteArray1;
-    return jm_loadFileAsListReturnLine_4__hOIAI(v_this, l_inputStream, l_max, l_byteArray1, 0);
+    return jm_loadFileAsListReturnLine_4__hOIAI__xInputStream_int_byteA_int(v_this, l_inputStream, l_max, l_byteArray1, 0);
 }
-function SimpleFileUtil__m_loadFileAsListReturnLine_4__pOIAI(v_this: Int64, p_inputStream: Int64, p_max: Int64, p_byteArray1: Int64, p_includeReturnLine: Int64): Int64 {
+function SimpleFileUtil__m_loadFileAsListReturnLine_4__pOIAI__xInputStream_int_byteA_int(v_this: Int64, p_inputStream: Int64, p_max: Int64, p_byteArray1: Int64, p_includeReturnLine: Int64): Int64 {
     var l_inputStream: Int64 = p_inputStream;
     var l_max: Int64 = p_max;
     var l_byteArray1: Int64 = p_byteArray1;
@@ -104,11 +104,11 @@ function SimpleFileUtil__m_loadFileAsListReturnLine_4__pOIAI(v_this: Int64, p_in
         if jexc != 0 {
             break;
         }
-        l_byteArray = jm_getByteArray_3__hOOA(SimpleFileUtil__uget_streamUtil(v_this), l_inputStream, l_outputStream2, l_byteArray1);
+        l_byteArray = jm_getByteArray_3__hOOA__xInputStream_ByteArrayOutputStream_byteA(SimpleFileUtil__uget_streamUtil(v_this), l_inputStream, l_outputStream2, l_byteArray1);
         if jexc != 0 {
             break;
         }
-        jm_close_1__hO(SimpleFileUtil__uget_streamUtil(v_this), l_inputStream);
+        jm_close_1__hO__xInputStream(SimpleFileUtil__uget_streamUtil(v_this), l_inputStream);
         if jexc != 0 {
             break;
         }
@@ -117,7 +117,7 @@ function SimpleFileUtil__m_loadFileAsListReturnLine_4__pOIAI(v_this: Int64, p_in
     if jexc != 0 && jr_catch(jcid_Exception) {
         var l_e: Int64 = jexc;
         jexc = 0;
-        jm_close_1__hO(SimpleFileUtil__uget_streamUtil(v_this), l_inputStream);
+        jm_close_1__hO__xInputStream(SimpleFileUtil__uget_streamUtil(v_this), l_inputStream);
         if jexc != 0 {
             return 0;
         }
@@ -166,7 +166,7 @@ function SimpleFileUtil__m_loadFileAsListReturnLine_4__pOIAI(v_this: Int64, p_in
     }
     return l_stringList;
 }
-function SimpleFileUtil__m_createStringFromArrayOfStrings_1__pA(v_this: Int64, p_stringArray: Int64): Int64 {
+function SimpleFileUtil__m_createStringFromArrayOfStrings_1__pA__xStringA(v_this: Int64, p_stringArray: Int64): Int64 {
     var l_stringArray: Int64 = p_stringArray;
     var l_stringMaker: Int64 = StringMaker__new_0();
     if jexc != 0 {
@@ -175,12 +175,12 @@ function SimpleFileUtil__m_createStringFromArrayOfStrings_1__pA(v_this: Int64, p
     var l_size: Int64 = jr_alen(l_stringArray);
     {
         var l_index: Int64 = 0;
-        var v_jfirst_N71858: Bool = true;
+        var v_jfirst_N70357: Bool = true;
         while true {
-            if !v_jfirst_N71858 {
+            if !v_jfirst_N70357 {
                 l_index = ji(l_index + 1);
             }
-            v_jfirst_N71858 = false;
+            v_jfirst_N70357 = false;
             if !(l_index < l_size) {
                 break;
             }

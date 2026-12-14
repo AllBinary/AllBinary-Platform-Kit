@@ -53,14 +53,14 @@ function ImageRotationUtil__new_0(): Int64 {
     }
     return v_this;
 }
-function ImageRotationUtil__m_rotateImage_3__pOOI(v_this: Int64, p_originalImage: Int64, p_image: Int64, p_totalAngle: Int64): Int64 {
+function ImageRotationUtil__m_rotateImage_3__pOOI__xImage_Image_int(v_this: Int64, p_originalImage: Int64, p_image: Int64, p_totalAngle: Int64): Int64 {
     var l_originalImage: Int64 = p_originalImage;
     var l_image: Int64 = p_image;
     var l_totalAngle: Int64 = p_totalAngle;
     var l_originalImage2: Int64 = l_originalImage;
     if jt(jm_isFeature_1__hU(ImageRotationUtil__uget_features(v_this), jgetf_OPENGL(OpenGLFeatureFactory__s_getInstance_0()))) {
         if jk_ge(jm_getType_0(l_image), OpenGLESImage__sget_TYPE()) {
-            var l_openGLESImage: Int64 = SwtOpenGLESImageBridge__s_getOpenGLESImage_1__hO(l_image);
+            var l_openGLESImage: Int64 = SwtOpenGLESImageBridge__s_getOpenGLESImage_1__hO__xImage(l_image);
             if jexc != 0 {
                 return 0;
             }
@@ -89,7 +89,7 @@ function ImageRotationUtil__m_rotateImage_3__pOOI(v_this: Int64, p_originalImage
         if jexc != 0 {
             return 0;
         }
-        jm_rotateImage_4__hOOOI(ImageRotationUtil__uget_imageSwtRotationUtil(v_this), l_originalSwtImage, l_copySwtImage, l_gc, l_totalAngle);
+        jm_rotateImage_4__hOOOI__xSwtGraphicsImage_SwtGraphicsImage_GC_int(ImageRotationUtil__uget_imageSwtRotationUtil(v_this), l_originalSwtImage, l_copySwtImage, l_gc, l_totalAngle);
         if jexc != 0 {
             return 0;
         }
@@ -101,7 +101,7 @@ function ImageRotationUtil__m_rotateImage_3__pOOI(v_this: Int64, p_originalImage
     }
     return 0;
 }
-function ImageRotationUtil__m_createRotatedImage_2__pOI(v_this: Int64, p_originalImage: Int64, p_rotationInDegrees: Int64): Int64 {
+function ImageRotationUtil__m_createRotatedImage_2__pOI__xImage_int(v_this: Int64, p_originalImage: Int64, p_rotationInDegrees: Int64): Int64 {
     var l_originalImage: Int64 = p_originalImage;
     var l_rotationInDegrees: Int64 = p_rotationInDegrees;
     return l_originalImage;

@@ -83,9 +83,9 @@ function AbFileSystem__m_readAsString_1__pS(v_this: Int64, p_fileName: Int64): I
     if jexc != 0 {
         return 0;
     }
-    return jm_readAsString_2__hSA(v_this, l_fileName, l_bytes);
+    return jm_readAsString_2__hSA__xString_byteA(v_this, l_fileName, l_bytes);
 }
-function AbFileSystem__m_readAsString_2__pSA(v_this: Int64, p_fileName: Int64, p_bytes: Int64): Int64 {
+function AbFileSystem__m_readAsString_2__pSA__xString_byteA(v_this: Int64, p_fileName: Int64, p_bytes: Int64): Int64 {
     var l_fileName: Int64 = p_fileName;
     var l_bytes: Int64 = p_bytes;
     var l_closeable: Int64 = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0());
@@ -98,12 +98,16 @@ function AbFileSystem__m_readAsString_2__pSA(v_this: Int64, p_fileName: Int64, p
             break;
         }
         l_closeable = l_idFile;
-        var l_size: Int64 = jm_read_1__hA(l_idFile, l_bytes);
+        var l_size: Int64 = jm_read_1__hA__xbyteA(l_idFile, l_bytes);
         if jexc != 0 {
             break;
         }
         if l_size > 0 {
-            return jr_newString3(l_bytes, 0, l_size);
+            var v_jreturn_N68642: Int64 = jr_newString3(l_bytes, 0, l_size);
+            if jexc != 0 {
+                break;
+            }
+            return v_jreturn_N68642;
         }
         break;
     }
@@ -116,14 +120,14 @@ function AbFileSystem__m_readAsString_2__pSA(v_this: Int64, p_fileName: Int64, p
         }
     }
     {
-        var v_jsave_N70581: Int64 = jexc;
+        var v_jsave_N68437: Int64 = jexc;
         jexc = 0;
-        jm_close_1__hO(v_this, l_closeable);
+        jm_close_1__hO__xAny(v_this, l_closeable);
         if jexc != 0 {
             return 0;
         }
         if jexc == 0 {
-            jexc = v_jsave_N70581;
+            jexc = v_jsave_N68437;
         }
     }
     if jexc != 0 {
@@ -131,7 +135,7 @@ function AbFileSystem__m_readAsString_2__pSA(v_this: Int64, p_fileName: Int64, p
     }
     return jgetf_EMPTY_STRING(StringUtil__s_getInstance_0());
 }
-function AbFileSystem__m_close_1__pO(v_this: Int64, p_closeable: Int64): Int64 {
+function AbFileSystem__m_close_1__pO__xAny(v_this: Int64, p_closeable: Int64): Int64 {
     var l_closeable: Int64 = p_closeable;
     while true {
         if l_closeable != 0 {
@@ -141,7 +145,11 @@ function AbFileSystem__m_close_1__pO(v_this: Int64, p_closeable: Int64): Int64 {
                 break;
             }
         }
-        return 1;
+        var v_jreturn_N69009: Int64 = 1;
+        if jexc != 0 {
+            break;
+        }
+        return v_jreturn_N69009;
     }
     if jexc != 0 && jr_catch(jcid_Exception) {
         var l_e: Int64 = jexc;

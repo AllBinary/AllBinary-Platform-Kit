@@ -54,7 +54,7 @@ function TimeUtil__s_getInstance_0(): Int64 {
     TimeUtil__clinit();
     return TimeUtil__sget_instance();
 }
-function TimeUtil__m_setCalendar_5__pOSSSS(v_this: Int64, p_calendar: Int64, p_yearString: Int64, p_monthString: Int64, p_dayString: Int64, p_hourString: Int64): Int64 {
+function TimeUtil__m_setCalendar_5__pOSSSS__xCalendar_String_String_String_String(v_this: Int64, p_calendar: Int64, p_yearString: Int64, p_monthString: Int64, p_dayString: Int64, p_hourString: Int64): Int64 {
     var l_calendar: Int64 = p_calendar;
     var l_yearString: Int64 = p_yearString;
     var l_monthString: Int64 = p_monthString;
@@ -82,7 +82,7 @@ function TimeUtil__m_setCalendar_5__pOSSSS(v_this: Int64, p_calendar: Int64, p_y
     }
     return 0;
 }
-function TimeUtil__m_setCalendarWithTime_7__pOSSSSSS(v_this: Int64, p_calendar: Int64, p_yearString: Int64, p_monthString: Int64, p_dayString: Int64, p_hourString: Int64, p_minuteString: Int64, p_secondString: Int64): Int64 {
+function TimeUtil__m_setCalendarWithTime_7__pOSSSSSS__xCalendar_String_String_String_String_String_String(v_this: Int64, p_calendar: Int64, p_yearString: Int64, p_monthString: Int64, p_dayString: Int64, p_hourString: Int64, p_minuteString: Int64, p_secondString: Int64): Int64 {
     var l_calendar: Int64 = p_calendar;
     var l_yearString: Int64 = p_yearString;
     var l_monthString: Int64 = p_monthString;
@@ -120,7 +120,7 @@ function TimeUtil__m_setCalendarWithTime_7__pOSSSSSS(v_this: Int64, p_calendar: 
     }
     return 0;
 }
-function TimeUtil__m_setExpirationCalendar_7__pOSSSSSS(v_this: Int64, p_calendar: Int64, p_yearsString: Int64, p_monthsString: Int64, p_daysString: Int64, p_hoursString: Int64, p_minutesString: Int64, p_secondsString: Int64): Int64 {
+function TimeUtil__m_setExpirationCalendar_7__pOSSSSSS__xCalendar_String_String_String_String_String_String(v_this: Int64, p_calendar: Int64, p_yearsString: Int64, p_monthsString: Int64, p_daysString: Int64, p_hoursString: Int64, p_minutesString: Int64, p_secondsString: Int64): Int64 {
     var l_calendar: Int64 = p_calendar;
     var l_yearsString: Int64 = p_yearsString;
     var l_monthsString: Int64 = p_monthsString;
@@ -128,27 +128,27 @@ function TimeUtil__m_setExpirationCalendar_7__pOSSSSSS(v_this: Int64, p_calendar
     var l_hoursString: Int64 = p_hoursString;
     var l_minutesString: Int64 = p_minutesString;
     var l_secondsString: Int64 = p_secondsString;
-    var l_year: Int64 = ji(jm_get_1__hI(l_calendar, Calendar__sget_YEAR()) + jm_intValue_0(Integer__new_1(l_yearsString)));
+    var l_year: Int64 = jladd(jm_get_1__hU(l_calendar, Calendar__sget_YEAR()), jm_intValue_0(Integer__new_1(l_yearsString)));
     if jexc != 0 {
         return 0;
     }
-    var l_month: Int64 = ji(jm_get_1__hI(l_calendar, Calendar__sget_MONTH()) + jm_intValue_0(Integer__new_1(l_monthsString)));
+    var l_month: Int64 = jladd(jm_get_1__hU(l_calendar, Calendar__sget_MONTH()), jm_intValue_0(Integer__new_1(l_monthsString)));
     if jexc != 0 {
         return 0;
     }
-    var l_day: Int64 = ji(jm_get_1__hI(l_calendar, Calendar__sget_DAY_OF_MONTH()) + jm_intValue_0(Integer__new_1(l_daysString)));
+    var l_day: Int64 = jladd(jm_get_1__hU(l_calendar, Calendar__sget_DAY_OF_MONTH()), jm_intValue_0(Integer__new_1(l_daysString)));
     if jexc != 0 {
         return 0;
     }
-    var l_hour: Int64 = ji(jm_get_1__hI(l_calendar, Calendar__sget_HOUR()) + jm_intValue_0(Integer__new_1(l_hoursString)));
+    var l_hour: Int64 = jladd(jm_get_1__hU(l_calendar, Calendar__sget_HOUR()), jm_intValue_0(Integer__new_1(l_hoursString)));
     if jexc != 0 {
         return 0;
     }
-    var l_minute: Int64 = ji(jm_get_1__hI(l_calendar, Calendar__sget_MINUTE()) + jm_intValue_0(Integer__new_1(l_minutesString)));
+    var l_minute: Int64 = jladd(jm_get_1__hU(l_calendar, Calendar__sget_MINUTE()), jm_intValue_0(Integer__new_1(l_minutesString)));
     if jexc != 0 {
         return 0;
     }
-    var l_second: Int64 = ji(jm_get_1__hI(l_calendar, Calendar__sget_SECOND()) + jm_intValue_0(Integer__new_1(l_secondsString)));
+    var l_second: Int64 = jladd(jm_get_1__hU(l_calendar, Calendar__sget_SECOND()), jm_intValue_0(Integer__new_1(l_secondsString)));
     if jexc != 0 {
         return 0;
     }

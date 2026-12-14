@@ -92,7 +92,7 @@ function GameInputMappingCanvas__init_4(v_this: Int64, p_abeClientInformation: I
     if jexc != 0 {
         return 0;
     }
-    GameInputMappingCanvas__uset_colorFillPaintable(v_this, jm_getInstance_2__hUZ(ColorFillPaintableFactory__s_getInstance_0(), jm_getBackgroundBasicColor_0(l_allBinaryGameLayerManager), 0));
+    GameInputMappingCanvas__uset_colorFillPaintable(v_this, jm_getInstance_2__hUZ__xBasicColor_boolean(ColorFillPaintableFactory__s_getInstance_0(), jm_getBackgroundBasicColor_0(l_allBinaryGameLayerManager), 0));
     if jexc != 0 {
         return 0;
     }
@@ -124,7 +124,7 @@ function GameInputMappingCanvas__m_close_0(v_this: Int64): Int64 {
     }
     return 0;
 }
-function GameInputMappingCanvas__m_initCommands_1__pO(v_this: Int64, p_cmdListener: Int64): Int64 {
+function GameInputMappingCanvas__m_initCommands_1__pO__xCommandListener(v_this: Int64, p_cmdListener: Int64): Int64 {
     var l_cmdListener: Int64 = p_cmdListener;
     jm_removeAllCommands_0(v_this);
     if jexc != 0 {
@@ -142,7 +142,7 @@ function GameInputMappingCanvas__m_initCommands_1__pO(v_this: Int64, p_cmdListen
     if jexc != 0 {
         return 0;
     }
-    jm_setCommandListener_1__hO(v_this, l_cmdListener);
+    jm_setCommandListener_1__hO__xCommandListener(v_this, l_cmdListener);
     if jexc != 0 {
         return 0;
     }
@@ -189,7 +189,7 @@ function GameInputMappingCanvas__m_addGameKey_2__pIZ(v_this: Int64, p_keyCode: I
     var l_keyCode: Int64 = p_keyCode;
     var l_repeated: Int64 = p_repeated;
     while true {
-        jm_putF_3__hSOS(GameInputMappingCanvas__uget_logUtil(v_this), jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), jr_str(jr_lit("Raw Device Key Code: "))), Integer__s_toHexString_1__hI(l_keyCode))), v_this, jgetf_ADD_KEY_EVENT(GameInputMappingCanvas__uget_gameInputStrings(v_this)));
+        jm_putF_3__hSOS(GameInputMappingCanvas__uget_logUtil(v_this), jm_toString_0(jm_append_1__hU(jm_append_1__hS(StringMaker__new_0(), jr_str(jr_lit("Raw Device Key Code: "))), Integer__s_toHexString_1__hI(l_keyCode))), v_this, jgetf_ADD_KEY_EVENT(GameInputMappingCanvas__uget_gameInputStrings(v_this)));
         if jexc != 0 {
             break;
         }
@@ -201,7 +201,7 @@ function GameInputMappingCanvas__m_addGameKey_2__pIZ(v_this: Int64, p_keyCode: I
         if jexc != 0 {
             break;
         }
-        jm_processInputMapping_2__hOO(v_this, l_gameKey, l_input);
+        jm_processInputMapping_2__hOO__xGameKey_Input(v_this, l_gameKey, l_input);
         if jexc != 0 {
             break;
         }
@@ -220,7 +220,7 @@ function GameInputMappingCanvas__m_addGameKey_2__pIZ(v_this: Int64, p_keyCode: I
     }
     return 0;
 }
-function GameInputMappingCanvas__m_processInputMapping_2__pOO(v_this: Int64, p_gameKey: Int64, p_input: Int64): Int64 {
+function GameInputMappingCanvas__m_processInputMapping_2__pOO__xGameKey_Input(v_this: Int64, p_gameKey: Int64, p_input: Int64): Int64 {
     var l_gameKey: Int64 = p_gameKey;
     var l_input: Int64 = p_input;
     var l_stringBuffer: Int64 = StringMaker__new_0();
@@ -231,7 +231,7 @@ function GameInputMappingCanvas__m_processInputMapping_2__pOO(v_this: Int64, p_g
     if jexc != 0 {
         return 0;
     }
-    jm_append_1__hS(l_stringBuffer, jm_toString_1__hO(GameInputMappingCanvas__uget_stringUtil(v_this), l_gameKey));
+    jm_append_1__hS(l_stringBuffer, jm_toString_1__hO__xGameKey(GameInputMappingCanvas__uget_stringUtil(v_this), l_gameKey));
     if jexc != 0 {
         return 0;
     }
@@ -239,7 +239,7 @@ function GameInputMappingCanvas__m_processInputMapping_2__pOO(v_this: Int64, p_g
     if jexc != 0 {
         return 0;
     }
-    jm_append_1__hS(l_stringBuffer, jm_toString_1__hO(GameInputMappingCanvas__uget_stringUtil(v_this), l_input));
+    jm_append_1__hS(l_stringBuffer, jm_toString_1__hO__xInput(GameInputMappingCanvas__uget_stringUtil(v_this), l_input));
     if jexc != 0 {
         return 0;
     }
@@ -248,21 +248,21 @@ function GameInputMappingCanvas__m_processInputMapping_2__pOO(v_this: Int64, p_g
         return 0;
     }
     if GameInputMappingCanvas__uget_selectedGameKey(v_this) != GameInputMappingCanvas__uget_NONE(v_this) {
-        jm_gameActionCrud_2__hOO(v_this, l_gameKey, l_input);
+        jm_gameActionCrud_2__hOO__xGameKey_Input(v_this, l_gameKey, l_input);
         if jexc != 0 {
             return 0;
         }
     } else {
-        jm_setSelectedAction_1__hO(v_this, l_gameKey);
+        jm_setSelectedAction_1__hO__xGameKey(v_this, l_gameKey);
         if jexc != 0 {
             return 0;
         }
     }
     return 0;
 }
-function GameInputMappingCanvas__m_setSelectedAction_1__pO(v_this: Int64, p_gameKey: Int64): Int64 {
+function GameInputMappingCanvas__m_setSelectedAction_1__pO__xGameKey(v_this: Int64, p_gameKey: Int64): Int64 {
     var l_gameKey: Int64 = p_gameKey;
-    jm_putF_3__hSOS(GameInputMappingCanvas__uget_logUtil(v_this), jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), jr_str(jr_lit("Selected GameKey: "))), jm_toString_1__hO(GameInputMappingCanvas__uget_stringUtil(v_this), l_gameKey))), v_this, jr_str(jr_lit("setSelectedAction")));
+    jm_putF_3__hSOS(GameInputMappingCanvas__uget_logUtil(v_this), jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), jr_str(jr_lit("Selected GameKey: "))), jm_toString_1__hO__xGameKey(GameInputMappingCanvas__uget_stringUtil(v_this), l_gameKey))), v_this, jr_str(jr_lit("setSelectedAction")));
     if jexc != 0 {
         return 0;
     }
@@ -278,7 +278,7 @@ function GameInputMappingCanvas__m_setSelectedAction_1__pO(v_this: Int64, p_game
     }
     return 0;
 }
-function GameInputMappingCanvas__m_gameActionCrud_2__pOO(v_this: Int64, p_gameKey: Int64, p_input: Int64): Int64 {
+function GameInputMappingCanvas__m_gameActionCrud_2__pOO__xGameKey_Input(v_this: Int64, p_gameKey: Int64, p_input: Int64): Int64 {
     var l_gameKey: Int64 = p_gameKey;
     var l_input: Int64 = p_input;
     var l_stringBuffer: Int64 = StringMaker__new_0();
@@ -310,12 +310,12 @@ function GameInputMappingCanvas__m_gameActionCrud_2__pOO(v_this: Int64, p_gameKe
         if jexc != 0 {
             return 0;
         }
-        var l_isInputAlreadyMappedToSelectedAction: Int64 = jm_contains_1__hO(l_list, l_input);
+        var l_isInputAlreadyMappedToSelectedAction: Int64 = jm_contains_1__hO__xInput(l_list, l_input);
         if jexc != 0 {
             return 0;
         }
         if jt(l_isInputAlreadyMappedToSelectedAction) {
-            jm_putF_3__hSOS(GameInputMappingCanvas__uget_logUtil(v_this), jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), jr_str(jr_lit("Already Mapped Input: "))), jm_toString_1__hO(GameInputMappingCanvas__uget_stringUtil(v_this), l_input))), v_this, jr_str(jr_lit("gameActionCrud")));
+            jm_putF_3__hSOS(GameInputMappingCanvas__uget_logUtil(v_this), jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), jr_str(jr_lit("Already Mapped Input: "))), jm_toString_1__hO__xInput(GameInputMappingCanvas__uget_stringUtil(v_this), l_input))), v_this, jr_str(jr_lit("gameActionCrud")));
             if jexc != 0 {
                 return 0;
             }
@@ -329,25 +329,25 @@ function GameInputMappingCanvas__m_gameActionCrud_2__pOO(v_this: Int64, p_gameKe
                 return 0;
             }
         } else {
-            jm_addNewMapping_2__hOO(v_this, l_gameKey, l_input);
+            jm_addNewMapping_2__hOO__xGameKey_Input(v_this, l_gameKey, l_input);
             if jexc != 0 {
                 return 0;
             }
         }
-    } else if jt(jm_isDelete_1__hO(GameInputMappingCanvas__uget_inputMapping(v_this), l_input)) {
+    } else if jt(jm_isDelete_1__hO__xInput(GameInputMappingCanvas__uget_inputMapping(v_this), l_input)) {
         jm_deleteCurrentMapping_0(v_this);
         if jexc != 0 {
             return 0;
         }
     } else {
-        jm_setSelectedAction_1__hO(v_this, l_gameKey);
+        jm_setSelectedAction_1__hO__xGameKey(v_this, l_gameKey);
         if jexc != 0 {
             return 0;
         }
     }
     return 0;
 }
-function GameInputMappingCanvas__m_addNewMapping_2__pOO(v_this: Int64, p_gameKey: Int64, p_input: Int64): Int64 {
+function GameInputMappingCanvas__m_addNewMapping_2__pOO__xGameKey_Input(v_this: Int64, p_gameKey: Int64, p_input: Int64): Int64 {
     var l_gameKey: Int64 = p_gameKey;
     var l_input: Int64 = p_input;
     var l_METHOD_NAME: Int64 = jr_str(jr_lit("addNewMapping"));
@@ -355,11 +355,11 @@ function GameInputMappingCanvas__m_addNewMapping_2__pOO(v_this: Int64, p_gameKey
     if jexc != 0 {
         return 0;
     }
-    var l_isInputAlreadyMapped: Int64 = jm_isMapped_1__hO(jm_getInputMapping_0(GameInputMappingCanvas__uget_inputMapping(v_this)), l_input);
+    var l_isInputAlreadyMapped: Int64 = jm_isMapped_1__hO__xInput(jm_getInputMapping_0(GameInputMappingCanvas__uget_inputMapping(v_this)), l_input);
     if jexc != 0 {
         return 0;
     }
-    if jt(jnot(l_isInputAlreadyMapped)) && jt(jnot(jm_isSystemInput_1__hO(GameInputMappingCanvas__uget_inputMapping(v_this), l_input))) {
+    if jt(jnot(l_isInputAlreadyMapped)) && jt(jnot(jm_isSystemInput_1__hO__xInput(GameInputMappingCanvas__uget_inputMapping(v_this), l_input))) {
         var l_stringBuffer: Int64 = StringMaker__new_0();
         if jexc != 0 {
             return 0;
@@ -398,7 +398,7 @@ function GameInputMappingCanvas__m_addNewMapping_2__pOO(v_this: Int64, p_gameKey
         if jexc != 0 {
             return 0;
         }
-        jm_setSelectedAction_1__hO(v_this, l_gameKey);
+        jm_setSelectedAction_1__hO__xGameKey(v_this, l_gameKey);
         if jexc != 0 {
             return 0;
         }
@@ -487,21 +487,21 @@ function GameInputMappingCanvas__m_update_0(v_this: Int64): Int64 {
     }
     return 0;
 }
-function GameInputMappingCanvas__m_paint_1__pO(v_this: Int64, p_graphics: Int64): Int64 {
+function GameInputMappingCanvas__m_paint_1__pO__xGraphics(v_this: Int64, p_graphics: Int64): Int64 {
     var l_graphics: Int64 = p_graphics;
-    jm_paint_1__hO(GameInputMappingCanvas__uget_colorFillPaintable(v_this), l_graphics);
+    jm_paint_1__hO__xGraphics(GameInputMappingCanvas__uget_colorFillPaintable(v_this), l_graphics);
     if jexc != 0 {
         return 0;
     }
-    jm_paint_1__hO(GameInputMappingCanvas__uget_helpPaintable(v_this), l_graphics);
+    jm_paint_1__hO__xGraphics(GameInputMappingCanvas__uget_helpPaintable(v_this), l_graphics);
     if jexc != 0 {
         return 0;
     }
-    jm_paint_1__hO(GameInputMappingCanvas__uget_paintable(v_this), l_graphics);
+    jm_paint_1__hO__xGraphics(GameInputMappingCanvas__uget_paintable(v_this), l_graphics);
     if jexc != 0 {
         return 0;
     }
-    GameCommandCanvas__m_paint_1__hO(v_this, l_graphics);
+    GameCommandCanvas__m_paint_1__hO__xGraphics(v_this, l_graphics);
     if jexc != 0 {
         return 0;
     }

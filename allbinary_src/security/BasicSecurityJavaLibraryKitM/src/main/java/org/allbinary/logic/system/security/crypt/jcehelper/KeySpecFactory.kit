@@ -57,7 +57,7 @@ function KeySpecFactory__new_0(): Int64 {
     }
     return v_this;
 }
-function KeySpecFactory__m_getInstance_2__pSA(v_this: Int64, p_algorithm: Int64, p_keyData: Int64): Int64 {
+function KeySpecFactory__m_getInstance_2__pSA__xString_byteA(v_this: Int64, p_algorithm: Int64, p_keyData: Int64): Int64 {
     var l_algorithm: Int64 = p_algorithm;
     var l_keyData: Int64 = p_keyData;
     while true {
@@ -66,9 +66,17 @@ function KeySpecFactory__m_getInstance_2__pSA(v_this: Int64, p_algorithm: Int64,
             break;
         }
         if jm_compareTo_2__hSS(l_tsUtil, l_algorithm, KeySpecFactory__uget_DES(v_this)) == 0 {
-            return DESKeySpec__new_1(l_keyData);
+            var v_jreturn_N66726: Int64 = DESKeySpec__new_1(l_keyData);
+            if jexc != 0 {
+                break;
+            }
+            return v_jreturn_N66726;
         } else if jm_compareTo_2__hSS(l_tsUtil, l_algorithm, KeySpecFactory__uget_DESEDE(v_this)) == 0 {
-            return DESedeKeySpec__new_1(l_keyData);
+            var v_jreturn_N66691: Int64 = DESedeKeySpec__new_1(l_keyData);
+            if jexc != 0 {
+                break;
+            }
+            return v_jreturn_N66691;
         } else {
             jthrow(RuntimeException__new_0());
             if jexc != 0 {

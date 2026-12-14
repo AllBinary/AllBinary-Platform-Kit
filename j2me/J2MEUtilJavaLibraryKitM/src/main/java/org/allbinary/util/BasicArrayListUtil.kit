@@ -56,19 +56,19 @@ function BasicArrayListUtil__s_getInstance_0(): Int64 {
     BasicArrayListUtil__clinit();
     return BasicArrayListUtil__sget_instance();
 }
-function BasicArrayListUtil__m_getRandom_1__pO(v_this: Int64, p_list: Int64): Int64 {
+function BasicArrayListUtil__m_getRandom_1__pO__xBasicArrayList(v_this: Int64, p_list: Int64): Int64 {
     var l_list: Int64 = p_list;
-    var l_i_random: Int64 = jm_getRandomIndex_1__hO(v_this, l_list);
+    var l_i_random: Int64 = jm_getRandomIndex_1__hO__xBasicArrayList(v_this, l_list);
     if jexc != 0 {
         return 0;
     }
     return jr_aget(jgetf_objectArray(l_list), l_i_random);
 }
-function BasicArrayListUtil__m_getRandomIndex_1__pO(v_this: Int64, p_list: Int64): Int64 {
+function BasicArrayListUtil__m_getRandomIndex_1__pO__xBasicArrayList(v_this: Int64, p_list: Int64): Int64 {
     var l_list: Int64 = p_list;
     return jm_getAbsoluteNextInt_1__hI(BasicArrayListUtil__uget_myRandomFactory(v_this), jm_size_0(l_list));
 }
-function BasicArrayListUtil__m_reverse_1__pO(v_this: Int64, p_list: Int64): Int64 {
+function BasicArrayListUtil__m_reverse_1__pO__xBasicArrayList(v_this: Int64, p_list: Int64): Int64 {
     var l_list: Int64 = p_list;
     var l_lastMinusOneIndex: Int64 = ji(jm_size_0(l_list) - 2);
     if jexc != 0 {
@@ -79,12 +79,12 @@ function BasicArrayListUtil__m_reverse_1__pO(v_this: Int64, p_list: Int64): Int6
     var l_secondSwapIndex: Int64 = 0;
     {
         var l_index: Int64 = 0;
-        var v_jfirst_N68114: Bool = true;
+        var v_jfirst_N67362: Bool = true;
         while true {
-            if !v_jfirst_N68114 {
+            if !v_jfirst_N67362 {
                 l_index = ji(l_index + 1);
             }
-            v_jfirst_N68114 = false;
+            v_jfirst_N67362 = false;
             if !jk_le(l_index, l_size) {
                 break;
             }
@@ -93,11 +93,11 @@ function BasicArrayListUtil__m_reverse_1__pO(v_this: Int64, p_list: Int64): Int6
             if jexc != 0 {
                 break;
             }
-            jm_addAt_2__hIU(l_list, l_index, jm_removeAt_1__hI(l_list, l_secondSwapIndex));
+            jm_addAt_2__hIU__xint_Any(l_list, l_index, jm_removeAt_1__hI(l_list, l_secondSwapIndex));
             if jexc != 0 {
                 break;
             }
-            jm_addAt_2__hIO(l_list, ji(l_secondSwapIndex + 1), l_temp);
+            jm_addAt_2__hIO__xint_Any(l_list, ji(l_secondSwapIndex + 1), l_temp);
             if jexc != 0 {
                 break;
             }
@@ -108,7 +108,7 @@ function BasicArrayListUtil__m_reverse_1__pO(v_this: Int64, p_list: Int64): Int6
     }
     return 0;
 }
-function BasicArrayListUtil__m_log_1__pO(v_this: Int64, p_list: Int64): Int64 {
+function BasicArrayListUtil__m_log_1__pO__xBasicArrayList(v_this: Int64, p_list: Int64): Int64 {
     var l_list: Int64 = p_list;
     var l_S_LABEL: Int64 = jr_str(jr_lit(" s: "));
     var l_size: Int64 = jm_size_0(l_list);
@@ -129,12 +129,12 @@ function BasicArrayListUtil__m_log_1__pO(v_this: Int64, p_list: Int64): Int64 {
     }
     {
         var l_index: Int64 = ji(l_size - 1);
-        var v_jfirst_N68640: Bool = true;
+        var v_jfirst_N67888: Bool = true;
         while true {
-            if !v_jfirst_N68640 {
+            if !v_jfirst_N67888 {
                 l_index = ji(l_index - 1);
             }
-            v_jfirst_N68640 = false;
+            v_jfirst_N67888 = false;
             if !jk_ge(l_index, 0) {
                 break;
             }
@@ -207,7 +207,7 @@ function BasicArrayListUtil__s_main_1__pA(p_args: Int64): Int64 {
     if jexc != 0 {
         return 0;
     }
-    jm_reverse_1__hO(BasicArrayListUtil__s_getInstance_0(), l_list);
+    jm_reverse_1__hO__xBasicArrayList(BasicArrayListUtil__s_getInstance_0(), l_list);
     if jexc != 0 {
         return 0;
     }

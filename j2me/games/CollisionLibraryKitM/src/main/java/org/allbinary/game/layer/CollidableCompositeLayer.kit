@@ -49,7 +49,7 @@ function CollidableCompositeLayer__init_4(v_this: Int64, p_name: Int64, p_layerI
     }
     CollidableCompositeLayer__initFields(v_this);
     if l_collidableBaseBehaviorFactory != CollidableNeverCollideBehaviorFactory__s_getInstance_0() {
-        jm_setCollidableInferface_1__hU(v_this, jm_createBehavior_0(l_collidableBaseBehaviorFactory));
+        jm_setCollidableInferface_1__hU__xCollidableBaseBehavior(v_this, jm_createBehavior_0(l_collidableBaseBehaviorFactory));
         if jexc != 0 {
             return 0;
         }
@@ -75,7 +75,7 @@ function CollidableCompositeLayer__m_getArtificialIntelligenceInterface_0(v_this
 function CollidableCompositeLayer__m_getCollidableInferface_0(v_this: Int64): Int64 {
     return CollidableCompositeLayer__uget_collidableInferface(v_this);
 }
-function CollidableCompositeLayer__m_setCollidableInferface_1__pO(v_this: Int64, p_collidableInferface: Int64): Int64 {
+function CollidableCompositeLayer__m_setCollidableInferface_1__pO__xCollidableBaseBehavior(v_this: Int64, p_collidableInferface: Int64): Int64 {
     var l_collidableInferface: Int64 = p_collidableInferface;
     CollidableCompositeLayer__uset_collidableInferface(v_this, l_collidableInferface);
     return 0;
@@ -83,13 +83,13 @@ function CollidableCompositeLayer__m_setCollidableInferface_1__pO(v_this: Int64,
 function CollidableCompositeLayer__m_implmentsCollidableInterface_0(v_this: Int64): Int64 {
     return 1;
 }
-function CollidableCompositeLayer__m_toStringAppend_1__pO(v_this: Int64, p_stringBuffer: Int64): Int64 {
+function CollidableCompositeLayer__m_toStringAppend_1__pO__xStringMaker(v_this: Int64, p_stringBuffer: Int64): Int64 {
     var l_stringBuffer: Int64 = p_stringBuffer;
     var l_commonSeps: Int64 = CommonSeps__s_getInstance_0();
     if jexc != 0 {
         return 0;
     }
-    AllBinaryGameLayer__m_toStringAppend_1__hO(v_this, l_stringBuffer);
+    AllBinaryGameLayer__m_toStringAppend_1__hO__xStringMaker(v_this, l_stringBuffer);
     if jexc != 0 {
         return 0;
     }
@@ -108,7 +108,7 @@ function CollidableCompositeLayer__m_toString_0(v_this: Int64): Int64 {
     if jexc != 0 {
         return 0;
     }
-    jm_toStringAppend_1__hO(v_this, l_stringBuffer);
+    jm_toStringAppend_1__hO__xStringMaker(v_this, l_stringBuffer);
     if jexc != 0 {
         return 0;
     }

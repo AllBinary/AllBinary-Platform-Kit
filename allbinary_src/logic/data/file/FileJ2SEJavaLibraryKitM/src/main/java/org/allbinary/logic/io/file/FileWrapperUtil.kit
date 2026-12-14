@@ -38,12 +38,12 @@ function FileWrapperUtil__s_wrapFiles_1__pA(p_files: Int64): Int64 {
         }
         {
             var l_index: Int64 = ji(jr_alen(l_files) - 1);
-            var v_jfirst_N67319: Bool = true;
+            var v_jfirst_N66317: Bool = true;
             while true {
-                if !v_jfirst_N67319 {
+                if !v_jfirst_N66317 {
                     l_index = ji(l_index - 1);
                 }
-                v_jfirst_N67319 = false;
+                v_jfirst_N66317 = false;
                 if !jk_ge(l_index, 0) {
                     break;
                 }
@@ -56,7 +56,11 @@ function FileWrapperUtil__s_wrapFiles_1__pA(p_files: Int64): Int64 {
         if jexc != 0 {
             break;
         }
-        return l_abFileArray;
+        var v_jreturn_N66484: Int64 = l_abFileArray;
+        if jexc != 0 {
+            break;
+        }
+        return v_jreturn_N66484;
     }
     if jexc != 0 && jr_catch(jcid_Exception) {
         var l_e: Int64 = jexc;
@@ -76,7 +80,11 @@ function FileWrapperUtil__s_wrapFile_1__pO(p_file: Int64): Int64 {
     FileWrapperUtil__clinit();
     var l_file: Int64 = p_file;
     while true {
-        return AbFile__new_1(l_file);
+        var v_jreturn_N66676: Int64 = AbFile__new_1(l_file);
+        if jexc != 0 {
+            break;
+        }
+        return v_jreturn_N66676;
     }
     if jexc != 0 && jr_catch(jcid_Exception) {
         var l_e: Int64 = jexc;

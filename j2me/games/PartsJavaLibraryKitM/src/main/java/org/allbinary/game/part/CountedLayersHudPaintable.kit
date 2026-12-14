@@ -59,7 +59,7 @@ function CountedLayersHudPaintable__new_5(p_partInterfaceArray: Int64, p_dropSiz
     }
     return v_this;
 }
-function CountedLayersHudPaintable__m_updateMeasurement_1__pO(v_this: Int64, p_graphics: Int64): Int64 {
+function CountedLayersHudPaintable__m_updateMeasurement_1__pO__xGraphics(v_this: Int64, p_graphics: Int64): Int64 {
     var l_graphics: Int64 = p_graphics;
     var l_font: Int64 = jm_getFont_0(l_graphics);
     if jexc != 0 {
@@ -85,9 +85,9 @@ function CountedLayersHudPaintable__m_updateMeasurement_1__pO(v_this: Int64, p_g
     }
     return 0;
 }
-function CountedLayersHudPaintable__m_paint_1__pO(v_this: Int64, p_graphics: Int64): Int64 {
+function CountedLayersHudPaintable__m_paint_1__pO__xGraphics(v_this: Int64, p_graphics: Int64): Int64 {
     var l_graphics: Int64 = p_graphics;
-    jm_process_1__hO(CountedLayersHudPaintable__uget_myFontProcessor(v_this), l_graphics);
+    jm_process_1__hO__xGraphics(CountedLayersHudPaintable__uget_myFontProcessor(v_this), l_graphics);
     if jexc != 0 {
         return 0;
     }
@@ -105,12 +105,12 @@ function CountedLayersHudPaintable__m_paint_1__pO(v_this: Int64, p_graphics: Int
     var l_charArray: Int64 = 0;
     {
         var l_index: Int64 = CountedLayersHudPaintable__uget_startIndex(v_this);
-        var v_jfirst_N73070: Bool = true;
+        var v_jfirst_N74799: Bool = true;
         while true {
-            if !v_jfirst_N73070 {
+            if !v_jfirst_N74799 {
                 l_index = ji(l_index + 1);
             }
-            v_jfirst_N73070 = false;
+            v_jfirst_N74799 = false;
             if !(l_index < l_size) {
                 break;
             }
@@ -132,7 +132,7 @@ function CountedLayersHudPaintable__m_paint_1__pO(v_this: Int64, p_graphics: Int
                 if jexc != 0 {
                     break;
                 }
-                jm_paint_1__hO(l_layerInterface, l_graphics);
+                jm_paint_1__hO__xGraphics(l_layerInterface, l_graphics);
                 if jexc != 0 {
                     break;
                 }
@@ -140,7 +140,7 @@ function CountedLayersHudPaintable__m_paint_1__pO(v_this: Int64, p_graphics: Int
                 if jexc != 0 {
                     break;
                 }
-                jm_paint_1__hO(l_countedLayerInterfaceFactory, l_graphics);
+                jm_paint_1__hO__xGraphics(l_countedLayerInterfaceFactory, l_graphics);
                 if jexc != 0 {
                     break;
                 }
@@ -148,7 +148,7 @@ function CountedLayersHudPaintable__m_paint_1__pO(v_this: Int64, p_graphics: Int
                 if jexc != 0 {
                     break;
                 }
-                jm_drawChars_6__hAIIIII(l_graphics, l_charArray, 0, jr_alen(l_charArray), ji(l_widthEdge - jm_getXOffset_0(l_countedLayerInterfaceFactory)), l_y, 0);
+                jm_drawChars_6__hAIIIII__xcharA_int_int_int_int_int(l_graphics, l_charArray, 0, jr_alen(l_charArray), ji(l_widthEdge - jm_getXOffset_0(l_countedLayerInterfaceFactory)), l_y, 0);
                 if jexc != 0 {
                     break;
                 }
@@ -171,7 +171,7 @@ function CountedLayersHudPaintable__m_paint_1__pO(v_this: Int64, p_graphics: Int
     }
     return 0;
 }
-function CountedLayersHudPaintable__m_paintThreed_1__pO(v_this: Int64, p_graphics: Int64): Int64 {
+function CountedLayersHudPaintable__m_paintThreed_1__pO__xGraphics(v_this: Int64, p_graphics: Int64): Int64 {
     var l_graphics: Int64 = p_graphics;
     return 0;
 }

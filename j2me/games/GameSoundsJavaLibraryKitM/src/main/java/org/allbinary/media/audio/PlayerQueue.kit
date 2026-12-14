@@ -51,11 +51,11 @@ function PlayerQueue__new_1(p_max: Int64): Int64 {
     }
     return v_this;
 }
-function PlayerQueue__m_add_1__pO(v_this: Int64, p_sound: Int64): Int64 {
+function PlayerQueue__m_add_1__pO__xSound(v_this: Int64, p_sound: Int64): Int64 {
     var l_sound: Int64 = p_sound;
     while true {
-        if jt(jnot(jm_contains_1__hO(PlayerQueue__uget_list(v_this), l_sound))) {
-            jm_add_1__hO(PlayerQueue__uget_list(v_this), l_sound);
+        if jt(jnot(jm_contains_1__hO__xSound(PlayerQueue__uget_list(v_this), l_sound))) {
+            jm_add_1__hO__xSound(PlayerQueue__uget_list(v_this), l_sound);
             if jexc != 0 {
                 break;
             }
@@ -104,7 +104,11 @@ function PlayerQueue__m_process_0(v_this: Int64): Int64 {
             }
             l_played = 1;
         }
-        return l_played;
+        var v_jreturn_N67701: Int64 = l_played;
+        if jexc != 0 {
+            break;
+        }
+        return v_jreturn_N67701;
     }
     if jexc != 0 && jr_catch(jcid_Exception) {
         var l_e: Int64 = jexc;

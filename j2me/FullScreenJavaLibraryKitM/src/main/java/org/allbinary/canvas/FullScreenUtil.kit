@@ -43,7 +43,7 @@ function FullScreenUtil__s_getInstance_0(): Int64 {
     FullScreenUtil__clinit();
     return FullScreenUtil__sget_instance();
 }
-function FullScreenUtil__m_initOnRun_2__pOO(v_this: Int64, p_fullScreenInterface: Int64, p_commandListener: Int64): Int64 {
+function FullScreenUtil__m_initOnRun_2__pOO__xCanvas_CommandListener(v_this: Int64, p_fullScreenInterface: Int64, p_commandListener: Int64): Int64 {
     var l_fullScreenInterface: Int64 = p_fullScreenInterface;
     var l_commandListener: Int64 = p_commandListener;
     jm_waitOnNotify_1__hI(l_fullScreenInterface, 0);
@@ -51,14 +51,14 @@ function FullScreenUtil__m_initOnRun_2__pOO(v_this: Int64, p_fullScreenInterface
         return 0;
     }
     if l_commandListener != 0 {
-        jm_init_1__hO(v_this, l_fullScreenInterface);
+        jm_init_1__hO__xCanvas(v_this, l_fullScreenInterface);
         if jexc != 0 {
             return 0;
         }
     }
     return 0;
 }
-function FullScreenUtil__m_init_1__pO(v_this: Int64, p_fullScreenInterface: Int64): Int64 {
+function FullScreenUtil__m_init_1__pO__xCanvas(v_this: Int64, p_fullScreenInterface: Int64): Int64 {
     var l_fullScreenInterface: Int64 = p_fullScreenInterface;
     var l_mainFeatureFactory: Int64 = MainFeatureFactory__s_getInstance_0();
     if jexc != 0 {
@@ -96,8 +96,8 @@ function FullScreenUtil__m_isScreenChange_1__pZ(v_this: Int64, p_isFullScreen: I
     }
     return 0;
 }
-function FullScreenUtil__m_isScreenChangeCanvas_1__pO(v_this: Int64, p_fullScreenInterface: Int64): Int64 {
+function FullScreenUtil__m_isScreenChangeCanvas_1__pO__xCanvas(v_this: Int64, p_fullScreenInterface: Int64): Int64 {
     var l_fullScreenInterface: Int64 = p_fullScreenInterface;
-    return jm_isScreenChange_1__hZ(v_this, jm_isFullScreenMode_0(l_fullScreenInterface));
+    return jm_isScreenChange_1__hU(v_this, jm_isFullScreenMode_0(l_fullScreenInterface));
 }
 

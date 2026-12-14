@@ -49,13 +49,13 @@ function GamePerformanceInitUpdatePaintable__new_0(): Int64 {
     }
     return v_this;
 }
-function GamePerformanceInitUpdatePaintable__m_updateMeasurement_1__pO(v_this: Int64, p_graphics: Int64): Int64 {
+function GamePerformanceInitUpdatePaintable__m_updateMeasurement_1__pO__xGraphics(v_this: Int64, p_graphics: Int64): Int64 {
     var l_graphics: Int64 = p_graphics;
     var l_font: Int64 = jm_getFont_0(l_graphics);
     if jexc != 0 {
         return 0;
     }
-    GamePerformanceInitUpdatePaintable__uset_defaultStringWidth(v_this, MyFontProcessor__s_defaultStringWidth_2__hOI(l_font, 2));
+    GamePerformanceInitUpdatePaintable__uset_defaultStringWidth(v_this, MyFontProcessor__s_defaultStringWidth_2__hOI__xFont_int(l_font, 2));
     if jexc != 0 {
         return 0;
     }
@@ -75,9 +75,9 @@ function GamePerformanceInitUpdatePaintable__m_update_0(v_this: Int64): Int64 {
     }
     return 0;
 }
-function GamePerformanceInitUpdatePaintable__m_paint_1__pO(v_this: Int64, p_graphics: Int64): Int64 {
+function GamePerformanceInitUpdatePaintable__m_paint_1__pO__xGraphics(v_this: Int64, p_graphics: Int64): Int64 {
     var l_graphics: Int64 = p_graphics;
-    jm_process_1__hO(GamePerformanceInitUpdatePaintable__uget_myFontProcessor(v_this), l_graphics);
+    jm_process_1__hO__xGraphics(GamePerformanceInitUpdatePaintable__uget_myFontProcessor(v_this), l_graphics);
     if jexc != 0 {
         return 0;
     }
@@ -92,12 +92,12 @@ function GamePerformanceInitUpdatePaintable__m_paint_1__pO(v_this: Int64, p_grap
     var l_size: Int64 = ji(jr_alen(GamePerformanceInitUpdatePaintable__uget_baseRefreshHelperCharArray(v_this)) - 2);
     {
         var l_index: Int64 = l_size;
-        var v_jfirst_N71240: Bool = true;
+        var v_jfirst_N70362: Bool = true;
         while true {
-            if !v_jfirst_N71240 {
+            if !v_jfirst_N70362 {
                 l_index = ji(l_index - 2);
             }
-            v_jfirst_N71240 = false;
+            v_jfirst_N70362 = false;
             if !jk_ge(l_index, 0) {
                 break;
             }
@@ -111,11 +111,11 @@ function GamePerformanceInitUpdatePaintable__m_paint_1__pO(v_this: Int64, p_grap
             }
             l_size2 = jr_alen(l_charArray);
             l_size3 = jr_alen(l_charArray2);
-            jm_drawChars_6__hAIIIII(l_graphics, l_charArray, 0, l_size2, 0, jr_aget(GamePerformanceInitUpdatePaintable__uget_yArray(v_this), l_index), 0);
+            jm_drawChars_6__hAIIIII__xcharA_int_int_int_int_int(l_graphics, l_charArray, 0, l_size2, 0, jr_aget(GamePerformanceInitUpdatePaintable__uget_yArray(v_this), l_index), 0);
             if jexc != 0 {
                 break;
             }
-            jm_drawChars_6__hAIIIII(l_graphics, l_charArray2, 0, l_size3, ji(l_size2 * GamePerformanceInitUpdatePaintable__uget_defaultStringWidth(v_this)), jr_aget(GamePerformanceInitUpdatePaintable__uget_yArray(v_this), ji(l_index + 1)), 0);
+            jm_drawChars_6__hAIIIII__xcharA_int_int_int_int_int(l_graphics, l_charArray2, 0, l_size3, ji(l_size2 * GamePerformanceInitUpdatePaintable__uget_defaultStringWidth(v_this)), jr_aget(GamePerformanceInitUpdatePaintable__uget_yArray(v_this), ji(l_index + 1)), 0);
             if jexc != 0 {
                 break;
             }

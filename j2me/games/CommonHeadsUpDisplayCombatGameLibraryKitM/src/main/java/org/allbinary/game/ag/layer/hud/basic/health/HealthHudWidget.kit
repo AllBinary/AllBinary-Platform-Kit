@@ -85,12 +85,12 @@ function HealthHudWidget__m_update_0(v_this: Int64): Int64 {
     if HealthHudWidget__uget_xArray(v_this) != 0 {
         {
             var l_index: Int64 = 0;
-            var v_jfirst_N70183: Bool = true;
+            var v_jfirst_N69592: Bool = true;
             while true {
-                if !v_jfirst_N70183 {
+                if !v_jfirst_N69592 {
                     l_index = ji(l_index + 1);
                 }
-                v_jfirst_N70183 = false;
+                v_jfirst_N69592 = false;
                 if !(l_index < jr_alen(HealthHudWidget__uget_xArray(v_this))) {
                     break;
                 }
@@ -136,25 +136,25 @@ function HealthHudWidget__m_onHealthChange_0(v_this: Int64): Int64 {
     }
     return 0;
 }
-function HealthHudWidget__m_paint_1__pO(v_this: Int64, p_graphics: Int64): Int64 {
+function HealthHudWidget__m_paint_1__pO__xGraphics(v_this: Int64, p_graphics: Int64): Int64 {
     var l_graphics: Int64 = p_graphics;
-    jm_process_1__hO(HealthHudWidget__uget_myFontProcessor(v_this), l_graphics);
+    jm_process_1__hO__xGraphics(HealthHudWidget__uget_myFontProcessor(v_this), l_graphics);
     if jexc != 0 {
         return 0;
     }
     {
         var l_index: Int64 = 0;
-        var v_jfirst_N71174: Bool = true;
+        var v_jfirst_N70583: Bool = true;
         while true {
-            if !v_jfirst_N71174 {
+            if !v_jfirst_N70583 {
                 l_index = ji(l_index + 1);
             }
-            v_jfirst_N71174 = false;
+            v_jfirst_N70583 = false;
             if !(l_index < HealthHudWidget__uget_max(v_this)) {
                 break;
             }
             if jt(jm_isTime_1__hL(HealthHudWidget__uget_timeDelayHelper(v_this), jgetf_startTime(HealthHudWidget__uget_gameTickTimeDelayHelper(v_this)))) {
-                jm_paintXY_3__hOII(HealthHudWidget__uget_animationInterface(v_this), l_graphics, jr_aget(HealthHudWidget__uget_xArray(v_this), l_index), jm_getY_0(v_this));
+                jm_paintXY_3__hOII__xGraphics_int_int(HealthHudWidget__uget_animationInterface(v_this), l_graphics, jr_aget(HealthHudWidget__uget_xArray(v_this), l_index), jm_getY_0(v_this));
                 if jexc != 0 {
                     break;
                 }
@@ -166,7 +166,7 @@ function HealthHudWidget__m_paint_1__pO(v_this: Int64, p_graphics: Int64): Int64
     }
     return 0;
 }
-function HealthHudWidget__m_paintThreed_1__pO(v_this: Int64, p_graphics: Int64): Int64 {
+function HealthHudWidget__m_paintThreed_1__pO__xGraphics(v_this: Int64, p_graphics: Int64): Int64 {
     var l_graphics: Int64 = p_graphics;
     return 0;
 }

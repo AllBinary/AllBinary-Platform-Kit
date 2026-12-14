@@ -30,23 +30,23 @@ function KeyPressesAI__init_3(v_this: Int64, p_hashtable: Int64, p_ownerLayerInt
     if jexc != 0 {
         return 0;
     }
-    var l_objectArray: Int64 = jm_getKeysAsArray_1__hO(HashtableUtil__s_getInstance_0(), l_hashtable);
+    var l_objectArray: Int64 = jm_getKeysAsArray_1__hO__xABHashtable(HashtableUtil__s_getInstance_0(), l_hashtable);
     if jexc != 0 {
         return 0;
     }
     var l_size: Int64 = jr_alen(l_objectArray);
     {
         var l_index: Int64 = 0;
-        var v_jfirst_N71134: Bool = true;
+        var v_jfirst_N72327: Bool = true;
         while true {
-            if !v_jfirst_N71134 {
+            if !v_jfirst_N72327 {
                 l_index = ji(l_index + 1);
             }
-            v_jfirst_N71134 = false;
+            v_jfirst_N72327 = false;
             if !(l_index < l_size) {
                 break;
             }
-            jr_aset(KeyPressesAI__uget_keys(v_this), l_index, jm_get_1__hO(l_hashtable, jr_aget(l_objectArray, l_index)));
+            jr_aset(KeyPressesAI__uget_keys(v_this), l_index, jm_get_1__hO__xAny(l_hashtable, jr_aget(l_objectArray, l_index)));
             if jexc != 0 {
                 break;
             }
@@ -66,21 +66,21 @@ function KeyPressesAI__new_3(p_hashtable: Int64, p_ownerLayerInterface: Int64, p
     }
     return v_this;
 }
-function KeyPressesAI__m_processAI_1__pO(v_this: Int64, p_allBinaryLayerManager: Int64): Int64 {
+function KeyPressesAI__m_processAI_1__pO__xAllBinaryLayerManager(v_this: Int64, p_allBinaryLayerManager: Int64): Int64 {
     var l_allBinaryLayerManager: Int64 = p_allBinaryLayerManager;
     if jt(KeyPressesAI__uget_on(v_this)) {
         {
             var l_index: Int64 = 0;
-            var v_jfirst_N71417: Bool = true;
+            var v_jfirst_N72610: Bool = true;
             while true {
-                if !v_jfirst_N71417 {
+                if !v_jfirst_N72610 {
                     l_index = ji(l_index + 1);
                 }
-                v_jfirst_N71417 = false;
+                v_jfirst_N72610 = false;
                 if !(l_index < jr_alen(KeyPressesAI__uget_keys(v_this))) {
                     break;
                 }
-                BasicAI__m_processKeyAI_1__hI(v_this, jm_intValue_0(jr_aget(KeyPressesAI__uget_keys(v_this), l_index)));
+                BasicAI__m_processKeyAI_1__hU(v_this, jm_intValue_0(jr_aget(KeyPressesAI__uget_keys(v_this), l_index)));
                 if jexc != 0 {
                     break;
                 }

@@ -120,7 +120,7 @@ function InputMappingHelpPaintable__new_3(p_gameInputMappingArray: Int64, p_back
     }
     return v_this;
 }
-function InputMappingHelpPaintable__m_updateMeasurement_1__pO(v_this: Int64, p_graphics: Int64): Int64 {
+function InputMappingHelpPaintable__m_updateMeasurement_1__pO__xGraphics(v_this: Int64, p_graphics: Int64): Int64 {
     var l_graphics: Int64 = p_graphics;
     var l_font: Int64 = jm_getFont_0(l_graphics);
     if jexc != 0 {
@@ -171,12 +171,12 @@ function InputMappingHelpPaintable__m_updateMeasurement_1__pO(v_this: Int64, p_g
     var l_size2: Int64 = 0;
     {
         var l_index: Int64 = 0;
-        var v_jfirst_N73813: Bool = true;
+        var v_jfirst_N72412: Bool = true;
         while true {
-            if !v_jfirst_N73813 {
+            if !v_jfirst_N72412 {
                 l_index = ji(l_index + 1);
             }
-            v_jfirst_N73813 = false;
+            v_jfirst_N72412 = false;
             if !(l_index < l_size) {
                 break;
             }
@@ -184,7 +184,7 @@ function InputMappingHelpPaintable__m_updateMeasurement_1__pO(v_this: Int64, p_g
             if jexc != 0 {
                 break;
             }
-            l_keyMappings = jm_get_1__hO(v_this, l_list);
+            l_keyMappings = jm_get_1__hO__xBasicArrayList(v_this, l_list);
             if jexc != 0 {
                 break;
             }
@@ -230,12 +230,12 @@ function InputMappingHelpPaintable__m_updateMeasurement_1__pO(v_this: Int64, p_g
             }
             {
                 var l_index2: Int64 = 0;
-                var v_jfirst_N74608: Bool = true;
+                var v_jfirst_N73207: Bool = true;
                 while true {
-                    if !v_jfirst_N74608 {
+                    if !v_jfirst_N73207 {
                         l_index2 = ji(l_index2 + 1);
                     }
-                    v_jfirst_N74608 = false;
+                    v_jfirst_N73207 = false;
                     if !(l_index2 < l_size2) {
                         break;
                     }
@@ -288,20 +288,20 @@ function InputMappingHelpPaintable__m_updateMeasurement_1__pO(v_this: Int64, p_g
         return 0;
     }
     InputMappingHelpPaintable__uset_updateMyFontProperties(v_this, l_updateMyFontProperties);
-    HelpPaintable__m_updateMeasurement_1__hO(v_this, l_graphics);
+    HelpPaintable__m_updateMeasurement_1__hO__xGraphics(v_this, l_graphics);
     if jexc != 0 {
         return 0;
     }
     return 0;
 }
-function InputMappingHelpPaintable__m_update_2__pOO(v_this: Int64, p_selectedGameKey: Int64, p_selectedInput: Int64): Int64 {
+function InputMappingHelpPaintable__m_update_2__pOO__xGameKey_Input(v_this: Int64, p_selectedGameKey: Int64, p_selectedInput: Int64): Int64 {
     var l_selectedGameKey: Int64 = p_selectedGameKey;
     var l_selectedInput: Int64 = p_selectedInput;
     var l_stringMaker: Int64 = StringMaker__new_0();
     if jexc != 0 {
         return 0;
     }
-    jm_putF_3__hSOS(InputMappingHelpPaintable__uget_logUtil(v_this), jm_toString_0(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(l_stringMaker, jgetf_START_LABEL(CommonLabels__s_getInstance_0())), jr_str(jr_lit("selected GameKey: "))), jm_toString_1__hO(InputMappingHelpPaintable__uget_stringUtil(v_this), l_selectedGameKey)), jr_str(jr_lit(" Input: "))), jm_toString_1__hO(InputMappingHelpPaintable__uget_stringUtil(v_this), l_selectedInput))), v_this, jgetf_UPDATE(InputMappingHelpPaintable__uget_commonStrings(v_this)));
+    jm_putF_3__hSOS(InputMappingHelpPaintable__uget_logUtil(v_this), jm_toString_0(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(l_stringMaker, jgetf_START_LABEL(CommonLabels__s_getInstance_0())), jr_str(jr_lit("selected GameKey: "))), jm_toString_1__hO__xGameKey(InputMappingHelpPaintable__uget_stringUtil(v_this), l_selectedGameKey)), jr_str(jr_lit(" Input: "))), jm_toString_1__hO__xInput(InputMappingHelpPaintable__uget_stringUtil(v_this), l_selectedInput))), v_this, jgetf_UPDATE(InputMappingHelpPaintable__uget_commonStrings(v_this)));
     if jexc != 0 {
         return 0;
     }
@@ -331,12 +331,12 @@ function InputMappingHelpPaintable__m_update_2__pOO(v_this: Int64, p_selectedGam
     var l_list: Int64 = 0;
     {
         var l_index: Int64 = 0;
-        var v_jfirst_N76295: Bool = true;
+        var v_jfirst_N74894: Bool = true;
         while true {
-            if !v_jfirst_N76295 {
+            if !v_jfirst_N74894 {
                 l_index = ji(l_index + 1);
             }
-            v_jfirst_N76295 = false;
+            v_jfirst_N74894 = false;
             if !(l_index < l_size) {
                 break;
             }
@@ -348,7 +348,7 @@ function InputMappingHelpPaintable__m_update_2__pOO(v_this: Int64, p_selectedGam
             if jexc != 0 {
                 break;
             }
-            l_list = jm_getMappedInput_1__hO(jm_getInputMapping_0(l_gameKeyMapping), l_gameKey);
+            l_list = jm_getMappedInput_1__hO__xGameKey(jm_getInputMapping_0(l_gameKeyMapping), l_gameKey);
             if jexc != 0 {
                 break;
             }
@@ -362,12 +362,12 @@ function InputMappingHelpPaintable__m_update_2__pOO(v_this: Int64, p_selectedGam
             }
             {
                 var l_index2: Int64 = 0;
-                var v_jfirst_N76523: Bool = true;
+                var v_jfirst_N75122: Bool = true;
                 while true {
-                    if !v_jfirst_N76523 {
+                    if !v_jfirst_N75122 {
                         l_index2 = ji(l_index2 + 1);
                     }
-                    v_jfirst_N76523 = false;
+                    v_jfirst_N75122 = false;
                     if !(l_index2 < l_size2) {
                         break;
                     }
@@ -385,7 +385,7 @@ function InputMappingHelpPaintable__m_update_2__pOO(v_this: Int64, p_selectedGam
                 if jexc != 0 {
                     break;
                 }
-                jm_putF_3__hSOS(InputMappingHelpPaintable__uget_logUtil(v_this), jm_toString_0(jm_append_1__hS(jm_append_1__hS(l_stringMaker, jr_str(jr_lit("Found: selected GameKey: "))), jm_toString_1__hO(InputMappingHelpPaintable__uget_stringUtil(v_this), l_selectedGameKey))), v_this, jgetf_UPDATE(InputMappingHelpPaintable__uget_commonStrings(v_this)));
+                jm_putF_3__hSOS(InputMappingHelpPaintable__uget_logUtil(v_this), jm_toString_0(jm_append_1__hS(jm_append_1__hS(l_stringMaker, jr_str(jr_lit("Found: selected GameKey: "))), jm_toString_1__hO__xGameKey(InputMappingHelpPaintable__uget_stringUtil(v_this), l_selectedGameKey))), v_this, jgetf_UPDATE(InputMappingHelpPaintable__uget_commonStrings(v_this)));
                 if jexc != 0 {
                     break;
                 }
@@ -393,7 +393,7 @@ function InputMappingHelpPaintable__m_update_2__pOO(v_this: Int64, p_selectedGam
                 if jexc != 0 {
                     break;
                 }
-                var l_indexOfSelectedInput: Int64 = jm_indexOf_1__hO(l_list, l_selectedInput);
+                var l_indexOfSelectedInput: Int64 = jm_indexOf_1__hO__xInput(l_list, l_selectedInput);
                 if jexc != 0 {
                     break;
                 }
@@ -402,7 +402,7 @@ function InputMappingHelpPaintable__m_update_2__pOO(v_this: Int64, p_selectedGam
                     if jexc != 0 {
                         break;
                     }
-                    jm_putF_3__hSOS(InputMappingHelpPaintable__uget_logUtil(v_this), jm_toString_0(jm_append_1__hS(jm_append_1__hS(l_stringMaker, jr_str(jr_lit("Found: selected Input: "))), jm_toString_1__hO(InputMappingHelpPaintable__uget_stringUtil(v_this), l_selectedInput))), v_this, jgetf_UPDATE(InputMappingHelpPaintable__uget_commonStrings(v_this)));
+                    jm_putF_3__hSOS(InputMappingHelpPaintable__uget_logUtil(v_this), jm_toString_0(jm_append_1__hS(jm_append_1__hS(l_stringMaker, jr_str(jr_lit("Found: selected Input: "))), jm_toString_1__hO__xInput(InputMappingHelpPaintable__uget_stringUtil(v_this), l_selectedInput))), v_this, jgetf_UPDATE(InputMappingHelpPaintable__uget_commonStrings(v_this)));
                     if jexc != 0 {
                         break;
                     }
@@ -433,14 +433,14 @@ function InputMappingHelpPaintable__m_update_2__pOO(v_this: Int64, p_selectedGam
     InputMappingHelpPaintable__uset_keyMappingArray(v_this, l_keyMappingArray);
     InputMappingHelpPaintable__uset_actionBasicColor(v_this, l_actionBasicColor);
     InputMappingHelpPaintable__uset_inputBasicColorArray(v_this, l_inputBasicColorArray);
-    HelpPaintable__m_setInputInfoP_1__hA(v_this, l_keyInfo);
+    HelpPaintable__m_setInputInfoP_1__hA__xStringA(v_this, l_keyInfo);
     if jexc != 0 {
         return 0;
     }
     InputMappingHelpPaintable__uset_myFontProcessor(v_this, InputMappingHelpPaintable__uget_updateMyFontProcessor(v_this));
     return 0;
 }
-function InputMappingHelpPaintable__m_get_1__pO(v_this: Int64, p_keyList: Int64): Int64 {
+function InputMappingHelpPaintable__m_get_1__pO__xBasicArrayList(v_this: Int64, p_keyList: Int64): Int64 {
     var l_keyList: Int64 = p_keyList;
     var l_stringBuffer: Int64 = StringMaker__new_0();
     if jexc != 0 {
@@ -453,12 +453,12 @@ function InputMappingHelpPaintable__m_get_1__pO(v_this: Int64, p_keyList: Int64)
     }
     {
         var l_index: Int64 = 0;
-        var v_jfirst_N77712: Bool = true;
+        var v_jfirst_N76311: Bool = true;
         while true {
-            if !v_jfirst_N77712 {
+            if !v_jfirst_N76311 {
                 l_index = ji(l_index + 1);
             }
-            v_jfirst_N77712 = false;
+            v_jfirst_N76311 = false;
             if !(l_index < l_size) {
                 break;
             }
@@ -497,9 +497,9 @@ function InputMappingHelpPaintable__m_get_1__pO(v_this: Int64, p_keyList: Int64)
     }
     return jm_toString_0(l_stringBuffer);
 }
-function InputMappingHelpPaintable__m_paint_1__pO(v_this: Int64, p_graphics: Int64): Int64 {
+function InputMappingHelpPaintable__m_paint_1__pO__xGraphics(v_this: Int64, p_graphics: Int64): Int64 {
     var l_graphics: Int64 = p_graphics;
-    jm_process_1__hO(InputMappingHelpPaintable__uget_myFontProcessor(v_this), l_graphics);
+    jm_process_1__hO__xGraphics(InputMappingHelpPaintable__uget_myFontProcessor(v_this), l_graphics);
     if jexc != 0 {
         return 0;
     }
@@ -527,12 +527,12 @@ function InputMappingHelpPaintable__m_paint_1__pO(v_this: Int64, p_graphics: Int
     var l_beginWidth: Int64 = 0;
     {
         var l_index: Int64 = 0;
-        var v_jfirst_N78746: Bool = true;
+        var v_jfirst_N77345: Bool = true;
         while true {
-            if !v_jfirst_N78746 {
+            if !v_jfirst_N77345 {
                 l_index = ji(l_index + 1);
             }
-            v_jfirst_N78746 = false;
+            v_jfirst_N77345 = false;
             if !(l_index < l_size) {
                 break;
             }
@@ -568,12 +568,12 @@ function InputMappingHelpPaintable__m_paint_1__pO(v_this: Int64, p_graphics: Int
             }
             {
                 var l_index2: Int64 = 0;
-                var v_jfirst_N79208: Bool = true;
+                var v_jfirst_N77807: Bool = true;
                 while true {
-                    if !v_jfirst_N79208 {
+                    if !v_jfirst_N77807 {
                         l_index2 = ji(l_index2 + 1);
                     }
-                    v_jfirst_N79208 = false;
+                    v_jfirst_N77807 = false;
                     if !(l_index2 < l_size2) {
                         break;
                     }

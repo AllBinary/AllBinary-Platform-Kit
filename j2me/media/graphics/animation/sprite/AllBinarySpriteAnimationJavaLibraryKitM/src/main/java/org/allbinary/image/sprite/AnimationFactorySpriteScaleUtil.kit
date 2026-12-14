@@ -64,7 +64,7 @@ function AnimationFactorySpriteScaleUtil__s_getInstance_0(): Int64 {
     AnimationFactorySpriteScaleUtil__clinit();
     return AnimationFactorySpriteScaleUtil__sget_instance();
 }
-function AnimationFactorySpriteScaleUtil__m_createImage_5__pOIIII(v_this: Int64, p_image: Int64, p_width: Int64, p_height: Int64, p_scaleWidth: Int64, p_scaleHeight: Int64): Int64 {
+function AnimationFactorySpriteScaleUtil__m_createImage_5__pOIIII__xImage_int_int_int_int(v_this: Int64, p_image: Int64, p_width: Int64, p_height: Int64, p_scaleWidth: Int64, p_scaleHeight: Int64): Int64 {
     var l_image: Int64 = p_image;
     var l_width: Int64 = p_width;
     var l_height: Int64 = p_height;
@@ -80,16 +80,16 @@ function AnimationFactorySpriteScaleUtil__m_createImage_5__pOIIII(v_this: Int64,
         var l_scaleX: Int64 = jd2f(jd(jf(jd2f(jl2d(l_scaleWidth))) / jf(jd2f(jl2d(l_width)))));
         var l_scaleY: Int64 = jd2f(jd(jf(jd2f(jl2d(l_scaleHeight))) / jf(jd2f(jl2d(l_height)))));
         if jf(l_scaleX) == jf(jd(1.0)) && jf(l_scaleY) == jf(jd(1.0)) || (jf(l_scaleX) == jf(jd(0.0)) || jf(l_scaleY) == jf(jd(0.0))) {
-            l_scaledImage = jm_addImage_1__hO(AnimationFactorySpriteScaleUtil__uget_openGLUtil(v_this), l_image);
+            l_scaledImage = jm_addImage_1__hO__xImage(AnimationFactorySpriteScaleUtil__uget_openGLUtil(v_this), l_image);
             if jexc != 0 {
                 return 0;
             }
-            l_sprite = jm_createSprite_3__hOII(l_spriteFactory, l_scaledImage, l_width, l_height);
+            l_sprite = jm_createSprite_3__hOII__xImage_int_int(l_spriteFactory, l_scaledImage, l_width, l_height);
             if jexc != 0 {
                 return 0;
             }
         } else {
-            if jt(jm_isCustomScaling_1__hO(AnimationFactorySpriteScaleUtil__uget_openGLESImageExclusionUtil(v_this), l_image)) {
+            if jt(jm_isCustomScaling_1__hO__xImage(AnimationFactorySpriteScaleUtil__uget_openGLESImageExclusionUtil(v_this), l_image)) {
                 var l_width2: Int64 = jm_round_1__hD(AnimationFactorySpriteScaleUtil__uget_j2seMath(v_this), jd2f(jd(jf(jd2f(jl2d(l_scaleWidth))) - jf(jd(0.5)))));
                 if jexc != 0 {
                     return 0;
@@ -115,17 +115,17 @@ function AnimationFactorySpriteScaleUtil__m_createImage_5__pOIIII(v_this: Int64,
             if jexc != 0 {
                 return 0;
             }
-            l_sprite = jm_createSprite_3__hOII(l_spriteFactory, l_scaledImage, jr_d2i(jd2f(jd(jf(jd2f(jl2d(l_width))) * jf(l_scaleX)))), jr_d2i(jd2f(jd(jf(jd2f(jl2d(l_height))) * jf(l_scaleY)))));
+            l_sprite = jm_createSprite_3__hOII__xImage_int_int(l_spriteFactory, l_scaledImage, jr_d2i(jd2f(jd(jf(jd2f(jl2d(l_width))) * jf(l_scaleX)))), jr_d2i(jd2f(jd(jf(jd2f(jl2d(l_height))) * jf(l_scaleY)))));
             if jexc != 0 {
                 return 0;
             }
         }
     } else {
-        l_scaledImage = jm_addImage_1__hO(AnimationFactorySpriteScaleUtil__uget_openGLUtil(v_this), l_image);
+        l_scaledImage = jm_addImage_1__hO__xImage(AnimationFactorySpriteScaleUtil__uget_openGLUtil(v_this), l_image);
         if jexc != 0 {
             return 0;
         }
-        l_sprite = jm_createSprite_3__hOII(l_spriteFactory, l_scaledImage, l_width, l_height);
+        l_sprite = jm_createSprite_3__hOII__xImage_int_int(l_spriteFactory, l_scaledImage, l_width, l_height);
         if jexc != 0 {
             return 0;
         }

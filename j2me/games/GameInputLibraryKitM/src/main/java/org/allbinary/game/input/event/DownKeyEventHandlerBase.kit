@@ -56,10 +56,10 @@ function DownKeyEventHandlerBase__new_0(): Int64 {
     }
     return v_this;
 }
-function DownKeyEventHandlerBase__m_addListener_1__pO(v_this: Int64, p_playerGameInput: Int64): Int64 {
+function DownKeyEventHandlerBase__m_addListener_1__pO__xPlayerGameInput(v_this: Int64, p_playerGameInput: Int64): Int64 {
     var l_playerGameInput: Int64 = p_playerGameInput;
-    if jt(jnot(jm_contains_1__hO(DownKeyEventHandlerBase__uget_list(v_this), l_playerGameInput))) {
-        jm_add_1__hO(DownKeyEventHandlerBase__uget_list(v_this), l_playerGameInput);
+    if jt(jnot(jm_contains_1__hO__xPlayerGameInput(DownKeyEventHandlerBase__uget_list(v_this), l_playerGameInput))) {
+        jm_add_1__hO__xPlayerGameInput(DownKeyEventHandlerBase__uget_list(v_this), l_playerGameInput);
         if jexc != 0 {
             return 0;
         }
@@ -77,37 +77,37 @@ function DownKeyEventHandlerBase__m_removeAllListeners_0(v_this: Int64): Int64 {
     }
     return 0;
 }
-function DownKeyEventHandlerBase__m_removeListenerSingleThreaded_1__pO(v_this: Int64, p_eventListenerInterface: Int64): Int64 {
+function DownKeyEventHandlerBase__m_removeListenerSingleThreaded_1__pO__xEventListenerInterface(v_this: Int64, p_eventListenerInterface: Int64): Int64 {
     var l_eventListenerInterface: Int64 = p_eventListenerInterface;
-    jm_remove_1__hO(DownKeyEventHandlerBase__uget_list(v_this), l_eventListenerInterface);
+    jm_remove_1__hO__xEventListenerInterface(DownKeyEventHandlerBase__uget_list(v_this), l_eventListenerInterface);
     if jexc != 0 {
         return 0;
     }
-    BasicEventHandler__m_removeListenerSingleThreaded_1__hO(v_this, l_eventListenerInterface);
+    BasicEventHandler__m_removeListenerSingleThreaded_1__hO__xEventListenerInterface(v_this, l_eventListenerInterface);
     if jexc != 0 {
         return 0;
     }
     return 0;
 }
-function DownKeyEventHandlerBase__m_removeListener_1__pO(v_this: Int64, p_eventListenerInterface: Int64): Int64 {
+function DownKeyEventHandlerBase__m_removeListener_1__pO__xEventListenerInterface(v_this: Int64, p_eventListenerInterface: Int64): Int64 {
     var l_eventListenerInterface: Int64 = p_eventListenerInterface;
-    jm_remove_1__hO(DownKeyEventHandlerBase__uget_list(v_this), l_eventListenerInterface);
+    jm_remove_1__hO__xEventListenerInterface(DownKeyEventHandlerBase__uget_list(v_this), l_eventListenerInterface);
     if jexc != 0 {
         return 0;
     }
-    BasicEventHandler__m_removeListener_1__hO(v_this, l_eventListenerInterface);
+    BasicEventHandler__m_removeListener_1__hO__xEventListenerInterface(v_this, l_eventListenerInterface);
     if jexc != 0 {
         return 0;
     }
     return 0;
 }
-function DownKeyEventHandlerBase__m_fireEventI_1__pO(v_this: Int64, p_eventObject: Int64): Int64 {
+function DownKeyEventHandlerBase__m_fireEventI_1__pO__xInteger(v_this: Int64, p_eventObject: Int64): Int64 {
     var l_eventObject: Int64 = p_eventObject;
     {
         var l_index: Int64 = jm_size_0(DownKeyEventHandlerBase__uget_list(v_this));
-        var v_jfirst_N68394: Bool = true;
+        var v_jfirst_N67845: Bool = true;
         while true {
-            v_jfirst_N68394 = false;
+            v_jfirst_N67845 = false;
             if !jk_ge(jr_predec(&l_index), 0) {
                 break;
             }
@@ -116,7 +116,7 @@ function DownKeyEventHandlerBase__m_fireEventI_1__pO(v_this: Int64, p_eventObjec
                 if jexc != 0 {
                     break;
                 }
-                jm_onDownKey_1__hO(l_playerGameInput, l_eventObject);
+                jm_onDownKey_1__hO__xInteger(l_playerGameInput, l_eventObject);
                 if jexc != 0 {
                     break;
                 }
@@ -146,7 +146,7 @@ function DownKeyEventHandlerBase__m_fireEventI_1__pO(v_this: Int64, p_eventObjec
             if jexc != 0 {
                 break;
             }
-            jm_processI_2__hOO(v_this, l_eventObject, l_eventListenerInterface);
+            jm_processI_2__hOO__xInteger_EventListenerInterface(v_this, l_eventObject, l_eventListenerInterface);
             if jexc != 0 {
                 break;
             }
@@ -170,7 +170,7 @@ function DownKeyEventHandlerBase__m_fireEventI_1__pO(v_this: Int64, p_eventObjec
     }
     return 0;
 }
-function DownKeyEventHandlerBase__m_fireEventForGameKeyEvent_1__pO(v_this: Int64, p_eventObject: Int64): Int64 {
+function DownKeyEventHandlerBase__m_fireEventForGameKeyEvent_1__pO__xGameKeyEvent(v_this: Int64, p_eventObject: Int64): Int64 {
     var l_eventObject: Int64 = p_eventObject;
     var l_size: Int64 = jm_size_0(DownKeyEventHandlerBase__uget_list(v_this));
     if jexc != 0 {
@@ -178,9 +178,9 @@ function DownKeyEventHandlerBase__m_fireEventForGameKeyEvent_1__pO(v_this: Int64
     }
     {
         var l_index: Int64 = l_size;
-        var v_jfirst_N69144: Bool = true;
+        var v_jfirst_N68595: Bool = true;
         while true {
-            v_jfirst_N69144 = false;
+            v_jfirst_N68595 = false;
             if !jk_ge(jr_predec(&l_index), 0) {
                 break;
             }
@@ -189,7 +189,7 @@ function DownKeyEventHandlerBase__m_fireEventForGameKeyEvent_1__pO(v_this: Int64
                 if jexc != 0 {
                     break;
                 }
-                jm_onDownKeyEvent_1__hO(l_playerGameInput, l_eventObject);
+                jm_onDownKeyEvent_1__hO__xGameKeyEvent(l_playerGameInput, l_eventObject);
                 if jexc != 0 {
                     break;
                 }
@@ -219,7 +219,7 @@ function DownKeyEventHandlerBase__m_fireEventForGameKeyEvent_1__pO(v_this: Int64
             if jexc != 0 {
                 break;
             }
-            jm_processEvent_2__hOO(v_this, l_eventObject, l_eventListenerInterface);
+            jm_processEvent_2__hOO__xGameKeyEvent_EventListenerInterface(v_this, l_eventObject, l_eventListenerInterface);
             if jexc != 0 {
                 break;
             }
@@ -243,21 +243,21 @@ function DownKeyEventHandlerBase__m_fireEventForGameKeyEvent_1__pO(v_this: Int64
     }
     return 0;
 }
-function DownKeyEventHandlerBase__m_processI_2__pOO(v_this: Int64, p_eventObject: Int64, p_eventListenerInterface: Int64): Int64 {
+function DownKeyEventHandlerBase__m_processI_2__pOO__xInteger_EventListenerInterface(v_this: Int64, p_eventObject: Int64, p_eventListenerInterface: Int64): Int64 {
     var l_eventObject: Int64 = p_eventObject;
     var l_eventListenerInterface: Int64 = p_eventListenerInterface;
     var l_downKeyEventListenerInterface: Int64 = l_eventListenerInterface;
-    jm_onDownKey_1__hO(l_downKeyEventListenerInterface, l_eventObject);
+    jm_onDownKey_1__hO__xInteger(l_downKeyEventListenerInterface, l_eventObject);
     if jexc != 0 {
         return 0;
     }
     return 0;
 }
-function DownKeyEventHandlerBase__m_processEvent_2__pOO(v_this: Int64, p_eventObject: Int64, p_eventListenerInterface: Int64): Int64 {
+function DownKeyEventHandlerBase__m_processEvent_2__pOO__xGameKeyEvent_EventListenerInterface(v_this: Int64, p_eventObject: Int64, p_eventListenerInterface: Int64): Int64 {
     var l_eventObject: Int64 = p_eventObject;
     var l_eventListenerInterface: Int64 = p_eventListenerInterface;
     var l_downKeyEventListenerInterface: Int64 = l_eventListenerInterface;
-    jm_onDownKeyEvent_1__hO(l_downKeyEventListenerInterface, l_eventObject);
+    jm_onDownKeyEvent_1__hO__xGameKeyEvent(l_downKeyEventListenerInterface, l_eventObject);
     if jexc != 0 {
         return 0;
     }
@@ -283,12 +283,12 @@ function DownKeyEventHandlerBase__m_toString_0(v_this: Int64): Int64 {
     var l_eventListenerInterface: Int64 = 0;
     {
         var l_index: Int64 = 0;
-        var v_jfirst_N70442: Bool = true;
+        var v_jfirst_N69893: Bool = true;
         while true {
-            if !v_jfirst_N70442 {
+            if !v_jfirst_N69893 {
                 l_index = ji(l_index + 1);
             }
-            v_jfirst_N70442 = false;
+            v_jfirst_N69893 = false;
             if !(l_index < jm_size_0(DownKeyEventHandlerBase__uget_list(v_this))) {
                 break;
             }

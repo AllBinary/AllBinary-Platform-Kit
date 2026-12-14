@@ -96,12 +96,12 @@ function ThreadPool__m_init_0(v_this: Int64): Int64 {
         var l_pooledThread: Int64 = 0;
         {
             var l_i: Int64 = 0;
-            var v_jfirst_N70721: Bool = true;
+            var v_jfirst_N68003: Bool = true;
             while true {
-                if !v_jfirst_N70721 {
+                if !v_jfirst_N68003 {
                     l_i = ji(l_i + 1);
                 }
-                v_jfirst_N70721 = false;
+                v_jfirst_N68003 = false;
                 if !(l_i < ThreadPool__uget_numThreads(v_this)) {
                     break;
                 }
@@ -132,7 +132,7 @@ function ThreadPool__m_runAPriorityTask_0(v_this: Int64): Int64 {
     }
     return 0;
 }
-function ThreadPool__m_runTaskWithPriority_1__pO(v_this: Int64, p_task: Int64): Int64 {
+function ThreadPool__m_runTaskWithPriority_1__pO__xPriorityRunnable(v_this: Int64, p_task: Int64): Int64 {
     var l_task: Int64 = p_task;
     {
         if jt(jnot(ThreadPool__uget_isAlive(v_this))) {
@@ -150,12 +150,12 @@ function ThreadPool__m_runTaskWithPriority_1__pO(v_this: Int64, p_task: Int64): 
             var l_lowerPriorityRunnable: Int64 = jgetf_NULL_PRIORITY_RUNNABLE(ThreadPool__uget_threadObjectUtil(v_this));
             {
                 var l_index: Int64 = 0;
-                var v_jfirst_N71167: Bool = true;
+                var v_jfirst_N68449: Bool = true;
                 while true {
-                    if !v_jfirst_N71167 {
+                    if !v_jfirst_N68449 {
                         l_index = ji(l_index + 1);
                     }
-                    v_jfirst_N71167 = false;
+                    v_jfirst_N68449 = false;
                     if !(l_index < l_size) {
                         break;
                     }
@@ -173,16 +173,16 @@ function ThreadPool__m_runTaskWithPriority_1__pO(v_this: Int64, p_task: Int64): 
                 return 0;
             }
             if l_lowerPriorityRunnable == jgetf_NULL_PRIORITY_RUNNABLE(ThreadPool__uget_threadObjectUtil(v_this)) {
-                jm_add_1__hO(ThreadPool__uget_taskQueue(v_this), l_task);
+                jm_add_1__hO__xPriorityRunnable(ThreadPool__uget_taskQueue(v_this), l_task);
                 if jexc != 0 {
                     return 0;
                 }
             } else {
-                var l_index_d1: Int64 = jm_indexOf_1__hO(ThreadPool__uget_taskQueue(v_this), l_lowerPriorityRunnable);
+                var l_index_d1: Int64 = jm_indexOf_1__hO__xPriorityRunnable(ThreadPool__uget_taskQueue(v_this), l_lowerPriorityRunnable);
                 if jexc != 0 {
                     return 0;
                 }
-                jm_addAt_2__hIO(ThreadPool__uget_taskQueue(v_this), l_index_d1, l_task);
+                jm_addAt_2__hIO__xint_PriorityRunnable(ThreadPool__uget_taskQueue(v_this), l_index_d1, l_task);
                 if jexc != 0 {
                     return 0;
                 }
@@ -195,7 +195,7 @@ function ThreadPool__m_runTaskWithPriority_1__pO(v_this: Int64, p_task: Int64): 
     }
     return 0;
 }
-function ThreadPool__m_runTask_1__pO(v_this: Int64, p_task: Int64): Int64 {
+function ThreadPool__m_runTask_1__pO__xRunnable(v_this: Int64, p_task: Int64): Int64 {
     var l_task: Int64 = p_task;
     {
         if jt(jnot(ThreadPool__uget_isAlive(v_this))) {
@@ -205,7 +205,7 @@ function ThreadPool__m_runTask_1__pO(v_this: Int64, p_task: Int64): Int64 {
             }
         }
         if l_task != 0 {
-            jm_add_1__hO(ThreadPool__uget_taskQueue(v_this), l_task);
+            jm_add_1__hO__xRunnable(ThreadPool__uget_taskQueue(v_this), l_task);
             if jexc != 0 {
                 return 0;
             }
@@ -301,11 +301,11 @@ function ThreadPool__m_threadStopped_0(v_this: Int64): Int64 {
     }
     return 0;
 }
-function ThreadPool__m_startTask_1__pO(v_this: Int64, p_task: Int64): Int64 {
+function ThreadPool__m_startTask_1__pO__xRunnable(v_this: Int64, p_task: Int64): Int64 {
     var l_task: Int64 = p_task;
     return 0;
 }
-function ThreadPool__m_completedTask_1__pO(v_this: Int64, p_task: Int64): Int64 {
+function ThreadPool__m_completedTask_1__pO__xRunnable(v_this: Int64, p_task: Int64): Int64 {
     var l_task: Int64 = p_task;
     return 0;
 }

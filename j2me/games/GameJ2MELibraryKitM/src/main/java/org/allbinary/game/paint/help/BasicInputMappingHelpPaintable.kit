@@ -41,7 +41,7 @@ function BasicInputMappingHelpPaintable__new_2(p_gameInputMappingArray: Int64, p
     }
     return v_this;
 }
-function BasicInputMappingHelpPaintable__m_update_2__pOO(v_this: Int64, p_selectedGameKey: Int64, p_selectedInput: Int64): Int64 {
+function BasicInputMappingHelpPaintable__m_update_2__pOO__xGameKey_Input(v_this: Int64, p_selectedGameKey: Int64, p_selectedInput: Int64): Int64 {
     var l_selectedGameKey: Int64 = p_selectedGameKey;
     var l_selectedInput: Int64 = p_selectedInput;
     var l_gameKeyMapping: Int64 = jm_getPersistentInputMappingInstance_0(PlatformInputMappingFactory__s_getInstance_0());
@@ -63,12 +63,12 @@ function BasicInputMappingHelpPaintable__m_update_2__pOO(v_this: Int64, p_select
     var l_list: Int64 = 0;
     {
         var l_index: Int64 = 0;
-        var v_jfirst_N69665: Bool = true;
+        var v_jfirst_N69264: Bool = true;
         while true {
-            if !v_jfirst_N69665 {
+            if !v_jfirst_N69264 {
                 l_index = ji(l_index + 1);
             }
-            v_jfirst_N69665 = false;
+            v_jfirst_N69264 = false;
             if !(l_index < l_size) {
                 break;
             }
@@ -80,7 +80,7 @@ function BasicInputMappingHelpPaintable__m_update_2__pOO(v_this: Int64, p_select
             if jexc != 0 {
                 break;
             }
-            l_list = jm_getMappedInput_1__hO(jm_getInputMapping_0(l_gameKeyMapping), l_gameKey);
+            l_list = jm_getMappedInput_1__hO__xGameKey(jm_getInputMapping_0(l_gameKeyMapping), l_gameKey);
             if jexc != 0 {
                 break;
             }
@@ -88,7 +88,7 @@ function BasicInputMappingHelpPaintable__m_update_2__pOO(v_this: Int64, p_select
             if jexc != 0 {
                 break;
             }
-            jr_aset(l_keyInfo, l_index, jm_toString_0(jm_append_1(jm_append_1__hS(jm_append_1__hS(l_stringMaker, jm_getName_0(l_gameInputMapping)), l_EQUAL), jr_strOf(jm_get_1__hO(v_this, l_list)))));
+            jr_aset(l_keyInfo, l_index, jm_toString_0(jm_append_1__hO(jm_append_1__hS(jm_append_1__hS(l_stringMaker, jm_getName_0(l_gameInputMapping)), l_EQUAL), jm_get_1__hO__xBasicArrayList(v_this, l_list))));
             if jexc != 0 {
                 break;
             }
@@ -97,13 +97,13 @@ function BasicInputMappingHelpPaintable__m_update_2__pOO(v_this: Int64, p_select
     if jexc != 0 {
         return 0;
     }
-    HelpPaintable__m_setInputInfoP_1__hA(v_this, l_keyInfo);
+    HelpPaintable__m_setInputInfoP_1__hA__xStringA(v_this, l_keyInfo);
     if jexc != 0 {
         return 0;
     }
     return 0;
 }
-function BasicInputMappingHelpPaintable__m_get_1__pO(v_this: Int64, p_keyList: Int64): Int64 {
+function BasicInputMappingHelpPaintable__m_get_1__pO__xBasicArrayList(v_this: Int64, p_keyList: Int64): Int64 {
     var l_keyList: Int64 = p_keyList;
     var l_commonSeps: Int64 = CommonSeps__s_getInstance_0();
     if jexc != 0 {
@@ -121,12 +121,12 @@ function BasicInputMappingHelpPaintable__m_get_1__pO(v_this: Int64, p_keyList: I
     }
     {
         var l_index: Int64 = 0;
-        var v_jfirst_N70340: Bool = true;
+        var v_jfirst_N69939: Bool = true;
         while true {
-            if !v_jfirst_N70340 {
+            if !v_jfirst_N69939 {
                 l_index = ji(l_index + 1);
             }
-            v_jfirst_N70340 = false;
+            v_jfirst_N69939 = false;
             if !(l_index < l_size) {
                 break;
             }

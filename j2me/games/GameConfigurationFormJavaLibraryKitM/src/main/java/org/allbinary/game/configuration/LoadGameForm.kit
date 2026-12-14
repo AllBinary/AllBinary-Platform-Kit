@@ -35,7 +35,7 @@ function LoadGameForm__init_4(v_this: Int64, p_commandListener: Int64, p_title: 
     if jexc != 0 {
         return 0;
     }
-    jm_initCommands_1__hO(v_this, l_commandListener);
+    jm_initCommands_1__hO__xCommandListener(v_this, l_commandListener);
     if jexc != 0 {
         return 0;
     }
@@ -50,7 +50,7 @@ function LoadGameForm__new_4(p_commandListener: Int64, p_title: Int64, p_backgro
     }
     return v_this;
 }
-function LoadGameForm__m_initCommands_1__pO(v_this: Int64, p_cmdListener: Int64): Int64 {
+function LoadGameForm__m_initCommands_1__pO__xCommandListener(v_this: Int64, p_cmdListener: Int64): Int64 {
     var l_cmdListener: Int64 = p_cmdListener;
     var l_gameCommandsFactory: Int64 = GameCommandsFactory__s_getInstance_0();
     if jexc != 0 {
@@ -72,7 +72,7 @@ function LoadGameForm__m_initCommands_1__pO(v_this: Int64, p_cmdListener: Int64)
     if jexc != 0 {
         return 0;
     }
-    jm_setCommandListener_1__hO(v_this, l_cmdListener);
+    jm_setCommandListener_1__hO__xCommandListener(v_this, l_cmdListener);
     if jexc != 0 {
         return 0;
     }
@@ -88,7 +88,7 @@ function LoadGameForm__m_update_0(v_this: Int64): Int64 {
         return 0;
     }
     if jm_size_0(l_list) > 0 {
-        jm_add_3__hOSI(v_this, l_list, jr_str(jr_lit("Select A Saved Game")), Choice__sget_EXCLUSIVE());
+        jm_add_3__hOSI__xBasicArrayList_String_int(v_this, l_list, jr_str(jr_lit("Select A Saved Game")), Choice__sget_EXCLUSIVE());
         if jexc != 0 {
             return 0;
         }
@@ -106,11 +106,11 @@ function LoadGameForm__m_update_0(v_this: Int64): Int64 {
     }
     return 0;
 }
-function LoadGameForm__m_add_3__pOSI(v_this: Int64, p_list: Int64, p_name: Int64, p_option: Int64): Int64 {
+function LoadGameForm__m_add_3__pOSI__xBasicArrayList_String_int(v_this: Int64, p_list: Int64, p_name: Int64, p_option: Int64): Int64 {
     var l_list: Int64 = p_list;
     var l_name: Int64 = p_name;
     var l_option: Int64 = p_option;
-    var l_choiceGroup: Int64 = jm_getChoiceGroup_3__hOSI(v_this, l_list, l_name, l_option);
+    var l_choiceGroup: Int64 = jm_getChoiceGroup_3__hOSI__xBasicArrayList_String_int(v_this, l_list, l_name, l_option);
     if jexc != 0 {
         return 0;
     }
@@ -126,7 +126,7 @@ function LoadGameForm__m_add_3__pOSI(v_this: Int64, p_list: Int64, p_name: Int64
     }
     return 0;
 }
-function LoadGameForm__m_getChoiceGroup_3__pOSI(v_this: Int64, p_list: Int64, p_name: Int64, p_option: Int64): Int64 {
+function LoadGameForm__m_getChoiceGroup_3__pOSI__xBasicArrayList_String_int(v_this: Int64, p_list: Int64, p_name: Int64, p_option: Int64): Int64 {
     var l_list: Int64 = p_list;
     var l_name: Int64 = p_name;
     var l_option: Int64 = p_option;
@@ -142,12 +142,12 @@ function LoadGameForm__m_getChoiceGroup_3__pOSI(v_this: Int64, p_list: Int64, p_
     }
     {
         var l_index: Int64 = 0;
-        var v_jfirst_N80747: Bool = true;
+        var v_jfirst_N80810: Bool = true;
         while true {
-            if !v_jfirst_N80747 {
+            if !v_jfirst_N80810 {
                 l_index = ji(l_index + 1);
             }
-            v_jfirst_N80747 = false;
+            v_jfirst_N80810 = false;
             if !(l_index < l_size) {
                 break;
             }

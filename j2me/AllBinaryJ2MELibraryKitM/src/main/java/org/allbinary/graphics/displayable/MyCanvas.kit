@@ -104,31 +104,31 @@ function MyCanvas__m_sizeChanged_2__pII(v_this: Int64, p_w: Int64, p_h: Int64): 
 function MyCanvas__m_getCommandStack_0(v_this: Int64): Int64 {
     return MyCanvas__uget_commandStack(v_this);
 }
-function MyCanvas__m_isCommand_1__pO(v_this: Int64, p_command: Int64): Int64 {
+function MyCanvas__m_isCommand_1__pO__xCommand(v_this: Int64, p_command: Int64): Int64 {
     var l_command: Int64 = p_command;
-    return jm_contains_1__hO(MyCanvas__uget_commandStack(v_this), l_command);
+    return jm_contains_1__hO__xCommand(MyCanvas__uget_commandStack(v_this), l_command);
 }
-function MyCanvas__m_addCommand_1__pO(v_this: Int64, p_command: Int64): Int64 {
+function MyCanvas__m_addCommand_1__pO__xCommand(v_this: Int64, p_command: Int64): Int64 {
     var l_command: Int64 = p_command;
-    if jt(jnot(jm_contains_1__hO(MyCanvas__uget_commandStack(v_this), l_command))) {
-        jm_push_1__hO(MyCanvas__uget_commandStack(v_this), l_command);
+    if jt(jnot(jm_contains_1__hO__xCommand(MyCanvas__uget_commandStack(v_this), l_command))) {
+        jm_push_1__hO__xCommand(MyCanvas__uget_commandStack(v_this), l_command);
         if jexc != 0 {
             return 0;
         }
-        Canvas__m_addCommand_1__hO(v_this, l_command);
+        Canvas__m_addCommand_1__hO__xCommand(v_this, l_command);
         if jexc != 0 {
             return 0;
         }
     }
     return 0;
 }
-function MyCanvas__m_removeCommand_1__pO(v_this: Int64, p_command: Int64): Int64 {
+function MyCanvas__m_removeCommand_1__pO__xCommand(v_this: Int64, p_command: Int64): Int64 {
     var l_command: Int64 = p_command;
-    jm_removeElement_1__hO(MyCanvas__uget_commandStack(v_this), l_command);
+    jm_removeElement_1__hO__xCommand(MyCanvas__uget_commandStack(v_this), l_command);
     if jexc != 0 {
         return 0;
     }
-    Canvas__m_removeCommand_1__hO(v_this, l_command);
+    Canvas__m_removeCommand_1__hO__xCommand(v_this, l_command);
     if jexc != 0 {
         return 0;
     }
@@ -141,16 +141,16 @@ function MyCanvas__m_removeAllCommands_0(v_this: Int64): Int64 {
     }
     {
         var l_index: Int64 = 0;
-        var v_jfirst_N80596: Bool = true;
+        var v_jfirst_N84213: Bool = true;
         while true {
-            if !v_jfirst_N80596 {
+            if !v_jfirst_N84213 {
                 l_index = ji(l_index + 1);
             }
-            v_jfirst_N80596 = false;
+            v_jfirst_N84213 = false;
             if !(l_index < l_size) {
                 break;
             }
-            Canvas__m_removeCommand_1__hO(v_this, jm_pop_0(MyCanvas__uget_commandStack(v_this)));
+            Canvas__m_removeCommand_1__hO__xCommand(v_this, jm_pop_0(MyCanvas__uget_commandStack(v_this)));
             if jexc != 0 {
                 break;
             }
@@ -161,9 +161,9 @@ function MyCanvas__m_removeAllCommands_0(v_this: Int64): Int64 {
     }
     return 0;
 }
-function MyCanvas__m_setCommandListener_1__pO(v_this: Int64, p_l: Int64): Int64 {
+function MyCanvas__m_setCommandListener_1__pO__xCommandListener(v_this: Int64, p_l: Int64): Int64 {
     var l_l: Int64 = p_l;
-    Canvas__m_setCommandListener_1__hO(v_this, l_l);
+    Canvas__m_setCommandListener_1__hO__xCommandListener(v_this, l_l);
     if jexc != 0 {
         return 0;
     }
@@ -228,15 +228,15 @@ function MyCanvas__m_process_0(v_this: Int64): Int64 {
     }
     return 0;
 }
-function MyCanvas__m_paint_1__pO(v_this: Int64, p_graphics: Int64): Int64 {
+function MyCanvas__m_paint_1__pO__xGraphics(v_this: Int64, p_graphics: Int64): Int64 {
     var l_graphics: Int64 = p_graphics;
     return 0;
 }
-function MyCanvas__m_draw_1__pO(v_this: Int64, p_graphics: Int64): Int64 {
+function MyCanvas__m_draw_1__pO__xGraphics(v_this: Int64, p_graphics: Int64): Int64 {
     var l_graphics: Int64 = p_graphics;
     return 0;
 }
-function MyCanvas__m_hasChild_1__pO(v_this: Int64, p_displayable: Int64): Int64 {
+function MyCanvas__m_hasChild_1__pO__xMyCanvas(v_this: Int64, p_displayable: Int64): Int64 {
     var l_displayable: Int64 = p_displayable;
     return jm_contains_1__hS(MyCanvas__uget_childNameList(v_this), jgetf_name(l_displayable));
 }
@@ -294,7 +294,7 @@ function MyCanvas__m_pointerReleased_2__pII(v_this: Int64, p_x: Int64, p_y: Int6
     }
     return 0;
 }
-function MyCanvas__m_nextSong_3__pOII(v_this: Int64, p_nextSongSound: Int64, p_leftVolume: Int64, p_rightVolume: Int64): Int64 {
+function MyCanvas__m_nextSong_3__pOII__xSound_int_int(v_this: Int64, p_nextSongSound: Int64, p_leftVolume: Int64, p_rightVolume: Int64): Int64 {
     var l_nextSongSound: Int64 = p_nextSongSound;
     var l_leftVolume: Int64 = p_leftVolume;
     var l_rightVolume: Int64 = p_rightVolume;

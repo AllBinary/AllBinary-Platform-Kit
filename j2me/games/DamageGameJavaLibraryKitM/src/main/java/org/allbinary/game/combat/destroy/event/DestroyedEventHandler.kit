@@ -49,10 +49,10 @@ function DestroyedEventHandler__new_0(): Int64 {
     }
     return v_this;
 }
-function DestroyedEventHandler__m_addListener_1__pO(v_this: Int64, p_collidableDestroyableDamageableLayer: Int64): Int64 {
+function DestroyedEventHandler__m_addListener_1__pO__xCollidableDestroyableDamageableLayer(v_this: Int64, p_collidableDestroyableDamageableLayer: Int64): Int64 {
     var l_collidableDestroyableDamageableLayer: Int64 = p_collidableDestroyableDamageableLayer;
-    if jt(jnot(jm_contains_1__hO(DestroyedEventHandler__uget_list(v_this), l_collidableDestroyableDamageableLayer))) {
-        jm_add_1__hO(DestroyedEventHandler__uget_list(v_this), l_collidableDestroyableDamageableLayer);
+    if jt(jnot(jm_contains_1__hO__xCollidableDestroyableDamageableLayer(DestroyedEventHandler__uget_list(v_this), l_collidableDestroyableDamageableLayer))) {
+        jm_add_1__hO__xCollidableDestroyableDamageableLayer(DestroyedEventHandler__uget_list(v_this), l_collidableDestroyableDamageableLayer);
         if jexc != 0 {
             return 0;
         }
@@ -70,25 +70,25 @@ function DestroyedEventHandler__m_removeAllListeners_0(v_this: Int64): Int64 {
     }
     return 0;
 }
-function DestroyedEventHandler__m_removeListener_1__pO(v_this: Int64, p_eventListenerInterface: Int64): Int64 {
+function DestroyedEventHandler__m_removeListener_1__pO__xEventListenerInterface(v_this: Int64, p_eventListenerInterface: Int64): Int64 {
     var l_eventListenerInterface: Int64 = p_eventListenerInterface;
-    jm_remove_1__hO(DestroyedEventHandler__uget_list(v_this), l_eventListenerInterface);
+    jm_remove_1__hO__xEventListenerInterface(DestroyedEventHandler__uget_list(v_this), l_eventListenerInterface);
     if jexc != 0 {
         return 0;
     }
-    BasicEventHandler__m_removeListener_1__hO(v_this, l_eventListenerInterface);
+    BasicEventHandler__m_removeListener_1__hO__xEventListenerInterface(v_this, l_eventListenerInterface);
     if jexc != 0 {
         return 0;
     }
     return 0;
 }
-function DestroyedEventHandler__m_fireEvent_1__pO(v_this: Int64, p_eventObject: Int64): Int64 {
+function DestroyedEventHandler__m_fireEvent_1__pO__xAllBinaryEventObject(v_this: Int64, p_eventObject: Int64): Int64 {
     var l_eventObject: Int64 = p_eventObject;
     {
         var l_index: Int64 = jm_size_0(DestroyedEventHandler__uget_list(v_this));
-        var v_jfirst_N74330: Bool = true;
+        var v_jfirst_N75975: Bool = true;
         while true {
-            v_jfirst_N74330 = false;
+            v_jfirst_N75975 = false;
             if !jk_ge(jr_predec(&l_index), 0) {
                 break;
             }
@@ -97,7 +97,7 @@ function DestroyedEventHandler__m_fireEvent_1__pO(v_this: Int64, p_eventObject: 
                 if jexc != 0 {
                     break;
                 }
-                jm_onDestroyed_1__hO(l_collidableDestroyableDamageableLayer, l_eventObject);
+                jm_onDestroyed_1__hO__xDestroyedEvent(l_collidableDestroyableDamageableLayer, l_eventObject);
                 if jexc != 0 {
                     break;
                 }
@@ -119,17 +119,17 @@ function DestroyedEventHandler__m_fireEvent_1__pO(v_this: Int64, p_eventObject: 
     if jexc != 0 {
         return 0;
     }
-    BasicEventHandler__m_fireEvent_1__hO(v_this, l_eventObject);
+    BasicEventHandler__m_fireEvent_1__hO__xAllBinaryEventObject(v_this, l_eventObject);
     if jexc != 0 {
         return 0;
     }
     return 0;
 }
-function DestroyedEventHandler__m_process_2__pOO(v_this: Int64, p_eventObject: Int64, p_eventListenerInterface: Int64): Int64 {
+function DestroyedEventHandler__m_process_2__pOO__xAllBinaryEventObject_EventListenerInterface(v_this: Int64, p_eventObject: Int64, p_eventListenerInterface: Int64): Int64 {
     var l_eventObject: Int64 = p_eventObject;
     var l_eventListenerInterface: Int64 = p_eventListenerInterface;
     var l_destroyedEventListenerInterface: Int64 = l_eventListenerInterface;
-    jm_onDestroyed_1__hO(l_destroyedEventListenerInterface, l_eventObject);
+    jm_onDestroyed_1__hO__xDestroyedEvent(l_destroyedEventListenerInterface, l_eventObject);
     if jexc != 0 {
         return 0;
     }

@@ -30,20 +30,20 @@ function CollidableCharacterNoDamageBehavior__new_1(p_collidable: Int64): Int64 
     }
     return v_this;
 }
-function CollidableCharacterNoDamageBehavior__m_collide_2__pOO(v_this: Int64, p_ownerLayer: Int64, p_collidableInterfaceCompositeInterface: Int64): Int64 {
+function CollidableCharacterNoDamageBehavior__m_collide_2__pOO__xCollidableCompositeLayer_CollidableCompositeLayer(v_this: Int64, p_ownerLayer: Int64, p_collidableInterfaceCompositeInterface: Int64): Int64 {
     var l_ownerLayer: Int64 = p_ownerLayer;
     var l_collidableInterfaceCompositeInterface: Int64 = p_collidableInterfaceCompositeInterface;
     var l_collisionTypeFactory: Int64 = CollisionTypeFactory__s_getInstance_0();
     if jexc != 0 {
         return 0;
     }
-    var l_collisionType: Int64 = jm_getCollisionTypeWith_1__hO(jm_getCollidableInferface_0(l_collidableInterfaceCompositeInterface), l_ownerLayer);
+    var l_collisionType: Int64 = jm_getCollisionTypeWith_1__hO__xCollidableCompositeLayer(jm_getCollidableInferface_0(l_collidableInterfaceCompositeInterface), l_ownerLayer);
     if jexc != 0 {
         return 0;
     }
     if l_collisionType == jgetf_PICKUP(l_collisionTypeFactory) {
         var l_collidableDestroyableDamageableLayer: Int64 = l_ownerLayer;
-        jm_doPickupLayer_1__hO(jm_getPickupBehavior_0(l_collidableDestroyableDamageableLayer), l_collidableInterfaceCompositeInterface);
+        jm_doPickupLayer_1__hO__xPickedUpLayerInterface(jm_getPickupBehavior_0(l_collidableDestroyableDamageableLayer), l_collidableInterfaceCompositeInterface);
         if jexc != 0 {
             return 0;
         }
@@ -51,7 +51,7 @@ function CollidableCharacterNoDamageBehavior__m_collide_2__pOO(v_this: Int64, p_
     }
     return 0;
 }
-function CollidableCharacterNoDamageBehavior__m_collideInterface_2__pOO(v_this: Int64, p_ownerLayer: Int64, p_collidableInterfaceCompositeInterface: Int64): Int64 {
+function CollidableCharacterNoDamageBehavior__m_collideInterface_2__pOO__xCollidableCompositeLayer_CollidableInterfaceCompositeInterface(v_this: Int64, p_ownerLayer: Int64, p_collidableInterfaceCompositeInterface: Int64): Int64 {
     var l_ownerLayer: Int64 = p_ownerLayer;
     var l_collidableInterfaceCompositeInterface: Int64 = p_collidableInterfaceCompositeInterface;
     ForcedLogUtil__s_log_2__hSO(jgetf_NOT_IMPLEMENTED(CollidableCharacterNoDamageBehavior__uget_commonStrings(v_this)), v_this);

@@ -65,21 +65,21 @@ function BaseResourceAnimationInterfaceFactoryInterfaceFactory__m_init_1__pI(v_t
     }
     return 0;
 }
-function BaseResourceAnimationInterfaceFactoryInterfaceFactory__m_initImageCache_2__pOI(v_this: Int64, p_imageCache: Int64, p_level: Int64): Int64 {
+function BaseResourceAnimationInterfaceFactoryInterfaceFactory__m_initImageCache_2__pOI__xImageCache_int(v_this: Int64, p_imageCache: Int64, p_level: Int64): Int64 {
     var l_imageCache: Int64 = p_imageCache;
     var l_level: Int64 = p_level;
     return 0;
 }
-function BaseResourceAnimationInterfaceFactoryInterfaceFactory__m_add_2__pSO(v_this: Int64, p_resource: Int64, p_animationInterfaceFactoryInterface: Int64): Int64 {
+function BaseResourceAnimationInterfaceFactoryInterfaceFactory__m_add_2__pSO__xString_BasicAnimationInterfaceFactoryInterface(v_this: Int64, p_resource: Int64, p_animationInterfaceFactoryInterface: Int64): Int64 {
     var l_resource: Int64 = p_resource;
     var l_animationInterfaceFactoryInterface: Int64 = p_animationInterfaceFactoryInterface;
-    if jt(jm_containsKey_1__hO(BaseResourceAnimationInterfaceFactoryInterfaceFactory__uget_hashtable(v_this), l_resource)) {
+    if jt(jm_containsKey_1__hO__xAny(BaseResourceAnimationInterfaceFactoryInterfaceFactory__uget_hashtable(v_this), l_resource)) {
         jthrow(Exception__new_1(jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), jr_str(jr_lit("Resource Already Created: "))), l_resource))));
         if jexc != 0 {
             return 0;
         }
     }
-    jm_put_2__hSO(BaseResourceAnimationInterfaceFactoryInterfaceFactory__uget_hashtable(v_this), l_resource, l_animationInterfaceFactoryInterface);
+    jm_put_2__hSO__xString_BasicAnimationInterfaceFactoryInterface(BaseResourceAnimationInterfaceFactoryInterfaceFactory__uget_hashtable(v_this), l_resource, l_animationInterfaceFactoryInterface);
     if jexc != 0 {
         return 0;
     }
@@ -107,10 +107,10 @@ function BaseResourceAnimationInterfaceFactoryInterfaceFactory__m_getRectangle_1
     }
     return l_rectangleCanBeNull;
 }
-function BaseResourceAnimationInterfaceFactoryInterfaceFactory__m_addRectangle_2__pSO(v_this: Int64, p_resource: Int64, p_rectangle: Int64): Int64 {
+function BaseResourceAnimationInterfaceFactoryInterfaceFactory__m_addRectangle_2__pSO__xString_Rectangle(v_this: Int64, p_resource: Int64, p_rectangle: Int64): Int64 {
     var l_resource: Int64 = p_resource;
     var l_rectangle: Int64 = p_rectangle;
-    jm_put_2__hSO(BaseResourceAnimationInterfaceFactoryInterfaceFactory__uget_rectangleHashtable(v_this), l_resource, l_rectangle);
+    jm_put_2__hSO__xString_Rectangle(BaseResourceAnimationInterfaceFactoryInterfaceFactory__uget_rectangleHashtable(v_this), l_resource, l_rectangle);
     if jexc != 0 {
         return 0;
     }
@@ -130,10 +130,10 @@ function BaseResourceAnimationInterfaceFactoryInterfaceFactory__m_getRectangleAr
     }
     return 0;
 }
-function BaseResourceAnimationInterfaceFactoryInterfaceFactory__m_addRectangleArrayOfArrays_2__pSA(v_this: Int64, p_resource: Int64, p_rectangleArrayOfArrays: Int64): Int64 {
+function BaseResourceAnimationInterfaceFactoryInterfaceFactory__m_addRectangleArrayOfArrays_2__pSA__xString_RectangleAA(v_this: Int64, p_resource: Int64, p_rectangleArrayOfArrays: Int64): Int64 {
     var l_resource: Int64 = p_resource;
     var l_rectangleArrayOfArrays: Int64 = p_rectangleArrayOfArrays;
-    jm_put_2__hSA(BaseResourceAnimationInterfaceFactoryInterfaceFactory__uget_rectangleArrayOfArraysHashtable(v_this), l_resource, l_rectangleArrayOfArrays);
+    jm_put_2__hSA__xString_RectangleAA(BaseResourceAnimationInterfaceFactoryInterfaceFactory__uget_rectangleArrayOfArraysHashtable(v_this), l_resource, l_rectangleArrayOfArrays);
     if jexc != 0 {
         return 0;
     }
@@ -156,7 +156,7 @@ function BaseResourceAnimationInterfaceFactoryInterfaceFactory__m_isLoadingLevel
     return 0;
 }
 function BaseResourceAnimationInterfaceFactoryInterfaceFactory__m_toString_0(v_this: Int64): Int64 {
-    return jm_toString_0(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), jr_classNameOf(v_this)), jgetf_SEMICOLON(CommonSeps__s_getInstance_0())), jgetf_SPACE(CommonSeps__s_getInstance_0())), BaseResourceAnimationInterfaceFactoryInterfaceFactory__uget_name(v_this)));
+    return jm_toString_0(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), jm_getName_0(jr_classOfObject(v_this))), jgetf_SEMICOLON(CommonSeps__s_getInstance_0())), jgetf_SPACE(CommonSeps__s_getInstance_0())), BaseResourceAnimationInterfaceFactoryInterfaceFactory__uget_name(v_this)));
 }
 function BaseResourceAnimationInterfaceFactoryInterfaceFactory__m_getHashtable_0(v_this: Int64): Int64 {
     return BaseResourceAnimationInterfaceFactoryInterfaceFactory__uget_hashtable(v_this);

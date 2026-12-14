@@ -48,7 +48,7 @@ function ThreadObjectUtil__s_getInstance_0(): Int64 {
     ThreadObjectUtil__clinit();
     return ThreadObjectUtil__sget_instance();
 }
-function ThreadObjectUtil__m_notifyObject_1__pO(v_this: Int64, p_anyType: Int64): Int64 {
+function ThreadObjectUtil__m_notifyObject_1__pO__xAny(v_this: Int64, p_anyType: Int64): Int64 {
     var l_anyType: Int64 = p_anyType;
     jm_notify_0(l_anyType);
     if jexc != 0 {
@@ -56,7 +56,7 @@ function ThreadObjectUtil__m_notifyObject_1__pO(v_this: Int64, p_anyType: Int64)
     }
     return 0;
 }
-function ThreadObjectUtil__m_waitObject_1__pO(v_this: Int64, p_anyType: Int64): Int64 {
+function ThreadObjectUtil__m_waitObject_1__pO__xAny(v_this: Int64, p_anyType: Int64): Int64 {
     var l_anyType: Int64 = p_anyType;
     jm_wait_0(l_anyType);
     if jexc != 0 {
@@ -64,16 +64,16 @@ function ThreadObjectUtil__m_waitObject_1__pO(v_this: Int64, p_anyType: Int64): 
     }
     return 0;
 }
-function ThreadObjectUtil__m_waitObjectFor_2__pOL(v_this: Int64, p_anyType: Int64, p_delay: Int64): Int64 {
+function ThreadObjectUtil__m_waitObjectFor_2__pOL__xAny_long(v_this: Int64, p_anyType: Int64, p_delay: Int64): Int64 {
     var l_anyType: Int64 = p_anyType;
     var l_delay: Int64 = p_delay;
-    jm_waitFor_2__hOL(TsUtil__s_getInstance_0(), l_anyType, l_delay);
+    jm_waitFor_2__hOL__xAny_long(TsUtil__s_getInstance_0(), l_anyType, l_delay);
     if jexc != 0 {
         return 0;
     }
     return 0;
 }
-function ThreadObjectUtil__m_processThread_1__pO(v_this: Int64, p_runnable: Int64): Int64 {
+function ThreadObjectUtil__m_processThread_1__pO__xRunnable(v_this: Int64, p_runnable: Int64): Int64 {
     var l_runnable: Int64 = p_runnable;
     var l_thread: Int64 = Thread__new_1(l_runnable);
     if jexc != 0 {

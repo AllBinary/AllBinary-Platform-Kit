@@ -60,9 +60,9 @@ function WorkWaypoint__m_visit_1__pO(v_this: Int64, p_unitLayer: Int64): Int64 {
         var l_geologicalResource: Int64 = 0;
         {
             var l_index: Int64 = jm_size_0(l_occupyList);
-            var v_jfirst_N79331: Bool = true;
+            var v_jfirst_N79346: Bool = true;
             while true {
-                v_jfirst_N79331 = false;
+                v_jfirst_N79346 = false;
                 if !jk_ge(jr_predec(&l_index), 0) {
                     break;
                 }
@@ -116,12 +116,12 @@ function WorkWaypoint__m_visit_1__pO(v_this: Int64, p_unitLayer: Int64): Int64 {
                     break;
                 }
                 if jt(jm_isDestroyed_0(l_rtsLayer)) {
-                    jm_remove_1__hO(jm_getConnectedWaypointList_0(v_this), l_rtsLayer);
+                    jm_remove_1__hO__xRTSLayer(jm_getConnectedWaypointList_0(v_this), l_rtsLayer);
                     if jexc != 0 {
                         break;
                     }
                 } else {
-                    jm_insertWaypoint_2__hIO(l_unitWaypointBehavior, 0, l_rtsLayer);
+                    jm_insertWaypoint_2__hIO__xint_RTSLayer(l_unitWaypointBehavior, 0, l_rtsLayer);
                     if jexc != 0 {
                         break;
                     }

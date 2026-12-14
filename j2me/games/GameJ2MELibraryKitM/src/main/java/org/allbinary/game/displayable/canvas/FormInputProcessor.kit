@@ -76,7 +76,7 @@ function FormInputProcessor__m_keyPressedByDevice_2__pII(v_this: Int64, p_keyCod
         if jexc != 0 {
             break;
         }
-        jm_fireEventForGameKeyEvent_1__hO(FormInputProcessor__uget_downKeyEventHandler(v_this), l_gameKeyEvent);
+        jm_fireEventForGameKeyEvent_1__hO__xGameKeyEvent(FormInputProcessor__uget_downKeyEventHandler(v_this), l_gameKeyEvent);
         if jexc != 0 {
             break;
         }
@@ -95,7 +95,7 @@ function FormInputProcessor__m_keyPressedByDevice_2__pII(v_this: Int64, p_keyCod
     }
     return 0;
 }
-function FormInputProcessor__m_keyReleasedByDevice_3__pOII(v_this: Int64, p_canvas: Int64, p_keyCode: Int64, p_deviceId: Int64): Int64 {
+function FormInputProcessor__m_keyReleasedByDevice_3__pOII__xCanvas_int_int(v_this: Int64, p_canvas: Int64, p_keyCode: Int64, p_deviceId: Int64): Int64 {
     var l_canvas: Int64 = p_canvas;
     var l_keyCode: Int64 = p_keyCode;
     var l_deviceId: Int64 = p_deviceId;
@@ -104,7 +104,7 @@ function FormInputProcessor__m_keyReleasedByDevice_3__pOII(v_this: Int64, p_canv
         if jexc != 0 {
             break;
         }
-        if jt(jm_isEnter_1__hO(FormInputProcessor__uget_platformKeyFactory(v_this), l_input)) {
+        if jt(jm_isEnter_1__hO__xInput(FormInputProcessor__uget_platformKeyFactory(v_this), l_input)) {
             PreLogUtil__s_put_3__hSOU(jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(jm_append_1__hS(jm_appendint_1__hI(jm_append_1__hS(StringMaker__new_0(), jgetf_KEY_CODE_LABEL(FormInputProcessor__uget_inputFactory(v_this))), l_keyCode), jgetf_SPACE(CommonSeps__s_getInstance_0())), jgetf_DEVICE_ID_LABEL(FormInputProcessor__uget_inputFactory(v_this))), l_deviceId)), v_this, jgetf_KEY_RELEASED(FormInputProcessor__uget_gameInputStrings(v_this)));
             if jexc != 0 {
                 break;
@@ -114,15 +114,15 @@ function FormInputProcessor__m_keyReleasedByDevice_3__pOII(v_this: Int64, p_canv
                 break;
             }
             var l_gameKeyEventSourceInterface: Int64 = l_canvas;
-            var l_gameKeyEvent: Int64 = jm_getInstanceForInput_2__hOO(FormInputProcessor__uget_gameKeyEventFactory(v_this), l_gameKeyEventSourceInterface, l_gameKey);
+            var l_gameKeyEvent: Int64 = jm_getInstanceForInput_2__hOO__xGameKeyEventSourceInterface_GameKey(FormInputProcessor__uget_gameKeyEventFactory(v_this), l_gameKeyEventSourceInterface, l_gameKey);
             if jexc != 0 {
                 break;
             }
-            jm_fireEvent_1__hO(FormInputProcessor__uget_upGameKeyEventHandler(v_this), l_gameKeyEvent);
+            jm_fireEvent_1__hO__xGameKeyEvent(FormInputProcessor__uget_upGameKeyEventHandler(v_this), l_gameKeyEvent);
             if jexc != 0 {
                 break;
             }
-            jm_fireEvent_1__hO(jm_getInstanceForDevice_1__hI(FormInputProcessor__uget_upGameKeyEventHandler(v_this), l_deviceId), l_gameKeyEvent);
+            jm_fireEvent_1__hO__xGameKeyEvent(jm_getInstanceForDevice_1__hI(FormInputProcessor__uget_upGameKeyEventHandler(v_this), l_deviceId), l_gameKeyEvent);
             if jexc != 0 {
                 break;
             }

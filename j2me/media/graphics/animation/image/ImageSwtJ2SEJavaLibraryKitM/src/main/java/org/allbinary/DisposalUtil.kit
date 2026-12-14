@@ -48,14 +48,14 @@ function DisposalUtil__s_getInstance_0(): Int64 {
     DisposalUtil__clinit();
     return DisposalUtil__sget_instance();
 }
-function DisposalUtil__m_disposeImage_1__pO(v_this: Int64, p_image: Int64): Int64 {
+function DisposalUtil__m_disposeImage_1__pO__xImage(v_this: Int64, p_image: Int64): Int64 {
     var l_image: Int64 = p_image;
     if l_image == 0 {
         return 0;
     }
     if jt(jm_isMutable_0(l_image)) {
         var l_mutableImage: Int64 = l_image;
-        jm_disposeResource_1__hO(v_this, jm_getImage_0(l_mutableImage));
+        jm_disposeResource_1__hO__xResource(v_this, jm_getImage_0(l_mutableImage));
         if jexc != 0 {
             return 0;
         }
@@ -63,7 +63,7 @@ function DisposalUtil__m_disposeImage_1__pO(v_this: Int64, p_image: Int64): Int6
     }
     return 0;
 }
-function DisposalUtil__m_disposeResource_1__pO(v_this: Int64, p_resource: Int64): Int64 {
+function DisposalUtil__m_disposeResource_1__pO__xResource(v_this: Int64, p_resource: Int64): Int64 {
     var l_resource: Int64 = p_resource;
     if jt(jnot(jm_isDisposed_0(l_resource))) {
         jr_println(jgetf_CLOSE(DisposalUtil__uget_commonStrings(v_this)));

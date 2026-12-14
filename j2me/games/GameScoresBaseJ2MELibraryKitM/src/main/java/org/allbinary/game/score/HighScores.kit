@@ -44,7 +44,7 @@ function HighScores__new_3(p_name: Int64, p_heading: Int64, p_columnTwoHeading: 
     }
     return v_this;
 }
-function HighScores__m_setList_1__pO(v_this: Int64, p_orderedHighScoresList: Int64): Int64 {
+function HighScores__m_setList_1__pO__xBasicArrayList(v_this: Int64, p_orderedHighScoresList: Int64): Int64 {
     var l_orderedHighScoresList: Int64 = p_orderedHighScoresList;
     HighScores__uset_orderedHighScoresList(v_this, l_orderedHighScoresList);
     return 0;
@@ -58,9 +58,9 @@ function HighScores__m_getName_0(v_this: Int64): Int64 {
 function HighScores__m_getTotal_0(v_this: Int64): Int64 {
     return jm_size_0(jm_getList_0(v_this));
 }
-function HighScores__m_addHighScore_1__pO(v_this: Int64, p_newHighScore: Int64): Int64 {
+function HighScores__m_addHighScore_1__pO__xHighScore(v_this: Int64, p_newHighScore: Int64): Int64 {
     var l_newHighScore: Int64 = p_newHighScore;
-    jm_add_1__hO(HighScores__uget_orderedHighScoresList(v_this), l_newHighScore);
+    jm_add_1__hO__xHighScore(HighScores__uget_orderedHighScoresList(v_this), l_newHighScore);
     if jexc != 0 {
         return 0;
     }
@@ -75,7 +75,7 @@ function HighScores__m_getColumnOneHeading_0(v_this: Int64): Int64 {
 function HighScores__m_getColumnTwoHeading_0(v_this: Int64): Int64 {
     return HighScores__uget_columnTwoHeading(v_this);
 }
-function HighScores__m_isBestScore_1__pO(v_this: Int64, p_newHighScore: Int64): Int64 {
+function HighScores__m_isBestScore_1__pO__xHighScore(v_this: Int64, p_newHighScore: Int64): Int64 {
     var l_newHighScore: Int64 = p_newHighScore;
     return 0;
 }

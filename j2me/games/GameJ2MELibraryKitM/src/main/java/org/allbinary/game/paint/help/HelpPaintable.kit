@@ -59,7 +59,7 @@ function HelpPaintable__new_3(p_title: Int64, p_backgroundBasicColor: Int64, p_b
     }
     return v_this;
 }
-function HelpPaintable__m_updateMeasurement_1__pO(v_this: Int64, p_graphics: Int64): Int64 {
+function HelpPaintable__m_updateMeasurement_1__pO__xGraphics(v_this: Int64, p_graphics: Int64): Int64 {
     var l_graphics: Int64 = p_graphics;
     var l_font: Int64 = jm_getFont_0(l_graphics);
     if jexc != 0 {
@@ -76,12 +76,12 @@ function HelpPaintable__m_updateMeasurement_1__pO(v_this: Int64, p_graphics: Int
     var l_size: Int64 = jr_alen(HelpPaintable__uget_inputInfo(v_this));
     {
         var l_index: Int64 = 0;
-        var v_jfirst_N70491: Bool = true;
+        var v_jfirst_N69596: Bool = true;
         while true {
-            if !v_jfirst_N70491 {
+            if !v_jfirst_N69596 {
                 l_index = ji(l_index + 1);
             }
-            v_jfirst_N70491 = false;
+            v_jfirst_N69596 = false;
             if !(l_index < l_size) {
                 break;
             }
@@ -100,7 +100,7 @@ function HelpPaintable__m_updateMeasurement_1__pO(v_this: Int64, p_graphics: Int
     }
     return 0;
 }
-function HelpPaintable__m_setInputInfoP_1__pA(v_this: Int64, p_inputInfo: Int64): Int64 {
+function HelpPaintable__m_setInputInfoP_1__pA__xStringA(v_this: Int64, p_inputInfo: Int64): Int64 {
     var l_inputInfo: Int64 = p_inputInfo;
     HelpPaintable__uset_inputInfo(v_this, l_inputInfo);
     HelpPaintable__uset_beginWidthArray(v_this, jr_newArray(jr_alen(HelpPaintable__uget_inputInfo(v_this))));
@@ -110,9 +110,9 @@ function HelpPaintable__m_setInputInfoP_1__pA(v_this: Int64, p_inputInfo: Int64)
     HelpPaintable__uset_myFontProcessor(v_this, HelpPaintable__uget_updateMyFontProcessor(v_this));
     return 0;
 }
-function HelpPaintable__m_paint_1__pO(v_this: Int64, p_graphics: Int64): Int64 {
+function HelpPaintable__m_paint_1__pO__xGraphics(v_this: Int64, p_graphics: Int64): Int64 {
     var l_graphics: Int64 = p_graphics;
-    jm_process_1__hO(HelpPaintable__uget_myFontProcessor(v_this), l_graphics);
+    jm_process_1__hO__xGraphics(HelpPaintable__uget_myFontProcessor(v_this), l_graphics);
     if jexc != 0 {
         return 0;
     }
@@ -131,12 +131,12 @@ function HelpPaintable__m_paint_1__pO(v_this: Int64, p_graphics: Int64): Int64 {
     var l_size: Int64 = jr_alen(HelpPaintable__uget_inputInfo(v_this));
     {
         var l_index: Int64 = 0;
-        var v_jfirst_N71179: Bool = true;
+        var v_jfirst_N70284: Bool = true;
         while true {
-            if !v_jfirst_N71179 {
+            if !v_jfirst_N70284 {
                 l_index = ji(l_index + 1);
             }
-            v_jfirst_N71179 = false;
+            v_jfirst_N70284 = false;
             if !(l_index < l_size) {
                 break;
             }

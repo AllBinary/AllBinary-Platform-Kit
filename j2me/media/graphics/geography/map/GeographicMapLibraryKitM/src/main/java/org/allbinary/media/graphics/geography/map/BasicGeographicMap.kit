@@ -141,7 +141,7 @@ function BasicGeographicMap__m_isOfFourDirections_2__pOO(v_this: Int64, p_oldGeo
             if !(l_index < 4) {
                 break;
             }
-            if l_newGeographicMapCellPosition == jm_getCellPositionNoThrow_2__hIO(v_this, l_index, l_oldGeographicMapCellPosition) {
+            if l_newGeographicMapCellPosition == jm_getCellPositionNoThrow_2__hIO__xint_GeographicMapCellPosition(v_this, l_index, l_oldGeographicMapCellPosition) {
                 return 1;
             }
         }
@@ -359,7 +359,7 @@ function BasicGeographicMap__m_getCellTypeAtXY_2__pII(v_this: Int64, p_x: Int64,
     if jexc != 0 {
         return 0;
     }
-    return jm_getCellTypeAt_1__hO(v_this, l_cellPosition);
+    return jm_getCellTypeAt_1__hO__xGeographicMapCellPosition(v_this, l_cellPosition);
 }
 function BasicGeographicMap__m_getGeographicMapCellPositionFactory_0(v_this: Int64): Int64 {
     return BasicGeographicMap__uget_geographicMapCellPositionFactory(v_this);
@@ -392,7 +392,7 @@ function BasicGeographicMap__m_getCellTypeFromMapCellTypeInt_1__pI(v_this: Int64
 }
 function BasicGeographicMap__m_getCellTypeAt_1__pO(v_this: Int64, p_cellPosition: Int64): Int64 {
     var l_cellPosition: Int64 = p_cellPosition;
-    return SimpleGeographicMap__m_getCellTypeAt_1__hO(v_this, l_cellPosition);
+    return SimpleGeographicMap__m_getCellTypeAt_1__hO__xGeographicMapCellPosition(v_this, l_cellPosition);
 }
 function BasicGeographicMap__m_getForegroundBasicColor_0(v_this: Int64): Int64 {
     return SimpleGeographicMap__m_getForegroundBasicColor_0(v_this);

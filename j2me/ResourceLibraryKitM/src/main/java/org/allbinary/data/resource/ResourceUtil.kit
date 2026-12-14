@@ -69,9 +69,9 @@ function ResourceUtil__m_setLoadingPaths_2__pSS(v_this: Int64, p_path: Int64, p_
     }
     return 0;
 }
-function ResourceUtil__m_setClassLoader_1__pO(v_this: Int64, p_classLoader: Int64): Int64 {
+function ResourceUtil__m_setClassLoader_1__pO__xClassLoader(v_this: Int64, p_classLoader: Int64): Int64 {
     var l_classLoader: Int64 = p_classLoader;
-    jm_putF_3__hSOS(ResourceUtil__uget_logUtil(v_this), jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), jr_str(jr_lit("Resource Loader: "))), jr_classNameOf(l_classLoader))), v_this, jr_str(jr_lit("setClassLoader")));
+    jm_putF_3__hSOS(ResourceUtil__uget_logUtil(v_this), jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), jr_str(jr_lit("Resource Loader: "))), jm_getName_0(jr_classOfObject(l_classLoader)))), v_this, jr_str(jr_lit("setClassLoader")));
     if jexc != 0 {
         return 0;
     }
@@ -113,7 +113,7 @@ function ResourceUtil__m_getResourceAsStreamAtStart_2__pSI(v_this: Int64, p_reso
     if jexc != 0 {
         return 0;
     }
-    var l_inputStream: Int64 = jm_getResourceAsStream_1__hS(jr_classNameOf(l_resource), l_resourcePath);
+    var l_inputStream: Int64 = jm_getResourceAsStream_1__hS(jr_classOfObject(l_resource), l_resourcePath);
     if jexc != 0 {
         return 0;
     }
@@ -137,7 +137,7 @@ function ResourceUtil__m_getResourceAsStreamAtStart_2__pSI(v_this: Int64, p_reso
     }
     return l_inputStream;
 }
-function ResourceUtil__m_addResource_2__pSO(v_this: Int64, p_resource: Int64, p_value: Int64): Int64 {
+function ResourceUtil__m_addResource_2__pSO__xString_Integer(v_this: Int64, p_resource: Int64, p_value: Int64): Int64 {
     var l_resource: Int64 = p_resource;
     var l_value: Int64 = p_value;
     return 0;

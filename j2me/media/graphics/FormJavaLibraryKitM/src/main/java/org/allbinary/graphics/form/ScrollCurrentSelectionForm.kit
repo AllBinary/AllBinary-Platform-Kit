@@ -59,10 +59,10 @@ function ScrollCurrentSelectionForm__new_8(p_title: Int64, p_items: Int64, p_for
     }
     return v_this;
 }
-function ScrollCurrentSelectionForm__m_init_2__pOO(v_this: Int64, p_rectangle: Int64, p_formType: Int64): Int64 {
+function ScrollCurrentSelectionForm__m_init_2__pOO__xRectangle_FormType(v_this: Int64, p_rectangle: Int64, p_formType: Int64): Int64 {
     var l_rectangle: Int64 = p_rectangle;
     var l_formType: Int64 = p_formType;
-    ScrollSelectionForm__m_init_2__hOO(v_this, l_rectangle, l_formType);
+    ScrollSelectionForm__m_init_2__hOO__xRectangle_FormType(v_this, l_rectangle, l_formType);
     if jexc != 0 {
         return 0;
     }
@@ -107,7 +107,7 @@ function ScrollCurrentSelectionForm__m_init_2__pOO(v_this: Int64, p_rectangle: I
     ScrollCurrentSelectionForm__uset_myFontProcessor(v_this, ScrollCurrentSelectionForm__uget_updateMyFontProcessor(v_this));
     return 0;
 }
-function ScrollCurrentSelectionForm__m_updateMeasurement_1__pO(v_this: Int64, p_graphics: Int64): Int64 {
+function ScrollCurrentSelectionForm__m_updateMeasurement_1__pO__xGraphics(v_this: Int64, p_graphics: Int64): Int64 {
     var l_graphics: Int64 = p_graphics;
     ScrollCurrentSelectionForm__uset_myFontProcessor(v_this, MyFontProcessor__s_getInstance_0());
     if jexc != 0 {
@@ -132,12 +132,12 @@ function ScrollCurrentSelectionForm__m_processHorizontalForm_0(v_this: Int64): I
     var l_item: Int64 = 0;
     {
         var l_index: Int64 = 0;
-        var v_jfirst_N75084: Bool = true;
+        var v_jfirst_N77907: Bool = true;
         while true {
-            if !v_jfirst_N75084 {
+            if !v_jfirst_N77907 {
                 l_index = ji(l_index + 1);
             }
-            v_jfirst_N75084 = false;
+            v_jfirst_N77907 = false;
             if !(l_index < l_size) {
                 break;
             }
@@ -179,12 +179,12 @@ function ScrollCurrentSelectionForm__m_processVerticalForm_0(v_this: Int64): Int
     var l_item2: Int64 = 0;
     {
         var l_index: Int64 = 0;
-        var v_jfirst_N75641: Bool = true;
+        var v_jfirst_N78464: Bool = true;
         while true {
-            if !v_jfirst_N75641 {
+            if !v_jfirst_N78464 {
                 l_index = ji(l_index + 1);
             }
-            v_jfirst_N75641 = false;
+            v_jfirst_N78464 = false;
             if !(l_index < l_size) {
                 break;
             }
@@ -227,28 +227,28 @@ function ScrollCurrentSelectionForm__m_processVerticalForm_0(v_this: Int64): Int
     }
     return 0;
 }
-function ScrollCurrentSelectionForm__m_getXTempHorizontalForm_4__pIOII(v_this: Int64, p_index: Int64, p_item: Int64, p_dx: Int64, p_dy: Int64): Int64 {
+function ScrollCurrentSelectionForm__m_getXTempHorizontalForm_4__pIOII__xint_ABCustomItem_int_int(v_this: Int64, p_index: Int64, p_item: Int64, p_dx: Int64, p_dy: Int64): Int64 {
     var l_index: Int64 = p_index;
     var l_item: Int64 = p_item;
     var l_dx: Int64 = p_dx;
     var l_dy: Int64 = p_dy;
-    return jm_getDiffX_1__hO(v_this, l_item);
+    return jm_getDiffX_1__hO__xABCustomItem(v_this, l_item);
 }
-function ScrollCurrentSelectionForm__m_getXHorizontalForm_4__pIOII(v_this: Int64, p_index: Int64, p_item: Int64, p_dx: Int64, p_dy: Int64): Int64 {
+function ScrollCurrentSelectionForm__m_getXHorizontalForm_4__pIOII__xint_ABCustomItem_int_int(v_this: Int64, p_index: Int64, p_item: Int64, p_dx: Int64, p_dy: Int64): Int64 {
     var l_index: Int64 = p_index;
     var l_item: Int64 = p_item;
     var l_dx: Int64 = p_dx;
     var l_dy: Int64 = p_dy;
     return 0;
 }
-function ScrollCurrentSelectionForm__m_getXVerticalForm_4__pIOII(v_this: Int64, p_index: Int64, p_item: Int64, p_dx: Int64, p_dy: Int64): Int64 {
+function ScrollCurrentSelectionForm__m_getXVerticalForm_4__pIOII__xint_ABCustomItem_int_int(v_this: Int64, p_index: Int64, p_item: Int64, p_dx: Int64, p_dy: Int64): Int64 {
     var l_index: Int64 = p_index;
     var l_item: Int64 = p_item;
     var l_dx: Int64 = p_dx;
     var l_dy: Int64 = p_dy;
-    return ji(jm_getDiffX_1__hO(v_this, l_item) + ScrollCurrentSelectionForm__uget_halfBorder(v_this));
+    return ji(jm_getDiffX_1__hO__xABCustomItem(v_this, l_item) + ScrollCurrentSelectionForm__uget_halfBorder(v_this));
 }
-function ScrollCurrentSelectionForm__m_getDiffX_1__pO(v_this: Int64, p_item: Int64): Int64 {
+function ScrollCurrentSelectionForm__m_getDiffX_1__pO__xABCustomItem(v_this: Int64, p_item: Int64): Int64 {
     var l_item: Int64 = p_item;
     return jishr(ji(ScrollCurrentSelectionForm__uget_maxWidth(v_this) - jm_getMinimumWidth_0(l_item)), 1);
 }
@@ -258,7 +258,7 @@ function ScrollCurrentSelectionForm__m_getDx_0(v_this: Int64): Int64 {
 function ScrollCurrentSelectionForm__m_getDy_0(v_this: Int64): Int64 {
     return ScrollCurrentSelectionForm__uget_dy(v_this);
 }
-function ScrollCurrentSelectionForm__m_paint_1__pO(v_this: Int64, p_graphics: Int64): Int64 {
+function ScrollCurrentSelectionForm__m_paint_1__pO__xGraphics(v_this: Int64, p_graphics: Int64): Int64 {
     var l_graphics: Int64 = p_graphics;
     while true {
         jm_process_0(ScrollCurrentSelectionForm__uget_processor(v_this));
@@ -285,12 +285,12 @@ function ScrollCurrentSelectionForm__m_paint_1__pO(v_this: Int64, p_graphics: In
         var l_item: Int64 = 0;
         {
             var l_index: Int64 = 0;
-            var v_jfirst_N77097: Bool = true;
+            var v_jfirst_N79920: Bool = true;
             while true {
-                if !v_jfirst_N77097 {
+                if !v_jfirst_N79920 {
                     l_index = ji(l_index + 1);
                 }
-                v_jfirst_N77097 = false;
+                v_jfirst_N79920 = false;
                 if !(l_index < l_size) {
                     break;
                 }
@@ -298,25 +298,25 @@ function ScrollCurrentSelectionForm__m_paint_1__pO(v_this: Int64, p_graphics: In
                 if jexc != 0 {
                     break;
                 }
-                var l_diffX: Int64 = jm_getDx_4__hIOII(ScrollCurrentSelectionForm__uget_preItemIndexDx(v_this), l_index, l_item, ScrollCurrentSelectionForm__uget_dx(v_this), ScrollCurrentSelectionForm__uget_dy(v_this));
+                var l_diffX: Int64 = jm_getDx_4__hIOII__xint_ABCustomItem_int_int(ScrollCurrentSelectionForm__uget_preItemIndexDx(v_this), l_index, l_item, ScrollCurrentSelectionForm__uget_dx(v_this), ScrollCurrentSelectionForm__uget_dy(v_this));
                 if jexc != 0 {
                     break;
                 }
                 if l_index == jm_getSelectedIndex_0(v_this) {
-                    l_delta = jm_paintItem_5__hOIOII(v_this, l_graphics, l_index, l_item, ji(l_deltaX + l_diffX), l_deltaY);
+                    l_delta = jm_paintItem_5__hOIOII__xGraphics_int_ABCustomItem_int_int(v_this, l_graphics, l_index, l_item, ji(l_deltaX + l_diffX), l_deltaY);
                     if jexc != 0 {
                         break;
                     }
-                    jm_paint_4__hOIII(ScrollCurrentSelectionForm__uget_paintable(v_this), l_graphics, l_index, ji(l_deltaX + l_diffX), l_deltaY);
+                    jm_paint_4__hOIII__xGraphics_int_int_int(ScrollCurrentSelectionForm__uget_paintable(v_this), l_graphics, l_index, ji(l_deltaX + l_diffX), l_deltaY);
                     if jexc != 0 {
                         break;
                     }
                 } else {
-                    l_delta = jm_paintUnselectedItem_5__hOIOII(v_this, l_graphics, l_index, l_item, ji(l_deltaX + l_diffX), l_deltaY);
+                    l_delta = jm_paintUnselectedItem_5__hOIOII__xGraphics_int_ABCustomItem_int_int(v_this, l_graphics, l_index, l_item, ji(l_deltaX + l_diffX), l_deltaY);
                     if jexc != 0 {
                         break;
                     }
-                    jm_paint_4__hOIII(ScrollCurrentSelectionForm__uget_paintable(v_this), l_graphics, l_index, ji(l_deltaX + l_diffX), l_deltaY);
+                    jm_paint_4__hOIII__xGraphics_int_int_int(ScrollCurrentSelectionForm__uget_paintable(v_this), l_graphics, l_index, ji(l_deltaX + l_diffX), l_deltaY);
                     if jexc != 0 {
                         break;
                     }

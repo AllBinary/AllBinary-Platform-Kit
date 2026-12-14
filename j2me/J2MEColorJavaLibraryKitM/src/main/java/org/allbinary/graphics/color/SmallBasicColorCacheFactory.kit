@@ -61,7 +61,7 @@ function SmallBasicColorCacheFactory__new_0(): Int64 {
     }
     return v_this;
 }
-function SmallBasicColorCacheFactory__m_add_1__pO(v_this: Int64, p_basicDefaultColor: Int64): Int64 {
+function SmallBasicColorCacheFactory__m_add_1__pO__xBasicColor(v_this: Int64, p_basicDefaultColor: Int64): Int64 {
     var l_basicDefaultColor: Int64 = p_basicDefaultColor;
     jr_aset(SmallBasicColorCacheFactory__uget_BASIC_COLOR_ARRAY(v_this), SmallBasicColorCacheFactory__uget_colorIndex(v_this), l_basicDefaultColor);
     if jexc != 0 {
@@ -79,12 +79,12 @@ function SmallBasicColorCacheFactory__m_getAndOrCreate_1__pI(v_this: Int64, p_co
     var l_basicColor: Int64 = 0;
     {
         var l_index: Int64 = 0;
-        var v_jfirst_N66862: Bool = true;
+        var v_jfirst_N66581: Bool = true;
         while true {
-            if !v_jfirst_N66862 {
+            if !v_jfirst_N66581 {
                 l_index = ji(l_index + 1);
             }
-            v_jfirst_N66862 = false;
+            v_jfirst_N66581 = false;
             if !(l_index < SmallBasicColorCacheFactory__uget_SIZE(v_this)) {
                 break;
             }
@@ -101,7 +101,7 @@ function SmallBasicColorCacheFactory__m_getAndOrCreate_1__pI(v_this: Int64, p_co
     if jexc != 0 {
         return 0;
     }
-    jm_add_1__hO(v_this, l_basicColor);
+    jm_add_1__hO__xBasicColor(v_this, l_basicColor);
     if jexc != 0 {
         return 0;
     }

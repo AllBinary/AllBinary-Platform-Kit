@@ -30,16 +30,16 @@ function AnimationDamageFloaters__init_4(v_this: Int64, p_layerInterface: Int64,
     AnimationDamageFloaters__uset_animationInterfaceArray(v_this, l_animationInterfaceArray);
     {
         var l_index: Int64 = ji(jr_alen(AnimationDamageFloaters__uget_animationInterfaceArray(v_this)) - 1);
-        var v_jfirst_N71420: Bool = true;
+        var v_jfirst_N72755: Bool = true;
         while true {
-            if !v_jfirst_N71420 {
+            if !v_jfirst_N72755 {
                 l_index = ji(l_index - 1);
             }
-            v_jfirst_N71420 = false;
+            v_jfirst_N72755 = false;
             if !jk_ge(l_index, 0) {
                 break;
             }
-            jm_setFrame_1__hI(jr_aget(AnimationDamageFloaters__uget_animationInterfaceArray(v_this), l_index), ji(jm_getSize_0(jr_aget(AnimationDamageFloaters__uget_animationInterfaceArray(v_this), l_index)) - 1));
+            jm_setFrame_1__hU(jr_aget(AnimationDamageFloaters__uget_animationInterfaceArray(v_this), l_index), ji(jm_getSize_0(jr_aget(AnimationDamageFloaters__uget_animationInterfaceArray(v_this), l_index)) - 1));
             if jexc != 0 {
                 break;
             }
@@ -82,7 +82,7 @@ function AnimationDamageFloaters__m_add_1__pI(v_this: Int64, p_damage: Int64): I
     }
     return 0;
 }
-function AnimationDamageFloaters__m_paint_1__pO(v_this: Int64, p_graphics: Int64): Int64 {
+function AnimationDamageFloaters__m_paint_1__pO__xGraphics(v_this: Int64, p_graphics: Int64): Int64 {
     var l_graphics: Int64 = p_graphics;
     while true {
         var l_viewPosition: Int64 = jm_getViewPosition_0(AnimationDamageFloaters__uget_layerInterface(v_this));
@@ -99,12 +99,12 @@ function AnimationDamageFloaters__m_paint_1__pO(v_this: Int64, p_graphics: Int64
         }
         {
             var l_index: Int64 = 0;
-            var v_jfirst_N72148: Bool = true;
+            var v_jfirst_N73483: Bool = true;
             while true {
-                if !v_jfirst_N72148 {
+                if !v_jfirst_N73483 {
                     l_index = ji(l_index + 1);
                 }
-                v_jfirst_N72148 = false;
+                v_jfirst_N73483 = false;
                 if !(l_index < jr_alen(AnimationDamageFloaters__uget_animationInterfaceArray(v_this))) {
                     break;
                 }
@@ -117,7 +117,7 @@ function AnimationDamageFloaters__m_paint_1__pO(v_this: Int64, p_graphics: Int64
                     if jexc != 0 {
                         break;
                     }
-                    jm_paintXY_3__hOII(l_animationInterface, l_graphics, ji(l_x + AnimationDamageFloaters__uget_dx(v_this)), ji(ji(l_y - l_delta) + AnimationDamageFloaters__uget_dy(v_this)));
+                    jm_paintXY_3__hOII__xGraphics_int_int(l_animationInterface, l_graphics, ji(l_x + AnimationDamageFloaters__uget_dx(v_this)), ji(ji(l_y - l_delta) + AnimationDamageFloaters__uget_dy(v_this)));
                     if jexc != 0 {
                         break;
                     }

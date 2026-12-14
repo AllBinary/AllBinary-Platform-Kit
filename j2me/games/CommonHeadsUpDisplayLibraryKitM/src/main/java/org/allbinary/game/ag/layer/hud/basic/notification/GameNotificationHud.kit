@@ -53,7 +53,7 @@ function GameNotificationHud__new_4(p_location: Int64, p_direction: Int64, p_buf
     }
     return v_this;
 }
-function GameNotificationHud__m_onEvent_1__pO(v_this: Int64, p_eventObject: Int64): Int64 {
+function GameNotificationHud__m_onEvent_1__pO__xAllBinaryEventObject(v_this: Int64, p_eventObject: Int64): Int64 {
     var l_eventObject: Int64 = p_eventObject;
     ForcedLogUtil__s_log_2__hSO(jgetf_PERFORMANCE_MESSAGE(EventStrings__s_getInstance_0()), v_this);
     if jexc != 0 {
@@ -61,7 +61,7 @@ function GameNotificationHud__m_onEvent_1__pO(v_this: Int64, p_eventObject: Int6
     }
     return 0;
 }
-function GameNotificationHud__m_onGameNotificationEvent_1__pO(v_this: Int64, p_gameNotificationEvent: Int64): Int64 {
+function GameNotificationHud__m_onGameNotificationEvent_1__pO__xGameNotificationEvent(v_this: Int64, p_gameNotificationEvent: Int64): Int64 {
     var l_gameNotificationEvent: Int64 = p_gameNotificationEvent;
     if GameNotificationHud__uget_lastGameNotificationEvent(v_this) != l_gameNotificationEvent {
         GameNotificationHud__uset_lastGameNotificationEvent(v_this, l_gameNotificationEvent);
@@ -70,13 +70,13 @@ function GameNotificationHud__m_onGameNotificationEvent_1__pO(v_this: Int64, p_g
             return 0;
         }
     }
-    jm_add_4__hSUUU(v_this, jm_getString_0(l_gameNotificationEvent), jm_getSeconds_0(l_gameNotificationEvent), jm_getBasicColorP_0(l_gameNotificationEvent), jm_getPermanent_0(l_gameNotificationEvent));
+    jm_add_4__hSUUU__xString_Integer_BasicColor_Boolean(v_this, jm_getString_0(l_gameNotificationEvent), jm_getSeconds_0(l_gameNotificationEvent), jm_getBasicColorP_0(l_gameNotificationEvent), jm_getPermanent_0(l_gameNotificationEvent));
     if jexc != 0 {
         return 0;
     }
     return 0;
 }
-function GameNotificationHud__m_add_4__pSOOO(v_this: Int64, p_string: Int64, p_seconds: Int64, p_basicColor: Int64, p_permanent: Int64): Int64 {
+function GameNotificationHud__m_add_4__pSOOO__xString_Integer_BasicColor_Boolean(v_this: Int64, p_string: Int64, p_seconds: Int64, p_basicColor: Int64, p_permanent: Int64): Int64 {
     var l_string: Int64 = p_string;
     var l_seconds: Int64 = p_seconds;
     var l_basicColor: Int64 = p_basicColor;
@@ -86,7 +86,7 @@ function GameNotificationHud__m_add_4__pSOOO(v_this: Int64, p_string: Int64, p_s
 function GameNotificationHud__m_processTick_0(v_this: Int64): Int64 {
     return 0;
 }
-function GameNotificationHud__m_paint_1__pO(v_this: Int64, p_graphics: Int64): Int64 {
+function GameNotificationHud__m_paint_1__pO__xGraphics(v_this: Int64, p_graphics: Int64): Int64 {
     var l_graphics: Int64 = p_graphics;
     return 0;
 }

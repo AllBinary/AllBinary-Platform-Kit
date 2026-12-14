@@ -39,7 +39,7 @@ function TerrainEventHandler__s_init_0(): Int64 {
 function TerrainEventHandler__s_getInstance_1__pO(p_anyType: Int64): Int64 {
     TerrainEventHandler__clinit();
     var l_anyType: Int64 = p_anyType;
-    var l_eventHandlerCanBeNull: Int64 = jm_get_1__hO(TerrainEventHandler__sget_hashtable(), l_anyType);
+    var l_eventHandlerCanBeNull: Int64 = jm_get_1__hO__xAny(TerrainEventHandler__sget_hashtable(), l_anyType);
     if jexc != 0 {
         return 0;
     }
@@ -48,7 +48,7 @@ function TerrainEventHandler__s_getInstance_1__pO(p_anyType: Int64): Int64 {
         if jexc != 0 {
             return 0;
         }
-        jm_put_2__hOO(TerrainEventHandler__sget_hashtable(), l_anyType, l_eventHandlerCanBeNull);
+        jm_put_2__hOO__xAny_Any(TerrainEventHandler__sget_hashtable(), l_anyType, l_eventHandlerCanBeNull);
         if jexc != 0 {
             return 0;
         }
@@ -74,8 +74,8 @@ function TerrainEventHandler__new_0(): Int64 {
 }
 function TerrainEventHandler__m_addListener_1__pO(v_this: Int64, p_terrainEventListener: Int64): Int64 {
     var l_terrainEventListener: Int64 = p_terrainEventListener;
-    if jt(jnot(jm_contains_1__hO(TerrainEventHandler__uget_list(v_this), l_terrainEventListener))) {
-        jm_add_1__hO(TerrainEventHandler__uget_list(v_this), l_terrainEventListener);
+    if jt(jnot(jm_contains_1__hO__xTerrainEventListener(TerrainEventHandler__uget_list(v_this), l_terrainEventListener))) {
+        jm_add_1__hO__xTerrainEventListener(TerrainEventHandler__uget_list(v_this), l_terrainEventListener);
         if jexc != 0 {
             return 0;
         }
@@ -95,11 +95,11 @@ function TerrainEventHandler__m_removeAllListeners_0(v_this: Int64): Int64 {
 }
 function TerrainEventHandler__m_removeListener_1__pO(v_this: Int64, p_eventListenerInterface: Int64): Int64 {
     var l_eventListenerInterface: Int64 = p_eventListenerInterface;
-    jm_remove_1__hO(TerrainEventHandler__uget_list(v_this), l_eventListenerInterface);
+    jm_remove_1__hO__xEventListenerInterface(TerrainEventHandler__uget_list(v_this), l_eventListenerInterface);
     if jexc != 0 {
         return 0;
     }
-    BasicEventHandler__m_removeListener_1__hO(v_this, l_eventListenerInterface);
+    BasicEventHandler__m_removeListener_1__hO__xEventListenerInterface(v_this, l_eventListenerInterface);
     if jexc != 0 {
         return 0;
     }
@@ -109,9 +109,9 @@ function TerrainEventHandler__m_fireEvent_1__pO(v_this: Int64, p_eventObject: In
     var l_eventObject: Int64 = p_eventObject;
     {
         var l_index: Int64 = jm_size_0(TerrainEventHandler__uget_list(v_this));
-        var v_jfirst_N69420: Bool = true;
+        var v_jfirst_N69463: Bool = true;
         while true {
-            v_jfirst_N69420 = false;
+            v_jfirst_N69463 = false;
             if !jk_ge(jr_predec(&l_index), 0) {
                 break;
             }
@@ -120,7 +120,7 @@ function TerrainEventHandler__m_fireEvent_1__pO(v_this: Int64, p_eventObject: In
                 if jexc != 0 {
                     break;
                 }
-                jm_onTerrainEvent_1__hO(l_terrainEventListener, l_eventObject);
+                jm_onTerrainEvent_1__hO__xTerrainEvent(l_terrainEventListener, l_eventObject);
                 if jexc != 0 {
                     break;
                 }
@@ -142,7 +142,7 @@ function TerrainEventHandler__m_fireEvent_1__pO(v_this: Int64, p_eventObject: In
     if jexc != 0 {
         return 0;
     }
-    BasicEventHandler__m_fireEvent_1__hO(v_this, l_eventObject);
+    BasicEventHandler__m_fireEvent_1__hO__xAllBinaryEventObject(v_this, l_eventObject);
     if jexc != 0 {
         return 0;
     }
@@ -152,7 +152,7 @@ function TerrainEventHandler__m_process_2__pOO(v_this: Int64, p_eventObject: Int
     var l_eventObject: Int64 = p_eventObject;
     var l_eventListenerInterface: Int64 = p_eventListenerInterface;
     var l_terrainEventListenerInterface: Int64 = l_eventListenerInterface;
-    jm_onTerrainEvent_1__hO(l_terrainEventListenerInterface, l_eventObject);
+    jm_onTerrainEvent_1__hO__xTerrainEvent(l_terrainEventListenerInterface, l_eventObject);
     if jexc != 0 {
         return 0;
     }

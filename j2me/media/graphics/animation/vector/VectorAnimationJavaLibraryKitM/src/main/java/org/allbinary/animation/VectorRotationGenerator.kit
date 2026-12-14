@@ -57,11 +57,11 @@ function VectorRotationGenerator__new_0(): Int64 {
     }
     return v_this;
 }
-function VectorRotationGenerator__m_getInstance_1__pO(v_this: Int64, p_vectorRotationInfo: Int64): Int64 {
+function VectorRotationGenerator__m_getInstance_1__pO__xVectorInfo(v_this: Int64, p_vectorRotationInfo: Int64): Int64 {
     var l_vectorRotationInfo: Int64 = p_vectorRotationInfo;
-    return jm_getInstanceFrames_4__hIIUI(v_this, jm_getWidth_0(l_vectorRotationInfo), jm_getHeight_0(l_vectorRotationInfo), jm_getPoints_0(l_vectorRotationInfo), jm_getTotalFrames_0(l_vectorRotationInfo));
+    return jm_getInstanceFrames_4__hIIUI__xint_int_intAA_int(v_this, jm_getWidth_0(l_vectorRotationInfo), jm_getHeight_0(l_vectorRotationInfo), jm_getPoints_0(l_vectorRotationInfo), jm_getTotalFrames_0(l_vectorRotationInfo));
 }
-function VectorRotationGenerator__m_getInstanceFrames_4__pIIAI(v_this: Int64, p_width: Int64, p_height: Int64, p_points: Int64, p_frames: Int64): Int64 {
+function VectorRotationGenerator__m_getInstanceFrames_4__pIIAI__xint_int_intAA_int(v_this: Int64, p_width: Int64, p_height: Int64, p_points: Int64, p_frames: Int64): Int64 {
     var l_width: Int64 = p_width;
     var l_height: Int64 = p_height;
     var l_points: Int64 = p_points;
@@ -84,16 +84,16 @@ function VectorRotationGenerator__m_getInstanceFrames_4__pIIAI(v_this: Int64, p_
         var l_size: Int64 = jr_alen(l_points);
         {
             var l_index: Int64 = 0;
-            var v_jfirst_N69311: Bool = true;
+            var v_jfirst_N68043: Bool = true;
             while true {
-                if !v_jfirst_N69311 {
+                if !v_jfirst_N68043 {
                     l_index = ji(l_index + 1);
                 }
-                v_jfirst_N69311 = false;
+                v_jfirst_N68043 = false;
                 if !(l_index < l_size) {
                     break;
                 }
-                jm_add_1__hU(l_pointBasicArrayList, jm_createXY_2__hUU(l_pointFactory, jr_aget(jr_aget(l_points, l_index), 0), jr_aget(jr_aget(l_points, l_index), 1)));
+                jm_add_1__hU__xGPoint(l_pointBasicArrayList, jm_createXY_2__hUU(l_pointFactory, jr_aget(jr_aget(l_points, l_index), 0), jr_aget(jr_aget(l_points, l_index), 1)));
                 if jexc != 0 {
                     break;
                 }
@@ -104,7 +104,7 @@ function VectorRotationGenerator__m_getInstanceFrames_4__pIIAI(v_this: Int64, p_
         }
         var l_index_d1: Int64 = 0;
         while l_index_d1 < l_totalAngle {
-            jm_add_1__hO(l_pointsBasicArrayList, jm_getListAtAngle_4__hIIOU(v_this, l_width, l_height, l_pointBasicArrayList, jm_getAt_1__hI(VectorRotationGenerator__uget_angleFactory(v_this), l_index_d1)));
+            jm_add_1__hO(l_pointsBasicArrayList, jm_getListAtAngle_4__hIIOU__xint_int_BasicArrayList_Angle(v_this, l_width, l_height, l_pointBasicArrayList, jm_getAt_1__hI(VectorRotationGenerator__uget_angleFactory(v_this), l_index_d1)));
             if jexc != 0 {
                 break;
             }
@@ -113,11 +113,15 @@ function VectorRotationGenerator__m_getInstanceFrames_4__pIIAI(v_this: Int64, p_
         if jexc != 0 {
             break;
         }
-        var l_newPoints: Int64 = jm_toAnimationArrayFromListOfPointListWithPointsPerFrame_2__hOI(VectorRotationGenerator__uget_vectorAnimationUtil(v_this), l_pointsBasicArrayList, jm_size_0(l_pointBasicArrayList));
+        var l_newPoints: Int64 = jm_toAnimationArrayFromListOfPointListWithPointsPerFrame_2__hOI__xBasicArrayList_int(VectorRotationGenerator__uget_vectorAnimationUtil(v_this), l_pointsBasicArrayList, jm_size_0(l_pointBasicArrayList));
         if jexc != 0 {
             break;
         }
-        return l_newPoints;
+        var v_jreturn_N68474: Int64 = l_newPoints;
+        if jexc != 0 {
+            break;
+        }
+        return v_jreturn_N68474;
     }
     if jexc != 0 && jr_catch(jcid_Exception) {
         var l_e: Int64 = jexc;
@@ -137,7 +141,7 @@ function VectorRotationGenerator__m_getInstanceFrames_4__pIIAI(v_this: Int64, p_
     }
     return 0;
 }
-function VectorRotationGenerator__m_getListAtAngle_4__pIIOO(v_this: Int64, p_width: Int64, p_height: Int64, p_pointBasicArrayList: Int64, p_angle: Int64): Int64 {
+function VectorRotationGenerator__m_getListAtAngle_4__pIIOO__xint_int_BasicArrayList_Angle(v_this: Int64, p_width: Int64, p_height: Int64, p_pointBasicArrayList: Int64, p_angle: Int64): Int64 {
     var l_width: Int64 = p_width;
     var l_height: Int64 = p_height;
     var l_pointBasicArrayList: Int64 = p_pointBasicArrayList;
@@ -154,7 +158,7 @@ function VectorRotationGenerator__m_getListAtAngle_4__pIIOO(v_this: Int64, p_wid
     if jexc != 0 {
         return 0;
     }
-    jm_rotateToAngle_1__hO(l_graphicsPipe, l_angle);
+    jm_rotateToAngle_1__hO__xAngle(l_graphicsPipe, l_angle);
     if jexc != 0 {
         return 0;
     }

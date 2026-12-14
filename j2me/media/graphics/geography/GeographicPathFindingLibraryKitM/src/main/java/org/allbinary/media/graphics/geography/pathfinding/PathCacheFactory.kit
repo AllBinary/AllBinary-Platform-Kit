@@ -59,7 +59,7 @@ function PathCacheFactory__m_getSize_0(v_this: Int64): Int64 {
 function PathCacheFactory__m_add_2__pOO(v_this: Int64, p_pathId: Int64, p_list: Int64): Int64 {
     var l_pathId: Int64 = p_pathId;
     var l_list: Int64 = p_list;
-    jm_put_2__hOO(PathCacheFactory__uget_hashtable(v_this), l_pathId, l_list);
+    jm_put_2__hOO__xInteger_BasicArrayList(PathCacheFactory__uget_hashtable(v_this), l_pathId, l_list);
     if jexc != 0 {
         return 0;
     }
@@ -67,7 +67,7 @@ function PathCacheFactory__m_add_2__pOO(v_this: Int64, p_pathId: Int64, p_list: 
 }
 function PathCacheFactory__m_remove_1__pO(v_this: Int64, p_pathId: Int64): Int64 {
     var l_pathId: Int64 = p_pathId;
-    jm_remove_1__hO(PathCacheFactory__uget_hashtable(v_this), l_pathId);
+    jm_remove_1__hO__xInteger(PathCacheFactory__uget_hashtable(v_this), l_pathId);
     if jexc != 0 {
         return 0;
     }
@@ -88,7 +88,7 @@ function PathCacheFactory__m_removeAll_0(v_this: Int64): Int64 {
 }
 function PathCacheFactory__m_getOrCreate_1__pO(v_this: Int64, p_pathIdInteger: Int64): Int64 {
     var l_pathIdInteger: Int64 = p_pathIdInteger;
-    var l_listCanBeNull: Int64 = jm_get_1__hO(PathCacheFactory__uget_hashtable(v_this), l_pathIdInteger);
+    var l_listCanBeNull: Int64 = jm_get_1__hO__xInteger(PathCacheFactory__uget_hashtable(v_this), l_pathIdInteger);
     if jexc != 0 {
         return 0;
     }

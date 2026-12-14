@@ -44,7 +44,7 @@ function AllBinaryCollisionManager__s_getInstance_0(): Int64 {
     AllBinaryCollisionManager__clinit();
     return AllBinaryCollisionManager__sget_allBinaryCollisionManager();
 }
-function AllBinaryCollisionManager__m_process_3__pOOI(v_this: Int64, p_layerManager: Int64, p_collidableInterfaceCompositeInterface: Int64, p_startIndex: Int64): Int64 {
+function AllBinaryCollisionManager__m_process_3__pOOI__xLayerManager_CollidableInterfaceCompositeInterface_int(v_this: Int64, p_layerManager: Int64, p_collidableInterfaceCompositeInterface: Int64, p_startIndex: Int64): Int64 {
     var l_layerManager: Int64 = p_layerManager;
     var l_collidableInterfaceCompositeInterface: Int64 = p_collidableInterfaceCompositeInterface;
     var l_startIndex: Int64 = p_startIndex;
@@ -54,12 +54,12 @@ function AllBinaryCollisionManager__m_process_3__pOOI(v_this: Int64, p_layerMana
     }
     {
         var l_index: Int64 = ji(l_startIndex + 1);
-        var v_jfirst_N69963: Bool = true;
+        var v_jfirst_N71866: Bool = true;
         while true {
-            if !v_jfirst_N69963 {
+            if !v_jfirst_N71866 {
                 l_index = ji(l_index + 1);
             }
-            v_jfirst_N69963 = false;
+            v_jfirst_N71866 = false;
             if !(l_index < l_size) {
                 break;
             }
@@ -67,7 +67,7 @@ function AllBinaryCollisionManager__m_process_3__pOOI(v_this: Int64, p_layerMana
             if jexc != 0 {
                 break;
             }
-            jm_collide_3__hOOO(v_this, l_layerManager, l_collidableInterfaceCompositeInterface, l_collidableInterfaceCompositeInterface2);
+            jm_collide_3__hOOO__xLayerManager_CollidableInterfaceCompositeInterface_CollidableInterfaceCompositeInterface(v_this, l_layerManager, l_collidableInterfaceCompositeInterface, l_collidableInterfaceCompositeInterface2);
             if jexc != 0 {
                 break;
             }
@@ -78,7 +78,7 @@ function AllBinaryCollisionManager__m_process_3__pOOI(v_this: Int64, p_layerMana
     }
     return 0;
 }
-function AllBinaryCollisionManager__m_collide_3__pOOO(v_this: Int64, p_layerManager: Int64, p_collidableInterfaceCompositeInterface: Int64, p_collidableInterfaceCompositeInterface2: Int64): Int64 {
+function AllBinaryCollisionManager__m_collide_3__pOOO__xLayerManager_CollidableInterfaceCompositeInterface_CollidableInterfaceCompositeInterface(v_this: Int64, p_layerManager: Int64, p_collidableInterfaceCompositeInterface: Int64, p_collidableInterfaceCompositeInterface2: Int64): Int64 {
     var l_layerManager: Int64 = p_layerManager;
     var l_collidableInterfaceCompositeInterface: Int64 = p_collidableInterfaceCompositeInterface;
     var l_collidableInterfaceCompositeInterface2: Int64 = p_collidableInterfaceCompositeInterface2;
@@ -90,13 +90,13 @@ function AllBinaryCollisionManager__m_collide_3__pOOO(v_this: Int64, p_layerMana
     if jexc != 0 {
         return 0;
     }
-    if jt(jm_isCollidable_1__hO(l_collidableBase2, l_collidableInterfaceCompositeInterface)) {
-        if jt(jm_isCollisionInterface_2__hOO(l_collidableBase, l_collidableInterfaceCompositeInterface, l_collidableInterfaceCompositeInterface2)) {
-            jm_collideInterface_2__hOO(l_collidableBase, l_collidableInterfaceCompositeInterface, l_collidableInterfaceCompositeInterface2);
+    if jt(jm_isCollidable_1__hO__xCollidableCompositeLayer(l_collidableBase2, l_collidableInterfaceCompositeInterface)) {
+        if jt(jm_isCollisionInterface_2__hOO__xCollidableCompositeLayer_CollidableInterfaceCompositeInterface(l_collidableBase, l_collidableInterfaceCompositeInterface, l_collidableInterfaceCompositeInterface2)) {
+            jm_collideInterface_2__hOO__xCollidableCompositeLayer_CollidableInterfaceCompositeInterface(l_collidableBase, l_collidableInterfaceCompositeInterface, l_collidableInterfaceCompositeInterface2);
             if jexc != 0 {
                 return 0;
             }
-            jm_collideInterface_2__hOO(l_collidableBase2, l_collidableInterfaceCompositeInterface, l_collidableInterfaceCompositeInterface);
+            jm_collideInterface_2__hOO__xCollidableCompositeLayer_CollidableInterfaceCompositeInterface(l_collidableBase2, l_collidableInterfaceCompositeInterface, l_collidableInterfaceCompositeInterface);
             if jexc != 0 {
                 return 0;
             }

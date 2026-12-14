@@ -28,11 +28,11 @@ function WaypointLayer__init_10(v_this: Int64, p_remoteInfo: Int64, p_parentLaye
         return 0;
     }
     WaypointLayer__initFields(v_this);
-    jm_setCollidableInferface_1__hO(v_this, CollidableWaypointBehavior__new_1(1));
+    jm_setCollidableInferface_1__hO__xCollidableWaypointBehavior(v_this, CollidableWaypointBehavior__new_1(1));
     if jexc != 0 {
         return 0;
     }
-    jm_setWaypoint_1__hO(jm_getWaypointBehavior_0(v_this), Waypoint__new_2(v_this, AttackSound__s_getInstance_0()));
+    jm_setWaypoint_1__hO__xWaypoint(jm_getWaypointBehavior_0(v_this), Waypoint__new_2(v_this, AttackSound__s_getInstance_0()));
     if jexc != 0 {
         return 0;
     }
@@ -54,7 +54,7 @@ function WaypointLayer__new_10(p_remoteInfo: Int64, p_parentLayer: Int64, p_grou
 function WaypointLayer__m_construct_1__pO(v_this: Int64, p_rtsPlayerLayerInterface: Int64): Int64 {
     var l_rtsPlayerLayerInterface: Int64 = p_rtsPlayerLayerInterface;
     WaypointLayer__uset_percentCompleteP(v_this, 100);
-    jm_initVisibility_1__hO(v_this, l_rtsPlayerLayerInterface);
+    jm_initVisibility_1__hO__xRTSPlayerLayerInterface(v_this, l_rtsPlayerLayerInterface);
     if jexc != 0 {
         return 0;
     }
@@ -63,7 +63,7 @@ function WaypointLayer__m_construct_1__pO(v_this: Int64, p_rtsPlayerLayerInterfa
 function WaypointLayer__m_paint_1__pO(v_this: Int64, p_graphics: Int64): Int64 {
     var l_graphics: Int64 = p_graphics;
     if jt(jm_isVisible_0(v_this)) {
-        AdvancedRTSGameLayer__m_paint_1__hO(v_this, l_graphics);
+        AdvancedRTSGameLayer__m_paint_1__hO__xGraphics(v_this, l_graphics);
         if jexc != 0 {
             return 0;
         }

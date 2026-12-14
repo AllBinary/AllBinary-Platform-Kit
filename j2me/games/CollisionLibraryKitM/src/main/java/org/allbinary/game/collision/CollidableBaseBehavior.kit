@@ -52,37 +52,37 @@ function CollidableBaseBehavior__m_update_0(v_this: Int64): Int64 {
     return 0;
 }
 function CollidableBaseBehavior__m_getName_0(v_this: Int64): Int64 {
-    return jr_classNameOf(v_this);
+    return jm_getName_0(jr_classOfObject(v_this));
 }
 function CollidableBaseBehavior__m_setCollidable_1__pZ(v_this: Int64, p_collidable: Int64): Int64 {
     var l_collidable: Int64 = p_collidable;
     CollidableBaseBehavior__uset_collidable(v_this, l_collidable);
     return 0;
 }
-function CollidableBaseBehavior__m_isCollidable_1__pO(v_this: Int64, p_ownerLayer: Int64): Int64 {
+function CollidableBaseBehavior__m_isCollidable_1__pO__xCollidableCompositeLayer(v_this: Int64, p_ownerLayer: Int64): Int64 {
     var l_ownerLayer: Int64 = p_ownerLayer;
     return CollidableBaseBehavior__uget_collidable(v_this);
 }
-function CollidableBaseBehavior__m_collide_2__pOO(v_this: Int64, p_ownerLayer: Int64, p_allbinaryCollidableLayer: Int64): Int64 {
+function CollidableBaseBehavior__m_collide_2__pOO__xCollidableCompositeLayer_CollidableCompositeLayer(v_this: Int64, p_ownerLayer: Int64, p_allbinaryCollidableLayer: Int64): Int64 {
     var l_ownerLayer: Int64 = p_ownerLayer;
     var l_allbinaryCollidableLayer: Int64 = p_allbinaryCollidableLayer;
-    jthrow(Exception__new_1(jm_toString_0(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), jgetf_NOT_IMPLEMENTED(CollidableBaseBehavior__uget_commonStrings(v_this))), jgetf_COLON_SEP(CommonLabels__s_getInstance_0())), jr_classNameOf(v_this)))));
+    jthrow(Exception__new_1(jm_toString_0(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), jgetf_NOT_IMPLEMENTED(CollidableBaseBehavior__uget_commonStrings(v_this))), jgetf_COLON_SEP(CommonLabels__s_getInstance_0())), jm_getName_0(jr_classOfObject(v_this))))));
     if jexc != 0 {
         return 0;
     }
     return 0;
 }
-function CollidableBaseBehavior__m_isCollision_2__pOO(v_this: Int64, p_ownerLayer: Int64, p_collisionLayer: Int64): Int64 {
+function CollidableBaseBehavior__m_isCollision_2__pOO__xCollidableCompositeLayer_CollidableCompositeLayer(v_this: Int64, p_ownerLayer: Int64, p_collisionLayer: Int64): Int64 {
     var l_ownerLayer: Int64 = p_ownerLayer;
     var l_collisionLayer: Int64 = p_collisionLayer;
-    return jm_isCollision_2__hOO(CollidableBaseBehavior__uget_layerCollisionUtil(v_this), l_ownerLayer, l_collisionLayer);
+    return jm_isCollision_2__hOO__xCollidableCompositeLayer_CollidableCompositeLayer(CollidableBaseBehavior__uget_layerCollisionUtil(v_this), l_ownerLayer, l_collisionLayer);
 }
-function CollidableBaseBehavior__m_isCollisionInterface_2__pOO(v_this: Int64, p_ownerLayer: Int64, p_collidableInterfaceCompositeInterface: Int64): Int64 {
+function CollidableBaseBehavior__m_isCollisionInterface_2__pOO__xCollidableCompositeLayer_CollidableInterfaceCompositeInterface(v_this: Int64, p_ownerLayer: Int64, p_collidableInterfaceCompositeInterface: Int64): Int64 {
     var l_ownerLayer: Int64 = p_ownerLayer;
     var l_collidableInterfaceCompositeInterface: Int64 = p_collidableInterfaceCompositeInterface;
-    return jm_isCollision_2__hOO(CollidableBaseBehavior__uget_layerCollisionUtil(v_this), l_ownerLayer, l_collidableInterfaceCompositeInterface);
+    return jm_isCollision_2__hOO__xCollidableCompositeLayer_AllBinaryLayer(CollidableBaseBehavior__uget_layerCollisionUtil(v_this), l_ownerLayer, l_collidableInterfaceCompositeInterface);
 }
-function CollidableBaseBehavior__m_collideInterface_2__pOO(v_this: Int64, p_ownerLayer: Int64, p_collidableInterfaceCompositeInterface: Int64): Int64 {
+function CollidableBaseBehavior__m_collideInterface_2__pOO__xCollidableCompositeLayer_CollidableInterfaceCompositeInterface(v_this: Int64, p_ownerLayer: Int64, p_collidableInterfaceCompositeInterface: Int64): Int64 {
     var l_ownerLayer: Int64 = p_ownerLayer;
     var l_collidableInterfaceCompositeInterface: Int64 = p_collidableInterfaceCompositeInterface;
     jthrow(Exception__new_1(jgetf_NOT_IMPLEMENTED(CollidableBaseBehavior__uget_commonStrings(v_this))));
@@ -91,12 +91,12 @@ function CollidableBaseBehavior__m_collideInterface_2__pOO(v_this: Int64, p_owne
     }
     return 0;
 }
-function CollidableBaseBehavior__m_paint_2__pOO(v_this: Int64, p_ownerLayer: Int64, p_graphics: Int64): Int64 {
+function CollidableBaseBehavior__m_paint_2__pOO__xCollidableCompositeLayer_Graphics(v_this: Int64, p_ownerLayer: Int64, p_graphics: Int64): Int64 {
     var l_ownerLayer: Int64 = p_ownerLayer;
     var l_graphics: Int64 = p_graphics;
     return 0;
 }
-function CollidableBaseBehavior__m_getCollisionTypeWith_1__pO(v_this: Int64, p_layerInterface: Int64): Int64 {
+function CollidableBaseBehavior__m_getCollisionTypeWith_1__pO__xAllBinaryLayer(v_this: Int64, p_layerInterface: Int64): Int64 {
     var l_layerInterface: Int64 = p_layerInterface;
     return jgetf_NONE(CollisionTypeFactory__s_getInstance_0());
 }

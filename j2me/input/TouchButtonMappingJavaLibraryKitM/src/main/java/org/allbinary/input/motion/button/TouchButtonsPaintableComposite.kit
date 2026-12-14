@@ -73,7 +73,7 @@ function TouchButtonsPaintableComposite__new_2(p_inputMappingInterface: Int64, p
     }
     return v_this;
 }
-function TouchButtonsPaintableComposite__m_onEvent_1__pO(v_this: Int64, p_eventObject: Int64): Int64 {
+function TouchButtonsPaintableComposite__m_onEvent_1__pO__xAllBinaryEventObject(v_this: Int64, p_eventObject: Int64): Int64 {
     var l_eventObject: Int64 = p_eventObject;
     ForcedLogUtil__s_log_2__hSO(jgetf_PERFORMANCE_MESSAGE(EventStrings__s_getInstance_0()), v_this);
     if jexc != 0 {
@@ -81,7 +81,7 @@ function TouchButtonsPaintableComposite__m_onEvent_1__pO(v_this: Int64, p_eventO
     }
     return 0;
 }
-function TouchButtonsPaintableComposite__m_onCompleteMotionGestureInputEvent_1__pO(v_this: Int64, p_completeMotionGestureInputEvent: Int64): Int64 {
+function TouchButtonsPaintableComposite__m_onCompleteMotionGestureInputEvent_1__pO__xCompleteMotionGestureInputEvent(v_this: Int64, p_completeMotionGestureInputEvent: Int64): Int64 {
     var l_completeMotionGestureInputEvent: Int64 = p_completeMotionGestureInputEvent;
     while true {
         jm_putF_3__hSOS(TouchButtonsPaintableComposite__uget_logUtil(v_this), jgetf_START(TouchButtonsPaintableComposite__uget_commonStrings(v_this)), v_this, jr_str(jr_lit("onCompleteMotionGestureInputEvent")));
@@ -124,11 +124,11 @@ function TouchButtonsPaintableComposite__m_onCompleteMotionGestureInputEvent_1__
             return 0;
         }
         TouchButtonsPaintableComposite__uset_released(v_this, 0);
-        jm_putF_3__hSOS(TouchButtonsPaintableComposite__uget_logUtil(v_this), jm_toString_0(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), jr_str(jr_lit("GameKey: "))), jm_toString_1__hO(StringUtil__s_getInstance_0(), l_gameKey)), jr_str(jr_lit(" MotionGestureInput: "))), jm_toString_1__hO(StringUtil__s_getInstance_0(), l_motionGestureInput))), v_this, TouchButtonsPaintableComposite__uget_METHOD_NAME(v_this));
+        jm_putF_3__hSOS(TouchButtonsPaintableComposite__uget_logUtil(v_this), jm_toString_0(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), jr_str(jr_lit("GameKey: "))), jm_toString_1__hO__xGameKey(StringUtil__s_getInstance_0(), l_gameKey)), jr_str(jr_lit(" MotionGestureInput: "))), jm_toString_1__hO__xMotionGestureInput(StringUtil__s_getInstance_0(), l_motionGestureInput))), v_this, TouchButtonsPaintableComposite__uget_METHOD_NAME(v_this));
         if jexc != 0 {
             break;
         }
-        jm_processInputMapping_2__hOO(TouchButtonsPaintableComposite__uget_inputMappingInterface(v_this), l_gameKey, l_motionGestureInput);
+        jm_processInputMapping_2__hOO__xGameKey_MotionGestureInput(TouchButtonsPaintableComposite__uget_inputMappingInterface(v_this), l_gameKey, l_motionGestureInput);
         if jexc != 0 {
             break;
         }

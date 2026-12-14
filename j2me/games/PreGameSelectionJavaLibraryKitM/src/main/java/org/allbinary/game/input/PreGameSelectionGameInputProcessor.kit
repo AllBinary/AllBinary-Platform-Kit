@@ -82,7 +82,7 @@ function PreGameSelectionGameInputProcessor__m_onInput_1__pO(v_this: Int64, p_li
             if jexc != 0 {
                 break;
             }
-            var l_key: Int64 = GameKeyEventUtil__s_getKey_1__hO(l_anyType);
+            var l_key: Int64 = GameKeyEventUtil__s_getKey_1__hO__xAny(l_anyType);
             if jexc != 0 {
                 break;
             }
@@ -109,7 +109,7 @@ function PreGameSelectionGameInputProcessor__m_onInput_1__pO(v_this: Int64, p_li
                         if jexc != 0 {
                             break;
                         }
-                        jm_processThread_1__hO(ThreadObjectUtil__s_getInstance_0(), PreGameSelectionGameInputProcessor__uget_abRunnable(v_this));
+                        jm_processThread_1__hO__xABRunnable(ThreadObjectUtil__s_getInstance_0(), PreGameSelectionGameInputProcessor__uget_abRunnable(v_this));
                         if jexc != 0 {
                             break;
                         }
@@ -149,7 +149,7 @@ function PreGameSelectionGameInputProcessor__m_getName_0(v_this: Int64): Int64 {
 function PreGameSelectionGameInputProcessor__m_getPlayerGameInput_0(v_this: Int64): Int64 {
     return PreGameSelectionGameInputProcessor__uget_playerGameInput(v_this);
 }
-// jclass PreGameSelectionRunnable extends Processor
+// jclass PreGameSelectionRunnable extends ABRunnable
 // jfield PreGameSelectionRunnable jouter inputProcessor
 // jouter PreGameSelectionRunnable PreGameSelectionGameInputProcessor
 var PreGameSelectionRunnable__sinit: Int64 = 0;
@@ -158,32 +158,33 @@ function PreGameSelectionRunnable__clinit(): Int64 {
         return 0;
     }
     PreGameSelectionRunnable__sinit = 1;
-    Processor__clinit();
+    ABRunnable__clinit();
     return 0;
 }
 function PreGameSelectionRunnable__initFields(v_this: Int64): Int64 {
     return 0;
 }
-function PreGameSelectionGameInputProcessor__init_1(v_this: Int64, p_inputProcessor: Int64): Int64 {
+function PreGameSelectionRunnable__init_2(v_this: Int64, p_jouter: Int64, p_inputProcessor: Int64): Int64 {
+    PreGameSelectionRunnable__uset_jouter(v_this, p_jouter);
     var l_inputProcessor: Int64 = p_inputProcessor;
-    Processor__init_0(v_this);
+    ABRunnable__init_0(v_this);
     if jexc != 0 {
         return 0;
     }
-    PreGameSelectionGameInputProcessor__initFields(v_this);
-    PreGameSelectionGameInputProcessor__uset_inputProcessor(v_this, l_inputProcessor);
+    PreGameSelectionRunnable__initFields(v_this);
+    PreGameSelectionRunnable__uset_inputProcessor(v_this, l_inputProcessor);
     return 0;
 }
-function PreGameSelectionGameInputProcessor__new_1(p_inputProcessor: Int64): Int64 {
-    PreGameSelectionGameInputProcessor__clinit();
-    var v_this: Int64 = jnew(jcid_PreGameSelectionGameInputProcessor, jsize_PreGameSelectionGameInputProcessor);
-    PreGameSelectionGameInputProcessor__init_1(v_this, p_inputProcessor);
+function PreGameSelectionRunnable__new_2(p_jouter: Int64, p_inputProcessor: Int64): Int64 {
+    PreGameSelectionRunnable__clinit();
+    var v_this: Int64 = jnew(jcid_PreGameSelectionRunnable, jsize_PreGameSelectionRunnable);
+    PreGameSelectionRunnable__init_2(v_this, p_jouter, p_inputProcessor);
     if jexc != 0 {
         return 0;
     }
     return v_this;
 }
-function PreGameSelectionGameInputProcessor__m_run_0(v_this: Int64): Int64 {
+function PreGameSelectionRunnable__m_run_0(v_this: Int64): Int64 {
     while true {
         jm_setRunning_1__hZ(v_this, 1);
         if jexc != 0 {
@@ -193,11 +194,11 @@ function PreGameSelectionGameInputProcessor__m_run_0(v_this: Int64): Int64 {
         if jexc != 0 {
             break;
         }
-        jm_setGameState_1__hU(jgetf_gameCanvas(PreGameSelectionGameInputProcessor__uget_inputProcessor(v_this)), jgetf_nextGameState(PreGameSelectionGameInputProcessor__uget_inputProcessor(v_this)));
+        jm_setGameState_1__hU(jgetf_gameCanvas(PreGameSelectionRunnable__uget_inputProcessor(v_this)), jgetf_nextGameState(PreGameSelectionRunnable__uget_inputProcessor(v_this)));
         if jexc != 0 {
             break;
         }
-        jm_removeListener_1__hU(GameKeyEventHandler__s_getInstance_0(), jm_getPlayerGameInput_0(PreGameSelectionGameInputProcessor__uget_inputProcessor(v_this)));
+        jm_removeListener_1__hU(GameKeyEventHandler__s_getInstance_0(), jm_getPlayerGameInput_0(PreGameSelectionRunnable__uget_inputProcessor(v_this)));
         if jexc != 0 {
             break;
         }

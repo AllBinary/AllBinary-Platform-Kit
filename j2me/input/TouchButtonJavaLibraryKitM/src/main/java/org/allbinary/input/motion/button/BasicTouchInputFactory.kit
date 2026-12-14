@@ -119,7 +119,7 @@ function BasicTouchInputFactory__new_0(): Int64 {
     }
     return v_this;
 }
-function BasicTouchInputFactory__m_init_1__pO(v_this: Int64, p_inputToGameKeyMapping: Int64): Int64 {
+function BasicTouchInputFactory__m_init_1__pO__xInputToGameKeyMapping(v_this: Int64, p_inputToGameKeyMapping: Int64): Int64 {
     var l_inputToGameKeyMapping: Int64 = p_inputToGameKeyMapping;
     if jt(jnot(BasicTouchInputFactory__uget_initialized(v_this))) {
         BasicTouchInputFactory__uset_initialized(v_this, 1);
@@ -182,7 +182,7 @@ function BasicTouchInputFactory__m_init_1__pO(v_this: Int64, p_inputToGameKeyMap
     }
     return 0;
 }
-function BasicTouchInputFactory__m_updateAll_1__pO(v_this: Int64, p_inputToGameKeyMapping: Int64): Int64 {
+function BasicTouchInputFactory__m_updateAll_1__pO__xInputToGameKeyMapping(v_this: Int64, p_inputToGameKeyMapping: Int64): Int64 {
     var l_inputToGameKeyMapping: Int64 = p_inputToGameKeyMapping;
     jm_updateAllFromList_2__hOO(v_this, BasicTouchInputFactory__uget_list(v_this), l_inputToGameKeyMapping);
     if jexc != 0 {
@@ -190,7 +190,7 @@ function BasicTouchInputFactory__m_updateAll_1__pO(v_this: Int64, p_inputToGameK
     }
     return 0;
 }
-function BasicTouchInputFactory__m_updateAllFromList_2__pOO(v_this: Int64, p_list: Int64, p_inputToGameKeyMapping: Int64): Int64 {
+function BasicTouchInputFactory__m_updateAllFromList_2__pOO__xBasicArrayList_InputToGameKeyMapping(v_this: Int64, p_list: Int64, p_inputToGameKeyMapping: Int64): Int64 {
     var l_list: Int64 = p_list;
     var l_inputToGameKeyMapping: Int64 = p_inputToGameKeyMapping;
     jm_putF_3__hSOS(BasicTouchInputFactory__uget_logUtil(v_this), jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(StringMaker__new_0(), jgetf_START_LABEL(CommonLabels__s_getInstance_0())), jm_size_0(l_list))), v_this, jr_str(jr_lit("updateAll")));
@@ -200,12 +200,12 @@ function BasicTouchInputFactory__m_updateAllFromList_2__pOO(v_this: Int64, p_lis
     var l_touchButtonInput: Int64 = 0;
     {
         var l_index: Int64 = ji(jm_size_0(l_list) - 1);
-        var v_jfirst_N71622: Bool = true;
+        var v_jfirst_N70232: Bool = true;
         while true {
-            if !v_jfirst_N71622 {
+            if !v_jfirst_N70232 {
                 l_index = ji(l_index - 1);
             }
-            v_jfirst_N71622 = false;
+            v_jfirst_N70232 = false;
             if !jk_ge(l_index, 0) {
                 break;
             }
@@ -213,7 +213,7 @@ function BasicTouchInputFactory__m_updateAllFromList_2__pOO(v_this: Int64, p_lis
             if jexc != 0 {
                 break;
             }
-            jm_update_1__hO(l_touchButtonInput, l_inputToGameKeyMapping);
+            jm_update_1__hO__xInputToGameKeyMapping(l_touchButtonInput, l_inputToGameKeyMapping);
             if jexc != 0 {
                 break;
             }

@@ -48,13 +48,13 @@ function GameLevelDisplayChangeEventListenersFactory__s_getInstance_0(): Int64 {
     GameLevelDisplayChangeEventListenersFactory__clinit();
     return GameLevelDisplayChangeEventListenersFactory__sget_instance();
 }
-function GameLevelDisplayChangeEventListenersFactory__m_add_1__pO(v_this: Int64, p_displayChangeEventListener: Int64): Int64 {
+function GameLevelDisplayChangeEventListenersFactory__m_add_1__pO__xDisplayChangeEventListener(v_this: Int64, p_displayChangeEventListener: Int64): Int64 {
     var l_displayChangeEventListener: Int64 = p_displayChangeEventListener;
-    jm_add_1__hO(GameLevelDisplayChangeEventListenersFactory__uget_list(v_this), l_displayChangeEventListener);
+    jm_add_1__hO__xDisplayChangeEventListener(GameLevelDisplayChangeEventListenersFactory__uget_list(v_this), l_displayChangeEventListener);
     if jexc != 0 {
         return 0;
     }
-    jm_addListenerInterface_1__hO(DisplayChangeEventHandler__s_getInstance_0(), l_displayChangeEventListener);
+    jm_addListenerInterface_1__hO__xDisplayChangeEventListener(DisplayChangeEventHandler__s_getInstance_0(), l_displayChangeEventListener);
     if jexc != 0 {
         return 0;
     }
@@ -68,9 +68,9 @@ function GameLevelDisplayChangeEventListenersFactory__m_clear_0(v_this: Int64): 
     var l_displayChangeEventListener: Int64 = 0;
     {
         var l_index: Int64 = jm_size_0(GameLevelDisplayChangeEventListenersFactory__uget_list(v_this));
-        var v_jfirst_N67390: Bool = true;
+        var v_jfirst_N67040: Bool = true;
         while true {
-            v_jfirst_N67390 = false;
+            v_jfirst_N67040 = false;
             if !jk_ge(jr_predec(&l_index), 0) {
                 break;
             }
@@ -78,7 +78,7 @@ function GameLevelDisplayChangeEventListenersFactory__m_clear_0(v_this: Int64): 
             if jexc != 0 {
                 break;
             }
-            jm_removeListener_1__hO(l_displayChangeEventHandler, l_displayChangeEventListener);
+            jm_removeListener_1__hO__xDisplayChangeEventListener(l_displayChangeEventHandler, l_displayChangeEventListener);
             if jexc != 0 {
                 break;
             }

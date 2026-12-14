@@ -143,20 +143,20 @@ function AbFile__m_deleteOnExit_0(v_this: Int64): Int64 {
 function AbFile__m_list_0(v_this: Int64): Int64 {
     return jm_list_0(AbFile__uget_file(v_this));
 }
-function AbFile__m_listWithFilter_1__pO(v_this: Int64, p_filter: Int64): Int64 {
+function AbFile__m_listWithFilter_1__pO__xFilenameFilter(v_this: Int64, p_filter: Int64): Int64 {
     var l_filter: Int64 = p_filter;
-    return jm_list_1__hO(AbFile__uget_file(v_this), l_filter);
+    return jm_list_1__hO__xFilenameFilter(AbFile__uget_file(v_this), l_filter);
 }
 function AbFile__m_listFiles_0(v_this: Int64): Int64 {
     return jm_listFiles_0(AbFile__uget_file(v_this));
 }
-function AbFile__m_listFilesFileNameFilter_1__pO(v_this: Int64, p_filter: Int64): Int64 {
+function AbFile__m_listFilesFileNameFilter_1__pO__xFilenameFilter(v_this: Int64, p_filter: Int64): Int64 {
     var l_filter: Int64 = p_filter;
-    return jm_listFiles_1__hO(AbFile__uget_file(v_this), l_filter);
+    return jm_listFiles_1__hO__xFilenameFilter(AbFile__uget_file(v_this), l_filter);
 }
-function AbFile__m_listFilesFileFilter_1__pO(v_this: Int64, p_filter: Int64): Int64 {
+function AbFile__m_listFilesFileFilter_1__pO__xFileFilter(v_this: Int64, p_filter: Int64): Int64 {
     var l_filter: Int64 = p_filter;
-    return jm_listFiles_1__hO(AbFile__uget_file(v_this), l_filter);
+    return jm_listFiles_1__hO__xFileFilter(AbFile__uget_file(v_this), l_filter);
 }
 function AbFile__m_mkdir_0(v_this: Int64): Int64 {
     return jm_mkdir_0(AbFile__uget_file(v_this));
@@ -164,9 +164,9 @@ function AbFile__m_mkdir_0(v_this: Int64): Int64 {
 function AbFile__m_mkdirs_0(v_this: Int64): Int64 {
     return jm_mkdirs_0(AbFile__uget_file(v_this));
 }
-function AbFile__m_renameTo_1__pO(v_this: Int64, p_dest: Int64): Int64 {
+function AbFile__m_renameTo_1__pO__xAbFile(v_this: Int64, p_dest: Int64): Int64 {
     var l_dest: Int64 = p_dest;
-    return jm_renameTo_1__hO(AbFile__uget_file(v_this), jm_getFile_0(l_dest));
+    return jm_renameTo_1__hO__xFile(AbFile__uget_file(v_this), jm_getFile_0(l_dest));
 }
 function AbFile__m_setLastModified_1__pL(v_this: Int64, p_time: Int64): Int64 {
     var l_time: Int64 = p_time;
@@ -214,11 +214,11 @@ function AbFile__m_getFreeSpace_0(v_this: Int64): Int64 {
 function AbFile__m_getUsableSpace_0(v_this: Int64): Int64 {
     return jm_getUsableSpace_0(AbFile__uget_file(v_this));
 }
-function AbFile__m_compareTo_1__pO(v_this: Int64, p_pathname: Int64): Int64 {
+function AbFile__m_compareTo_1__pO__xFile(v_this: Int64, p_pathname: Int64): Int64 {
     var l_pathname: Int64 = p_pathname;
-    return jm_compareTo_1__hO(AbFile__uget_file(v_this), l_pathname);
+    return jm_compareTo_1__hO__xFile(AbFile__uget_file(v_this), l_pathname);
 }
-function AbFile__m_equals_1__pO(v_this: Int64, p_obj: Int64): Int64 {
+function AbFile__m_equals_1__pO__xAny(v_this: Int64, p_obj: Int64): Int64 {
     var l_obj: Int64 = p_obj;
     return jm_equalsNotstring_2__hOO(TsUtil__s_getInstance_0(), AbFile__uget_file(v_this), l_obj);
 }

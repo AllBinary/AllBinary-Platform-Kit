@@ -307,14 +307,14 @@ function OpenGLConfiguration__m_write_0(v_this: Int64): Int64 {
         }
     }
     {
-        var v_jsave_N75077: Int64 = jexc;
+        var v_jsave_N72125: Int64 = jexc;
         jexc = 0;
-        jm_close_1__hO(StreamUtil__s_getInstance_0(), l_closeable);
+        jm_close_1__hO__xCloseable(StreamUtil__s_getInstance_0(), l_closeable);
         if jexc != 0 {
             return 0;
         }
         if jexc == 0 {
-            jexc = v_jsave_N75077;
+            jexc = v_jsave_N72125;
         }
     }
     if jexc != 0 {
@@ -402,7 +402,7 @@ function OpenGLConfiguration__m_init_0(v_this: Int64): Int64 {
     }
     return 0;
 }
-function OpenGLConfiguration__m_update_2__pOZ(v_this: Int64, p_gameFeature: Int64, p_colorLocked: Int64): Int64 {
+function OpenGLConfiguration__m_update_2__pOZ__xFeature_boolean(v_this: Int64, p_gameFeature: Int64, p_colorLocked: Int64): Int64 {
     var l_gameFeature: Int64 = p_gameFeature;
     var l_colorLocked: Int64 = p_colorLocked;
     var l_features: Int64 = Features__s_getInstance_0();
@@ -415,7 +415,7 @@ function OpenGLConfiguration__m_update_2__pOZ(v_this: Int64, p_gameFeature: Int6
     }
     var l_modified: Int64 = 0;
     if l_gameFeature == jgetf_OPENGL(l_openGLFeatureFactory) {
-        if jt(jm_isFeature_1__hO(l_features, l_gameFeature)) {
+        if jt(jm_isFeature_1__hO__xFeature(l_features, l_gameFeature)) {
             if jt(jnot(jm_isOpenGL_0(v_this))) {
                 jm_setOpenGL_1__hZ(v_this, 1);
                 if jexc != 0 {
@@ -434,9 +434,9 @@ function OpenGLConfiguration__m_update_2__pOZ(v_this: Int64, p_gameFeature: Int6
         }
     }
     if l_gameFeature == jgetf_OPENGL_AND_GAME_HAVE_DIFFERENT_THREADS(l_openGLFeatureFactory) || l_gameFeature == jgetf_OPENGL_AS_GAME_THREAD(l_openGLFeatureFactory) {
-        if jt(jm_isFeature_1__hO(l_features, l_gameFeature)) {
+        if jt(jm_isFeature_1__hO__xFeature(l_features, l_gameFeature)) {
             if l_gameFeature != jm_getType_0(v_this) {
-                jm_setType_1__hO(v_this, l_gameFeature);
+                jm_setType_1__hO__xOpenGLFeature(v_this, l_gameFeature);
                 if jexc != 0 {
                     return 0;
                 }
@@ -445,9 +445,9 @@ function OpenGLConfiguration__m_update_2__pOZ(v_this: Int64, p_gameFeature: Int6
         }
     }
     if l_gameFeature == jgetf_IMAGE_COLOR_DEPTH_4444(l_openGLFeatureFactory) || l_gameFeature == jgetf_IMAGE_COLOR_DEPTH_565(l_openGLFeatureFactory) || l_gameFeature == jgetf_IMAGE_COLOR_DEPTH_8888(l_openGLFeatureFactory) {
-        if jt(jm_isFeature_1__hO(l_features, l_gameFeature)) {
+        if jt(jm_isFeature_1__hO__xFeature(l_features, l_gameFeature)) {
             if jm_getImageColor_0(v_this) != l_gameFeature {
-                jm_setImageColor_1__hO(v_this, l_gameFeature);
+                jm_setImageColor_1__hO__xOpenGLFeature(v_this, l_gameFeature);
                 if jexc != 0 {
                     return 0;
                 }
@@ -474,9 +474,9 @@ function OpenGLConfiguration__m_update_2__pOZ(v_this: Int64, p_gameFeature: Int6
         }
     }
     if l_gameFeature == jgetf_OPENGL_COLOR_DEPTH_4444(l_openGLFeatureFactory) || l_gameFeature == jgetf_OPENGL_COLOR_DEPTH_565(l_openGLFeatureFactory) || l_gameFeature == jgetf_OPENGL_COLOR_DEPTH_8888(l_openGLFeatureFactory) {
-        if jt(jm_isFeature_1__hO(l_features, l_gameFeature)) {
+        if jt(jm_isFeature_1__hO__xFeature(l_features, l_gameFeature)) {
             if jm_getColor_0(v_this) != l_gameFeature {
-                jm_setColor_1__hO(v_this, l_gameFeature);
+                jm_setColor_1__hO__xOpenGLFeature(v_this, l_gameFeature);
                 if jexc != 0 {
                     return 0;
                 }
@@ -485,8 +485,8 @@ function OpenGLConfiguration__m_update_2__pOZ(v_this: Int64, p_gameFeature: Int6
         }
     }
     if l_gameFeature == jgetf_OPENGL_AUTO_SELECT(l_openGLFeatureFactory) || l_gameFeature == jgetf_OPENGL_MINIMUM(l_openGLFeatureFactory) {
-        if jt(jm_isFeature_1__hO(l_features, l_gameFeature)) {
-            jm_setVersionSelector_1__hO(v_this, l_gameFeature);
+        if jt(jm_isFeature_1__hO__xFeature(l_features, l_gameFeature)) {
+            jm_setVersionSelector_1__hO__xOpenGLFeature(v_this, l_gameFeature);
             if jexc != 0 {
                 return 0;
             }
@@ -509,7 +509,7 @@ function OpenGLConfiguration__m_setOpenGL_1__pZ(v_this: Int64, p_opengl: Int64):
 function OpenGLConfiguration__m_isOpenGL_0(v_this: Int64): Int64 {
     return OpenGLConfiguration__uget_opengl(v_this);
 }
-function OpenGLConfiguration__m_setImageColor_1__pO(v_this: Int64, p_imageColor: Int64): Int64 {
+function OpenGLConfiguration__m_setImageColor_1__pO__xOpenGLFeature(v_this: Int64, p_imageColor: Int64): Int64 {
     var l_imageColor: Int64 = p_imageColor;
     OpenGLConfiguration__uset_imageColor(v_this, l_imageColor);
     return 0;
@@ -517,7 +517,7 @@ function OpenGLConfiguration__m_setImageColor_1__pO(v_this: Int64, p_imageColor:
 function OpenGLConfiguration__m_getImageColor_0(v_this: Int64): Int64 {
     return OpenGLConfiguration__uget_imageColor(v_this);
 }
-function OpenGLConfiguration__m_setColor_1__pO(v_this: Int64, p_color: Int64): Int64 {
+function OpenGLConfiguration__m_setColor_1__pO__xOpenGLFeature(v_this: Int64, p_color: Int64): Int64 {
     var l_color: Int64 = p_color;
     OpenGLConfiguration__uset_color(v_this, l_color);
     return 0;
@@ -525,7 +525,7 @@ function OpenGLConfiguration__m_setColor_1__pO(v_this: Int64, p_color: Int64): I
 function OpenGLConfiguration__m_getColor_0(v_this: Int64): Int64 {
     return OpenGLConfiguration__uget_color(v_this);
 }
-function OpenGLConfiguration__m_setVersionSelector_1__pO(v_this: Int64, p_versionSelector: Int64): Int64 {
+function OpenGLConfiguration__m_setVersionSelector_1__pO__xOpenGLFeature(v_this: Int64, p_versionSelector: Int64): Int64 {
     var l_versionSelector: Int64 = p_versionSelector;
     OpenGLConfiguration__uset_versionSelector(v_this, l_versionSelector);
     return 0;
@@ -533,7 +533,7 @@ function OpenGLConfiguration__m_setVersionSelector_1__pO(v_this: Int64, p_versio
 function OpenGLConfiguration__m_getVersionSelector_0(v_this: Int64): Int64 {
     return OpenGLConfiguration__uget_versionSelector(v_this);
 }
-function OpenGLConfiguration__m_setType_1__pO(v_this: Int64, p_type: Int64): Int64 {
+function OpenGLConfiguration__m_setType_1__pO__xOpenGLFeature(v_this: Int64, p_type: Int64): Int64 {
     var l_type: Int64 = p_type;
     OpenGLConfiguration__uset_type(v_this, l_type);
     return 0;

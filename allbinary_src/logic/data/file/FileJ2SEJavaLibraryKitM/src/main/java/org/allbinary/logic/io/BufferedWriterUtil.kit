@@ -109,13 +109,13 @@ function BufferedWriterUtil__m_overwrite_2__pSS(v_this: Int64, p_path: Int64, p_
             }
         }
     }
-    jm_write_2__hOS(v_this, l_abFile, l_data);
+    jm_write_2__hOS__xAbFile_String(v_this, l_abFile, l_data);
     if jexc != 0 {
         return 0;
     }
     return 0;
 }
-function BufferedWriterUtil__m_overwrite_2__pOS(v_this: Int64, p_abFile: Int64, p_data: Int64): Int64 {
+function BufferedWriterUtil__m_overwrite_2__pOS__xAbFile_String(v_this: Int64, p_abFile: Int64, p_data: Int64): Int64 {
     var l_abFile: Int64 = p_abFile;
     var l_data: Int64 = p_data;
     if jt(jm_exists_0(l_abFile)) {
@@ -160,16 +160,16 @@ function BufferedWriterUtil__m_overwrite_2__pOS(v_this: Int64, p_abFile: Int64, 
             }
         }
     }
-    jm_write_2__hOS(v_this, l_abFile, l_data);
+    jm_write_2__hOS__xAbFile_String(v_this, l_abFile, l_data);
     if jexc != 0 {
         return 0;
     }
     return 0;
 }
-function BufferedWriterUtil__m_write_2__pOS(v_this: Int64, p_abFile: Int64, p_data: Int64): Int64 {
+function BufferedWriterUtil__m_write_2__pOS__xAbFile_String(v_this: Int64, p_abFile: Int64, p_data: Int64): Int64 {
     var l_abFile: Int64 = p_abFile;
     var l_data: Int64 = p_data;
-    var l_fileOut: Int64 = BufferedWriter__new_1(FileWriter__new_1(AbFileNativeUtil__s_get_1__hO(l_abFile)));
+    var l_fileOut: Int64 = BufferedWriter__new_1(FileWriter__new_1(AbFileNativeUtil__s_get_1__hO__xAbFile(l_abFile)));
     if jexc != 0 {
         return 0;
     }

@@ -32,19 +32,19 @@ function ReleaseHelper__new_1(p_touchButtonRecognizer: Int64): Int64 {
     }
     return v_this;
 }
-function ReleaseHelper__m_release_2__pOI(v_this: Int64, p_touchButtonInput: Int64, p_deviceId: Int64): Int64 {
+function ReleaseHelper__m_release_2__pOI__xTouchButtonInput_int(v_this: Int64, p_touchButtonInput: Int64, p_deviceId: Int64): Int64 {
     var l_touchButtonInput: Int64 = p_touchButtonInput;
     var l_deviceId: Int64 = p_deviceId;
     var l_nextTouchButtonInput: Int64 = 0;
     var l_gameKeyEvent: Int64 = 0;
     {
         var l_index: Int64 = ji(jm_size_0(jgetf_currentlyPressedTouchButtonSingleton(ReleaseHelper__uget_touchButtonRecognizer(v_this))) - 1);
-        var v_jfirst_N67207: Bool = true;
+        var v_jfirst_N66788: Bool = true;
         while true {
-            if !v_jfirst_N67207 {
+            if !v_jfirst_N66788 {
                 l_index = ji(l_index - 1);
             }
-            v_jfirst_N67207 = false;
+            v_jfirst_N66788 = false;
             if !jk_ge(l_index, 0) {
                 break;
             }
@@ -56,11 +56,11 @@ function ReleaseHelper__m_release_2__pOI(v_this: Int64, p_touchButtonInput: Int6
             if jexc != 0 {
                 break;
             }
-            jm_fireEvent_1__hO(jgetf_upGameKeyEventHandler(ReleaseHelper__uget_touchButtonRecognizer(v_this)), l_gameKeyEvent);
+            jm_fireEvent_1__hO__xGameKeyEvent(jgetf_upGameKeyEventHandler(ReleaseHelper__uget_touchButtonRecognizer(v_this)), l_gameKeyEvent);
             if jexc != 0 {
                 break;
             }
-            jm_fireEvent_1__hO(jm_getInstanceForDevice_1__hI(jgetf_upGameKeyEventHandler(ReleaseHelper__uget_touchButtonRecognizer(v_this)), l_deviceId), l_gameKeyEvent);
+            jm_fireEvent_1__hO__xGameKeyEvent(jm_getInstanceForDevice_1__hI(jgetf_upGameKeyEventHandler(ReleaseHelper__uget_touchButtonRecognizer(v_this)), l_deviceId), l_gameKeyEvent);
             if jexc != 0 {
                 break;
             }

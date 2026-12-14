@@ -49,9 +49,9 @@ function LivesHudWidget__new_4(p_animationInterface: Int64, p_lifeInterface: Int
     }
     return v_this;
 }
-function LivesHudWidget__m_updateMeasurement_1__pO(v_this: Int64, p_graphics: Int64): Int64 {
+function LivesHudWidget__m_updateMeasurement_1__pO__xGraphics(v_this: Int64, p_graphics: Int64): Int64 {
     var l_graphics: Int64 = p_graphics;
-    BasicHud__m_updateMeasurement_1__hO(v_this, l_graphics);
+    BasicHud__m_updateMeasurement_1__hO__xGraphics(v_this, l_graphics);
     if jexc != 0 {
         return 0;
     }
@@ -61,12 +61,12 @@ function LivesHudWidget__m_updateMeasurement_1__pO(v_this: Int64, p_graphics: In
     }
     {
         var l_index: Int64 = 0;
-        var v_jfirst_N69809: Bool = true;
+        var v_jfirst_N69194: Bool = true;
         while true {
-            if !v_jfirst_N69809 {
+            if !v_jfirst_N69194 {
                 l_index = ji(l_index + 1);
             }
-            v_jfirst_N69809 = false;
+            v_jfirst_N69194 = false;
             if !(l_index < l_maxLives) {
                 break;
             }
@@ -81,9 +81,9 @@ function LivesHudWidget__m_updateMeasurement_1__pO(v_this: Int64, p_graphics: In
     }
     return 0;
 }
-function LivesHudWidget__m_onDisplayChangeEvent_1__pO(v_this: Int64, p_displayChangeEvent: Int64): Int64 {
+function LivesHudWidget__m_onDisplayChangeEvent_1__pO__xDisplayChangeEvent(v_this: Int64, p_displayChangeEvent: Int64): Int64 {
     var l_displayChangeEvent: Int64 = p_displayChangeEvent;
-    BasicHud__m_onDisplayChangeEvent_1__hO(v_this, l_displayChangeEvent);
+    BasicHud__m_onDisplayChangeEvent_1__hO__xDisplayChangeEvent(v_this, l_displayChangeEvent);
     if jexc != 0 {
         return 0;
     }
@@ -99,21 +99,21 @@ function LivesHudWidget__m_setX_1__pI(v_this: Int64, p_x: Int64): Int64 {
     LivesHudWidget__uset_myFontProcessor(v_this, LivesHudWidget__uget_updateMyFontProcessor(v_this));
     return 0;
 }
-function LivesHudWidget__m_paint_1__pO(v_this: Int64, p_graphics: Int64): Int64 {
+function LivesHudWidget__m_paint_1__pO__xGraphics(v_this: Int64, p_graphics: Int64): Int64 {
     var l_graphics: Int64 = p_graphics;
-    jm_process_1__hO(LivesHudWidget__uget_myFontProcessor(v_this), l_graphics);
+    jm_process_1__hO__xGraphics(LivesHudWidget__uget_myFontProcessor(v_this), l_graphics);
     if jexc != 0 {
         return 0;
     }
     {
         var l_index: Int64 = jm_get_0(jm_getLifeInterface_0(v_this));
-        var v_jfirst_N70275: Bool = true;
+        var v_jfirst_N69660: Bool = true;
         while true {
-            v_jfirst_N70275 = false;
+            v_jfirst_N69660 = false;
             if !jk_ge(jr_predec(&l_index), 0) {
                 break;
             }
-            jm_paintXY_3__hOII(LivesHudWidget__uget_animationInterface(v_this), l_graphics, jr_aget(LivesHudWidget__uget_xArray(v_this), l_index), jm_getY_0(v_this));
+            jm_paintXY_3__hOII__xGraphics_int_int(LivesHudWidget__uget_animationInterface(v_this), l_graphics, jr_aget(LivesHudWidget__uget_xArray(v_this), l_index), jm_getY_0(v_this));
             if jexc != 0 {
                 break;
             }
@@ -124,7 +124,7 @@ function LivesHudWidget__m_paint_1__pO(v_this: Int64, p_graphics: Int64): Int64 
     }
     return 0;
 }
-function LivesHudWidget__m_paintThreed_1__pO(v_this: Int64, p_graphics: Int64): Int64 {
+function LivesHudWidget__m_paintThreed_1__pO__xGraphics(v_this: Int64, p_graphics: Int64): Int64 {
     var l_graphics: Int64 = p_graphics;
     return 0;
 }

@@ -65,7 +65,7 @@ function TimeHudWidget__new_5(p_location: Int64, p_direction: Int64, p_bufferZon
     }
     return v_this;
 }
-function TimeHudWidget__m_updateMeasurement_1__pO(v_this: Int64, p_graphics: Int64): Int64 {
+function TimeHudWidget__m_updateMeasurement_1__pO__xGraphics(v_this: Int64, p_graphics: Int64): Int64 {
     var l_graphics: Int64 = p_graphics;
     var l_font: Int64 = jm_getFont_0(l_graphics);
     if jexc != 0 {
@@ -75,11 +75,11 @@ function TimeHudWidget__m_updateMeasurement_1__pO(v_this: Int64, p_graphics: Int
     if jexc != 0 {
         return 0;
     }
-    TimeHudWidget__uset_offset(v_this, ji(jm_stringWidth_1__hS(l_font, TimeHudWidget__uget_TIME_STRING(v_this)) + MyFontProcessor__s_defaultStringWidth_2__hOI(l_font, 3)));
+    TimeHudWidget__uset_offset(v_this, ji(jm_stringWidth_1__hS(l_font, TimeHudWidget__uget_TIME_STRING(v_this)) + MyFontProcessor__s_defaultStringWidth_2__hOI__xFont_int(l_font, 3)));
     if jexc != 0 {
         return 0;
     }
-    BasicHud__m_updateMeasurement_1__hO(v_this, l_graphics);
+    BasicHud__m_updateMeasurement_1__hO__xGraphics(v_this, l_graphics);
     if jexc != 0 {
         return 0;
     }
@@ -110,7 +110,7 @@ function TimeHudWidget__m_set_0(v_this: Int64): Int64 {
 function TimeHudWidget__m_getTimer_0(v_this: Int64): Int64 {
     return TimeHudWidget__uget_timer(v_this);
 }
-function TimeHudWidget__m_paint_1__pO(v_this: Int64, p_graphics: Int64): Int64 {
+function TimeHudWidget__m_paint_1__pO__xGraphics(v_this: Int64, p_graphics: Int64): Int64 {
     var l_graphics: Int64 = p_graphics;
     BasicHud__m_paintDX_8__hOAIIAIII(v_this, l_graphics, TimeHudWidget__uget_TIME_CHAR_ARRAY(v_this), 0, jr_alen(TimeHudWidget__uget_TIME_CHAR_ARRAY(v_this)), TimeHudWidget__uget_string(v_this), 0, TimeHudWidget__uget_totalDigits(v_this), TimeHudWidget__uget_offset(v_this));
     if jexc != 0 {

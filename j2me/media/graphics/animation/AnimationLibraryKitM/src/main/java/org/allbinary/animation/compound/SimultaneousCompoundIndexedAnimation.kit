@@ -38,9 +38,9 @@ function SimultaneousCompoundIndexedAnimation__m_setFrame_1__pI(v_this: Int64, p
     var l_indexedAnimation: Int64 = 0;
     {
         var l_index: Int64 = jr_alen(SimultaneousCompoundIndexedAnimation__uget_animationInterfaceArray(v_this));
-        var v_jfirst_N68138: Bool = true;
+        var v_jfirst_N67547: Bool = true;
         while true {
-            v_jfirst_N68138 = false;
+            v_jfirst_N67547 = false;
             if !jk_ge(jr_predec(&l_index), 0) {
                 break;
             }
@@ -77,9 +77,9 @@ function SimultaneousCompoundIndexedAnimation__m_previousFrame_0(v_this: Int64):
     var l_indexedAnimation: Int64 = 0;
     {
         var l_index: Int64 = jr_alen(SimultaneousCompoundIndexedAnimation__uget_animationInterfaceArray(v_this));
-        var v_jfirst_N68625: Bool = true;
+        var v_jfirst_N68034: Bool = true;
         while true {
-            v_jfirst_N68625 = false;
+            v_jfirst_N68034 = false;
             if !jk_ge(jr_predec(&l_index), 0) {
                 break;
             }
@@ -98,7 +98,7 @@ function SimultaneousCompoundIndexedAnimation__m_previousFrame_0(v_this: Int64):
     }
     return 0;
 }
-function SimultaneousCompoundIndexedAnimation__m_setSequence_1__pA(v_this: Int64, p_sequence: Int64): Int64 {
+function SimultaneousCompoundIndexedAnimation__m_setSequence_1__pA__xintA(v_this: Int64, p_sequence: Int64): Int64 {
     var l_sequence: Int64 = p_sequence;
     return 0;
 }
@@ -108,9 +108,9 @@ function SimultaneousCompoundIndexedAnimation__m_getSequence_0(v_this: Int64): I
 function SimultaneousCompoundIndexedAnimation__m_nextFrame_0(v_this: Int64): Int64 {
     {
         var l_index: Int64 = jr_alen(SimultaneousCompoundIndexedAnimation__uget_animationInterfaceArray(v_this));
-        var v_jfirst_N68929: Bool = true;
+        var v_jfirst_N68338: Bool = true;
         while true {
-            v_jfirst_N68929 = false;
+            v_jfirst_N68338 = false;
             if !jk_ge(jr_predec(&l_index), 0) {
                 break;
             }
@@ -125,23 +125,23 @@ function SimultaneousCompoundIndexedAnimation__m_nextFrame_0(v_this: Int64): Int
     }
     return 0;
 }
-function SimultaneousCompoundIndexedAnimation__m_paintXY_3__pOII(v_this: Int64, p_graphics: Int64, p_x: Int64, p_y: Int64): Int64 {
+function SimultaneousCompoundIndexedAnimation__m_paintXY_3__pOII__xGraphics_int_int(v_this: Int64, p_graphics: Int64, p_x: Int64, p_y: Int64): Int64 {
     var l_graphics: Int64 = p_graphics;
     var l_x: Int64 = p_x;
     var l_y: Int64 = p_y;
     var l_size: Int64 = jr_alen(SimultaneousCompoundIndexedAnimation__uget_animationInterfaceArray(v_this));
     {
         var l_index: Int64 = 0;
-        var v_jfirst_N69127: Bool = true;
+        var v_jfirst_N68536: Bool = true;
         while true {
-            if !v_jfirst_N69127 {
+            if !v_jfirst_N68536 {
                 l_index = ji(l_index + 1);
             }
-            v_jfirst_N69127 = false;
+            v_jfirst_N68536 = false;
             if !(l_index < l_size) {
                 break;
             }
-            jm_paintXY_3__hOII(jr_aget(SimultaneousCompoundIndexedAnimation__uget_animationInterfaceArray(v_this), l_index), l_graphics, l_x, l_y);
+            jm_paintXY_3__hOII__xGraphics_int_int(jr_aget(SimultaneousCompoundIndexedAnimation__uget_animationInterfaceArray(v_this), l_index), l_graphics, l_x, l_y);
             if jexc != 0 {
                 break;
             }
@@ -152,7 +152,7 @@ function SimultaneousCompoundIndexedAnimation__m_paintXY_3__pOII(v_this: Int64, 
     }
     return 0;
 }
-function SimultaneousCompoundIndexedAnimation__m_paintThreedXYZ_4__pOIII(v_this: Int64, p_graphics: Int64, p_x: Int64, p_y: Int64, p_z: Int64): Int64 {
+function SimultaneousCompoundIndexedAnimation__m_paintThreedXYZ_4__pOIII__xGraphics_int_int_int(v_this: Int64, p_graphics: Int64, p_x: Int64, p_y: Int64, p_z: Int64): Int64 {
     var l_graphics: Int64 = p_graphics;
     var l_x: Int64 = p_x;
     var l_y: Int64 = p_y;
@@ -160,16 +160,16 @@ function SimultaneousCompoundIndexedAnimation__m_paintThreedXYZ_4__pOIII(v_this:
     var l_size: Int64 = jr_alen(SimultaneousCompoundIndexedAnimation__uget_animationInterfaceArray(v_this));
     {
         var l_index: Int64 = 0;
-        var v_jfirst_N69408: Bool = true;
+        var v_jfirst_N68817: Bool = true;
         while true {
-            if !v_jfirst_N69408 {
+            if !v_jfirst_N68817 {
                 l_index = ji(l_index + 1);
             }
-            v_jfirst_N69408 = false;
+            v_jfirst_N68817 = false;
             if !(l_index < l_size) {
                 break;
             }
-            jm_paintThreedXYZ_4__hOIII(jr_aget(SimultaneousCompoundIndexedAnimation__uget_animationInterfaceArray(v_this), l_index), l_graphics, l_x, l_y, l_z);
+            jm_paintThreedXYZ_4__hOIII__xGraphics_int_int_int(jr_aget(SimultaneousCompoundIndexedAnimation__uget_animationInterfaceArray(v_this), l_index), l_graphics, l_x, l_y, l_z);
             if jexc != 0 {
                 break;
             }
@@ -183,7 +183,7 @@ function SimultaneousCompoundIndexedAnimation__m_paintThreedXYZ_4__pOIII(v_this:
 function SimultaneousCompoundIndexedAnimation__m_getAnimationInterfaceArray_0(v_this: Int64): Int64 {
     return SimultaneousCompoundIndexedAnimation__uget_animationInterfaceArray(v_this);
 }
-function SimultaneousCompoundIndexedAnimation__m_setAnimationInterfaceArray_1__pA(v_this: Int64, p_animationInterfaceArray: Int64): Int64 {
+function SimultaneousCompoundIndexedAnimation__m_setAnimationInterfaceArray_1__pA__xAnimationA(v_this: Int64, p_animationInterfaceArray: Int64): Int64 {
     var l_animationInterfaceArray: Int64 = p_animationInterfaceArray;
     SimultaneousCompoundIndexedAnimation__uset_animationInterfaceArray(v_this, l_animationInterfaceArray);
     return 0;
