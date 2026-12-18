@@ -52,6 +52,13 @@ generator="G:/mnt/bc/mydev/work/allbinary_src/JavaAsXmlToLanguageLibraryM/src/ma
 wsl_check="${KIT_WSL_CHECK:-/mnt/g/mnt/bc/mydev/work/allbinary_src/JavaAsXmlToLanguageLibraryM/planned_language_build/kit/kit_wsl_check.sh}"
 wsl="/cygdrive/c/Windows/System32/wsl.exe"
 distribution="${KIT_WSL_DISTRIBUTION:-Ubuntu-26.04}"
+# Kit Tier 2 filterfix (2026-12-17, Mojo s4 / Hack s1 pattern): WSL runs on the remote Windows PC fudd1 (this computer has no
+# WSL). KIT_WSL_HOST (default fudd1) selects the transport of the same WSL call: kit_wsl_remote.sh (KIT_WSL_REMOTE overrides)
+# copies the WSL half and the inputs to fudd1 C:/allbinary_remote/kit/... with scp, runs the call there through ssh + wsl.exe
+# and copies kitc.log and run.out back, with the remote exit status (a lost connection or an unreachable host fails);
+# KIT_WSL_HOST=local runs this computer's wsl.exe as before
+wsl_host="${KIT_WSL_HOST:-fudd1}"
+wsl_remote="$(cygpath -u "${KIT_WSL_REMOTE:-G:/mnt/bc/mydev/work/allbinary_src/JavaAsXmlToLanguageLibraryM/planned_language_build/kit/kit_wsl_remote.sh}")"
 
 if [ ! -d "$source_dir" ]; then
     echo "No Kit sources: $source_dir"
@@ -164,8 +171,13 @@ fi
 # The run output the WSL half copies back (emptied first: an old one never counts)
 : > "$object_dir/run.out"
 # A bounded wait: a WSL that stops answering (its VM restarted) fails the module instead of blocking the build
-timeout -k 30 "${KIT_WSL_TIMEOUT:-900}" "$wsl" -d "$distribution" -- bash "$wsl_check" "$wsl_object_dir" "$artifact" "$compiler" "${compiler_flags[@]}" > "$object_dir/wsl.out" 2>&1
-status=$?
+if [ "$wsl_host" = "local" ]; then
+    timeout -k 30 "${KIT_WSL_TIMEOUT:-900}" "$wsl" -d "$distribution" -- bash "$wsl_check" "$wsl_object_dir" "$artifact" "$compiler" "${compiler_flags[@]}" > "$object_dir/wsl.out" 2>&1
+    status=$?
+else
+    timeout -k 30 "${KIT_WSL_TIMEOUT:-1500}" bash "$wsl_remote" "$distribution" "$wsl_check" "$wsl_object_dir" "$artifact" "$compiler" "${compiler_flags[@]}" < /dev/null > "$object_dir/wsl.out" 2>&1
+    status=$?
+fi
 tr -d '\000' < "$object_dir/wsl.out" | tr -d '\r' | grep -v -i -E 'hyper-v|mirrored|dns tunn|^wsl:|Falling back to NAT'
 errors=0
 if [ "$status" != "0" ]; then
