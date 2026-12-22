@@ -1,6 +1,6 @@
 // jpackage org.allbinary.logic.system.os
 // jclass SystemProperties extends Object
-// jfield SystemProperties OS_NAME OS_ARCH OS_VERSION USER_HOME
+// jfield SystemProperties commonStrings OS_NAME OS_ARCH OS_VERSION USER_HOME
 var SystemProperties__sinit: Int64 = 0;
 var SystemProperties__sv_instance: Int64 = 0;
 function SystemProperties__sget_instance(): Int64 {
@@ -22,6 +22,10 @@ function SystemProperties__clinit(): Int64 {
     return 0;
 }
 function SystemProperties__initFields(v_this: Int64): Int64 {
+    SystemProperties__uset_commonStrings(v_this, CommonStrings__s_getInstance_0());
+    if jexc != 0 {
+        return 0;
+    }
     SystemProperties__uset_OS_NAME(v_this, jr_str(jr_lit("os.name")));
     if jexc != 0 {
         return 0;
@@ -72,5 +76,145 @@ function SystemProperties__m_getVersion_0(v_this: Int64): Int64 {
 }
 function SystemProperties__m_getUserHomePath_0(v_this: Int64): Int64 {
     return System__s_getProperty_1__hS(SystemProperties__uget_USER_HOME(v_this));
+}
+function SystemProperties__m_getJavaHome_0(v_this: Int64): Int64 {
+    while true {
+        var v_jreturn_N67156: Int64 = System__s_getProperty_1__hS(jr_str(jr_lit("java.java.home")));
+        if jexc != 0 {
+            break;
+        }
+        return v_jreturn_N67156;
+    }
+    if jexc != 0 && jr_catch(jcid_Exception) {
+        var l_e: Int64 = jexc;
+        jexc = 0;
+        PreLogUtil__s_putOE_4__hSOSU__xString_0_String_0(jgetf_EXCEPTION(SystemProperties__uget_commonStrings(v_this)), v_this, jr_str(jr_lit("getJavaHome()")), l_e);
+        if jexc != 0 {
+            return 0;
+        }
+        return jgetf_NULL_STRING(StringUtil__s_getInstance_0());
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function SystemProperties__m_getTempDir_0(v_this: Int64): Int64 {
+    while true {
+        var v_jreturn_N67357: Int64 = System__s_getProperty_1__hS(jr_str(jr_lit("java.io.tmpdir")));
+        if jexc != 0 {
+            break;
+        }
+        return v_jreturn_N67357;
+    }
+    if jexc != 0 && jr_catch(jcid_Exception) {
+        var l_e: Int64 = jexc;
+        jexc = 0;
+        PreLogUtil__s_putOE_4__hSOSU__xString_0_String_0(jgetf_EXCEPTION(SystemProperties__uget_commonStrings(v_this)), v_this, jr_str(jr_lit("getTempDir()")), l_e);
+        if jexc != 0 {
+            return 0;
+        }
+        return jgetf_NULL_STRING(StringUtil__s_getInstance_0());
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function SystemProperties__m_getLibraryPath_0(v_this: Int64): Int64 {
+    while true {
+        var v_jreturn_N67545: Int64 = System__s_getProperty_1__hS(jr_str(jr_lit("java.library.path")));
+        if jexc != 0 {
+            break;
+        }
+        return v_jreturn_N67545;
+    }
+    if jexc != 0 && jr_catch(jcid_Exception) {
+        var l_e: Int64 = jexc;
+        jexc = 0;
+        PreLogUtil__s_putOE_4__hSOSU__xString_0_String_0(jgetf_EXCEPTION(SystemProperties__uget_commonStrings(v_this)), v_this, jr_str(jr_lit("getLibraryPath()")), l_e);
+        if jexc != 0 {
+            return 0;
+        }
+        return jgetf_NULL_STRING(StringUtil__s_getInstance_0());
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function SystemProperties__m_getClassPath_0(v_this: Int64): Int64 {
+    while true {
+        var v_jreturn_N67742: Int64 = System__s_getProperty_1__hS(jr_str(jr_lit("java.class.path")));
+        if jexc != 0 {
+            break;
+        }
+        return v_jreturn_N67742;
+    }
+    if jexc != 0 && jr_catch(jcid_Exception) {
+        var l_e: Int64 = jexc;
+        jexc = 0;
+        PreLogUtil__s_putOE_4__hSOSU__xString_0_String_0(jgetf_EXCEPTION(SystemProperties__uget_commonStrings(v_this)), v_this, jr_str(jr_lit("getClassPath()")), l_e);
+        if jexc != 0 {
+            return 0;
+        }
+        return jgetf_NULL_STRING(StringUtil__s_getInstance_0());
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function SystemProperties__m_getUserHome_0(v_this: Int64): Int64 {
+    while true {
+        var v_jreturn_N67935: Int64 = System__s_getProperty_1__hS(jr_str(jr_lit("user.home")));
+        if jexc != 0 {
+            break;
+        }
+        return v_jreturn_N67935;
+    }
+    if jexc != 0 && jr_catch(jcid_Exception) {
+        var l_e: Int64 = jexc;
+        jexc = 0;
+        PreLogUtil__s_putOE_4__hSOSU__xString_0_String_0(jgetf_EXCEPTION(SystemProperties__uget_commonStrings(v_this)), v_this, jr_str(jr_lit("getUserHome()")), l_e);
+        if jexc != 0 {
+            return 0;
+        }
+        return jgetf_NULL_STRING(StringUtil__s_getInstance_0());
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function SystemProperties__m_getUserDir_0(v_this: Int64): Int64 {
+    while true {
+        var v_jreturn_N68132: Int64 = System__s_getProperty_1__hS(jr_str(jr_lit("user.dir")));
+        if jexc != 0 {
+            break;
+        }
+        return v_jreturn_N68132;
+    }
+    if jexc != 0 && jr_catch(jcid_Exception) {
+        var l_e: Int64 = jexc;
+        jexc = 0;
+        PreLogUtil__s_putOE_4__hSOSU__xString_0_String_0(jgetf_EXCEPTION(SystemProperties__uget_commonStrings(v_this)), v_this, jr_str(jr_lit("getUserDir()")), l_e);
+        if jexc != 0 {
+            return 0;
+        }
+        return jgetf_NULL_STRING(StringUtil__s_getInstance_0());
+    }
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
+}
+function SystemProperties__m_printUsage_1__pO__xAny(v_this: Int64, p_anyType: Int64): Int64 {
+    var l_anyType: Int64 = p_anyType;
+    jr_println(jm_toString_0(jm_append_1__hS(jm_append_1__hS(jm_append_1__hO(jm_append_1__hS(StringMaker__new_0(), jr_str(jr_lit("Usage: java -cp "))), jm_getClassPath_0(v_this)), jgetf_SPACE(CommonSeps__s_getInstance_0())), jm_getName_0(jr_classOfObject(l_anyType)))));
+    if jexc != 0 {
+        return 0;
+    }
+    return 0;
 }
 

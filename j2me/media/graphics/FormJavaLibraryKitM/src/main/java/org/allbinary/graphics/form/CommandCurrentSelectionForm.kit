@@ -2,12 +2,23 @@
 // jclass CommandCurrentSelectionForm extends ScrollCurrentSelectionForm implements UpdateMyFontInterface
 // jfield CommandCurrentSelectionForm selectedAnimationArray unSelectedAnimationArray
 var CommandCurrentSelectionForm__sinit: Int64 = 0;
+var CommandCurrentSelectionForm__sv_BUTTON_GAP: Int64 = 0;
+function CommandCurrentSelectionForm__sget_BUTTON_GAP(): Int64 {
+    CommandCurrentSelectionForm__clinit();
+    return CommandCurrentSelectionForm__sv_BUTTON_GAP;
+}
+function CommandCurrentSelectionForm__sset_BUTTON_GAP(v_v: Int64): Int64 {
+    CommandCurrentSelectionForm__clinit();
+    CommandCurrentSelectionForm__sv_BUTTON_GAP = v_v;
+    return v_v;
+}
 function CommandCurrentSelectionForm__clinit(): Int64 {
     if CommandCurrentSelectionForm__sinit != 0 {
         return 0;
     }
     CommandCurrentSelectionForm__sinit = 1;
     ScrollCurrentSelectionForm__clinit();
+    CommandCurrentSelectionForm__sv_BUTTON_GAP = 3;
     return 0;
 }
 function CommandCurrentSelectionForm__initFields(v_this: Int64): Int64 {
@@ -20,6 +31,28 @@ function CommandCurrentSelectionForm__initFields(v_this: Int64): Int64 {
         return 0;
     }
     return 0;
+}
+function CommandCurrentSelectionForm__m_centeredLeft_1__pI(v_this: Int64, p_width: Int64): Int64 {
+    var l_width: Int64 = p_width;
+    return jidiv(ji(jm_getMaxX_0(CommandCurrentSelectionForm__uget_rectangle(v_this)) - l_width), 2);
+}
+function CommandCurrentSelectionForm__m_getXVerticalForm_4__pIOII__xint_ABCustomItem_int_int(v_this: Int64, p_index: Int64, p_item: Int64, p_dx: Int64, p_dy: Int64): Int64 {
+    var l_index: Int64 = p_index;
+    var l_item: Int64 = p_item;
+    var l_dx: Int64 = p_dx;
+    var l_dy: Int64 = p_dy;
+    var l_buttonWidth: Int64 = ji(ji(jm_getMinimumWidth_0(l_item) + CommandCurrentSelectionForm__uget_border(v_this)) - CommandCurrentSelectionForm__sget_BUTTON_GAP());
+    if jexc != 0 {
+        return 0;
+    }
+    return ji(ji(ji(jm_centeredLeft_1__hI(v_this, l_buttonWidth) - l_dx) + CommandCurrentSelectionForm__uget_halfBorder(v_this)) + CommandCurrentSelectionForm__sget_BUTTON_GAP());
+}
+function CommandCurrentSelectionForm__m_getSelectedIndexForPointVerticalDx_4__pIOII__xint_ABCustomItem_int_int(v_this: Int64, p_index: Int64, p_item: Int64, p_dx: Int64, p_dy: Int64): Int64 {
+    var l_index: Int64 = p_index;
+    var l_item: Int64 = p_item;
+    var l_dx: Int64 = p_dx;
+    var l_dy: Int64 = p_dy;
+    return jm_centeredLeft_1__hU(v_this, ji(jm_getMinimumWidth_0(l_item) + CommandCurrentSelectionForm__uget_border(v_this)));
 }
 function CommandCurrentSelectionForm__init_6(v_this: Int64, p_title: Int64, p_items: Int64, p_border: Int64, p_moveForSmallScreen: Int64, p_backgroundBasicColor: Int64, p_foregroundBasicColor: Int64): Int64 {
     var l_title: Int64 = p_title;
@@ -54,7 +87,7 @@ function CommandCurrentSelectionForm__new_6(p_title: Int64, p_items: Int64, p_bo
 }
 function CommandCurrentSelectionForm__m_updateMeasurement_1__pO__xGraphics(v_this: Int64, p_graphics: Int64): Int64 {
     var l_graphics: Int64 = p_graphics;
-    jm_updateAll_2__hOU(v_this, l_graphics, jm_getAllitems_0(v_this));
+    jm_updateAll_2__hOU__xGraphics_0(v_this, l_graphics, jm_getAllitems_0(v_this));
     if jexc != 0 {
         return 0;
     }
@@ -71,9 +104,9 @@ function CommandCurrentSelectionForm__m_initAnimations_0(v_this: Int64): Int64 {
     }
     {
         var l_index: Int64 = jr_alen(CommandCurrentSelectionForm__uget_selectedAnimationArray(v_this));
-        var v_jfirst_N78154: Bool = true;
+        var v_jfirst_N78812: Bool = true;
         while true {
-            v_jfirst_N78154 = false;
+            v_jfirst_N78812 = false;
             if !jk_ge(jr_predec(&l_index), 0) {
                 break;
             }
@@ -88,9 +121,9 @@ function CommandCurrentSelectionForm__m_initAnimations_0(v_this: Int64): Int64 {
     }
     {
         var l_index_d1: Int64 = jr_alen(CommandCurrentSelectionForm__uget_unSelectedAnimationArray(v_this));
-        var v_jfirst_N78268: Bool = true;
+        var v_jfirst_N78926: Bool = true;
         while true {
-            v_jfirst_N78268 = false;
+            v_jfirst_N78926 = false;
             if !jk_ge(jr_predec(&l_index_d1), 0) {
                 break;
             }
@@ -109,13 +142,13 @@ function CommandCurrentSelectionForm__m_addAll_1__pA__xABCustomItemA(v_this: Int
     var l_items: Int64 = p_items;
     {
         var l_index: Int64 = jr_alen(l_items);
-        var v_jfirst_N78407: Bool = true;
+        var v_jfirst_N79065: Bool = true;
         while true {
-            v_jfirst_N78407 = false;
+            v_jfirst_N79065 = false;
             if !jk_ge(jr_predec(&l_index), 0) {
                 break;
             }
-            jm_addAt_2__hIO(v_this, l_index, jr_aget(l_items, l_index));
+            jm_addAt_2__hIO__xint_0(v_this, l_index, jr_aget(l_items, l_index));
             if jexc != 0 {
                 break;
             }
@@ -143,7 +176,7 @@ function CommandCurrentSelectionForm__m_addAt_2__pIO__xint_ABCustomItem(v_this: 
     if jexc != 0 {
         return 0;
     }
-    var l_adjustedBorder: Int64 = 3;
+    var l_adjustedBorder: Int64 = CommandCurrentSelectionForm__sget_BUTTON_GAP();
     var l_offset: Int64 = ji(0 - ji(CommandCurrentSelectionForm__uget_halfBorder(v_this) + l_adjustedBorder));
     var l_rectWidth: Int64 = ji(ji(l_width + CommandCurrentSelectionForm__uget_border(v_this)) - l_adjustedBorder);
     var l_rectHeight: Int64 = ji(ji(l_height + CommandCurrentSelectionForm__uget_border(v_this)) - l_adjustedBorder);
@@ -177,9 +210,9 @@ function CommandCurrentSelectionForm__m_updateAll_2__pOA__xGraphics_ABCustomItem
     var l_items: Int64 = p_items;
     {
         var l_index: Int64 = jr_alen(l_items);
-        var v_jfirst_N79592: Bool = true;
+        var v_jfirst_N80262: Bool = true;
         while true {
-            v_jfirst_N79592 = false;
+            v_jfirst_N80262 = false;
             if !jk_ge(jr_predec(&l_index), 0) {
                 break;
             }
@@ -187,7 +220,7 @@ function CommandCurrentSelectionForm__m_updateAll_2__pOA__xGraphics_ABCustomItem
             if jexc != 0 {
                 break;
             }
-            jm_updateAt_2__hIO(v_this, l_index, jr_aget(l_items, l_index));
+            jm_updateAt_2__hIO__xint_0(v_this, l_index, jr_aget(l_items, l_index));
             if jexc != 0 {
                 break;
             }
@@ -215,7 +248,7 @@ function CommandCurrentSelectionForm__m_updateAt_2__pIO__xint_ABCustomItem(v_thi
     if jexc != 0 {
         return 0;
     }
-    var l_adjustedBorder: Int64 = 3;
+    var l_adjustedBorder: Int64 = CommandCurrentSelectionForm__sget_BUTTON_GAP();
     var l_offset: Int64 = ji(0 - ji(CommandCurrentSelectionForm__uget_halfBorder(v_this) + l_adjustedBorder));
     var l_rectWidth: Int64 = ji(ji(l_width + CommandCurrentSelectionForm__uget_border(v_this)) - l_adjustedBorder);
     var l_rectHeight: Int64 = ji(ji(l_height + CommandCurrentSelectionForm__uget_border(v_this)) - l_adjustedBorder);

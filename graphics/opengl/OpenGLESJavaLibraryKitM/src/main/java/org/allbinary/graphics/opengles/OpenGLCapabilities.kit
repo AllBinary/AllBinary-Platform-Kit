@@ -147,7 +147,7 @@ function OpenGLCapabilities__m_isInitialized_0(v_this: Int64): Int64 {
 function OpenGLCapabilities__m_requireInitialization_0(v_this: Int64): Int64 {
     return 0;
 }
-function OpenGLCapabilities__m_initCapabilities_1__pO(v_this: Int64, p_gl: Int64): Int64 {
+function OpenGLCapabilities__m_initCapabilities_1__pO__xGL10(v_this: Int64, p_gl: Int64): Int64 {
     var l_gl: Int64 = p_gl;
     var l_METHOD_NAME: Int64 = jr_str(jr_lit("initGLCapabilities"));
     while true {
@@ -172,7 +172,11 @@ function OpenGLCapabilities__m_initCapabilities_1__pO(v_this: Int64, p_gl: Int64
             break;
         }
         var l_GL_SHADING_LANGUAGE_VERSION: Int64 = 35724;
-        OpenGLCapabilities__uset_glShaderVersionString(v_this, jm_glGetString_1__hI(l_gl, l_GL_SHADING_LANGUAGE_VERSION));
+        var l_fixedES: Int64 = jb(OpenGLCapabilities__uget_glVersionString(v_this) != 0 && (jt(jm_startsWith_1__hS(OpenGLCapabilities__uget_glVersionString(v_this), jr_str(jr_lit("OpenGL ES-CM 1.")))) || jt(jm_startsWith_1__hS(OpenGLCapabilities__uget_glVersionString(v_this), jr_str(jr_lit("OpenGL ES-CL 1.")))) || jt(jm_startsWith_1__hS(OpenGLCapabilities__uget_glVersionString(v_this), jr_str(jr_lit("OpenGL ES 1."))))));
+        if jexc != 0 {
+            break;
+        }
+        OpenGLCapabilities__uset_glShaderVersionString(v_this, (if jt(l_fixedES) then 0 else jm_glGetString_1__hI(l_gl, l_GL_SHADING_LANGUAGE_VERSION)));
         if jexc != 0 {
             break;
         }
@@ -205,7 +209,7 @@ function OpenGLCapabilities__m_initCapabilities_1__pO(v_this: Int64, p_gl: Int64
             if jexc != 0 {
                 break;
             }
-            jm_put_4__hSOSU(OpenGLCapabilities__uget_logUtil(v_this), jgetf_EXCEPTION(l_commonStrings), v_this, l_METHOD_NAME, l_e);
+            jm_put_4__hSOSU__xString_0_String_0(OpenGLCapabilities__uget_logUtil(v_this), jgetf_EXCEPTION(l_commonStrings), v_this, l_METHOD_NAME, l_e);
             if jexc != 0 {
                 break;
             }
@@ -253,6 +257,14 @@ function OpenGLCapabilities__m_initCapabilities_1__pO(v_this: Int64, p_gl: Int64
             OpenGLCapabilities__uset_glVersion(v_this, OpenGLCapabilities__uget_VERSION_1_0(v_this));
         } else if jk_ge(jm_indexOf_1__hS(OpenGLCapabilities__uget_glVersionString(v_this), jr_str(jr_lit(" 1.1"))), 0) {
             OpenGLCapabilities__uset_glVersion(v_this, OpenGLCapabilities__uget_VERSION_1_1(v_this));
+        } else if jt(jm_startsWith_1__hS(OpenGLCapabilities__uget_glVersionString(v_this), jr_str(jr_lit("OpenGL ES 2.0")))) {
+            OpenGLCapabilities__uset_glVersion(v_this, OpenGLCapabilities__uget_VERSION_2_0(v_this));
+        } else if jt(jm_startsWith_1__hS(OpenGLCapabilities__uget_glVersionString(v_this), jr_str(jr_lit("OpenGL ES 3.0")))) {
+            OpenGLCapabilities__uset_glVersion(v_this, OpenGLCapabilities__uget_VERSION_3_0(v_this));
+        } else if jt(jm_startsWith_1__hS(OpenGLCapabilities__uget_glVersionString(v_this), jr_str(jr_lit("OpenGL ES 3.1")))) {
+            OpenGLCapabilities__uset_glVersion(v_this, OpenGLCapabilities__uget_VERSION_3_1(v_this));
+        } else if jt(jm_startsWith_1__hS(OpenGLCapabilities__uget_glVersionString(v_this), jr_str(jr_lit("OpenGL ES 3.2")))) {
+            OpenGLCapabilities__uset_glVersion(v_this, OpenGLCapabilities__uget_VERSION_3_2(v_this));
         } else {
             OpenGLCapabilities__uset_glVersion(v_this, OpenGLCapabilities__uget_VERSION_UNK(v_this));
         }
@@ -268,18 +280,18 @@ function OpenGLCapabilities__m_initCapabilities_1__pO(v_this: Int64, p_gl: Int64
             OpenGLCapabilities__uset_glExtensions(v_this, jgetf_EMPTY_STRING(OpenGLCapabilities__uget_stringUtil(v_this)));
         }
         if jt(OpenGLCapabilities__uget_possiblyAccelerated(v_this)) {
-            PreLogUtil__s_put_3__hSOS(jm_toString_0(jm_appendboolean_1__hZ(jm_append_1__hS(jm_appendboolean_1__hZ(jm_append_1__hS(StringMaker__new_0(), jr_str(jr_lit("VBO:?"))), jb(OpenGLCapabilities__uget_glInstanceVersion(v_this) == OpenGLCapabilities__uget_VERSION_1_1(v_this))), jr_str(jr_lit("||"))), jm_isExtension_1__hU(v_this, jgetf_OPENGL_VERTEX_BUFFER_OBJECT(l_openGLFeatureFactory)))), v_this, l_METHOD_NAME);
+            PreLogUtil__s_put_3__hSOS__xString_0_String(jm_toString_0(jm_appendboolean_1__hZ(jm_append_1__hS(jm_appendboolean_1__hZ(jm_append_1__hS(StringMaker__new_0(), jr_str(jr_lit("VBO:?"))), jb(OpenGLCapabilities__uget_glInstanceVersion(v_this) == OpenGLCapabilities__uget_VERSION_1_1(v_this))), jr_str(jr_lit("||"))), jm_isExtension_1__hU(v_this, jgetf_OPENGL_VERTEX_BUFFER_OBJECT(l_openGLFeatureFactory)))), v_this, l_METHOD_NAME);
             if jexc != 0 {
                 break;
             }
             if OpenGLCapabilities__uget_glInstanceVersion(v_this) == OpenGLCapabilities__uget_VERSION_1_1(v_this) || jt(jm_isExtension_1__hU(v_this, jgetf_OPENGL_VERTEX_BUFFER_OBJECT(l_openGLFeatureFactory))) {
                 if jt(AndroidUtil__s_isAndroid_0()) {
-                    PreLogUtil__s_put_3__hSOS(jr_str(jr_lit("VBO implementation was detected, but disabled by default for Android")), v_this, l_METHOD_NAME);
+                    PreLogUtil__s_put_3__hSOS__xString_0_String(jr_str(jr_lit("VBO implementation was detected, but disabled by default for Android")), v_this, l_METHOD_NAME);
                     if jexc != 0 {
                         break;
                     }
                 } else {
-                    PreLogUtil__s_put_3__hSOS(jr_str(jr_lit("VBO implementation was detected, but disabled for now")), v_this, l_METHOD_NAME);
+                    PreLogUtil__s_put_3__hSOS__xString_0_String(jr_str(jr_lit("VBO implementation was detected, but disabled for now")), v_this, l_METHOD_NAME);
                     if jexc != 0 {
                         break;
                     }
@@ -309,7 +321,7 @@ function OpenGLCapabilities__m_initCapabilities_1__pO(v_this: Int64, p_gl: Int64
                 if jexc != 0 {
                     break;
                 }
-                PreLogUtil__s_put_3__hSOS(jm_toString_0(l_stringBuffer), v_this, l_METHOD_NAME);
+                PreLogUtil__s_put_3__hSOS__xString_0_String(jm_toString_0(l_stringBuffer), v_this, l_METHOD_NAME);
                 if jexc != 0 {
                     break;
                 }
@@ -327,7 +339,7 @@ function OpenGLCapabilities__m_initCapabilities_1__pO(v_this: Int64, p_gl: Int64
             if jexc != 0 {
                 break;
             }
-            PreLogUtil__s_put_3__hSOS(jm_toString_0(l_stringBuffer), v_this, l_METHOD_NAME);
+            PreLogUtil__s_put_3__hSOS__xString_0_String(jm_toString_0(l_stringBuffer), v_this, l_METHOD_NAME);
             if jexc != 0 {
                 break;
             }
@@ -340,7 +352,7 @@ function OpenGLCapabilities__m_initCapabilities_1__pO(v_this: Int64, p_gl: Int64
         if jexc != 0 {
             break;
         }
-        jm_glGetIntegerv_3__hIAI(l_gl, GL10__sget_GL_MAX_TEXTURE_SIZE(), l_maxTextureSizeArray, 0);
+        jm_glGetIntegerv_3__hIAI__xint_intA_int(l_gl, GL10__sget_GL_MAX_TEXTURE_SIZE(), l_maxTextureSizeArray, 0);
         if jexc != 0 {
             break;
         }
@@ -358,7 +370,7 @@ function OpenGLCapabilities__m_initCapabilities_1__pO(v_this: Int64, p_gl: Int64
         if jexc != 0 {
             return 0;
         }
-        jm_put_4__hSOSU(OpenGLCapabilities__uget_logUtil(v_this), jgetf_EXCEPTION(l_commonStrings_d1), v_this, l_METHOD_NAME, l_e_d1);
+        jm_put_4__hSOSU__xString_0_String_0(OpenGLCapabilities__uget_logUtil(v_this), jgetf_EXCEPTION(l_commonStrings_d1), v_this, l_METHOD_NAME, l_e_d1);
         if jexc != 0 {
             return 0;
         }
@@ -368,7 +380,7 @@ function OpenGLCapabilities__m_initCapabilities_1__pO(v_this: Int64, p_gl: Int64
     }
     return 0;
 }
-function OpenGLCapabilities__m_isExtension_1__pO(v_this: Int64, p_gameFeature: Int64): Int64 {
+function OpenGLCapabilities__m_isExtension_1__pO__xOpenGLFeature(v_this: Int64, p_gameFeature: Int64): Int64 {
     var l_gameFeature: Int64 = p_gameFeature;
     var l_index: Int64 = jm_indexOf_1__hS(OpenGLCapabilities__uget_glExtensions(v_this), jm_getName_0(l_gameFeature));
     if jexc != 0 {
@@ -551,12 +563,12 @@ function OpenGLCapabilities__m_toString_0(v_this: Int64): Int64 {
         }
         {
             var l_index: Int64 = 0;
-            var v_jfirst_N80327: Bool = true;
+            var v_jfirst_N77966: Bool = true;
             while true {
-                if !v_jfirst_N80327 {
+                if !v_jfirst_N77966 {
                     l_index = ji(l_index + 1);
                 }
-                v_jfirst_N80327 = false;
+                v_jfirst_N77966 = false;
                 if !(l_index < l_size) {
                     break;
                 }
@@ -582,7 +594,7 @@ function OpenGLCapabilities__m_toString_0(v_this: Int64): Int64 {
         if jexc != 0 {
             return 0;
         }
-        PreLogUtil__s_putOE_4__hSOSU(jgetf_EXCEPTION(l_commonStrings), v_this, jgetf_TOSTRING(l_commonStrings), l_e);
+        PreLogUtil__s_putOE_4__hSOSU__xString_0_String_0(jgetf_EXCEPTION(l_commonStrings), v_this, jgetf_TOSTRING(l_commonStrings), l_e);
         if jexc != 0 {
             return 0;
         }
